@@ -1,0 +1,47 @@
+{
+  "name": "feedintel",
+  "description": "Per-platform feed URL knowledge: the feeds a platform serves, the spellings that are one feed, and how to read its URLs.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/macieklamberski/feedintel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/macieklamberski/feedintel/issues"
+  },
+  "license": "MIT",
+  "author": "Maciej Lamberski",
+  "sideEffects": false,
+  "keywords": [
+    "rss",
+    "atom",
+    "feed",
+    "url",
+    "platform",
+    "canonical",
+    "alias"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "prepare": "lefthook install",
+    "build": "tsdown src/index.ts --format esm --dts --clean --unbundle"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "kvalita": "^1.41.0",
+    "trousse": "^3.16.0",
+    "tsdown": "0.23.7"
+  }
+}
