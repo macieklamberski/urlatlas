@@ -1,6 +1,6 @@
 import { definePlatformFeeds } from '../feeds.js'
 
-const domains = ['wikidot.com']
+const tenantDomains = ['wikidot.com']
 
 // A site on its own domain is known only by its marker, so `{host}` claims only a wikidot.com site.
 // A page comments feed takes the page's internal id, a front forum feed its module's name and a
@@ -26,11 +26,11 @@ const feeds = definePlatformFeeds(
     { key: 'wikidot:front-forum', template: '{scheme}://{host}/feed/front/{page}/{feed}.xml' },
     { key: 'wikidot:pages', template: '{scheme}://{host}/feed/pages/{arguments*}' },
   ],
-  { domains },
+  { tenantDomains },
 )
 
 export const wikidot = {
-  domains,
+  tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
 }

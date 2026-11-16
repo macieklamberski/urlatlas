@@ -37,13 +37,13 @@ export type PlatformFeedTemplate<Key extends string = string> = {
 export type PlatformFeedParams = Record<string, string | undefined>
 
 export type PlatformFeedTableOptions = {
-  // The hosts a `{host}` placeholder stands for, with every single-label tenant under `domains`.
+  // The hosts a `{host}` placeholder stands for, with every one-label tenant under `tenantDomains`.
   // A pattern stands for one name across suffixes, such as `/^example\.(?:com|de)$/`, anchored at
   // both ends, and matches the host as given or without `www`.
   hosts?: Array<string | RegExp>
-  // The domains a `{domain}` placeholder stands for. A pattern stands for a family of domains, such
-  // as `/^blogspot\.(?:com|com\.[a-z]{2})$/`, anchored at both ends.
-  domains?: Array<string | RegExp>
+  // The domains a `{domain}` placeholder stands for. A pattern stands for a family of domains,
+  // such as `/^blogspot\.(?:com|com\.[a-z]{2})$/`, anchored at both ends.
+  tenantDomains?: Array<string | RegExp>
   // Whether `www` can be a tenant, so `www.example.com` matches a `{user}.example.com` row.
   isWwwTenant?: boolean
   // Whether `www` in front of a tenant label is dropped, so `www.alice.example.com` matches as
@@ -277,16 +277,16 @@ const compileTemplate = (
   // A name with no value, such as `?rss`, is a flag, built with no value.
   const flags = new Set(query.filter(([, value]) => !value).map(([name]) => name))
   const hosts = options.hosts ?? []
-  const domains = (options.domains ?? []).map((domain) => toEntrySource(domain))
-  const domainSource = `(?:${domains.join('|')})`
+  const tenantDomains = (options.tenantDomains ?? []).map((domain) => toEntrySource(domain))
+  const domainSource = `(?:${tenantDomains.join('|')})`
   // One host label other than `www` unless `www` is a tenant.
   const tenantSource = options.isWwwTenant ? '[^./]+' : '(?!www\\.)[^./]+'
 
-  const hasHosts = hosts.length > 0 || domains.length > 0
+  const hasHosts = hosts.length > 0 || tenantDomains.length > 0
 
   if (
     (!isRootTemplate && host.includes('{host}') && !hasHosts) ||
-    (host.includes('{domain}') && domains.length === 0)
+    (host.includes('{domain}') && tenantDomains.length === 0)
   ) {
     throw new Error(t(locales.errors.missingFeedHosts, { key }))
   }
@@ -317,7 +317,7 @@ const compileTemplate = (
       ...hosts.map((value) => {
         return `${wwwSource}${toEntrySource(isString(value) ? normalize(value) : value)}`
       }),
-      ...(domains.length > 0 ? [`${tenantWwwSource}${tenantSource}\\.${domainSource}`] : []),
+      ...(tenantDomains.length > 0 ? [`${tenantWwwSource}${tenantSource}\\.${domainSource}`] : []),
     ]
     const isFixedHost = !host.startsWith('{') || host.startsWith('{domain}')
     const fixedPrefixSource = isFixedHost ? wwwSource : ''
@@ -554,8 +554,8 @@ export const definePlatformFeeds = <const Key extends string>(
   }
 
   // The table for one page: `{scheme}`, `{host}` and `{root}` come from the page URL, `{domain}` is
-  // its host without the subdomain under `domains`, `example.co.uk` for `alice.example.co.uk`. A
-  // value the caller passes wins, so a caller passes a root with the base path the page names.
+  // its host without the tenant under `tenantDomains`, `example.co.uk` for `alice.example.co.uk`.
+  // A value the caller passes wins, so a caller passes a root with the base path the page names.
   const forUrl: PlatformFeedTable<Key>['forUrl'] = (url) => {
     const parsedUrl = parseUrl(url)
 
@@ -563,7 +563,7 @@ export const definePlatformFeeds = <const Key extends string>(
       return
     }
 
-    const subdomain = getSubdomain(parsedUrl, options.domains ?? [])
+    const subdomain = getSubdomain(parsedUrl, options.tenantDomains ?? [])
     const urlParams: PlatformFeedParams = {
       scheme: parsedUrl.protocol.slice(0, -1),
       host: parsedUrl.host,

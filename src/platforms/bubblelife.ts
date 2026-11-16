@@ -1,7 +1,7 @@
 import { getQueryParam, parseUrl } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
 
-const domains = ['bubblelife.com']
+const tenantDomains = ['bubblelife.com']
 
 // A news alert feed suffixes its id with `,nofriends`.
 const feedIdRegex = /^\d+(?:,nofriends)?$/i
@@ -16,7 +16,7 @@ const feeds = definePlatformFeeds(
     { key: 'bubblelife:library', template: '{scheme}://{host}/rss?c={id}' },
     { key: 'bubblelife:posts', template: '{scheme}://{host}/rss?c={id}' },
   ],
-  { domains },
+  { tenantDomains },
 )
 
 const getFeedHint: PlatformFeedTable['getFeedHint'] = (url) => {
@@ -30,7 +30,7 @@ const getFeedHint: PlatformFeedTable['getFeedHint'] = (url) => {
 }
 
 export const bubblelife = {
-  domains,
+  tenantDomains,
   feeds,
   getFeedHint,
 }

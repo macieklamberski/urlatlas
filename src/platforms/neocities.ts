@@ -1,6 +1,6 @@
 import { definePlatformFeeds } from '../feeds.js'
 
-const domains = ['neocities.org']
+const tenantDomains = ['neocities.org']
 const hosts = ['neocities.org', 'www.neocities.org']
 
 const feeds = definePlatformFeeds([
@@ -8,7 +8,7 @@ const feeds = definePlatformFeeds([
 ])
 
 export const neocities = {
-  domains,
+  tenantDomains,
   hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,

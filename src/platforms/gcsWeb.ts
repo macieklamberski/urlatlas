@@ -1,6 +1,6 @@
 import { definePlatformFeeds } from '../feeds.js'
 
-const domains = ['gcs-web.com']
+const tenantDomains = ['gcs-web.com']
 
 // A site on its own domain is known only by its markup, so its feeds are built but not claimed.
 // No page URL names a news category or an SEC filing group, so those feeds are claimed only. An
@@ -25,11 +25,11 @@ const feeds = definePlatformFeeds(
     { key: 'gcs-web:sec-filings', template: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
     { key: 'gcs-web:events', template: '{scheme}://{host}/rss/events.xml?items={items}' },
   ],
-  { domains },
+  { tenantDomains },
 )
 
 export const gcsWeb = {
-  domains,
+  tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
 }

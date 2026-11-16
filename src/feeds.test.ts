@@ -28,7 +28,7 @@ const feeds = definePlatformFeeds(
     { key: 'example:handle', template: 'https://www.example.com/rss/@{username}' },
     { key: 'example:topic', template: 'https://www.example.com/topics/tag:{tag}/feed' },
   ],
-  { hosts: ['example.com', 'www.example.com'], domains: ['example.net', 'example.edu'] },
+  { hosts: ['example.com', 'www.example.com'], tenantDomains: ['example.net', 'example.edu'] },
 )
 
 const encodedFeeds = definePlatformFeeds([
@@ -60,7 +60,7 @@ const wwwPrefixDomainFeeds = definePlatformFeeds(
     { key: 'example:blog', template: '{scheme}://{username}.{domain}/feed' },
     { key: 'example:site', template: 'https://{host}/feeds/site' },
   ],
-  { domains: ['example.net'], isWwwTenantPrefix: true },
+  { tenantDomains: ['example.net'], isWwwTenantPrefix: true },
 )
 
 const domainPatternTemplates = [
@@ -69,7 +69,7 @@ const domainPatternTemplates = [
 ]
 
 const domainPatternOptions = {
-  domains: ['example.net', /^example\.(?:com|co\.[a-z]{2}|[a-z]{2})$/],
+  tenantDomains: ['example.net', /^example\.(?:com|co\.[a-z]{2}|[a-z]{2})$/],
 }
 
 const domainPatternFeeds = definePlatformFeeds(domainPatternTemplates, domainPatternOptions)
@@ -86,7 +86,7 @@ const rootTemplates = [
 
 const rootFeeds = definePlatformFeeds(rootTemplates, {
   hosts: ['example.com'],
-  domains: ['example.net'],
+  tenantDomains: ['example.net'],
 })
 
 const selfHostedRootFeeds = definePlatformFeeds(rootTemplates)
@@ -176,7 +176,7 @@ describe('definePlatformFeeds', () => {
     expect(throwing).toThrow('No hosts for the example:site feed')
   })
 
-  it('should throw for a domain placeholder without domains', () => {
+  it('should throw for a domain placeholder without tenant domains', () => {
     const throwing = () =>
       definePlatformFeeds([{ key: 'example:blog', template: 'https://{username}.{domain}/feed' }])
 
@@ -788,7 +788,7 @@ describe('definePlatformFeeds', () => {
     it('should return the key of a feed on www of a listed domain with isWwwTenant', () => {
       const wwwTenantHostFeeds = definePlatformFeeds(
         [{ key: 'example:site', template: 'https://{host}/feeds/site' }],
-        { domains: ['example.net'], isWwwTenant: true },
+        { tenantDomains: ['example.net'], isWwwTenant: true },
       )
       const value = 'https://www.example.net/feeds/site'
       const expected = 'example:site'
@@ -806,7 +806,7 @@ describe('definePlatformFeeds', () => {
     it('should return the key of a feed on a listed host under a listed domain', () => {
       const hostFeeds = definePlatformFeeds(
         [{ key: 'example:site', template: 'https://{host}/feeds/site' }],
-        { hosts: ['example.net'], domains: ['example.net'] },
+        { hosts: ['example.net'], tenantDomains: ['example.net'] },
       )
       const value = 'https://example.net/feeds/site'
       const expected = 'example:site'
@@ -1341,7 +1341,7 @@ describe('definePlatformFeeds', () => {
         { key: 'example:posts', template: '{scheme}://{blog}.{domain}/feed' },
         { key: 'ocnk:products', template: '{scheme}://{host}/feed' },
       ],
-      { domains: ['example.net', 'example.org'] },
+      { tenantDomains: ['example.net', 'example.org'] },
     )
 
     it('should fill the scheme of an http page', () => {

@@ -2,7 +2,7 @@ import { definePlatformFeeds } from '../feeds.js'
 
 // A chamber's feeds on its chambermaster.com or memberzone.com subdomain redirect to the sign-in
 // page over http and https alike, so the table only claims them there.
-const domains = ['chambermaster.com', 'memberzone.com']
+const tenantDomains = ['chambermaster.com', 'memberzone.com']
 // A preview host keeps the page's own scheme, and serves the feeds over both. It is one label
 // under gochambermaster.com or under its preview subdomain.
 const previewDomains = ['gochambermaster.com', 'preview.gochambermaster.com']
@@ -35,11 +35,11 @@ const feeds = definePlatformFeeds(
     // The page parser reads no store page, so this row only claims.
     { key: 'chambermaster:new-products', template: '{scheme}://{host}/store/newproducts/rss' },
   ],
-  { domains: [...domains, ...previewDomains] },
+  { tenantDomains: [...tenantDomains, ...previewDomains] },
 )
 
 export const chambermaster = {
-  domains,
+  tenantDomains,
   previewDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,

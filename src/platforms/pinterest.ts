@@ -3,7 +3,7 @@ import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
 import { getTenantSubdomain } from '../utils.js'
 
 const hosts = ['pinterest.com', 'www.pinterest.com']
-const domains = ['pinterest.com']
+const tenantDomains = ['pinterest.com']
 
 const feeds = definePlatformFeeds(
   [
@@ -13,13 +13,13 @@ const feeds = definePlatformFeeds(
     { key: 'pinterest:board', template: 'https://www.pinterest.com/{username}/{board}.rss' },
     { key: 'pinterest:board', template: '{scheme}://{host}/{username}/{board}.rss', isAlias: true },
   ],
-  { hosts, domains },
+  { hosts, tenantDomains },
 )
 
 // A country site such as pinterest.co.uk redirects to its label on pinterest.com, uk.pinterest.com,
 // which serves the same profiles and boards.
 const isPinterestHost = (parsedUrl: URL): boolean => {
-  return isHostOf(parsedUrl, hosts) || isRegion(getTenantSubdomain(parsedUrl, domains) ?? '')
+  return isHostOf(parsedUrl, hosts) || isRegion(getTenantSubdomain(parsedUrl, tenantDomains) ?? '')
 }
 
 const getFeedHint: PlatformFeedTable['getFeedHint'] = (url) => {
@@ -34,7 +34,7 @@ const getFeedHint: PlatformFeedTable['getFeedHint'] = (url) => {
 
 export const pinterest = {
   hosts,
-  domains,
+  tenantDomains,
   feeds,
   isPinterestHost,
   getFeedHint,

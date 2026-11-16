@@ -1,7 +1,7 @@
 import { definePlatformFeeds } from '../feeds.js'
 
 const hosts = ['laget.se', 'www.laget.se']
-const domains = ['laget.se']
+const tenantDomains = ['laget.se']
 
 const teamFeeds = definePlatformFeeds([
   { key: 'laget:news', template: 'https://www.laget.se/{team}/Home/NewsRss' },
@@ -15,7 +15,7 @@ const clubFeeds = definePlatformFeeds(
 
 export const laget = {
   hosts,
-  domains,
+  tenantDomains,
   teamFeeds,
   clubFeeds,
   getFeedHint: teamFeeds.getFeedHint,

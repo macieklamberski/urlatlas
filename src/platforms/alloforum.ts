@@ -1,6 +1,6 @@
 import { definePlatformFeeds } from '../feeds.js'
 
-const domains = ['alloforum.com']
+const tenantDomains = ['alloforum.com']
 
 // The subcategory row comes first, since a subcategory feed also fits the category template.
 const feeds = definePlatformFeeds(
@@ -16,11 +16,11 @@ const feeds = definePlatformFeeds(
     },
     { key: 'alloforum:latest-topics', template: '{scheme}://{host}/derniers-sujets.xml' },
   ],
-  { domains },
+  { tenantDomains },
 )
 
 export const alloforum = {
-  domains,
+  tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
 }

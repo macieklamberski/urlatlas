@@ -6,9 +6,9 @@ export const digitsRegex = /^\d+$/
 // platform's own site everywhere.
 export const getTenantSubdomain = (
   url: string | URL,
-  domains: Array<string | RegExp>,
+  tenantDomains: Array<string | RegExp>,
 ): string | undefined => {
-  const subdomain = getSubdomain(url, domains)
+  const subdomain = getSubdomain(url, tenantDomains)
 
   if (!subdomain || subdomain.includes('.')) {
     return

@@ -1,6 +1,6 @@
 import { definePlatformFeeds } from '../feeds.js'
 
-const domains = ['atlassian.net']
+const tenantDomains = ['atlassian.net']
 
 // A Data Center install runs on its own host, under a root its page names.
 const feeds = definePlatformFeeds(
@@ -16,11 +16,11 @@ const feeds = definePlatformFeeds(
       format: 'rss',
     },
   ],
-  { domains },
+  { tenantDomains },
 )
 
 export const jira = {
-  domains,
+  tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
 }
