@@ -2009,4 +2009,40 @@ describe('definePlatformFeeds', () => {
       })
     })
   })
+
+  describe('with a build-only row', () => {
+    const buildOnlyFeeds = definePlatformFeeds(
+      [
+        { key: 'example:news', template: 'https://www.example.com/{team}/news.rss' },
+        { key: 'example:news', template: '{scheme}://{host}/news.rss', isBuildOnly: true },
+      ],
+      { hosts: ['example.com', 'www.example.com'] },
+    )
+
+    describe('getFeedUrl', () => {
+      it('should write the build-only row when the values fill no other row', () => {
+        const value = 'https://example.org/about'
+        const expected = 'https://example.org/news.rss'
+        const pageFeeds = buildOnlyFeeds.forUrl(value)
+
+        expect(pageFeeds?.getFeedUrl('example:news')).toBe(expected)
+      })
+    })
+
+    describe('getFeedHint', () => {
+      it('should return the key of a feed of the claimed row', () => {
+        const value = 'https://www.example.com/tigers/news.rss'
+        const expected = 'example:news'
+        const hint = buildOnlyFeeds.getFeedHint(value)
+
+        expect(hint?.key).toBe(expected)
+      })
+
+      it('should return undefined for a feed of the build-only row', () => {
+        const value = 'https://www.example.com/news.rss'
+
+        expect(buildOnlyFeeds.getFeedHint(value)).toBeUndefined()
+      })
+    })
+  })
 })

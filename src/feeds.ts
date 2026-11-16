@@ -27,6 +27,9 @@ export type PlatformFeedTemplate<Key extends string = string> = {
   // canonical row is the nearest row above it with the same key and format and no `isAlias`, and
   // the table throws when there is none.
   isAlias?: boolean
+  // A row `getFeedUrl` builds and `getFeedHint` never reads, such as a feed on a site's own
+  // domain, where nothing in the URL names the platform.
+  isBuildOnly?: boolean
   // How the row's query values are written: `minimal`, the default, escapes only what would change
   // the URL's structure, and `form` encodes as `URLSearchParams` does, `:` as `%3A` and a space as
   // `+`.
@@ -75,6 +78,7 @@ type CompiledTemplate = {
   key: string
   format?: FeedFormat
   isAlias?: boolean
+  isBuildOnly?: boolean
   queryCount: number
   // The host and path a URL the template claims matches, as given and with an optional `www`.
   asGivenRegex: RegExp
@@ -225,7 +229,7 @@ const toRegexSource = (
 
 // A template as two functions: whether a URL is this feed, and the feed URL for a page's values.
 const compileTemplate = (
-  { key, format, template, isAlias, queryEncoding }: PlatformFeedTemplate,
+  { key, format, template, isAlias, isBuildOnly, queryEncoding }: PlatformFeedTemplate,
   options: PlatformFeedTableOptions,
 ): CompiledTemplate => {
   const isRootTemplate = template.startsWith(rootPlaceholder)
@@ -413,6 +417,7 @@ const compileTemplate = (
     key,
     format,
     isAlias,
+    isBuildOnly,
     queryCount: query.length,
     asGivenRegex,
     optionalWwwRegex,
@@ -446,10 +451,11 @@ export const definePlatformFeeds = <const Key extends string>(
   const compiled = templates.map((template) => compileTemplate(template, options))
   // A template with more query parameters is the more specific one, so it is read first. At the
   // same count the earlier row wins, so a `{name*}` row goes after the rows its paths overlap.
-  const bySpecificity = [...compiled].sort((a, b) => b.queryCount - a.queryCount)
+  const claimed = compiled.filter((candidate) => !candidate.isBuildOnly)
+  const bySpecificity = [...claimed].sort((a, b) => b.queryCount - a.queryCount)
   // A URL whose host and path no template takes is none of the feeds, whatever its query.
-  const asGivenRegex = joinRegexes(compiled.map((candidate) => candidate.asGivenRegex))
-  const optionalWwwRegex = joinRegexes(compiled.map((candidate) => candidate.optionalWwwRegex))
+  const asGivenRegex = joinRegexes(claimed.map((candidate) => candidate.asGivenRegex))
+  const optionalWwwRegex = joinRegexes(claimed.map((candidate) => candidate.optionalWwwRegex))
 
   const getCandidates = (key: string, format: FeedFormat | undefined): Array<CompiledTemplate> => {
     const candidates = compiled.filter((candidate) => {
