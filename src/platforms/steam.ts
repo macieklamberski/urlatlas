@@ -1,10 +1,9 @@
 import { getPathSegments, isAnyOf } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
+import type { Platform } from '../types.js'
 import { digitsRegex } from '../utils.js'
 
-const storeHosts = ['store.steampowered.com']
-const communityHosts = ['steamcommunity.com']
-const hosts = [...storeHosts, ...communityHosts]
+const hosts = ['store.steampowered.com', 'steamcommunity.com']
 
 // The app page links /feeds/news/app/{id}/. The news hub path and a trailing name serve the same
 // feed, for an app, a group and a collection alike. The community /games/{id}/rss carries the
@@ -74,9 +73,7 @@ const getFeedHint: PlatformFeedTable['getFeedHint'] = (url) => {
 }
 
 export const steam = {
-  storeHosts,
-  communityHosts,
   hosts,
   feeds,
   getFeedHint,
-}
+} satisfies Platform

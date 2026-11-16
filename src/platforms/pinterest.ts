@@ -1,5 +1,6 @@
 import { isHostOf, isRegion, parseUrl } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
+import type { Platform } from '../types.js'
 import { getTenantSubdomain } from '../utils.js'
 
 const hosts = ['pinterest.com', 'www.pinterest.com']
@@ -36,6 +37,5 @@ export const pinterest = {
   hosts,
   tenantDomains,
   feeds,
-  isPinterestHost,
   getFeedHint,
-}
+} satisfies Platform
