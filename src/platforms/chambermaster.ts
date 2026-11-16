@@ -1,5 +1,5 @@
-import { definePlatformFeeds } from '../feeds.js'
 import type { Platform } from '../types.js'
+import { definePlatformFeeds } from '../utils/feeds.js'
 
 // A chamber's feeds on its chambermaster.com or memberzone.com subdomain redirect to the sign-in
 // page over http and https alike, so the table only claims them there.

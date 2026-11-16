@@ -1,5 +1,5 @@
-import { definePlatformFeeds } from '../feeds.js'
 import type { Platform } from '../types.js'
+import { definePlatformFeeds } from '../utils/feeds.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. The Pages feed of new and updated pages is site-wide, for the home page and content

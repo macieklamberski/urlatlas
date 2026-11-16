@@ -1,5 +1,5 @@
-import { definePlatformFeeds } from '../feeds.js'
 import type { Platform } from '../types.js'
+import { definePlatformFeeds } from '../utils/feeds.js'
 
 // stpg.dev is OpenStatus's short domain, and serves every status page under the same slug.
 const tenantDomains = ['openstatus.dev', 'stpg.dev']

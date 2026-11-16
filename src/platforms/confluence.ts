@@ -1,5 +1,5 @@
-import { definePlatformFeeds } from '../feeds.js'
 import type { Platform } from '../types.js'
+import { definePlatformFeeds } from '../utils/feeds.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built and never
 // claimed. The dashboard links its feed with an empty `spaces`, which answers no items, and

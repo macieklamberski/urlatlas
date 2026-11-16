@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { definePlatformFeeds } from './feeds.js'
-import type { FeedEntry, FeedHint } from './types.js'
 
 const feeds = definePlatformFeeds(
   [

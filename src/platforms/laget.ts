@@ -1,5 +1,5 @@
-import { definePlatformFeeds } from '../feeds.js'
 import type { Platform } from '../types.js'
+import { definePlatformFeeds } from '../utils/feeds.js'
 
 const hosts = ['laget.se', 'www.laget.se']
 const tenantDomains = ['laget.se']

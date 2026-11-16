@@ -1,10 +1,4 @@
-export type {
-  PlatformFeedParams,
-  PlatformFeedTable,
-  PlatformFeedTableOptions,
-  PlatformFeedTemplate,
-} from './feeds.js'
-export { definePlatformFeeds } from './feeds.js'
+export { defaultPlatforms } from './defaults.js'
 export { alloforum } from './platforms/alloforum.js'
 export { bitchute } from './platforms/bitchute.js'
 export { bubblelife } from './platforms/bubblelife.js'
@@ -36,4 +30,14 @@ export { steam } from './platforms/steam.js'
 export { velog } from './platforms/velog.js'
 export { wikidot } from './platforms/wikidot.js'
 export { ximalaya } from './platforms/ximalaya.js'
-export type { FeedEntry, FeedFormat, FeedHint } from './types.js'
+export type {
+  FeedEntry,
+  FeedFormat,
+  FeedHint,
+  Platform,
+  PlatformFeedParams,
+  PlatformFeedTable,
+  PlatformFeedTableOptions,
+  PlatformFeedTemplate,
+} from './types.js'
+export { definePlatformFeeds } from './utils/feeds.js'

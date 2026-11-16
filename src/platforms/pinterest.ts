@@ -1,7 +1,7 @@
 import { isHostOf, isRegion, parseUrl } from 'trousse'
-import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
-import type { Platform } from '../types.js'
-import { getTenantSubdomain } from '../utils.js'
+import type { Platform, PlatformFeedTable } from '../types.js'
+import { definePlatformFeeds } from '../utils/feeds.js'
+import { getTenantSubdomain } from '../utils/urls.js'
 
 const hosts = ['pinterest.com', 'www.pinterest.com']
 const tenantDomains = ['pinterest.com']
