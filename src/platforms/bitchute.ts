@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const hosts = ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com']
 
@@ -19,4 +20,4 @@ export const bitchute = {
   hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

@@ -1,5 +1,6 @@
 import { getPathSegments } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const hosts = ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com']
 
@@ -48,4 +49,4 @@ export const soundcloud = {
   hosts,
   feeds,
   getFeedHint,
-}
+} satisfies Platform

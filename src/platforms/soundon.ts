@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const hosts = ['player.soundon.fm']
 
@@ -10,4 +11,4 @@ export const soundon = {
   hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

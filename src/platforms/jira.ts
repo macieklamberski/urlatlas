@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const tenantDomains = ['atlassian.net']
 
@@ -23,4 +24,4 @@ export const jira = {
   tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 // A site is known only by its marker, so its feed is built here but not claimed.
 const feeds = definePlatformFeeds([
@@ -7,4 +8,4 @@ const feeds = definePlatformFeeds([
 
 export const skycms = {
   feeds,
-}
+} satisfies Platform

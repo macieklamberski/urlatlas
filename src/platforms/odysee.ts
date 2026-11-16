@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const hosts = ['odysee.com', 'www.odysee.com']
 
@@ -12,4 +13,4 @@ export const odysee = {
   hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

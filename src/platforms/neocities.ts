@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const tenantDomains = ['neocities.org']
 const hosts = ['neocities.org', 'www.neocities.org']
@@ -12,4 +13,4 @@ export const neocities = {
   hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

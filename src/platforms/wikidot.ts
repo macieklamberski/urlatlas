@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const tenantDomains = ['wikidot.com']
 
@@ -33,4 +34,4 @@ export const wikidot = {
   tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

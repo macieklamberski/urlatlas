@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 // A chamber's feeds on its chambermaster.com or memberzone.com subdomain redirect to the sign-in
 // page over http and https alike, so the table only claims them there.
@@ -40,7 +41,6 @@ const feeds = definePlatformFeeds(
 
 export const chambermaster = {
   tenantDomains,
-  previewDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

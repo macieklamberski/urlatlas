@@ -1,5 +1,6 @@
 import { getQueryParam, parseUrl } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const tenantDomains = ['bubblelife.com']
 
@@ -33,4 +34,4 @@ export const bubblelife = {
   tenantDomains,
   feeds,
   getFeedHint,
-}
+} satisfies Platform

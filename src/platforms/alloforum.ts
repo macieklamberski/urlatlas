@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const tenantDomains = ['alloforum.com']
 
@@ -23,4 +24,4 @@ export const alloforum = {
   tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

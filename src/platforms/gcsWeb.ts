@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const tenantDomains = ['gcs-web.com']
 
@@ -32,4 +33,4 @@ export const gcsWeb = {
   tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

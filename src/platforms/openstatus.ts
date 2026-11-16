@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 // stpg.dev is OpenStatus's short domain, and serves every status page under the same slug.
 const tenantDomains = ['openstatus.dev', 'stpg.dev']
@@ -17,4 +18,4 @@ export const openstatus = {
   tenantDomains,
   feeds,
   getFeedHint: feeds.getFeedHint,
-}
+} satisfies Platform

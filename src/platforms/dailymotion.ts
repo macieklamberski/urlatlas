@@ -1,5 +1,6 @@
 import { isLocale, parseUrl } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const hosts = ['dailymotion.com', 'www.dailymotion.com']
 
@@ -46,4 +47,4 @@ export const dailymotion = {
   hosts,
   feeds,
   getFeedHint,
-}
+} satisfies Platform

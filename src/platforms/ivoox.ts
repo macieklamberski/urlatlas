@@ -1,5 +1,6 @@
 import { getPathSegments, isLocale } from 'trousse'
 import { definePlatformFeeds, type PlatformFeedTable } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 const hosts = ['ivoox.com', 'www.ivoox.com']
 
@@ -44,4 +45,4 @@ export const ivoox = {
   hosts,
   feeds,
   getFeedHint,
-}
+} satisfies Platform

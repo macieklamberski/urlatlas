@@ -1,4 +1,5 @@
 import { definePlatformFeeds } from '../feeds.js'
+import type { Platform } from '../types.js'
 
 // NetCrew CMS runs on each site's own domain and is known only by its page marker, so the table
 // only builds. The list id names the format, `10` for RSS 1.0 and `20` for RSS 2.0, and an install
@@ -10,4 +11,4 @@ const feeds = definePlatformFeeds([
 
 export const netcrew = {
   feeds,
-}
+} satisfies Platform
