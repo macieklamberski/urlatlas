@@ -8,8 +8,8 @@ const tenantDomains = ['openstatus.dev', 'stpg.dev']
 // a tenant of OpenStatus's own domains, since a custom domain does not name the platform.
 const feeds = definePlatformFeeds(
   [
-    { key: 'openstatus:updates', template: '{root}/feed/rss', format: 'rss' },
-    { key: 'openstatus:updates', template: '{root}/feed/atom', format: 'atom' },
+    { key: 'openstatus:updates', main: '{root}/feed/rss', format: 'rss' },
+    { key: 'openstatus:updates', main: '{root}/feed/atom', format: 'atom' },
   ],
   { tenantDomains },
 )

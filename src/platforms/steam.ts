@@ -9,52 +9,37 @@ const hosts = ['store.steampowered.com', 'steamcommunity.com']
 // feed, for an app, a group and a collection alike. The community /games/{id}/rss carries the
 // same announcements under its own guids.
 const feeds = definePlatformFeeds([
-  { key: 'steam:news', template: 'https://store.steampowered.com/feeds/news/app/{appId}/' },
   {
     key: 'steam:news',
-    template: 'https://store.steampowered.com/feeds/news/app/{appId}/{appName}',
-    isAlias: true,
+    main: 'https://store.steampowered.com/feeds/news/app/{appId}/',
+    aliases: [
+      'https://store.steampowered.com/feeds/news/app/{appId}/{appName}',
+      'https://store.steampowered.com/feeds/newshub/app/{appId}',
+    ],
   },
-  {
-    key: 'steam:news',
-    template: 'https://store.steampowered.com/feeds/newshub/app/{appId}',
-    isAlias: true,
-  },
-  { key: 'steam:community-news', template: 'https://steamcommunity.com/games/{appId}/rss' },
-  { key: 'steam:group', template: 'https://steamcommunity.com/groups/{group}/rss' },
+  { key: 'steam:community-news', main: 'https://steamcommunity.com/games/{appId}/rss' },
+  { key: 'steam:group', main: 'https://steamcommunity.com/groups/{group}/rss' },
   {
     key: 'steam:group-news',
-    template: 'https://store.steampowered.com/feeds/news/group/{clanId}',
-  },
-  {
-    key: 'steam:group-news',
-    template: 'https://store.steampowered.com/feeds/news/group/{clanId}/{name}',
-    isAlias: true,
-  },
-  {
-    key: 'steam:group-news',
-    template: 'https://store.steampowered.com/feeds/newshub/group/{clanId}',
-    isAlias: true,
+    main: 'https://store.steampowered.com/feeds/news/group/{clanId}',
+    aliases: [
+      'https://store.steampowered.com/feeds/news/group/{clanId}/{name}',
+      'https://store.steampowered.com/feeds/newshub/group/{clanId}',
+    ],
   },
   {
     key: 'steam:news-collection',
-    template: 'https://store.steampowered.com/feeds/news/collection/{collection}',
+    main: 'https://store.steampowered.com/feeds/news/collection/{collection}',
+    aliases: [
+      'https://store.steampowered.com/feeds/news/collection/{collection}/{name}',
+      'https://store.steampowered.com/feeds/newshub/collection/{collection}',
+    ],
   },
-  {
-    key: 'steam:news-collection',
-    template: 'https://store.steampowered.com/feeds/news/collection/{collection}/{name}',
-    isAlias: true,
-  },
-  {
-    key: 'steam:news-collection',
-    template: 'https://store.steampowered.com/feeds/newshub/collection/{collection}',
-    isAlias: true,
-  },
-  { key: 'steam:daily-deals', template: 'https://store.steampowered.com/feeds/daily_deals.xml' },
-  { key: 'steam:new-releases', template: 'https://store.steampowered.com/feeds/newreleases.xml' },
+  { key: 'steam:daily-deals', main: 'https://store.steampowered.com/feeds/daily_deals.xml' },
+  { key: 'steam:new-releases', main: 'https://store.steampowered.com/feeds/newreleases.xml' },
   {
     key: 'steam:weekly-top-sellers',
-    template: 'https://store.steampowered.com/feeds/weeklytopsellers.xml',
+    main: 'https://store.steampowered.com/feeds/weeklytopsellers.xml',
   },
 ])
 

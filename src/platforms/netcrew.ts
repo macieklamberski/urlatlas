@@ -5,8 +5,7 @@ import { definePlatformFeeds } from '../utils/feeds.js'
 // only builds. The list id names the format, `10` for RSS 1.0 and `20` for RSS 2.0, and an install
 // serves one of the two, so both are spellings of one feed.
 const feeds = definePlatformFeeds([
-  { key: 'netcrew:updates', template: '{root}/rss/10/list1.xml' },
-  { key: 'netcrew:updates', template: '{root}/rss/20/list1.xml', isAlias: true },
+  { key: 'netcrew:updates', main: '{root}/rss/10/list1.xml', aliases: ['{root}/rss/20/list1.xml'] },
 ])
 
 export const netcrew = {

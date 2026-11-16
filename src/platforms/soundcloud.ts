@@ -9,28 +9,20 @@ const feedSegmentRegex = /^soundcloud:(?:users|sets|playlists):\d+$/i
 const feeds = definePlatformFeeds([
   {
     key: 'soundcloud:tracks',
-    template: 'https://feeds.soundcloud.com/users/soundcloud:users:{userId}/sounds.rss',
-  },
-  // The user path without sounds.rss serves the same feed.
-  {
-    key: 'soundcloud:tracks',
-    template: 'https://feeds.soundcloud.com/users/soundcloud:users:{userId}',
-    isAlias: true,
+    main: 'https://feeds.soundcloud.com/users/soundcloud:users:{userId}/sounds.rss',
+    aliases: [
+      // The user path without sounds.rss serves the same feed.
+      'https://feeds.soundcloud.com/users/soundcloud:users:{userId}',
+    ],
   },
   {
     key: 'soundcloud:playlist',
-    template: 'https://feeds.soundcloud.com/playlists/soundcloud:sets:{playlistId}/sounds.rss',
-  },
-  // The playlist path without sounds.rss, and with playlists in place of sets, serve the same feed.
-  {
-    key: 'soundcloud:playlist',
-    template: 'https://feeds.soundcloud.com/playlists/soundcloud:sets:{playlistId}',
-    isAlias: true,
-  },
-  {
-    key: 'soundcloud:playlist',
-    template: 'https://feeds.soundcloud.com/playlists/soundcloud:playlists:{playlistId}/sounds.rss',
-    isAlias: true,
+    main: 'https://feeds.soundcloud.com/playlists/soundcloud:sets:{playlistId}/sounds.rss',
+    aliases: [
+      // The same feed without sounds.rss, and with playlists in place of sets.
+      'https://feeds.soundcloud.com/playlists/soundcloud:sets:{playlistId}',
+      'https://feeds.soundcloud.com/playlists/soundcloud:playlists:{playlistId}/sounds.rss',
+    ],
   },
 ])
 

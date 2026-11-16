@@ -7,8 +7,8 @@ const tenantDomains = ['laget.se']
 // A club on its own domain is known only by its markers, so its feed is built but not claimed.
 const feeds = definePlatformFeeds(
   [
-    { key: 'laget:news', template: 'https://www.laget.se/{team}/Home/NewsRss' },
-    { key: 'laget:news', template: '{scheme}://{host}/Home/NewsRss', isBuildOnly: true },
+    { key: 'laget:news', main: 'https://www.laget.se/{team}/Home/NewsRss' },
+    { key: 'laget:news', main: '{scheme}://{host}/Home/NewsRss', isBuildOnly: true },
   ],
   { hosts },
 )

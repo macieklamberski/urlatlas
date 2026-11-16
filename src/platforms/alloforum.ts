@@ -8,14 +8,13 @@ const feeds = definePlatformFeeds(
   [
     {
       key: 'alloforum:subcategory',
-      template:
-        '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}-{subcategorySlug}-s{subcategoryId}.xml',
+      main: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}-{subcategorySlug}-s{subcategoryId}.xml',
     },
     {
       key: 'alloforum:category',
-      template: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}.xml',
+      main: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}.xml',
     },
-    { key: 'alloforum:latest-topics', template: '{scheme}://{host}/derniers-sujets.xml' },
+    { key: 'alloforum:latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
   ],
   { tenantDomains },
 )

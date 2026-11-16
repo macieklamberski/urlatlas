@@ -8,23 +8,20 @@ const tenantDomains = ['gcs-web.com']
 // `items` count stays under the feed it sizes, with its rows last, so a filter decides the key.
 const feeds = definePlatformFeeds(
   [
-    { key: 'gcs-web:news-releases', template: '{scheme}://{host}/rss/news-releases.xml' },
+    { key: 'gcs-web:news-releases', main: '{scheme}://{host}/rss/news-releases.xml' },
     {
       key: 'gcs-web:news-releases-category',
-      template: '{scheme}://{host}/rss/news-releases.xml?category={category}',
+      main: '{scheme}://{host}/rss/news-releases.xml?category={category}',
     },
-    { key: 'gcs-web:sec-filings', template: '{scheme}://{host}/rss/sec-filings.xml' },
+    { key: 'gcs-web:sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml' },
     {
       key: 'gcs-web:sec-filings-group',
-      template: '{scheme}://{host}/rss/sec-filings.xml?sub_group={group}',
+      main: '{scheme}://{host}/rss/sec-filings.xml?sub_group={group}',
     },
-    { key: 'gcs-web:events', template: '{scheme}://{host}/rss/events.xml' },
-    {
-      key: 'gcs-web:news-releases',
-      template: '{scheme}://{host}/rss/news-releases.xml?items={items}',
-    },
-    { key: 'gcs-web:sec-filings', template: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
-    { key: 'gcs-web:events', template: '{scheme}://{host}/rss/events.xml?items={items}' },
+    { key: 'gcs-web:events', main: '{scheme}://{host}/rss/events.xml' },
+    { key: 'gcs-web:news-releases', main: '{scheme}://{host}/rss/news-releases.xml?items={items}' },
+    { key: 'gcs-web:sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
+    { key: 'gcs-web:events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
   ],
   { tenantDomains },
 )

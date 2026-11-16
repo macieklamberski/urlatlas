@@ -7,33 +7,27 @@ const hosts = ['github.com', 'www.github.com']
 // built. Its tokenless spelling goes before the activity row, which would read it as the owner
 // `{owner}.private`.
 const feeds = definePlatformFeeds([
-  {
-    key: 'github:private-activity',
-    template: 'https://github.com/{owner}.private.atom?token={token}',
-  },
-  { key: 'github:private-activity', template: 'https://github.com/{owner}.private.atom' },
-  { key: 'github:activity', template: 'https://github.com/{owner}.atom' },
-  { key: 'github:releases', template: 'https://github.com/{owner}/{repo}/releases.atom' },
-  { key: 'github:commits', template: 'https://github.com/{owner}/{repo}/commits.atom' },
-  { key: 'github:tags', template: 'https://github.com/{owner}/{repo}/tags.atom' },
-  { key: 'github:wiki', template: 'https://github.com/{owner}/{repo}/wiki.atom' },
-  { key: 'github:discussions', template: 'https://github.com/{owner}/{repo}/discussions.atom' },
-  { key: 'github:discussions', template: 'https://github.com/orgs/{org}/discussions.atom' },
+  { key: 'github:private-activity', main: 'https://github.com/{owner}.private.atom?token={token}' },
+  { key: 'github:private-activity', main: 'https://github.com/{owner}.private.atom' },
+  { key: 'github:activity', main: 'https://github.com/{owner}.atom' },
+  { key: 'github:releases', main: 'https://github.com/{owner}/{repo}/releases.atom' },
+  { key: 'github:commits', main: 'https://github.com/{owner}/{repo}/commits.atom' },
+  { key: 'github:tags', main: 'https://github.com/{owner}/{repo}/tags.atom' },
+  { key: 'github:wiki', main: 'https://github.com/{owner}/{repo}/wiki.atom' },
+  { key: 'github:discussions', main: 'https://github.com/{owner}/{repo}/discussions.atom' },
+  { key: 'github:discussions', main: 'https://github.com/orgs/{org}/discussions.atom' },
   {
     key: 'github:discussion-category',
-    template: 'https://github.com/{owner}/{repo}/discussions/categories/{category}.atom',
+    main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}.atom',
   },
   {
     key: 'github:discussion-category',
-    template: 'https://github.com/orgs/{org}/discussions/categories/{category}.atom',
+    main: 'https://github.com/orgs/{org}/discussions/categories/{category}.atom',
   },
-  {
-    key: 'github:branch-commits',
-    template: 'https://github.com/{owner}/{repo}/commits/{branch}.atom',
-  },
+  { key: 'github:branch-commits', main: 'https://github.com/{owner}/{repo}/commits/{branch}.atom' },
   {
     key: 'github:file-history',
-    template: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}.atom',
+    main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}.atom',
   },
 ])
 
