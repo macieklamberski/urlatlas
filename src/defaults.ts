@@ -3,7 +3,6 @@ import { bitchute } from './platforms/bitchute.js'
 import { bubblelife } from './platforms/bubblelife.js'
 import { chambermaster } from './platforms/chambermaster.js'
 import { civicplus } from './platforms/civicplus.js'
-import { confluence } from './platforms/confluence.js'
 import { cratesIo } from './platforms/cratesIo.js'
 import { csdn } from './platforms/csdn.js'
 import { dailymotion } from './platforms/dailymotion.js'
@@ -37,7 +36,6 @@ export const defaultPlatforms: Array<Platform> = [
   bubblelife,
   chambermaster,
   civicplus,
-  confluence,
   cratesIo,
   csdn,
   dailymotion,
