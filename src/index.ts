@@ -35,6 +35,7 @@ export type {
   FeedHint,
   Platform,
   PlatformFeed,
+  PlatformFeedCheck,
   PlatformFeedParams,
   PlatformFeedTable,
   PlatformFeedTableOptions,
