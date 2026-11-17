@@ -19,5 +19,4 @@ const feeds = defineFeedUrls('csdn', [
 export const csdn = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

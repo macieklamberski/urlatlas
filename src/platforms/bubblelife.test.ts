@@ -11,13 +11,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('bubblelife', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(bubblelife.getFeedHint(value)).toEqual(expected)
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for an id with another suffix', () => {
       const value = 'https://example.bubblelife.com/rss?c=12345,friends'
 
-      expect(bubblelife.getFeedHint(value)).toBeUndefined()
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 })

@@ -9,7 +9,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('csdn', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(csdn.getFeedHint(value)).toEqual(expected)
+      expect(csdn.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

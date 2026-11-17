@@ -29,7 +29,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('pinboard', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(pinboard.getFeedHint(value)).toEqual(expected)
+      expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

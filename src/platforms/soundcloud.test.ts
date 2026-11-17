@@ -16,13 +16,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('soundcloud', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(soundcloud.getFeedHint(value)).toEqual(expected)
+      expect(soundcloud.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a user feed with a word in place of the id', () => {
       const value = 'https://feeds.soundcloud.com/users/soundcloud:users:alice/sounds.rss'
 
-      expect(soundcloud.getFeedHint(value)).toBeUndefined()
+      expect(soundcloud.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 })

@@ -19,13 +19,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('steam', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(steam.getFeedHint(value)).toEqual(expected)
+      expect(steam.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a word in place of the app id', () => {
       const value = 'https://store.steampowered.com/feeds/news/app/example/'
 
-      expect(steam.getFeedHint(value)).toBeUndefined()
+      expect(steam.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 })

@@ -40,5 +40,4 @@ const feeds = defineFeedUrls(
 export const pinterest = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

@@ -10,5 +10,4 @@ const feeds = defineFeedUrls('ximalaya', [
 export const ximalaya = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

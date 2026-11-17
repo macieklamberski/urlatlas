@@ -37,5 +37,4 @@ const feeds = defineFeedUrls(
 export const chambermaster = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

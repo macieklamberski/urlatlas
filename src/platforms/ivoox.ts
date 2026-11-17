@@ -30,5 +30,4 @@ const feeds = defineFeedUrls(
 export const ivoox = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

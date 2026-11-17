@@ -12,5 +12,4 @@ const feeds = defineFeedUrls('crates-io', [
 export const cratesIo = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

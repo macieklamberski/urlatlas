@@ -10,5 +10,4 @@ const feeds = defineFeedUrls('neocities', [
 export const neocities = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

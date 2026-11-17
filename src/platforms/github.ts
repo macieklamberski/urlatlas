@@ -34,5 +34,4 @@ const feeds = defineFeedUrls('github', [
 export const github = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

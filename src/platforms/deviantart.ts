@@ -45,5 +45,4 @@ const feeds = defineFeedUrls('deviantart', [
 export const deviantart = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

@@ -10,7 +10,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('velog', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(velog.getFeedHint(value)).toEqual(expected)
+      expect(velog.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

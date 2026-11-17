@@ -12,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('soundon', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(soundon.getFeedHint(value)).toEqual(expected)
+      expect(soundon.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

@@ -24,7 +24,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('chambermaster', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(chambermaster.getFeedHint(value)).toEqual(expected)
+      expect(chambermaster.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

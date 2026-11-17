@@ -11,7 +11,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('gcsWeb', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(gcsWeb.getFeedHint(value)).toEqual(expected)
+      expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })
