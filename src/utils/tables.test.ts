@@ -52,7 +52,26 @@ const spellings = defineUrls([
     main: 'https://feeds.example.com/tags.rss?tag={tag}',
     aliases: ['https://example.com/tags.rss?tag={tag}', 'https://example.com/tag/{tag}/rss.xml'],
   },
-  { key: 'legacy', main: 'http://legacy.example.com/feed.xml' },
+  {
+    key: 'legacy',
+    main: 'http://legacy.example.com/feed.xml',
+    aliases: ['https://new.example.com/feed'],
+  },
+  {
+    key: 'topic',
+    main: 'https://feeds.example.com/topic/{topic}',
+    aliases: ['https://example.com/topics.rss?topic={topic}'],
+  },
+  {
+    key: 'user',
+    main: 'https://feeds.example.com/user.xml?q=by:{username} sort:time',
+    aliases: ['https://example.com/user.xml?q=by:{username}', 'https://example.com/old?alt=rss'],
+  },
+  {
+    key: 'issue',
+    main: 'https://feeds.example.com/issue/{issue}.xml',
+    aliases: ['https://example.com/si/{issue}/{issue}.xml', 'https://example.com/list.php?xml'],
+  },
 ])
 
 const wwwTenants = defineUrls(
@@ -384,6 +403,101 @@ describe('defineUrls', () => {
       const value = 'https://www.example.org/rss.atom'
 
       expect(wwwTenants.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined when the URL gives a parameter of the main URL another value', () => {
+      const value = 'https://alice.example.org/rss.xml?alt=json'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a value a parser would read as a dot segment', () => {
+      const value = 'https://example.com/topics.rss?topic=..'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should move a value that holds a dot from the query to the path', () => {
+      const value = 'https://example.com/topics.rss?topic=a.b'
+      const expected = 'https://feeds.example.com/topic/a.b'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should encode the fixed text of a query value the main URL writes', () => {
+      const value = 'https://example.com/user.xml?q=by:alice'
+      const expected = 'https://feeds.example.com/user.xml?q=by:alice%20sort:time'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write a main URL with fixed query text under http as https', () => {
+      const value = 'http://feeds.example.com/user.xml?q=by:alice%20sort:time'
+      const expected = 'https://feeds.example.com/user.xml?q=by:alice%20sort:time'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a fixed query value in another case', () => {
+      const value = 'https://example.com/old?alt=RSS'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a flag parameter given a value', () => {
+      const value = 'https://example.com/list.php?xml='
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a name the alias holds twice under two values', () => {
+      const value = 'https://example.com/si/ABC-1/ABC-2.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an https alias of a main URL that writes http', () => {
+      const value = 'https://new.example.com/feed'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a main URL that writes http, under http', () => {
+      const value = 'http://legacy.example.com/feed.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a main URL on a port', () => {
+      const value = 'http://feeds.example.com:8080/alice/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a main URL whose host is a placeholder', () => {
+      const value = 'http://alice.example.org/feeds/posts/default'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a main URL with an empty query', () => {
+      const value = 'https://feeds.example.com/alice/rss20.xml?'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep an empty query on a main URL it writes as https', () => {
+      const value = 'http://feeds.example.com/alice/rss20.xml?'
+      const expected = 'https://feeds.example.com/alice/rss20.xml?'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias on the apex where www can be a tenant', () => {
+      const value = 'https://example.org/rss.atom'
+      const expected = 'https://example.org/rss'
+
+      expect(wwwTenants.getMainUrl(value)).toBe(expected)
     })
 
     it('should return undefined for an alias without a value the main URL needs', () => {
