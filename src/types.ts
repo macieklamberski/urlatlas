@@ -81,6 +81,7 @@ export type FeedUrlTable<Key extends string = string> = {
   getFeedEntry: (key: Key, params?: UrlParams, format?: FeedFormat) => FeedEntry | undefined
   getFeedSpellings: (key: Key, params?: UrlParams, format?: FeedFormat) => FeedEntry | undefined
   getFeedHint: (url: string) => FeedHint | undefined
+  getMainFeedUrl: (url: string) => string | undefined
   forUrl: (
     url: string,
   ) => Pick<FeedUrlTable<Key>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
