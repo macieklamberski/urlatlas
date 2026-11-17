@@ -438,9 +438,23 @@ describe('defineUrls', () => {
       expect(spellings.getMainUrl(value)).toBe(expected)
     })
 
-    it('should keep the query and the fragment of a main URL as given', () => {
-      const value = 'http://feeds.example.com/alice/rss20.xml?b=%5B2%5D&a=1#top'
-      const expected = 'https://feeds.example.com/alice/rss20.xml?b=%5B2%5D&a=1#top'
+    it('should keep the values and the fragment of a main URL as given', () => {
+      const value = 'http://feeds.example.com/alice/rss20.xml?a=1&b=%5B2%5D#top'
+      const expected = 'https://feeds.example.com/alice/rss20.xml?a=1&b=%5B2%5D#top'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should sort the query of a main URL by name', () => {
+      const value = 'https://feeds.example.com/alice/rss20.xml?b=%5B2%5D&a=1#top'
+      const expected = 'https://feeds.example.com/alice/rss20.xml?a=1&b=%5B2%5D#top'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the order of parameters under one name', () => {
+      const value = 'https://feeds.example.com/alice/rss20.xml?tag=news&a=1&tag=art'
+      const expected = 'https://feeds.example.com/alice/rss20.xml?a=1&tag=news&tag=art'
 
       expect(spellings.getMainUrl(value)).toBe(expected)
     })
@@ -658,10 +672,17 @@ describe('defineUrls', () => {
       expect(paged.getMainUrl(value)).toBe(expected)
     })
 
-    it('should return undefined for a main URL whose parameters are all listed', () => {
-      const value = 'https://feeds.example.com/posts.xml?start-index=10&max-results=5'
+    it('should return undefined for a sorted main URL whose parameters are all listed', () => {
+      const value = 'https://feeds.example.com/posts.xml?max-results=5&start-index=10'
 
       expect(paged.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should sort the listed parameters of an alias by name', () => {
+      const value = 'https://example.com/posts.xml?start-index=10&max-results=5'
+      const expected = 'https://feeds.example.com/posts.xml?max-results=5&start-index=10'
+
+      expect(paged.getMainUrl(value)).toBe(expected)
     })
 
     it('should take the list of the row over the list of the table', () => {

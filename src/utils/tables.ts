@@ -804,11 +804,28 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
     // A parameter no template names stays, and with a list only when the list names it.
     const isKept = (pair: string): boolean => !keptParams || isNamed(pair, keptParams)
+    const getName = (pair: string): string => decodePercent(pair.split('=')[0])
+    // A main URL writes its query sorted by name, so one feed has one spelling whatever order the
+    // URL had. Pairs of one name keep their order.
+    const sortPairs = (unsortedPairs: Array<string>): Array<string> => {
+      return unsortedPairs.toSorted((left, right) => {
+        const leftName = getName(left)
+        const rightName = getName(right)
+
+        if (leftName === rightName) {
+          return 0
+        }
+
+        return leftName < rightName ? -1 : 1
+      })
+    }
 
     if (!found.template.isAlias) {
       const origin = found.url.port ? undefined : main.getHttpsOrigin(rawParams)
-      const stayingPairs = pairs.filter((pair) => isNamed(pair, main.ownNames) || isKept(pair))
-      const isQueryAsGiven = stayingPairs.length === pairs.length
+      const stayingPairs = sortPairs(
+        pairs.filter((pair) => isNamed(pair, main.ownNames) || isKept(pair)),
+      )
+      const isQueryAsGiven = stayingPairs.join('&') === pairs.join('&')
 
       if (!origin && isQueryAsGiven) {
         return
@@ -830,7 +847,12 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
     const ownNames = [...found.template.ownNames, ...main.ownNames]
     const keptQuery = pairs.filter((pair) => !isNamed(pair, ownNames) && isKept(pair)).join('&')
-    const mainUrl = main.getRawUrl(rawParams, keptQuery)
+    const unsortedMainUrl = main.getRawUrl(rawParams, keptQuery)
+    const queryStart = unsortedMainUrl?.indexOf('?') ?? -1
+    const mainUrl =
+      unsortedMainUrl && queryStart >= 0
+        ? `${unsortedMainUrl.slice(0, queryStart)}?${sortPairs(unsortedMainUrl.slice(queryStart + 1).split('&')).join('&')}`
+        : unsortedMainUrl
 
     // A port the main URL cannot keep, as one on a host it writes itself, leaves the URL as it is.
     if (!mainUrl || (found.url.port && parseUrl(mainUrl)?.port !== found.url.port)) {
