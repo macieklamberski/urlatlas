@@ -300,13 +300,10 @@ const compileTemplate = (
     wrapCaptureIn('path'),
   )
   // The path as the template writes it, for a URL read in its own spelling.
-  const rawPathSource = toRegexSource(
-    path,
-    '[^/]+',
-    multiSegmentCaptures,
-    false,
-    wrapCaptureIn('path'),
-  )
+  // A template with no path is a site, which a URL names with or without the slash of its root.
+  const rawPathSource = path
+    ? toRegexSource(path, '[^/]+', multiSegmentCaptures, false, wrapCaptureIn('path'))
+    : '/?'
   // A fixed host matches with or without `www` in front, a tenant label only with
   // `isWwwTenantPrefix`, so `www.alice.example.com` is otherwise no tenant's host.
   const toHostPathRegex = (isWwwOptional: boolean, isRaw = false): RegExp => {

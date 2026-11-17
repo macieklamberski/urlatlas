@@ -98,4 +98,7 @@ export type Platform = {
   feeds: Omit<FeedUrlTable<never>, 'read'> & {
     read: (url: string) => UrlMatch<string, FeedUrlRow> | undefined
   }
+  // The sites of the platform, each row an origin with no path, for the host and scheme facts
+  // that hold on every page and not only on a feed.
+  sites?: Pick<UrlTable<string, UrlRow>, 'getMainUrl'>
 }

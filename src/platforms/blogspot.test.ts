@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
-import { getMainFeedUrl } from '../utils/feeds.js'
+import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
 
 const claimedCases: Array<[string, FeedHint]> = [
@@ -62,6 +62,34 @@ describe('blogspot', () => {
       const value = 'https://example.blogspot.com/feeds/posts/default'
 
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+  })
+
+  describe('getMainSiteUrl', () => {
+    it('should drop www in front of a blog name on a page that is no feed', () => {
+      const value = 'https://www.example.blogspot.com'
+      const expected = 'https://example.blogspot.com/'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
+    })
+
+    it('should write a page on a country domain under http on blogspot.com over https', () => {
+      const value = 'http://example.blogspot.de/2020/01/post.html?m=1#comments'
+      const expected = 'https://example.blogspot.com/2020/01/post.html?m=1#comments'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
+    })
+
+    it('should return undefined for a page already on its main host', () => {
+      const value = 'https://example.blogspot.com/2020/01/post.html'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
+    })
+
+    it('should return undefined for a nested host', () => {
+      const value = 'https://help.example.blogspot.com/'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
     })
   })
 })

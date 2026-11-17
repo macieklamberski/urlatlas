@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
@@ -105,7 +106,14 @@ const feeds = defineFeedUrls(
   { hosts, isWwwTenantPrefix: true },
 )
 
+// What holds for a feed's host holds for every page of the blog.
+const sites = defineUrls(
+  [{ key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] }],
+  { hosts, isWwwTenantPrefix: true },
+)
+
 export const blogspot = {
   hosts,
   feeds,
+  sites,
 } satisfies Platform
