@@ -12,10 +12,10 @@ const feedIdRegex = /^\d+(?:,nofriends)?$/i
 // whose `{id}` would read its suffixed id.
 const feeds = definePlatformFeeds(
   [
-    { key: 'bubblelife:topic', template: '{scheme}://{host}/rss?c={id}&t={topic}' },
-    { key: 'bubblelife:news-alerts', template: '{scheme}://{host}/rss?c={id},nofriends' },
-    { key: 'bubblelife:library', template: '{scheme}://{host}/rss?c={id}' },
-    { key: 'bubblelife:posts', template: '{scheme}://{host}/rss?c={id}' },
+    { key: 'bubblelife:topic', main: '{scheme}://{host}/rss?c={id}&t={topic}' },
+    { key: 'bubblelife:news-alerts', main: '{scheme}://{host}/rss?c={id},nofriends' },
+    { key: 'bubblelife:library', main: '{scheme}://{host}/rss?c={id}' },
+    { key: 'bubblelife:posts', main: '{scheme}://{host}/rss?c={id}' },
   ],
   { tenantDomains },
 )

@@ -4,9 +4,14 @@ import { definePlatformFeeds } from '../utils/feeds.js'
 const hosts = ['odysee.com', 'www.odysee.com']
 
 const feeds = definePlatformFeeds([
-  { key: 'odysee:videos', template: 'https://odysee.com/$/rss/@{name}:{claimId}' },
-  // The same feed with the claim ID as its own path segment.
-  { key: 'odysee:videos', template: 'https://odysee.com/$/rss/@{name}/{claimId}', isAlias: true },
+  {
+    key: 'odysee:videos',
+    main: 'https://odysee.com/$/rss/@{name}:{claimId}',
+    aliases: [
+      // The same feed with the claim ID as its own path segment.
+      'https://odysee.com/$/rss/@{name}/{claimId}',
+    ],
+  },
 ])
 
 export const odysee = {

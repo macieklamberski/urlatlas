@@ -11,54 +11,34 @@ const feeds = definePlatformFeeds([
   // `gallery:{username}` row below takes a folder path too.
   {
     key: 'deviantart:gallery',
-    template:
-      'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:{username}/{folderId}',
-  },
-  {
-    key: 'deviantart:gallery',
-    template: 'https://backend.deviantart.com/rss.xml?q=gallery:{username}/{folderId}',
-    isAlias: true,
+    main: 'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:{username}/{folderId}',
+    aliases: ['https://backend.deviantart.com/rss.xml?q=gallery:{username}/{folderId}'],
   },
   {
     key: 'deviantart:deviations',
-    template:
-      'https://backend.deviantart.com/rss.xml?type=deviation&q=by:{username} sort:time meta:all',
-  },
-  {
-    key: 'deviantart:deviations',
-    template: 'https://backend.deviantart.com/rss.xml?type=deviation&q=by:{username}',
-    isAlias: true,
-  },
-  {
-    key: 'deviantart:deviations',
-    template: 'https://backend.deviantart.com/rss.xml?type=gallery&q=by:{username}',
-    isAlias: true,
-  },
-  {
-    key: 'deviantart:deviations',
-    template: 'https://backend.deviantart.com/rss.xml?q=by:{username}',
-    isAlias: true,
-  },
-  {
-    key: 'deviantart:deviations',
-    template: 'https://backend.deviantart.com/rss.xml?q=gallery:{username}',
-    isAlias: true,
+    main: 'https://backend.deviantart.com/rss.xml?type=deviation&q=by:{username} sort:time meta:all',
+    aliases: [
+      'https://backend.deviantart.com/rss.xml?type=deviation&q=by:{username}',
+      'https://backend.deviantart.com/rss.xml?type=gallery&q=by:{username}',
+      'https://backend.deviantart.com/rss.xml?q=by:{username}',
+      'https://backend.deviantart.com/rss.xml?q=gallery:{username}',
+    ],
   },
   {
     key: 'deviantart:favorites',
-    template: 'https://backend.deviantart.com/rss.xml?type=deviation&q=favby:{username}',
+    main: 'https://backend.deviantart.com/rss.xml?type=deviation&q=favby:{username}',
   },
   {
     key: 'deviantart:tag',
-    template: 'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:{tag}',
+    main: 'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:{tag}',
   },
   {
     key: 'deviantart:journal',
-    template: 'https://backend.deviantart.com/rss.xml?type=journal&q=by:{username}',
+    main: 'https://backend.deviantart.com/rss.xml?type=journal&q=by:{username}',
   },
   {
     key: 'deviantart:daily-deviations',
-    template: 'https://backend.deviantart.com/rss.xml?q=special:dd',
+    main: 'https://backend.deviantart.com/rss.xml?q=special:dd',
   },
 ])
 

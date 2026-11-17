@@ -17,11 +17,17 @@ import locales from '../locales.json' with { type: 'json' }
 import type {
   FeedFormat,
   FeedHint,
+  PlatformFeed,
   PlatformFeedParams,
   PlatformFeedTable,
   PlatformFeedTableOptions,
-  PlatformFeedTemplate,
 } from '../types.js'
+
+// One URL of a feed: its main one or an alias.
+type FeedTemplate = Omit<PlatformFeed, 'main' | 'aliases'> & {
+  template: string
+  isAlias?: boolean
+}
 
 type CompiledTemplate = {
   key: string
@@ -178,7 +184,7 @@ const toRegexSource = (
 
 // A template as two functions: whether a URL is this feed, and the feed URL for a page's values.
 const compileTemplate = (
-  { key, format, template, isAlias, isBuildOnly, queryEncoding }: PlatformFeedTemplate,
+  { key, format, template, isAlias, isBuildOnly, queryEncoding }: FeedTemplate,
   options: PlatformFeedTableOptions,
 ): CompiledTemplate => {
   const isRootTemplate = template.startsWith(rootPlaceholder)
@@ -200,7 +206,7 @@ const compileTemplate = (
 
     return passedQueryRegex.exec(name)?.[1]
   }
-  // A passed query names no parameter of the row, so it is neither matched nor counted.
+  // A passed query names no parameter of the feed, so it is neither matched nor counted.
   const query = queryEntries.filter((entry) => getPassedQueryName(entry) === undefined)
   const ownNames = query.map(([name]) => name)
   const encodeQueryParameter = (name: string, value: string | true): string => {
@@ -211,7 +217,7 @@ const compileTemplate = (
     // biome-ignore lint/plugin/useComposeQuery: The form option asks for what URLSearchParams writes.
     return new URLSearchParams([[name, value]]).toString()
   }
-  // A passed query is written as given, without its `?` and the parameters the row sets itself.
+  // A passed query is written as given, without its `?` and the parameters the feed sets itself.
   const passQuery = (text: string): string => {
     const parts = text.replace(leadingQuestionMarkRegex, '').split('&')
 
@@ -247,7 +253,7 @@ const compileTemplate = (
   const names = [...template.matchAll(placeholderRegex)].map(([, name]) => name)
   // An empty value is no value: a host label or path segment left empty builds a broken URL, as
   // `/t//feed`, and a query value left empty a feed the page does not name, as `?videoChannelId=`.
-  // An empty passed query passes nothing, so the row writes its own parameters alone.
+  // An empty passed query passes nothing, so the feed writes its own parameters alone.
   const passedQueryNames = new Set(queryEntries.map(getPassedQueryName))
   const multiSegmentCaptures = Object.fromEntries(
     names.filter(isMultiSegment).map((name) => [name, multiSegmentCapture]),
@@ -300,7 +306,7 @@ const compileTemplate = (
 
     return queryRegexes.every(([name, regex]) => {
       const values = getQueryParamValues(url, name, { preserveEmptyValues: flags.has(name) })
-      // A name the row repeats, as `types=page&types=blogpost`, finds each value in any place.
+      // A name the feed repeats, as `types=page&types=blogpost`, finds each value in any place.
       const candidates = repeatedNames.includes(name) ? values : values.slice(0, 1)
 
       return candidates.some((value) => regex.test(value))
@@ -380,26 +386,18 @@ const compileTemplate = (
 // a page gave, `getFeedEntry` adds its hint, `getFeedSpellings` lists every spelling of the feed
 // under one hint, and `getFeedHint` reads a URL back to the feed's hint.
 export const definePlatformFeeds = <const Key extends string>(
-  templates: Array<PlatformFeedTemplate<Key>>,
+  feeds: Array<PlatformFeed<Key>>,
   options: PlatformFeedTableOptions = {},
 ): PlatformFeedTable<Key> => {
-  for (const [index, { key, format, isAlias }] of templates.entries()) {
-    if (!isAlias) {
-      continue
-    }
-
-    const hasCanonical = templates.slice(0, index).some((row) => {
-      return !row.isAlias && row.key === key && row.format === format
-    })
-
-    if (!hasCanonical) {
-      throw new Error(t(locales.errors.missingCanonicalFeedTemplate, { key }))
-    }
-  }
-
+  const templates = feeds.flatMap(({ main, aliases = [], ...feed }): Array<FeedTemplate> => {
+    return [
+      { ...feed, template: main },
+      ...aliases.map((alias) => ({ ...feed, template: alias, isAlias: true })),
+    ]
+  })
   const compiled = templates.map((template) => compileTemplate(template, options))
   // A template with more query parameters is the more specific one, so it is read first. At the
-  // same count the earlier row wins, so a `{name*}` row goes after the rows its paths overlap.
+  // same count the earlier feed wins, so a `{name*}` feed goes after the feeds its paths overlap.
   const claimed = compiled.filter((candidate) => !candidate.isBuildOnly)
   const bySpecificity = [...claimed].sort((a, b) => b.queryCount - a.queryCount)
   // A URL whose host and path no template takes is none of the feeds, whatever its query.
@@ -439,7 +437,7 @@ export const definePlatformFeeds = <const Key extends string>(
     return { uri, hint: composeHint(key, format) }
   }
 
-  // The row `getFeedUrl` builds, then every alias row of its feed below it that the values fill.
+  // The URL `getFeedUrl` builds, then every alias of its feed after it that the values fill.
   const getFeedSpellings: PlatformFeedTable<Key>['getFeedSpellings'] = (key, params, format) => {
     const uris: Array<string> = []
     let first: CompiledTemplate | undefined
@@ -449,7 +447,7 @@ export const definePlatformFeeds = <const Key extends string>(
         continue
       }
 
-      // The next canonical row of the same format is another feed.
+      // The next main URL of the same format is another feed.
       if (first && !candidate.isAlias) {
         break
       }

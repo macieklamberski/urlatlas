@@ -7,13 +7,12 @@ const hosts = ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com']
 // stored at, so the table reads both and builds the api one. old.bitchute.com serves the same
 // items, but links each one on old.bitchute.com.
 const feeds = definePlatformFeeds([
-  { key: 'bitchute:channel', template: 'https://api.bitchute.com/feeds/rss/channel/{channel}/' },
   {
     key: 'bitchute:channel',
-    template: 'https://www.bitchute.com/feeds/rss/channel/{channel}/',
-    isAlias: true,
+    main: 'https://api.bitchute.com/feeds/rss/channel/{channel}/',
+    aliases: ['https://www.bitchute.com/feeds/rss/channel/{channel}/'],
   },
-  { key: 'bitchute:channel', template: 'https://old.bitchute.com/feeds/rss/channel/{channel}/' },
+  { key: 'bitchute:channel', main: 'https://old.bitchute.com/feeds/rss/channel/{channel}/' },
 ])
 
 export const bitchute = {

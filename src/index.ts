@@ -34,9 +34,9 @@ export type {
   FeedFormat,
   FeedHint,
   Platform,
+  PlatformFeed,
   PlatformFeedParams,
   PlatformFeedTable,
   PlatformFeedTableOptions,
-  PlatformFeedTemplate,
 } from './types.js'
 export { definePlatformFeeds } from './utils/feeds.js'

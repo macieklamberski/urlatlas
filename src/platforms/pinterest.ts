@@ -9,10 +9,16 @@ const tenantDomains = ['pinterest.com']
 const feeds = definePlatformFeeds(
   [
     // Before the board rows, so a pins feed never reads as a board named feed.
-    { key: 'pinterest:pins', template: 'https://www.pinterest.com/{username}/feed.rss' },
-    { key: 'pinterest:pins', template: '{scheme}://{host}/{username}/feed.rss', isAlias: true },
-    { key: 'pinterest:board', template: 'https://www.pinterest.com/{username}/{board}.rss' },
-    { key: 'pinterest:board', template: '{scheme}://{host}/{username}/{board}.rss', isAlias: true },
+    {
+      key: 'pinterest:pins',
+      main: 'https://www.pinterest.com/{username}/feed.rss',
+      aliases: ['{scheme}://{host}/{username}/feed.rss'],
+    },
+    {
+      key: 'pinterest:board',
+      main: 'https://www.pinterest.com/{username}/{board}.rss',
+      aliases: ['{scheme}://{host}/{username}/{board}.rss'],
+    },
   ],
   { hosts, tenantDomains },
 )

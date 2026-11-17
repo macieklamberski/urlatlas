@@ -11,30 +11,24 @@ const previewDomains = ['gochambermaster.com', 'preview.gochambermaster.com']
 // A custom domain is known only by its marker, so its feeds are built here but not claimed.
 const feeds = definePlatformFeeds(
   [
-    {
-      key: 'chambermaster:upcoming-events',
-      template: '{scheme}://{host}/Feed/rss/UpcomingEvents.rss',
-    },
-    { key: 'chambermaster:new-events', template: '{scheme}://{host}/Feed/rss/NewEvents.rss' },
-    {
-      key: 'chambermaster:featured-events',
-      template: '{scheme}://{host}/Feed/rss/FeaturedEvents.rss',
-    },
-    { key: 'chambermaster:new-members', template: '{scheme}://{host}/Feed/rss/NewMembers.rss' },
+    { key: 'chambermaster:upcoming-events', main: '{scheme}://{host}/Feed/rss/UpcomingEvents.rss' },
+    { key: 'chambermaster:new-events', main: '{scheme}://{host}/Feed/rss/NewEvents.rss' },
+    { key: 'chambermaster:featured-events', main: '{scheme}://{host}/Feed/rss/FeaturedEvents.rss' },
+    { key: 'chambermaster:new-members', main: '{scheme}://{host}/Feed/rss/NewMembers.rss' },
     {
       key: 'chambermaster:featured-members',
-      template: '{scheme}://{host}/Feed/rss/FeaturedMembers.rss',
+      main: '{scheme}://{host}/Feed/rss/FeaturedMembers.rss',
     },
-    { key: 'chambermaster:new-jobs', template: '{scheme}://{host}/Feed/rss/NewJobs.rss' },
-    { key: 'chambermaster:new-coupons', template: '{scheme}://{host}/Feed/rss/NewCoupons.rss' },
+    { key: 'chambermaster:new-jobs', main: '{scheme}://{host}/Feed/rss/NewJobs.rss' },
+    { key: 'chambermaster:new-coupons', main: '{scheme}://{host}/Feed/rss/NewCoupons.rss' },
     {
       key: 'chambermaster:new-market-items',
-      template: '{scheme}://{host}/Feed/rss/NewMarketItems.rss',
+      main: '{scheme}://{host}/Feed/rss/NewMarketItems.rss',
     },
-    { key: 'chambermaster:news-releases', template: '{scheme}://{host}/Feed/rss/NewsReleases.rss' },
-    { key: 'chambermaster:new-m2m-deals', template: '{scheme}://{host}/Feed/rss/NewM2MDeals.rss' },
+    { key: 'chambermaster:news-releases', main: '{scheme}://{host}/Feed/rss/NewsReleases.rss' },
+    { key: 'chambermaster:new-m2m-deals', main: '{scheme}://{host}/Feed/rss/NewM2MDeals.rss' },
     // The page parser reads no store page, so this row only claims.
-    { key: 'chambermaster:new-products', template: '{scheme}://{host}/store/newproducts/rss' },
+    { key: 'chambermaster:new-products', main: '{scheme}://{host}/store/newproducts/rss' },
   ],
   { tenantDomains: [...tenantDomains, ...previewDomains] },
 )
