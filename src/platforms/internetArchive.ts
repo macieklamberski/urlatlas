@@ -1,16 +1,16 @@
 import type { Platform } from '../types.js'
-import { definePlatformFeeds } from '../utils/feeds.js'
+import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['archive.org', 'www.archive.org'] }
 
-const feeds = definePlatformFeeds([
+const feeds = defineFeedUrls('internet-archive', [
   {
-    key: 'internet-archive:collection',
+    key: 'collection',
     main: 'https://archive.org/services/collection-rss.php?collection={collection}',
     aliases: ['https://cors.archive.org/services/collection-rss.php?collection={collection}'],
   },
   {
-    key: 'internet-archive:search',
+    key: 'search',
     main: 'https://archive.org/services/collection-rss.php?query={query}',
     aliases: [
       'https://cors.archive.org/services/collection-rss.php?query={query}',
@@ -21,19 +21,19 @@ const feeds = definePlatformFeeds([
   // A collection's forum is named by the collection identifier, so `resolve` builds it on the
   // collection page.
   {
-    key: 'internet-archive:forum',
+    key: 'forum',
     main: 'https://archive.org/iathreads/posts-display-new.php?forum={forum}&mode=rss',
     aliases: ['https://cors.archive.org/iathreads/posts-display-new.php?forum={forum}&mode=rss'],
   },
   // Claimed only: the media type feed names a value no page here gives.
   {
-    key: 'internet-archive:mediatype',
+    key: 'mediatype',
     main: 'https://archive.org/services/collection-rss.php?mediatype={mediatype}',
     aliases: ['https://cors.archive.org/services/collection-rss.php?mediatype={mediatype}'],
   },
   // An account page names the account, and the feed answers where the account's screen name is
   // its handle.
-  { key: 'internet-archive:bookmarks', main: 'https://archive.org/bookmarks/{user}?output=rss' },
+  { key: 'bookmarks', main: 'https://archive.org/bookmarks/{user}?output=rss' },
 ])
 
 export const internetArchive = {

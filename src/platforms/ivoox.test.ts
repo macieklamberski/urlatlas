@@ -20,4 +20,13 @@ describe('ivoox', () => {
       expect(ivoox.getFeedHint(value)).toBeUndefined()
     })
   })
+
+  describe('getMainFeedUrl', () => {
+    it('should write a podcast feed under a slug and a locale as the feed host one', () => {
+      const value = 'https://www.ivoox.com/es/podcast-historia_fg_f1234_filtro_1.xml'
+      const expected = 'https://feeds.ivoox.com/feed_fg_f1234_filtro_1.xml'
+
+      expect(ivoox.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+  })
 })

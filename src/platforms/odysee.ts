@@ -1,11 +1,11 @@
 import type { Platform } from '../types.js'
-import { definePlatformFeeds } from '../utils/feeds.js'
+import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['odysee.com', 'www.odysee.com'] }
 
-const feeds = definePlatformFeeds([
+const feeds = defineFeedUrls('odysee', [
   {
-    key: 'odysee:videos',
+    key: 'videos',
     main: 'https://odysee.com/$/rss/@{name}:{claimId}',
     aliases: [
       // The same feed with the claim ID as its own path segment.
