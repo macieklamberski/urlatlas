@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['pinboard.in', 'www.pinboard.in']
+const hosts = { exact: ['pinboard.in', 'www.pinboard.in'] }
 
 const feeds = definePlatformFeeds([
   { key: 'pinboard:bookmarks', main: 'https://feeds.pinboard.in/rss/u:{username}/' },

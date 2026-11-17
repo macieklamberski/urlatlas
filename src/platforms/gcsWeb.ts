@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const tenantDomains = ['gcs-web.com']
+const hosts = { tenants: ['gcs-web.com'] }
 
 // A site on its own domain is known only by its markup, so its feeds are built but not claimed.
 // No page URL names a news category or an SEC filing group, so those feeds are claimed only. An
@@ -23,11 +23,11 @@ const feeds = definePlatformFeeds(
     { key: 'gcs-web:sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
     { key: 'gcs-web:events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
   ],
-  { tenantDomains },
+  { hosts },
 )
 
 export const gcsWeb = {
-  tenantDomains,
+  hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
 } satisfies Platform

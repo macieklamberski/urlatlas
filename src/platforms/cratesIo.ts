@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['crates.io', 'www.crates.io']
+const hosts = { exact: ['crates.io', 'www.crates.io'] }
 
 const feeds = definePlatformFeeds([
   { key: 'crates-io:releases', main: 'https://static.crates.io/rss/crates/{crate}.xml' },

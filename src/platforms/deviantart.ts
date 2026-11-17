@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['deviantart.com', 'www.deviantart.com']
+const hosts = { exact: ['deviantart.com', 'www.deviantart.com'] }
 
 // A user's deviations serve the same items with or without the sort and meta terms, under
 // `type=gallery`, without a type and as `gallery:{username}`. `q=journal:{username}` serves the
