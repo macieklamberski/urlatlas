@@ -3,7 +3,7 @@ import type { Platform, PlatformFeedTable } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = ['store.steampowered.com', 'steamcommunity.com']
+const hosts = { exact: ['store.steampowered.com', 'steamcommunity.com'] }
 
 // The app page links /feeds/news/app/{id}/. The news hub path and a trailing name serve the same
 // feed, for an app, a group and a collection alike. The community /games/{id}/rss carries the

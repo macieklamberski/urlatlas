@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const tenantDomains = ['alloforum.com']
+const hosts = { tenants: ['alloforum.com'] }
 
 // The subcategory row comes first, since a subcategory feed also fits the category template.
 const feeds = definePlatformFeeds(
@@ -16,11 +16,11 @@ const feeds = definePlatformFeeds(
     },
     { key: 'alloforum:latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
   ],
-  { tenantDomains },
+  { hosts },
 )
 
 export const alloforum = {
-  tenantDomains,
+  hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
 } satisfies Platform

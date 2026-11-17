@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['dailymotion.com', 'www.dailymotion.com']
+const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = definePlatformFeeds(
