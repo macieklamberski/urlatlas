@@ -44,5 +44,5 @@ export type {
   UrlTable,
   UrlTableOptions,
 } from './types.js'
-export { defineFeedUrls } from './utils/feeds.js'
+export { defineFeedUrls, getMainFeedUrl } from './utils/feeds.js'
 export { defineUrls } from './utils/tables.js'
