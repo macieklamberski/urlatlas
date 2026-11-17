@@ -1,20 +1,21 @@
 import type { Platform } from '../types.js'
-import { definePlatformFeeds } from '../utils/feeds.js'
+import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['alloforum.com'] }
 
 // The subcategory row comes first, since a subcategory feed also fits the category template.
-const feeds = definePlatformFeeds(
+const feeds = defineFeedUrls(
+  'alloforum',
   [
     {
-      key: 'alloforum:subcategory',
+      key: 'subcategory',
       main: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}-{subcategorySlug}-s{subcategoryId}.xml',
     },
     {
-      key: 'alloforum:category',
+      key: 'category',
       main: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}.xml',
     },
-    { key: 'alloforum:latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
+    { key: 'latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
   ],
   { hosts },
 )

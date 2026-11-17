@@ -1,16 +1,16 @@
 import type { Platform } from '../types.js'
-import { definePlatformFeeds } from '../utils/feeds.js'
+import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
 
-const feeds = definePlatformFeeds([
-  { key: 'observable:recent', main: 'https://api.observablehq.com/documents/public.rss' },
-  { key: 'observable:trending', main: 'https://api.observablehq.com/documents/trending.rss' },
+const feeds = defineFeedUrls('observable', [
+  { key: 'recent', main: 'https://api.observablehq.com/documents/public.rss' },
+  { key: 'trending', main: 'https://api.observablehq.com/documents/trending.rss' },
   {
-    key: 'observable:collection',
+    key: 'collection',
     main: 'https://api.observablehq.com/collection/@{owner}/{collection}.rss',
   },
-  { key: 'observable:notebooks', main: 'https://api.observablehq.com/documents/@{owner}.rss' },
+  { key: 'notebooks', main: 'https://api.observablehq.com/documents/@{owner}.rss' },
 ])
 
 export const observable = {
