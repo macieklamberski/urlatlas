@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
 import { dailymotion } from './dailymotion.js'
 
 const claimedCases: Array<[string, FeedHint]> = [
@@ -29,13 +30,13 @@ describe('dailymotion', () => {
       const value = 'https://www.dailymotion.com/rss/user/Euronews-en'
       const expected = 'https://www.dailymotion.com/rss/Euronews-en'
 
-      expect(dailymotion.feeds.getMainFeedUrl(value)).toBe(expected)
+      expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
     })
 
     it('should return undefined for the videos feed itself', () => {
       const value = 'https://www.dailymotion.com/rss/Euronews-en'
 
-      expect(dailymotion.feeds.getMainFeedUrl(value)).toBeUndefined()
+      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
     })
   })
 })
