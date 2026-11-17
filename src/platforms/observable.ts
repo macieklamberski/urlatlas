@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['observablehq.com', 'www.observablehq.com']
+const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
 
 const feeds = definePlatformFeeds([
   { key: 'observable:recent', main: 'https://api.observablehq.com/documents/public.rss' },

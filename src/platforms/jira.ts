@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const tenantDomains = ['atlassian.net']
+const hosts = { tenants: ['atlassian.net'] }
 
 // A Data Center install runs on its own host, under a root its page names.
 const feeds = definePlatformFeeds(
@@ -19,11 +19,11 @@ const feeds = definePlatformFeeds(
       format: 'rss',
     },
   ],
-  { tenantDomains },
+  { hosts },
 )
 
 export const jira = {
-  tenantDomains,
+  hosts,
   feeds,
   getFeedHint: feeds.getFeedHint,
 } satisfies Platform

@@ -39,5 +39,6 @@ export type {
   PlatformFeedParams,
   PlatformFeedTable,
   PlatformFeedTableOptions,
+  PlatformHosts,
 } from './types.js'
 export { definePlatformFeeds } from './utils/feeds.js'

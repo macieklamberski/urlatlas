@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['github.com', 'www.github.com']
+const hosts = { exact: ['github.com', 'www.github.com'] }
 
 // The private feed of a signed-in user answers only with its `token`, so it is claimed and never
 // built. Its tokenless spelling goes before the activity row, which would read it as the owner

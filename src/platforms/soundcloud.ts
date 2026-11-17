@@ -2,7 +2,7 @@ import { getPathSegments } from 'trousse'
 import type { Platform, PlatformFeedTable } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com']
+const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
 
 const feedSegmentRegex = /^soundcloud:(?:users|sets|playlists):\d+$/i
 

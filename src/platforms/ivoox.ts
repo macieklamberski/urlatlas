@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['ivoox.com', 'www.ivoox.com']
+const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
 const feeds = definePlatformFeeds(
   [

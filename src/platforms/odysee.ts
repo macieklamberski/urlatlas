@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 
-const hosts = ['odysee.com', 'www.odysee.com']
+const hosts = { exact: ['odysee.com', 'www.odysee.com'] }
 
 const feeds = definePlatformFeeds([
   {
