@@ -25,7 +25,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('internetArchive', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(internetArchive.getFeedHint(value)).toEqual(expected)
+      expect(internetArchive.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

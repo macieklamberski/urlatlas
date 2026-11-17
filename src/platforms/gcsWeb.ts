@@ -30,5 +30,4 @@ const feeds = defineFeedUrls(
 export const gcsWeb = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

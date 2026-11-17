@@ -10,5 +10,4 @@ const feeds = defineFeedUrls('soundon', [
 export const soundon = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

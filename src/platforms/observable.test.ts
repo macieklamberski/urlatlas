@@ -15,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('observable', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(observable.getFeedHint(value)).toEqual(expected)
+      expect(observable.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

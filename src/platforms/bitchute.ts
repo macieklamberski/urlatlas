@@ -18,5 +18,4 @@ const feeds = defineFeedUrls('bitchute', [
 export const bitchute = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

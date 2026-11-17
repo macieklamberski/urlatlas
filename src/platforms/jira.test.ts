@@ -13,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('jira', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(jira.getFeedHint(value)).toEqual(expected)
+      expect(jira.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

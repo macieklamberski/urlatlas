@@ -54,5 +54,4 @@ const feeds = defineFeedUrls(
 export const steam = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

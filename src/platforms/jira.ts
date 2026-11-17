@@ -26,5 +26,4 @@ const feeds = defineFeedUrls(
 export const jira = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

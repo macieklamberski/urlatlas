@@ -15,13 +15,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('dailymotion', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(dailymotion.getFeedHint(value)).toEqual(expected)
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a search feed under a code that names no language', () => {
       const value = 'https://www.dailymotion.com/rss/relevance/lang/xx/search/cats/0'
 
-      expect(dailymotion.getFeedHint(value)).toBeUndefined()
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 

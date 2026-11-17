@@ -41,5 +41,4 @@ const feeds = defineFeedUrls('pinboard', [
 export const pinboard = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform
