@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
-import { feedParams } from './blogger.js'
+import { feedParams, withDefaultAltDropped } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
@@ -121,6 +121,6 @@ const sites = defineUrls(
 
 export const blogspot = {
   hosts,
-  feeds,
+  feeds: withDefaultAltDropped(feeds),
   sites,
 } satisfies Platform

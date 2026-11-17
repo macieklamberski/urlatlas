@@ -26,6 +26,12 @@ describe('feedburner', () => {
       expect(feedburner.feeds.getFeedHint(value)).toEqual(expected)
     })
 
+    it('should return undefined for a click-through link', () => {
+      const value = 'https://feedproxy.google.com/~r/ExampleBlog/~3/abc123XYZ'
+
+      expect(feedburner.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the FeedBurner site', () => {
       const value = 'https://www.feedburner.com/example'
 

@@ -50,6 +50,14 @@ const mainUrlCases: Array<[string, string]> = [
     'https://example.blogspot.com/feeds/posts/default?alt=rss&v=2',
     'https://example.blogspot.com/feeds/posts/default?alt=rss',
   ],
+  [
+    'https://example.blogspot.com/rss.xml?alt=json',
+    'https://example.blogspot.com/feeds/posts/default?alt=rss',
+  ],
+  [
+    'http://example.blogspot.com/feeds/posts/default?alt=atom&alt=rss',
+    'https://example.blogspot.com/feeds/posts/default?alt=rss',
+  ],
 ]
 
 describe('blogspot', () => {

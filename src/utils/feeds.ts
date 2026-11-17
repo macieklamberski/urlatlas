@@ -99,10 +99,10 @@ export const defineFeedUrls = <const Key extends string>(
 
 const trailingSlashRegex = /\/$/
 
-// The main URL of a feed, from the first platform whose table claims the URL.
+// The main URL of a feed, from the first platform whose table reads the URL.
 export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string | undefined => {
   for (const platform of platforms) {
-    if (platform.feeds.getFeedHint(url)) {
+    if (platform.feeds.read(url)) {
       return platform.feeds.getMainFeedUrl(url)
     }
   }

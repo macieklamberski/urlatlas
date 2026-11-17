@@ -1,4 +1,5 @@
-import type { Platform } from '../types.js'
+import { startsWithAnyOf } from 'trousse'
+import type { FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['feeds.feedburner.com', 'feeds2.feedburner.com', 'feedproxy.google.com'] }
@@ -21,7 +22,19 @@ const feeds = defineFeedUrls(
   { keptParams: [] },
 )
 
+// A path that starts with `~` is a click-through link to a post, as `/~r/{feed}/~3/{id}`. It is
+// no feed, and it still moves to the main host as every FeedBurner URL does.
+const getFeedHint = (url: string): FeedHint | undefined => {
+  const path = feeds.read(url)?.params.path
+
+  if (!path || startsWithAnyOf(path, '~')) {
+    return
+  }
+
+  return feeds.getFeedHint(url)
+}
+
 export const feedburner = {
   hosts,
-  feeds,
+  feeds: { ...feeds, getFeedHint },
 } satisfies Platform
