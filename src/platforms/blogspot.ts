@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { feedParams } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
@@ -77,6 +78,12 @@ const feeds = defineFeedUrls(
       format: 'atom',
       aliases: ['{scheme}://{blog}.{domain}/feeds/{postId}/comments/default'],
     },
+    {
+      key: 'post-comments',
+      main: 'https://{blog}.blogspot.com/feeds/{postId}/comments/default?alt=rss',
+      format: 'rss',
+      aliases: ['{scheme}://{blog}.{domain}/feeds/{postId}/comments/default?alt=rss'],
+    },
     // Several labels, as `/-/{a}/{b}`, give the posts carrying all of them.
     {
       key: 'label',
@@ -103,7 +110,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-/{labels*}?alt=rss'],
     },
   ],
-  { hosts, isWwwTenantPrefix: true },
+  { hosts, isWwwTenantPrefix: true, keptParams: feedParams },
 )
 
 // What holds for a feed's host holds for every page of the blog.

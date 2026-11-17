@@ -647,6 +647,15 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     })
   })
   const compiled = compiledRows.flat()
+
+  for (const [rowIndex, row] of rows.entries()) {
+    const ownNames = compiledRows[rowIndex].flatMap((template) => template.ownNames)
+    const name = row.keptParams?.find((keptParam) => isAnyOf(keptParam, ownNames))
+
+    if (name !== undefined) {
+      throw new Error(t(locales.errors.keptParamInTemplate, { key: row.key, name }))
+    }
+  }
   // A template with more query parameters is the more specific one, so it is read first. At the
   // same count the earlier row wins, so a `{name*}` row goes after the rows its paths overlap.
   const claimed = compiled.filter((candidate) => !rows[candidate.rowIndex].isBuildOnly)
@@ -784,14 +793,33 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return
     }
 
-    if (!found.template.isAlias) {
-      const origin = main.getHttpsOrigin(rawParams)
+    const row = rows[found.template.rowIndex]
+    const keptParams = row.keptParams ?? options.keptParams
+    const pairs = found.url.search
+      .replace(leadingQuestionMarkRegex, '')
+      .split('&')
+      .filter((pair) => pair)
+    const isNamed = (pair: string, names: Array<string>): boolean => {
+      return isAnyOf(decodePercent(pair.split('=')[0]), names)
+    }
+    // A parameter no template names stays, and with a list only when the list names it.
+    const isKept = (pair: string): boolean => !keptParams || isNamed(pair, keptParams)
 
-      if (!origin || found.url.port) {
+    if (!found.template.isAlias) {
+      const origin = found.url.port ? undefined : main.getHttpsOrigin(rawParams)
+      const stayingPairs = pairs.filter((pair) => isNamed(pair, main.ownNames) || isKept(pair))
+      const isQueryAsGiven = stayingPairs.length === pairs.length
+
+      if (!origin && isQueryAsGiven) {
         return
       }
 
-      const respelledUrl = `${origin}${found.url.href.slice(found.url.origin.length)}`
+      const { pathname, hash } = found.url
+      const search = stayingPairs.length > 0 ? `?${stayingPairs.join('&')}` : ''
+      const rest = isQueryAsGiven
+        ? found.url.href.slice(found.url.origin.length)
+        : `${pathname}${search}${hash}`
+      const respelledUrl = `${origin ?? found.url.origin}${rest}`
 
       if (respelledUrl === found.url.href) {
         return
@@ -800,12 +828,8 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return respelledUrl
     }
 
-    const pairs = found.url.search.replace(leadingQuestionMarkRegex, '').split('&')
-    const isNamed = (pair: string, names: Array<string>): boolean => {
-      return isAnyOf(decodePercent(pair.split('=')[0]), names)
-    }
     const ownNames = [...found.template.ownNames, ...main.ownNames]
-    const keptQuery = pairs.filter((pair) => pair && !isNamed(pair, ownNames)).join('&')
+    const keptQuery = pairs.filter((pair) => !isNamed(pair, ownNames) && isKept(pair)).join('&')
     const mainUrl = main.getRawUrl(rawParams, keptQuery)
 
     // A port the main URL cannot keep, as one on a host it writes itself, leaves the URL as it is.

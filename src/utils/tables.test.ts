@@ -101,6 +101,34 @@ const hosted = defineUrls(
   { hosts: { tenants: ['example.net'] } },
 )
 
+const paged = defineUrls(
+  [
+    {
+      key: 'posts',
+      main: 'https://feeds.example.com/posts.xml',
+      aliases: ['https://example.com/posts.xml'],
+    },
+    {
+      key: 'search',
+      main: 'https://feeds.example.com/search.xml?q={query}',
+      aliases: ['https://example.com/search.xml?q={query}'],
+      keptParams: ['sort'],
+    },
+  ],
+  { keptParams: ['max-results', 'start-index'] },
+)
+
+const bare = defineUrls(
+  [
+    {
+      key: 'feed',
+      main: '{scheme}://feeds.example.com/{name}',
+      aliases: ['{scheme}://old.example.com/{name}'],
+    },
+  ],
+  { keptParams: [] },
+)
+
 describe('defineUrls', () => {
   describe('read', () => {
     it('should return the key, the values and the row of a main URL', () => {
@@ -612,6 +640,59 @@ describe('defineUrls', () => {
       const value = 'https://example.com/alice/about'
 
       expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('with kept parameters', () => {
+    it('should keep a listed parameter and drop any other on an alias', () => {
+      const value = 'https://example.com/posts.xml?v=2&max-results=5&utm_source=feed'
+      const expected = 'https://feeds.example.com/posts.xml?max-results=5'
+
+      expect(paged.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should drop a parameter that is not listed from a main URL', () => {
+      const value = 'https://feeds.example.com/posts.xml?max-results=5&v=2'
+      const expected = 'https://feeds.example.com/posts.xml?max-results=5'
+
+      expect(paged.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a main URL whose parameters are all listed', () => {
+      const value = 'https://feeds.example.com/posts.xml?start-index=10&max-results=5'
+
+      expect(paged.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should take the list of the row over the list of the table', () => {
+      const value = 'https://example.com/search.xml?q=feeds&sort=new&max-results=5'
+      const expected = 'https://feeds.example.com/search.xml?q=feeds&sort=new'
+
+      expect(paged.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should drop every parameter for an empty list', () => {
+      const value = 'https://feeds.example.com/alice?format=xml&utm_source=feed'
+      const expected = 'https://feeds.example.com/alice'
+
+      expect(bare.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the scheme of a main URL it only drops parameters from', () => {
+      const value = 'http://feeds.example.com/alice?format=xml'
+      const expected = 'http://feeds.example.com/alice'
+
+      expect(bare.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should throw for a kept parameter the URL of the row already sets', () => {
+      const throwing = () => {
+        return defineUrls([
+          { key: 'search', main: 'https://example.com/search.xml?q={query}', keptParams: ['q'] },
+        ])
+      }
+
+      expect(throwing).toThrow('The search row keeps q, which its URL already sets')
     })
   })
 })

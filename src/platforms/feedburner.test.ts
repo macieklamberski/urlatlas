@@ -5,6 +5,10 @@ import { feedburner } from './feedburner.js'
 
 const mainUrlCases: Array<[string, string]> = [
   ['https://feeds2.feedburner.com/example', 'https://feeds.feedburner.com/example'],
+  [
+    'https://feeds.feedburner.com/example?format=rss&utm_source=test',
+    'https://feeds.feedburner.com/example',
+  ],
   ['https://feedproxy.google.com/example', 'https://feeds.feedburner.com/example'],
   ['http://feeds2.feedburner.com/example', 'http://feeds.feedburner.com/example'],
   [

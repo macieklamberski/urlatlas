@@ -22,7 +22,7 @@ describe('blogger', () => {
   describe('getFeedHint', () => {
     it('should return the hint of a feed under a blog id', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default'
-      const expected: FeedHint = { key: 'blogger:feed' }
+      const expected: FeedHint = { key: 'blogger:feed', format: 'atom' }
 
       expect(blogger.feeds.getFeedHint(value)).toEqual(expected)
     })
