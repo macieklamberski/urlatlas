@@ -35,8 +35,8 @@ type CompiledTemplate = {
   readRawParams: (url: URL, isWwwOptional: boolean) => RawParams | undefined
   // The template's URL with values written as they were read, and the query no row names kept.
   getRawUrl: (rawParams: RawParams, keptQuery: string) => string | undefined
-  // The scheme and host of a template that writes `https` and its host itself.
-  fixedOrigin?: string
+  // The origin of a template that writes `https` itself, with the host values as the URL has them.
+  getHttpsOrigin: (rawParams: RawParams) => string | undefined
   passesChecks: (params: Record<string, string>) => boolean
   getUrl: (params?: UrlParams) => string | undefined
 }
@@ -539,6 +539,31 @@ const compileTemplate = (
     return `${origin}${filledPath}${joinedQuery ? `?${joinedQuery}` : ''}`
   }
 
+  const getHttpsOrigin = (rawParams: RawParams): string | undefined => {
+    if (!isAnyOf(scheme, 'https')) {
+      return
+    }
+
+    let isFilled = true
+    const filledHost = host.replace(placeholderRegex, (_placeholder, name: string) => {
+      const rawParam = rawParams[toBareName(name)]
+
+      if (!rawParam) {
+        isFilled = false
+
+        return ''
+      }
+
+      return rawParam.value
+    })
+
+    if (!isFilled) {
+      return
+    }
+
+    return `https://${filledHost}`
+  }
+
   // A template whose placeholders the values do not all fill builds no URL.
   const getUrl = (params: UrlParams = {}): string | undefined => {
     const values: Record<string, string> = {}
@@ -603,7 +628,7 @@ const compileTemplate = (
     readParams,
     readRawParams,
     getRawUrl,
-    fixedOrigin: isAnyOf(scheme, 'https') && !host.includes('{') ? `https://${host}` : undefined,
+    getHttpsOrigin,
     passesChecks,
     getUrl,
   }
@@ -763,11 +788,13 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
 
     if (!found.template.isAlias) {
-      if (!main.fixedOrigin || found.url.port) {
+      const origin = main.getHttpsOrigin(rawParams)
+
+      if (!origin || found.url.port) {
         return
       }
 
-      const respelledUrl = `${main.fixedOrigin}${found.url.href.slice(found.url.origin.length)}`
+      const respelledUrl = `${origin}${found.url.href.slice(found.url.origin.length)}`
 
       if (respelledUrl === found.url.href) {
         return

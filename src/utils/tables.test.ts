@@ -510,10 +510,11 @@ describe('defineUrls', () => {
       expect(spellings.getMainUrl(value)).toBeUndefined()
     })
 
-    it('should return undefined for a main URL whose host is a placeholder', () => {
+    it('should write a main URL with a tenant in its host under http as https', () => {
       const value = 'http://alice.example.org/feeds/posts/default'
+      const expected = 'https://alice.example.org/feeds/posts/default'
 
-      expect(spellings.getMainUrl(value)).toBeUndefined()
+      expect(spellings.getMainUrl(value)).toBe(expected)
     })
 
     it('should return undefined for a main URL with an empty query', () => {
