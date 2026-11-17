@@ -47,7 +47,21 @@ const spellings = defineUrls([
     main: 'https://www.example.com/search.rss?{query}',
     aliases: ['https://old.example.com/search.rss?{query}'],
   },
+  {
+    key: 'tag',
+    main: 'https://feeds.example.com/tags.rss?tag={tag}',
+    aliases: ['https://example.com/tags.rss?tag={tag}', 'https://example.com/tag/{tag}/rss.xml'],
+  },
+  { key: 'legacy', main: 'http://legacy.example.com/feed.xml' },
 ])
+
+const wwwTenants = defineUrls(
+  [
+    { key: 'site', main: 'https://example.org/rss', aliases: ['https://example.org/rss.atom'] },
+    { key: 'blog', main: '{scheme}://{host}/rss' },
+  ],
+  { hosts: { tenants: ['example.org'] }, isWwwTenant: true },
+)
 
 const hosted = defineUrls(
   [{ key: 'site', main: '{scheme}://{host}/feed.xml', aliases: ['{scheme}://{host}/rss.xml'] }],
@@ -260,6 +274,116 @@ describe('defineUrls', () => {
       const value = 'https://alice:secret@example.com/alice/rss20.xml'
 
       expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep an escape that is no UTF-8 in a path value', () => {
+      const value = 'https://example.com/caf%E9/rss20.xml'
+      const expected = 'https://feeds.example.com/caf%E9/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep an escape that is no UTF-8 in a query value', () => {
+      const value = 'https://example.com/tags.rss?tag=%EA%EE%F2'
+      const expected = 'https://feeds.example.com/tags.rss?tag=%EA%EE%F2'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep escaped brackets in a query value', () => {
+      const value = 'https://example.com/tags.rss?tag=%5Bnews%5D'
+      const expected = 'https://feeds.example.com/tags.rss?tag=%5Bnews%5D'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the spaces around a query value', () => {
+      const value = 'https://example.com/tags.rss?tag=%20news%20'
+      const expected = 'https://feeds.example.com/tags.rss?tag=%20news%20'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should move a plain value from the path to the query', () => {
+      const value = 'https://example.com/tag/news/rss.xml'
+      const expected = 'https://feeds.example.com/tags.rss?tag=news'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for an escaped value that would move to the query', () => {
+      const value = 'https://example.com/tag/a%2Fb/rss.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an own parameter given twice', () => {
+      const value = 'https://example.com/tags.rss?tag=news&tag=sport'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an own parameter under another case', () => {
+      const value = 'https://example.com/tags.rss?Tag=news'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias with its fixed text in another case', () => {
+      const value = 'https://example.com/alice/RSS20.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias with a trailing slash it does not write', () => {
+      const value = 'https://example.com/alice/rss20.xml/'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write a main URL under http as https', () => {
+      const value = 'http://feeds.example.com/alice/rss20.xml'
+      const expected = 'https://feeds.example.com/alice/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should drop a www the main URL does not write', () => {
+      const value = 'https://www.feeds.example.com/alice/rss20.xml'
+      const expected = 'https://feeds.example.com/alice/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the query and the fragment of a main URL as given', () => {
+      const value = 'http://feeds.example.com/alice/rss20.xml?b=%5B2%5D&a=1#top'
+      const expected = 'https://feeds.example.com/alice/rss20.xml?b=%5B2%5D&a=1#top'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a main URL under http with a trailing slash', () => {
+      const value = 'http://feeds.example.com/alice/rss20.xml/'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a main URL under http with its fixed text in another case', () => {
+      const value = 'http://feeds.example.com/alice/RSS20.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an https URL whose main URL writes http', () => {
+      const value = 'https://legacy.example.com/feed.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a www host where www can be a tenant', () => {
+      const value = 'https://www.example.org/rss.atom'
+
+      expect(wwwTenants.getMainUrl(value)).toBeUndefined()
     })
 
     it('should return undefined for an alias without a value the main URL needs', () => {
