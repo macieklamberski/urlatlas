@@ -17,5 +17,4 @@ const feeds = defineFeedUrls('odysee', [
 export const odysee = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

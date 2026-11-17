@@ -16,5 +16,4 @@ const feeds = defineFeedUrls(
 export const laget = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

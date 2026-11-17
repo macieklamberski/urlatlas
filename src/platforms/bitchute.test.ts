@@ -9,7 +9,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('bitchute', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(bitchute.getFeedHint(value)).toEqual(expected)
+      expect(bitchute.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

@@ -22,5 +22,4 @@ const feeds = defineFeedUrls(
 export const bubblelife = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

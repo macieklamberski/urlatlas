@@ -29,7 +29,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('deviantart', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(deviantart.getFeedHint(value)).toEqual(expected)
+      expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

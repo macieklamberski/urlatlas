@@ -10,13 +10,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('pinterest', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(pinterest.getFeedHint(value)).toEqual(expected)
+      expect(pinterest.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a feed on a subdomain that is no country label', () => {
       const value = 'https://help.pinterest.com/alice/feed.rss'
 
-      expect(pinterest.getFeedHint(value)).toBeUndefined()
+      expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 })

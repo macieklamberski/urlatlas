@@ -11,7 +11,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('cratesIo', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(cratesIo.getFeedHint(value)).toEqual(expected)
+      expect(cratesIo.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

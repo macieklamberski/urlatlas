@@ -18,5 +18,4 @@ const feeds = defineFeedUrls(
 export const openstatus = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

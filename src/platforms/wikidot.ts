@@ -31,5 +31,4 @@ const feeds = defineFeedUrls(
 export const wikidot = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

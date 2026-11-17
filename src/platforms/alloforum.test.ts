@@ -17,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('alloforum', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(alloforum.getFeedHint(value)).toEqual(expected)
+      expect(alloforum.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 })

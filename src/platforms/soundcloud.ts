@@ -34,5 +34,4 @@ const feeds = defineFeedUrls(
 export const soundcloud = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

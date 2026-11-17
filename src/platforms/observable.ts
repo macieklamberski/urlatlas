@@ -16,5 +16,4 @@ const feeds = defineFeedUrls('observable', [
 export const observable = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

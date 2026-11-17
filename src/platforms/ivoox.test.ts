@@ -12,13 +12,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('ivoox', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(ivoox.getFeedHint(value)).toEqual(expected)
+      expect(ivoox.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for a feed under a code that names no locale', () => {
       const value = 'https://www.ivoox.com/xx/feed_fl_12345_1.xml'
 
-      expect(ivoox.getFeedHint(value)).toBeUndefined()
+      expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 

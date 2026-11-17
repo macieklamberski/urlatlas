@@ -17,5 +17,4 @@ const feeds = defineFeedUrls('velog', [
 export const velog = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform

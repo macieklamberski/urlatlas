@@ -9,13 +9,13 @@ const claimedCases: Array<[string, FeedHint]> = [
 describe('laget', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
-      expect(laget.getFeedHint(value)).toEqual(expected)
+      expect(laget.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for the news feed at the root of the host', () => {
       const value = 'https://www.laget.se/Home/NewsRss'
 
-      expect(laget.getFeedHint(value)).toBeUndefined()
+      expect(laget.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 })

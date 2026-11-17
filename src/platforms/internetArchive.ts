@@ -39,5 +39,4 @@ const feeds = defineFeedUrls('internet-archive', [
 export const internetArchive = {
   hosts,
   feeds,
-  getFeedHint: feeds.getFeedHint,
 } satisfies Platform
