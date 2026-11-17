@@ -33,12 +33,16 @@ export type {
   FeedEntry,
   FeedFormat,
   FeedHint,
+  FeedUrlRow,
+  FeedUrlTable,
   Platform,
-  PlatformFeed,
-  PlatformFeedCheck,
-  PlatformFeedParams,
-  PlatformFeedTable,
-  PlatformFeedTableOptions,
-  PlatformHosts,
+  UrlCheck,
+  UrlHosts,
+  UrlMatch,
+  UrlParams,
+  UrlRow,
+  UrlTable,
+  UrlTableOptions,
 } from './types.js'
-export { definePlatformFeeds } from './utils/feeds.js'
+export { defineFeedUrls } from './utils/feeds.js'
+export { defineUrls } from './utils/tables.js'

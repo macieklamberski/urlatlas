@@ -23,4 +23,19 @@ describe('dailymotion', () => {
       expect(dailymotion.getFeedHint(value)).toBeUndefined()
     })
   })
+
+  describe('getMainFeedUrl', () => {
+    it('should write the legacy user feed as the videos feed', () => {
+      const value = 'https://www.dailymotion.com/rss/user/Euronews-en'
+      const expected = 'https://www.dailymotion.com/rss/Euronews-en'
+
+      expect(dailymotion.feeds.getMainFeedUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for the videos feed itself', () => {
+      const value = 'https://www.dailymotion.com/rss/Euronews-en'
+
+      expect(dailymotion.feeds.getMainFeedUrl(value)).toBeUndefined()
+    })
+  })
 })

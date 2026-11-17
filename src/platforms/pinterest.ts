@@ -1,6 +1,6 @@
 import { isHostOf, isRegion, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
-import { definePlatformFeeds } from '../utils/feeds.js'
+import { defineFeedUrls } from '../utils/feeds.js'
 import { getTenantSubdomain } from '../utils/urls.js'
 
 const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenants: ['pinterest.com'] }
@@ -19,16 +19,17 @@ const isPinterestHost = (host: string): boolean => {
   )
 }
 
-const feeds = definePlatformFeeds(
+const feeds = defineFeedUrls(
+  'pinterest',
   [
     // Before the board rows, so a pins feed never reads as a board named feed.
     {
-      key: 'pinterest:pins',
+      key: 'pins',
       main: 'https://www.pinterest.com/{username}/feed.rss',
       aliases: ['{scheme}://{host}/{username}/feed.rss'],
     },
     {
-      key: 'pinterest:board',
+      key: 'board',
       main: 'https://www.pinterest.com/{username}/{board}.rss',
       aliases: ['{scheme}://{host}/{username}/{board}.rss'],
     },
