@@ -346,6 +346,11 @@ const compileTemplate = (
       readGroups(params, queryMatch.groups)
     }
 
+    // A host is read with its port, as `forUrl` fills it.
+    if ('host' in params) {
+      params.host = url.host
+    }
+
     if (scheme === schemePlaceholder) {
       params.scheme = url.protocol.slice(0, -1)
     }
@@ -543,7 +548,8 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   const getMainUrl: UrlTable<Key, Row>['getMainUrl'] = (url) => {
     const found = readTemplate(url)
 
-    if (!found?.template.isAlias) {
+    // A URL with credentials is left as it is: the main URL has no place that holds them.
+    if (!found?.template.isAlias || found.url.username || found.url.password) {
       return
     }
 
@@ -559,13 +565,22 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const params = passedQueryName
       ? { [passedQueryName]: keptQuery, ...found.params }
       : found.params
-    const mainUrl = main.getUrl(params)
+    const builtUrl = main.getUrl(params)
 
-    if (!mainUrl || passedQueryName || !keptQuery) {
-      return mainUrl
+    if (!builtUrl) {
+      return
     }
 
-    return `${mainUrl}${mainUrl.includes('?') ? '&' : '?'}${keptQuery}`
+    const separator = builtUrl.includes('?') ? '&' : '?'
+    const withQuery =
+      passedQueryName || !keptQuery ? builtUrl : `${builtUrl}${separator}${keptQuery}`
+
+    // A port the main URL cannot keep, as one on a host it writes itself, leaves the URL as it is.
+    if (found.url.port && parseUrl(withQuery)?.port !== found.url.port) {
+      return
+    }
+
+    return withQuery
   }
 
   // The table for one page: `{scheme}`, `{host}` and `{root}` come from the page URL, `{domain}` is

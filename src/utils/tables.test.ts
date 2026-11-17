@@ -49,6 +49,11 @@ const spellings = defineUrls([
   },
 ])
 
+const hosted = defineUrls(
+  [{ key: 'site', main: '{scheme}://{host}/feed.xml', aliases: ['{scheme}://{host}/rss.xml'] }],
+  { hosts: { tenants: ['example.net'] } },
+)
+
 describe('defineUrls', () => {
   describe('read', () => {
     it('should return the key, the values and the row of a main URL', () => {
@@ -109,6 +114,17 @@ describe('defineUrls', () => {
       const value = 'https://www.example.com/embed/caf%C3%A9'
       const expected = { videoId: 'café' }
       const match = players.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read a host with its port', () => {
+      const value = 'https://alice.example.net:8080/feed.xml'
+      const expected = {
+        host: 'alice.example.net:8080',
+        scheme: 'https',
+      }
+      const match = hosted.read(value)
 
       expect(match?.params).toEqual(expected)
     })
@@ -225,6 +241,25 @@ describe('defineUrls', () => {
       const expected = 'https://feeds.example.com/caf%C3%A9/rss20.xml'
 
       expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the port of a host read from the URL', () => {
+      const value = 'https://alice.example.net:8080/rss.xml'
+      const expected = 'https://alice.example.net:8080/feed.xml'
+
+      expect(hosted.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for an alias on a port the main URL cannot keep', () => {
+      const value = 'https://example.com:8443/alice/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias with credentials', () => {
+      const value = 'https://alice:secret@example.com/alice/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
     })
 
     it('should return undefined for an alias without a value the main URL needs', () => {
