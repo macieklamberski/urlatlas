@@ -1,10 +1,22 @@
 import { isHostOf, isRegion, parseUrl } from 'trousse'
-import type { Platform, PlatformFeedTable } from '../types.js'
+import type { Platform } from '../types.js'
 import { definePlatformFeeds } from '../utils/feeds.js'
 import { getTenantSubdomain } from '../utils/urls.js'
 
 const hosts = ['pinterest.com', 'www.pinterest.com']
 const tenantDomains = ['pinterest.com']
+
+// A country site such as pinterest.co.uk redirects to its label on pinterest.com, uk.pinterest.com,
+// which serves the same profiles and boards.
+const isPinterestHost = (host: string): boolean => {
+  const parsedUrl = parseUrl(`https://${host}`)
+
+  if (!parsedUrl) {
+    return false
+  }
+
+  return isHostOf(parsedUrl, hosts) || isRegion(getTenantSubdomain(parsedUrl, tenantDomains) ?? '')
+}
 
 const feeds = definePlatformFeeds(
   [
@@ -20,28 +32,12 @@ const feeds = definePlatformFeeds(
       aliases: ['{scheme}://{host}/{username}/{board}.rss'],
     },
   ],
-  { hosts, tenantDomains },
+  { hosts, tenantDomains, checks: { host: isPinterestHost } },
 )
-
-// A country site such as pinterest.co.uk redirects to its label on pinterest.com, uk.pinterest.com,
-// which serves the same profiles and boards.
-const isPinterestHost = (parsedUrl: URL): boolean => {
-  return isHostOf(parsedUrl, hosts) || isRegion(getTenantSubdomain(parsedUrl, tenantDomains) ?? '')
-}
-
-const getFeedHint: PlatformFeedTable['getFeedHint'] = (url) => {
-  const parsedUrl = parseUrl(url)
-
-  if (!parsedUrl || !isPinterestHost(parsedUrl)) {
-    return
-  }
-
-  return feeds.getFeedHint(url)
-}
 
 export const pinterest = {
   hosts,
   tenantDomains,
   feeds,
-  getFeedHint,
+  getFeedHint: feeds.getFeedHint,
 } satisfies Platform
