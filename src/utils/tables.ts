@@ -9,6 +9,7 @@ import {
   isHttpUrl,
   isString,
   parseUrl,
+  startsWithAnyOf,
   stripWww,
   t,
   trimObject,
@@ -64,6 +65,7 @@ const leadingQuestionMarkRegex = /^\?/
 // A value every part of a URL reads the same way, so it can move from one part to another.
 const plainValueRegex = /^[\w.~-]+$/
 const pairSeparatorRegex = /=(.*)/s
+const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
 
 const rootPlaceholder = '{root}'
@@ -349,8 +351,18 @@ const compileTemplate = (
 
     return [name, new RegExp(`^${source}$`, 'i')]
   })
+  // The text a row writes itself in a query value, encoded as `getUrl` encodes it.
+  const encodeQueryText = (literal: string): string => {
+    return encodeQueryParameter('', literal).slice(1).replace(nonAsciiRegex, encodeURIComponent)
+  }
   const rawQueryRegexes = query.map(([name, value]): [string, RegExp] => {
-    const source = toRegexSource(value, '.+', {}, false, wrapCaptureIn('query'))
+    const wrapCapture = wrapCaptureIn('query')
+    const source = value
+      .split(placeholderRegex)
+      .map((piece, index) => {
+        return index % 2 === 1 ? wrapCapture(piece, '.+') : escapeRegex(encodeQueryText(piece))
+      })
+      .join('')
 
     return [name, new RegExp(`^${source}$`)]
   })
@@ -427,8 +439,7 @@ const compileTemplate = (
     const match = regex.exec(url.hostname + url.pathname)
     const rawParams: RawParams = {}
 
-    // ponytail: a row that repeats a parameter name is not rewritten, add when a real row has one.
-    if (!match || repeatedNames.length > 0 || !readRawGroups(rawParams, match.groups)) {
+    if (!match || !readRawGroups(rawParams, match.groups)) {
       return
     }
 
@@ -500,10 +511,6 @@ const compileTemplate = (
         })
         .join('')
     }
-    // The text a row writes itself is encoded as `getUrl` encodes it.
-    const encodeQueryText = (literal: string): string => {
-      return encodeQueryParameter('', literal).slice(1).replace(nonAsciiRegex, encodeURIComponent)
-    }
     const origin = isRootTemplate
       ? fill(rootPlaceholder, 'host')
       : `${fill(scheme, 'host')}://${fill(host, 'host')}`
@@ -520,13 +527,14 @@ const compileTemplate = (
     const joinedQuery = [...queryParts, hasPassedQuery ? '' : keptQuery]
       .filter((queryPart) => queryPart)
       .join('&')
-    const rawUrl = `${origin}${fill(path, 'path')}${joinedQuery ? `?${joinedQuery}` : ''}`
+    const filledPath = fill(path, 'path')
 
-    if (!isFilled) {
+    // A `.` or `..` segment is resolved away by a parser, so the URL would name another path.
+    if (!isFilled || filledPath.split('/').some((segment) => dotSegmentRegex.test(segment))) {
       return
     }
 
-    return rawUrl
+    return `${origin}${filledPath}${joinedQuery ? `?${joinedQuery}` : ''}`
   }
 
   // A template whose placeholders the values do not all fill builds no URL.
@@ -593,10 +601,7 @@ const compileTemplate = (
     readParams,
     readRawParams,
     getRawUrl,
-    fixedOrigin:
-      !isRootTemplate && isAnyOf(scheme, 'https') && !host.includes('{')
-        ? `https://${host}`
-        : undefined,
+    fixedOrigin: isAnyOf(scheme, 'https') && !host.includes('{') ? `https://${host}` : undefined,
     passesChecks,
     getUrl,
   }
@@ -604,7 +609,7 @@ const compileTemplate = (
 
 // One table of URLs, keyed by what each row is. `build` writes a row's URL from the values a page
 // gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
-// `getMainUrl` rewrites an alias to its row's main URL.
+// `getMainUrl` writes a URL in its row's main spelling.
 export const defineUrls = <const Key extends string, Extra extends object = object>(
   rows: Array<UrlRow<Key> & Extra>,
   options: UrlTableOptions = {},
@@ -739,11 +744,11 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   const getMainUrl: UrlTable<Key, Row>['getMainUrl'] = (url) => {
     const found = readTemplate(url)
 
-    // Where `www` can be a tenant, a URL read only by setting it aside is not known to be this row.
     if (!found || found.url.username || found.url.password) {
       return
     }
 
+    // Where `www` can be a tenant, a URL read only by setting it aside is not known to be this row.
     if (options.isWwwTenant && found.isWwwOptional) {
       return
     }
@@ -760,22 +765,45 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
         return
       }
 
-      const { pathname, search, hash } = found.url
-      const respelledUrl = `${main.fixedOrigin}${pathname}${search}${hash}`
+      const respelledUrl = `${main.fixedOrigin}${found.url.href.slice(found.url.origin.length)}`
 
-      return respelledUrl === url ? undefined : respelledUrl
+      if (respelledUrl === found.url.href) {
+        return
+      }
+
+      return respelledUrl
     }
 
+    const pairs = found.url.search.replace(leadingQuestionMarkRegex, '').split('&')
+    const isNamed = (pair: string, names: Array<string>): boolean => {
+      return isAnyOf(decodePercent(pair.split('=')[0]), names)
+    }
     const ownNames = [...found.template.ownNames, ...main.ownNames]
-    const keptQuery = found.url.search
-      .replace(leadingQuestionMarkRegex, '')
-      .split('&')
-      .filter((pair) => pair && !isAnyOf(decodePercent(pair.split('=')[0]), ownNames))
-      .join('&')
+    const keptQuery = pairs.filter((pair) => pair && !isNamed(pair, ownNames)).join('&')
     const mainUrl = main.getRawUrl(rawParams, keptQuery)
 
     // A port the main URL cannot keep, as one on a host it writes itself, leaves the URL as it is.
     if (!mainUrl || (found.url.port && parseUrl(mainUrl)?.port !== found.url.port)) {
+      return
+    }
+
+    // An `https` URL is never written down to `http`.
+    if (found.url.protocol === 'https:' && startsWithAnyOf(mainUrl, 'http:')) {
+      return
+    }
+
+    const mainPairs = mainUrl.split('?')[1]?.split('&') ?? []
+    const hasOtherValue = pairs.some((pair) => {
+      return (
+        isNamed(pair, main.ownNames) &&
+        !isNamed(pair, found.template.ownNames) &&
+        !mainPairs.includes(pair)
+      )
+    })
+
+    // A parameter the main URL sets, given under another value, is read differently from server
+    // to server.
+    if (hasOtherValue) {
       return
     }
 
