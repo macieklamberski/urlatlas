@@ -439,7 +439,9 @@ const compileTemplate = (
     const match = regex.exec(url.hostname + url.pathname)
     const rawParams: RawParams = {}
 
-    if (!match || !readRawGroups(rawParams, match.groups)) {
+    // A row that repeats a parameter name is read loosely, so a URL that gives the name once is
+    // not written as the row writes it.
+    if (!match || repeatedNames.length > 0 || !readRawGroups(rawParams, match.groups)) {
       return
     }
 

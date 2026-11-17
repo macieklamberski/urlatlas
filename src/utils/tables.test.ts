@@ -60,19 +60,33 @@ const spellings = defineUrls([
   {
     key: 'topic',
     main: 'https://feeds.example.com/topic/{topic}',
-    aliases: ['https://example.com/topics.rss?topic={topic}'],
+    aliases: ['https://example.com/topics.rss?topic={topic}', 'https://example.com/t/{topic}.rss'],
   },
   {
     key: 'user',
     main: 'https://feeds.example.com/user.xml?q=by:{username} sort:time',
-    aliases: ['https://example.com/user.xml?q=by:{username}', 'https://example.com/old?alt=rss'],
+    aliases: ['https://example.com/user.xml?q=by:{username}'],
   },
   {
     key: 'issue',
     main: 'https://feeds.example.com/issue/{issue}.xml',
-    aliases: ['https://example.com/si/{issue}/{issue}.xml', 'https://example.com/list.php?xml'],
+    aliases: ['https://example.com/si/{issue}/{issue}.xml'],
+  },
+  {
+    key: 'format',
+    main: 'https://feeds.example.com/posts?alt=rss',
+    aliases: ['https://example.com/old?alt=rss'],
+  },
+  {
+    key: 'flagged',
+    main: 'https://feeds.example.com/list.rss',
+    aliases: ['https://example.com/list.php?xml'],
   },
 ])
+
+const rooted = defineUrls([{ key: 'site', main: '{root}/feed.xml', aliases: ['{root}/rss.xml'] }], {
+  hosts: { tenants: ['example.net'] },
+})
 
 const wwwTenants = defineUrls(
   [
@@ -520,6 +534,65 @@ describe('defineUrls', () => {
       const expected = 'https://example.org/rss'
 
       expect(wwwTenants.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write the main URL when the URL gives its parameter the same value', () => {
+      const value = 'https://alice.example.org/rss.xml?alt=rss'
+      const expected = 'https://alice.example.org/feeds/posts/default?alt=rss'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a value that leaves a single dot as a segment', () => {
+      const value = 'https://example.com/t/..rss'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an escaped dot segment', () => {
+      const value = 'https://example.com/t/%2E%2e.rss'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write an http alias of a main URL that writes http', () => {
+      const value = 'http://new.example.com/feed'
+      const expected = 'http://legacy.example.com/feed.xml'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a main URL only a parser respells', () => {
+      const value = 'HTTPS://FEEDS.EXAMPLE.COM/alice/rss20.xml'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write an alias on a root', () => {
+      const value = 'https://alice.example.net/rss.xml'
+      const expected = 'https://alice.example.net/feed.xml'
+
+      expect(rooted.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should drop an empty pair between kept parameters', () => {
+      const value = 'https://example.com/alice/rss20.xml?a=1&&b=2'
+      const expected = 'https://feeds.example.com/alice/rss20.xml?a=1&b=2'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a URL that gives a repeated parameter once', () => {
+      const repeated = defineUrls([
+        {
+          key: 'pair',
+          main: 'https://feeds.example.com/pair.xml?id={id}',
+          aliases: ['https://example.com/pair.xml?id={id}&id={id}'],
+        },
+      ])
+      const value = 'https://example.com/pair.xml?id=7'
+
+      expect(repeated.getMainUrl(value)).toBeUndefined()
     })
 
     it('should return undefined for an alias without a value the main URL needs', () => {

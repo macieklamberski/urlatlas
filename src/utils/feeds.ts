@@ -9,10 +9,6 @@ import type {
 } from '../types.js'
 import { defineUrls } from './tables.js'
 
-// The rewrite of each feed table, kept off the table so a caller reaches it only through
-// `getMainFeedUrl`, which asks the platform's claim guard first.
-const mainUrlFns = new WeakMap<object, (url: string) => string | undefined>()
-
 // One table of a platform's feed URLs, each row keyed by its kind. A hint is keyed
 // `{platform}:{kind}`, as `dailymotion:playlist`.
 export const defineFeedUrls = <const Key extends string>(
@@ -69,7 +65,7 @@ export const defineFeedUrls = <const Key extends string>(
     return { uri: uris.length === 1 ? uris[0] : uris, hint: composeHint(key, format) }
   }
 
-  const table: FeedUrlTable<Key> = {
+  return {
     getFeedUrl: (key, params, format) => getFeedUrlOn(urls, key, params, format),
     getFeedEntry: (key, params, format) => getFeedEntryOn(urls, key, params, format),
     getFeedSpellings: (key, params, format) => getFeedSpellingsOn(urls, key, params, format),
@@ -82,6 +78,7 @@ export const defineFeedUrls = <const Key extends string>(
 
       return composeHint(match.key, match.row.format)
     },
+    getMainFeedUrl: urls.getMainUrl,
     read: urls.read,
     forUrl: (url) => {
       const page = urls.forUrl(url)
@@ -97,10 +94,6 @@ export const defineFeedUrls = <const Key extends string>(
       }
     },
   }
-
-  mainUrlFns.set(table, urls.getMainUrl)
-
-  return table
 }
 
 // The main URL of a feed, from the first platform that claims the URL. A platform's own
@@ -110,7 +103,7 @@ export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string 
     const getFeedHint = platform.getFeedHint ?? platform.feeds.getFeedHint
 
     if (getFeedHint(url)) {
-      return mainUrlFns.get(platform.feeds)?.(url)
+      return platform.feeds.getMainFeedUrl(url)
     }
   }
 }
