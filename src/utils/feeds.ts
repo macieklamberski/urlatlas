@@ -118,14 +118,16 @@ export const getMainSiteUrl = (url: string, platforms: Array<Platform>): string 
     return
   }
 
-  const { pathname, search, hash } = parsedUrl
+  // An origin holds no credentials, and none are left here, so the rest of the URL starts where
+  // the origin ends, with an empty query or fragment as written.
+  const rest = parsedUrl.href.slice(parsedUrl.origin.length)
 
   for (const platform of platforms) {
     const mainOrigin = platform.sites?.getMainUrl(parsedUrl.origin)
 
     // A rewritten origin can end in the slash of its root, which the path brings again.
     if (mainOrigin) {
-      return `${mainOrigin.replace(trailingSlashRegex, '')}${pathname}${search}${hash}`
+      return `${mainOrigin.replace(trailingSlashRegex, '')}${rest}`
     }
   }
 }

@@ -62,6 +62,12 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('blogspot', () => {
   describe('getFeedHint', () => {
+    it('should return undefined for an alt no row lists on a path that names the RSS feed', () => {
+      const value = 'https://example.blogspot.com/rss.xml?alt=rss2'
+
+      expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
       expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -74,6 +80,18 @@ describe('blogspot', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should return undefined for an escaped alt=rss on a path that names the Atom feed', () => {
+      const value = 'https://example.blogspot.com/atom.xml?%61lt=rss'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
+    it('should return undefined for an alt name split by a tab', () => {
+      const value = 'https://example.blogspot.com/atom.xml?al\tt=rss'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
     it('should return undefined for alt=rss on a path that names the Atom feed', () => {
       const value = 'https://example.blogspot.com/atom.xml?alt=rss'
 
@@ -98,6 +116,13 @@ describe('blogspot', () => {
   })
 
   describe('getMainSiteUrl', () => {
+    it('should keep an empty query of a page as written', () => {
+      const value = 'http://example.blogspot.de/2020/01/post.html?'
+      const expected = 'https://example.blogspot.com/2020/01/post.html?'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
+    })
+
     it('should return undefined for a page with credentials in its URL', () => {
       const value = 'http://alice:secret@example.blogspot.de/2020/01/post.html'
 

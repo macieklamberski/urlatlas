@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogger } from './blogger.js'
 
@@ -34,9 +34,10 @@ describe('blogger', () => {
   describe('read', () => {
     it('should read the rss row when a default alt stands beside alt=rss', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
+      const expected: FeedFormat = 'rss'
       const format = blogger.feeds.read(value)?.row.format
 
-      expect(format).toBe('rss')
+      expect(format).toBe(expected)
     })
   })
 
@@ -70,6 +71,12 @@ describe('blogger', () => {
       expect(blogger.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for an alt no row lists under an escaped name', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?%61lt=rss2'
+
+      expect(blogger.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a page of the site', () => {
       const value = 'https://www.blogger.com/about'
 
@@ -86,6 +93,19 @@ describe('blogger', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=rss2'
 
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
+    it('should return undefined for an alt no row lists under an escaped name', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?%61lt=rss2'
+
+      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
+    it('should drop a default alt followed by a space', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom '
+      const expected = 'https://www.blogger.com/feeds/123/posts/default'
+
+      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
     })
 
     it('should return undefined for a URL with credentials and a default alt', () => {
