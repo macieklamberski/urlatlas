@@ -217,6 +217,13 @@ const boards = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by
   lenient: { case: ['board'] },
 })
 
+const paired = defineUrls(
+  [{ key: 'pair', main: 'https://example.com/pair.rss?r={query}x{other}' }],
+  {
+    lenient: { case: ['query', 'other'] },
+  },
+)
+
 const localized = defineUrls(
   [
     {
@@ -240,6 +247,12 @@ const slashed = defineUrls([
   { key: 'page', main: 'https://example.com/{user}/' },
   { key: 'blog', main: 'https://example.com/blog/{user}/', lenient: { trailingSlash: true } },
   { key: 'posts', main: 'https://example.com/blog/{user}' },
+])
+
+const profiles = defineUrls([
+  { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
+  { key: 'page', main: 'https://example.com/@{user}/' },
+  { key: 'about', main: 'https://example.com/about/' },
 ])
 
 const listed = defineUrls([
@@ -274,6 +287,19 @@ const ampersandRoutes = defineUrls(
   ],
   { lenient: { ampersandEntity: true }, keptParams: ['page'] },
 )
+
+const ampersandPairs = defineUrls(
+  [
+    { key: 'one', main: 'https://example.com/feed?a={a}' },
+    { key: 'two', main: 'https://example.com/feed?a={a}&b={b}' },
+  ],
+  { lenient: { ampersandEntity: true } },
+)
+
+const ampersandPair = defineUrls([
+  { key: 'one', main: 'https://example.com/feed?a={a}' },
+  { key: 'two', main: 'https://example.com/feed?a={a}&b={b}', lenient: { ampersandEntity: true } },
+])
 
 const ampersandItems = defineUrls(
   [
@@ -324,7 +350,13 @@ const escaped = defineUrls([
     lenient: { escapes: ['topic'] },
   },
   { key: 'blog', main: 'https://example.com/blogs/{blog}feed', lenient: { escapes: ['blog'] } },
+  { key: 'pages', main: 'https://example.com/blogs/{path*}' },
 ])
+
+const checkedTags = defineUrls([{ key: 'tag', main: 'https://example.com/tags/{tag}/feed' }], {
+  lenient: { case: ['tag'], escapes: ['tag'] },
+  checks: { tag: (value) => !value.includes(':') },
+})
 
 describe('defineUrls', () => {
   describe('read', () => {
@@ -1119,6 +1151,31 @@ describe('defineUrls', () => {
       expect(joined.getMainUrl(value)).toBeUndefined()
     })
 
+    it('should return undefined for a path value whose escape holds the fixed text in another case', () => {
+      const value = 'https://example.com/Art_by_Alice%5FBY%5FBob'
+
+      expect(joined.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a query value whose escape holds the fixed text in another case', () => {
+      const value = 'https://example.com/pair.rss?r=AxB%58C'
+
+      expect(paired.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a lowercased query value that holds the fixed text beside it', () => {
+      const value = 'https://example.com/pair.rss?r=AXxB'
+
+      expect(paired.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should run the check of a value under the escapes mark on its escapes', () => {
+      const value = 'https://example.com/tags/A%3AB/feed'
+      const expected = 'https://example.com/tags/a%3Ab/feed'
+
+      expect(checkedTags.getMainUrl(value)).toBe(expected)
+    })
+
     it('should keep a value as written on a row that turns the mark off', () => {
       const value = 'https://feeds.example.com/tags.rss?tag=News'
 
@@ -1161,13 +1218,13 @@ describe('defineUrls', () => {
     it('should not read true as the case mark', () => {
       const table = defineUrls([
         {
-          key: 'posts',
-          main: 'https://example.com/feed',
+          key: 'user',
+          main: 'https://example.com/users/{user}',
           // @ts-expect-error: The case mark takes a list of placeholder names.
           lenient: { case: true },
         },
       ])
-      const value = 'https://example.com/FEED'
+      const value = 'https://example.com/users/Alice'
 
       expect(table.getMainUrl(value)).toBeUndefined()
     })
@@ -1214,6 +1271,25 @@ describe('defineUrls', () => {
       const value = 'https://example.com/blog/alice'
 
       expect(slashed.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a trailing slash another row writes after fixed text given as an escape', () => {
+      const value = 'https://example.com/%40alice/'
+
+      expect(profiles.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a trailing slash another row writes after fixed text in another case', () => {
+      const value = 'https://example.com/About/'
+
+      expect(profiles.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should not mark a trailing slash another row writes after an escape as exact', () => {
+      const value = 'https://example.com/%61bout/'
+      const match = profiles.read(value)
+
+      expect(match?.isExact).toBe(false)
     })
 
     it('should not mark a trailing slash as exact on a row that turns the mark off', () => {
@@ -1324,6 +1400,37 @@ describe('defineUrls', () => {
       expect(ampersandItems.read(value)).toBeUndefined()
     })
 
+    it('should return no main URL for a doubled &amp;', () => {
+      const value = 'https://example.com/feed?a=1&amp;amp;b=2'
+
+      expect(ampersandPairs.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return no main URL for a doubled &amp; before another pair', () => {
+      const value = 'https://example.com/feed?zz=1&amp;amp;b=2&a=1'
+
+      expect(ampersandPairs.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return no main URL for a first pair that starts with amp;', () => {
+      const value = 'https://example.com/feed?amp;b=2&a=1'
+
+      expect(ampersandPairs.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should not mark a doubled &amp; as exact', () => {
+      const value = 'https://example.com/feed?a=1&amp;amp;b=2'
+      const match = ampersandPairs.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should return no main URL where the sorted query reads as a row under the mark', () => {
+      const value = 'https://example.com/feed?amp;b=2&a=1'
+
+      expect(ampersandPair.getMainUrl(value)).toBeUndefined()
+    })
+
     it('should read 200 kB of &amp; within a second', () => {
       const value = `https://example.com/Feed.ashx?M=LD${'&amp;ID=7'.repeat(22000)}`
       const startedAt = performance.now()
@@ -1347,6 +1454,38 @@ describe('defineUrls', () => {
       const value = 'https://example.com/search.rss?q=4%3A7'
       const expected: Record<string, string> = { query: '4%3A7' }
       const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read a path value with an escape of several bytes', () => {
+      const value = 'https://example.com/feed/tag/caf%C3%A9'
+      const expected: Record<string, string> = { tag: 'caf%C3%A9' }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read a query value with an escape of several bytes', () => {
+      const value = 'https://example.com/find.rss?q=caf%C3%A9'
+      const expected: Record<string, string> = { query: 'caf%C3%A9' }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read a value as decoded where the mark is no list', () => {
+      const table = defineUrls([
+        {
+          key: 'tag',
+          main: 'https://example.com/feed/tag/{tag}',
+          // @ts-expect-error: The escapes mark takes a list of placeholder names.
+          lenient: { escapes: true },
+        },
+      ])
+      const value = 'https://example.com/feed/tag/4%3A7'
+      const expected: Record<string, string> = { tag: '4:7' }
+      const match = table.read(value)
 
       expect(match?.params).toEqual(expected)
     })
@@ -1468,7 +1607,7 @@ describe('defineUrls', () => {
       expect(match?.params).toEqual(expected)
     })
 
-    it('should return undefined for fixed text that starts inside an escape', () => {
+    it('should return undefined for fixed text that starts inside an escape, beside a looser row', () => {
       const value = 'https://example.com/blogs/news%2Feed'
 
       expect(escaped.read(value)).toBeUndefined()

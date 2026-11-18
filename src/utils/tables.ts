@@ -6,6 +6,7 @@ import {
   getQueryParamValues,
   getSubdomain,
   isAnyOf,
+  isBoolean,
   isHttpUrl,
   isString,
   parseUrl,
@@ -43,9 +44,9 @@ type CompiledTemplate = {
   // spelling a mark covers is read in the template's, with the URL written that way.
   readRawParams: (url: URL, isWwwOptional: boolean) => RawRead | undefined
   // Whether the trailing slash mark writes the path with another trailing slash, and whether the
-  // template takes a host and path as given.
+  // template takes a host and decoded path with the trailing slash the path has.
   isSlashRespelled: (pathname: string) => boolean
-  takesRawHostPath: (hostPath: string, isWwwOptional: boolean) => boolean
+  takesSlashedHostPath: (hostPath: string, isWwwOptional: boolean) => boolean
   // Whether the ampersand mark covers the template, so `&amp;` in a query is read as `&`.
   isAmpersandEntityRead: boolean
   // The template's URL with values written as they were read, and the query no row names kept.
@@ -150,20 +151,14 @@ const decodeQueryValue = (value: string): string => {
   return getQueryParamValues(`value=${value}`, 'value', everyValue)[0] ?? ''
 }
 
-// Where a place in a decoded text lies in the text it was decoded from: nowhere inside an escape,
-// and nowhere at all when the pieces decode to another text than the whole.
-const alignRaw = (raw: string, decoded: string, decode: (text: string) => string) => {
+// Where a place in a decoded text lies in the text it was decoded from: nowhere inside an escape.
+const alignRaw = (raw: string, decode: (text: string) => string) => {
   const tokens = raw.match(escapeTokenRegex) ?? []
   const decodedTokens = tokens.map(decode)
-  const isAligned = decodedTokens.join('') === decoded
 
   return (offset: number): number | undefined => {
     let rawStart = 0
     let decodedStart = 0
-
-    if (!isAligned) {
-      return
-    }
 
     for (const [index, token] of tokens.entries()) {
       const decodedEnd = decodedStart + decodedTokens[index].length
@@ -403,7 +398,7 @@ const compileTemplate = (
     decoded: string,
     decode: (text: string) => string,
   ): boolean => {
-    const toRawOffset = alignRaw(raw, decoded, decode)
+    const toRawOffset = alignRaw(raw, decode)
     // A query value is matched without the spaces around it.
     const shift = decoded.length - decoded.trimStart().length
 
@@ -488,6 +483,9 @@ const compileTemplate = (
   // Matched on the path as given, with the indices a case mark lowercases.
   const rawAsGivenRegex = toHostPathRegex(false, rawPathSource, 'd')
   const rawOptionalWwwRegex = toHostPathRegex(true, rawPathSource, 'd')
+  const slashedPathSource = path ? `${pathSource}${path.endsWith('/') ? '/' : ''}` : '/?'
+  const slashedAsGivenRegex = toHostPathRegex(false, slashedPathSource, 'i')
+  const slashedOptionalWwwRegex = toHostPathRegex(true, slashedPathSource, 'i')
   const escapedQueryNames = query
     .filter(([, value]) => holdsPlaceholder(value, lenient?.escapes))
     .map(([name]) => name)
@@ -604,17 +602,27 @@ const compileTemplate = (
     })
   }
 
-  // A raw value as `readParams` returns it, which is what its check reads.
-  const toReadValue = (value: string, { name, part }: Captured): string => {
-    if (part === 'host' || lenient?.escapes?.includes(name)) {
+  // A raw value as the pattern of `readParams` matches it.
+  const decodeValue = (value: string, part: UrlPart): string => {
+    if (part === 'host') {
       return value
     }
 
     return part === 'path' ? decodePath(value) : decodeQueryValue(value).trim()
   }
 
-  // The text a match ran on and its values, the values the case mark covers in lowercase.
-  const lowercaseValues = (match: RegExpExecArray, fixedTexts: Array<string>) => {
+  // A raw value as `readParams` returns it, which is what its check reads.
+  const toReadValue = (value: string, { name, part }: Captured): string => {
+    return lenient?.escapes?.includes(name) ? value : decodeValue(value, part)
+  }
+
+  // The text a match ran on and its values, the values the case mark covers in lowercase. The
+  // decoded match is the one `readParams` read the same text by.
+  const lowercaseValues = (
+    match: RegExpExecArray,
+    fixedTexts: Array<string>,
+    readDecodedMatch: () => RegExpExecArray | null,
+  ) => {
     const groups = { ...match.groups }
     let text = match.input
 
@@ -642,7 +650,18 @@ const compileTemplate = (
       return countOccurrences(text, fixedText) > countOccurrences(match.input, fixedText)
     })
 
-    if (text !== match.input && hasNewFixedText) {
+    if (text === match.input) {
+      return { text, groups }
+    }
+
+    // Fixed text given as an escape or in another case, as `%5FBY%5F` for `_by_`, splits the URL
+    // as written at another place than the one its values were read at.
+    const decodedValues = Object.values(readDecodedMatch()?.groups ?? {})
+    const isSplitAsRead = Object.entries(match.groups ?? {}).every(([group, value], index) => {
+      return decodeValue(value, getCaptured(group).part) === decodedValues[index]
+    })
+
+    if (hasNewFixedText || !isSplitAsRead) {
       return
     }
 
@@ -664,8 +683,8 @@ const compileTemplate = (
     return respellSlash(pathname) !== pathname
   }
 
-  const takesRawHostPath = (hostPath: string, isWwwOptional: boolean): boolean => {
-    return (isWwwOptional ? rawOptionalWwwRegex : rawAsGivenRegex).test(hostPath)
+  const takesSlashedHostPath = (hostPath: string, isWwwOptional: boolean): boolean => {
+    return (isWwwOptional ? slashedOptionalWwwRegex : slashedAsGivenRegex).test(hostPath)
   }
 
   const readRawParams = (url: URL, isWwwOptional: boolean): RawRead | undefined => {
@@ -680,7 +699,9 @@ const compileTemplate = (
       return
     }
 
-    const respelledHostPath = lowercaseValues(match, fixedPathTexts)
+    const respelledHostPath = lowercaseValues(match, fixedPathTexts, () => {
+      return (isWwwOptional ? optionalWwwRegex : asGivenRegex).exec(toTableUrl(url).hostPath)
+    })
 
     if (!respelledHostPath || !readRawGroups(rawParams, respelledHostPath.groups)) {
       return
@@ -689,7 +710,7 @@ const compileTemplate = (
     const pairs = url.search.replace(leadingQuestionMarkRegex, '').split('&')
     let isQueryRespelled = false
 
-    for (const [name, rawRegex, fixedTexts] of rawQueryRegexes) {
+    for (const [queryIndex, [name, rawRegex, fixedTexts]] of rawQueryRegexes.entries()) {
       const [index, ...others] = [...pairs.keys()].filter((pairIndex) => {
         return isAnyOf(decodePercent(pairs[pairIndex].split('=')[0]), name)
       })
@@ -725,7 +746,9 @@ const compileTemplate = (
         return
       }
 
-      const respelledValue = lowercaseValues(queryMatch, fixedTexts)
+      const respelledValue = lowercaseValues(queryMatch, fixedTexts, () => {
+        return queryRegexes[queryIndex][1].exec(decodeValue(queryMatch.input, 'query'))
+      })
 
       if (!respelledValue || !readRawGroups(rawParams, respelledValue.groups)) {
         return
@@ -926,7 +949,7 @@ const compileTemplate = (
     readParams,
     readRawParams,
     isSlashRespelled,
-    takesRawHostPath,
+    takesSlashedHostPath,
     isAmpersandEntityRead: lenient?.ampersandEntity === true,
     getRawUrl,
     getHttpsOrigin,
@@ -951,7 +974,15 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return
     }
 
-    return { ...options.lenient, ...row.lenient }
+    const marks: UrlLenient = { ...options.lenient, ...row.lenient }
+
+    // A mark in another form than its own, as `case: true` past the types, is no mark.
+    return trimObject({
+      case: Array.isArray(marks.case) ? marks.case : undefined,
+      escapes: Array.isArray(marks.escapes) ? marks.escapes : undefined,
+      trailingSlash: isBoolean(marks.trailingSlash) ? marks.trailingSlash : undefined,
+      ampersandEntity: isBoolean(marks.ampersandEntity) ? marks.ampersandEntity : undefined,
+    })
   }
   const lenients = rows.map(getLenient)
   const compiledRows = rows.map((row, rowIndex) => {
@@ -1128,16 +1159,22 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   // A trailing slash another row writes, as `/{user}/` beside `/{user}`, is what picks that row,
   // so the trailing slash mark does not cover it.
   const readRawParams = ({ template, url, isWwwOptional }: FoundTemplate): RawRead | undefined => {
-    const hostPath = url.hostname + url.pathname
+    const path = url.pathname.replace(leadingSlashesRegex, '/')
+    const hostPath = url.hostname + decodePath(path)
     const isOtherRowSlash =
       template.isSlashRespelled(url.pathname) &&
       claimed.some((other) => {
         return (
-          other.rowIndex !== template.rowIndex && other.takesRawHostPath(hostPath, isWwwOptional)
+          other.rowIndex !== template.rowIndex &&
+          other.takesSlashedHostPath(hostPath, isWwwOptional)
         )
       })
+    // An entity left after `&amp;` is read as `&`, as in `&amp;amp;`, or a pair that starts with
+    // `amp;`, is written back as `&amp;`, which the mark reads as another query.
+    const hasEntityLeft =
+      template.isAmpersandEntityRead && url.search.replace('?', '&').includes('&amp;')
 
-    if (isOtherRowSlash) {
+    if (isOtherRowSlash || hasEntityLeft) {
       return
     }
 
@@ -1306,11 +1343,6 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return
     }
 
-    // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`.
-    if (readTemplate(mainUrl)?.template.rowIndex !== template.rowIndex) {
-      return
-    }
-
     // The fragment stays as given, as on a URL already on its main host.
     return `${mainUrl}${url.hash}`
   }
@@ -1338,7 +1370,13 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
     const mainUrl = writeMainUrl(found.template, rawRead)
 
-    if (mainUrl === found.sourceUrl.href) {
+    if (!mainUrl || mainUrl === found.sourceUrl.href) {
+      return
+    }
+
+    // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`,
+    // and so can a sorted query, as `a=1&amp;b=2` from `amp;b=2&a=1` beside a row under the mark.
+    if (readTemplate(mainUrl)?.template.rowIndex !== found.template.rowIndex) {
       return
     }
 
