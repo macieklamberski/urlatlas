@@ -134,6 +134,18 @@ const formats = defineUrls(
   { keptParams: ['max-results'] },
 )
 
+const unsorted = defineUrls([
+  {
+    key: 'search',
+    main: 'https://example.com/feed?type=RSS&q={query}',
+    aliases: ['https://old.example.com/feed?type=RSS&q={query}'],
+  },
+  { key: 'tagged', main: 'https://example.com/tags.rss?tag=news&id={id}&tag=art' },
+  { key: 'cased', main: 'https://example.com/list.rss?b=2&B=1&a={id}' },
+  { key: 'filtered', main: 'https://example.com/filter.rss?view=rss&{query}' },
+  { key: 'site', main: '{root}/index.php?type=rss&format=feed' },
+])
+
 const routes = defineUrls([
   { key: 'posts', main: 'https://example.com/feed', aliases: ['https://example.com/rss'] },
   { key: 'comments', main: 'https://example.com/feed?type=comments' },
@@ -479,6 +491,49 @@ describe('defineUrls', () => {
 
       expect(players.build('video', match?.params)).toBe(value)
     })
+
+    it('should sort the query by name, the parameters the row sets included', () => {
+      const value = { query: 'feeds' }
+      const expected = 'https://example.com/feed?q=feeds&type=RSS'
+
+      expect(unsorted.build('search', value)).toBe(expected)
+    })
+
+    it('should keep the order of parameters under one name', () => {
+      const value = { id: '7' }
+      const expected = 'https://example.com/tags.rss?id=7&tag=news&tag=art'
+
+      expect(unsorted.build('tagged', value)).toBe(expected)
+    })
+
+    it('should keep the order of one name in two cases', () => {
+      const value = { id: '7' }
+      const expected = 'https://example.com/list.rss?a=7&b=2&B=1'
+
+      expect(unsorted.build('cased', value)).toBe(expected)
+    })
+
+    it('should sort a passed query together with the parameters of the row', () => {
+      const value = { query: 'year=2024&author=alice' }
+      const expected = 'https://example.com/filter.rss?author=alice&view=rss&year=2024'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should write a URL the main URL of its row leaves alone', () => {
+      const value = unsorted.build('search', { query: 'feeds' }) ?? ''
+
+      expect(unsorted.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should sort 200 kB of a passed query within a second', () => {
+      const value = { query: 'b=1&a=1&'.repeat(25000) }
+      const startedAt = performance.now()
+
+      unsorted.build('filtered', value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
   })
 
   describe('buildAll', () => {
@@ -493,11 +548,39 @@ describe('defineUrls', () => {
       expect(players.buildAll('video', value)).toEqual(expected)
     })
 
+    it('should sort the query of every URL by name', () => {
+      const value = { query: 'feeds' }
+      const expected = [
+        'https://example.com/feed?q=feeds&type=RSS',
+        'https://old.example.com/feed?q=feeds&type=RSS',
+      ]
+
+      expect(unsorted.buildAll('search', value)).toEqual(expected)
+    })
+
     it('should return no URL when the values fill no row of the key', () => {
       const value = {}
       const expected: Array<string> = []
 
       expect(players.buildAll('video', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should sort the query of a URL built for a page', () => {
+      const value = 'https://example.com/about'
+      const expected = 'https://example.com/index.php?format=feed&type=rss'
+      const page = unsorted.forUrl(value)
+
+      expect(page?.build('site')).toBe(expected)
+    })
+
+    it('should sort the query of every URL built for a page', () => {
+      const value = 'https://example.com/about'
+      const expected = ['https://example.com/index.php?format=feed&type=rss']
+      const page = unsorted.forUrl(value)
+
+      expect(page?.buildAll('site')).toEqual(expected)
     })
   })
 
@@ -683,6 +766,13 @@ describe('defineUrls', () => {
       spellings.getMainUrl(value)
 
       expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
+
+    it('should write an alias as the URL its row builds', () => {
+      const value = 'https://old.example.com/feed?type=RSS&q=feeds'
+      const expected = 'https://example.com/feed?q=feeds&type=RSS'
+
+      expect(unsorted.getMainUrl(value)).toBe(expected)
     })
 
     it('should keep the order of parameters under one name', () => {

@@ -167,6 +167,26 @@ const decodePath = (path: string): string => {
     .join('/')
 }
 
+// A name is read in any case, so two cases of one name are one name here too.
+const getPairName = (pair: string): string => {
+  return decodePercent(pair.split('=')[0]).toLowerCase()
+}
+
+// A table writes a query sorted by name, in a main URL and in a built one alike, so one feed has
+// one spelling whatever order the URL or the row had. Pairs of one name keep their order.
+const sortPairs = (pairs: Array<string>): Array<string> => {
+  return pairs.toSorted((left, right) => {
+    const leftName = getPairName(left)
+    const rightName = getPairName(right)
+
+    if (leftName === rightName) {
+      return 0
+    }
+
+    return leftName < rightName ? -1 : 1
+  })
+}
+
 const toTableUrl = (url: URL): TableUrl => {
   // A doubled slash after the host names the same feed: pages link `host//feed` for `host/feed`.
   const path = url.pathname.replace(leadingSlashesRegex, '/')
@@ -764,7 +784,8 @@ const compileTemplate = (
       .filter((part) => part)
       .join('&')
       .replace(nonAsciiRegex, encodeURIComponent)
-    const builtQuery = joinedQuery ? `?${joinedQuery}` : ''
+    const sortedQuery = sortPairs(joinedQuery.split('&')).join('&')
+    const builtQuery = sortedQuery ? `?${sortedQuery}` : ''
 
     // A root is written as given, without the trailing slash the path brings.
     const origin = isRootTemplate
@@ -1105,22 +1126,6 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
     // A parameter no template names stays, and with a list only when the list names it.
     const isKept = (pair: string): boolean => !keptParams || isNamed(pair, keptParams)
-    // A name is read in any case, so two cases of one name are one name here too.
-    const getName = (pair: string): string => decodePercent(pair.split('=')[0]).toLowerCase()
-    // A main URL writes its query sorted by name, so one feed has one spelling whatever order the
-    // URL had. Pairs of one name keep their order.
-    const sortPairs = (unsortedPairs: Array<string>): Array<string> => {
-      return unsortedPairs.toSorted((left, right) => {
-        const leftName = getName(left)
-        const rightName = getName(right)
-
-        if (leftName === rightName) {
-          return 0
-        }
-
-        return leftName < rightName ? -1 : 1
-      })
-    }
 
     if (!template.isAlias) {
       const origin = url.port ? undefined : main.getHttpsOrigin(rawParams)
