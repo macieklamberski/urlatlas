@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { isString } from 'trousse'
 import { defaultPlatforms } from './defaults.js'
-import type { FeedUrlRow, Platform, UrlParams } from './types.js'
+import type { FeedUrlRow, Platform, UrlParams, UrlTable } from './types.js'
 import { defineUrls } from './utils/tables.js'
 
 const placeholderRegex = /\{(\w+)\*?\}/g
@@ -33,9 +33,14 @@ const getHost = ({ hosts }: Platform): string => {
   return 'example.com'
 }
 
+type BuiltRow = {
+  table: UrlTable<string, FeedUrlRow>
+  value: string
+}
+
 // A table of the main URL alone builds it, where the platform builds an earlier row of the key
-// that the same values fill.
-const buildMainUrl = (platform: Platform, row: FeedUrlRow): string => {
+// that the same values fill, and reads it, where the platform leaves a `{root}` row unread.
+const buildMainRow = (platform: Platform, row: FeedUrlRow): BuiltRow => {
   const host = getHost(platform)
   const names = [...row.main.matchAll(placeholderRegex)].map(([, name]) => name)
   const params: UrlParams = {
@@ -45,13 +50,14 @@ const buildMainUrl = (platform: Platform, row: FeedUrlRow): string => {
     root: `https://${host}`,
   }
   const mainRow: FeedUrlRow = { ...row, aliases: [] }
-  const url = defineUrls([mainRow], { hosts: { exact: [host] } }).build(row.key, params)
+  const table = defineUrls([mainRow], { hosts: { exact: [host] } })
+  const value = table.build(row.key, params)
 
-  if (!url) {
+  if (!value) {
     throw new Error(`No URL built for ${row.main}`)
   }
 
-  return url
+  return { table, value }
 }
 
 type RowCase = {
@@ -63,10 +69,26 @@ const rowCases: Array<RowCase> = defaultPlatforms.flatMap((platform) => {
   return platform.feeds.rows.map((row) => ({ platform, row }))
 })
 
-describe('defaultPlatforms', () => {
-  it.each(rowCases)('should build $row.main as a URL its main URL leaves alone', (rowCase) => {
-    const value = buildMainUrl(rowCase.platform, rowCase.row)
+// A build-only row is never read, so no table has a main URL for what it builds.
+const readCases = rowCases.filter(({ row }) => !row.isBuildOnly)
 
-    expect(rowCase.platform.feeds.getMainFeedUrl(value) ?? value).toBe(value)
+describe('defaultPlatforms', () => {
+  it.each(readCases)('should build $row.main as a URL its table reads', (rowCase) => {
+    const { table, value } = buildMainRow(rowCase.platform, rowCase.row)
+    const match = table.read(value)
+
+    expect(match?.isExact).toBe(true)
+  })
+
+  it.each(rowCases)('should build $row.main as a URL its table leaves alone', (rowCase) => {
+    const { table, value } = buildMainRow(rowCase.platform, rowCase.row)
+
+    expect(table.getMainUrl(value)).toBeUndefined()
+  })
+
+  it.each(rowCases)('should build $row.main as a URL its platform leaves alone', (rowCase) => {
+    const { value } = buildMainRow(rowCase.platform, rowCase.row)
+
+    expect(rowCase.platform.feeds.getMainFeedUrl(value)).toBeUndefined()
   })
 })

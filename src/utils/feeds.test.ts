@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
-import type { FeedEntry, FeedHint, Platform } from '../types.js'
+import type { FeedEntry, FeedHint, FeedUrlRow, Platform } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl } from './feeds.js'
 
 const feeds = defineFeedUrls(
@@ -197,6 +197,17 @@ describe('defineFeedUrls', () => {
       defineFeedUrls('example', [{ key: 'blog', main: 'https://{username}.{domain}/feed' }])
 
     expect(throwing).toThrow('No hosts for the blog feed')
+  })
+
+  describe('rows', () => {
+    it('should return the rows it was given', () => {
+      const expected: Array<FeedUrlRow<'page'>> = [
+        { key: 'page', main: 'https://www.example.com/feed/{directory*}/' },
+        { key: 'page', main: 'https://www.example.com/feed/{path*}' },
+      ]
+
+      expect(directoryFeeds.rows).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
