@@ -5,6 +5,10 @@ import { deviantart } from './deviantart.js'
 const claimedCases: Array<[string, FeedHint]> = [
   ['https://backend.deviantart.com/rss.xml?q=special:dd', { key: 'deviantart:daily-deviations' }],
   [
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd',
+    { key: 'deviantart:daily-deviations' },
+  ],
+  [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=by:yuumei+sort:time+meta:all',
     { key: 'deviantart:deviations' },
   ],

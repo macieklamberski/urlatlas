@@ -138,6 +138,16 @@ const routes = defineUrls([
   { key: 'list', main: 'https://example.com/list?sort={sort}' },
 ])
 
+const sections = defineUrls([
+  { key: 'posts', main: 'https://example.com/news/feed' },
+  { key: 'comments', main: 'https://example.com/{section}/feed?type=comments' },
+])
+
+const wwwRoutes = defineUrls([
+  { key: 'posts', main: 'https://www.example.com/feed' },
+  { key: 'comments', main: 'https://example.com/feed?type=comments' },
+])
+
 const keptFormats = defineUrls(
   [
     { key: 'posts', main: 'https://example.com/feed' },
@@ -798,6 +808,32 @@ describe('defineUrls', () => {
       const main = passedFormats.read(value)?.row.main
 
       expect(main).toBe(expected)
+    })
+
+    it('should return no main URL for an alias whose parameter picks another row on the main path', () => {
+      const value = 'https://example.com/rss?type=comments'
+
+      expect(routes.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should read a parameter another path sets as a parameter of no row', () => {
+      const value = 'https://example.com/list?sort=new&type=other'
+      const expected = 'list'
+      const key = routes.read(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should return undefined for a value a template with a placeholder path sets', () => {
+      const value = 'https://example.com/news/feed?type=other'
+
+      expect(sections.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a value a template on the host without www sets', () => {
+      const value = 'https://example.com/feed?type=other'
+
+      expect(wwwRoutes.read(value)).toBeUndefined()
     })
 
     it('should read 200 kB of a listed value within a second', () => {

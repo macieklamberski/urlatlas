@@ -733,22 +733,37 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   const keySelectorNames: Record<string, Array<string>> = Object.fromEntries(
     keys.map((key) => [key, getSelectorNames(key)]),
   )
-  // The host and path a template takes, whatever its placeholders are named.
-  const shapes = compiled.map((template) => {
-    return template.asGivenRegex.source.replace(captureRegex, '(?:')
-  })
-  // A parameter another template on the same host and path sets to a fixed value, and this one
-  // does not set, tells the two apart too, also across keys, as `type=comments` on `/feed`.
-  const pathSelectorNames = compiled.map((template, index) => {
+  // A parameter another template taking the same host and path sets to a value this one does
+  // not set, tells the two apart too, also across keys, as `type=comments` on `/feed`.
+  const getPathSelectorNames = (
+    template: CompiledTemplate,
+    hostPath: string,
+    isWwwOptional: boolean,
+  ): Array<string> => {
     return compiled
-      .filter((_candidate, candidateIndex) => shapes[candidateIndex] === shapes[index])
-      .flatMap((candidate) => candidate.fixedQuery.map(([name]) => name))
-      .filter((name) => !isAnyOf(name, template.ownNames))
-  })
+      .filter((candidate) => {
+        return (isWwwOptional ? candidate.optionalWwwRegex : candidate.asGivenRegex).test(hostPath)
+      })
+      .flatMap((candidate) => candidate.fixedQuery)
+      .filter(([name, value]) => {
+        return !template.fixedQuery.some(([ownName, ownValue]) => {
+          return isAnyOf(name, ownName) && value === ownValue
+        })
+      })
+      .map(([name]) => name)
+  }
 
-  const hasUnlistedSelector = (template: CompiledTemplate, url: URL): boolean => {
+  const hasUnlistedSelector = (
+    template: CompiledTemplate,
+    tableUrl: TableUrl,
+    isWwwOptional: boolean,
+  ): boolean => {
+    const url = tableUrl.url
     const row = rows[template.rowIndex]
-    const names = [...keySelectorNames[row.key], ...pathSelectorNames[compiled.indexOf(template)]]
+    const names = [
+      ...keySelectorNames[row.key],
+      ...getPathSelectorNames(template, tableUrl.hostPath, isWwwOptional),
+    ]
 
     // A row that passes the page's query on takes any parameter.
     if (names.length === 0 || template.passedQueryNames.length > 0) {
@@ -783,7 +798,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
       if (params) {
         const isRefused =
-          !template.passesChecks(params) || hasUnlistedSelector(template, tableUrl.url)
+          !template.passesChecks(params) || hasUnlistedSelector(template, tableUrl, isWwwOptional)
 
         return { template, params: isRefused ? undefined : params }
       }
@@ -950,6 +965,11 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     // A parameter the main URL sets, given under another value, is read differently from server
     // to server.
     if (hasOtherValue) {
+      return
+    }
+
+    // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`.
+    if (readTemplate(mainUrl)?.template.rowIndex !== found.template.rowIndex) {
       return
     }
 
