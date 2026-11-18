@@ -747,7 +747,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       .flatMap((candidate) => candidate.fixedQuery)
       .filter(([name, value]) => {
         return !template.fixedQuery.some(([ownName, ownValue]) => {
-          return isAnyOf(name, ownName) && value === ownValue
+          return isAnyOf(name, ownName) && isAnyOf(value, ownValue)
         })
       })
       .map(([name]) => name)
@@ -780,8 +780,9 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
         return false
       }
 
+      // A fixed value is read in any case, as the template reads it.
       return !rowFixedQuery.some(([fixedName, fixedValue]) => {
-        return isAnyOf(name, fixedName) && value === fixedValue
+        return isAnyOf(name, fixedName) && isAnyOf(value, fixedValue)
       })
     })
   }

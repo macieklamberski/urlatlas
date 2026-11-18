@@ -731,6 +731,14 @@ describe('defineUrls', () => {
       expect(formats.read(value)).toBeUndefined()
     })
 
+    it('should read a listed value in another case', () => {
+      const value = 'https://example.com/feed?ALT=RSS'
+      const expected = 'https://example.com/feed?alt=rss'
+      const main = formats.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
     it('should return undefined for a value no row lists under a name in another case', () => {
       const value = 'https://example.com/feed?ALT=rss2'
 
