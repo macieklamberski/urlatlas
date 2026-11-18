@@ -42,8 +42,8 @@ type CompiledTemplate = {
   // template takes a host and path as given.
   isSlashRespelled: (pathname: string) => boolean
   takesRawHostPath: (hostPath: string, isWwwOptional: boolean) => boolean
-  // Whether each `&amp;` in the query stands before a pair the ampersand mark covers.
-  isAmpersandEntityRead: (search: string) => boolean
+  // Whether the ampersand mark covers the template, so `&amp;` in a query is read as `&`.
+  isAmpersandEntityRead: boolean
   // The template's URL with values written as they were read, and the query no row names kept.
   getRawUrl: (rawParams: RawParams, keptQuery: string) => string | undefined
   // The origin of a template that writes `https` itself, with the host values as the URL has them.
@@ -86,9 +86,7 @@ const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
 // The escape of a `%` that starts an escape, and of a `+`, which a query reads as a space.
 const keptEscapeRegex = /%25(?=[0-9a-f]{2})|%2B/gi
-const pairNameEndRegex = /[=&]/
 const trailingEqualsRegex = /=$/
-const lastPlaceholderRegex = /\{(\w+)\*?\}$/
 
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
@@ -103,33 +101,10 @@ const toBareName = (placeholder: string): string => {
   return isMultiSegment(placeholder) ? placeholder.slice(0, -1) : placeholder
 }
 
-// Without a name, whether the mark covers any value.
-const isMarked = (
-  lenient: UrlLenient | undefined,
-  mark: keyof UrlLenient,
-  name?: string,
-): boolean => {
-  const value = lenient?.[mark]
-
-  if (value === true) {
-    return true
-  }
-
-  if (name === undefined) {
-    return (value?.length ?? 0) > 0
-  }
-
-  return value?.includes(name) ?? false
-}
-
-// Whether the text holds a placeholder the mark covers.
-const holdsMarked = (
-  text: string,
-  lenient: UrlLenient | undefined,
-  mark: keyof UrlLenient,
-): boolean => {
+// Whether the text holds one of the named placeholders.
+const holdsPlaceholder = (text: string, names: Array<string> = []): boolean => {
   return [...text.matchAll(placeholderRegex)].some(([, placeholder]) => {
-    return isMarked(lenient, mark, toBareName(placeholder))
+    return names.includes(toBareName(placeholder))
   })
 }
 
@@ -356,7 +331,7 @@ const compileTemplate = (
     for (const [group, value] of Object.entries(groups)) {
       const { name } = getCaptured(group)
 
-      if (value !== undefined && isMarked(lenient, 'escapes', name)) {
+      if (value !== undefined && lenient?.escapes?.includes(name)) {
         params[name] = value
       }
     }
@@ -424,7 +399,7 @@ const compileTemplate = (
   // Matched on the path not decoded, for the values the escapes mark covers.
   const escapedRegexes: Array<RegExp> = []
 
-  if (holdsMarked(path, lenient, 'escapes')) {
+  if (holdsPlaceholder(path, lenient?.escapes)) {
     const escapedPathSource = toRegexSource(
       path.replace(trailingSlashRegex, ''),
       '[^/]+',
@@ -440,13 +415,9 @@ const compileTemplate = (
   }
 
   const escapedQueryNames = query
-    .filter(([, value]) => holdsMarked(value, lenient, 'escapes'))
+    .filter(([, value]) => holdsPlaceholder(value, lenient?.escapes))
     .map(([name]) => name)
-  const lastPlaceholder = lastPlaceholderRegex.exec(path.replace(trailingSlashRegex, ''))?.[1]
-  const isSlashFree =
-    Boolean(path) &&
-    (lenient?.trailingSlash === true ||
-      (lastPlaceholder !== undefined && isMarked(lenient, 'trailingSlash', lastPlaceholder)))
+  const isSlashFree = Boolean(path) && lenient?.trailingSlash === true
   const queryRegexes = query.map(([name, value]): [string, RegExp] => {
     const source = toRegexSource(value, '.+', {}, false, wrapCaptureIn('query'))
 
@@ -563,7 +534,7 @@ const compileTemplate = (
   }
 
   const isCaseMarked = (group: string): boolean => {
-    return isMarked(lenient, 'case', getCaptured(group).name)
+    return lenient?.case?.includes(getCaptured(group).name) ?? false
   }
 
   // The text a match ran on, with the values the case mark covers in lowercase, matched again.
@@ -719,22 +690,6 @@ const compileTemplate = (
     return { params: rawParams, url: respelledUrl }
   }
 
-  const isAmpersandEntityRead = (search: string): boolean => {
-    if (lenient?.ampersandEntity === true) {
-      return true
-    }
-
-    const markedNames = query
-      .filter(([, value]) => holdsMarked(value, lenient, 'ampersandEntity'))
-      .map(([name]) => name)
-    const followingNames = search
-      .split('&amp;')
-      .slice(1)
-      .map((rest) => decodePercent(rest.split(pairNameEndRegex)[0]))
-
-    return markedNames.length > 0 && followingNames.every((name) => isAnyOf(name, markedNames))
-  }
-
   const getRawUrl = (rawParams: RawParams, keptQuery: string): string | undefined => {
     let isFilled = true
     // A value moved to another part of the URL is written only when it reads the same there.
@@ -881,7 +836,7 @@ const compileTemplate = (
     readRawParams,
     isSlashRespelled,
     takesRawHostPath,
-    isAmpersandEntityRead,
+    isAmpersandEntityRead: lenient?.ampersandEntity === true,
     getRawUrl,
     getHttpsOrigin,
     passesChecks,
@@ -913,7 +868,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return compileTemplate(template, row, rowIndex, index > 0, options, lenients[rowIndex])
     })
   })
-  const hasAmpersandMark = lenients.some((lenient) => isMarked(lenient, 'ampersandEntity'))
+  const hasAmpersandMark = lenients.some((lenient) => lenient?.ampersandEntity)
   const compiled = compiledRows.flat()
 
   for (const [rowIndex, row] of rows.entries()) {
@@ -1133,7 +1088,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
         const found = readTableTemplate(toTableUrl(ampersandUrl))
 
-        if (found?.template.isAmpersandEntityRead(sourceUrl.search)) {
+        if (found?.template.isAmpersandEntityRead) {
           return { ...found, sourceUrl }
         }
       }

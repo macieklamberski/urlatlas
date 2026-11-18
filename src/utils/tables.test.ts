@@ -189,6 +189,11 @@ const marked = defineUrls(
     },
     { key: 'search', main: 'https://feeds.example.com/search.rss?q={query}' },
     { key: 'tag', main: 'https://feeds.example.com/tags.rss?tag={query}', lenient: { case: [] } },
+    {
+      key: 'archive',
+      main: 'https://feeds.example.com/archive/{name}/feed',
+      lenient: { trailingSlash: false },
+    },
   ],
   { lenient: { case: ['name', 'query'], trailingSlash: true } },
 )
@@ -208,13 +213,7 @@ const listed = defineUrls([
   {
     key: 'list',
     main: 'https://example.com/lists/{user}/{list}',
-    lenient: { case: ['user'], escapes: ['user'], trailingSlash: ['user'] },
-  },
-  { key: 'tag', main: 'https://example.com/tags/{tag}', lenient: { trailingSlash: ['tag'] } },
-  {
-    key: 'category',
-    main: 'https://example.com/c/{category}.rss',
-    lenient: { trailingSlash: ['category'] },
+    lenient: { case: ['user'], escapes: ['user'] },
   },
 ])
 
@@ -227,7 +226,7 @@ const ampersands = defineUrls([
   {
     key: 'calendar',
     main: 'https://example.com/Calendar.ashx?M=CL&ID={id}&GUID={guid}',
-    lenient: { ampersandEntity: ['guid'] },
+    lenient: { ampersandEntity: false },
   },
 ])
 
@@ -241,9 +240,9 @@ const escaped = defineUrls([
     key: 'search',
     main: 'https://example.com/search.rss?q={query}',
     queryEncoding: 'form',
-    lenient: { escapes: true },
+    lenient: { escapes: ['query'] },
   },
-  { key: 'find', main: 'https://example.com/find.rss?q={query}', lenient: { escapes: true } },
+  { key: 'find', main: 'https://example.com/find.rss?q={query}', lenient: { escapes: ['query'] } },
 ])
 
 describe('defineUrls', () => {
@@ -1059,23 +1058,9 @@ describe('defineUrls', () => {
       expect(slashed.getMainUrl(value)).toBeUndefined()
     })
 
-    it('should mark a URL with a trailing slash after a named value as exact', () => {
-      const value = 'https://example.com/tags/news/'
-      const match = listed.read(value)
-
-      expect(match?.isExact).toBe(true)
-    })
-
-    it('should not mark a URL with a trailing slash after a value the list does not name as exact', () => {
-      const value = 'https://example.com/lists/alice/news/'
-      const match = listed.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should not mark a URL with a trailing slash after fixed text as exact', () => {
-      const value = 'https://example.com/c/news.rss/'
-      const match = listed.read(value)
+    it('should not mark a trailing slash as exact on a row that turns the mark off', () => {
+      const value = 'https://feeds.example.com/archive/alice/feed/'
+      const match = marked.read(value)
 
       expect(match?.isExact).toBe(false)
     })
@@ -1100,15 +1085,7 @@ describe('defineUrls', () => {
       expect(ampersands.getMainUrl(value)).toBe(expected)
     })
 
-    it('should read &amp; before the pair of a named value', () => {
-      const value = 'https://example.com/Calendar.ashx?M=CL&ID=7&amp;GUID=a1b2'
-      const expected = 'calendar'
-      const key = ampersands.read(value)?.key
-
-      expect(key).toBe(expected)
-    })
-
-    it('should return undefined for &amp; before the pair of a value the list does not name', () => {
+    it('should return undefined for &amp; on a row that turns the mark off', () => {
       const value = 'https://example.com/Calendar.ashx?M=CL&amp;ID=7&amp;GUID=a1b2'
 
       expect(ampersands.read(value)).toBeUndefined()

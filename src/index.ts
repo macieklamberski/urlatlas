@@ -42,7 +42,6 @@ export type {
   UrlCheck,
   UrlHosts,
   UrlLenient,
-  UrlLenientMark,
   UrlMatch,
   UrlParams,
   UrlRow,

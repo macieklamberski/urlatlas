@@ -10,20 +10,17 @@ export type FeedEntry = {
   hint: FeedHint
 }
 
-// A mark covers every value of the URL with `true`, or the values of the placeholders it names.
-export type UrlLenientMark = true | Array<string>
-
 // The other spellings a platform reads as the same URL, each mark resting on a fetch.
 export type UrlLenient = {
-  // A value read in any letter case. The main URL writes it in lowercase.
-  case?: UrlLenientMark
-  // A URL with or without a trailing slash. With a list, a path that ends in a named value. A
-  // slash another row writes on the same path picks that row.
-  trailingSlash?: UrlLenientMark
-  // `&amp;` between query pairs read as `&`. With a list, before the pair of a named value.
-  ampersandEntity?: UrlLenientMark
-  // A value whose percent escapes are part of it, so decoding it names another URL.
-  escapes?: UrlLenientMark
+  // The placeholders whose value is read in any letter case. The main URL writes it in lowercase.
+  case?: Array<string>
+  // The placeholders whose value keeps its percent escapes, so decoding it names another URL.
+  escapes?: Array<string>
+  // A URL with or without a trailing slash. A slash another row writes on the same path picks
+  // that row.
+  trailingSlash?: boolean
+  // `&amp;` between query pairs read as `&`.
+  ampersandEntity?: boolean
 }
 
 export type UrlRow<Key extends string = string> = {
@@ -45,7 +42,8 @@ export type UrlRow<Key extends string = string> = {
   // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
   // drops every other parameter. Without one it keeps them all.
   keptParams?: Array<string>
-  // The row's marks over the table's, key by key, so `{ case: [] }` turns the table's case off.
+  // The row's marks over the table's, key by key, so `{ case: [] }` or `{ trailingSlash: false }`
+  // turns the table's mark off.
   lenient?: UrlLenient
 }
 
