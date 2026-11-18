@@ -16,8 +16,8 @@ export type UrlLenient = {
   case?: Array<string>
   // The placeholders whose value keeps its percent escapes, so decoding it names another URL.
   escapes?: Array<string>
-  // A URL with or without a trailing slash. A slash another row writes on the same path picks
-  // that row.
+  // A URL with or without a trailing slash. A slash another row writes on the same path is not
+  // covered: such a URL is not exact and not rewritten.
   trailingSlash?: boolean
   // `&amp;` between query pairs read as `&`.
   ampersandEntity?: boolean
