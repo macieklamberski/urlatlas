@@ -387,6 +387,30 @@ const ampersandAlias = defineUrls([
   },
 ])
 
+const escapedName = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?item%20id={id}',
+    aliases: ['https://old.example.com/item/{id}'],
+  },
+])
+
+const formName = defineUrls([
+  { key: 'item', main: 'https://example.com/items?item:id={id}', queryEncoding: 'form' },
+])
+
+const questionName = defineUrls([{ key: 'item', main: 'https://example.com/items??id={id}' }])
+
+const brokenName = defineUrls([{ key: 'item', main: 'https://example.com/items?id%FF={id}' }])
+
+const movedFormat = defineUrls([
+  {
+    key: 'posts',
+    main: 'https://example.com/feed?alt=rss',
+    aliases: ['https://old.example.com/feed'],
+  },
+])
+
 describe('defineUrls', () => {
   describe('rows', () => {
     it('should return the rows it was given', () => {
@@ -2365,6 +2389,147 @@ describe('defineUrls', () => {
       }
 
       expect(throwing).toThrow('The search row keeps q, which its URL already sets')
+    })
+  })
+
+  describe('with a parameter name the row writes with an escape', () => {
+    it('should mark the URL the row builds as exact', () => {
+      const value = 'https://example.com/items?item%20id=5'
+      const match = escapedName.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should write the http spelling of the URL the row builds as its main URL', () => {
+      const value = 'http://example.com/items?item%20id=5'
+      const expected = 'https://example.com/items?item%20id=5'
+
+      expect(escapedName.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write the name on an alias as the row builds it', () => {
+      const value = 'https://old.example.com/item/5'
+      const expected = 'https://example.com/items?item%20id=5'
+
+      expect(escapedName.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should not mark the name written with + as exact', () => {
+      const value = 'https://example.com/items?item+id=5'
+      const match = escapedName.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should mark the name as the form encoding writes it as exact', () => {
+      const value = 'https://example.com/items?item%3Aid=5'
+      const match = formName.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should mark the name as the row spells it as exact', () => {
+      const value = 'https://example.com/items?item:id=5'
+      const match = formName.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should keep the name as the URL spells it', () => {
+      const value = 'http://example.com/items?item:id=5'
+      const expected = 'https://example.com/items?item:id=5'
+
+      expect(formName.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should not mark a name with an escape that is no UTF-8 as exact', () => {
+      const value = 'https://example.com/items?id%FF=5'
+      const match = brokenName.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+  })
+
+  describe('with a question mark inside a query', () => {
+    it('should build a name the row opens with a question mark', () => {
+      const value = { id: '5' }
+      const expected = 'https://example.com/items??id=5'
+
+      expect(questionName.build('item', value)).toBe(expected)
+    })
+
+    it('should read a name the row opens with a question mark', () => {
+      const value = 'https://example.com/items??id=5'
+      const expected: Record<string, string> = { id: '5' }
+      const match = questionName.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should return undefined for the name without the question mark the row opens it with', () => {
+      const value = 'https://example.com/items?id=5'
+
+      expect(questionName.read(value)).toBeUndefined()
+    })
+
+    it('should write an alias that gives a parameter of the main URL behind a name that opens with a question mark', () => {
+      const value = 'https://old.example.com/feed??page=2&alt=rss'
+      const expected = 'https://example.com/feed??page=2&alt=rss'
+
+      expect(movedFormat.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias that gives a parameter of the main URL behind a value with a question mark', () => {
+      const value = 'https://old.example.com/feed?a=1?&alt=rss'
+      const expected = 'https://example.com/feed?a=1?&alt=rss'
+
+      expect(movedFormat.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep a bare question mark of a URL it drops the trailing slash of', () => {
+      const value = 'https://feeds.example.com/alice/?'
+      const expected = 'https://feeds.example.com/alice?'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep a bare fragment mark of a URL it writes the flag of', () => {
+      const value = 'https://feeds.example.com/list.php?xml=#'
+      const expected = 'https://feeds.example.com/list.php?xml#'
+
+      expect(flaggedMain.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep a question mark that opens the first name under the ampersand mark', () => {
+      const value = 'https://example.com/old.rss??page=2&amp;a=1'
+      const expected = 'https://example.com/feed.rss??page=2&a=1'
+
+      expect(ampersandAlias.getMainUrl(value)).toBe(expected)
+    })
+  })
+
+  describe('with a URL read twice', () => {
+    it('should not let an edit of the values read change the next read', () => {
+      const value = 'https://example.com/items?id=5'
+      const expected: Record<string, string> = { id: '5' }
+      const match = moved.read(value)
+
+      if (match) {
+        match.params.id = '7'
+      }
+
+      const nextMatch = moved.read(value)
+
+      expect(nextMatch?.params).toEqual(expected)
+    })
+
+    it('should write the main URL of a URL it read before', () => {
+      const value = 'https://example.com/item/5'
+      const expected = 'https://example.com/items?id=5'
+
+      moved.read(value)
+
+      expect(moved.getMainUrl(value)).toBe(expected)
     })
   })
 })
