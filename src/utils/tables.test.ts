@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import { isLocale } from 'trousse'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlLenient, UrlMatch, UrlRow } from '../types.js'
 import { defineUrls } from './tables.js'
 
 type PlayerRow = UrlRow & { ratio?: string }
+
+const regionLocaleRegex = /^[a-z]{2}-[A-Z]{2}$/
+const digitsRegex = /^\d+$/
 
 const playerRows: Array<PlayerRow> = [
   {
@@ -180,12 +183,20 @@ const flaggedMain = defineUrls([
   },
 ])
 
+const moved = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?id={id}',
+    aliases: ['https://example.com/item/{id}'],
+  },
+])
+
 const marked = defineUrls(
   [
     {
       key: 'posts',
       main: 'https://feeds.example.com/{name}',
-      aliases: ['https://example.com/{name}/feed/'],
+      aliases: ['https://example.com/{name}/feed/', 'https://example.com/feed.php?name={name}'],
     },
     { key: 'search', main: 'https://feeds.example.com/search.rss?q={query}' },
     { key: 'tag', main: 'https://feeds.example.com/tags.rss?tag={query}', lenient: { case: [] } },
@@ -201,6 +212,28 @@ const marked = defineUrls(
 const joined = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by_{user}' }], {
   lenient: { case: ['user'] },
 })
+
+const boards = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by_{user}' }], {
+  lenient: { case: ['board'] },
+})
+
+const localized = defineUrls(
+  [
+    {
+      key: 'posts',
+      main: 'https://example.com/{locale}/feed',
+      aliases: ['https://example.com/feed.php?l={locale}'],
+    },
+    { key: 'tag', main: 'https://example.com/tags/{tag}/feed' },
+  ],
+  {
+    lenient: { case: ['locale', 'tag'] },
+    checks: {
+      locale: (value) => regionLocaleRegex.test(value),
+      tag: (value) => !value.includes('%'),
+    },
+  },
+)
 
 const slashed = defineUrls([
   { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
@@ -234,8 +267,29 @@ const unmarkedAmpersands = defineUrls([
   { key: 'agenda', main: 'https://example.com/Feed.ashx?M=LD&ID={id}&GUID={guid}' },
 ])
 
+const ampersandRoutes = defineUrls(
+  [
+    { key: 'posts', main: 'https://example.com/feed' },
+    { key: 'comments', main: 'https://example.com/feed?type=comments' },
+  ],
+  { lenient: { ampersandEntity: true }, keptParams: ['page'] },
+)
+
+const ampersandItems = defineUrls(
+  [
+    { key: 'list', main: 'https://example.com/list' },
+    { key: 'item', main: 'https://example.com/list?id={id}', lenient: { ampersandEntity: true } },
+  ],
+  { checks: { id: (value) => digitsRegex.test(value) } },
+)
+
 const escaped = defineUrls([
-  { key: 'tag', main: 'https://example.com/feed/tag/{tag}', lenient: { escapes: ['tag'] } },
+  {
+    key: 'tag',
+    main: 'https://example.com/feed/tag/{tag}',
+    aliases: ['https://example.com/tagged/{tag}'],
+    lenient: { escapes: ['tag'] },
+  },
   {
     key: 'search',
     main: 'https://example.com/search.rss?q={query}',
@@ -243,6 +297,33 @@ const escaped = defineUrls([
     lenient: { escapes: ['query'] },
   },
   { key: 'find', main: 'https://example.com/find.rss?q={query}', lenient: { escapes: ['query'] } },
+  {
+    key: 'label',
+    main: 'https://example.com/labels.rss?t=label:{label}',
+    lenient: { escapes: ['label'] },
+  },
+  { key: 'labels', main: 'https://example.com/labels.rss', keptParams: [] },
+  {
+    key: 'user',
+    main: 'https://example.com/@{user}/tags/{tag}',
+    lenient: { escapes: ['tag'] },
+  },
+  {
+    key: 'claim',
+    main: 'https://example.com/claims/{name}:{id}',
+    lenient: { escapes: ['id'] },
+  },
+  {
+    key: 'range',
+    main: 'https://example.com/range.rss?r={from}-{to}',
+    lenient: { escapes: ['to'] },
+  },
+  {
+    key: 'topic',
+    main: 'https://example.com/topics/{topic}/feed?t={topic}',
+    lenient: { escapes: ['topic'] },
+  },
+  { key: 'blog', main: 'https://example.com/blogs/{blog}feed', lenient: { escapes: ['blog'] } },
 ])
 
 describe('defineUrls', () => {
@@ -660,8 +741,8 @@ describe('defineUrls', () => {
       expect(spellings.getMainUrl(value)).toBe(expected)
     })
 
-    it('should return undefined for a flag parameter given a value', () => {
-      const value = 'https://example.com/list.php?xml=1'
+    it('should return undefined for a flag parameter given a space as its value', () => {
+      const value = 'https://example.com/list.php?xml=%20'
 
       expect(spellings.getMainUrl(value)).toBeUndefined()
     })
@@ -967,6 +1048,27 @@ describe('defineUrls', () => {
 
       expect(flaggedMain.getMainUrl(value)).toBe(expected)
     })
+
+    it('should return undefined for an alias that gives a value of the main URL with an equals sign after it', () => {
+      const value = 'https://example.com/item/5?id=5='
+
+      expect(moved.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias that gives a parameter of the main URL an empty value', () => {
+      const value = 'https://example.com/item/5?id='
+
+      expect(moved.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write 200 kB of an alias that repeats a value of the main URL within a second', () => {
+      const value = `https://example.com/item/5?${'a&'.repeat(50000)}${'id=5&'.repeat(20000)}`
+      const startedAt = performance.now()
+
+      moved.getMainUrl(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
   })
 
   describe('with the case mark', () => {
@@ -1022,6 +1124,62 @@ describe('defineUrls', () => {
 
       expect(marked.getMainUrl(value)).toBeUndefined()
     })
+
+    it('should write a query value of an alias in lowercase', () => {
+      const value = 'https://example.com/feed.php?name=Alice'
+      const expected = 'https://feeds.example.com/alice'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a lowercased value that holds the fixed text beside it', () => {
+      const value = 'https://example.com/Art_BY_Alice_by_Bob'
+
+      expect(boards.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep a value as written when its check refuses the lowercase', () => {
+      const value = 'https://example.com/en-US/feed'
+
+      expect(localized.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write a value of an alias as written when its check refuses the lowercase', () => {
+      const value = 'https://example.com/feed.php?l=en-US'
+      const expected = 'https://example.com/en-US/feed'
+
+      expect(localized.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should run the check of a value on its decoded lowercase', () => {
+      const value = 'https://example.com/tags/Caf%C3%A9/feed'
+      const expected = 'https://example.com/tags/caf%C3%A9/feed'
+
+      expect(localized.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should not read true as the case mark', () => {
+      const table = defineUrls([
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          // @ts-expect-error: The case mark takes a list of placeholder names.
+          lenient: { case: true },
+        },
+      ])
+      const value = 'https://example.com/FEED'
+
+      expect(table.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write 200 kB of a value in lowercase within a second', () => {
+      const value = `https://feeds.example.com/${'A'.repeat(200000)}`
+      const startedAt = performance.now()
+
+      marked.getMainUrl(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
   })
 
   describe('with the trailing slash mark', () => {
@@ -1064,12 +1222,56 @@ describe('defineUrls', () => {
 
       expect(match?.isExact).toBe(false)
     })
+
+    it('should not read a list as the trailing slash mark', () => {
+      const table = defineUrls([
+        {
+          key: 'user',
+          main: 'https://example.com/{user}',
+          // @ts-expect-error: The trailing slash mark is a boolean.
+          lenient: { trailingSlash: ['user'] },
+        },
+      ])
+      const value = 'https://example.com/alice/'
+      const match = table.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should not read a misspelled key as the trailing slash mark', () => {
+      const table = defineUrls([
+        {
+          key: 'user',
+          main: 'https://example.com/{user}',
+          // @ts-expect-error: A key that is no mark fails the typecheck.
+          lenient: { trailingslash: true },
+        },
+      ])
+      const value = 'https://example.com/alice/'
+      const match = table.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should not mark a trailing slash another row writes as exact', () => {
+      const value = 'https://example.com/alice/'
+      const match = slashed.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should mark a trailing slash as exact on a row that turns another mark off', () => {
+      const value = 'https://feeds.example.com/tags.rss/?tag=news'
+      const match = marked.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
   })
 
   describe('with the ampersand entity mark', () => {
     it('should read &amp; between query pairs as &', () => {
       const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
-      const expected = {
+      const expected: Record<string, string> = {
         id: '7',
         guid: 'a1b2',
       }
@@ -1096,12 +1298,46 @@ describe('defineUrls', () => {
 
       expect(unmarkedAmpersands.read(value)).toBeUndefined()
     })
+
+    it('should write &amp; as & in a query that is sorted already', () => {
+      const value = 'https://example.com/Feed.ashx?GUID=a1b2&amp;ID=7&amp;M=LD'
+      const expected = 'https://example.com/Feed.ashx?GUID=a1b2&ID=7&M=LD'
+
+      expect(ampersands.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a selector after &amp; under a value no row lists', () => {
+      const value = 'https://example.com/feed?page=2&amp;type=other'
+
+      expect(ampersandRoutes.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a URL the row takes only with &amp; left unread', () => {
+      const value = 'https://example.com/Feed.ashx?page=2&amp;M=CL&M=LD&ID=7&GUID=a1b2'
+
+      expect(ampersands.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a value after &amp; that the check of a marked row refuses', () => {
+      const value = 'https://example.com/list?page=2&amp;id=news'
+
+      expect(ampersandItems.read(value)).toBeUndefined()
+    })
+
+    it('should read 200 kB of &amp; within a second', () => {
+      const value = `https://example.com/Feed.ashx?M=LD${'&amp;ID=7'.repeat(22000)}`
+      const startedAt = performance.now()
+
+      ampersands.read(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
   })
 
   describe('with the escapes mark', () => {
     it('should read a path value with its escapes', () => {
       const value = 'https://example.com/feed/tag/4%3A7'
-      const expected = { tag: '4%3A7' }
+      const expected: Record<string, string> = { tag: '4%3A7' }
       const match = escaped.read(value)
 
       expect(match?.params).toEqual(expected)
@@ -1109,7 +1345,7 @@ describe('defineUrls', () => {
 
     it('should read a query value with its escapes', () => {
       const value = 'https://example.com/search.rss?q=4%3A7'
-      const expected = { query: '4%3A7' }
+      const expected: Record<string, string> = { query: '4%3A7' }
       const match = escaped.read(value)
 
       expect(match?.params).toEqual(expected)
@@ -1117,7 +1353,7 @@ describe('defineUrls', () => {
 
     it('should return the marks of the row it read', () => {
       const value = 'https://example.com/feed/tag/4%3A7'
-      const expected = { escapes: ['tag'] }
+      const expected: UrlLenient = { escapes: ['tag'] }
       const match = escaped.read(value)
 
       expect(match?.lenient).toEqual(expected)
@@ -1158,9 +1394,17 @@ describe('defineUrls', () => {
       expect(escaped.build('find', match?.params)).toBe(value)
     })
 
+    it('should read a query value written with a space before it', () => {
+      const value = 'https://example.com/find.rss?q=%204%3A7'
+      const expected: Record<string, string> = { query: '4%3A7' }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
     it('should read a path value the list does not name decoded', () => {
       const value = 'https://example.com/lists/alice%3A1/news%3A2'
-      const expected = {
+      const expected: Record<string, string> = {
         user: 'alice%3A1',
         list: 'news:2',
       }
@@ -1169,11 +1413,91 @@ describe('defineUrls', () => {
       expect(match?.params).toEqual(expected)
     })
 
-    it('should keep the escapes of a main URL it writes as https', () => {
-      const value = 'http://example.com/feed/tag/4%3A7'
+    it('should keep the escapes of an alias it writes as the main URL', () => {
+      const value = 'https://example.com/tagged/4%3A7'
       const expected = 'https://example.com/feed/tag/4%3A7'
 
       expect(escaped.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read the row of a query value whose fixed text is written with an escape', () => {
+      const value = 'https://example.com/labels.rss?t=label%3Anews'
+      const match = escaped.read(value)
+
+      expect(match?.key).toBe('label')
+    })
+
+    it('should read a path value beside fixed text written with an escape', () => {
+      const value = 'https://example.com/%40alice/tags/4%3A7'
+      const expected: Record<string, string> = {
+        user: 'alice',
+        tag: '4%3A7',
+      }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read two values of one path segment from one split', () => {
+      const value = 'https://example.com/claims/news:daily%3A5'
+      const expected: Record<string, string> = {
+        name: 'news:daily',
+        id: '5',
+      }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read two values of one query value from one split', () => {
+      const value = 'https://example.com/range.rss?r=2020-2021%2D05'
+      const expected: Record<string, string> = {
+        from: '2020-2021',
+        to: '05',
+      }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should keep the first value of a name the row holds twice', () => {
+      const value = 'https://example.com/topics/4%3A7/feed?t=4:7'
+      const expected: Record<string, string> = { topic: '4%3A7' }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should return undefined for fixed text that starts inside an escape', () => {
+      const value = 'https://example.com/blogs/news%2Feed'
+
+      expect(escaped.read(value)).toBeUndefined()
+    })
+
+    it('should write a value the list does not name encoded beside one it names', () => {
+      const value = {
+        from: 'a+b',
+        to: 'c+d',
+      }
+      const expected = 'https://example.com/range.rss?r=a%2Bb-c+d'
+
+      expect(escaped.build('range', value)).toBe(expected)
+    })
+
+    it('should write a percent sign that starts no escape encoded', () => {
+      const value = { query: '100%' }
+      const expected = 'https://example.com/find.rss?q=100%25'
+
+      expect(escaped.build('find', value)).toBe(expected)
+    })
+
+    it('should read 200 kB of escapes within a second', () => {
+      const value = `https://example.com/feed/tag/${'%3A'.repeat(66000)}`
+      const startedAt = performance.now()
+
+      escaped.read(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
     })
   })
 
