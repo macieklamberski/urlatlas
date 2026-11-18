@@ -1005,6 +1005,13 @@ describe('defineUrls', () => {
       expect(marked.getMainUrl(value)).toBeUndefined()
     })
 
+    it('should keep the case of a value the list does not name', () => {
+      const value = 'https://example.com/lists/Alice/News'
+      const expected = 'https://example.com/lists/alice/News'
+
+      expect(listed.getMainUrl(value)).toBe(expected)
+    })
+
     it('should return undefined for a lowercased value that moves the fixed text between values', () => {
       const value = 'https://example.com/Art_by_Alice_BY_Bob'
 
@@ -1172,6 +1179,17 @@ describe('defineUrls', () => {
       const match = escaped.read(value)
 
       expect(escaped.build('find', match?.params)).toBe(value)
+    })
+
+    it('should read a path value the list does not name decoded', () => {
+      const value = 'https://example.com/lists/alice%3A1/news%3A2'
+      const expected = {
+        user: 'alice%3A1',
+        list: 'news:2',
+      }
+      const match = listed.read(value)
+
+      expect(match?.params).toEqual(expected)
     })
 
     it('should keep the escapes of a main URL it writes as https', () => {
