@@ -1,4 +1,5 @@
-import { decodePercent, getQueryParam } from 'trousse'
+import { composeQuery, decodePercent, getQueryParam } from 'trousse'
+import type { UrlRow } from '../types.js'
 
 // One pair of a query: the text between two `&`, written back as it is.
 export type QueryPair = {
@@ -14,7 +15,15 @@ export type QueryPair = {
 // `hash` of a URL leave out.
 export type HrefParts = {
   base: string
-  search?: string
+  search: string
+  hash: string
+}
+
+// The query of a URL: its pairs, those pairs as `URLSearchParams` reads them, and the fragment
+// as written, a bare `#` included.
+export type UrlQuery = {
+  pairs: Array<QueryPair>
+  searchParams: URLSearchParams
   hash: string
 }
 
@@ -23,16 +32,29 @@ export const entityPrefix = 'amp;'
 
 const leadingQuestionMarkRegex = /^\?/
 const pairSeparatorRegex = /=(.*)/s
-const hrefRegex = /^(?<base>[^?#]*)(?<search>\?[^#]*)?(?<hash>#.*)?$/s
+// A lone surrogate has no UTF-8 form and stays as given.
+export const nonAsciiRegex = /[^\p{ASCII}\p{Cs}]+/gu
 
 export const cutHref = (url: URL): HrefParts => {
-  const groups = hrefRegex.exec(url.href)?.groups
+  const [beforeHash] = url.href.split('#', 1)
+  const [base] = beforeHash.split('?', 1)
 
   return {
-    base: groups?.base ?? url.href,
-    search: groups?.search,
-    hash: groups?.hash ?? '',
+    base,
+    search: beforeHash.slice(base.length),
+    hash: url.href.slice(beforeHash.length),
   }
+}
+
+// The only escaper of what a row writes itself in a query, a name or the text of a value:
+// `minimal` escapes what would change the URL's structure, `form` as `URLSearchParams` does.
+export const encodeText = (text: string, encoding: UrlRow['queryEncoding']): string => {
+  // biome-ignore lint/plugin/useComposeQuery: The form option asks for what URLSearchParams writes.
+  const writeFormPair = (): string => new URLSearchParams([['', text]]).toString()
+  const pair = encoding === 'form' ? writeFormPair() : composeQuery({ '': text })
+
+  // Pages link a query value percent-encoded, as `?tag=%E6%8A%80%E8%A1%93` for `技術`.
+  return pair.slice(pair.indexOf('=') + 1).replace(nonAsciiRegex, encodeURIComponent)
 }
 
 // A raw value as `URLSearchParams` reads it: a `+` is a space, an escape that is no UTF-8 U+FFFD.
@@ -80,8 +102,8 @@ export const appendValue = (pair: QueryPair, valueText: string): QueryPair => {
 
 // The only reader of a query. One leading `?` is dropped and a `#` ends the query. An empty pair
 // stays in the list, so a bare `?` is one empty pair and no query is no pair.
-export const parseQuery = (search: string | undefined): Array<QueryPair> => {
-  if (search === undefined) {
+export const parseQuery = (search: string): Array<QueryPair> => {
+  if (!search) {
     return []
   }
 
@@ -126,4 +148,14 @@ export const writeHref = (parts: HrefParts, pairs: Array<QueryPair>): string => 
 // The pairs as `URLSearchParams` reads them: the names and values of the query they write.
 export const toSearchParams = (pairs: Array<QueryPair>): URLSearchParams => {
   return new URLSearchParams(writeQuery(pairs))
+}
+
+export const toUrlQuery = (pairs: Array<QueryPair>, hash: string): UrlQuery => {
+  return { pairs, searchParams: toSearchParams(pairs), hash }
+}
+
+export const readUrlQuery = (url: URL): UrlQuery => {
+  const { search, hash } = cutHref(url)
+
+  return toUrlQuery(parseQuery(search), hash)
 }

@@ -84,7 +84,7 @@ describe('parseQuery', () => {
   })
 
   it('should return no pair for no query', () => {
-    const value = undefined
+    const value = ''
     const expected: Array<QueryPair> = []
 
     expect(parseQuery(value)).toEqual(expected)
@@ -300,11 +300,20 @@ describe('cutHref', () => {
     expect(cutHref(value)).toEqual(expected)
   })
 
-  it('should give no query for a URL without one', () => {
+  it('should give an empty query for a URL without one', () => {
     const value = new URL('https://example.com/feed')
+    const expected = ''
     const parts = cutHref(value)
 
-    expect(parts.search).toBeUndefined()
+    expect(parts.search).toBe(expected)
+  })
+
+  it('should give an empty fragment for a URL without one', () => {
+    const value = new URL('https://example.com/feed?alt=rss')
+    const expected = ''
+    const parts = cutHref(value)
+
+    expect(parts.hash).toBe(expected)
   })
 
   it('should keep a bare question mark as the query', () => {
@@ -327,6 +336,7 @@ describe('cutHref', () => {
     const value = new URL('https://example.com/feed#top?alt=rss')
     const expected: HrefParts = {
       base: 'https://example.com/feed',
+      search: '',
       hash: '#top?alt=rss',
     }
 
