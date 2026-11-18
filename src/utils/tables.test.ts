@@ -291,6 +291,15 @@ const ampersandFixed = defineUrls([
   { key: 'two', main: 'https://example.com/feed?a={a}&b=2', lenient: { ampersandEntity: true } },
 ])
 
+const ampersandTags = defineUrls(
+  [
+    { key: 'posts', main: 'https://example.com/feed' },
+    { key: 'comments', main: 'https://example.com/feed?type=comments' },
+    { key: 'tag', main: 'https://example.com/feed?tag={tag}&type=posts' },
+  ],
+  { lenient: { ampersandEntity: true } },
+)
+
 const ampersandItems = defineUrls(
   [
     { key: 'list', main: 'https://example.com/list' },
@@ -1316,6 +1325,24 @@ describe('defineUrls', () => {
 
       expect(performance.now() - startedAt).toBeLessThan(1000)
     })
+
+    it('should not write a value in lowercase on a row that sets the mark to undefined', () => {
+      const table = defineUrls(
+        [
+          {
+            key: 'user',
+            main: 'https://example.com/users/{user}',
+            aliases: ['https://example.com/u/{user}'],
+            lenient: { case: undefined },
+          },
+        ],
+        { lenient: { case: ['user'] } },
+      )
+      const value = 'https://example.com/u/Alice'
+      const expected = 'https://example.com/users/Alice'
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
   })
 
   describe('with the trailing slash mark', () => {
@@ -1569,6 +1596,43 @@ describe('defineUrls', () => {
       const match = ampersandAlias.read(value)
 
       expect(match?.isExact).toBe(false)
+    })
+
+    it('should read an encoded &amp; inside a value as part of the value', () => {
+      const value = 'https://example.com/feed?tag=A%26amp;B&amp;type=posts'
+      const expected: Record<string, string> = { tag: 'A&amp;B' }
+      const match = ampersandTags.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should write an encoded &amp; inside a value as written', () => {
+      const value = 'https://example.com/feed?tag=A%26amp;B&amp;type=posts'
+      const expected = 'https://example.com/feed?tag=A%26amp;B&type=posts'
+
+      expect(ampersandTags.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read a URL with &amp; as a row without the mark beside a row under it', () => {
+      const value = 'https://example.com/feed?amp;b=2&a=1&amp;z=1'
+      const expected = 'one'
+      const match = ampersandFixed.read(value)
+
+      expect(match?.key).toBe(expected)
+    })
+
+    it('should not read a string as the ampersand entity mark', () => {
+      const table = defineUrls([
+        {
+          key: 'feed',
+          main: 'https://example.com/feed?a={a}&b={b}',
+          // @ts-expect-error: The ampersand entity mark is a boolean.
+          lenient: { ampersandEntity: 'yes' },
+        },
+      ])
+      const value = 'https://example.com/feed?a=1&amp;b=2'
+
+      expect(table.read(value)).toBeUndefined()
     })
 
     it('should read 200 kB of &amp; within a second', () => {
