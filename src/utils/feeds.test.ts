@@ -208,6 +208,19 @@ describe('defineFeedUrls', () => {
 
       expect(directoryFeeds.rows).toEqual(expected)
     })
+
+    it('should name a URL as the same feed after the returned rows are reversed', () => {
+      const feeds = defineFeedUrls('example', [
+        { key: 'posts', main: 'https://example.com/feed' },
+        { key: 'comments', main: 'https://example.com/comments/feed' },
+      ])
+      const value = 'https://example.com/comments/feed'
+      const expected: FeedHint = { key: 'example:comments' }
+
+      feeds.rows.reverse()
+
+      expect(feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {

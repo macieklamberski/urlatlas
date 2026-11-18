@@ -290,6 +290,14 @@ const compileTemplate = (
     return new URLSearchParams([[name, value]]).toString()
   }
   const isAmpersandEntityRead = lenient?.ampersandEntity === true
+  // Behind another pair a name that starts with `amp;` is written `&amp;`, which the mark reads
+  // as `&`.
+  const entityName = ownNames.find((name) => name.startsWith('amp;'))
+
+  if (isAmpersandEntityRead && entityName !== undefined) {
+    throw new Error(t(locales.errors.ampersandEntityName, { key, name: entityName }))
+  }
+
   // A passed query is written as given, without its `?`, the parameters the row sets itself and
   // what follows a `#`, where a query ends. Under the ampersand mark `&amp;` separates pairs too.
   const passQuery = (text: string): string | undefined => {
@@ -1283,5 +1291,5 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
   }
 
-  return { rows, build, buildAll, read, getMainUrl, forUrl }
+  return { rows: [...rows], build, buildAll, read, getMainUrl, forUrl }
 }

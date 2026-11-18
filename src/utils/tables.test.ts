@@ -369,6 +369,21 @@ describe('defineUrls', () => {
     it('should return the rows it was given', () => {
       expect(players.rows).toEqual(playerRows)
     })
+
+    it('should read a URL as the same row after the returned rows are reversed', () => {
+      const table = defineUrls([
+        { key: 'posts', main: 'https://example.com/feed' },
+        { key: 'comments', main: 'https://example.com/comments/feed' },
+      ])
+      const value = 'https://example.com/comments/feed'
+      const expected = 'comments'
+
+      table.rows.reverse()
+
+      const match = table.read(value)
+
+      expect(match?.key).toBe(expected)
+    })
   })
 
   describe('read', () => {
@@ -541,6 +556,20 @@ describe('defineUrls', () => {
     it('should end a passed query at its fragment', () => {
       const value = { query: 'author=alice#top' }
       const expected = 'https://example.com/filter.rss?author=alice&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should write &amp; in a passed query as given on a row without the ampersand mark', () => {
+      const value = { query: 'year=2024&amp;author=alice' }
+      const expected = 'https://example.com/filter.rss?amp;author=alice&view=rss&year=2024'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should build a passed pair that starts with amp; on a row without the ampersand mark', () => {
+      const value = { query: 'amp;author=alice&year=2024' }
+      const expected = 'https://example.com/filter.rss?amp;author=alice&view=rss&year=2024'
 
       expect(unsorted.build('filtered', value)).toBe(expected)
     })
@@ -795,9 +824,9 @@ describe('defineUrls', () => {
 
     it('should write an alias as the URL its row builds', () => {
       const value = 'https://old.example.com/feed?type=RSS&q=feeds'
-      const built = unsorted.build('search', { query: 'feeds' })
+      const expected = 'https://example.com/feed?q=feeds&type=RSS'
 
-      expect(unsorted.getMainUrl(value)).toBe(built)
+      expect(unsorted.getMainUrl(value)).toBe(expected)
     })
 
     it('should keep the order of parameters under one name', () => {
@@ -1658,6 +1687,47 @@ describe('defineUrls', () => {
       const value = { query: 'amp;ID=7&M=LD' }
 
       expect(ampersandPassed.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should build nothing from a passed query with a doubled &amp; behind another pair', () => {
+      const value = { query: 'M=LD&amp;amp;ID=7' }
+
+      expect(ampersandPassed.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should throw for a row whose own parameter name starts with amp;', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'list', main: 'https://example.com/list.rss?amp;x=1&a=1' }], {
+          lenient: { ampersandEntity: true },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The list row sets amp;x, which the ampersand mark reads as another parameter',
+      )
+    })
+
+    it('should throw for such a name beside a passed query with the mark on the row', () => {
+      const throwing = () => {
+        return defineUrls([
+          {
+            key: 'list',
+            main: 'https://example.com/list.rss?amp;x=1&{query}',
+            lenient: { ampersandEntity: true },
+          },
+        ])
+      }
+
+      expect(throwing).toThrow(
+        'The list row sets amp;x, which the ampersand mark reads as another parameter',
+      )
+    })
+
+    it('should build a parameter name that starts with amp; on a row without the mark', () => {
+      const table = defineUrls([{ key: 'list', main: 'https://example.com/list.rss?amp;x=1&a=1' }])
+      const expected = 'https://example.com/list.rss?a=1&amp;x=1'
+
+      expect(table.build('list')).toBe(expected)
     })
 
     it('should write &amp; as & in a query that is sorted already', () => {
