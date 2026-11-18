@@ -289,9 +289,17 @@ const compileTemplate = (
     // biome-ignore lint/plugin/useComposeQuery: The form option asks for what URLSearchParams writes.
     return new URLSearchParams([[name, value]]).toString()
   }
-  // A passed query is written as given, without its `?` and the parameters the row sets itself.
-  const passQuery = (text: string): string => {
-    const parts = text.replace(leadingQuestionMarkRegex, '').split('&')
+  const isAmpersandEntityRead = lenient?.ampersandEntity === true
+  // A passed query is written as given, without its `?`, the parameters the row sets itself and
+  // what follows a `#`, where a query ends. Under the ampersand mark `&amp;` separates pairs too.
+  const passQuery = (text: string): string | undefined => {
+    const [query] = text.replace(leadingQuestionMarkRegex, '').split('#')
+    const parts = (isAmpersandEntityRead ? query.replaceAll('&amp;', '&') : query).split('&')
+
+    // Under the mark a pair that starts with `amp;` is read as another pair behind any other.
+    if (isAmpersandEntityRead && parts.some((part) => part.startsWith('amp;'))) {
+      return
+    }
 
     return parts
       .filter((part) => {
@@ -779,6 +787,11 @@ const compileTemplate = (
 
       return encodeQueryParameter(name, flags.has(name) ? true : fillPlaceholders(value))
     })
+
+    if (queryParts.includes(undefined)) {
+      return
+    }
+
     // Pages link a query value percent-encoded, as `?tag=%E6%8A%80%E8%A1%93` for `技術`.
     const joinedQuery = queryParts
       .filter((part) => part)
@@ -810,7 +823,7 @@ const compileTemplate = (
     readRawParams,
     isSlashRespelled,
     takesSlashedHostPath,
-    isAmpersandEntityRead: lenient?.ampersandEntity === true,
+    isAmpersandEntityRead,
     getRawUrl,
     getHttpsOrigin,
     passesChecks,

@@ -95,7 +95,7 @@ export type UrlMatch<Key extends string, Row> = {
 
 // A table's methods take only the keys of its rows, so a key the table does not hold fails the
 // typecheck. `select` narrows the key's rows, as to one format. A built URL and a main URL write
-// their query sorted by parameter name, so one feed has one spelling.
+// their query sorted by parameter name, whatever order the row or the URL had.
 export type UrlTable<Key extends string, Row> = {
   // The rows as given, for a caller that walks every row of a table.
   rows: Array<Row>

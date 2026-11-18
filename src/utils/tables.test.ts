@@ -320,6 +320,11 @@ const ampersandItems = defineUrls(
   { checks: { id: (value) => digitsRegex.test(value) } },
 )
 
+const ampersandPassed = defineUrls(
+  [{ key: 'agenda', main: 'https://example.com/Feed.ashx?{query}' }],
+  { lenient: { ampersandEntity: true } },
+)
+
 const movedBoards = defineUrls([
   {
     key: 'plain',
@@ -360,6 +365,12 @@ const ampersandAlias = defineUrls([
 ])
 
 describe('defineUrls', () => {
+  describe('rows', () => {
+    it('should return the rows it was given', () => {
+      expect(players.rows).toEqual(playerRows)
+    })
+  })
+
   describe('read', () => {
     it('should return the key, the values and the row of a main URL', () => {
       const value = 'https://www.example.com/embed/x8abc'
@@ -516,6 +527,20 @@ describe('defineUrls', () => {
     it('should sort a passed query together with the parameters of the row', () => {
       const value = { query: 'year=2024&author=alice' }
       const expected = 'https://example.com/filter.rss?author=alice&view=rss&year=2024'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort a percent-encoded name of a passed query as the name it decodes to', () => {
+      const value = { query: '%7Aone=1&b=2' }
+      const expected = 'https://example.com/filter.rss?b=2&view=rss&%7Aone=1'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should end a passed query at its fragment', () => {
+      const value = { query: 'author=alice#top' }
+      const expected = 'https://example.com/filter.rss?author=alice&view=rss'
 
       expect(unsorted.build('filtered', value)).toBe(expected)
     })
@@ -770,9 +795,9 @@ describe('defineUrls', () => {
 
     it('should write an alias as the URL its row builds', () => {
       const value = 'https://old.example.com/feed?type=RSS&q=feeds'
-      const expected = 'https://example.com/feed?q=feeds&type=RSS'
+      const built = unsorted.build('search', { query: 'feeds' })
 
-      expect(unsorted.getMainUrl(value)).toBe(expected)
+      expect(unsorted.getMainUrl(value)).toBe(built)
     })
 
     it('should keep the order of parameters under one name', () => {
@@ -1620,6 +1645,19 @@ describe('defineUrls', () => {
       const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
 
       expect(unmarkedAmpersands.read(value)).toBeUndefined()
+    })
+
+    it('should build a passed query with &amp; between its pairs as one with &', () => {
+      const value = { query: 'M=LD&amp;ID=7' }
+      const expected = 'https://example.com/Feed.ashx?ID=7&M=LD'
+
+      expect(ampersandPassed.build('agenda', value)).toBe(expected)
+    })
+
+    it('should build nothing from a passed query with a pair that starts with amp;', () => {
+      const value = { query: 'amp;ID=7&M=LD' }
+
+      expect(ampersandPassed.build('agenda', value)).toBeUndefined()
     })
 
     it('should write &amp; as & in a query that is sorted already', () => {
