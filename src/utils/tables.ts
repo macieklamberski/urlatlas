@@ -38,6 +38,10 @@ type CompiledTemplate = {
   // the same case, the same trailing slash, each own parameter once and under its own name. A
   // spelling a mark covers is read in the template's, with the URL written that way.
   readRawParams: (url: URL, isWwwOptional: boolean) => RawRead | undefined
+  // Whether the trailing slash mark writes the path with another trailing slash, and whether the
+  // template takes a host and path as given.
+  isSlashRespelled: (pathname: string) => boolean
+  takesRawHostPath: (hostPath: string, isWwwOptional: boolean) => boolean
   // Whether each `&amp;` in the query stands before a pair the ampersand mark covers.
   isAmpersandEntityRead: (search: string) => boolean
   // The template's URL with values written as they were read, and the query no row names kept.
@@ -83,6 +87,7 @@ const escapeSplitRegex = /(%[0-9a-f]{2})/i
 const escapedPercentRegex = /%25(?=[0-9a-f]{2})/gi
 const pairNameEndRegex = /[=&]/
 const trailingEqualsRegex = /=$/
+const lastPlaceholderRegex = /\{(\w+)\*?\}$/
 
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
@@ -431,10 +436,11 @@ const compileTemplate = (
   const escapedQueryNames = query
     .filter(([, value]) => holdsMarked(value, lenient, 'escapes'))
     .map(([name]) => name)
-  const lastSegment = path.replace(trailingSlashRegex, '').split('/').at(-1) ?? ''
+  const lastPlaceholder = lastPlaceholderRegex.exec(path.replace(trailingSlashRegex, ''))?.[1]
   const isSlashFree =
     Boolean(path) &&
-    (lenient?.trailingSlash === true || holdsMarked(lastSegment, lenient, 'trailingSlash'))
+    (lenient?.trailingSlash === true ||
+      (lastPlaceholder !== undefined && isMarked(lenient, 'trailingSlash', lastPlaceholder)))
   const queryRegexes = query.map(([name, value]): [string, RegExp] => {
     const source = toRegexSource(value, '.+', {}, false, wrapCaptureIn('query'))
 
@@ -597,6 +603,14 @@ const compileTemplate = (
     const bare = pathname.replace(trailingSlashRegex, '')
 
     return path.endsWith('/') ? `${bare}/` : bare
+  }
+
+  const isSlashRespelled = (pathname: string): boolean => {
+    return respellSlash(pathname) !== pathname
+  }
+
+  const takesRawHostPath = (hostPath: string, isWwwOptional: boolean): boolean => {
+    return (isWwwOptional ? rawOptionalWwwRegex : rawAsGivenRegex).test(hostPath)
   }
 
   const readRawParams = (url: URL, isWwwOptional: boolean): RawRead | undefined => {
@@ -857,6 +871,8 @@ const compileTemplate = (
     optionalWwwRegex,
     readParams,
     readRawParams,
+    isSlashRespelled,
+    takesRawHostPath,
     isAmpersandEntityRead,
     getRawUrl,
     getHttpsOrigin,
@@ -1049,6 +1065,25 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     isWwwOptional: boolean
   }
 
+  // A trailing slash another row writes, as `/{user}/` beside `/{user}`, is what picks that row,
+  // so the trailing slash mark does not cover it.
+  const readRawParams = ({ template, url, isWwwOptional }: FoundTemplate): RawRead | undefined => {
+    const hostPath = url.hostname + url.pathname
+    const isOtherRowSlash =
+      template.isSlashRespelled(url.pathname) &&
+      claimed.some((other) => {
+        return (
+          other.rowIndex !== template.rowIndex && other.takesRawHostPath(hostPath, isWwwOptional)
+        )
+      })
+
+    if (isOtherRowSlash) {
+      return
+    }
+
+    return template.readRawParams(url, isWwwOptional)
+  }
+
   const readTableTemplate = (tableUrl: TableUrl): FoundTemplate | undefined => {
     // With `www` a tenant, a host as given wins, so `www.example.com` is the tenant `www`.
     const asGiven =
@@ -1119,7 +1154,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       params: found.params,
       row,
       isAlias: found.template.isAlias,
-      isExact: found.template.readRawParams(found.url, found.isWwwOptional) !== undefined,
+      isExact: readRawParams(found) !== undefined,
       lenient: lenients[found.template.rowIndex],
     }
   }
@@ -1231,7 +1266,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return
     }
 
-    const rawRead = found.template.readRawParams(found.url, found.isWwwOptional)
+    const rawRead = readRawParams(found)
 
     if (!rawRead) {
       return

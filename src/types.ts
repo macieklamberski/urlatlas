@@ -17,7 +17,8 @@ export type UrlLenientMark = true | Array<string>
 export type UrlLenient = {
   // A value read in any letter case. The main URL writes it in lowercase.
   case?: UrlLenientMark
-  // A URL with or without a trailing slash. With a list, a path that ends in a named value.
+  // A URL with or without a trailing slash. With a list, a path that ends in a named value. A
+  // slash another row writes on the same path picks that row.
   trailingSlash?: UrlLenientMark
   // `&amp;` between query pairs read as `&`. With a list, before the pair of a named value.
   ampersandEntity?: UrlLenientMark

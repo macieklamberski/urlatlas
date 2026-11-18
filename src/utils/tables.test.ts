@@ -197,6 +197,27 @@ const joined = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by
   lenient: { case: ['user'] },
 })
 
+const slashed = defineUrls([
+  { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
+  { key: 'page', main: 'https://example.com/{user}/' },
+  { key: 'blog', main: 'https://example.com/blog/{user}/', lenient: { trailingSlash: true } },
+  { key: 'posts', main: 'https://example.com/blog/{user}' },
+])
+
+const listed = defineUrls([
+  {
+    key: 'list',
+    main: 'https://example.com/lists/{user}/{list}',
+    lenient: { case: ['user'], escapes: ['user'], trailingSlash: ['user'] },
+  },
+  { key: 'tag', main: 'https://example.com/tags/{tag}', lenient: { trailingSlash: ['tag'] } },
+  {
+    key: 'category',
+    main: 'https://example.com/c/{category}.rss',
+    lenient: { trailingSlash: ['category'] },
+  },
+])
+
 const ampersands = defineUrls([
   {
     key: 'agenda',
@@ -1016,6 +1037,39 @@ describe('defineUrls', () => {
       const expected = 'https://feeds.example.com/alice'
 
       expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a trailing slash another row writes', () => {
+      const value = 'https://example.com/alice/'
+
+      expect(slashed.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a missing trailing slash another row writes without', () => {
+      const value = 'https://example.com/blog/alice'
+
+      expect(slashed.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should mark a URL with a trailing slash after a named value as exact', () => {
+      const value = 'https://example.com/tags/news/'
+      const match = listed.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should not mark a URL with a trailing slash after a value the list does not name as exact', () => {
+      const value = 'https://example.com/lists/alice/news/'
+      const match = listed.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should not mark a URL with a trailing slash after fixed text as exact', () => {
+      const value = 'https://example.com/c/news.rss/'
+      const match = listed.read(value)
+
+      expect(match?.isExact).toBe(false)
     })
   })
 
