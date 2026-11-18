@@ -131,6 +131,26 @@ const formats = defineUrls(
   { keptParams: ['max-results'] },
 )
 
+const routes = defineUrls([
+  { key: 'posts', main: 'https://example.com/feed', aliases: ['https://example.com/rss'] },
+  { key: 'comments', main: 'https://example.com/feed?type=comments' },
+  { key: 'list', main: 'https://example.com/list?sort=new' },
+  { key: 'list', main: 'https://example.com/list?sort={sort}' },
+])
+
+const keptFormats = defineUrls(
+  [
+    { key: 'posts', main: 'https://example.com/feed' },
+    { key: 'posts', main: 'https://example.com/feed?alt=rss' },
+  ],
+  { keptParams: ['alt'] },
+)
+
+const passedFormats = defineUrls([
+  { key: 'posts', main: 'https://example.com/feed?alt=rss' },
+  { key: 'posts', main: 'https://example.com/feed?{query}' },
+])
+
 const bare = defineUrls(
   [
     {
@@ -742,6 +762,51 @@ describe('defineUrls', () => {
       const key = formats.read(value)?.key
 
       expect(key).toBe(expected)
+    })
+
+    it('should return undefined for a value only a row of another key on the path sets', () => {
+      const value = 'https://example.com/feed?type=other'
+
+      expect(routes.read(value)).toBeUndefined()
+    })
+
+    it('should return no main URL for a value only a row of another key on the path sets', () => {
+      const value = 'http://example.com/feed?type=other'
+
+      expect(routes.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should read any value on a row that takes the parameter as a value', () => {
+      const value = 'https://example.com/list?sort=old'
+      const expected = 'https://example.com/list?sort={sort}'
+      const main = routes.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
+    it('should read any value of a parameter the table keeps', () => {
+      const value = 'https://example.com/feed?alt=rss2'
+      const expected = 'https://example.com/feed'
+      const main = keptFormats.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
+    it('should read any value on a row that passes the query on', () => {
+      const value = 'https://example.com/feed?alt=rss2'
+      const expected = 'https://example.com/feed?{query}'
+      const main = passedFormats.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
+    it('should read 200 kB of a listed value within a second', () => {
+      const value = `https://example.com/feed?alt=rss${'&alt=rss'.repeat(25000)}`
+      const startedAt = performance.now()
+
+      formats.read(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
     })
 
     it('should return no main URL for a value no row lists', () => {

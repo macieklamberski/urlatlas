@@ -729,11 +729,26 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return new Set(keyTemplates.map((template) => getFixedValues(template, name))).size > 1
     })
   }
-  const selectorNames = new Map(rows.map((row) => [row.key, getSelectorNames(row.key)]))
+  const keys = [...new Set(rows.map((row) => row.key))]
+  const keySelectorNames: Record<string, Array<string>> = Object.fromEntries(
+    keys.map((key) => [key, getSelectorNames(key)]),
+  )
+  // The host and path a template takes, whatever its placeholders are named.
+  const shapes = compiled.map((template) => {
+    return template.asGivenRegex.source.replace(captureRegex, '(?:')
+  })
+  // A parameter another template on the same host and path sets to a fixed value, and this one
+  // does not set, tells the two apart too, also across keys, as `type=comments` on `/feed`.
+  const pathSelectorNames = compiled.map((template, index) => {
+    return compiled
+      .filter((_candidate, candidateIndex) => shapes[candidateIndex] === shapes[index])
+      .flatMap((candidate) => candidate.fixedQuery.map(([name]) => name))
+      .filter((name) => !isAnyOf(name, template.ownNames))
+  })
 
   const hasUnlistedSelector = (template: CompiledTemplate, url: URL): boolean => {
     const row = rows[template.rowIndex]
-    const names = selectorNames.get(row.key) ?? []
+    const names = [...keySelectorNames[row.key], ...pathSelectorNames[compiled.indexOf(template)]]
 
     // A row that passes the page's query on takes any parameter.
     if (names.length === 0 || template.passedQueryNames.length > 0) {
