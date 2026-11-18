@@ -24,7 +24,9 @@ export const feedParams = [
 // another `alt`, as `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=json`.
 const defaultAltValues = ['atom', 'json', '']
 
-const getPairName = (pair: string): string => decodePercent(pair.split('=')[0])
+const getPairName = (pair: string): string => {
+  return decodePercent(pair.split('=')[0])
+}
 
 const getPairValue = (pair: string): string => {
   const [, ...valueParts] = pair.split('=')
@@ -32,7 +34,9 @@ const getPairValue = (pair: string): string => {
   return decodePercent(valueParts.join('='))
 }
 
-const isAlt = (pair: string): boolean => isAnyOf(getPairName(pair), 'alt')
+const isAlt = (pair: string): boolean => {
+  return isAnyOf(getPairName(pair), 'alt')
+}
 
 const isDefaultAlt = (pair: string): boolean => {
   return isAlt(pair) && isAnyOf(getPairValue(pair), defaultAltValues)
@@ -76,7 +80,10 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
     const isChanged = otherPairs.length !== pairs.length
 
     if (isChanged) {
-      cleanedUrl.search = otherPairs.filter((pair) => pair).join('&')
+      const keptPairs = otherPairs.filter((pair) => pair)
+
+      // The setter removes one leading `?`, which a pair can start with, so it is written here.
+      cleanedUrl.search = keptPairs.length > 0 ? `?${keptPairs.join('&')}` : ''
     }
 
     const cleanedHref = isChanged ? cleanedUrl.href : parsedHref

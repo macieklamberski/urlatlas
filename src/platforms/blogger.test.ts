@@ -32,6 +32,14 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('blogger', () => {
   describe('read', () => {
+    it('should read the atom row when a parameter is named with a leading question mark', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&?alt=rss'
+      const expected: FeedFormat = 'atom'
+      const format = blogger.feeds.read(value)?.row.format
+
+      expect(format).toBe(expected)
+    })
+
     it('should read the rss row when a default alt stands beside alt=rss', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
       const expected: FeedFormat = 'rss'
@@ -99,6 +107,13 @@ describe('blogger', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?%61lt=rss2'
 
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
+    it('should leave a parameter whose name starts with a question mark as it is', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&?alt=rss'
+      const expected = 'https://www.blogger.com/feeds/123/posts/default'
+
+      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
     })
 
     it('should drop a default alt followed by a space', () => {
