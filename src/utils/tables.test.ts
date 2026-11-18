@@ -349,6 +349,11 @@ const escaped = defineUrls([
     main: 'https://example.com/topics/{topic}/feed?t={topic}',
     lenient: { escapes: ['topic'] },
   },
+  {
+    key: 'types',
+    main: 'https://example.com/types.rss?t=a{first}&t=b{second}',
+    lenient: { escapes: ['second'] },
+  },
   { key: 'blog', main: 'https://example.com/blogs/{blog}feed', lenient: { escapes: ['blog'] } },
   { key: 'pages', main: 'https://example.com/blogs/{path*}' },
 ])
@@ -357,6 +362,64 @@ const checkedTags = defineUrls([{ key: 'tag', main: 'https://example.com/tags/{t
   lenient: { case: ['tag'], escapes: ['tag'] },
   checks: { tag: (value) => !value.includes(':') },
 })
+
+const movedBoards = defineUrls([
+  {
+    key: 'plain',
+    main: 'https://example.com/plain/{board}_by_{user}',
+    aliases: ['https://example.com/plain/{board}/{user}'],
+  },
+  {
+    key: 'cased',
+    main: 'https://example.com/cased/{board}_by_{user}',
+    aliases: ['https://example.com/cased/{board}/{user}'],
+    lenient: { case: ['user'] },
+  },
+  {
+    key: 'slashed',
+    main: 'https://example.com/slashed/{board}_by_{user}',
+    aliases: ['https://example.com/slashed/{board}/{user}'],
+    lenient: { trailingSlash: true },
+  },
+  {
+    key: 'entity',
+    main: 'https://example.com/entity/{board}_by_{user}',
+    aliases: ['https://example.com/entity.php?b={board}&u={user}'],
+    lenient: { ampersandEntity: true },
+  },
+  {
+    key: 'escaped',
+    main: 'https://example.com/escaped/{board}_by_{user}',
+    aliases: ['https://example.com/escaped/{board}/{user}'],
+    lenient: { escapes: ['user'] },
+  },
+])
+
+const tenantBlogs = defineUrls([
+  {
+    key: 'blog',
+    main: 'https://{user}.example.com/feed',
+    aliases: ['https://example.com/blogs/{user}/feed'],
+  },
+])
+
+const glued = defineUrls([{ key: 'item', main: 'https://example.com/items/{kind}{id}' }], {
+  lenient: { case: ['kind'] },
+})
+
+const builtSlash = defineUrls([
+  { key: 'user', main: 'https://example.com/u/{user}', lenient: { trailingSlash: true } },
+  { key: 'page', main: 'https://example.com/u/{user}/', isBuildOnly: true },
+])
+
+const ampersandAlias = defineUrls([
+  {
+    key: 'feed',
+    main: 'https://example.com/feed.rss?a={a}',
+    aliases: ['https://example.com/old.rss?a={a}'],
+    lenient: { ampersandEntity: true },
+  },
+])
 
 describe('defineUrls', () => {
   describe('read', () => {
@@ -393,6 +456,13 @@ describe('defineUrls', () => {
       const match = players.read(value)
 
       expect(match?.isExact).toBe(false)
+    })
+
+    it('should mark a URL whose value holds the fixed text beside it as an escape as exact', () => {
+      const value = 'https://example.com/plain/Art_by_Alice%5Fby%5FBob'
+      const match = movedBoards.read(value)
+
+      expect(match?.isExact).toBe(true)
     })
 
     it('should mark a URL with a trailing slash the row does not write as not exact', () => {
@@ -889,6 +959,19 @@ describe('defineUrls', () => {
       expect(repeated.getMainUrl(value)).toBeUndefined()
     })
 
+    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
+      const value = 'https://example.com/plain/Art/Alice_by_Bob'
+
+      expect(movedBoards.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write a value an alias moves into the host of the main URL as written', () => {
+      const value = 'https://example.com/blogs/Alice/feed'
+      const expected = 'https://Alice.example.com/feed'
+
+      expect(tenantBlogs.getMainUrl(value)).toBe(expected)
+    })
+
     it('should return undefined for an alias without a value the main URL needs', () => {
       const value = 'https://www.example.net/feeds/2399953/posts/default'
 
@@ -1195,10 +1278,35 @@ describe('defineUrls', () => {
       expect(boards.getMainUrl(value)).toBeUndefined()
     })
 
-    it('should keep a value as written when its check refuses the lowercase', () => {
-      const value = 'https://example.com/en-US/feed'
+    it('should return undefined for a path value that holds the fixed text after it', () => {
+      const value = 'https://example.com/Art_by_Alice_by_Bob'
 
-      expect(localized.getMainUrl(value)).toBeUndefined()
+      expect(boards.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a query value that holds the fixed text after it', () => {
+      const value = 'https://example.com/pair.rss?r=AxBxC'
+
+      expect(paired.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for two values with no fixed text between them', () => {
+      const value = 'https://example.com/items/Post12'
+
+      expect(glued.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias value whose lowercase holds the fixed text of the main URL', () => {
+      const value = 'https://example.com/cased/Art/Alice_BY_Bob'
+
+      expect(movedBoards.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep a value as written when its check refuses the lowercase', () => {
+      const value = 'http://example.com/en-US/feed'
+      const expected = 'https://example.com/en-US/feed'
+
+      expect(localized.getMainUrl(value)).toBe(expected)
     })
 
     it('should write a value of an alias as written when its check refuses the lowercase', () => {
@@ -1336,6 +1444,18 @@ describe('defineUrls', () => {
       expect(match?.isExact).toBe(false)
     })
 
+    it('should return undefined for a trailing slash a row that is only built writes', () => {
+      const value = 'https://example.com/u/alice/'
+
+      expect(builtSlash.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
+      const value = 'https://example.com/slashed/Art/Alice_by_Bob/'
+
+      expect(movedBoards.getMainUrl(value)).toBeUndefined()
+    })
+
     it('should mark a trailing slash as exact on a row that turns another mark off', () => {
       const value = 'https://feeds.example.com/tags.rss/?tag=news'
       const match = marked.read(value)
@@ -1429,6 +1549,38 @@ describe('defineUrls', () => {
       const value = 'https://example.com/feed?amp;b=2&a=1'
 
       expect(ampersandPair.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return no main URL for &amp; on a row without the mark beside a row under it', () => {
+      const value = 'https://example.com/feed?a=1&amp;x=2'
+
+      expect(ampersandPair.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should mark a URL with &amp; on a row without the mark as exact', () => {
+      const value = 'https://example.com/Feed.ashx?M=LD&ID=7&GUID=a1b2&amp;x=3'
+      const match = unmarkedAmpersands.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should return no main URL for an alias whose first pair starts with amp;', () => {
+      const value = 'https://example.com/old.rss?amp;x=2&a=1'
+
+      expect(ampersandAlias.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should not mark an alias whose first pair starts with amp; as exact', () => {
+      const value = 'https://example.com/old.rss?amp;x=2&a=1'
+      const match = ampersandAlias.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
+      const value = 'https://example.com/entity.php?b=Art&amp;u=Alice_by_Bob'
+
+      expect(movedBoards.getMainUrl(value)).toBeUndefined()
     })
 
     it('should read 200 kB of &amp; within a second', () => {
@@ -1605,6 +1757,23 @@ describe('defineUrls', () => {
       const match = escaped.read(value)
 
       expect(match?.params).toEqual(expected)
+    })
+
+    it('should read the value of a parameter the row sets twice with its escapes', () => {
+      const value = 'https://example.com/types.rss?t=a1&t=b%2Bx'
+      const expected: Record<string, string> = {
+        first: '1',
+        second: '%2Bx',
+      }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
+      const value = 'https://example.com/escaped/Art/Alice_by_Bob'
+
+      expect(movedBoards.getMainUrl(value)).toBeUndefined()
     })
 
     it('should return undefined for fixed text that starts inside an escape, beside a looser row', () => {

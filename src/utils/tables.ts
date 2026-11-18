@@ -8,6 +8,7 @@ import {
   isAnyOf,
   isBoolean,
   isHttpUrl,
+  isSameText,
   isString,
   parseUrl,
   startsWithAnyOf,
@@ -26,6 +27,8 @@ type CompiledTemplate = {
   // The query parameters the template sets itself, and the placeholders that take a passed query.
   ownNames: Array<string>
   passedQueryNames: Array<string>
+  // The placeholders of the host, which a URL reads in any case.
+  hostNames: Array<string>
   // The parameters the template sets to a fixed value, as `alt=rss`, and the ones it reads a
   // value from, as `id={id}`.
   fixedQuery: Array<[name: string, value: string]>
@@ -71,6 +74,13 @@ type RawParams = Record<string, { value: string; part: UrlPart }>
 type RawRead = {
   params: RawParams
   url: URL
+}
+
+// The text a template writes itself in a path or a query value, and the part of it that sits
+// between two placeholders.
+type FixedTexts = {
+  all: Array<string>
+  separators: Array<string>
 }
 
 // A URL as the templates read it: the host joined to the decoded path without its trailing slash.
@@ -503,8 +513,15 @@ const compileTemplate = (
   const getFixedTexts = (text: string): Array<string> => {
     return text.split(placeholderRegex).filter((piece, index) => index % 2 === 0 && piece)
   }
+  // The text between each two placeholders, which is where a server splits their values.
+  const getSeparators = (text: string): Array<string> => {
+    return text.split(placeholderRegex).filter((_piece, index, pieces) => {
+      return index % 2 === 0 && index > 0 && index < pieces.length - 1
+    })
+  }
   const fixedPathTexts = getFixedTexts(path)
-  const rawQueryRegexes = query.map(([name, value]): [string, RegExp, Array<string>] => {
+  const pathSeparators = getSeparators(path)
+  const rawQueryRegexes = query.map(([name, value]): [string, RegExp, FixedTexts] => {
     const wrapCapture = wrapCaptureIn('query')
     const source = value
       .split(placeholderRegex)
@@ -513,7 +530,12 @@ const compileTemplate = (
       })
       .join('')
 
-    return [name, new RegExp(`^${source}$`, 'd'), getFixedTexts(value).map(encodeQueryText)]
+    const fixedTexts: FixedTexts = {
+      all: getFixedTexts(value).map(encodeQueryText),
+      separators: getSeparators(value).map(encodeQueryText),
+    }
+
+    return [name, new RegExp(`^${source}$`, 'd'), fixedTexts]
   })
   const repeatedNames = ownNames.filter((name, index) => ownNames.indexOf(name) !== index)
 
@@ -620,7 +642,7 @@ const compileTemplate = (
   // decoded match is the one `readParams` read the same text by.
   const lowercaseValues = (
     match: RegExpExecArray,
-    fixedTexts: Array<string>,
+    fixedTexts: FixedTexts,
     readDecodedMatch: () => RegExpExecArray | null,
   ) => {
     const groups = { ...match.groups }
@@ -646,13 +668,23 @@ const compileTemplate = (
 
     // A lowercased value can hold or complete the fixed text beside it, as `_BY_` in
     // `{board}_by_{user}`, so the URL splits at another place.
-    const hasNewFixedText = fixedTexts.some((fixedText) => {
+    const hasNewFixedText = fixedTexts.all.some((fixedText) => {
       return countOccurrences(text, fixedText) > countOccurrences(match.input, fixedText)
     })
 
     if (text === match.input) {
       return { text, groups }
     }
+
+    // A value that holds the fixed text after it, as `Art_by_Alice` before `_by_`, is one of
+    // several ways to split the URL, and a server can split it at another place.
+    const values = Object.values(groups)
+    const firstIndex = values.length - fixedTexts.separators.length - 1
+    const isSplitGuessed = fixedTexts.separators.some((separator, index) => {
+      const joined = `${values[firstIndex + index]}${separator}`.toLowerCase()
+
+      return !separator || countOccurrences(joined, separator.toLowerCase()) > 1
+    })
 
     // Fixed text given as an escape or in another case, as `%5FBY%5F` for `_by_`, splits the URL
     // as written at another place than the one its values were read at.
@@ -661,7 +693,7 @@ const compileTemplate = (
       return decodeValue(value, getCaptured(group).part) === decodedValues[index]
     })
 
-    if (hasNewFixedText || !isSplitAsRead) {
+    if (hasNewFixedText || isSplitGuessed || !isSplitAsRead) {
       return
     }
 
@@ -699,7 +731,8 @@ const compileTemplate = (
       return
     }
 
-    const respelledHostPath = lowercaseValues(match, fixedPathTexts, () => {
+    const fixedTexts = { all: fixedPathTexts, separators: pathSeparators }
+    const respelledHostPath = lowercaseValues(match, fixedTexts, () => {
       return (isWwwOptional ? optionalWwwRegex : asGivenRegex).exec(toTableUrl(url).hostPath)
     })
 
@@ -710,7 +743,7 @@ const compileTemplate = (
     const pairs = url.search.replace(leadingQuestionMarkRegex, '').split('&')
     let isQueryRespelled = false
 
-    for (const [queryIndex, [name, rawRegex, fixedTexts]] of rawQueryRegexes.entries()) {
+    for (const [queryIndex, [name, rawRegex, queryFixedTexts]] of rawQueryRegexes.entries()) {
       const [index, ...others] = [...pairs.keys()].filter((pairIndex) => {
         return isAnyOf(decodePercent(pairs[pairIndex].split('=')[0]), name)
       })
@@ -746,7 +779,7 @@ const compileTemplate = (
         return
       }
 
-      const respelledValue = lowercaseValues(queryMatch, fixedTexts, () => {
+      const respelledValue = lowercaseValues(queryMatch, queryFixedTexts, () => {
         return queryRegexes[queryIndex][1].exec(decodeValue(queryMatch.input, 'query'))
       })
 
@@ -942,6 +975,7 @@ const compileTemplate = (
     queryCount: query.length,
     ownNames,
     passedQueryNames: [...passedQueryNames].filter((name) => name !== undefined),
+    hostNames: [...host.matchAll(placeholderRegex)].map(([, name]) => name),
     fixedQuery,
     valueNames,
     asGivenRegex,
@@ -1163,7 +1197,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const hostPath = url.hostname + decodePath(path)
     const isOtherRowSlash =
       template.isSlashRespelled(url.pathname) &&
-      claimed.some((other) => {
+      compiled.some((other) => {
         return (
           other.rowIndex !== template.rowIndex &&
           other.takesSlashedHostPath(hostPath, isWwwOptional)
@@ -1376,7 +1410,29 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
     // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`,
     // and so can a sorted query, as `a=1&amp;b=2` from `amp;b=2&a=1` beside a row under the mark.
-    if (readTemplate(mainUrl)?.template.rowIndex !== found.template.rowIndex) {
+    const readBack = readTemplate(mainUrl)
+
+    if (readBack?.template.rowIndex !== found.template.rowIndex) {
+      return
+    }
+
+    // A value moved into the main URL can hold its fixed text, as `Alice_by_Bob` written into
+    // `{board}_by_{user}`, so the main URL reads under other values.
+    const caseNames = [
+      ...(lenients[found.template.rowIndex]?.case ?? []),
+      ...readBack.template.hostNames,
+    ]
+    const isReadAsWritten = Object.entries(readBack.params).every(([name, value]) => {
+      const sourceValue = found.params[name]
+
+      if (caseNames.includes(name) && sourceValue !== undefined) {
+        return isSameText(value, sourceValue)
+      }
+
+      return value === sourceValue
+    })
+
+    if (!isReadAsWritten) {
       return
     }
 

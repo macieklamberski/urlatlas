@@ -14,7 +14,8 @@ export type FeedEntry = {
 export type UrlLenient = {
   // The placeholders whose value is read in any letter case. The main URL writes it in lowercase.
   case?: Array<string>
-  // The placeholders whose value keeps its percent escapes, so decoding it names another URL.
+  // The placeholders whose value keeps its percent escapes, so decoding it names another URL. A
+  // check reads the escaped text, and a URL the value cannot be cut out of as written is not read.
   escapes?: Array<string>
   // A URL with or without a trailing slash. A slash another row writes on the same path is not
   // covered: such a URL is not exact and not rewritten.
