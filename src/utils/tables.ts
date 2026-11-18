@@ -6,7 +6,6 @@ import {
   getQueryParamValues,
   getSubdomain,
   isAnyOf,
-  isBoolean,
   isHttpUrl,
   isSameText,
   isString,
@@ -809,19 +808,11 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   type Row = UrlRow<Key> & Extra
   type Select = (row: Row) => boolean
 
-  const getLenient = (row: Row): UrlLenient | undefined => {
-    if (!options.lenient && !row.lenient) {
-      return
-    }
-
+  const getLenient = (row: Row): UrlLenient => {
     const marks: UrlLenient = { ...options.lenient, ...row.lenient }
 
-    // A mark in another form than its own, as `case: true` past the types, is no mark.
-    return trimObject({
-      case: Array.isArray(marks.case) ? marks.case : undefined,
-      trailingSlash: isBoolean(marks.trailingSlash) ? marks.trailingSlash : undefined,
-      ampersandEntity: isBoolean(marks.ampersandEntity) ? marks.ampersandEntity : undefined,
-    })
+    // A case mark in another form than a list, as `case: true` past the types, is no mark.
+    return { ...marks, case: Array.isArray(marks.case) ? marks.case : undefined }
   }
   const lenients = rows.map(getLenient)
   const compiledRows = rows.map((row, rowIndex) => {
