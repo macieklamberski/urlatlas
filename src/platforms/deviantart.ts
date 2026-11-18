@@ -39,7 +39,7 @@ const feeds = defineFeedUrls('deviantart', [
   {
     key: 'daily-deviations',
     main: 'https://backend.deviantart.com/rss.xml?q=special:dd',
-    // Returns the same deviations in another order, fetched 2026-11-18.
+    // Returns the same deviations as the main URL, in another order.
     aliases: ['https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd'],
   },
 ])

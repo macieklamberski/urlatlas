@@ -830,6 +830,12 @@ describe('defineUrls', () => {
       expect(sections.read(value)).toBeUndefined()
     })
 
+    it('should return undefined for a value a template on the host without www sets, given with www', () => {
+      const value = 'https://www.example.com/feed?type=other'
+
+      expect(wwwRoutes.read(value)).toBeUndefined()
+    })
+
     it('should return undefined for a value a template on the host without www sets', () => {
       const value = 'https://example.com/feed?type=other'
 
