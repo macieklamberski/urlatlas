@@ -221,6 +221,20 @@ describe('defineFeedUrls', () => {
 
       expect(feeds.getFeedHint(value)).toEqual(expected)
     })
+
+    it('should name a URL as the same feed after a returned row is edited', () => {
+      const feeds = defineFeedUrls('example', [
+        { key: 'posts', main: 'https://example.com/feed', format: 'rss' },
+        { key: 'comments', main: 'https://example.com/comments/feed' },
+      ])
+      const value = 'https://example.com/feed'
+      const expected: FeedHint = { key: 'example:posts', format: 'rss' }
+
+      feeds.rows[0].key = 'comments'
+      feeds.rows[0].format = 'json'
+
+      expect(feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
