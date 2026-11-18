@@ -118,6 +118,19 @@ const paged = defineUrls(
   { keptParams: ['max-results', 'start-index'] },
 )
 
+const formats = defineUrls(
+  [
+    { key: 'posts', main: 'https://example.com/feed' },
+    {
+      key: 'posts',
+      main: 'https://example.com/feed?alt=rss',
+      aliases: ['https://example.com/rss.xml'],
+    },
+    { key: 'search', main: 'https://example.com/search.xml?q={query}&types=page&types=post' },
+  ],
+  { keptParams: ['max-results'] },
+)
+
 const bare = defineUrls(
   [
     {
@@ -669,6 +682,72 @@ describe('defineUrls', () => {
       const value = 'https://example.com/alice/about'
 
       expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('with a parameter that tells rows apart', () => {
+    it('should read the row that sets the value', () => {
+      const value = 'https://example.com/feed?alt=rss'
+      const expected = 'https://example.com/feed?alt=rss'
+
+      const main = formats.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
+    it('should return undefined for a value no row lists', () => {
+      const value = 'https://example.com/feed?alt=rss2'
+
+      expect(formats.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a value no row lists under a name in another case', () => {
+      const value = 'https://example.com/feed?ALT=rss2'
+
+      expect(formats.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a listed value beside one no row lists', () => {
+      const value = 'https://example.com/feed?alt=rss&alt=rss2'
+
+      expect(formats.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a value no row lists on an alias', () => {
+      const value = 'https://example.com/rss.xml?alt=rss2'
+
+      expect(formats.read(value)).toBeUndefined()
+    })
+
+    it('should read an alias with the value its row sets', () => {
+      const value = 'https://example.com/rss.xml?alt=rss'
+      const expected = 'https://example.com/feed?alt=rss'
+
+      expect(formats.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read a URL with a parameter no row sets', () => {
+      const value = 'https://example.com/feed?page=2'
+      const expected = 'https://example.com/feed'
+
+      const main = formats.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
+    it('should read another value of a parameter every template of the key sets alike', () => {
+      const value = 'https://example.com/search.xml?q=feeds&types=page&types=post&types=comment'
+      const expected = 'search'
+
+      const key = formats.read(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should return no main URL for a value no row lists', () => {
+      const value = 'http://example.com/feed?alt=rss2'
+
+      expect(formats.getMainUrl(value)).toBeUndefined()
     })
   })
 
