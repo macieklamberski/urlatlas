@@ -172,6 +172,14 @@ const bare = defineUrls(
   { keptParams: [] },
 )
 
+const flaggedMain = defineUrls([
+  {
+    key: 'list',
+    main: 'https://feeds.example.com/list.php?xml',
+    aliases: ['https://example.com/list.rss'],
+  },
+])
+
 const marked = defineUrls(
   [
     {
@@ -620,8 +628,15 @@ describe('defineUrls', () => {
       expect(spellings.getMainUrl(value)).toBeUndefined()
     })
 
-    it('should return undefined for a flag parameter given a value', () => {
+    it('should write an alias with a flag parameter written with an equals sign', () => {
       const value = 'https://example.com/list.php?xml='
+      const expected = 'https://feeds.example.com/list.rss'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a flag parameter given a value', () => {
+      const value = 'https://example.com/list.php?xml=1'
 
       expect(spellings.getMainUrl(value)).toBeUndefined()
     })
@@ -903,6 +918,29 @@ describe('defineUrls', () => {
       const value = 'http://example.com/feed?alt=rss2'
 
       expect(formats.getMainUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('with a flag parameter written with an equals sign', () => {
+    it('should mark the URL as exact', () => {
+      const value = 'https://feeds.example.com/list.php?xml='
+      const match = flaggedMain.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should write the flag without the equals sign', () => {
+      const value = 'https://feeds.example.com/list.php?xml='
+      const expected = 'https://feeds.example.com/list.php?xml'
+
+      expect(flaggedMain.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias that gives the flag of the main URL', () => {
+      const value = 'https://example.com/list.rss?xml='
+      const expected = 'https://feeds.example.com/list.php?xml'
+
+      expect(flaggedMain.getMainUrl(value)).toBe(expected)
     })
   })
 

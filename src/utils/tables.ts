@@ -82,6 +82,7 @@ const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
 const escapedPercentRegex = /%25(?=[0-9a-f]{2})/gi
 const pairNameEndRegex = /[=&]/
+const trailingEqualsRegex = /=$/
 
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
@@ -619,8 +620,14 @@ const compileTemplate = (
       }
 
       if (flags.has(name)) {
-        if (value !== undefined) {
+        if (value) {
           return
+        }
+
+        // A flag written with an equals sign and no value, as `?xml=`, is the flag.
+        if (value !== undefined) {
+          pairs[index] = name
+          isQueryRespelled = true
         }
 
         continue
@@ -1172,7 +1179,8 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return (
         isNamed(pair, main.ownNames) &&
         !isNamed(pair, template.ownNames) &&
-        !mainPairs.includes(pair)
+        !mainPairs.includes(pair) &&
+        !mainPairs.includes(pair.replace(trailingEqualsRegex, ''))
       )
     })
 
