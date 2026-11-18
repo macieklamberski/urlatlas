@@ -1265,5 +1265,5 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
   }
 
-  return { build, buildAll, read, getMainUrl, forUrl }
+  return { rows, build, buildAll, read, getMainUrl, forUrl }
 }
