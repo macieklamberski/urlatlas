@@ -77,11 +77,57 @@ describe('blogspot', () => {
 
       expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an alt name followed by +', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?alt+=atom'
+
+      expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the atom hint for a default alt under an escaped name', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?%61lt=atom'
+      const expected: FeedHint = { key: 'blogspot:posts', format: 'atom' }
+
+      expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the atom hint for a default alt with an escaped value', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?alt=%61tom'
+      const expected: FeedHint = { key: 'blogspot:posts', format: 'atom' }
+
+      expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
     it('should return undefined for an escaped alt=rss on a path that names the Atom feed', () => {
       const value = 'https://example.blogspot.com/atom.xml?%61lt=rss'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
+    it('should return undefined for an alt name followed by +', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?alt+=atom'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
+    it('should drop a default alt under an escaped name', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?%61lt=atom'
+      const expected = 'https://example.blogspot.com/feeds/posts/default'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
+    })
+
+    it('should drop a default alt with an escaped value', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?alt=%61tom'
+      const expected = 'https://example.blogspot.com/feeds/posts/default'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
+    })
+
+    it('should keep the empty pair of a URL without a default alt', () => {
+      const value = 'https://example.blogspot.com/feeds/posts/default?alt=rss&'
 
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
