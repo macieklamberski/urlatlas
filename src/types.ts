@@ -10,6 +10,21 @@ export type FeedEntry = {
   hint: FeedHint
 }
 
+// A mark covers every value of the URL with `true`, or the values of the placeholders it names.
+export type UrlLenientMark = true | Array<string>
+
+// The other spellings a platform reads as the same URL, each mark resting on a fetch.
+export type UrlLenient = {
+  // A value read in any letter case. The main URL writes it in lowercase.
+  case?: UrlLenientMark
+  // A URL with or without a trailing slash. With a list, a path that ends in a named value.
+  trailingSlash?: UrlLenientMark
+  // `&amp;` between query pairs read as `&`. With a list, before the pair of a named value.
+  ampersandEntity?: UrlLenientMark
+  // A value whose percent escapes are part of it, so decoding it names another URL.
+  escapes?: UrlLenientMark
+}
+
 export type UrlRow<Key extends string = string> = {
   key: Key
   // The row's URL, with `{name}` placeholders, each one host label, path segment or query value.
@@ -29,6 +44,8 @@ export type UrlRow<Key extends string = string> = {
   // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
   // drops every other parameter. Without one it keeps them all.
   keptParams?: Array<string>
+  // The row's marks over the table's, key by key, so `{ case: [] }` turns the table's case off.
+  lenient?: UrlLenient
 }
 
 export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
@@ -63,6 +80,8 @@ export type UrlTableOptions = {
   checks?: Record<string, UrlCheck>
   // The `keptParams` of every row that names none of its own.
   keptParams?: Array<string>
+  // The marks of every row, which a row's own `lenient` overrides key by key.
+  lenient?: UrlLenient
 }
 
 export type UrlMatch<Key extends string, Row> = {
@@ -70,9 +89,12 @@ export type UrlMatch<Key extends string, Row> = {
   params: Record<string, string>
   row: Row
   isAlias: boolean
-  // Whether the URL is written as the row writes it: the same case, the same trailing slash and
-  // each own parameter once. A platform can answer any other spelling with another feed.
+  // Whether the URL is written as the row writes it, or in a spelling its marks cover: the same
+  // case, the same trailing slash and each own parameter once. A platform can answer any other
+  // spelling with another feed.
   isExact: boolean
+  // The marks of the row, so a cleanup can leave a value under `escapes` undecoded.
+  lenient?: UrlLenient
 }
 
 // A table's methods take only the keys of its rows, so a key the table does not hold fails the

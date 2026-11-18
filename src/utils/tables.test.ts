@@ -172,6 +172,46 @@ const bare = defineUrls(
   { keptParams: [] },
 )
 
+const marked = defineUrls(
+  [
+    {
+      key: 'posts',
+      main: 'https://feeds.example.com/{name}',
+      aliases: ['https://example.com/{name}/feed/'],
+    },
+    { key: 'search', main: 'https://feeds.example.com/search.rss?q={query}' },
+    { key: 'tag', main: 'https://feeds.example.com/tags.rss?tag={query}', lenient: { case: [] } },
+  ],
+  { lenient: { case: ['name', 'query'], trailingSlash: true } },
+)
+
+const ampersands = defineUrls([
+  {
+    key: 'agenda',
+    main: 'https://example.com/Feed.ashx?M=LD&ID={id}&GUID={guid}',
+    lenient: { ampersandEntity: true },
+  },
+  {
+    key: 'calendar',
+    main: 'https://example.com/Calendar.ashx?M=CL&ID={id}&GUID={guid}',
+    lenient: { ampersandEntity: ['guid'] },
+  },
+])
+
+const unmarkedAmpersands = defineUrls([
+  { key: 'agenda', main: 'https://example.com/Feed.ashx?M=LD&ID={id}&GUID={guid}' },
+])
+
+const escaped = defineUrls([
+  { key: 'tag', main: 'https://example.com/feed/tag/{tag}', lenient: { escapes: ['tag'] } },
+  {
+    key: 'search',
+    main: 'https://example.com/search.rss?q={query}',
+    queryEncoding: 'form',
+    lenient: { escapes: true },
+  },
+])
+
 describe('defineUrls', () => {
   describe('read', () => {
     it('should return the key, the values and the row of a main URL', () => {
@@ -863,6 +903,158 @@ describe('defineUrls', () => {
       const value = 'http://example.com/feed?alt=rss2'
 
       expect(formats.getMainUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('with the case mark', () => {
+    it('should write a value of a main URL in lowercase', () => {
+      const value = 'https://feeds.example.com/Alice'
+      const expected = 'https://feeds.example.com/alice'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write a value of an alias in lowercase', () => {
+      const value = 'https://example.com/Alice/feed/'
+      const expected = 'https://feeds.example.com/alice'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write a query value in lowercase', () => {
+      const value = 'https://feeds.example.com/search.rss?q=News'
+      const expected = 'https://feeds.example.com/search.rss?q=news'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the escapes of a value it writes in lowercase', () => {
+      const value = 'https://feeds.example.com/Caf%C3%A9'
+      const expected = 'https://feeds.example.com/caf%C3%A9'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for an alias with its fixed text in another case', () => {
+      const value = 'https://example.com/alice/FEED/'
+
+      expect(marked.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep a value as written on a row that turns the mark off', () => {
+      const value = 'https://feeds.example.com/tags.rss?tag=News'
+
+      expect(marked.getMainUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('with the trailing slash mark', () => {
+    it('should mark a URL with a trailing slash the row does not write as exact', () => {
+      const value = 'https://feeds.example.com/alice/'
+      const match = marked.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
+    it('should drop a trailing slash the main URL does not write', () => {
+      const value = 'https://feeds.example.com/alice/'
+      const expected = 'https://feeds.example.com/alice'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias without the trailing slash it writes as the main URL', () => {
+      const value = 'https://example.com/alice/feed'
+      const expected = 'https://feeds.example.com/alice'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+  })
+
+  describe('with the ampersand entity mark', () => {
+    it('should read &amp; between query pairs as &', () => {
+      const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
+      const expected = {
+        id: '7',
+        guid: 'a1b2',
+      }
+      const match = ampersands.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should write &amp; between query pairs as &', () => {
+      const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
+      const expected = 'https://example.com/Feed.ashx?GUID=a1b2&ID=7&M=LD'
+
+      expect(ampersands.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read &amp; before the pair of a named value', () => {
+      const value = 'https://example.com/Calendar.ashx?M=CL&ID=7&amp;GUID=a1b2'
+      const expected = 'calendar'
+      const key = ampersands.read(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should return undefined for &amp; before the pair of a value the list does not name', () => {
+      const value = 'https://example.com/Calendar.ashx?M=CL&amp;ID=7&amp;GUID=a1b2'
+
+      expect(ampersands.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for &amp; on a row without the mark', () => {
+      const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
+
+      expect(unmarkedAmpersands.read(value)).toBeUndefined()
+    })
+  })
+
+  describe('with the escapes mark', () => {
+    it('should read a path value with its escapes', () => {
+      const value = 'https://example.com/feed/tag/4%3A7'
+      const expected = { tag: '4%3A7' }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read a query value with its escapes', () => {
+      const value = 'https://example.com/search.rss?q=4%3A7'
+      const expected = { query: '4%3A7' }
+      const match = escaped.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should return the marks of the row it read', () => {
+      const value = 'https://example.com/feed/tag/4%3A7'
+      const expected = { escapes: ['tag'] }
+      const match = escaped.read(value)
+
+      expect(match?.lenient).toEqual(expected)
+    })
+
+    it('should write back the path value it read', () => {
+      const value = 'https://example.com/feed/tag/4%3A7'
+      const match = escaped.read(value)
+
+      expect(escaped.build('tag', match?.params)).toBe(value)
+    })
+
+    it('should write a query value with its escapes under form encoding', () => {
+      const value = { query: '4%3A7' }
+      const expected = 'https://example.com/search.rss?q=4%3A7'
+
+      expect(escaped.build('search', value)).toBe(expected)
+    })
+
+    it('should keep the escapes of a main URL it writes as https', () => {
+      const value = 'http://example.com/feed/tag/4%3A7'
+      const expected = 'https://example.com/feed/tag/4%3A7'
+
+      expect(escaped.getMainUrl(value)).toBe(expected)
     })
   })
 

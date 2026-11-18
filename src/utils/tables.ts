@@ -15,7 +15,7 @@ import {
   trimObject,
 } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
-import type { UrlParams, UrlRow, UrlTable, UrlTableOptions } from '../types.js'
+import type { UrlLenient, UrlParams, UrlRow, UrlTable, UrlTableOptions } from '../types.js'
 
 // One URL of a row: its main one or an alias.
 type CompiledTemplate = {
@@ -35,8 +35,11 @@ type CompiledTemplate = {
   // The values of a URL the template takes, read as given or with an optional `www`.
   readParams: (tableUrl: TableUrl, isWwwOptional: boolean) => Record<string, string> | undefined
   // The values of a URL in the spelling it has, read only from a URL written as the template is:
-  // the same case, the same trailing slash, each own parameter once and under its own name.
-  readRawParams: (url: URL, isWwwOptional: boolean) => RawParams | undefined
+  // the same case, the same trailing slash, each own parameter once and under its own name. A
+  // spelling a mark covers is read in the template's, with the URL written that way.
+  readRawParams: (url: URL, isWwwOptional: boolean) => RawRead | undefined
+  // Whether each `&amp;` in the query stands before a pair the ampersand mark covers.
+  isAmpersandEntityRead: (search: string) => boolean
   // The template's URL with values written as they were read, and the query no row names kept.
   getRawUrl: (rawParams: RawParams, keptQuery: string) => string | undefined
   // The origin of a template that writes `https` itself, with the host values as the URL has them.
@@ -49,6 +52,11 @@ type UrlPart = 'host' | 'path' | 'query'
 
 // A value as the URL spells it, with the part of the URL it was read from.
 type RawParams = Record<string, { value: string; part: UrlPart }>
+
+type RawRead = {
+  params: RawParams
+  url: URL
+}
 
 // A URL as the templates read it: the host joined to the decoded path without its trailing slash.
 type TableUrl = {
@@ -71,6 +79,9 @@ const plainValueRegex = /^[\w.~-]+$/
 const pairSeparatorRegex = /=(.*)/s
 const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
+const escapeSplitRegex = /(%[0-9a-f]{2})/i
+const escapedPercentRegex = /%25(?=[0-9a-f]{2})/gi
+const pairNameEndRegex = /[=&]/
 
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
@@ -83,6 +94,44 @@ const isMultiSegment = (placeholder: string): boolean => {
 
 const toBareName = (placeholder: string): string => {
   return isMultiSegment(placeholder) ? placeholder.slice(0, -1) : placeholder
+}
+
+// Without a name, whether the mark covers any value.
+const isMarked = (
+  lenient: UrlLenient | undefined,
+  mark: keyof UrlLenient,
+  name?: string,
+): boolean => {
+  const value = lenient?.[mark]
+
+  if (value === true) {
+    return true
+  }
+
+  if (name === undefined) {
+    return (value?.length ?? 0) > 0
+  }
+
+  return value?.includes(name) ?? false
+}
+
+// Whether the text holds a placeholder the mark covers.
+const holdsMarked = (
+  text: string,
+  lenient: UrlLenient | undefined,
+  mark: keyof UrlLenient,
+): boolean => {
+  return [...text.matchAll(placeholderRegex)].some(([, placeholder]) => {
+    return isMarked(lenient, mark, toBareName(placeholder))
+  })
+}
+
+// A value in lowercase, with its percent escapes as written.
+const toLowerCaseValue = (value: string): string => {
+  return value
+    .split(escapeSplitRegex)
+    .map((piece, index) => (index % 2 === 1 ? piece : piece.toLowerCase()))
+    .join('')
 }
 
 // A `{name*}` value is one or more segments joined by `/`. An empty segment is dropped, as a
@@ -130,6 +179,17 @@ const decodePath = (path: string): string => {
     .join('/')
 }
 
+const toTableUrl = (url: URL): TableUrl => {
+  // A doubled slash after the host names the same feed: pages link `host//feed` for `host/feed`.
+  const path = url.pathname.replace(leadingSlashesRegex, '/')
+  const pathname = decodePath(path).replace(trailingSlashRegex, '')
+
+  return {
+    url,
+    hostPath: url.hostname + pathname,
+  }
+}
+
 // Every table is asked about the same URL in turn, so the last URL read is kept for the next one.
 let lastTableUrl: { url: string; tableUrl: TableUrl | undefined } | undefined
 
@@ -139,18 +199,7 @@ const readTableUrl = (url: string): TableUrl | undefined => {
   }
 
   const parsedUrl = parseUrl(url)
-  let tableUrl: TableUrl | undefined
-
-  if (parsedUrl && isHttpUrl(parsedUrl)) {
-    // A doubled slash after the host names the same feed: pages link `host//feed` for `host/feed`.
-    const path = parsedUrl.pathname.replace(leadingSlashesRegex, '/')
-    const pathname = decodePath(path).replace(trailingSlashRegex, '')
-
-    tableUrl = {
-      url: parsedUrl,
-      hostPath: parsedUrl.hostname + pathname,
-    }
-  }
+  const tableUrl = parsedUrl && isHttpUrl(parsedUrl) ? toTableUrl(parsedUrl) : undefined
 
   lastTableUrl = { url, tableUrl }
 
@@ -198,6 +247,7 @@ const compileTemplate = (
   rowIndex: number,
   isAlias: boolean,
   options: UrlTableOptions,
+  lenient: UrlLenient | undefined,
 ): CompiledTemplate => {
   const isRootTemplate = template.startsWith(rootPlaceholder)
   // A `{root}` template reads as one on `{host}`: a tenant serves from its origin.
@@ -286,6 +336,19 @@ const compileTemplate = (
       }
     }
   }
+  // A value the escapes mark covers is read as the URL writes it, never decoded.
+  const readEscapedGroups = (
+    params: Record<string, string>,
+    groups: Record<string, string> = {},
+  ) => {
+    for (const [group, value] of Object.entries(groups)) {
+      const { name } = getCaptured(group)
+
+      if (value !== undefined && isMarked(lenient, 'escapes', name)) {
+        params[name] = value
+      }
+    }
+  }
   const passesChecks = (params: Record<string, string>): boolean => {
     return Object.entries(params).every(([name, value]) => checks[name]?.(value) ?? true)
   }
@@ -312,7 +375,7 @@ const compileTemplate = (
     : '/?'
   // A fixed host matches with or without `www` in front, a tenant label only with
   // `isWwwTenantPrefix`, so `www.alice.example.com` is otherwise no tenant's host.
-  const toHostPathRegex = (isWwwOptional: boolean, isRaw = false): RegExp => {
+  const toHostPathRegex = (isWwwOptional: boolean, pathPattern: string, flags: string): RegExp => {
     const wwwSource = isWwwOptional ? '(?:www\\.)?' : ''
     const tenantWwwSource = options.isWwwTenantPrefix ? wwwSource : ''
     const normalize = (value: string): string => (isWwwOptional ? stripWww(value) : value)
@@ -339,16 +402,38 @@ const compileTemplate = (
     )
     const prefixSource = `${fixedPrefixSource}${tenantPrefixSource}`
 
-    if (isRaw) {
-      return new RegExp(`^${prefixSource}${hostSource}${rawPathSource}$`)
-    }
-
-    return new RegExp(`^${prefixSource}${hostSource}${pathSource}$`, 'i')
+    return new RegExp(`^${prefixSource}${hostSource}${pathPattern}$`, flags)
   }
-  const asGivenRegex = toHostPathRegex(false)
-  const optionalWwwRegex = toHostPathRegex(true)
-  const rawAsGivenRegex = toHostPathRegex(false, true)
-  const rawOptionalWwwRegex = toHostPathRegex(true, true)
+  const asGivenRegex = toHostPathRegex(false, pathSource, 'i')
+  const optionalWwwRegex = toHostPathRegex(true, pathSource, 'i')
+  // Matched on the path as given, with the indices a case mark lowercases.
+  const rawAsGivenRegex = toHostPathRegex(false, rawPathSource, 'd')
+  const rawOptionalWwwRegex = toHostPathRegex(true, rawPathSource, 'd')
+  // Matched on the path not decoded, for the values the escapes mark covers.
+  const escapedRegexes: Array<RegExp> = []
+
+  if (holdsMarked(path, lenient, 'escapes')) {
+    const escapedPathSource = toRegexSource(
+      path.replace(trailingSlashRegex, ''),
+      '[^/]+',
+      multiSegmentCaptures,
+      false,
+      wrapCaptureIn('path'),
+    )
+
+    escapedRegexes.push(
+      toHostPathRegex(false, escapedPathSource, 'i'),
+      toHostPathRegex(true, escapedPathSource, 'i'),
+    )
+  }
+
+  const escapedQueryNames = query
+    .filter(([, value]) => holdsMarked(value, lenient, 'escapes'))
+    .map(([name]) => name)
+  const lastSegment = path.replace(trailingSlashRegex, '').split('/').at(-1) ?? ''
+  const isSlashFree =
+    Boolean(path) &&
+    (lenient?.trailingSlash === true || holdsMarked(lastSegment, lenient, 'trailingSlash'))
   const queryRegexes = query.map(([name, value]): [string, RegExp] => {
     const source = toRegexSource(value, '.+', {}, false, wrapCaptureIn('query'))
 
@@ -367,7 +452,7 @@ const compileTemplate = (
       })
       .join('')
 
-    return [name, new RegExp(`^${source}$`)]
+    return [name, new RegExp(`^${source}$`, 'd')]
   })
   const repeatedNames = ownNames.filter((name, index) => ownNames.indexOf(name) !== index)
 
@@ -399,6 +484,33 @@ const compileTemplate = (
       }
 
       readGroups(params, queryMatch.groups)
+
+      if (escapedQueryNames.includes(name)) {
+        const rawValues = getQueryParamValues(url, name, {
+          preserveEmptyValues: flags.has(name),
+          decodeValues: false,
+        })
+        const rawCandidates = repeatedNames.includes(name) ? rawValues : rawValues.slice(0, 1)
+        const rawMatch = rawCandidates.map((value) => regex.exec(value)).find((found) => found)
+
+        if (!rawMatch) {
+          return
+        }
+
+        readEscapedGroups(params, rawMatch.groups)
+      }
+    }
+
+    if (escapedRegexes.length > 0) {
+      const path = url.pathname.replace(leadingSlashesRegex, '/').replace(trailingSlashRegex, '')
+      const escapedRegex = escapedRegexes[isWwwOptional ? 1 : 0]
+      const escapedMatch = escapedRegex.exec(url.hostname + path)
+
+      if (!escapedMatch) {
+        return
+      }
+
+      readEscapedGroups(params, escapedMatch.groups)
     }
 
     // A host is read with its port, as `forUrl` fills it.
@@ -437,31 +549,74 @@ const compileTemplate = (
     })
   }
 
-  const readRawParams = (url: URL, isWwwOptional: boolean): RawParams | undefined => {
+  // The text a match ran on, with the values the case mark covers in lowercase, matched again.
+  const lowercaseValues = (text: string, regex: RegExp, match: RegExpExecArray) => {
+    const ranges = Object.entries(match.indices?.groups ?? {})
+      .filter(([group, range]) => range && isMarked(lenient, 'case', getCaptured(group).name))
+      .map(([, range]) => range)
+      .toSorted((left, right) => right[0] - left[0])
+    let lowercased = text
+
+    for (const [start, end] of ranges) {
+      const value = toLowerCaseValue(lowercased.slice(start, end))
+
+      lowercased = `${lowercased.slice(0, start)}${value}${lowercased.slice(end)}`
+    }
+
+    if (lowercased === text) {
+      return { text, match }
+    }
+
+    return { text: lowercased, match: regex.exec(lowercased) }
+  }
+
+  // A path with the trailing slash the template writes, where the trailing slash mark covers it.
+  const respellSlash = (pathname: string): string => {
+    if (!isSlashFree || pathname === '/') {
+      return pathname
+    }
+
+    const bare = pathname.replace(trailingSlashRegex, '')
+
+    return path.endsWith('/') ? `${bare}/` : bare
+  }
+
+  const readRawParams = (url: URL, isWwwOptional: boolean): RawRead | undefined => {
     const regex = isWwwOptional ? rawOptionalWwwRegex : rawAsGivenRegex
-    const match = regex.exec(url.hostname + url.pathname)
+    const hostPath = url.hostname + respellSlash(url.pathname)
+    const match = regex.exec(hostPath)
     const rawParams: RawParams = {}
 
     // A row that repeats a parameter name is read loosely, so a URL that gives the name once is
     // not written as the row writes it.
-    if (!match || repeatedNames.length > 0 || !readRawGroups(rawParams, match.groups)) {
+    if (!match || repeatedNames.length > 0) {
       return
     }
 
-    const pairs = url.search
-      .replace(leadingQuestionMarkRegex, '')
-      .split('&')
-      .map((pair) => pair.split(pairSeparatorRegex))
+    const respelledHostPath = lowercaseValues(hostPath, regex, match)
+
+    if (!respelledHostPath.match || !readRawGroups(rawParams, respelledHostPath.match.groups)) {
+      return
+    }
+
+    const pairs = url.search.replace(leadingQuestionMarkRegex, '').split('&')
+    let isQueryRespelled = false
 
     for (const [name, rawRegex] of rawQueryRegexes) {
-      const [own, ...others] = pairs.filter(([pairName]) => isAnyOf(decodePercent(pairName), name))
+      const [index, ...others] = [...pairs.keys()].filter((pairIndex) => {
+        return isAnyOf(decodePercent(pairs[pairIndex].split('=')[0]), name)
+      })
 
-      // A parameter given twice or under another case is read differently from server to server.
-      if (!own || others.length > 0 || own[0] !== name) {
+      if (index === undefined) {
         return
       }
 
-      const [, value] = own
+      const [pairName, value] = pairs[index].split(pairSeparatorRegex)
+
+      // A parameter given twice or under another case is read differently from server to server.
+      if (others.length > 0 || pairName !== name) {
+        return
+      }
 
       if (flags.has(name)) {
         if (value !== undefined) {
@@ -473,8 +628,19 @@ const compileTemplate = (
 
       const queryMatch = rawRegex.exec(value ?? '')
 
-      if (!queryMatch || !readRawGroups(rawParams, queryMatch.groups)) {
+      if (!queryMatch) {
         return
+      }
+
+      const respelledValue = lowercaseValues(value ?? '', rawRegex, queryMatch)
+
+      if (!respelledValue.match || !readRawGroups(rawParams, respelledValue.match.groups)) {
+        return
+      }
+
+      if (respelledValue.text !== value) {
+        pairs[index] = `${name}=${respelledValue.text}`
+        isQueryRespelled = true
       }
     }
 
@@ -490,7 +656,39 @@ const compileTemplate = (
       rawParams.root = { value: url.origin, part: 'host' }
     }
 
-    return rawParams
+    if (respelledHostPath.text === url.hostname + url.pathname && !isQueryRespelled) {
+      return { params: rawParams, url }
+    }
+
+    const respelledUrl = parseUrl(url.href)
+
+    if (!respelledUrl) {
+      return
+    }
+
+    respelledUrl.pathname = respelledHostPath.text.slice(url.hostname.length)
+
+    if (isQueryRespelled) {
+      respelledUrl.search = pairs.join('&')
+    }
+
+    return { params: rawParams, url: respelledUrl }
+  }
+
+  const isAmpersandEntityRead = (search: string): boolean => {
+    if (lenient?.ampersandEntity === true) {
+      return true
+    }
+
+    const markedNames = query
+      .filter(([, value]) => holdsMarked(value, lenient, 'ampersandEntity'))
+      .map(([name]) => name)
+    const followingNames = search
+      .split('&amp;')
+      .slice(1)
+      .map((rest) => decodePercent(rest.split(pairNameEndRegex)[0]))
+
+    return markedNames.length > 0 && followingNames.every((name) => isAnyOf(name, markedNames))
   }
 
   const getRawUrl = (rawParams: RawParams, keptQuery: string): string | undefined => {
@@ -603,7 +801,10 @@ const compileTemplate = (
         return passQuery(values[passedQueryName])
       }
 
-      return encodeQueryParameter(name, flags.has(name) ? true : fillPlaceholders(value))
+      const encoded = encodeQueryParameter(name, flags.has(name) ? true : fillPlaceholders(value))
+
+      // A value the escapes mark covers keeps them, so a `%` that starts one is not escaped.
+      return escapedQueryNames.includes(name) ? encoded.replace(escapedPercentRegex, '%') : encoded
     })
     // Pages link a query value percent-encoded, as `?tag=%E6%8A%80%E8%A1%93` for `技術`.
     const joinedQuery = queryParts
@@ -632,6 +833,7 @@ const compileTemplate = (
     optionalWwwRegex,
     readParams,
     readRawParams,
+    isAmpersandEntityRead,
     getRawUrl,
     getHttpsOrigin,
     passesChecks,
@@ -643,17 +845,27 @@ const compileTemplate = (
 // gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
 // `getMainUrl` writes a URL in its row's main spelling.
 export const defineUrls = <const Key extends string, Extra extends object = object>(
-  rows: Array<UrlRow<Key> & Extra>,
+  // Extra is never read off the rows, so a field no row type names fails the typecheck.
+  rows: Array<UrlRow<Key> & NoInfer<Extra>>,
   options: UrlTableOptions = {},
 ): UrlTable<Key, UrlRow<Key> & Extra> => {
   type Row = UrlRow<Key> & Extra
   type Select = (row: Row) => boolean
 
+  const getLenient = (row: Row): UrlLenient | undefined => {
+    if (!options.lenient && !row.lenient) {
+      return
+    }
+
+    return { ...options.lenient, ...row.lenient }
+  }
+  const lenients = rows.map(getLenient)
   const compiledRows = rows.map((row, rowIndex) => {
     return [row.main, ...(row.aliases ?? [])].map((template, index) => {
-      return compileTemplate(template, row, rowIndex, index > 0, options)
+      return compileTemplate(template, row, rowIndex, index > 0, options, lenients[rowIndex])
     })
   })
+  const hasAmpersandMark = lenients.some((lenient) => isMarked(lenient, 'ampersandEntity'))
   const compiled = compiledRows.flat()
 
   for (const [rowIndex, row] of rows.entries()) {
@@ -806,22 +1018,14 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
   }
 
-  const readTemplate = (
-    url: string,
-  ):
-    | {
-        template: CompiledTemplate
-        params: Record<string, string>
-        url: URL
-        isWwwOptional: boolean
-      }
-    | undefined => {
-    const tableUrl = readTableUrl(url)
+  type FoundTemplate = {
+    template: CompiledTemplate
+    params: Record<string, string>
+    url: URL
+    isWwwOptional: boolean
+  }
 
-    if (!tableUrl) {
-      return
-    }
-
+  const readTableTemplate = (tableUrl: TableUrl): FoundTemplate | undefined => {
     // With `www` a tenant, a host as given wins, so `www.example.com` is the tenant `www`.
     const asGiven =
       options.isWwwTenant && asGivenRegex.test(tableUrl.hostPath)
@@ -843,6 +1047,40 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
   }
 
+  // The template a URL is read by, with the URL as given beside the one read, which has `&amp;`
+  // in its query as `&` where the ampersand mark covers it.
+  const readTemplate = (url: string): (FoundTemplate & { sourceUrl: URL }) | undefined => {
+    const tableUrl = readTableUrl(url)
+
+    if (!tableUrl) {
+      return
+    }
+
+    const sourceUrl = tableUrl.url
+
+    if (hasAmpersandMark && sourceUrl.search.includes('&amp;')) {
+      const ampersandUrl = parseUrl(sourceUrl.href)
+
+      if (ampersandUrl) {
+        ampersandUrl.search = sourceUrl.search.replaceAll('&amp;', '&')
+
+        const found = readTableTemplate(toTableUrl(ampersandUrl))
+
+        if (found?.template.isAmpersandEntityRead(sourceUrl.search)) {
+          return { ...found, sourceUrl }
+        }
+      }
+    }
+
+    const found = readTableTemplate(tableUrl)
+
+    if (!found) {
+      return
+    }
+
+    return { ...found, sourceUrl }
+  }
+
   const read: UrlTable<Key, Row>['read'] = (url) => {
     const found = readTemplate(url)
 
@@ -858,34 +1096,19 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       row,
       isAlias: found.template.isAlias,
       isExact: found.template.readRawParams(found.url, found.isWwwOptional) !== undefined,
+      lenient: lenients[found.template.rowIndex],
     }
   }
 
-  // A URL written as its row's main URL, every value in the spelling it has. A main URL written
-  // with `http` or another `www` is rewritten too. Any other difference, a URL with credentials
-  // and a value or a port the main URL cannot keep give nothing.
-  const getMainUrl: UrlTable<Key, Row>['getMainUrl'] = (url) => {
-    const found = readTemplate(url)
-
-    if (!found || found.url.username || found.url.password) {
-      return
-    }
-
-    // Where `www` can be a tenant, a URL read only by setting it aside is not known to be this row.
-    if (options.isWwwTenant && found.isWwwOptional) {
-      return
-    }
-
-    const rawParams = found.template.readRawParams(found.url, found.isWwwOptional)
-    const [main] = compiledRows[found.template.rowIndex]
-
-    if (!rawParams) {
-      return
-    }
-
-    const row = rows[found.template.rowIndex]
+  // The URL a template read, written as its row's main URL, or undefined where it cannot be.
+  const writeMainUrl = (
+    template: CompiledTemplate,
+    { params: rawParams, url }: RawRead,
+  ): string | undefined => {
+    const [main] = compiledRows[template.rowIndex]
+    const row = rows[template.rowIndex]
     const keptParams = row.keptParams ?? options.keptParams
-    const pairs = found.url.search
+    const pairs = url.search
       .replace(leadingQuestionMarkRegex, '')
       .split('&')
       .filter((pair) => pair)
@@ -911,33 +1134,23 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       })
     }
 
-    if (!found.template.isAlias) {
-      const origin = found.url.port ? undefined : main.getHttpsOrigin(rawParams)
+    if (!template.isAlias) {
+      const origin = url.port ? undefined : main.getHttpsOrigin(rawParams)
       const stayingPairs = sortPairs(
         pairs.filter((pair) => isNamed(pair, main.ownNames) || isKept(pair)),
       )
       const isQueryAsGiven = stayingPairs.join('&') === pairs.join('&')
-
-      if (!origin && isQueryAsGiven) {
-        return
-      }
-
-      const { pathname, hash } = found.url
+      const { pathname, hash } = url
       const search = stayingPairs.length > 0 ? `?${stayingPairs.join('&')}` : ''
       // A query that needs no change stays as written, an empty one and an empty pair included.
       const rest = isQueryAsGiven
-        ? found.url.href.slice(found.url.origin.length)
+        ? url.href.slice(url.origin.length)
         : `${pathname}${search}${hash}`
-      const respelledUrl = `${origin ?? found.url.origin}${rest}`
 
-      if (respelledUrl === found.url.href) {
-        return
-      }
-
-      return respelledUrl
+      return `${origin ?? url.origin}${rest}`
     }
 
-    const ownNames = [...found.template.ownNames, ...main.ownNames]
+    const ownNames = [...template.ownNames, ...main.ownNames]
     const keptQuery = pairs.filter((pair) => !isNamed(pair, ownNames) && isKept(pair)).join('&')
     const unsortedMainUrl = main.getRawUrl(rawParams, keptQuery)
     const [mainBase, ...mainQueryParts] = unsortedMainUrl?.split('?') ?? []
@@ -945,12 +1158,12 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const mainUrl = sortedMainQuery ? `${mainBase}?${sortedMainQuery}` : unsortedMainUrl
 
     // A port the main URL cannot keep, as one on a host it writes itself, leaves the URL as it is.
-    if (!mainUrl || (found.url.port && parseUrl(mainUrl)?.port !== found.url.port)) {
+    if (!mainUrl || (url.port && parseUrl(mainUrl)?.port !== url.port)) {
       return
     }
 
     // An `https` URL is never written down to `http`.
-    if (found.url.protocol === 'https:' && startsWithAnyOf(mainUrl, 'http:')) {
+    if (url.protocol === 'https:' && startsWithAnyOf(mainUrl, 'http:')) {
       return
     }
 
@@ -958,7 +1171,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const hasOtherValue = pairs.some((pair) => {
       return (
         isNamed(pair, main.ownNames) &&
-        !isNamed(pair, found.template.ownNames) &&
+        !isNamed(pair, template.ownNames) &&
         !mainPairs.includes(pair)
       )
     })
@@ -970,12 +1183,42 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
 
     // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`.
-    if (readTemplate(mainUrl)?.template.rowIndex !== found.template.rowIndex) {
+    if (readTemplate(mainUrl)?.template.rowIndex !== template.rowIndex) {
       return
     }
 
     // The fragment stays as given, as on a URL already on its main host.
-    return `${mainUrl}${found.url.hash}`
+    return `${mainUrl}${url.hash}`
+  }
+
+  // A URL written as its row's main URL, every value as spelled but where a mark covers it. A main
+  // URL under `http` or another `www` is rewritten too. Any other difference, a URL with
+  // credentials and a value or a port the main URL cannot keep give nothing.
+  const getMainUrl: UrlTable<Key, Row>['getMainUrl'] = (url) => {
+    const found = readTemplate(url)
+
+    if (!found || found.url.username || found.url.password) {
+      return
+    }
+
+    // Where `www` can be a tenant, a URL read only by setting it aside is not known to be this row.
+    if (options.isWwwTenant && found.isWwwOptional) {
+      return
+    }
+
+    const rawRead = found.template.readRawParams(found.url, found.isWwwOptional)
+
+    if (!rawRead) {
+      return
+    }
+
+    const mainUrl = writeMainUrl(found.template, rawRead)
+
+    if (mainUrl === found.sourceUrl.href) {
+      return
+    }
+
+    return mainUrl
   }
 
   // The table for one page: `{scheme}`, `{host}` and `{root}` come from the page URL, `{domain}` is

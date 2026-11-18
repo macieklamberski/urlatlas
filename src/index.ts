@@ -41,6 +41,8 @@ export type {
   Platform,
   UrlCheck,
   UrlHosts,
+  UrlLenient,
+  UrlLenientMark,
   UrlMatch,
   UrlParams,
   UrlRow,
