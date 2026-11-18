@@ -329,6 +329,15 @@ const builtSlash = defineUrls([
   { key: 'page', main: 'https://example.com/u/{user}/', isBuildOnly: true },
 ])
 
+const aliasSlash = defineUrls([
+  { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
+  {
+    key: 'page',
+    main: 'https://example.com/p/{page}',
+    aliases: ['https://example.com/{page}/'],
+  },
+])
+
 const ampersandAlias = defineUrls([
   {
     key: 'feed',
@@ -1088,6 +1097,13 @@ describe('defineUrls', () => {
       expect(flaggedMain.getMainUrl(value)).toBe(expected)
     })
 
+    it('should not mark a flag given twice as exact', () => {
+      const value = 'https://feeds.example.com/list.php?xml=&xml='
+      const match = flaggedMain.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
     it('should return undefined for an alias that gives a value of the main URL with an equals sign after it', () => {
       const value = 'https://example.com/item/5?id=5='
 
@@ -1373,6 +1389,12 @@ describe('defineUrls', () => {
       expect(slashed.getMainUrl(value)).toBeUndefined()
     })
 
+    it('should return undefined for a trailing slash the alias of another row writes', () => {
+      const value = 'https://example.com/alice/'
+
+      expect(aliasSlash.getMainUrl(value)).toBeUndefined()
+    })
+
     it('should return undefined for a trailing slash another row writes on the www host', () => {
       const value = 'https://www.example.com/alice/'
 
@@ -1617,6 +1639,14 @@ describe('defineUrls', () => {
       const value = 'https://example.com/feed?amp;b=2&a=1&amp;z=1'
       const expected = 'one'
       const match = ampersandFixed.read(value)
+
+      expect(match?.key).toBe(expected)
+    })
+
+    it('should not read an entity in capitals as &', () => {
+      const value = 'https://example.com/feed?tag=a&AMP;type=posts&amp;z=1'
+      const expected = 'posts'
+      const match = ampersandTags.read(value)
 
       expect(match?.key).toBe(expected)
     })
