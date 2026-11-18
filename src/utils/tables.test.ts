@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { isLocale } from 'trousse'
-import type { UrlLenient, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { defineUrls } from './tables.js'
 
 type PlayerRow = UrlRow & { ratio?: string }
@@ -259,7 +259,7 @@ const listed = defineUrls([
   {
     key: 'list',
     main: 'https://example.com/lists/{user}/{list}',
-    lenient: { case: ['user'], escapes: ['user'] },
+    lenient: { case: ['user'] },
   },
 ])
 
@@ -309,60 +309,6 @@ const ampersandItems = defineUrls(
   { checks: { id: (value) => digitsRegex.test(value) } },
 )
 
-const escaped = defineUrls([
-  {
-    key: 'tag',
-    main: 'https://example.com/feed/tag/{tag}',
-    aliases: ['https://example.com/tagged/{tag}'],
-    lenient: { escapes: ['tag'] },
-  },
-  {
-    key: 'search',
-    main: 'https://example.com/search.rss?q={query}',
-    queryEncoding: 'form',
-    lenient: { escapes: ['query'] },
-  },
-  { key: 'find', main: 'https://example.com/find.rss?q={query}', lenient: { escapes: ['query'] } },
-  {
-    key: 'label',
-    main: 'https://example.com/labels.rss?t=label:{label}',
-    lenient: { escapes: ['label'] },
-  },
-  { key: 'labels', main: 'https://example.com/labels.rss', keptParams: [] },
-  {
-    key: 'user',
-    main: 'https://example.com/@{user}/tags/{tag}',
-    lenient: { escapes: ['tag'] },
-  },
-  {
-    key: 'claim',
-    main: 'https://example.com/claims/{name}:{id}',
-    lenient: { escapes: ['id'] },
-  },
-  {
-    key: 'range',
-    main: 'https://example.com/range.rss?r={from}-{to}',
-    lenient: { escapes: ['to'] },
-  },
-  {
-    key: 'topic',
-    main: 'https://example.com/topics/{topic}/feed?t={topic}',
-    lenient: { escapes: ['topic'] },
-  },
-  {
-    key: 'types',
-    main: 'https://example.com/types.rss?t=a{first}&t=b{second}',
-    lenient: { escapes: ['second'] },
-  },
-  { key: 'blog', main: 'https://example.com/blogs/{blog}feed', lenient: { escapes: ['blog'] } },
-  { key: 'pages', main: 'https://example.com/blogs/{path*}' },
-])
-
-const checkedTags = defineUrls([{ key: 'tag', main: 'https://example.com/tags/{tag}/feed' }], {
-  lenient: { case: ['tag'], escapes: ['tag'] },
-  checks: { tag: (value) => !value.includes(':') },
-})
-
 const movedBoards = defineUrls([
   {
     key: 'plain',
@@ -386,12 +332,6 @@ const movedBoards = defineUrls([
     main: 'https://example.com/entity/{board}_by_{user}',
     aliases: ['https://example.com/entity.php?b={board}&u={user}'],
     lenient: { ampersandEntity: true },
-  },
-  {
-    key: 'escaped',
-    main: 'https://example.com/escaped/{board}_by_{user}',
-    aliases: ['https://example.com/escaped/{board}/{user}'],
-    lenient: { escapes: ['user'] },
   },
 ])
 
@@ -1252,13 +1192,6 @@ describe('defineUrls', () => {
       expect(paired.getMainUrl(value)).toBeUndefined()
     })
 
-    it('should run the check of a value under the escapes mark on its escapes', () => {
-      const value = 'https://example.com/tags/A%3AB/feed'
-      const expected = 'https://example.com/tags/a%3Ab/feed'
-
-      expect(checkedTags.getMainUrl(value)).toBe(expected)
-    })
-
     it('should keep a value as written on a row that turns the mark off', () => {
       const value = 'https://feeds.example.com/tags.rss?tag=News'
 
@@ -1588,222 +1521,6 @@ describe('defineUrls', () => {
       const startedAt = performance.now()
 
       ampersands.read(value)
-
-      expect(performance.now() - startedAt).toBeLessThan(1000)
-    })
-  })
-
-  describe('with the escapes mark', () => {
-    it('should read a path value with its escapes', () => {
-      const value = 'https://example.com/feed/tag/4%3A7'
-      const expected: Record<string, string> = { tag: '4%3A7' }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read a query value with its escapes', () => {
-      const value = 'https://example.com/search.rss?q=4%3A7'
-      const expected: Record<string, string> = { query: '4%3A7' }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read a path value with an escape of several bytes', () => {
-      const value = 'https://example.com/feed/tag/caf%C3%A9'
-      const expected: Record<string, string> = { tag: 'caf%C3%A9' }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read a query value with an escape of several bytes', () => {
-      const value = 'https://example.com/find.rss?q=caf%C3%A9'
-      const expected: Record<string, string> = { query: 'caf%C3%A9' }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read a value as decoded where the mark is no list', () => {
-      const table = defineUrls([
-        {
-          key: 'tag',
-          main: 'https://example.com/feed/tag/{tag}',
-          // @ts-expect-error: The escapes mark takes a list of placeholder names.
-          lenient: { escapes: true },
-        },
-      ])
-      const value = 'https://example.com/feed/tag/4%3A7'
-      const expected: Record<string, string> = { tag: '4:7' }
-      const match = table.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should return the marks of the row it read', () => {
-      const value = 'https://example.com/feed/tag/4%3A7'
-      const expected: UrlLenient = { escapes: ['tag'] }
-      const match = escaped.read(value)
-
-      expect(match?.lenient).toEqual(expected)
-    })
-
-    it('should write back the path value it read', () => {
-      const value = 'https://example.com/feed/tag/4%3A7'
-      const match = escaped.read(value)
-
-      expect(escaped.build('tag', match?.params)).toBe(value)
-    })
-
-    it('should write a query value with its escapes under form encoding', () => {
-      const value = { query: '4%3A7' }
-      const expected = 'https://example.com/search.rss?q=4%3A7'
-
-      expect(escaped.build('search', value)).toBe(expected)
-    })
-
-    it('should write back a query value with a plus sign under form encoding', () => {
-      const value = 'https://example.com/search.rss?q=a+b'
-      const match = escaped.read(value)
-
-      expect(escaped.build('search', match?.params)).toBe(value)
-    })
-
-    it('should write back a query value with a plus sign', () => {
-      const value = 'https://example.com/find.rss?q=a+b'
-      const match = escaped.read(value)
-
-      expect(escaped.build('find', match?.params)).toBe(value)
-    })
-
-    it('should write back a query value with an escaped plus sign', () => {
-      const value = 'https://example.com/find.rss?q=a%2Bb'
-      const match = escaped.read(value)
-
-      expect(escaped.build('find', match?.params)).toBe(value)
-    })
-
-    it('should read a query value written with a space before it', () => {
-      const value = 'https://example.com/find.rss?q=%204%3A7'
-      const expected: Record<string, string> = { query: '4%3A7' }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read a path value the list does not name decoded', () => {
-      const value = 'https://example.com/lists/alice%3A1/news%3A2'
-      const expected: Record<string, string> = {
-        user: 'alice%3A1',
-        list: 'news:2',
-      }
-      const match = listed.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should keep the escapes of an alias it writes as the main URL', () => {
-      const value = 'https://example.com/tagged/4%3A7'
-      const expected = 'https://example.com/feed/tag/4%3A7'
-
-      expect(escaped.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should read the row of a query value whose fixed text is written with an escape', () => {
-      const value = 'https://example.com/labels.rss?t=label%3Anews'
-      const match = escaped.read(value)
-
-      expect(match?.key).toBe('label')
-    })
-
-    it('should read a path value beside fixed text written with an escape', () => {
-      const value = 'https://example.com/%40alice/tags/4%3A7'
-      const expected: Record<string, string> = {
-        user: 'alice',
-        tag: '4%3A7',
-      }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read two values of one path segment from one split', () => {
-      const value = 'https://example.com/claims/news:daily%3A5'
-      const expected: Record<string, string> = {
-        name: 'news:daily',
-        id: '5',
-      }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read two values of one query value from one split', () => {
-      const value = 'https://example.com/range.rss?r=2020-2021%2D05'
-      const expected: Record<string, string> = {
-        from: '2020-2021',
-        to: '05',
-      }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should keep the first value of a name the row holds twice', () => {
-      const value = 'https://example.com/topics/4%3A7/feed?t=4:7'
-      const expected: Record<string, string> = { topic: '4%3A7' }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read the value of a parameter the row sets twice with its escapes', () => {
-      const value = 'https://example.com/types.rss?t=a1&t=b%2Bx'
-      const expected: Record<string, string> = {
-        first: '1',
-        second: '%2Bx',
-      }
-      const match = escaped.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
-      const value = 'https://example.com/escaped/Art/Alice_by_Bob'
-
-      expect(movedBoards.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for fixed text that starts inside an escape, beside a looser row', () => {
-      const value = 'https://example.com/blogs/news%2Feed'
-
-      expect(escaped.read(value)).toBeUndefined()
-    })
-
-    it('should write a value the list does not name encoded beside one it names', () => {
-      const value = {
-        from: 'a+b',
-        to: 'c+d',
-      }
-      const expected = 'https://example.com/range.rss?r=a%2Bb-c+d'
-
-      expect(escaped.build('range', value)).toBe(expected)
-    })
-
-    it('should write a percent sign that starts no escape encoded', () => {
-      const value = { query: '100%' }
-      const expected = 'https://example.com/find.rss?q=100%25'
-
-      expect(escaped.build('find', value)).toBe(expected)
-    })
-
-    it('should read 200 kB of escapes within a second', () => {
-      const value = `https://example.com/feed/tag/${'%3A'.repeat(66000)}`
-      const startedAt = performance.now()
-
-      escaped.read(value)
 
       expect(performance.now() - startedAt).toBeLessThan(1000)
     })

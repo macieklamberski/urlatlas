@@ -14,9 +14,6 @@ export type FeedEntry = {
 export type UrlLenient = {
   // The placeholders whose value is read in any letter case. The main URL writes it in lowercase.
   case?: Array<string>
-  // The placeholders whose value keeps its percent escapes, so decoding it names another URL. A
-  // check reads the escaped text, and a URL the value cannot be cut out of as written is not read.
-  escapes?: Array<string>
   // A URL with or without a trailing slash. A slash another row writes on the same path is not
   // covered: such a URL is not exact and not rewritten.
   trailingSlash?: boolean
@@ -93,8 +90,6 @@ export type UrlMatch<Key extends string, Row> = {
   // case, the same trailing slash and each own parameter once. A platform can answer any other
   // spelling with another feed.
   isExact: boolean
-  // The marks of the row, so a cleanup can leave a value under `escapes` undecoded.
-  lenient?: UrlLenient
 }
 
 // A table's methods take only the keys of its rows, so a key the table does not hold fails the
