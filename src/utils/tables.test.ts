@@ -286,6 +286,11 @@ const ampersandPair = defineUrls([
   { key: 'two', main: 'https://example.com/feed?a={a}&b={b}', lenient: { ampersandEntity: true } },
 ])
 
+const ampersandFixed = defineUrls([
+  { key: 'one', main: 'https://example.com/feed?a={a}' },
+  { key: 'two', main: 'https://example.com/feed?a={a}&b=2', lenient: { ampersandEntity: true } },
+])
+
 const ampersandItems = defineUrls(
   [
     { key: 'list', main: 'https://example.com/list' },
@@ -1341,6 +1346,12 @@ describe('defineUrls', () => {
       expect(slashed.getMainUrl(value)).toBeUndefined()
     })
 
+    it('should return undefined for a trailing slash another row writes on the www host', () => {
+      const value = 'https://www.example.com/alice/'
+
+      expect(slashed.getMainUrl(value)).toBeUndefined()
+    })
+
     it('should return undefined for a missing trailing slash another row writes without', () => {
       const value = 'https://example.com/blog/alice'
 
@@ -1526,6 +1537,12 @@ describe('defineUrls', () => {
       const value = 'https://example.com/feed?amp;b=2&a=1'
 
       expect(ampersandPair.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return no main URL where the sorted query reads as a row with a fixed pair', () => {
+      const value = 'https://example.com/feed?amp;b=2&a=1'
+
+      expect(ampersandFixed.getMainUrl(value)).toBeUndefined()
     })
 
     it('should return no main URL for &amp; on a row without the mark beside a row under it', () => {
