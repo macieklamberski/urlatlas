@@ -72,13 +72,6 @@ type RawRead = {
   url: URL
 }
 
-// The text a template writes itself in a path or a query value, and the part of it that sits
-// between two placeholders.
-type FixedTexts = {
-  all: Array<string>
-  separators: Array<string>
-}
-
 // A URL as the templates read it: the host joined to the decoded path without its trailing slash.
 type TableUrl = {
   url: URL
@@ -121,16 +114,6 @@ const toLowerCaseValue = (value: string): string => {
     .split(escapeSplitRegex)
     .map((piece, index) => (index % 2 === 1 ? piece : piece.toLowerCase()))
     .join('')
-}
-
-const countOccurrences = (text: string, piece: string): number => {
-  let count = 0
-
-  for (let index = text.indexOf(piece); index !== -1; index = text.indexOf(piece, index + 1)) {
-    count += 1
-  }
-
-  return count
 }
 
 // A query value as `URLSearchParams` reads it, a `+` as a space.
@@ -321,6 +304,18 @@ const compileTemplate = (
   }
 
   const names = [...template.matchAll(placeholderRegex)].map(([, name]) => name)
+  // Two values in one host label, path segment or query value are split by a guess, and a
+  // lowercase can move the split to another place.
+  const sharedName = [...host.split('.'), ...path.split('/'), ...query.map(([, value]) => value)]
+    .map((piece) => [...piece.matchAll(placeholderRegex)].map(([, name]) => toBareName(name)))
+    .filter((pieceNames) => pieceNames.length > 1)
+    .flat()
+    .find((name) => lenient?.case?.includes(name))
+
+  if (sharedName !== undefined) {
+    throw new Error(t(locales.errors.sharedCaseMark, { key, name: sharedName }))
+  }
+
   const checks = options.checks ?? {}
   const captured: Array<Captured> = []
   // Every placeholder is captured as `p{index}`, so a URL is read back to its values.
@@ -415,19 +410,7 @@ const compileTemplate = (
   const encodeQueryText = (literal: string): string => {
     return encodeQueryParameter('', literal).slice(1).replace(nonAsciiRegex, encodeURIComponent)
   }
-  // The text a template writes itself between its placeholders.
-  const getFixedTexts = (text: string): Array<string> => {
-    return text.split(placeholderRegex).filter((piece, index) => index % 2 === 0 && piece)
-  }
-  // The text between each two placeholders, which is where a server splits their values.
-  const getSeparators = (text: string): Array<string> => {
-    return text.split(placeholderRegex).filter((_piece, index, pieces) => {
-      return index % 2 === 0 && index > 0 && index < pieces.length - 1
-    })
-  }
-  const fixedPathTexts = getFixedTexts(path)
-  const pathSeparators = getSeparators(path)
-  const rawQueryRegexes = query.map(([name, value]): [string, RegExp, FixedTexts] => {
+  const rawQueryRegexes = query.map(([name, value]): [string, RegExp] => {
     const wrapCapture = wrapCaptureIn('query')
     const source = value
       .split(placeholderRegex)
@@ -436,12 +419,7 @@ const compileTemplate = (
       })
       .join('')
 
-    const fixedTexts: FixedTexts = {
-      all: getFixedTexts(value).map(encodeQueryText),
-      separators: getSeparators(value).map(encodeQueryText),
-    }
-
-    return [name, new RegExp(`^${source}$`, 'd'), fixedTexts]
+    return [name, new RegExp(`^${source}$`, 'd')]
   })
   const repeatedNames = ownNames.filter((name, index) => ownNames.indexOf(name) !== index)
 
@@ -520,13 +498,8 @@ const compileTemplate = (
     return part === 'path' ? decodePath(value) : decodeQueryValue(value).trim()
   }
 
-  // The text a match ran on and its values, the values the case mark covers in lowercase. The
-  // decoded match is the one `readParams` read the same text by.
-  const lowercaseValues = (
-    match: RegExpExecArray,
-    fixedTexts: FixedTexts,
-    readDecodedMatch: () => RegExpExecArray | null,
-  ) => {
+  // The text a match ran on and its values, the values the case mark covers in lowercase.
+  const lowercaseValues = (match: RegExpExecArray) => {
     const groups = { ...match.groups }
     let text = match.input
 
@@ -546,37 +519,6 @@ const compileTemplate = (
 
       groups[group] = value
       text = `${text.slice(0, range[0])}${value}${text.slice(range[1])}`
-    }
-
-    // A lowercased value can hold or complete the fixed text beside it, as `_BY_` in
-    // `{board}_by_{user}`, so the URL splits at another place.
-    const hasNewFixedText = fixedTexts.all.some((fixedText) => {
-      return countOccurrences(text, fixedText) > countOccurrences(match.input, fixedText)
-    })
-
-    if (text === match.input) {
-      return { text, groups }
-    }
-
-    // A value that holds the fixed text after it, as `Art_by_Alice` before `_by_`, is one of
-    // several ways to split the URL, and a server can split it at another place.
-    const values = Object.values(groups)
-    const firstIndex = values.length - fixedTexts.separators.length - 1
-    const isSplitGuessed = fixedTexts.separators.some((separator, index) => {
-      const joined = `${values[firstIndex + index]}${separator}`.toLowerCase()
-
-      return !separator || countOccurrences(joined, separator.toLowerCase()) > 1
-    })
-
-    // Fixed text given as an escape or in another case, as `%5FBY%5F` for `_by_`, splits the URL
-    // as written at another place than the one its values were read at.
-    const decodedValues = Object.values(readDecodedMatch()?.groups ?? {})
-    const isSplitAsRead = Object.entries(match.groups ?? {}).every(([group, value], index) => {
-      return decodeValue(value, getCaptured(group).part) === decodedValues[index]
-    })
-
-    if (hasNewFixedText || isSplitGuessed || !isSplitAsRead) {
-      return
     }
 
     return { text, groups }
@@ -613,19 +555,16 @@ const compileTemplate = (
       return
     }
 
-    const fixedTexts = { all: fixedPathTexts, separators: pathSeparators }
-    const respelledHostPath = lowercaseValues(match, fixedTexts, () => {
-      return (isWwwOptional ? optionalWwwRegex : asGivenRegex).exec(toTableUrl(url).hostPath)
-    })
+    const respelledHostPath = lowercaseValues(match)
 
-    if (!respelledHostPath || !readRawGroups(rawParams, respelledHostPath.groups)) {
+    if (!readRawGroups(rawParams, respelledHostPath.groups)) {
       return
     }
 
     const pairs = url.search.replace(leadingQuestionMarkRegex, '').split('&')
     let isQueryRespelled = false
 
-    for (const [queryIndex, [name, rawRegex, queryFixedTexts]] of rawQueryRegexes.entries()) {
+    for (const [name, rawRegex] of rawQueryRegexes) {
       const [index, ...others] = [...pairs.keys()].filter((pairIndex) => {
         return isAnyOf(decodePercent(pairs[pairIndex].split('=')[0]), name)
       })
@@ -661,11 +600,9 @@ const compileTemplate = (
         return
       }
 
-      const respelledValue = lowercaseValues(queryMatch, queryFixedTexts, () => {
-        return queryRegexes[queryIndex][1].exec(decodeValue(queryMatch.input, 'query'))
-      })
+      const respelledValue = lowercaseValues(queryMatch)
 
-      if (!respelledValue || !readRawGroups(rawParams, respelledValue.groups)) {
+      if (!readRawGroups(rawParams, respelledValue.groups)) {
         return
       }
 

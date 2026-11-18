@@ -13,6 +13,7 @@ export type FeedEntry = {
 // The other spellings a platform reads as the same URL, each mark resting on a fetch.
 export type UrlLenient = {
   // The placeholders whose value is read in any letter case. The main URL writes it in lowercase.
+  // A table throws for one that shares a host label, path segment or query value with another.
   case?: Array<string>
   // A URL with or without a trailing slash. A slash another row writes on the same path is not
   // covered: such a URL is not exact and not rewritten.

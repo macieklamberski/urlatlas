@@ -209,21 +209,6 @@ const marked = defineUrls(
   { lenient: { case: ['name', 'query'], trailingSlash: true } },
 )
 
-const joined = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by_{user}' }], {
-  lenient: { case: ['user'] },
-})
-
-const boards = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by_{user}' }], {
-  lenient: { case: ['board'] },
-})
-
-const paired = defineUrls(
-  [{ key: 'pair', main: 'https://example.com/pair.rss?r={query}x{other}' }],
-  {
-    lenient: { case: ['query', 'other'] },
-  },
-)
-
 const localized = defineUrls(
   [
     {
@@ -315,24 +300,6 @@ const movedBoards = defineUrls([
     main: 'https://example.com/plain/{board}_by_{user}',
     aliases: ['https://example.com/plain/{board}/{user}'],
   },
-  {
-    key: 'cased',
-    main: 'https://example.com/cased/{board}_by_{user}',
-    aliases: ['https://example.com/cased/{board}/{user}'],
-    lenient: { case: ['user'] },
-  },
-  {
-    key: 'slashed',
-    main: 'https://example.com/slashed/{board}_by_{user}',
-    aliases: ['https://example.com/slashed/{board}/{user}'],
-    lenient: { trailingSlash: true },
-  },
-  {
-    key: 'entity',
-    main: 'https://example.com/entity/{board}_by_{user}',
-    aliases: ['https://example.com/entity.php?b={board}&u={user}'],
-    lenient: { ampersandEntity: true },
-  },
 ])
 
 const tenantBlogs = defineUrls([
@@ -342,10 +309,6 @@ const tenantBlogs = defineUrls([
     aliases: ['https://example.com/blogs/{user}/feed'],
   },
 ])
-
-const glued = defineUrls([{ key: 'item', main: 'https://example.com/items/{kind}{id}' }], {
-  lenient: { case: ['kind'] },
-})
 
 const builtSlash = defineUrls([
   { key: 'user', main: 'https://example.com/u/{user}', lenient: { trailingSlash: true } },
@@ -396,13 +359,6 @@ describe('defineUrls', () => {
       const match = players.read(value)
 
       expect(match?.isExact).toBe(false)
-    })
-
-    it('should mark a URL whose value holds the fixed text beside it as an escape as exact', () => {
-      const value = 'https://example.com/plain/Art_by_Alice%5Fby%5FBob'
-      const match = movedBoards.read(value)
-
-      expect(match?.isExact).toBe(true)
     })
 
     it('should mark a URL with a trailing slash the row does not write as not exact', () => {
@@ -1168,30 +1124,6 @@ describe('defineUrls', () => {
       expect(listed.getMainUrl(value)).toBe(expected)
     })
 
-    it('should return undefined for a lowercased value that moves the fixed text between values', () => {
-      const value = 'https://example.com/Art_by_Alice_BY_Bob'
-
-      expect(joined.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a path value whose escape holds the fixed text in another case', () => {
-      const value = 'https://example.com/Art_by_Alice%5FBY%5FBob'
-
-      expect(joined.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a query value whose escape holds the fixed text in another case', () => {
-      const value = 'https://example.com/pair.rss?r=AxB%58C'
-
-      expect(paired.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a lowercased query value that holds the fixed text beside it', () => {
-      const value = 'https://example.com/pair.rss?r=AXxB'
-
-      expect(paired.getMainUrl(value)).toBeUndefined()
-    })
-
     it('should keep a value as written on a row that turns the mark off', () => {
       const value = 'https://feeds.example.com/tags.rss?tag=News'
 
@@ -1203,36 +1135,6 @@ describe('defineUrls', () => {
       const expected = 'https://feeds.example.com/alice'
 
       expect(marked.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should return undefined for a lowercased value that holds the fixed text beside it', () => {
-      const value = 'https://example.com/Art_BY_Alice_by_Bob'
-
-      expect(boards.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a path value that holds the fixed text after it', () => {
-      const value = 'https://example.com/Art_by_Alice_by_Bob'
-
-      expect(boards.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a query value that holds the fixed text after it', () => {
-      const value = 'https://example.com/pair.rss?r=AxBxC'
-
-      expect(paired.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for two values with no fixed text between them', () => {
-      const value = 'https://example.com/items/Post12'
-
-      expect(glued.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for an alias value whose lowercase holds the fixed text of the main URL', () => {
-      const value = 'https://example.com/cased/Art/Alice_BY_Bob'
-
-      expect(movedBoards.getMainUrl(value)).toBeUndefined()
     })
 
     it('should keep a value as written when its check refuses the lowercase', () => {
@@ -1268,6 +1170,100 @@ describe('defineUrls', () => {
       const value = 'https://example.com/users/Alice'
 
       expect(table.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should throw for a marked value that shares a path segment with another value', () => {
+      const throwing = () => {
+        return defineUrls([
+          {
+            key: 'board',
+            main: 'https://example.com/{board}_by_{user}',
+            lenient: { case: ['user'] },
+          },
+        ])
+      }
+
+      expect(throwing).toThrow(
+        'The board row marks the case of user, which shares a part of its URL with another value',
+      )
+    })
+
+    it('should throw for a marked value that shares a host label with another value', () => {
+      const throwing = () => {
+        return defineUrls([
+          {
+            key: 'blog',
+            main: 'https://{blog}-{user}.example.com/feed',
+            lenient: { case: ['blog'] },
+          },
+        ])
+      }
+
+      expect(throwing).toThrow(
+        'The blog row marks the case of blog, which shares a part of its URL with another value',
+      )
+    })
+
+    it('should throw for a marked value that shares a query value with another value', () => {
+      const throwing = () => {
+        return defineUrls([
+          {
+            key: 'range',
+            main: 'https://example.com/range.rss?r={from}-{to}',
+            lenient: { case: ['to'] },
+          },
+        ])
+      }
+
+      expect(throwing).toThrow(
+        'The range row marks the case of to, which shares a part of its URL with another value',
+      )
+    })
+
+    it('should throw for a marked value that shares a path segment of an alias', () => {
+      const throwing = () => {
+        return defineUrls([
+          {
+            key: 'board',
+            main: 'https://example.com/boards/{board}/{user}',
+            aliases: ['https://example.com/{board}_by_{user}'],
+            lenient: { case: ['user'] },
+          },
+        ])
+      }
+
+      expect(throwing).toThrow(
+        'The board row marks the case of user, which shares a part of its URL with another value',
+      )
+    })
+
+    it('should throw for a value the mark of the table names', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'board', main: 'https://example.com/{board}_by_{user}' }], {
+          lenient: { case: ['user'] },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The board row marks the case of user, which shares a part of its URL with another value',
+      )
+    })
+
+    it('should not throw for a row that turns the mark of the table off', () => {
+      const defining = () => {
+        return defineUrls(
+          [
+            {
+              key: 'board',
+              main: 'https://example.com/{board}_by_{user}',
+              lenient: { case: [] },
+            },
+          ],
+          { lenient: { case: ['user'] } },
+        )
+      }
+
+      expect(defining).not.toThrow()
     })
 
     it('should write 200 kB of a value in lowercase within a second', () => {
@@ -1381,12 +1377,6 @@ describe('defineUrls', () => {
       const value = 'https://example.com/u/alice/'
 
       expect(builtSlash.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
-      const value = 'https://example.com/slashed/Art/Alice_by_Bob/'
-
-      expect(movedBoards.getMainUrl(value)).toBeUndefined()
     })
 
     it('should mark a trailing slash as exact on a row that turns another mark off', () => {
@@ -1508,12 +1498,6 @@ describe('defineUrls', () => {
       const match = ampersandAlias.read(value)
 
       expect(match?.isExact).toBe(false)
-    })
-
-    it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
-      const value = 'https://example.com/entity.php?b=Art&amp;u=Alice_by_Bob'
-
-      expect(movedBoards.getMainUrl(value)).toBeUndefined()
     })
 
     it('should read 200 kB of &amp; within a second', () => {
