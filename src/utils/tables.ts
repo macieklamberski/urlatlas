@@ -93,6 +93,8 @@ const pairSeparatorRegex = /=(.*)/s
 const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
+// A URL parser removes a tab, a line feed and a carriage return, so `I\nD` is fetched as `ID`.
+const parserRemovedRegex = /[\t\n\r]/
 
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
@@ -174,7 +176,7 @@ const getPairName = (pair: string): string => {
   return decodePercent(pair.split('=')[0].replaceAll('+', ' '))
 }
 
-// A row the table keeps to itself, so an edit of a row given or returned changes no read.
+// A row the table keeps to itself, so an edit of a row given, returned or selected changes no read.
 const copyRow = <Row extends UrlRow>(row: Row): Row => {
   if (!row.keptParams) {
     return { ...row }
@@ -314,6 +316,10 @@ const compileTemplate = (
   // A passed query is written as given, without its `?`, the parameters the row sets itself and
   // what follows a `#`, where a query ends. Under the ampersand mark `&amp;` separates pairs too.
   const passQuery = (text: string): string | typeof refusedQuery => {
+    if (parserRemovedRegex.test(text)) {
+      return refusedQuery
+    }
+
     const [passedQuery] = text.replace(leadingQuestionMarkRegex, '').split('#')
     const pairsText = isAmpersandEntityRead ? passedQuery.replaceAll('&amp;', '&') : passedQuery
     const parts = pairsText.split('&')
@@ -611,7 +617,7 @@ const compileTemplate = (
 
     for (const [name, rawRegex] of rawQueryRegexes) {
       const [index, ...others] = [...pairs.keys()].filter((pairIndex) => {
-        return isAnyOf(decodePercent(pairs[pairIndex].split('=')[0]), name)
+        return isAnyOf(getPairName(pairs[pairIndex]), name)
       })
 
       if (index === undefined) {
@@ -863,7 +869,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const marks: UrlLenient = { ...options.lenient, ...row.lenient }
 
     // A case mark in another form than a list, as `case: true` past the types, is no mark.
-    return { ...marks, case: Array.isArray(marks.case) ? marks.case : undefined }
+    return { ...marks, case: Array.isArray(marks.case) ? [...marks.case] : undefined }
   }
   const lenients = rows.map(getLenient)
   const hasAmpersandMark = lenients.some((lenient) => lenient.ampersandEntity === true)
@@ -895,7 +901,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   // The templates of the key's rows in the order written, each row's main URL before its aliases.
   const getRowTemplates = (key: string, select?: Select): Array<Array<CompiledTemplate>> => {
     const rowTemplates = compiledRows.filter((_templates, rowIndex) => {
-      return rows[rowIndex].key === key && (select?.(rows[rowIndex]) ?? true)
+      return rows[rowIndex].key === key && (select?.(copyRow(rows[rowIndex])) ?? true)
     })
 
     if (rowTemplates.length === 0) {

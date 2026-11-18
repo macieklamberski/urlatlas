@@ -134,6 +134,8 @@ const formats = defineUrls(
   { keptParams: ['max-results'] },
 )
 
+const parserRemovedQueries = ['Mode=1&I\tD=9', 'Mode=1&I\nD=9', 'Mode=1&I\rD=9']
+
 const unsorted = defineUrls([
   {
     key: 'search',
@@ -483,6 +485,108 @@ describe('defineUrls', () => {
 
       expect(table.getMainUrl(value)).toBe(expected)
     })
+
+    it('should keep the listed parameters after the list of a row it was given is edited', () => {
+      const rows: Array<UrlRow> = [
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          aliases: ['https://example.com/rss'],
+          keptParams: ['page'],
+        },
+      ]
+      const table = defineUrls(rows)
+      const value = 'https://example.com/rss?page=2&ref=home'
+      const expected = 'https://example.com/feed?page=2'
+
+      rows[0].keptParams?.push('ref')
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the listed parameters after the list of a row it read is edited', () => {
+      const table = defineUrls([
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          aliases: ['https://example.com/rss'],
+          keptParams: ['page'],
+        },
+      ])
+      const value = 'https://example.com/rss?page=2&ref=home'
+      const expected = 'https://example.com/feed?page=2'
+      const match = table.read(value)
+
+      match?.row.keptParams?.push('ref')
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should lowercase a value after the case list of a returned row is emptied', () => {
+      const table = defineUrls([
+        {
+          key: 'posts',
+          main: 'https://example.com/{user}/feed',
+          lenient: { case: ['user'] },
+        },
+      ])
+      const value = 'https://example.com/Alice/feed'
+      const expected = 'https://example.com/alice/feed'
+
+      table.rows[0].lenient?.case?.pop()
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep a value as written after the case list of a row it was given is edited', () => {
+      const rows: Array<UrlRow> = [
+        {
+          key: 'posts',
+          main: 'https://example.com/{user}/feed',
+          aliases: ['https://example.com/{user}/rss'],
+          lenient: { case: ['none'] },
+        },
+      ]
+      const table = defineUrls(rows)
+      const value = 'https://example.com/Alice/feed'
+
+      rows[0].lenient?.case?.push('user')
+
+      expect(table.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should lowercase a value after the case list of the table options is emptied', () => {
+      const lenient = { case: ['user'] }
+      const table = defineUrls([{ key: 'posts', main: 'https://example.com/{user}/feed' }], {
+        lenient,
+      })
+      const value = 'https://example.com/Alice/feed'
+      const expected = 'https://example.com/alice/feed'
+
+      lenient.case.pop()
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should read a URL as the same row after a selector edits the key of its row', () => {
+      const table = defineUrls([
+        { key: 'posts', main: 'https://example.com/feed' },
+        { key: 'comments', main: 'https://example.com/comments/feed' },
+      ])
+      const value = 'https://example.com/feed'
+      const expected = 'posts'
+      const select = (row: UrlRow) => {
+        row.key = 'comments'
+
+        return true
+      }
+
+      table.build('posts', {}, select)
+
+      const match = table.read(value)
+
+      expect(match?.key).toBe(expected)
+    })
   })
 
   describe('read', () => {
@@ -610,6 +714,19 @@ describe('defineUrls', () => {
       expect(throwing).toThrow('No feed template for video')
     })
 
+    it('should throw for a selector that tells a row by identity', () => {
+      const rows: Array<UrlRow> = [
+        { key: 'item', main: 'https://example.com/items/{id}.rss' },
+        { key: 'item', main: 'https://example.com/items/{id}.atom' },
+      ]
+      const table = defineUrls(rows)
+      const value = { id: '7' }
+      const select = (row: UrlRow) => row === rows[1]
+      const throwing = () => table.build('item', value, select)
+
+      expect(throwing).toThrow('No feed template for item')
+    })
+
     it('should write back the URL it read', () => {
       const value = 'https://www.example.com/embed/caf%C3%A9'
       const match = players.read(value)
@@ -671,6 +788,32 @@ describe('defineUrls', () => {
       const expected = 'https://example.com/filter.rss?q+x=first&q%20x=second&view=rss'
 
       expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort a name with two + as the name with two %20', () => {
+      const value = { query: 'q+x+y=first&q%20x%20y=second' }
+      const expected = 'https://example.com/filter.rss?q+x+y=first&q%20x%20y=second&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort a digit in a name before an underscore', () => {
+      const value = { query: 'a_=2&a1=1' }
+      const expected = 'https://example.com/filter.rss?a1=1&a_=2&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it.each(parserRemovedQueries)('should build nothing from the passed query %j', (query) => {
+      const table = defineUrls([
+        { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
+      ])
+      const value = {
+        id: '7',
+        query,
+      }
+
+      expect(table.build('agenda', value)).toBeUndefined()
     })
 
     it('should drop a passed parameter the row sets, its name written with +', () => {
@@ -947,9 +1090,30 @@ describe('defineUrls', () => {
 
     it('should write an alias as the URL its row builds', () => {
       const value = 'https://old.example.com/feed?type=RSS&q=feeds'
+      const params = { query: 'feeds' }
       const expected = 'https://example.com/feed?q=feeds&type=RSS'
 
       expect(unsorted.getMainUrl(value)).toBe(expected)
+      expect(unsorted.build('search', params)).toBe(expected)
+    })
+
+    it('should return undefined for an alias with an own parameter given again with +', () => {
+      const value = 'https://example.com/tags.rss?tag=news&tag+=art'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an alias with an own parameter given again with %20', () => {
+      const value = 'https://example.com/tags.rss?tag=news&tag%20=art'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should not mark a URL with an own parameter given again with + as exact', () => {
+      const value = 'https://example.com/items?id=7&id+=8'
+      const match = moved.read(value)
+
+      expect(match?.isExact).toBe(false)
     })
 
     it('should keep the order of parameters under one name', () => {
@@ -1855,6 +2019,36 @@ describe('defineUrls', () => {
       expect(ampersandMixed.build('list', value)).toBeUndefined()
     })
 
+    it('should build nothing from a passed pair with a tab inside amp; beside a marked row', () => {
+      const value = { query: 'a\tmp;b=2&a=1' }
+
+      expect(ampersandMixed.build('list', value)).toBeUndefined()
+    })
+
+    it('should build a passed query that holds amp; behind other text', () => {
+      const value = { query: 'a=amp;x&stamp;y=1' }
+      const expected = 'https://example.com/Feed.ashx?a=amp;x&stamp;y=1'
+
+      expect(ampersandPassed.build('agenda', value)).toBe(expected)
+    })
+
+    it('should list the main URL alone for a refused passed query on an alias', () => {
+      const table = defineUrls(
+        [
+          {
+            key: 'agenda',
+            main: 'https://example.com/Feed.ashx?M=LD',
+            aliases: ['https://example.com/feed.aspx?{query}'],
+          },
+        ],
+        { lenient: { ampersandEntity: true } },
+      )
+      const value = { query: 'cat=5&amp;amp;paged=2' }
+      const expected = ['https://example.com/Feed.ashx?M=LD']
+
+      expect(table.buildAll('agenda', value)).toEqual(expected)
+    })
+
     it('should build nothing from a passed query with &amp; beside a marked row', () => {
       const value = { query: 'b=2&amp;a=1' }
 
@@ -2127,6 +2321,19 @@ describe('defineUrls', () => {
       const expected = 'https://example.com/posts.xml?id=7&max+results=5'
 
       expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should return undefined for a main URL with an own parameter given again with +', () => {
+      const table = defineUrls([
+        {
+          key: 'posts',
+          main: 'https://example.com/posts.xml?id={id}',
+          keptParams: ['page'],
+        },
+      ])
+      const value = 'https://example.com/posts.xml?id=7&id+=8&ref=home'
+
+      expect(table.getMainUrl(value)).toBeUndefined()
     })
 
     it('should take the list of the row over the list of the table', () => {
