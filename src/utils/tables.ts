@@ -550,10 +550,14 @@ const compileTemplate = (
     })
   }
 
+  const isCaseMarked = (group: string): boolean => {
+    return isMarked(lenient, 'case', getCaptured(group).name)
+  }
+
   // The text a match ran on, with the values the case mark covers in lowercase, matched again.
   const lowercaseValues = (text: string, regex: RegExp, match: RegExpExecArray) => {
     const ranges = Object.entries(match.indices?.groups ?? {})
-      .filter(([group, range]) => range && isMarked(lenient, 'case', getCaptured(group).name))
+      .filter(([group, range]) => range && isCaseMarked(group))
       .map(([, range]) => range)
       .toSorted((left, right) => right[0] - left[0])
     let lowercased = text
@@ -568,7 +572,20 @@ const compileTemplate = (
       return { text, match }
     }
 
-    return { text: lowercased, match: regex.exec(lowercased) }
+    const respelledMatch = regex.exec(lowercased)
+    // A lowercased value can hold the fixed text between two placeholders, as `x` in `{a}x{b}`,
+    // so the match splits the text at another place and an unmarked value changes.
+    const isSameSplit = Object.entries(match.groups ?? {}).every(([group, value]) => {
+      const expected = value !== undefined && isCaseMarked(group) ? toLowerCaseValue(value) : value
+
+      return respelledMatch?.groups?.[group] === expected
+    })
+
+    if (!respelledMatch || !isSameSplit) {
+      return
+    }
+
+    return { text: lowercased, match: respelledMatch }
   }
 
   // A path with the trailing slash the template writes, where the trailing slash mark covers it.
@@ -596,7 +613,7 @@ const compileTemplate = (
 
     const respelledHostPath = lowercaseValues(hostPath, regex, match)
 
-    if (!respelledHostPath.match || !readRawGroups(rawParams, respelledHostPath.match.groups)) {
+    if (!respelledHostPath || !readRawGroups(rawParams, respelledHostPath.match.groups)) {
       return
     }
 
@@ -641,7 +658,7 @@ const compileTemplate = (
 
       const respelledValue = lowercaseValues(value ?? '', rawRegex, queryMatch)
 
-      if (!respelledValue.match || !readRawGroups(rawParams, respelledValue.match.groups)) {
+      if (!respelledValue || !readRawGroups(rawParams, respelledValue.match.groups)) {
         return
       }
 

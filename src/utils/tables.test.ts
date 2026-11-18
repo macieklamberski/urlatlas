@@ -193,6 +193,10 @@ const marked = defineUrls(
   { lenient: { case: ['name', 'query'], trailingSlash: true } },
 )
 
+const joined = defineUrls([{ key: 'board', main: 'https://example.com/{board}_by_{user}' }], {
+  lenient: { case: ['user'] },
+})
+
 const ampersands = defineUrls([
   {
     key: 'agenda',
@@ -977,6 +981,12 @@ describe('defineUrls', () => {
       const value = 'https://example.com/alice/FEED/'
 
       expect(marked.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a lowercased value that moves the fixed text between values', () => {
+      const value = 'https://example.com/Art_by_Alice_BY_Bob'
+
+      expect(joined.getMainUrl(value)).toBeUndefined()
     })
 
     it('should keep a value as written on a row that turns the mark off', () => {
