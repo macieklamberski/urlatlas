@@ -243,6 +243,7 @@ const escaped = defineUrls([
     queryEncoding: 'form',
     lenient: { escapes: true },
   },
+  { key: 'find', main: 'https://example.com/find.rss?q={query}', lenient: { escapes: true } },
 ])
 
 describe('defineUrls', () => {
@@ -1150,6 +1151,27 @@ describe('defineUrls', () => {
       const expected = 'https://example.com/search.rss?q=4%3A7'
 
       expect(escaped.build('search', value)).toBe(expected)
+    })
+
+    it('should write back a query value with a plus sign under form encoding', () => {
+      const value = 'https://example.com/search.rss?q=a+b'
+      const match = escaped.read(value)
+
+      expect(escaped.build('search', match?.params)).toBe(value)
+    })
+
+    it('should write back a query value with a plus sign', () => {
+      const value = 'https://example.com/find.rss?q=a+b'
+      const match = escaped.read(value)
+
+      expect(escaped.build('find', match?.params)).toBe(value)
+    })
+
+    it('should write back a query value with an escaped plus sign', () => {
+      const value = 'https://example.com/find.rss?q=a%2Bb'
+      const match = escaped.read(value)
+
+      expect(escaped.build('find', match?.params)).toBe(value)
     })
 
     it('should keep the escapes of a main URL it writes as https', () => {

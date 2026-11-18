@@ -84,7 +84,8 @@ const pairSeparatorRegex = /=(.*)/s
 const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
-const escapedPercentRegex = /%25(?=[0-9a-f]{2})/gi
+// The escape of a `%` that starts an escape, and of a `+`, which a query reads as a space.
+const keptEscapeRegex = /%25(?=[0-9a-f]{2})|%2B/gi
 const pairNameEndRegex = /[=&]/
 const trailingEqualsRegex = /=$/
 const lastPlaceholderRegex = /\{(\w+)\*?\}$/
@@ -130,6 +131,11 @@ const holdsMarked = (
   return [...text.matchAll(placeholderRegex)].some(([, placeholder]) => {
     return isMarked(lenient, mark, toBareName(placeholder))
   })
+}
+
+// A character a value under the escapes mark holds as written, from the escape an encoder gave it.
+const keepEscape = (encoded: string): string => {
+  return isAnyOf(encoded, '%2B') ? '+' : '%'
 }
 
 // A value in lowercase, with its percent escapes as written.
@@ -842,7 +848,9 @@ const compileTemplate = (
       const encoded = encodeQueryParameter(name, flags.has(name) ? true : fillPlaceholders(value))
 
       // A value the escapes mark covers keeps them, so a `%` that starts one is not escaped.
-      return escapedQueryNames.includes(name) ? encoded.replace(escapedPercentRegex, '%') : encoded
+      return escapedQueryNames.includes(name)
+        ? encoded.replace(keptEscapeRegex, keepEscape)
+        : encoded
     })
     // Pages link a query value percent-encoded, as `?tag=%E6%8A%80%E8%A1%93` for `技術`.
     const joinedQuery = queryParts
