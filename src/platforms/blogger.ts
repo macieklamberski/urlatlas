@@ -1,4 +1,5 @@
-import type { FeedHint, Platform } from '../types.js'
+import { parseUrl } from 'trousse'
+import type { FeedFormat, FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
 
@@ -20,53 +21,128 @@ export const feedParams = [
 ]
 
 const defaultAltRegex = /^alt(?:=(?:atom|json)?)?$/i
+const altRegex = /^alt(?:=|$)/i
+
+const getQueryBounds = (url: string): [start: number, end: number] | undefined => {
+  const hashStart = url.indexOf('#')
+  const queryStart = url.indexOf('?')
+
+  // A `?` after the `#` is part of the fragment.
+  if (queryStart < 0 || (hashStart >= 0 && hashStart < queryStart)) {
+    return
+  }
+
+  return [queryStart, hashStart < 0 ? url.length : hashStart]
+}
 
 // `alt=atom`, `alt=json` and an empty `alt` name the default feed. A URL can carry one beside
 // another `alt`, as `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=json`.
 const dropDefaultAlt = (url: string): string => {
-  const queryStart = url.indexOf('?')
+  const bounds = getQueryBounds(url)
 
-  if (queryStart < 0) {
+  if (!bounds) {
     return url
   }
 
-  const hashStart = url.indexOf('#', queryStart)
-  const queryEnd = hashStart < 0 ? url.length : hashStart
+  const [queryStart, queryEnd] = bounds
   const pairs = url.slice(queryStart + 1, queryEnd).split('&')
-  const keptPairs = pairs.filter((pair) => !defaultAltRegex.test(pair))
+  const otherPairs = pairs.filter((pair) => !defaultAltRegex.test(pair))
 
-  if (keptPairs.length === pairs.length) {
+  if (otherPairs.length === pairs.length) {
     return url
   }
 
+  const keptPairs = otherPairs.filter((pair) => pair)
   const query = keptPairs.length > 0 ? `?${keptPairs.join('&')}` : ''
 
   return `${url.slice(0, queryStart)}${query}${url.slice(queryEnd)}`
 }
 
-type AltTable = {
-  getFeedHint: (url: string) => FeedHint | undefined
-  getMainFeedUrl: (url: string) => string | undefined
-  read: (url: string) => { isExact: boolean } | undefined
+const hasAlt = (url: string): boolean => {
+  const bounds = getQueryBounds(url)
+
+  if (!bounds) {
+    return false
+  }
+
+  const [queryStart, queryEnd] = bounds
+
+  return url
+    .slice(queryStart + 1, queryEnd)
+    .split('&')
+    .some((pair) => altRegex.test(pair))
 }
 
-// A table reads a URL without its default `alt`, so the `alt` that stays picks the row.
-export const withDefaultAltDropped = <Table extends AltTable>(table: Table): Table => {
+type AltMatch = {
+  isExact: boolean
+  isAlias: boolean
+  row: { format?: FeedFormat }
+}
+
+type AltTable<Match extends AltMatch> = {
+  getFeedHint: (url: string) => FeedHint | undefined
+  getMainFeedUrl: (url: string) => string | undefined
+  read: (url: string) => Match | undefined
+}
+
+// A table reads a URL without its default `alt`, so the `alt` that stays picks the row. An `alt`
+// that stays on a row which sets none, as `alt=rss` on `/atom.xml`, names a feed no row knows,
+// so the URL is neither claimed nor rewritten.
+export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltTable<Match>>(
+  table: Table,
+): Table => {
+  const readCleaned = (url: string): { cleanedUrl: string; match: Match } | undefined => {
+    const cleanedUrl = dropDefaultAlt(url)
+    const match = table.read(cleanedUrl)
+
+    if (!match || (hasAlt(cleanedUrl) && match.row.format !== 'rss')) {
+      return
+    }
+
+    return { cleanedUrl, match }
+  }
+
   return {
     ...table,
-    getFeedHint: (url: string) => table.getFeedHint(dropDefaultAlt(url)),
+    read: (url: string) => readCleaned(url)?.match,
+    getFeedHint: (url: string) => {
+      const cleaned = readCleaned(url)
+
+      if (!cleaned) {
+        return
+      }
+
+      return table.getFeedHint(cleaned.cleanedUrl)
+    },
     getMainFeedUrl: (url: string) => {
-      const cleanedUrl = dropDefaultAlt(url)
+      const cleaned = readCleaned(url)
+
+      if (!cleaned) {
+        return
+      }
+
+      const { cleanedUrl, match } = cleaned
       const mainUrl = table.getMainFeedUrl(cleanedUrl)
 
       if (mainUrl || cleanedUrl === url) {
         return mainUrl
       }
 
-      // Without its default `alt` the URL can be the main URL already.
-      if (table.read(cleanedUrl)?.isExact) {
-        return cleanedUrl
+      const parsedUrl = parseUrl(cleanedUrl)
+
+      // Without its default `alt` the URL can be the main URL already. Anything else the table
+      // left alone stays as it is: an alias, another spelling, a URL with credentials.
+      if (
+        !match.isExact ||
+        match.isAlias ||
+        !parsedUrl ||
+        parsedUrl.username ||
+        parsedUrl.password
+      ) {
+        return
       }
+
+      return parsedUrl.href
     },
   }
 }

@@ -452,6 +452,21 @@ describe('defineUrls', () => {
       expect(spellings.getMainUrl(value)).toBe(expected)
     })
 
+    it('should return undefined for a sorted main URL with one name in two cases', () => {
+      const value = 'https://feeds.example.com/alice/rss20.xml?tag=news&Tag=art'
+
+      expect(spellings.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should sort 200 kB of parameters within a second', () => {
+      const value = `https://feeds.example.com/alice/rss20.xml?${'b=1&a=1&'.repeat(25000)}`
+      const startedAt = performance.now()
+
+      spellings.getMainUrl(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
+
     it('should keep the order of parameters under one name', () => {
       const value = 'https://feeds.example.com/alice/rss20.xml?tag=news&a=1&tag=art'
       const expected = 'https://feeds.example.com/alice/rss20.xml?a=1&tag=news&tag=art'
@@ -676,6 +691,13 @@ describe('defineUrls', () => {
       const value = 'https://feeds.example.com/posts.xml?max-results=5&start-index=10'
 
       expect(paged.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep the fragment of an alias', () => {
+      const value = 'https://example.com/posts.xml?max-results=5#latest'
+      const expected = 'https://feeds.example.com/posts.xml?max-results=5#latest'
+
+      expect(paged.getMainUrl(value)).toBe(expected)
     })
 
     it('should sort the listed parameters of an alias by name', () => {

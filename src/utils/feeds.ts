@@ -113,16 +113,19 @@ export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string 
 export const getMainSiteUrl = (url: string, platforms: Array<Platform>): string | undefined => {
   const parsedUrl = parseUrl(url)
 
-  if (!parsedUrl) {
+  // A URL with credentials is left as it is, as the main URL of a feed is.
+  if (!parsedUrl || parsedUrl.username || parsedUrl.password) {
     return
   }
+
+  const { pathname, search, hash } = parsedUrl
 
   for (const platform of platforms) {
     const mainOrigin = platform.sites?.getMainUrl(parsedUrl.origin)
 
     // A rewritten origin can end in the slash of its root, which the path brings again.
     if (mainOrigin) {
-      return `${mainOrigin.replace(trailingSlashRegex, '')}${parsedUrl.href.slice(parsedUrl.origin.length)}`
+      return `${mainOrigin.replace(trailingSlashRegex, '')}${pathname}${search}${hash}`
     }
   }
 }

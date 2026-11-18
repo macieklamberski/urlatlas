@@ -804,7 +804,8 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
     // A parameter no template names stays, and with a list only when the list names it.
     const isKept = (pair: string): boolean => !keptParams || isNamed(pair, keptParams)
-    const getName = (pair: string): string => decodePercent(pair.split('=')[0])
+    // A name is read in any case, so two cases of one name are one name here too.
+    const getName = (pair: string): string => decodePercent(pair.split('=')[0]).toLowerCase()
     // A main URL writes its query sorted by name, so one feed has one spelling whatever order the
     // URL had. Pairs of one name keep their order.
     const sortPairs = (unsortedPairs: Array<string>): Array<string> => {
@@ -833,6 +834,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
       const { pathname, hash } = found.url
       const search = stayingPairs.length > 0 ? `?${stayingPairs.join('&')}` : ''
+      // A query that needs no change stays as written, an empty one and an empty pair included.
       const rest = isQueryAsGiven
         ? found.url.href.slice(found.url.origin.length)
         : `${pathname}${search}${hash}`
@@ -848,11 +850,9 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const ownNames = [...found.template.ownNames, ...main.ownNames]
     const keptQuery = pairs.filter((pair) => !isNamed(pair, ownNames) && isKept(pair)).join('&')
     const unsortedMainUrl = main.getRawUrl(rawParams, keptQuery)
-    const queryStart = unsortedMainUrl?.indexOf('?') ?? -1
-    const mainUrl =
-      unsortedMainUrl && queryStart >= 0
-        ? `${unsortedMainUrl.slice(0, queryStart)}?${sortPairs(unsortedMainUrl.slice(queryStart + 1).split('&')).join('&')}`
-        : unsortedMainUrl
+    const [mainBase, ...mainQueryParts] = unsortedMainUrl?.split('?') ?? []
+    const sortedMainQuery = sortPairs(mainQueryParts.join('?').split('&')).join('&')
+    const mainUrl = sortedMainQuery ? `${mainBase}?${sortedMainQuery}` : unsortedMainUrl
 
     // A port the main URL cannot keep, as one on a host it writes itself, leaves the URL as it is.
     if (!mainUrl || (found.url.port && parseUrl(mainUrl)?.port !== found.url.port)) {
@@ -879,7 +879,8 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return
     }
 
-    return mainUrl
+    // The fragment stays as given, as on a URL already on its main host.
+    return `${mainUrl}${found.url.hash}`
   }
 
   // The table for one page: `{scheme}`, `{host}` and `{root}` come from the page URL, `{domain}` is

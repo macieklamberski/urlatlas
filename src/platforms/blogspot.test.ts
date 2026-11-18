@@ -74,6 +74,18 @@ describe('blogspot', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should return undefined for alt=rss on a path that names the Atom feed', () => {
+      const value = 'https://example.blogspot.com/atom.xml?alt=rss'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
+    it('should return undefined for an alias with a port and a default alt', () => {
+      const value = 'http://example.blogspot.de:8080/feeds/posts/default?alt=atom'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
     it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
     })
@@ -86,6 +98,12 @@ describe('blogspot', () => {
   })
 
   describe('getMainSiteUrl', () => {
+    it('should return undefined for a page with credentials in its URL', () => {
+      const value = 'http://alice:secret@example.blogspot.de/2020/01/post.html'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
+    })
+
     it('should drop www in front of a blog name on a page that is no feed', () => {
       const value = 'https://www.example.blogspot.com'
       const expected = 'https://example.blogspot.com/'
