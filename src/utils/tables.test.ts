@@ -835,6 +835,13 @@ describe('defineUrls', () => {
       expect(rooted.getMainUrl(value)).toBe(expected)
     })
 
+    it('should write a main URL on a root under http as https', () => {
+      const value = 'http://alice.example.net/feed.xml'
+      const expected = 'https://alice.example.net/feed.xml'
+
+      expect(rooted.getMainUrl(value)).toBe(expected)
+    })
+
     it('should drop an empty pair between kept parameters', () => {
       const value = 'https://example.com/alice/rss20.xml?a=1&&b=2'
       const expected = 'https://feeds.example.com/alice/rss20.xml?a=1&b=2'
@@ -1053,6 +1060,13 @@ describe('defineUrls', () => {
       expect(flaggedMain.getMainUrl(value)).toBe(expected)
     })
 
+    it('should keep a question mark that opens the name of the first parameter', () => {
+      const value = 'https://feeds.example.com/list.php??page=2&xml='
+      const expected = 'https://feeds.example.com/list.php??page=2&xml'
+
+      expect(flaggedMain.getMainUrl(value)).toBe(expected)
+    })
+
     it('should write an alias that gives the flag of the main URL', () => {
       const value = 'https://example.com/list.rss?xml='
       const expected = 'https://feeds.example.com/list.php?xml'
@@ -1100,6 +1114,13 @@ describe('defineUrls', () => {
     it('should write a query value in lowercase', () => {
       const value = 'https://feeds.example.com/search.rss?q=News'
       const expected = 'https://feeds.example.com/search.rss?q=news'
+
+      expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep a question mark that opens the name of the first parameter', () => {
+      const value = 'https://feeds.example.com/search.rss??page=2&q=News'
+      const expected = 'https://feeds.example.com/search.rss??page=2&q=news'
 
       expect(marked.getMainUrl(value)).toBe(expected)
     })
@@ -1249,6 +1270,22 @@ describe('defineUrls', () => {
       )
     })
 
+    it('should throw for a marked value in a template with two values of several segments', () => {
+      const throwing = () => {
+        return defineUrls([
+          {
+            key: 'thread',
+            main: 'https://example.com/{board*}/feed/{thread*}',
+            lenient: { case: ['thread'] },
+          },
+        ])
+      }
+
+      expect(throwing).toThrow(
+        'The thread row marks the case of thread, which shares a part of its URL with another value',
+      )
+    })
+
     it('should not throw for a row that turns the mark of the table off', () => {
       const defining = () => {
         return defineUrls(
@@ -1332,6 +1369,23 @@ describe('defineUrls', () => {
     it('should not mark a trailing slash as exact on a row that turns the mark off', () => {
       const value = 'https://feeds.example.com/archive/alice/feed/'
       const match = marked.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should not mark a trailing slash as exact on a row that sets the mark to undefined', () => {
+      const table = defineUrls(
+        [
+          {
+            key: 'user',
+            main: 'https://example.com/users/{user}',
+            lenient: { trailingSlash: undefined },
+          },
+        ],
+        { lenient: { trailingSlash: true } },
+      )
+      const value = 'https://example.com/users/alice/'
+      const match = table.read(value)
 
       expect(match?.isExact).toBe(false)
     })

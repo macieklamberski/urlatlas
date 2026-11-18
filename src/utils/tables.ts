@@ -305,8 +305,12 @@ const compileTemplate = (
 
   const names = [...template.matchAll(placeholderRegex)].map(([, name]) => name)
   // Two values in one host label, path segment or query value are split by a guess, and a
-  // lowercase can move the split to another place.
-  const sharedName = [...host.split('.'), ...path.split('/'), ...query.map(([, value]) => value)]
+  // lowercase can move the split to another place. So are two `{name*}` values in one template.
+  const hasTwoMultiSegment = names.filter(isMultiSegment).length > 1
+  const sharedPieces = hasTwoMultiSegment
+    ? [template]
+    : [...host.split('.'), ...path.split('/'), ...query.map(([, value]) => value)]
+  const sharedName = sharedPieces
     .map((piece) => [...piece.matchAll(placeholderRegex)].map(([, name]) => toBareName(name)))
     .filter((pieceNames) => pieceNames.length > 1)
     .flat()
@@ -637,7 +641,8 @@ const compileTemplate = (
     respelledUrl.pathname = respelledHostPath.text.slice(url.hostname.length)
 
     if (isQueryRespelled) {
-      respelledUrl.search = pairs.join('&')
+      // A first pair that opens with `?`, as in `??page=2`, keeps it as a part of its name.
+      respelledUrl.search = `?${pairs.join('&')}`
     }
 
     return { params: rawParams, url: respelledUrl }
@@ -1221,6 +1226,11 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     ]
     const isReadAsWritten = Object.entries(readBack.params).every(([name, value]) => {
       const sourceValue = found.params[name]
+
+      // A root holds the scheme, which a main URL under `http` changes, and the host read beside it.
+      if (name === 'root') {
+        return true
+      }
 
       if (caseNames.includes(name) && sourceValue !== undefined) {
         return isSameText(value, sourceValue)
