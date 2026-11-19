@@ -1,0 +1,132 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { jimdo } from './jimdo.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
+  ['http://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
+  ['http://example.jimdofree.com/rss/blog/', { key: 'jimdo:blog' }],
+  ['https://example.jimdofree.com/rss/blog/news', { key: 'jimdo:blog-tag' }],
+  ['https://example.jimdofree.com/rss/blog/caf%C3%A9', { key: 'jimdo:blog-tag' }],
+]
+
+const leftAloneUrls = [
+  'https://example.jimdofree.com/rss/blog',
+  'http://example.jimdofree.com/rss/blog',
+  'https://example.jimdofree.com/rss/blog/news',
+  'https://example.jimdofree.com/blog/',
+  'https://www.example.com/rss/blog',
+]
+
+describe('jimdo', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(jimdo.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page on a site subdomain', () => {
+      const value = 'https://example.jimdofree.com/blog/'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path without the blog segment', () => {
+      const value = 'https://example.jimdofree.com/rss'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a tag feed', () => {
+      const value = 'https://example.jimdofree.com/rss/blog/news/2024'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://www.example.com/rss/blog'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://jimdofree.com/rss/blog'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www', () => {
+      const value = 'https://www.jimdofree.com/rss/blog'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.jimdofree.com/rss/blog'
+
+      expect(jimdo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the blog feed of the site a page is on', () => {
+      const value = 'https://example.jimdofree.com/blog/'
+      const expected = 'https://example.jimdofree.com/rss/blog'
+      const pageFeeds = jimdo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http site', () => {
+      const value = 'http://example.jimdofree.com/'
+      const expected = 'http://example.jimdofree.com/rss/blog'
+      const pageFeeds = jimdo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should build the blog feed of a site on a custom domain', () => {
+      const value = 'https://www.example.com/blog/'
+      const expected = 'https://www.example.com/rss/blog'
+      const pageFeeds = jimdo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = 'https://example.jimdofree.com/?tag=news'
+      const params = { tag: 'news' }
+      const expected = 'https://example.jimdofree.com/rss/blog/news'
+      const pageFeeds = jimdo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
+    })
+
+    it('should encode spaces and a non-ASCII letter in the tag', () => {
+      const value = 'https://example.jimdofree.com/'
+      const params = { tag: 'café au lait' }
+      const expected = 'https://example.jimdofree.com/rss/blog/caf%C3%A9%20au%20lait'
+      const pageFeeds = jimdo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = 'https://example.jimdofree.com/'
+      const params = {}
+      const pageFeeds = jimdo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog feed without a page', () => {
+      expect(jimdo.feeds.getFeedUrl('blog')).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [jimdo])).toBeUndefined()
+    })
+  })
+})

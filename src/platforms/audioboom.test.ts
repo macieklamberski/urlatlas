@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { audioboom } from './audioboom.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
+  ['https://www.audioboom.com/channels/5050302.rss', { key: 'audioboom:podcast' }],
+  ['http://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
+  ['https://audioboom.com/playlists/12345.rss', { key: 'audioboom:playlist' }],
+  ['http://www.audioboom.com/playlists/12345.rss', { key: 'audioboom:playlist' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://www.audioboom.com/channels/5050302.rss', 'https://audioboom.com/channels/5050302.rss'],
+  ['http://audioboom.com/channels/5016155.rss', 'https://audioboom.com/channels/5016155.rss'],
+  ['http://www.audioboom.com/playlists/12345.rss', 'https://audioboom.com/playlists/12345.rss'],
+]
+
+describe('audioboom', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(audioboom.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://audioboom.com/channels/5016155'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist page', () => {
+      const value = 'https://audioboom.com/playlists/12345'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel path under another extension', () => {
+      const value = 'https://audioboom.com/channels/5016155.xml'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed extension with no id before it', () => {
+      const value = 'https://audioboom.com/channels/.rss'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path outside channels and playlists', () => {
+      const value = 'https://audioboom.com/posts/5016155.rss'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/channels/5016155.rss'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the podcast feed of a channel', () => {
+      const value = { channelId: '5016155' }
+      const expected = 'https://audioboom.com/channels/5016155.rss'
+
+      expect(audioboom.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a channel id', () => {
+      const value = {}
+
+      expect(audioboom.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a playlist', () => {
+      const value = { playlistId: '12345' }
+      const expected = 'https://audioboom.com/playlists/12345.rss'
+
+      expect(audioboom.feeds.getFeedUrl('playlist', value)).toBe(expected)
+    })
+
+    it('should return undefined for the playlist feed without a playlist id', () => {
+      const value = {}
+
+      expect(audioboom.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [audioboom])).toBe(expected)
+    })
+
+    it('should return undefined for a podcast feed already on its main URL', () => {
+      const value = 'https://audioboom.com/channels/5016155.rss'
+
+      expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist feed already on its main URL', () => {
+      const value = 'https://audioboom.com/playlists/12345.rss'
+
+      expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed with a trailing slash', () => {
+      const value = 'http://www.audioboom.com/channels/5016155.rss/'
+
+      expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'http://www.audioboom.com/channels/5016155'
+
+      expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+  })
+})

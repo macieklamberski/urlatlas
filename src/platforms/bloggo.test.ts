@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { bloggo } from './bloggo.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://dave.bloggo.nu/feed/', { key: 'bloggo:posts' }],
+  ['http://bobchess.bloggo.nu/feed', { key: 'bloggo:posts' }],
+  ['https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/', { key: 'bloggo:post-comments' }],
+  ['https://carol49.bloggo.nu/Atta-nyanser-av-gront-/feed', { key: 'bloggo:post-comments' }],
+  [
+    'http://alicerike.bloggo.nu/M%C3%B6rkbladiga+fl%C3%A4der/feed/',
+    { key: 'bloggo:post-comments' },
+  ],
+]
+
+const leftAloneUrls = [
+  'https://dave.bloggo.nu/feed/',
+  'http://bobchess.bloggo.nu/feed',
+  'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/',
+  'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/',
+  'https://example.com/feed/',
+]
+
+describe('bloggo', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(bloggo.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'https://dave.bloggo.nu/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed two segments deep', () => {
+      const value = 'https://dave.bloggo.nu/arkiv/Vitsippan-ute-i-backarna-star-/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.bloggo.nu/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex domain', () => {
+      const value = 'https://bloggo.nu/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.bloggo.nu/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed path on another host', () => {
+      const value = 'https://example.com/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post comments feed path on another host', () => {
+      const value = 'https://example.com/Min-forsta-resa/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of the blog a post page is on', () => {
+      const value = 'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/'
+      const expected = 'https://dave.bloggo.nu/feed/'
+      const pageFeeds = bloggo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://dave.bloggo.nu/'
+      const expected = 'http://dave.bloggo.nu/feed/'
+      const pageFeeds = bloggo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the comments feed of a post', () => {
+      const value = 'https://dave.bloggo.nu/'
+      const params = { slug: 'Vitsippan-ute-i-backarna-star-' }
+      const expected = 'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/'
+      const pageFeeds = bloggo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
+    })
+
+    it('should encode a space and non-ASCII letters in the post slug', () => {
+      const value = 'https://dave.bloggo.nu/'
+      const params = { slug: 'Mörkbladiga fläder' }
+      const expected = 'https://dave.bloggo.nu/M%C3%B6rkbladiga%20fl%C3%A4der/feed/'
+      const pageFeeds = bloggo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
+    })
+
+    it('should return undefined for the post comments feed without a slug', () => {
+      const value = 'https://dave.bloggo.nu/'
+      const params = {}
+      const pageFeeds = bloggo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      expect(bloggo.feeds.getFeedUrl('posts')).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [bloggo])).toBeUndefined()
+    })
+  })
+})

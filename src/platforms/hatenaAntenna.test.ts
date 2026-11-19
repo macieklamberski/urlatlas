@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { hatenaAntenna } from './hatenaAntenna.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['http://a.hatena.ne.jp/alice/rss', { key: 'hatena-antenna:antenna' }],
+  ['https://a.hatena.ne.jp/alice/rss', { key: 'hatena-antenna:antenna' }],
+  ['http://a.hatena.ne.jp/alice/rss?gid=12345', { key: 'hatena-antenna:group' }],
+  ['https://a.hatena.ne.jp/alice/rss?gid=12345', { key: 'hatena-antenna:group' }],
+  ['http://a.hatena.ne.jp/alice/rss?gid=null', { key: 'hatena-antenna:group' }],
+]
+
+describe('hatenaAntenna', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an antenna page', () => {
+      const value = 'https://a.hatena.ne.jp/alice/'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group page', () => {
+      const value = 'https://a.hatena.ne.jp/alice/?gid=12345'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the simple view', () => {
+      const value = 'https://a.hatena.ne.jp/alice/simple'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the rss path without a user', () => {
+      const value = 'https://a.hatena.ne.jp/rss'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below an antenna feed', () => {
+      const value = 'https://a.hatena.ne.jp/alice/rss/extra'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an rss path on another Hatena host', () => {
+      const value = 'https://b.hatena.ne.jp/alice/rss'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/alice/rss'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the antenna feed of a user over http', () => {
+      const value = { username: 'alice' }
+      const expected = 'http://a.hatena.ne.jp/alice/rss'
+
+      expect(hatenaAntenna.feeds.getFeedUrl('antenna', value)).toBe(expected)
+    })
+
+    it('should return undefined for the antenna feed without a username', () => {
+      const value = {}
+
+      expect(hatenaAntenna.feeds.getFeedUrl('antenna', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a group over http', () => {
+      const value = {
+        username: 'alice',
+        groupId: '12345',
+      }
+      const expected = 'http://a.hatena.ne.jp/alice/rss?gid=12345'
+
+      expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBe(expected)
+    })
+
+    it('should build the feed of the ungrouped pages', () => {
+      const value = {
+        username: 'alice',
+        groupId: 'null',
+      }
+      const expected = 'http://a.hatena.ne.jp/alice/rss?gid=null'
+
+      expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBe(expected)
+    })
+
+    it('should return undefined for the group feed without a group id', () => {
+      const value = { username: 'alice' }
+
+      expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the antenna feed of a user with its hint', () => {
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'http://a.hatena.ne.jp/alice/rss',
+        hint: { key: 'hatena-antenna:antenna' },
+      }
+
+      expect(hatenaAntenna.feeds.getFeedEntry('antenna', value)).toEqual(expected)
+    })
+
+    it('should return the feed of a group with its hint', () => {
+      const value = {
+        username: 'alice',
+        groupId: '12345',
+      }
+      const expected: FeedEntry = {
+        uri: 'http://a.hatena.ne.jp/alice/rss?gid=12345',
+        hint: { key: 'hatena-antenna:group' },
+      }
+
+      expect(hatenaAntenna.feeds.getFeedEntry('group', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for an antenna feed already on its main URL', () => {
+      const value = 'http://a.hatena.ne.jp/alice/rss'
+
+      expect(getMainFeedUrl(value, [hatenaAntenna])).toBeUndefined()
+    })
+
+    it('should return undefined for a group feed already on its main URL', () => {
+      const value = 'http://a.hatena.ne.jp/alice/rss?gid=12345'
+
+      expect(getMainFeedUrl(value, [hatenaAntenna])).toBeUndefined()
+    })
+
+    it('should return undefined for an antenna page', () => {
+      const value = 'http://a.hatena.ne.jp/alice/'
+
+      expect(getMainFeedUrl(value, [hatenaAntenna])).toBeUndefined()
+    })
+  })
+})
