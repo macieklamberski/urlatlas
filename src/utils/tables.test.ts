@@ -1390,6 +1390,15 @@ describe('defineUrls', () => {
       expect(performance.now() - startedAt).toBeLessThan(1000)
     })
 
+    it('should read 200 kB of names with an escape within a second', () => {
+      const value = `https://feeds.example.com/alice/rss20.xml?${'%C3=1&a+b=1&'.repeat(16000)}`
+      const startedAt = performance.now()
+
+      spellings.getMainUrl(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
+
     it('should write an alias as the URL its row builds', () => {
       const value = 'https://old.example.com/feed?type=RSS&q=feeds'
       const params = { query: 'feeds' }
