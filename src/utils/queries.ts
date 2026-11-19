@@ -7,8 +7,11 @@ export type QueryPair = {
   // The text before the first `=` and the text behind it, undefined for a bare name such as `rss`.
   rawName: string
   rawValue?: string
-  // The name with `+` and `%20` both a space, and an escape that is no UTF-8 as written.
+  // The name as `URLSearchParams` reads it: `+` and `%20` a space, an escape that is no UTF-8
+  // U+FFFD. Two pairs under one name are one parameter given twice.
   name: string
+  // The name with an escape that is no UTF-8 as written, which orders the pairs.
+  sortName: string
 }
 
 // A URL's href cut once. `search` holds a bare `?` and `hash` a bare `#`, which the `search` and
@@ -32,6 +35,8 @@ export const entityPrefix = 'amp;'
 
 const leadingQuestionMarkRegex = /^\?/
 const pairSeparatorRegex = /=(.*)/s
+// A name `URLSearchParams` reads as it is written.
+const plainNameRegex = /^[\w.~-]*$/
 // A lone surrogate has no UTF-8 form and stays as given.
 export const nonAsciiRegex = /[^\p{ASCII}\p{Cs}]+/gu
 
@@ -67,11 +72,19 @@ export const decodeQueryValue = (value: string): string => {
 export const toPair = (text: string): QueryPair => {
   const [rawName, rawValue] = text.split(pairSeparatorRegex)
 
+  if (plainNameRegex.test(rawName)) {
+    return { text, rawName, rawValue, name: rawName, sortName: rawName }
+  }
+
+  // Behind `&` a name that opens with `?` keeps it, where `URLSearchParams` drops a leading one.
+  const [[name]] = new URLSearchParams(`&${rawName}`)
+
   return {
     text,
     rawName,
     rawValue,
-    name: decodePercent(rawName.replaceAll('+', ' ')),
+    name,
+    sortName: decodePercent(rawName.replaceAll('+', ' ')),
   }
 }
 
@@ -120,8 +133,8 @@ export const sortPairs = (pairs: Array<QueryPair>): Array<QueryPair> => {
   return pairs
     .filter((pair) => pair.text)
     .toSorted((left, right) => {
-      const leftName = left.name.toLowerCase()
-      const rightName = right.name.toLowerCase()
+      const leftName = left.sortName.toLowerCase()
+      const rightName = right.sortName.toLowerCase()
 
       if (leftName === rightName) {
         return 0

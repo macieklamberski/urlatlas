@@ -419,6 +419,23 @@ const formFlag = defineUrls([
 
 const brokenName = defineUrls([{ key: 'item', main: 'https://example.com/items?id%FF={id}' }])
 
+const brokenSecondName = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?page={id}&id%FF={id}',
+    aliases: ['https://old.example.com/item/{id}'],
+  },
+])
+
+const mirrored = defineUrls([{ key: 'entry', main: 'https://{host}/feed/{id}' }], {
+  hosts: { exact: [/(?<x>www2\.)?example\.com/] },
+})
+
+const mirroredMarked = defineUrls([{ key: 'entry', main: 'https://{host}/feed/{id}' }], {
+  hosts: { exact: [/(?<x>www2\.)?example\.com/] },
+  lenient: { case: ['id'] },
+})
+
 const movedFormat = defineUrls([
   {
     key: 'posts',
@@ -713,6 +730,13 @@ describe('defineUrls', () => {
       expect(players.read(value)).toEqual(expected)
     })
 
+    it('should mark a URL as exact on a host whose pattern leaves a group of its own unset', () => {
+      const value = 'https://example.com/feed/5'
+      const match = mirrored.read(value)
+
+      expect(match?.isExact).toBe(true)
+    })
+
     it('should mark a URL an alias takes', () => {
       const value = 'https://example.net/x8abc'
       const match = players.read(value)
@@ -907,6 +931,13 @@ describe('defineUrls', () => {
       expect(unsorted.build('filtered', value)).toBe(expected)
     })
 
+    it('should sort a name with an escape that is no UTF-8 as written', () => {
+      const value = { query: 'z=2&%FF=1' }
+      const expected = 'https://example.com/filter.rss?%FF=1&view=rss&z=2'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
     it('should sort a digit in a name before an underscore', () => {
       const value = { query: 'a_=2&a1=1' }
       const expected = 'https://example.com/filter.rss?a1=1&a_=2&view=rss'
@@ -933,13 +964,65 @@ describe('defineUrls', () => {
       expect(throwing).toThrow('Not a feed URL template: https://example.com/list?%7Bquery%7D')
     })
 
+    it('should throw for a passed query whose braces the row escapes beside a path value', () => {
+      const value = [{ key: 'list', main: 'https://example.com/{user}/list?%7Bquery%7D' }]
+      const throwing = () => defineUrls(value)
+
+      expect(throwing).toThrow(
+        'Not a feed URL template: https://example.com/{user}/list?%7Bquery%7D',
+      )
+    })
+
     it('should build nothing from a passed query of null', () => {
       const table = defineUrls([
         { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
       ])
-      const value = JSON.parse('{"id":"7","query":null}')
+      const value = {
+        id: '7',
+        query: null,
+      }
 
+      // @ts-expect-error: This is for testing purposes.
       expect(table.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should build nothing from a passed query that is no text', () => {
+      const table = defineUrls([
+        { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
+      ])
+      const value = {
+        id: '7',
+        query: 5,
+      }
+
+      // @ts-expect-error: This is for testing purposes.
+      expect(table.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should build a name the row gives as a flag and with a value as the flag twice', () => {
+      const table = defineUrls([{ key: 'entry', main: 'https://example.com/feed?rss&rss={id}' }])
+      const value = { id: '7' }
+      const expected = 'https://example.com/feed?rss&rss'
+
+      expect(table.build('entry', value)).toBe(expected)
+    })
+
+    it('should build a placeholder name with a value as a parameter of the row', () => {
+      const table = defineUrls([{ key: 'list', main: 'https://example.com/list?{query}=5' }])
+      const value = { query: 'page=2' }
+      const expected = 'https://example.com/list?{query}=5'
+
+      expect(table.build('list', value)).toBe(expected)
+    })
+
+    it('should build a placeholder name with a value beside a passed query of that name', () => {
+      const table = defineUrls([
+        { key: 'list', main: 'https://example.com/list?{query}&{query}=5' },
+      ])
+      const value = { query: 'page=2' }
+      const expected = 'https://example.com/list?page=2&{query}=5'
+
+      expect(table.build('list', value)).toBe(expected)
     })
 
     it('should drop a passed parameter the row sets, its name written with +', () => {
@@ -948,6 +1031,16 @@ describe('defineUrls', () => {
       ])
       const value = { query: 'sort+by=title&year=2024' }
       const expected = 'https://example.com/filter.rss?sort%20by=date&year=2024'
+
+      expect(table.build('filtered', value)).toBe(expected)
+    })
+
+    it('should drop a passed parameter the row sets, its name an escape that is no UTF-8', () => {
+      const table = defineUrls([
+        { key: 'filtered', main: 'https://example.com/filter.rss?{query}&id%FF=1' },
+      ])
+      const value = { query: 'id%FF=2&year=2024' }
+      const expected = 'https://example.com/filter.rss?id%EF%BF%BD=1&year=2024'
 
       expect(table.build('filtered', value)).toBe(expected)
     })
@@ -1745,6 +1838,13 @@ describe('defineUrls', () => {
       const expected = 'https://feeds.example.com/alice'
 
       expect(marked.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write a value in lowercase on a host whose pattern leaves a group of its own unset', () => {
+      const value = 'https://example.com/feed/AB'
+      const expected = 'https://example.com/feed/ab'
+
+      expect(mirroredMarked.getMainUrl(value)).toBe(expected)
     })
 
     it('should write a value of an alias in lowercase', () => {
@@ -2621,6 +2721,25 @@ describe('defineUrls', () => {
       const match = brokenName.read(value)
 
       expect(match?.isExact).toBe(false)
+    })
+
+    it('should not mark a name given twice, once with an escape that is no UTF-8, as exact', () => {
+      const value = 'https://example.com/items?id%FF=1&id%EF%BF%BD=5'
+      const match = brokenName.read(value)
+
+      expect(match?.isExact).toBe(false)
+    })
+
+    it('should leave a URL with a name given twice, once with an escape that is no UTF-8', () => {
+      const value = 'http://example.com/items?id%FF=6&id%EF%BF%BD=5'
+
+      expect(brokenName.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should leave an alias with another value under a name with an escape that is no UTF-8', () => {
+      const value = 'https://old.example.com/item/5?id%FF=rss'
+
+      expect(brokenSecondName.getMainUrl(value)).toBeUndefined()
     })
 
     it('should write an alias that gives the parameter of the main URL as the row spells it', () => {

@@ -565,6 +565,11 @@ const compileTemplate = (
     return Object.entries(groups).every(([group, value]) => {
       const { name, part } = getCaptured(group)
 
+      // A host pattern can hold an optional group of its own, which a host without it leaves unset.
+      if (value === undefined) {
+        return true
+      }
+
       if (rawParams[name] && rawParams[name].value !== value) {
         return false
       }
@@ -592,7 +597,7 @@ const compileTemplate = (
     for (const [group, range] of Object.entries(match.indices?.groups ?? {})) {
       const captured = getCaptured(group)
 
-      if (!lenient?.case?.includes(captured.name)) {
+      if (!range || !lenient?.case?.includes(captured.name)) {
         continue
       }
 
@@ -655,12 +660,7 @@ const compileTemplate = (
         return isAnyOf(pairs[pairIndex].name, param.name)
       })
 
-      // A name that holds an escape which is no UTF-8 is read as the row's by `URLSearchParams`
-      // alone, so the URL is not written as the row writes it.
-      if (index === undefined) {
-        return
-      }
-
+      // The row took the URL, so a pair under each own name is there.
       const { rawName, rawValue } = pairs[index]
 
       // A parameter given twice or under another spelling than the row builds or names it by,
@@ -781,8 +781,10 @@ const compileTemplate = (
     // `?videoChannelId=`.
     for (const name of names) {
       const value = getPlaceholderValue(params, name)
+      // A passed query can be empty. One that is no text, as `5` past the types, is no value.
+      const isMissing = passedQueryNames.includes(name) ? !isString(value) : !value
 
-      if (isNullish(value) || (!value && !passedQueryNames.includes(name))) {
+      if (isNullish(value) || isMissing) {
         return
       }
 

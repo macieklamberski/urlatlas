@@ -19,7 +19,13 @@ const roundTripQueries = ['?', '??page=2', '?a=1&&b=2', '?a=1&', '?=1', '?a==1',
 describe('toPair', () => {
   it('should split a pair at its first equals sign', () => {
     const value = 'id=5=7'
-    const expected: QueryPair = { text: 'id=5=7', rawName: 'id', rawValue: '5=7', name: 'id' }
+    const expected: QueryPair = {
+      text: 'id=5=7',
+      rawName: 'id',
+      rawValue: '5=7',
+      name: 'id',
+      sortName: 'id',
+    }
 
     expect(toPair(value)).toEqual(expected)
   })
@@ -55,12 +61,28 @@ describe('toPair', () => {
     expect(pair.name).toBe(expected)
   })
 
-  it('should keep an escape that is no UTF-8 in a name as written', () => {
+  it('should read an escape that is no UTF-8 in a name as U+FFFD', () => {
+    const value = 'id%FF=5'
+    const expected = 'id\uFFFD'
+    const pair = toPair(value)
+
+    expect(pair.name).toBe(expected)
+  })
+
+  it('should keep a question mark that opens a name', () => {
+    const value = '?page=2'
+    const expected = '?page'
+    const pair = toPair(value)
+
+    expect(pair.name).toBe(expected)
+  })
+
+  it('should order a name with an escape that is no UTF-8 as written', () => {
     const value = 'id%FF=5'
     const expected = 'id%FF'
     const pair = toPair(value)
 
-    expect(pair.name).toBe(expected)
+    expect(pair.sortName).toBe(expected)
   })
 })
 
@@ -68,7 +90,13 @@ describe('appendValue', () => {
   it('should write a value behind a pair that ends in an equals sign', () => {
     const value = toPair('id=')
     const valueText = '5'
-    const expected: QueryPair = { text: 'id=5', rawName: 'id', rawValue: '5', name: 'id' }
+    const expected: QueryPair = {
+      text: 'id=5',
+      rawName: 'id',
+      rawValue: '5',
+      name: 'id',
+      sortName: 'id',
+    }
 
     expect(appendValue(value, valueText)).toEqual(expected)
   })
@@ -330,6 +358,17 @@ describe('cutHref', () => {
     const parts = cutHref(value)
 
     expect(parts.hash).toBe(expected)
+  })
+
+  it('should keep a second fragment mark in the fragment', () => {
+    const value = new URL('https://example.com/feed?alt=rss#top#latest')
+    const expected: HrefParts = {
+      base: 'https://example.com/feed',
+      search: '?alt=rss',
+      hash: '#top#latest',
+    }
+
+    expect(cutHref(value)).toEqual(expected)
   })
 
   it('should leave a question mark inside the fragment in the fragment', () => {
