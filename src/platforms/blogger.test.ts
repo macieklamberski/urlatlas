@@ -36,6 +36,34 @@ const mainUrlCases: Array<[string, string]> = [
     'https://www.blogger.com/feeds/123/posts/default?path=/2020/01/post.html&v=2',
     'https://www.blogger.com/feeds/123/posts/default?path=/2020/01/post.html',
   ],
+  [
+    'http://www.blogger.com/feeds/123/posts/default?redirect=false',
+    'https://www.blogger.com/feeds/123/posts/default?redirect=false',
+  ],
+  [
+    'http://www.blogger.com/feeds/123/posts/default?orderby=updated',
+    'https://www.blogger.com/feeds/123/posts/default?orderby=updated',
+  ],
+  [
+    'http://www.blogger.com/feeds/123/posts/default?start-index=10&max-results=5',
+    'https://www.blogger.com/feeds/123/posts/default?max-results=5&start-index=10',
+  ],
+  [
+    'http://www.blogger.com/feeds/123/posts/default?updated-min=2024-01-01&published-min=2024-01-01&updated-max=2024-12-31&published-max=2024-12-31',
+    'https://www.blogger.com/feeds/123/posts/default?published-max=2024-12-31&published-min=2024-01-01&updated-max=2024-12-31&updated-min=2024-01-01',
+  ],
+  [
+    'https://www.blogger.com/feeds/123/posts/default?alt=',
+    'https://www.blogger.com/feeds/123/posts/default',
+  ],
+  [
+    'http://www.blogger.com/feeds/123/posts/default/-/tech',
+    'https://www.blogger.com/feeds/123/posts/default/-/tech',
+  ],
+  [
+    'http://www.blogger.com/feeds/123/comments/default',
+    'https://www.blogger.com/feeds/123/comments/default',
+  ],
 ]
 
 describe('blogger', () => {
