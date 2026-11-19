@@ -1,0 +1,149 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { niconico } from './niconico.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://ch.nicovideo.jp/examplechannel/video?rss=2.0', { key: 'niconico:videos' }],
+  ['https://ch.nicovideo.jp/examplechannel/live?rss=2.0', { key: 'niconico:live' }],
+  ['https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed', { key: 'niconico:blog' }],
+  ['http://ch.nicovideo.jp/examplechannel/video?rss=2.0', { key: 'niconico:videos' }],
+  ['https://ch.nicovideo.jp/examplechannel/live/?rss=2.0', { key: 'niconico:live' }],
+  ['https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed/', { key: 'niconico:blog' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'http://ch.nicovideo.jp/examplechannel/video?rss=2.0',
+    'https://ch.nicovideo.jp/examplechannel/video?rss=2.0',
+  ],
+  [
+    'http://ch.nicovideo.jp/examplechannel/live?rss=2.0',
+    'https://ch.nicovideo.jp/examplechannel/live?rss=2.0',
+  ],
+  [
+    'http://ch.nicovideo.jp/examplechannel/blomaga/nico/feed',
+    'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed',
+  ],
+]
+
+const leftAloneUrls = [
+  'https://ch.nicovideo.jp/examplechannel/video?rss=2.0',
+  'https://ch.nicovideo.jp/examplechannel/live?rss=2.0',
+  'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed',
+  'http://ch.nicovideo.jp/examplechannel/video',
+  'http://ch.nicovideo.jp/examplechannel/video?rss=atom',
+]
+
+describe('niconico', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(niconico.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a video page', () => {
+      const value = 'https://ch.nicovideo.jp/examplechannel/video'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a video page with another rss value', () => {
+      const value = 'https://ch.nicovideo.jp/examplechannel/video?rss=atom'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://ch.nicovideo.jp/examplechannel'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://ch.nicovideo.jp/examplechannel/blomaga'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a video feed path without a channel', () => {
+      const value = 'https://ch.nicovideo.jp/video?rss=2.0'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a video feed path on the www host of nicovideo.jp', () => {
+      const value = 'https://www.nicovideo.jp/examplechannel/video?rss=2.0'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/examplechannel/video?rss=2.0'
+
+      expect(niconico.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the videos feed of a channel', () => {
+      const value = { channel: 'examplechannel' }
+      const expected = 'https://ch.nicovideo.jp/examplechannel/video?rss=2.0'
+
+      expect(niconico.feeds.getFeedUrl('videos', value)).toBe(expected)
+    })
+
+    it('should build the live feed of a channel', () => {
+      const value = { channel: 'examplechannel' }
+      const expected = 'https://ch.nicovideo.jp/examplechannel/live?rss=2.0'
+
+      expect(niconico.feeds.getFeedUrl('live', value)).toBe(expected)
+    })
+
+    it('should build the blog feed of a channel', () => {
+      const value = { channel: 'examplechannel' }
+      const expected = 'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed'
+
+      expect(niconico.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the videos feed without a channel', () => {
+      const value = {}
+
+      expect(niconico.feeds.getFeedUrl('videos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the live feed without a channel', () => {
+      const value = {}
+
+      expect(niconico.feeds.getFeedUrl('live', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog feed without a channel', () => {
+      const value = {}
+
+      expect(niconico.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the live feed of a channel with its hint', () => {
+      const value = { channel: 'examplechannel' }
+      const expected: FeedEntry = {
+        uri: 'https://ch.nicovideo.jp/examplechannel/live?rss=2.0',
+        hint: { key: 'niconico:live' },
+      }
+
+      expect(niconico.feeds.getFeedEntry('live', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [niconico])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [niconico])).toBeUndefined()
+    })
+  })
+})

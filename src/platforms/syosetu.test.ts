@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { syosetu } from './syosetu.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://api.syosetu.com/writernovel/12345.Atom', { key: 'syosetu:author' }],
+  ['http://api.syosetu.com/writernovel/12345.atom', { key: 'syosetu:author' }],
+  ['https://api.syosetu.com/writer/12345.Atom', { key: 'syosetu:activity' }],
+  ['https://api.syosetu.com/writer/12345.Atom/', { key: 'syosetu:activity' }],
+  ['https://api.syosetu.com/allnovel.Atom', { key: 'syosetu:all-novels' }],
+  ['http://api.syosetu.com/allnovel.atom', { key: 'syosetu:all-novels' }],
+]
+
+const leftAloneUrls = [
+  'https://api.syosetu.com/writernovel/12345.Atom',
+  'https://api.syosetu.com/writer/12345.Atom',
+  'https://api.syosetu.com/writer/12345.Atom/',
+  'https://api.syosetu.com/allnovel.Atom',
+  'https://mypage.syosetu.com/12345/',
+  'https://example.com/writernovel/12345.Atom',
+]
+
+describe('syosetu', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(syosetu.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a feed without the format suffix', () => {
+      const value = 'https://api.syosetu.com/writernovel/12345'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed with another format suffix', () => {
+      const value = 'https://api.syosetu.com/writernovel/12345.rss'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a writer page', () => {
+      const value = 'https://mypage.syosetu.com/12345/'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the page host', () => {
+      const value = 'https://mypage.syosetu.com/writernovel/12345.Atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://syosetu.com/allnovel.Atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/writernovel/12345.Atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the author feed of a writer', () => {
+      const value = { writerId: '12345' }
+      const expected = 'https://api.syosetu.com/writernovel/12345.Atom'
+
+      expect(syosetu.feeds.getFeedUrl('author', value)).toBe(expected)
+    })
+
+    it('should build the activity feed of a writer', () => {
+      const value = { writerId: '12345' }
+      const expected = 'https://api.syosetu.com/writer/12345.Atom'
+
+      expect(syosetu.feeds.getFeedUrl('activity', value)).toBe(expected)
+    })
+
+    it('should build the all novels feed', () => {
+      const expected = 'https://api.syosetu.com/allnovel.Atom'
+
+      expect(syosetu.feeds.getFeedUrl('all-novels')).toBe(expected)
+    })
+
+    it('should return undefined for the author feed without a writer id', () => {
+      const value = {}
+
+      expect(syosetu.feeds.getFeedUrl('author', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the activity feed without a writer id', () => {
+      const value = {}
+
+      expect(syosetu.feeds.getFeedUrl('activity', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the author feed with its hint', () => {
+      const value = { writerId: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://api.syosetu.com/writernovel/12345.Atom',
+        hint: { key: 'syosetu:author' },
+      }
+
+      expect(syosetu.feeds.getFeedEntry('author', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write an author feed over http as its main URL', () => {
+      const value = 'http://api.syosetu.com/writernovel/12345.Atom'
+      const expected = 'https://api.syosetu.com/writernovel/12345.Atom'
+
+      expect(getMainFeedUrl(value, [syosetu])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [syosetu])).toBeUndefined()
+    })
+  })
+})

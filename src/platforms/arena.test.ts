@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { arena } from './arena.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://www.are.na/alice/feed/rss', { key: 'arena:profile' }],
+  ['https://are.na/alice/feed/rss', { key: 'arena:profile' }],
+  ['http://are.na/jane-artist/feed/rss/', { key: 'arena:profile' }],
+  ['https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss', { key: 'arena:channel' }],
+  ['http://www.are.na/bob/reading-notes/feed/rss/', { key: 'arena:channel' }],
+  ['https://are.na/jane-artist/reading-list/feed/rss/', { key: 'arena:channel' }],
+  ['https://www.are.na/editorial/feed/rss', { key: 'arena:editorial' }],
+  ['https://www.are.na/Editorial/Feed/RSS', { key: 'arena:editorial' }],
+  ['http://are.na/editorial/feed/rss/', { key: 'arena:editorial' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
+  ['http://www.are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
+]
+
+const leftAloneUrls = [
+  'https://www.are.na/alice/feed/rss',
+  'https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss',
+  'https://www.are.na/editorial/feed/rss',
+  'http://are.na/jane-artist/feed/rss/',
+  'https://www.are.na/alice',
+  'https://example.com/alice/feed/rss',
+]
+
+describe('arena', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(arena.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://www.are.na/alice'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://www.are.na/bob/reading-notes'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an editorial article', () => {
+      const value = 'https://www.are.na/editorial/learning-to-float'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a profile feed path without /rss', () => {
+      const value = 'https://www.are.na/alice/feed'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a profile feed path that ends in another format', () => {
+      const value = 'https://www.are.na/alice/feed/atom'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path with no profile above it', () => {
+      const value = 'https://www.are.na/feed/rss'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/alice/feed/rss'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the editorial feed', () => {
+      const expected = 'https://www.are.na/editorial/feed/rss'
+
+      expect(arena.feeds.getFeedUrl('editorial')).toBe(expected)
+    })
+
+    it('should build the feed of a profile', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://www.are.na/alice/feed/rss'
+
+      expect(arena.feeds.getFeedUrl('profile', value)).toBe(expected)
+    })
+
+    it('should build the feed of a channel', () => {
+      const value = {
+        username: 'bob',
+        channel: 'reading-notes',
+      }
+      const expected = 'https://www.are.na/bob/reading-notes/feed/rss'
+
+      expect(arena.feeds.getFeedUrl('channel', value)).toBe(expected)
+    })
+
+    it('should return undefined for the channel feed without a channel', () => {
+      const value = { username: 'bob' }
+
+      expect(arena.feeds.getFeedUrl('channel', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the profile feed without a username', () => {
+      const value = {}
+
+      expect(arena.feeds.getFeedUrl('profile', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [arena])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [arena])).toBeUndefined()
+    })
+  })
+})
