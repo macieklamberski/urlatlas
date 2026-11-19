@@ -7,6 +7,9 @@ import { feedParams, withDefaultAltDropped } from './blogger.js'
 // blogspot.com and still serve feeds.
 const hosts = { tenants: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
 
+// Every host a row of the feeds table is on.
+const feedHostRegex = /\.blogspot\.[a-z.]+$/
+
 // A blog serves every feed on blogspot.com over https, and the certificate does not cover `www`
 // in front of its name. Blogger serves the posts feed at /feeds/posts/full, /atom.xml and
 // /rss.xml too, and the comments feed at /feeds/comments/full.
@@ -121,6 +124,6 @@ const sites = defineUrls(
 
 export const blogspot = {
   hosts,
-  feeds: withDefaultAltDropped(feeds),
+  feeds: withDefaultAltDropped(feeds, feedHostRegex),
   sites,
 } satisfies Platform
