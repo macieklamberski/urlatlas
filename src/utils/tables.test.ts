@@ -474,6 +474,36 @@ const versions = defineUrls(
   },
 )
 
+const checkedPaths = defineUrls(
+  [
+    { key: 'user', main: 'https://example.com/{user}/feed' },
+    { key: 'tag', main: 'https://example.com/{tag}/feed' },
+    { key: 'page', main: 'https://example.com/{path*}' },
+  ],
+  {
+    checks: {
+      user: (value) => digitsRegex.test(value),
+      tag: (value) => isAnyOf(value, ['news', 'tech']),
+    },
+  },
+)
+
+const checkedNameCase = defineUrls(
+  [
+    { key: 'atom', main: 'https://example.com/feed?Format={atomFormat}' },
+    { key: 'rss', main: 'https://example.com/feed?format=rss_200' },
+  ],
+  { checks: { atomFormat: (value) => isAnyOf(value, 'atom') } },
+)
+
+const checkedRepeat = defineUrls(
+  [
+    { key: 'repeated', main: 'https://example.com/search?types=a&types={count}' },
+    { key: 'other', main: 'https://example.com/search?types={type}&other=b' },
+  ],
+  { checks: { count: (value) => digitsRegex.test(value) } },
+)
+
 const movedFormat = defineUrls([
   {
     key: 'posts',
@@ -3050,10 +3080,30 @@ describe('defineUrls', () => {
       expect(versions.getMainUrl(value)).toBe(expected)
     })
 
-    it('should return undefined for a value no check takes', () => {
-      const value = 'https://example.com/feed?format=json'
+    it('should read a path value the check of a later row takes', () => {
+      const value = 'https://example.com/news/feed'
+      const match = checkedPaths.read(value)
 
-      expect(versions.read(value)).toBeUndefined()
+      expect(match?.key).toBe('tag')
+    })
+
+    it('should return undefined for a path value no check takes beside an open path', () => {
+      const value = 'https://example.com/other/feed'
+
+      expect(checkedPaths.read(value)).toBeUndefined()
+    })
+
+    it('should read a row whose parameter name is in another letter case', () => {
+      const value = 'https://example.com/feed?format=rss_200'
+      const match = checkedNameCase.read(value)
+
+      expect(match?.key).toBe('rss')
+    })
+
+    it('should return undefined beside a row with another parameter', () => {
+      const value = 'https://example.com/search?types=a&types=bad&other=b'
+
+      expect(checkedRepeat.read(value)).toBeUndefined()
     })
   })
 
