@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
 import { bubblelife } from './bubblelife.js'
 
 const claimedCases: Array<[string, FeedHint]> = [
-  ['https://denver.bubblelife.com/rss?c=35828711', { key: 'bubblelife:library' }],
-  ['https://plano.bubblelife.com/rss?c=35600714,nofriends', { key: 'bubblelife:news-alerts' }],
-  ['https://grandprairie.bubblelife.com/rss?c=35671234&t=357400', { key: 'bubblelife:topic' }],
+  ['https://alice.bubblelife.com/rss?c=12345', { key: 'bubblelife:library' }],
+  ['https://example.bubblelife.com/rss?c=12345,nofriends', { key: 'bubblelife:news-alerts' }],
+  ['https://example.bubblelife.com/rss?c=12345&t=67890', { key: 'bubblelife:topic' }],
 ]
 
 describe('bubblelife', () => {
@@ -14,10 +15,212 @@ describe('bubblelife', () => {
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
+    it('should return the library hint for a feed on a tenant with underscores', () => {
+      const value = 'https://alice_bob.bubblelife.com/rss?c=1234567'
+      const expected: FeedHint = { key: 'bubblelife:library' }
+
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the library hint for a feed over http', () => {
+      const value = 'http://alice.bubblelife.com/rss?c=12345'
+      const expected: FeedHint = { key: 'bubblelife:library' }
+
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the library hint for an uppercase feed path', () => {
+      const value = 'https://example.bubblelife.com/RSS?C=35660940'
+      const expected: FeedHint = { key: 'bubblelife:library' }
+
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the topic hint for a topic feed with the parameters reordered', () => {
+      const value = 'http://example.bubblelife.com/rss?t=67890&c=12345'
+      const expected: FeedHint = { key: 'bubblelife:topic' }
+
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the news alerts hint for a news alert feed with an encoded comma', () => {
+      const value = 'https://example.bubblelife.com/rss?c=12345%2Cnofriends'
+      const expected: FeedHint = { key: 'bubblelife:news-alerts' }
+
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
     it('should return undefined for an id with another suffix', () => {
       const value = 'https://example.bubblelife.com/rss?c=12345,friends'
 
       expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of a library id', () => {
+      const value = 'https://example.bubblelife.com/rss?c=news'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a topic feed under a word in place of a library id', () => {
+      const value = 'https://example.bubblelife.com/rss?c=news&t=67890'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a news alert feed under a word in place of an id', () => {
+      const value = 'https://example.bubblelife.com/rss?c=news,nofriends'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path without an id', () => {
+      const value = 'https://example.bubblelife.com/rss'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a community page', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://bubblelife.com/rss?c=12345'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.bubblelife.com/rss?c=12345'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/rss?c=12345'
+
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of a community from its first library id', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter'
+      const params = { id: '12345' }
+      const expected = 'https://example.bubblelife.com/rss?c=12345'
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should build the library feed from its id', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter/library/12345'
+      const params = { id: '12345' }
+      const expected = 'https://example.bubblelife.com/rss?c=12345'
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('library', params)).toBe(expected)
+    })
+
+    it('should build the news alert feed with the nofriends suffix', () => {
+      const value = 'https://example.bubblelife.com/community/example_news/type/rssinfo'
+      const params = { id: '12345' }
+      const expected = 'https://example.bubblelife.com/rss?c=12345,nofriends'
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news-alerts', params)).toBe(expected)
+    })
+
+    it('should build the topic feed from a library id and a topic id', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter'
+      const params = {
+        id: '12345',
+        topic: '67890',
+      }
+      const expected = 'https://example.bubblelife.com/rss?c=12345&t=67890'
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http community page', () => {
+      const value = 'http://example.bubblelife.com/community/superplotter'
+      const params = { id: '12345' }
+      const expected = 'http://example.bubblelife.com/rss?c=12345'
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should return undefined for a word in place of a library id', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter'
+      const params = { id: 'news' }
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('library', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a topic feed without a topic', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter'
+      const params = { id: '12345' }
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
+    })
+
+    it('should return undefined without the page of a community', () => {
+      const value = { id: '12345' }
+
+      expect(bubblelife.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the posts feed under the posts hint', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter'
+      const params = { id: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://example.bubblelife.com/rss?c=12345',
+        hint: { key: 'bubblelife:posts' },
+      }
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts', params)).toEqual(expected)
+    })
+
+    it('should return the same feed under the library hint', () => {
+      const value = 'https://example.bubblelife.com/community/superplotter/library/12345'
+      const params = { id: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://example.bubblelife.com/rss?c=12345',
+        hint: { key: 'bubblelife:library' },
+      }
+      const pageFeeds = bubblelife.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('library', params)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write a topic feed with its parameters sorted by name', () => {
+      const value = 'http://example.bubblelife.com/rss?t=67890&c=12345'
+      const expected = 'http://example.bubblelife.com/rss?c=12345&t=67890'
+
+      expect(getMainFeedUrl(value, [bubblelife])).toBe(expected)
+    })
+
+    it('should return undefined for a library feed over https', () => {
+      const value = 'https://example.bubblelife.com/rss?c=12345'
+
+      expect(getMainFeedUrl(value, [bubblelife])).toBeUndefined()
+    })
+
+    it('should return undefined for a library feed over http', () => {
+      const value = 'http://example.bubblelife.com/rss?c=12345'
+
+      expect(getMainFeedUrl(value, [bubblelife])).toBeUndefined()
     })
   })
 })

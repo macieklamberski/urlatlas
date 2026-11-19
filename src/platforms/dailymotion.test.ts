@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { dailymotion } from './dailymotion.js'
 
 const claimedCases: Array<[string, FeedHint]> = [
-  ['https://www.dailymotion.com/rss/channel/news', { key: 'dailymotion:channel' }],
-  ['https://www.dailymotion.com/rss/group/128992/1', { key: 'dailymotion:group' }],
-  ['https://www.dailymotion.com/rss/playlist/x5e4h5', { key: 'dailymotion:playlist' }],
-  ['https://www.dailymotion.com/rss/search/news', { key: 'dailymotion:search' }],
   ['https://www.dailymotion.com/rss/trending', { key: 'dailymotion:trending' }],
-  ['https://www.dailymotion.com/rss/Euronews-en', { key: 'dailymotion:videos' }],
+  ['https://www.dailymotion.com/rss/playlist/x5rwtk', { key: 'dailymotion:playlist' }],
+  ['https://www.dailymotion.com/rss/search/cats', { key: 'dailymotion:search' }],
+  ['https://www.dailymotion.com/rss/channel/news', { key: 'dailymotion:channel' }],
+  ['https://www.dailymotion.com/rss/alicetv', { key: 'dailymotion:videos' }],
+  ['https://www.dailymotion.com/rss/group/12345/1', { key: 'dailymotion:group' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://www.dailymotion.com/rss/user/CarolNews', 'https://www.dailymotion.com/rss/CarolNews'],
+  ['https://dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
+  ['http://www.dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
 ]
 
 describe('dailymotion', () => {
@@ -18,23 +24,279 @@ describe('dailymotion', () => {
       expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
     })
 
+    it('should return the videos hint for a user feed with an underscore', () => {
+      const value = 'https://www.dailymotion.com/rss/bob_official'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a feed on the host without www', () => {
+      const value = 'https://dailymotion.com/rss/alicetv'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a feed over http', () => {
+      const value = 'http://www.dailymotion.com/rss/alicetv'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a feed with a trailing slash', () => {
+      const value = 'https://www.dailymotion.com/rss/alicetv/'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a feed with a capitalized route', () => {
+      const value = 'https://www.dailymotion.com/RSS/alicetv'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a legacy user feed', () => {
+      const value = 'https://www.dailymotion.com/rss/user/CarolNews'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a legacy user feed with a page', () => {
+      const value = 'https://www.dailymotion.com/rss/user/alice/1'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a legacy user feed with a page and a trailing slash', () => {
+      const value = 'https://www.dailymotion.com/rss/user/alice/1/'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a legacy user feed with enclosures', () => {
+      const value = 'https://www.dailymotion.com/rss/user/alice/1?withEnclosure=1'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the playlist hint for a playlist feed with a capitalized route', () => {
+      const value = 'https://www.dailymotion.com/rss/Playlist/x7buf3'
+      const expected: FeedHint = { key: 'dailymotion:playlist' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the playlist hint for a playlist feed with a page', () => {
+      const value = 'https://www.dailymotion.com/rss/playlist/x5rwtk/1/'
+      const expected: FeedHint = { key: 'dailymotion:playlist' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the playlist hint for a paged feed whose id carries a title tail', () => {
+      const value = 'https://www.dailymotion.com/rss/playlist/x5rwtk_example/1/'
+      const expected: FeedHint = { key: 'dailymotion:playlist' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the search hint for a sorted search feed in one language', () => {
+      const value = 'https://www.dailymotion.com/rss/relevance/lang/es/search/cats/0?af=1'
+      const expected: FeedHint = { key: 'dailymotion:search' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the search hint for a sorted search feed with a trailing slash', () => {
+      const value = 'https://www.dailymotion.com/rss/relevance/lang/es/search/cats/0/?af=1'
+      const expected: FeedHint = { key: 'dailymotion:search' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the group hint for a group feed with enclosures', () => {
+      const value = 'https://www.dailymotion.com/rss/group/12345/1?withEnclosure=1'
+      const expected: FeedHint = { key: 'dailymotion:group' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
     it('should return undefined for a search feed under a code that names no language', () => {
       const value = 'https://www.dailymotion.com/rss/relevance/lang/xx/search/cats/0'
 
       expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a group feed without a page', () => {
+      const value = 'https://www.dailymotion.com/rss/group/12345'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'https://www.dailymotion.com/alicetv'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist page', () => {
+      const value = 'https://www.dailymotion.com/playlist/x5rwtk'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a video page', () => {
+      const value = 'https://www.dailymotion.com/video/x8abc12'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the rss path alone', () => {
+      const value = 'https://www.dailymotion.com/rss'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another subdomain', () => {
+      const value = 'https://games.dailymotion.com/rss/alicetv'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss/alicetv'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the trending feed', () => {
+      const value = 'trending'
+      const expected = 'https://www.dailymotion.com/rss/trending'
+
+      expect(dailymotion.feeds.getFeedUrl(value)).toBe(expected)
+    })
+
+    it('should build the videos feed of a user', () => {
+      const value = { username: 'alicetv' }
+      const expected = 'https://www.dailymotion.com/rss/alicetv'
+
+      expect(dailymotion.feeds.getFeedUrl('videos', value)).toBe(expected)
+    })
+
+    it('should build the playlist feed', () => {
+      const value = { id: 'x7vjjm' }
+      const expected = 'https://www.dailymotion.com/rss/playlist/x7vjjm'
+
+      expect(dailymotion.feeds.getFeedUrl('playlist', value)).toBe(expected)
+    })
+
+    it('should build the channel feed', () => {
+      const value = { channel: 'news' }
+      const expected = 'https://www.dailymotion.com/rss/channel/news'
+
+      expect(dailymotion.feeds.getFeedUrl('channel', value)).toBe(expected)
+    })
+
+    it('should build the search feed', () => {
+      const value = { query: 'cats' }
+      const expected = 'https://www.dailymotion.com/rss/search/cats'
+
+      expect(dailymotion.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should encode a space in a search query', () => {
+      const value = { query: 'funny cats' }
+      const expected = 'https://www.dailymotion.com/rss/search/funny%20cats'
+
+      expect(dailymotion.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should encode a slash and a question mark in a search query', () => {
+      const value = { query: 'cats/dogs?' }
+      const expected = 'https://www.dailymotion.com/rss/search/cats%2Fdogs%3F'
+
+      expect(dailymotion.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should build the group feed with its page', () => {
+      const value = {
+        id: '12345',
+        page: '1',
+      }
+      const expected = 'https://www.dailymotion.com/rss/group/12345/1'
+
+      expect(dailymotion.feeds.getFeedUrl('group', value)).toBe(expected)
+    })
+
+    it('should return undefined for a group feed without a page', () => {
+      const value = { id: '12345' }
+
+      expect(dailymotion.feeds.getFeedUrl('group', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a videos feed without a username', () => {
+      const value = {}
+
+      expect(dailymotion.feeds.getFeedUrl('videos', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the playlist feed with its hint', () => {
+      const value = { id: 'x7vjjm' }
+      const expected: FeedEntry = {
+        uri: 'https://www.dailymotion.com/rss/playlist/x7vjjm',
+        hint: { key: 'dailymotion:playlist' },
+      }
+
+      expect(dailymotion.feeds.getFeedEntry('playlist', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the videos feed and its legacy user spelling', () => {
+      const value = { username: 'alicetv' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://www.dailymotion.com/rss/alicetv',
+          'https://www.dailymotion.com/rss/user/alicetv',
+        ],
+        hint: { key: 'dailymotion:videos' },
+      }
+
+      expect(dailymotion.feeds.getFeedSpellings('videos', value)).toEqual(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write the legacy user feed as the videos feed', () => {
-      const value = 'https://www.dailymotion.com/rss/user/Euronews-en'
-      const expected = 'https://www.dailymotion.com/rss/Euronews-en'
-
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
     })
 
     it('should return undefined for the videos feed itself', () => {
-      const value = 'https://www.dailymotion.com/rss/Euronews-en'
+      const value = 'https://www.dailymotion.com/rss/alicetv'
+
+      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+    })
+
+    it('should return undefined for a legacy user feed with a page, which is its own feed', () => {
+      const value = 'https://www.dailymotion.com/rss/user/alice/1'
+
+      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'https://www.dailymotion.com/alicetv'
 
       expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
     })
