@@ -33,7 +33,6 @@ import { csdn } from './platforms/csdn.js'
 import { dailymotion } from './platforms/dailymotion.js'
 import { deviantart } from './platforms/deviantart.js'
 import { diaspora } from './platforms/diaspora.js'
-import { discuz } from './platforms/discuz.js'
 import { drupal } from './platforms/drupal.js'
 import { duckWebcomics } from './platforms/duckWebcomics.js'
 import { eklablog } from './platforms/eklablog.js'
@@ -56,6 +55,7 @@ import { jellypod } from './platforms/jellypod.js'
 import { jimdo } from './platforms/jimdo.js'
 import { jira } from './platforms/jira.js'
 import { laget } from './platforms/laget.js'
+import { learnku } from './platforms/learnku.js'
 import { medium } from './platforms/medium.js'
 import { misskey } from './platforms/misskey.js'
 import { neocities } from './platforms/neocities.js'
@@ -111,7 +111,6 @@ export const defaultPlatforms: Array<Platform> = [
   dailymotion,
   deviantart,
   diaspora,
-  discuz,
   drupal,
   duckWebcomics,
   eklablog,
@@ -134,6 +133,7 @@ export const defaultPlatforms: Array<Platform> = [
   jimdo,
   jira,
   laget,
+  learnku,
   medium,
   misskey,
   neocities,
