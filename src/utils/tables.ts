@@ -51,6 +51,8 @@ type CompiledTemplate = {
   valueNames: Array<string>
   // A flag written with an equals sign and no value, as `xml=`, which is the flag.
   flagTexts: Array<string>
+  // A pair under an own name as the row names it, in the spelling the row builds it with.
+  getWrittenText: (pair: QueryPair) => string
   // The host and path a URL the template takes matches, as given and with an optional `www`.
   asGivenRegex: RegExp
   optionalWwwRegex: RegExp
@@ -832,6 +834,16 @@ const compileTemplate = (
     return `${origin}${fillPlaceholders(path, encodePath)}${writeQuery(sortPairs(pairs))}`
   }
 
+  const getWrittenText: CompiledTemplate['getWrittenText'] = (pair) => {
+    const param = ownParams.find((own) => own.name === pair.rawName)
+
+    if (!param) {
+      return pair.text
+    }
+
+    return `${param.writtenName}${pair.text.slice(pair.rawName.length)}`
+  }
+
   return {
     rowIndex,
     isAlias,
@@ -841,6 +853,7 @@ const compileTemplate = (
     fixedQuery: fixedParams.map((param) => [param.name, param.value]),
     valueNames: ownParams.filter((param) => param.value.includes('{')).map((param) => param.name),
     flagTexts: ownParams.filter((param) => param.isFlag).map((param) => `${param.writtenName}=`),
+    getWrittenText,
     asGivenRegex,
     optionalWwwRegex,
     readParams,
@@ -1207,12 +1220,13 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       return
     }
 
-    const mainTexts = [...mainPairs.map((pair) => pair.text), ...main.flagTexts]
+    // A query of 50,000 pairs under one own name is looked up 50,000 times.
+    const mainTexts = new Set([...mainPairs.map((pair) => pair.text), ...main.flagTexts])
     const hasOtherValue = pairs.some((pair) => {
       return (
         isAnyOf(pair.name, main.ownNames) &&
         !isAnyOf(pair.name, template.ownNames) &&
-        !mainTexts.includes(pair.text)
+        !mainTexts.has(main.getWrittenText(pair))
       )
     })
 

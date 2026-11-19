@@ -427,6 +427,43 @@ const movedFormat = defineUrls([
   },
 ])
 
+const formAlias = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?item:id={id}',
+    aliases: ['https://old.example.com/item/{id}'],
+    queryEncoding: 'form',
+  },
+])
+
+const percentName = defineUrls([
+  {
+    key: 'entry',
+    main: 'https://example.com/entries?rate%25={id}',
+    aliases: ['https://old.example.com/entry/{id}'],
+  },
+])
+
+const renamed = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?id={id}',
+    aliases: ['https://example.com/legacy?i={id}'],
+  },
+])
+
+const movedVersion = defineUrls([
+  {
+    key: 'posts',
+    main: 'https://example.com/feed?v=2',
+    aliases: ['https://old.example.com/feed'],
+  },
+])
+
+const passedTwice = defineUrls([
+  { key: 'page', main: 'https://example.com/page?{query}&x={query}' },
+])
+
 describe('defineUrls', () => {
   describe('rows', () => {
     it('should return the rows it was given', () => {
@@ -926,6 +963,13 @@ describe('defineUrls', () => {
       const expected = 'https://example.com/page?x='
 
       expect(formFlag.build('page', value)).toBe(expected)
+    })
+
+    it('should write no pair for an empty value under the default encoding', () => {
+      const value = { query: '' }
+      const expected = 'https://example.com/page'
+
+      expect(passedTwice.build('page', value)).toBe(expected)
     })
 
     it('should drop a passed pair without a name', () => {
@@ -2529,6 +2573,39 @@ describe('defineUrls', () => {
 
       expect(match?.isExact).toBe(false)
     })
+
+    it('should write an alias that gives the parameter of the main URL as the row spells it', () => {
+      const value = 'https://old.example.com/item/5?item:id=5'
+      const expected = 'https://example.com/items?item%3Aid=5'
+
+      expect(formAlias.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias that gives the parameter of the main URL as the row builds it', () => {
+      const value = 'https://old.example.com/item/5?item%3Aid=5'
+      const expected = 'https://example.com/items?item%3Aid=5'
+
+      expect(formAlias.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias that gives a name with a percent sign as the row names it', () => {
+      const value = 'https://old.example.com/entry/5?rate%=5'
+      const expected = 'https://example.com/entries?rate%25=5'
+
+      expect(percentName.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should leave an alias that gives the parameter as the row spells it another value', () => {
+      const value = 'https://old.example.com/item/5?item:id=6'
+
+      expect(formAlias.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should leave an alias that gives the parameter in a third spelling', () => {
+      const value = 'https://old.example.com/item/5?item%3aid=5'
+
+      expect(formAlias.getMainUrl(value)).toBeUndefined()
+    })
   })
 
   describe('with a question mark inside a query', () => {
@@ -2573,6 +2650,21 @@ describe('defineUrls', () => {
       const expected = 'https://example.com/feed?a=1?&alt=rss'
 
       expect(movedFormat.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should leave an alias that gives the parameter of the main URL a value cut at a question mark', () => {
+      const value = 'https://example.com/legacy?i=q?r&id=q'
+
+      expect(renamed.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should read 200 kB of a parameter of the main URL on an alias within a second', () => {
+      const value = `https://old.example.com/feed?${'a=1&'.repeat(25000)}${'v=2&'.repeat(25000)}`
+      const startedAt = performance.now()
+
+      movedVersion.getMainUrl(value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
     })
 
     it('should keep a bare question mark of a URL it drops the trailing slash of', () => {
