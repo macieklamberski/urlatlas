@@ -1,6 +1,8 @@
 export { defaultPlatforms } from './defaults.js'
 export { alloforum } from './platforms/alloforum.js'
 export { bitchute } from './platforms/bitchute.js'
+export { blogger } from './platforms/blogger.js'
+export { blogspot } from './platforms/blogspot.js'
 export { bubblelife } from './platforms/bubblelife.js'
 export { chambermaster } from './platforms/chambermaster.js'
 export { civicplus } from './platforms/civicplus.js'
@@ -8,6 +10,7 @@ export { cratesIo } from './platforms/cratesIo.js'
 export { csdn } from './platforms/csdn.js'
 export { dailymotion } from './platforms/dailymotion.js'
 export { deviantart } from './platforms/deviantart.js'
+export { feedburner } from './platforms/feedburner.js'
 export { gcsWeb } from './platforms/gcsWeb.js'
 export { github } from './platforms/github.js'
 export { internetArchive } from './platforms/internetArchive.js'
@@ -44,5 +47,5 @@ export type {
   UrlTable,
   UrlTableOptions,
 } from './types.js'
-export { defineFeedUrls, getMainFeedUrl } from './utils/feeds.js'
+export { defineFeedUrls, getMainFeedUrl, getMainSiteUrl } from './utils/feeds.js'
 export { defineUrls } from './utils/tables.js'

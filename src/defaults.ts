@@ -1,5 +1,7 @@
 import { alloforum } from './platforms/alloforum.js'
 import { bitchute } from './platforms/bitchute.js'
+import { blogger } from './platforms/blogger.js'
+import { blogspot } from './platforms/blogspot.js'
 import { bubblelife } from './platforms/bubblelife.js'
 import { chambermaster } from './platforms/chambermaster.js'
 import { civicplus } from './platforms/civicplus.js'
@@ -7,6 +9,7 @@ import { cratesIo } from './platforms/cratesIo.js'
 import { csdn } from './platforms/csdn.js'
 import { dailymotion } from './platforms/dailymotion.js'
 import { deviantart } from './platforms/deviantart.js'
+import { feedburner } from './platforms/feedburner.js'
 import { gcsWeb } from './platforms/gcsWeb.js'
 import { github } from './platforms/github.js'
 import { internetArchive } from './platforms/internetArchive.js'
@@ -33,6 +36,8 @@ import type { Platform } from './types.js'
 export const defaultPlatforms: Array<Platform> = [
   alloforum,
   bitchute,
+  blogger,
+  blogspot,
   bubblelife,
   chambermaster,
   civicplus,
@@ -40,6 +45,7 @@ export const defaultPlatforms: Array<Platform> = [
   csdn,
   dailymotion,
   deviantart,
+  feedburner,
   gcsWeb,
   github,
   internetArchive,
