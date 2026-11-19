@@ -28,6 +28,14 @@ const mainUrlCases: Array<[string, string]> = [
     'https://www.blogger.com/feeds/123/posts/default?alt=json&max-results=5#top',
     'https://www.blogger.com/feeds/123/posts/default?max-results=5#top',
   ],
+  [
+    'https://www.blogger.com/feeds/123/posts/default?category=tech&v=2',
+    'https://www.blogger.com/feeds/123/posts/default?category=tech',
+  ],
+  [
+    'https://www.blogger.com/feeds/123/posts/default?path=/2020/01/post.html&v=2',
+    'https://www.blogger.com/feeds/123/posts/default?path=/2020/01/post.html',
+  ],
 ]
 
 describe('blogger', () => {
