@@ -16,6 +16,7 @@ import { internetArchive } from './platforms/internetArchive.js'
 import { ivoox } from './platforms/ivoox.js'
 import { jira } from './platforms/jira.js'
 import { laget } from './platforms/laget.js'
+import { medium } from './platforms/medium.js'
 import { misskey } from './platforms/misskey.js'
 import { neocities } from './platforms/neocities.js'
 import { netcrew } from './platforms/netcrew.js'
@@ -24,6 +25,7 @@ import { odysee } from './platforms/odysee.js'
 import { openstatus } from './platforms/openstatus.js'
 import { pinboard } from './platforms/pinboard.js'
 import { pinterest } from './platforms/pinterest.js'
+import { reddit } from './platforms/reddit.js'
 import { skycms } from './platforms/skycms.js'
 import { soundcloud } from './platforms/soundcloud.js'
 import { soundon } from './platforms/soundon.js'
@@ -52,6 +54,7 @@ export const defaultPlatforms: Array<Platform> = [
   ivoox,
   jira,
   laget,
+  medium,
   misskey,
   neocities,
   netcrew,
@@ -60,6 +63,7 @@ export const defaultPlatforms: Array<Platform> = [
   openstatus,
   pinboard,
   pinterest,
+  reddit,
   skycms,
   soundcloud,
   soundon,

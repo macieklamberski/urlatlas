@@ -1,0 +1,359 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { medium } from './medium.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://www.medium.com/feed/@dave', { key: 'medium:posts' }],
+  ['http://medium.com/feed/@carol', { key: 'medium:posts' }],
+  ['https://medium.com/@alice.example/feed', { key: 'medium:posts' }],
+  ['https://www.medium.com/@carol/feed', { key: 'medium:posts' }],
+  ['http://www.medium.com/@alice/feed/', { key: 'medium:posts' }],
+  ['https://medium.com/feed/@carol?source=rss', { key: 'medium:posts' }],
+  ['https://medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
+  ['https://www.medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
+  ['https://medium.com/feed/example-weekly/tagged/machine-learning', { key: 'medium:tagged' }],
+  ['https://example-press.medium.com/feed/tagged/poetry', { key: 'medium:tagged' }],
+  ['http://example-press.medium.com/feed/tagged/poetry', { key: 'medium:tagged' }],
+  ['https://medium.com/feed/example-weekly', { key: 'medium:publication' }],
+  ['https://www.medium.com/feed/example-weekly', { key: 'medium:publication' }],
+  ['https://example-press.medium.com/feed', { key: 'medium:publication' }],
+  ['http://example-press.medium.com/feed', { key: 'medium:publication' }],
+  ['https://example-press.medium.com/feed/', { key: 'medium:publication' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
+  ['http://medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
+  ['https://www.medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
+  ['http://www.medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
+  ['https://medium.com/@alice.example/feed', 'https://medium.com/feed/@alice.example'],
+  ['https://medium.com/@Carol/feed', 'https://medium.com/feed/@Carol'],
+  ['https://medium.com/@carol/feed?source=rss', 'https://medium.com/feed/@carol?source=rss'],
+  ['https://medium.com/@carol/feed#top', 'https://medium.com/feed/@carol#top'],
+  ['http://medium.com/feed/@carol', 'https://medium.com/feed/@carol'],
+  ['https://www.medium.com/feed/@carol', 'https://medium.com/feed/@carol'],
+  ['http://www.medium.com/feed/@carol?source=rss', 'https://medium.com/feed/@carol?source=rss'],
+  ['http://medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
+  ['https://www.medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
+  [
+    'http://medium.com/feed/example-weekly/tagged/machine-learning',
+    'https://medium.com/feed/example-weekly/tagged/machine-learning',
+  ],
+  [
+    'https://www.medium.com/feed/example-weekly/tagged/machine-learning',
+    'https://medium.com/feed/example-weekly/tagged/machine-learning',
+  ],
+  ['http://medium.com/feed/example-weekly', 'https://medium.com/feed/example-weekly'],
+  ['https://www.medium.com/feed/example-weekly', 'https://medium.com/feed/example-weekly'],
+  [
+    'https://www.medium.com/feed/example-weekly?source=rss',
+    'https://medium.com/feed/example-weekly?source=rss',
+  ],
+]
+
+const mainUrls: Array<string> = [
+  'https://medium.com/feed/@carol',
+  'https://medium.com/feed/@carol?source=rss',
+  'https://medium.com/feed/tag/fake-news',
+  'https://medium.com/feed/tag/fake-news?source=rss',
+  'https://medium.com/feed/example-weekly/tagged/machine-learning',
+  'https://medium.com/feed/example-weekly/tagged/machine-learning?source=rss',
+  'https://medium.com/feed/example-weekly',
+  'https://medium.com/feed/example-weekly?source=rss',
+]
+
+const tenantFeedUrls: Array<string> = [
+  'https://example-press.medium.com/feed',
+  'http://example-press.medium.com/feed',
+  'https://example-press.medium.com/feed?source=rss',
+  'https://example-press.medium.com/feed/tagged/poetry',
+  'http://example-press.medium.com/feed/tagged/poetry',
+  'https://example-press.medium.com/feed/tagged/poetry?source=rss',
+]
+
+const trailingSlashUrls: Array<string> = [
+  'https://medium.com/feed/@carol/',
+  'https://medium.com/@carol/feed/',
+  'http://www.medium.com/@carol/feed/',
+  'https://medium.com/feed/tag/fake-news/',
+  'https://medium.com/feed/example-weekly/tagged/machine-learning/',
+  'https://medium.com/feed/example-weekly/',
+  'https://example-press.medium.com/feed/',
+  'https://example-press.medium.com/feed/tagged/poetry/',
+]
+
+const pageUrls: Array<string> = [
+  'https://medium.com/@carol',
+  'http://www.medium.com/@carol',
+  'https://medium.com/@carol/some-article',
+  'https://medium.com/tag/fake-news',
+  'https://medium.com/example-weekly',
+  'https://medium.com/example-weekly/tagged/machine-learning',
+  'http://example-press.medium.com/some-article',
+  'https://example-press.medium.com/tagged/poetry',
+]
+
+describe('medium', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(medium.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the posts hint and not the publication hint for a feed under an @ name', () => {
+      const value = 'https://medium.com/feed/@carol'
+      const expected: FeedHint = { key: 'medium:posts' }
+
+      expect(medium.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the publication hint for a publication named like a route word', () => {
+      const value = 'https://medium.com/feed/tag'
+      const expected: FeedHint = { key: 'medium:publication' }
+
+      expect(medium.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://medium.com/@carol'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://medium.com/tag/fake-news'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a publication page', () => {
+      const value = 'https://medium.com/example-weekly'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a subdomain page', () => {
+      const value = 'https://example-press.medium.com/some-article'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a subdomain tagged page', () => {
+      const value = 'https://example-press.medium.com/tagged/poetry'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the bare feed path on medium.com', () => {
+      const value = 'https://medium.com/feed'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path under a user feed', () => {
+      const value = 'https://medium.com/feed/@carol/latest'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed on a subdomain', () => {
+      const value = 'https://example-press.medium.com/feed/@carol'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://a.b.medium.com/feed'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another host', () => {
+      const value = 'https://example.com/feed'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed path on another host', () => {
+      const value = 'https://example.com/feed/@carol'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a string that is no URL', () => {
+      const value = 'not-a-url'
+
+      expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a user', () => {
+      const value = { username: 'carol' }
+      const expected = 'https://medium.com/feed/@carol'
+
+      expect(medium.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = { tag: 'fake-news' }
+      const expected = 'https://medium.com/feed/tag/fake-news'
+
+      expect(medium.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should build the feed of a tag in a publication', () => {
+      const value = {
+        publication: 'example-weekly',
+        tag: 'machine-learning',
+      }
+      const expected = 'https://medium.com/feed/example-weekly/tagged/machine-learning'
+
+      expect(medium.feeds.getFeedUrl('tagged', value)).toBe(expected)
+    })
+
+    it('should build the feed of a publication', () => {
+      const value = { publication: 'example-weekly' }
+      const expected = 'https://medium.com/feed/example-weekly'
+
+      expect(medium.feeds.getFeedUrl('publication', value)).toBe(expected)
+    })
+
+    it('should return undefined for a user feed without a username', () => {
+      const value = {}
+
+      expect(medium.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tagged feed without a publication or a host', () => {
+      const value = { tag: 'machine-learning' }
+
+      expect(medium.feeds.getFeedUrl('tagged', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a publication feed without a publication or a host', () => {
+      const value = {}
+
+      expect(medium.feeds.getFeedUrl('publication', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a user with its hint', () => {
+      const value = { username: 'carol' }
+      const expected: FeedEntry = {
+        uri: 'https://medium.com/feed/@carol',
+        hint: { key: 'medium:posts' },
+      }
+
+      expect(medium.feeds.getFeedEntry('posts', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return both spellings of a user feed, the main URL first', () => {
+      const value = { username: 'carol' }
+      const expected: FeedEntry = {
+        uri: ['https://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+        hint: { key: 'medium:posts' },
+      }
+
+      expect(medium.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+    })
+
+    it('should return the one spelling of a tag feed', () => {
+      const value = { tag: 'fake-news' }
+      const expected: FeedEntry = {
+        uri: 'https://medium.com/feed/tag/fake-news',
+        hint: { key: 'medium:tag' },
+      }
+
+      expect(medium.feeds.getFeedSpellings('tag', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the publication feed on the subdomain of a page', () => {
+      const value = 'https://example-press.medium.com/some-article'
+      const expected = 'https://example-press.medium.com/feed'
+      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('publication')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the publication feed under the scheme of an http page', () => {
+      const value = 'http://example-press.medium.com/some-article'
+      const expected = 'http://example-press.medium.com/feed'
+      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('publication')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the tagged feed on the subdomain of a page', () => {
+      const value = 'https://example-press.medium.com/tagged/poetry'
+      const expected = 'https://example-press.medium.com/feed/tagged/poetry'
+      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('tagged', { tag: 'poetry' })
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return the publication feed of a subdomain page with its hint', () => {
+      const value = 'https://example-press.medium.com/some-article'
+      const expected: FeedEntry = {
+        uri: 'https://example-press.medium.com/feed',
+        hint: { key: 'medium:publication' },
+      }
+      const feedEntry = medium.feeds.forUrl(value)?.getFeedEntry('publication')
+
+      expect(feedEntry).toEqual(expected)
+    })
+
+    it('should build the feed of a user on medium.com from a subdomain page', () => {
+      const value = 'https://example-press.medium.com/some-article'
+      const expected = 'https://medium.com/feed/@carol'
+      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('posts', { username: 'carol' })
+
+      expect(feedUrl).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [medium])).toBe(expected)
+    })
+
+    it.each(mainUrls)('should return undefined for %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
+    it.each(tenantFeedUrls)('should return undefined for the subdomain feed %s', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
+    it.each(trailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
+    it.each(pageUrls)('should return undefined for the page %s', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another host', () => {
+      const value = 'https://example.com/@carol/feed'
+
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
+    it('should return undefined for an alias with credentials', () => {
+      const value = 'https://alice:secret@medium.com/@carol/feed'
+
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
+    it('should return undefined for a main URL in another letter case', () => {
+      const value = 'https://medium.com/Feed/@carol'
+
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+  })
+})
