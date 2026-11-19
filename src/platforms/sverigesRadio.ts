@@ -1,0 +1,26 @@
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+
+const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
+
+// A podcast feed on /api/rss/pod/{id}, with or without /itunes, mostly answers a 301 to the program
+// feed on public-api.sr.se, and a few serve a podcast of their own. resolve builds neither.
+const feeds = defineFeedUrls('sveriges-radio', [
+  { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
+  // A format id filters the program's articles to one format, and no page links it.
+  {
+    key: 'program-format',
+    main: 'https://api.sr.se/api/rss/program/{programId}?format={format}',
+  },
+  { key: 'program', main: 'https://public-api.sr.se/rss/{slug}' },
+  { key: 'program', main: 'https://api.sr.se/api/rss/pod/{podId}' },
+  { key: 'program', main: 'https://api.sr.se/api/rss/pod/itunes/{podId}' },
+  // A group of programs, and a region's traffic reports, which no page the handler reads names.
+  { key: 'group', main: 'https://api.sr.se/api/rss/group/{groupId}' },
+  { key: 'traffic', main: 'https://api.sr.se/api/rss/traffic/{areaId}' },
+])
+
+export const sverigesRadio = {
+  hosts,
+  feeds,
+} satisfies Platform
