@@ -1,15 +1,94 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
 import { neocities } from './neocities.js'
 
 const claimedCases: Array<[string, FeedHint]> = [
-  ['https://neocities.org/site/lazer-bunny.rss', { key: 'neocities:updates' }],
+  ['https://neocities.org/site/alice.rss', { key: 'neocities:updates' }],
+  ['http://neocities.org/site/alice.rss', { key: 'neocities:updates' }],
+  ['https://www.neocities.org/site/alice.rss', { key: 'neocities:updates' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
+  ['https://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
+  ['http://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
 ]
 
 describe('neocities', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
       expect(neocities.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://neocities.org/site/alice'
+
+      expect(neocities.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file outside the site path', () => {
+      const value = 'https://neocities.org/alice.rss'
+
+      expect(neocities.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a site file with another extension', () => {
+      const value = 'https://neocities.org/site/alice.atom'
+
+      expect(neocities.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file on a site subdomain', () => {
+      const value = 'https://alice.neocities.org/site/alice.rss'
+
+      expect(neocities.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/site/alice.rss'
+
+      expect(neocities.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [neocities])).toBe(expected)
+    })
+
+    it('should return undefined for a feed already on neocities.org over https', () => {
+      const value = 'https://neocities.org/site/alice.rss'
+
+      expect(getMainFeedUrl(value, [neocities])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file on a site subdomain', () => {
+      const value = 'http://alice.neocities.org/site/alice.rss'
+
+      expect(getMainFeedUrl(value, [neocities])).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the updates feed of a site', () => {
+      const value = neocities.feeds.getFeedUrl('updates', { username: 'example-site' })
+      const expected = 'https://neocities.org/site/example-site.rss'
+
+      expect(value).toBe(expected)
+    })
+
+    it('should encode a space in a site name', () => {
+      const value = neocities.feeds.getFeedUrl('updates', { username: 'example site' })
+      const expected = 'https://neocities.org/site/example%20site.rss'
+
+      expect(value).toBe(expected)
+    })
+
+    it('should return undefined for an updates feed without a site name', () => {
+      const value = neocities.feeds.getFeedUrl('updates')
+
+      expect(value).toBeUndefined()
     })
   })
 })

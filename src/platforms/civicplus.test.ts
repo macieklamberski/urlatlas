@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { civicplus } from './civicplus.js'
+
+type CivicplusKey = Parameters<typeof civicplus.feeds.getFeedUrl>[0]
+
+const builtCases: Array<[CivicplusKey, string]> = [
+  ['news-flash', 'https://example.com/RSSFeed.aspx?CID=All-newsflash.xml&ModID=1'],
+  ['blog', 'https://example.com/RSSFeed.aspx?CID=All-blog.xml&ModID=51'],
+  ['photo-gallery', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=53'],
+  ['calendar', 'https://example.com/RSSFeed.aspx?CID=All-calendar.xml&ModID=58'],
+  ['alert-center', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=63'],
+  ['real-estate', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=64'],
+  ['agenda-center', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=65'],
+  ['jobs', 'https://example.com/RSSFeed.aspx?CID=All-0&CommunityJobs=False&ModID=66'],
+  ['media-center', 'https://example.com/RSSFeed.aspx?CID=All-civicmedia.xml&ModID=92'],
+  ['pages', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'],
+]
+
+describe('civicplus', () => {
+  describe('getFeedUrl', () => {
+    it.each(builtCases)('should build the %s feed of a site', (key, expected) => {
+      const value = 'https://example.com/CivicAlerts.aspx'
+      const pageFeeds = civicplus.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl(key)).toBe(expected)
+    })
+
+    it('should keep the scheme and the host of the page', () => {
+      const value = 'http://www.example.org/Jobs.aspx'
+      const expected = 'http://www.example.org/RSSFeed.aspx?CID=All-0&CommunityJobs=False&ModID=66'
+      const pageFeeds = civicplus.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('jobs')).toBe(expected)
+    })
+
+    it('should leave out the query of the page', () => {
+      const value = 'https://example.com/QuickLinks.aspx?CID=5'
+      const expected = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
+      const pageFeeds = civicplus.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
+    })
+
+    it('should build the feed at the root for a page in a folder', () => {
+      const value = 'https://example.com/departments/parks/index.php'
+      const expected = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
+      const pageFeeds = civicplus.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a site', () => {
+      const value = 'pages'
+
+      expect(civicplus.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the news flash feed with its hint', () => {
+      const value = 'https://example.com/CivicAlerts.aspx'
+      const expected: FeedEntry = {
+        uri: 'https://example.com/RSSFeed.aspx?CID=All-newsflash.xml&ModID=1',
+        hint: { key: 'civicplus:news-flash' },
+      }
+      const pageFeeds = civicplus.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('news-flash')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedHint', () => {
+    it('should return undefined for a news flash feed, which no host names as CivicPlus', () => {
+      const value = 'https://example.com/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml'
+
+      expect(civicplus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a pages feed as the table builds it', () => {
+      const value = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
+
+      expect(civicplus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a module page', () => {
+      const value = 'https://example.com/CivicAlerts.aspx'
+
+      expect(civicplus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a feed on a site of its own domain', () => {
+      const value = 'https://example.com/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml'
+
+      expect(getMainFeedUrl(value, [civicplus])).toBeUndefined()
+    })
+  })
+})

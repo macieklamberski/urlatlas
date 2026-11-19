@@ -1,16 +1,142 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
 import { velog } from './velog.js'
 
 const claimedCases: Array<[string, FeedHint]> = [
-  ['https://v2.velog.io/rss/velopert', { key: 'velog:posts' }],
+  ['https://v2.velog.io/rss/alice_dev', { key: 'velog:posts' }],
+  ['https://v2.velog.io/rss/@alice_dev', { key: 'velog:posts' }],
+  ['https://v2.velog.io/rss/%EA%B9%80', { key: 'velog:posts' }],
+  ['https://v2.velog.io/rss/alice_dev/', { key: 'velog:posts' }],
+  ['http://v2.velog.io/rss/alice_dev', { key: 'velog:posts' }],
+  ['https://v2.velog.io/RSS/alice_dev', { key: 'velog:posts' }],
+  ['https://api.velog.io/rss/alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss', { key: 'velog:trending' }],
+  ['https://v2.velog.io/rss/', { key: 'velog:trending' }],
+  ['https://api.velog.io/rss', { key: 'velog:trending' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://api.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
+  ['https://api.velog.io/rss/@alice_dev', 'https://v2.velog.io/rss/@alice_dev'],
+  ['https://api.velog.io/rss', 'https://v2.velog.io/rss'],
+  ['http://v2.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
+  ['http://v2.velog.io/rss', 'https://v2.velog.io/rss'],
 ]
 
 describe('velog', () => {
   describe('getFeedHint', () => {
     it.each(claimedCases)('should return the hint of %s', (value, expected) => {
       expect(velog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://velog.io/@alice_dev'
+
+      expect(velog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the page host', () => {
+      const value = 'https://velog.io/rss/alice_dev'
+
+      expect(velog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a user feed', () => {
+      const value = 'https://v2.velog.io/rss/alice_dev/posts'
+
+      expect(velog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user path outside /rss', () => {
+      const value = 'https://v2.velog.io/atom/alice_dev'
+
+      expect(velog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss/alice_dev'
+
+      expect(velog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the trending feed', () => {
+      const expected = 'https://v2.velog.io/rss'
+
+      expect(velog.feeds.getFeedUrl('trending')).toBe(expected)
+    })
+
+    it('should build the posts feed of a user', () => {
+      const value = { username: 'alice_dev' }
+      const expected = 'https://v2.velog.io/rss/alice_dev'
+
+      expect(velog.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII username', () => {
+      const value = { username: '김' }
+      const expected = 'https://v2.velog.io/rss/%EA%B9%80'
+
+      expect(velog.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a username', () => {
+      const value = {}
+
+      expect(velog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the trending feed on v2.velog.io and on api.velog.io', () => {
+      const expected: FeedEntry = {
+        uri: ['https://v2.velog.io/rss', 'https://api.velog.io/rss'],
+        hint: { key: 'velog:trending' },
+      }
+
+      expect(velog.feeds.getFeedSpellings('trending')).toEqual(expected)
+    })
+
+    it('should return the posts feed on v2.velog.io and on api.velog.io', () => {
+      const value = { username: 'alice_dev' }
+      const expected: FeedEntry = {
+        uri: ['https://v2.velog.io/rss/alice_dev', 'https://api.velog.io/rss/alice_dev'],
+        hint: { key: 'velog:posts' },
+      }
+
+      expect(velog.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [velog])).toBe(expected)
+    })
+
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'https://v2.velog.io/rss/alice_dev'
+
+      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+    })
+
+    it('should return undefined for the trending feed already on its main URL', () => {
+      const value = 'https://v2.velog.io/rss'
+
+      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed with a trailing slash', () => {
+      const value = 'https://api.velog.io/rss/alice_dev/'
+
+      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the page host', () => {
+      const value = 'https://velog.io/rss/alice_dev'
+
+      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
     })
   })
 })
