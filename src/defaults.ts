@@ -7,9 +7,11 @@ import { arena } from './platforms/arena.js'
 import { art19 } from './platforms/art19.js'
 import { artstation } from './platforms/artstation.js'
 import { atwiki } from './platforms/atwiki.js'
+import { atypon } from './platforms/atypon.js'
 import { audioboom } from './platforms/audioboom.js'
 import { ausha } from './platforms/ausha.js'
 import { b2evolution } from './platforms/b2evolution.js'
+import { bangumi } from './platforms/bangumi.js'
 import { bearblog } from './platforms/bearblog.js'
 import { behance } from './platforms/behance.js'
 import { bigCartel } from './platforms/bigCartel.js'
@@ -44,6 +46,7 @@ import { cppblog } from './platforms/cppblog.js'
 import { cratesIo } from './platforms/cratesIo.js'
 import { csdn } from './platforms/csdn.js'
 import { dailymotion } from './platforms/dailymotion.js'
+import { dasauge } from './platforms/dasauge.js'
 import { deviantart } from './platforms/deviantart.js'
 import { devto } from './platforms/devto.js'
 import { diaspora } from './platforms/diaspora.js'
@@ -56,12 +59,16 @@ import { dspace } from './platforms/dspace.js'
 import { duckWebcomics } from './platforms/duckWebcomics.js'
 import { edlio } from './platforms/edlio.js'
 import { eklablog } from './platforms/eklablog.js'
+import { estranky } from './platforms/estranky.js'
 import { exblog } from './platforms/exblog.js'
+import { fc2 } from './platforms/fc2.js'
 import { feedburner } from './platforms/feedburner.js'
 import { fireside } from './platforms/fireside.js'
 import { firstory } from './platforms/firstory.js'
+import { flickr } from './platforms/flickr.js'
 import { flipboard } from './platforms/flipboard.js'
 import { fluxbb } from './platforms/fluxbb.js'
+import { forumotion } from './platforms/forumotion.js'
 import { friendica } from './platforms/friendica.js'
 import { funkwhale } from './platforms/funkwhale.js'
 import { gancio } from './platforms/gancio.js'
@@ -73,7 +80,10 @@ import { githubGist } from './platforms/githubGist.js'
 import { gitlab } from './platforms/gitlab.js'
 import { gnuboard } from './platforms/gnuboard.js'
 import { goodreads } from './platforms/goodreads.js'
+import { goope } from './platforms/goope.js'
 import { grav } from './platforms/grav.js'
+import { greasyFork } from './platforms/greasyFork.js'
+import { habr } from './platforms/habr.js'
 import { hackernews } from './platforms/hackernews.js'
 import { haleyJobs } from './platforms/haleyJobs.js'
 import { hashnode } from './platforms/hashnode.js'
@@ -85,8 +95,10 @@ import { hautetfort } from './platforms/hautetfort.js'
 import { hearthis } from './platforms/hearthis.js'
 import { heyWorld } from './platforms/heyWorld.js'
 import { homeland } from './platforms/homeland.js'
+import { hubspot } from './platforms/hubspot.js'
 import { hubzilla } from './platforms/hubzilla.js'
 import { huffduffer } from './platforms/huffduffer.js'
+import { instatus } from './platforms/instatus.js'
 import { internetArchive } from './platforms/internetArchive.js'
 import { isProgrammer } from './platforms/isProgrammer.js'
 import { itchio } from './platforms/itchio.js'
@@ -98,17 +110,22 @@ import { jira } from './platforms/jira.js'
 import { joomla } from './platforms/joomla.js'
 import { jugem } from './platforms/jugem.js'
 import { kickstarter } from './platforms/kickstarter.js'
+import { kktix } from './platforms/kktix.js'
+import { koha } from './platforms/koha.js'
 import { laget } from './platforms/laget.js'
+import { launchpad } from './platforms/launchpad.js'
 import { learnku } from './platforms/learnku.js'
 import { legistar } from './platforms/legistar.js'
 import { lemmy } from './platforms/lemmy.js'
 import { letterboxd } from './platforms/letterboxd.js'
 import { librivox } from './platforms/librivox.js'
 import { libsyn } from './platforms/libsyn.js'
+import { lichess } from './platforms/lichess.js'
 import { listed } from './platforms/listed.js'
 import { livedoorBlog } from './platforms/livedoorBlog.js'
 import { lobsters } from './platforms/lobsters.js'
 import { mailArchive } from './platforms/mailArchive.js'
+import { mailchimp } from './platforms/mailchimp.js'
 import { mastodon } from './platforms/mastodon.js'
 import { mataroa } from './platforms/mataroa.js'
 import { mediawiki } from './platforms/mediawiki.js'
@@ -132,6 +149,7 @@ import { note } from './platforms/note.js'
 import { noticeable } from './platforms/noticeable.js'
 import { observable } from './platforms/observable.js'
 import { ocnk } from './platforms/ocnk.js'
+import { odoo } from './platforms/odoo.js'
 import { odysee } from './platforms/odysee.js'
 import { ojs } from './platforms/ojs.js'
 import { omeka } from './platforms/omeka.js'
@@ -139,6 +157,7 @@ import { omnystudio } from './platforms/omnystudio.js'
 import { opencartJournal } from './platforms/opencartJournal.js'
 import { openedition } from './platforms/openedition.js'
 import { openstatus } from './platforms/openstatus.js'
+import { overblog } from './platforms/overblog.js'
 import { packagist } from './platforms/packagist.js'
 import { pagecord } from './platforms/pagecord.js'
 import { paragraph } from './platforms/paragraph.js'
@@ -168,6 +187,7 @@ import { proboards } from './platforms/proboards.js'
 import { producthunt } from './platforms/producthunt.js'
 import { promodj } from './platforms/promodj.js'
 import { prose } from './platforms/prose.js'
+import { publicInbox } from './platforms/publicInbox.js'
 import { publii } from './platforms/publii.js'
 import { pukiwiki } from './platforms/pukiwiki.js'
 import { purot } from './platforms/purot.js'
@@ -176,15 +196,18 @@ import { qiita } from './platforms/qiita.js'
 import { rakutenBlog } from './platforms/rakutenBlog.js'
 import { redcircle } from './platforms/redcircle.js'
 import { reddit } from './platforms/reddit.js'
+import { redmine } from './platforms/redmine.js'
 import { reformal } from './platforms/reformal.js'
 import { royalroad } from './platforms/royalroad.js'
 import { rssCom } from './platforms/rssCom.js'
 import { rubygems } from './platforms/rubygems.js'
 import { sakuraBlog } from './platforms/sakuraBlog.js'
 import { sapoBlogs } from './platforms/sapoBlogs.js'
+import { seesaa } from './platforms/seesaa.js'
 import { sermonNet } from './platforms/sermonNet.js'
 import { shaarli } from './platforms/shaarli.js'
 import { shinobi } from './platforms/shinobi.js'
+import { shopify } from './platforms/shopify.js'
 import { shopserve } from './platforms/shopserve.js'
 import { skycms } from './platforms/skycms.js'
 import { smeBlog } from './platforms/smeBlog.js'
@@ -195,9 +218,11 @@ import { soundon } from './platforms/soundon.js'
 import { sourceforge } from './platforms/sourceforge.js'
 import { spip } from './platforms/spip.js'
 import { sportadmin } from './platforms/sportadmin.js'
+import { sportsregions } from './platforms/sportsregions.js'
 import { spotifyForCreators } from './platforms/spotifyForCreators.js'
 import { spreaker } from './platforms/spreaker.js'
 import { squarespace } from './platforms/squarespace.js'
+import { stackExchange } from './platforms/stackExchange.js'
 import { statuspage } from './platforms/statuspage.js'
 import { steam } from './platforms/steam.js'
 import { substack } from './platforms/substack.js'
@@ -216,20 +241,27 @@ import { transistor } from './platforms/transistor.js'
 import { travellerspoint } from './platforms/travellerspoint.js'
 import { tumblr } from './platforms/tumblr.js'
 import { twoday } from './platforms/twoday.js'
+import { typecho } from './platforms/typecho.js'
+import { ucoz } from './platforms/ucoz.js'
 import { v2ex } from './platforms/v2ex.js'
 import { velog } from './platforms/velog.js'
 import { viabloga } from './platforms/viabloga.js'
 import { vimeo } from './platforms/vimeo.js'
 import { weblogLol } from './platforms/weblogLol.js'
+import { webnode } from './platforms/webnode.js'
+import { webtoons } from './platforms/webtoons.js'
 import { weebly } from './platforms/weebly.js'
 import { wikidot } from './platforms/wikidot.js'
 import { wildApricot } from './platforms/wildApricot.js'
+import { wix } from './platforms/wix.js'
+import { wordpress } from './platforms/wordpress.js'
 import { writeas } from './platforms/writeas.js'
 import { writefreely } from './platforms/writefreely.js'
 import { xenforo } from './platforms/xenforo.js'
 import { ximalaya } from './platforms/ximalaya.js'
 import { yeswiki } from './platforms/yeswiki.js'
 import { ymCareers } from './platforms/ymCareers.js'
+import { youtube } from './platforms/youtube.js'
 import { zenfolio } from './platforms/zenfolio.js'
 import { zenn } from './platforms/zenn.js'
 import type { Platform } from './types.js'
@@ -244,9 +276,11 @@ export const defaultPlatforms: Array<Platform> = [
   art19,
   artstation,
   atwiki,
+  atypon,
   audioboom,
   ausha,
   b2evolution,
+  bangumi,
   bearblog,
   behance,
   bigCartel,
@@ -281,6 +315,7 @@ export const defaultPlatforms: Array<Platform> = [
   cratesIo,
   csdn,
   dailymotion,
+  dasauge,
   deviantart,
   devto,
   diaspora,
@@ -293,12 +328,16 @@ export const defaultPlatforms: Array<Platform> = [
   duckWebcomics,
   edlio,
   eklablog,
+  estranky,
   exblog,
+  fc2,
   feedburner,
   fireside,
   firstory,
+  flickr,
   flipboard,
   fluxbb,
+  forumotion,
   friendica,
   funkwhale,
   gancio,
@@ -310,7 +349,10 @@ export const defaultPlatforms: Array<Platform> = [
   gitlab,
   gnuboard,
   goodreads,
+  goope,
   grav,
+  greasyFork,
+  habr,
   hackernews,
   haleyJobs,
   hashnode,
@@ -322,8 +364,10 @@ export const defaultPlatforms: Array<Platform> = [
   hearthis,
   heyWorld,
   homeland,
+  hubspot,
   hubzilla,
   huffduffer,
+  instatus,
   internetArchive,
   isProgrammer,
   itchio,
@@ -335,17 +379,22 @@ export const defaultPlatforms: Array<Platform> = [
   joomla,
   jugem,
   kickstarter,
+  kktix,
+  koha,
   laget,
+  launchpad,
   learnku,
   legistar,
   lemmy,
   letterboxd,
   librivox,
   libsyn,
+  lichess,
   listed,
   livedoorBlog,
   lobsters,
   mailArchive,
+  mailchimp,
   mastodon,
   mataroa,
   mediawiki,
@@ -369,6 +418,7 @@ export const defaultPlatforms: Array<Platform> = [
   noticeable,
   observable,
   ocnk,
+  odoo,
   odysee,
   ojs,
   omeka,
@@ -376,6 +426,7 @@ export const defaultPlatforms: Array<Platform> = [
   opencartJournal,
   openedition,
   openstatus,
+  overblog,
   packagist,
   pagecord,
   paragraph,
@@ -405,6 +456,7 @@ export const defaultPlatforms: Array<Platform> = [
   producthunt,
   promodj,
   prose,
+  publicInbox,
   publii,
   pukiwiki,
   purot,
@@ -413,15 +465,18 @@ export const defaultPlatforms: Array<Platform> = [
   rakutenBlog,
   redcircle,
   reddit,
+  redmine,
   reformal,
   royalroad,
   rssCom,
   rubygems,
   sakuraBlog,
   sapoBlogs,
+  seesaa,
   sermonNet,
   shaarli,
   shinobi,
+  shopify,
   shopserve,
   skycms,
   smeBlog,
@@ -432,9 +487,11 @@ export const defaultPlatforms: Array<Platform> = [
   sourceforge,
   spip,
   sportadmin,
+  sportsregions,
   spotifyForCreators,
   spreaker,
   squarespace,
+  stackExchange,
   statuspage,
   steam,
   substack,
@@ -453,20 +510,27 @@ export const defaultPlatforms: Array<Platform> = [
   travellerspoint,
   tumblr,
   twoday,
+  typecho,
+  ucoz,
   v2ex,
   velog,
   viabloga,
   vimeo,
   weblogLol,
+  webnode,
+  webtoons,
   weebly,
   wikidot,
   wildApricot,
+  wix,
+  wordpress,
   writeas,
   writefreely,
   xenforo,
   ximalaya,
   yeswiki,
   ymCareers,
+  youtube,
   zenfolio,
   zenn,
 ]

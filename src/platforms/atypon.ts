@@ -1,0 +1,77 @@
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+
+const hosts = {
+  exact: [
+    'ascelibrary.org',
+    'dl.acm.org',
+    'epubs.siam.org',
+    'journals.sagepub.com',
+    'onlinelibrary.wiley.com',
+    'pubsonline.informs.org',
+    'www.healthaffairs.org',
+    'www.journals.uchicago.edu',
+    'www.liebertpub.com', // Redirects every journal path to journals.sagepub.com
+    'www.nejm.org',
+    'www.science.org',
+    'www.tandfonline.com',
+  ],
+}
+
+// The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
+// and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
+// RSS and every other feed as RSS 1.0, so its journal row comes before the row of every host.
+const feeds = defineFeedUrls(
+  'atypon',
+  [
+    {
+      key: 'journal',
+      main: 'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
+      format: 'rss',
+      aliases: [
+        'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
+        'https://onlinelibrary.wiley.com/feed/{code}/most-recent',
+      ],
+    },
+    {
+      key: 'journal',
+      main: '{scheme}://{host}/action/showFeed?type=etoc&feed=rss&jc={code}',
+      format: 'rdf',
+      aliases: [
+        '{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}',
+        'https://www.tandfonline.com/feed/rss/{code}',
+      ],
+    },
+    {
+      key: 'most-cited',
+      main: 'https://onlinelibrary.wiley.com/feed/{code}/most-cited',
+      format: 'rss',
+      aliases: [
+        'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode={code}',
+      ],
+    },
+    {
+      key: 'ahead-of-print',
+      main: '{scheme}://{host}/action/showFeed?type=axatoc&feed=rss&jc={code}',
+      format: 'rdf',
+      aliases: ['{scheme}://{host}/action/showFeed/feed?type=axatoc&jc={code}'],
+    },
+    // A saved search or a topic feed names its query in values no page URL gives.
+    {
+      key: 'search',
+      main: '{scheme}://{host}/action/showFeed?type=search&feed=rss&query={query}',
+      format: 'rdf',
+      aliases: ['{scheme}://{host}/action/showFeed/feed?type=search&query={query}'],
+    },
+    {
+      key: 'topic',
+      main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
+    },
+  ],
+  { hosts },
+)
+
+export const atypon = {
+  hosts,
+  feeds,
+} satisfies Platform
