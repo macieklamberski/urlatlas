@@ -151,9 +151,16 @@ const parserRemovedRegex = /[\t\n\r]/
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
 const captureGroupPrefix = 'p'
+const ownGroupRegex = /^p\d+$/
 const multiSegmentCapture = '[^/]+(?:/[^/]+)*'
 // What a template builds from values that fill it and a passed query it cannot write.
 const refusedQuery = Symbol('refusedQuery')
+
+// A pair is under a name as `URLSearchParams` reads it, or with an escape that is no UTF-8 as
+// written, which is how some servers read it.
+const isNamed = (pair: QueryPair, names: string | Array<string>): boolean => {
+  return isAnyOf(pair.name, names) || isAnyOf(pair.sortName, names)
+}
 
 const isMultiSegment = (placeholder: string): boolean => {
   return placeholder.endsWith('*')
@@ -333,7 +340,14 @@ const compileTemplate = (
       return `(?<${captureGroupPrefix}${captured.length - 1}>${source})`
     }
   }
-  const getCaptured = (group: string) => captured[Number(group.slice(captureGroupPrefix.length))]
+  // A host pattern can hold a named group of its own, which is no value of the template.
+  const getCaptured = (group: string): Captured | undefined => {
+    if (!ownGroupRegex.test(group)) {
+      return
+    }
+
+    return captured[Number(group.slice(captureGroupPrefix.length))]
+  }
   const encodeQueryText: MapText = (text) => encodeText(text, queryEncoding)
   const entries = search ? [...toSearchParams(parseQuery(search))] : []
   // A name with no value, such as `?rss`, is a flag, built with no value, and a placeholder
@@ -397,7 +411,7 @@ const compileTemplate = (
     }
 
     return pairs
-      .filter((pair) => pair.rawName && !isAnyOf(pair.name, ownNames))
+      .filter((pair) => pair.rawName && !isNamed(pair, ownNames))
       .map((pair) => toPair(pair.text.replace(nonAsciiRegex, encodeURIComponent)))
   }
   const hosts = options.hosts?.exact ?? []
@@ -442,9 +456,9 @@ const compileTemplate = (
   // A name the template holds twice keeps the first value read.
   const readGroups = (params: Record<string, string>, groups: Record<string, string> = {}) => {
     for (const [group, value] of Object.entries(groups)) {
-      const { name } = getCaptured(group)
+      const name = getCaptured(group)?.name
 
-      if (params[name] === undefined) {
+      if (name !== undefined && params[name] === undefined) {
         params[name] = value
       }
     }
@@ -563,12 +577,14 @@ const compileTemplate = (
   // A name the template holds twice reads one value, so two different ones read nothing.
   const readRawGroups = (rawParams: RawParams, groups: Record<string, string> = {}): boolean => {
     return Object.entries(groups).every(([group, value]) => {
-      const { name, part } = getCaptured(group)
+      const captured = getCaptured(group)
 
-      // A host pattern can hold an optional group of its own, which a host without it leaves unset.
-      if (value === undefined) {
+      // A host pattern can hold a group of its own, set or unset, which is no value to read.
+      if (!captured || value === undefined) {
         return true
       }
+
+      const { name, part } = captured
 
       if (rawParams[name] && rawParams[name].value !== value) {
         return false
@@ -597,7 +613,7 @@ const compileTemplate = (
     for (const [group, range] of Object.entries(match.indices?.groups ?? {})) {
       const captured = getCaptured(group)
 
-      if (!range || !lenient?.case?.includes(captured.name)) {
+      if (!range || !captured || !lenient?.case?.includes(captured.name)) {
         continue
       }
 
@@ -657,7 +673,7 @@ const compileTemplate = (
 
     for (const param of ownParams) {
       const [index, ...others] = [...pairs.keys()].filter((pairIndex) => {
-        return isAnyOf(pairs[pairIndex].name, param.name)
+        return isNamed(pairs[pairIndex], param.name)
       })
 
       // The row took the URL, so a pair under each own name is there.
@@ -1192,12 +1208,12 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const keptParams = row.keptParams ?? options.keptParams
     const pairs = rawRead.pairs.filter((pair) => pair.text)
     // A parameter no template names stays, and with a list only when the list names it.
-    const isKept = (pair: QueryPair): boolean => !keptParams || isAnyOf(pair.name, keptParams)
+    const isKept = (pair: QueryPair): boolean => !keptParams || isNamed(pair, keptParams)
 
     if (!template.isAlias) {
       const origin = url.port ? undefined : main.getHttpsOrigin(rawRead.params)
       const stayingPairs = sortPairs(
-        pairs.filter((pair) => isAnyOf(pair.name, main.ownNames) || isKept(pair)),
+        pairs.filter((pair) => isNamed(pair, main.ownNames) || isKept(pair)),
       )
       // A query that needs no change stays as written, an empty one, an empty pair and a bare `#`
       // included.
@@ -1210,7 +1226,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
 
     const ownNames = [...template.ownNames, ...main.ownNames]
-    const keptPairs = pairs.filter((pair) => !isAnyOf(pair.name, ownNames) && isKept(pair))
+    const keptPairs = pairs.filter((pair) => !isNamed(pair, ownNames) && isKept(pair))
     const rawUrl = main.getRawUrl(rawRead.params, keptPairs)
 
     if (!rawUrl) {
@@ -1234,8 +1250,8 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     const mainTexts = new Set([...mainPairs.map((pair) => pair.text), ...main.flagTexts])
     const hasOtherValue = pairs.some((pair) => {
       return (
-        isAnyOf(pair.name, main.ownNames) &&
-        !isAnyOf(pair.name, template.ownNames) &&
+        isNamed(pair, main.ownNames) &&
+        !isNamed(pair, template.ownNames) &&
         !mainTexts.has(main.getWrittenText(pair))
       )
     })

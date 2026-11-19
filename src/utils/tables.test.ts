@@ -436,6 +436,22 @@ const mirroredMarked = defineUrls([{ key: 'entry', main: 'https://{host}/feed/{i
   lenient: { case: ['id'] },
 })
 
+const mirroredQuery = defineUrls([{ key: 'entry', main: 'https://{host}/feed?id={id}' }], {
+  hosts: { exact: [/(?<mirror>www2\.)?example\.com/] },
+})
+
+const escapedPercentName = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?%25FF={id}',
+    aliases: ['https://old.example.com/item/{id}'],
+  },
+])
+
+const keptEscape = defineUrls([{ key: 'item', main: 'https://example.com/items/{id}' }], {
+  keptParams: ['%FF'],
+})
+
 const movedFormat = defineUrls([
   {
     key: 'posts',
@@ -735,6 +751,17 @@ describe('defineUrls', () => {
       const match = mirrored.read(value)
 
       expect(match?.isExact).toBe(true)
+    })
+
+    it('should read a query value on a host whose pattern sets a group of its own', () => {
+      const value = 'https://www2.example.com/feed?id=5'
+      const expected = {
+        host: 'www2.example.com',
+        id: '5',
+      }
+      const match = mirroredQuery.read(value)
+
+      expect(match?.params).toEqual(expected)
     })
 
     it('should mark a URL an alias takes', () => {
@@ -2740,6 +2767,19 @@ describe('defineUrls', () => {
       const value = 'https://old.example.com/item/5?id%FF=rss'
 
       expect(brokenSecondName.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should leave an alias with a pair some servers read as the name the row escapes', () => {
+      const value = 'https://old.example.com/item/5?%FF=9'
+
+      expect(escapedPercentName.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should keep a pair a kept list names with an escape that is no UTF-8', () => {
+      const value = 'http://example.com/items/5?%FF=1&page=2'
+      const expected = 'https://example.com/items/5?%FF=1'
+
+      expect(keptEscape.getMainUrl(value)).toBe(expected)
     })
 
     it('should write an alias that gives the parameter of the main URL as the row spells it', () => {
