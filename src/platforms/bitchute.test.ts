@@ -1,15 +1,124 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
 import { bitchute } from './bitchute.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
-  ['https://api.bitchute.com/feeds/rss/channel/bcsupport/', { key: 'bitchute:channel' }],
+const claimedUrls = [
+  'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  'https://api.bitchute.com/feeds/rss/channel/bob_channel/',
+  'https://www.bitchute.com/feeds/rss/channel/alicechannel/',
+  'https://bitchute.com/feeds/rss/channel/alicechannel/',
+  'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
+  'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://www.bitchute.com/feeds/rss/channel/alicechannel/',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'https://bitchute.com/feeds/rss/channel/alicechannel/',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'http://www.bitchute.com/feeds/rss/channel/alicechannel/',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+  [
+    'http://old.bitchute.com/feeds/rss/channel/alicechannel/',
+    'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
 ]
 
 describe('bitchute', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(claimedUrls)('should return the channel hint for %s', (value) => {
+      const expected: FeedHint = { key: 'bitchute:channel' }
+
       expect(bitchute.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://www.bitchute.com/channel/alicechannel/'
+
+      expect(bitchute.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path that names no channel', () => {
+      const value = 'https://api.bitchute.com/feeds/rss/channel/'
+
+      expect(bitchute.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed path on another host', () => {
+      const value = 'https://example.com/feeds/rss/channel/alicechannel/'
+
+      expect(bitchute.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the channel feed on the api host', () => {
+      const value = { channel: 'alicechannel' }
+      const expected = 'https://api.bitchute.com/feeds/rss/channel/alicechannel/'
+
+      expect(bitchute.feeds.getFeedUrl('channel', value)).toBe(expected)
+    })
+
+    it('should return undefined without a channel', () => {
+      const value = {}
+
+      expect(bitchute.feeds.getFeedUrl('channel', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the channel feed with its hint', () => {
+      const value = { channel: 'alicechannel' }
+      const expected: FeedEntry = {
+        uri: 'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+        hint: { key: 'bitchute:channel' },
+      }
+
+      expect(bitchute.feeds.getFeedEntry('channel', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the api feed and the www feed that redirects to it', () => {
+      const value = { channel: 'alicechannel' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
+          'https://www.bitchute.com/feeds/rss/channel/alicechannel/',
+        ],
+        hint: { key: 'bitchute:channel' },
+      }
+
+      expect(bitchute.feeds.getFeedSpellings('channel', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [bitchute])).toBe(expected)
+    })
+
+    it('should return undefined for a feed already on the api host', () => {
+      const value = 'https://api.bitchute.com/feeds/rss/channel/alicechannel/'
+
+      expect(getMainFeedUrl(value, [bitchute])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on old.bitchute.com, which links its own items', () => {
+      const value = 'https://old.bitchute.com/feeds/rss/channel/alicechannel/'
+
+      expect(getMainFeedUrl(value, [bitchute])).toBeUndefined()
     })
   })
 })
