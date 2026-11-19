@@ -66,6 +66,22 @@ const mainUrlCases: Array<[string, string]> = [
     'https://example.blogspot.com/feeds/posts/default?path=/2020/01/post.html&v=2',
     'https://example.blogspot.com/feeds/posts/default?path=/2020/01/post.html',
   ],
+  [
+    'https://example.blogspot.com/feeds/posts/full',
+    'https://example.blogspot.com/feeds/posts/default',
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/full?alt=rss',
+    'https://example.blogspot.com/feeds/posts/default?alt=rss',
+  ],
+  [
+    'https://example.blogspot.com/feeds/comments/full',
+    'https://example.blogspot.com/feeds/comments/default',
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default?alt=rss&m=1',
+    'https://example.blogspot.com/feeds/posts/default?alt=rss',
+  ],
 ]
 
 describe('blogspot', () => {
