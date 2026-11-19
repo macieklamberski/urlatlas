@@ -9,10 +9,12 @@ const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
 // Every host a row of the feeds table is on.
 const feedHostRegex = /(?:^|\.)blogger\.com$/
 
-// The parameters of Blogger's feed API that select or order entries. `redirect=false` stops a
-// blog with FeedBurner set up from redirecting its feed there. `v`, the old API version, and any
-// `alt` a row does not set name the same feed.
+// The parameters of Blogger's feed API that select or order entries. `category` gives the posts
+// under a label, as the `/-/{label}` path does, and `path` the one post at a permalink.
+// `redirect=false` stops a blog with FeedBurner set up from redirecting its feed there.
 export const feedParams = [
+  'category',
+  'path',
   'max-results',
   'start-index',
   'orderby',
