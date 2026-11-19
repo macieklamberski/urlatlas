@@ -1,0 +1,194 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { peertube } from './peertube.js'
+
+const feedValues: Array<string> = [
+  'https://example.org/feeds/videos.xml',
+  'https://example.org/feeds/videos.xml?videoChannelName=channel',
+  'https://example.org/feeds/videos.xml?accountName=alice',
+  'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
+]
+
+describe('peertube', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(peertube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://example.org/c/channel'
+
+      expect(peertube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a channel on the instance of a page', () => {
+      const value = 'https://example.org/c/channel/videos'
+      const params = { name: 'channel' }
+      const expected = 'https://example.org/feeds/videos.xml?videoChannelName=channel'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should encode an ampersand in a channel name', () => {
+      const value = 'https://example.com/c/news&accountName=alice'
+      const params = { name: 'news&accountName=alice' }
+      const expected =
+        'https://example.com/feeds/videos.xml?videoChannelName=news%26accountName=alice'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should encode a plus in a channel name', () => {
+      const value = 'https://example.com/c/a%2Bb'
+      const params = { name: 'a+b' }
+      const expected = 'https://example.com/feeds/videos.xml?videoChannelName=a%2Bb'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII letter in a channel name', () => {
+      const value = 'https://example.com/c/caf%C3%A9'
+      const params = { name: 'café' }
+      const expected = 'https://example.com/feeds/videos.xml?videoChannelName=caf%C3%A9'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should encode a space in a channel name', () => {
+      const value = 'https://example.org/c/channel'
+      const params = { name: 'my channel' }
+      const expected = 'https://example.org/feeds/videos.xml?videoChannelName=my%20channel'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should return undefined for the channel feed without a name', () => {
+      const value = 'https://example.org/c/channel'
+      const params = {}
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBeUndefined()
+    })
+
+    it('should build the podcast feed of a channel', () => {
+      const value = 'https://example.org/c/channel'
+      const params = {
+        name: 'channel',
+        channelId: '42',
+      }
+      const expected = 'https://example.org/feeds/podcast/videos.xml?videoChannelId=42'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel-podcast', params)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a channel id', () => {
+      const value = 'https://example.org/c/channel'
+      const params = { name: 'channel' }
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel-podcast', params)).toBeUndefined()
+    })
+
+    it('should build the feed of an account', () => {
+      const value = 'https://example.org/a/alice'
+      const params = { name: 'alice' }
+      const expected = 'https://example.org/feeds/videos.xml?accountName=alice'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
+    })
+
+    it('should encode an ampersand in an account name', () => {
+      const value = 'https://example.com/a/bob&x=1'
+      const params = { name: 'bob&x=1' }
+      const expected = 'https://example.com/feeds/videos.xml?accountName=bob%26x=1'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
+    })
+
+    it('should keep the at sign of an account on another instance', () => {
+      const value = 'https://example.org/a/alice@example.com'
+      const params = { name: 'alice@example.com' }
+      const expected = 'https://example.org/feeds/videos.xml?accountName=alice@example.com'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
+    })
+
+    it('should return undefined for the account feed without a name', () => {
+      const value = 'https://example.org/a/alice'
+      const params = {}
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('account', params)).toBeUndefined()
+    })
+
+    it('should build the instance feed on the instance of a page', () => {
+      const value = 'https://example.org/videos/trending'
+      const expected = 'https://example.org/feeds/videos.xml'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http instance', () => {
+      const value = 'http://example.com/a/alice'
+      const params = { name: 'alice' }
+      const expected = 'http://example.com/feeds/videos.xml?accountName=alice'
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
+    })
+
+    it('should build the instance feed under a root', () => {
+      const value = { root: 'https://example.org' }
+      const expected = 'https://example.org/feeds/videos.xml'
+
+      expect(peertube.feeds.getFeedUrl('instance', value)).toBe(expected)
+    })
+
+    it('should return undefined for the instance feed without a page', () => {
+      expect(peertube.feeds.getFeedUrl('instance')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the podcast feed of a channel with its hint', () => {
+      const value = 'https://example.org/c/channel'
+      const params = { channelId: '42' }
+      const expected: FeedEntry = {
+        uri: 'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
+        hint: { key: 'peertube:channel-podcast' },
+      }
+      const pageFeeds = peertube.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('channel-podcast', params)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(peertube.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a channel feed over http', () => {
+      const value = 'http://example.org/feeds/videos.xml?videoChannelName=channel'
+
+      expect(getMainFeedUrl(value, [peertube])).toBeUndefined()
+    })
+  })
+})

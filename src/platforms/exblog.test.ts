@@ -1,0 +1,190 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { exblog } from './exblog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.exblog.jp/index.xml', { key: 'exblog:posts', format: 'rss' }],
+  ['https://example.exblog.jp/atom.xml', { key: 'exblog:posts', format: 'atom' }],
+  ['http://example.exblog.jp/index.xml', { key: 'exblog:posts', format: 'rss' }],
+  ['http://example.exblog.jp/atom.xml', { key: 'exblog:posts', format: 'atom' }],
+  ['https://example.exblog.jp/i12/index.xml', { key: 'exblog:category', format: 'rss' }],
+  ['https://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
+  ['http://example.exblog.jp/i12/index.xml', { key: 'exblog:category', format: 'rss' }],
+  ['http://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
+]
+
+const leftAloneUrls = [
+  'https://example.exblog.jp/index.xml',
+  'http://example.exblog.jp/index.xml',
+  'https://example.exblog.jp/atom.xml',
+  'https://example.exblog.jp/i12/index.xml',
+  'http://example.exblog.jp/i12/atom.xml',
+  'https://example.exblog.jp/i12/',
+  'https://www.exblog.jp/index.xml',
+  'https://example.com/index.xml',
+]
+
+describe('exblog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(exblog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'https://example.exblog.jp/i12/'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://example.exblog.jp/30123456/'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home page', () => {
+      const value = 'https://example.exblog.jp/'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed without a category id', () => {
+      const value = 'https://example.exblog.jp/i/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed below a segment without the i prefix', () => {
+      const value = 'https://example.exblog.jp/12/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another file below a category', () => {
+      const value = 'https://example.exblog.jp/i12/rss.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the portal', () => {
+      const value = 'https://www.exblog.jp/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://exblog.jp/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.exblog.jp/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a blog', () => {
+      const value = 'https://www.example.exblog.jp/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of the blog a page is on', () => {
+      const value = 'https://example.exblog.jp/30123456/'
+      const params = {}
+      const expected = 'https://example.exblog.jp/index.xml'
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of the blog a page is on', () => {
+      const value = 'https://example.exblog.jp/30123456/'
+      const params = {}
+      const expected = 'https://example.exblog.jp/atom.xml'
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a category', () => {
+      const value = 'https://example.exblog.jp/i12/'
+      const params = { category: '12' }
+      const expected = 'https://example.exblog.jp/i12/index.xml'
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a category', () => {
+      const value = 'https://example.exblog.jp/i12/'
+      const params = { category: '12' }
+      const expected = 'https://example.exblog.jp/i12/atom.xml'
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page', () => {
+      const value = 'http://example.exblog.jp/'
+      const params = { category: '12' }
+      const expected = 'http://example.exblog.jp/i12/atom.xml'
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
+    })
+
+    it('should write the scheme given over the scheme of the page', () => {
+      const value = 'https://example.exblog.jp/'
+      const params = { scheme: 'http' }
+      const expected = 'http://example.exblog.jp/index.xml'
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the category feed without a category', () => {
+      const value = 'https://example.exblog.jp/'
+      const params = {}
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(exblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom feed of a category with its hint', () => {
+      const value = 'https://example.exblog.jp/i12/'
+      const params = { category: '12' }
+      const expected: FeedEntry = {
+        uri: 'https://example.exblog.jp/i12/atom.xml',
+        hint: { key: 'exblog:category', format: 'atom' },
+      }
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('category', params, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [exblog])).toBeUndefined()
+    })
+  })
+})

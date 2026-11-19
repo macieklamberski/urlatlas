@@ -1,0 +1,202 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { isProgrammer } from './isProgrammer.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['http://joe.is-programmer.com/posts/17753.rss', { key: 'is-programmer:post-comments' }],
+  ['http://heidi.is-programmer.com/posts/409.rss', { key: 'is-programmer:post-comments' }],
+  ['http://Joe.is-programmer.com/posts/17753.rss', { key: 'is-programmer:post-comments' }],
+  ['http://erin.is-programmer.com/feed', { key: 'is-programmer:posts' }],
+  ['http://carol.is-programmer.com/posts.rss', { key: 'is-programmer:posts' }],
+  ['http://grace.is-programmer.com/feed.rss', { key: 'is-programmer:posts' }],
+  ['http://frank.is-programmer.com/rss', { key: 'is-programmer:posts' }],
+  ['http://dave.is-programmer.com/?format=rss', { key: 'is-programmer:posts' }],
+  ['http://carol.is-programmer.com/comments.rss', { key: 'is-programmer:comments' }],
+  ['http://carol.is-programmer.com/messages.rss', { key: 'is-programmer:messages' }],
+  ['http://carol.is-programmer.com/site.rss', { key: 'is-programmer:site' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://carol.is-programmer.com/posts.rss', 'http://carol.is-programmer.com/feed'],
+  ['http://grace.is-programmer.com/feed.rss', 'http://grace.is-programmer.com/feed'],
+  ['http://frank.is-programmer.com/rss', 'http://frank.is-programmer.com/feed'],
+  ['http://dave.is-programmer.com/?format=rss', 'http://dave.is-programmer.com/feed'],
+]
+
+describe('isProgrammer', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(isProgrammer.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'http://joe.is-programmer.com/posts/17753.html'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home page', () => {
+      const value = 'http://joe.is-programmer.com/'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another format on the blog root', () => {
+      const value = 'http://joe.is-programmer.com/?format=atom'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path no row names', () => {
+      const value = 'http://joe.is-programmer.com/categories/1.rss'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex domain', () => {
+      const value = 'http://is-programmer.com/posts.rss'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a host below a blog subdomain', () => {
+      const value = 'http://blog.joe.is-programmer.com/posts.rss'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'http://joe.example.com/posts.rss'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of a blog from its scheme and host', () => {
+      const value = {
+        scheme: 'http',
+        host: 'joe.is-programmer.com',
+      }
+      const expected = 'http://joe.is-programmer.com/feed'
+
+      expect(isProgrammer.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a host', () => {
+      const value = { scheme: 'http' }
+
+      expect(isProgrammer.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the posts feed of the blog a page is on', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const expected = 'http://joe.is-programmer.com/feed'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the posts feed over a scheme passed for an https page', () => {
+      const value = 'https://joe.is-programmer.com/'
+      const params = { scheme: 'http' }
+      const expected = 'http://joe.is-programmer.com/feed'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should write a mixed-case host in lowercase', () => {
+      const value = 'http://Joe.is-programmer.com/'
+      const expected = 'http://joe.is-programmer.com/feed'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the comments feed of a post', () => {
+      const value = 'http://joe.is-programmer.com/posts/17753.html'
+      const params = { postId: '17753' }
+      const expected = 'http://joe.is-programmer.com/posts/17753.rss'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
+    })
+
+    it('should return undefined for the post comments feed without a post id', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const params = {}
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+    })
+
+    it('should build the comments feed of a blog', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const expected = 'http://joe.is-programmer.com/comments.rss'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
+    })
+
+    it('should build the messages feed of a blog', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const expected = 'http://joe.is-programmer.com/messages.rss'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('messages')).toBe(expected)
+    })
+
+    it('should build the site feed of a blog', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const expected = 'http://joe.is-programmer.com/site.rss'
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
+    })
+
+    it('should return the posts feed in every spelling the blog serves', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const expected: FeedEntry = {
+        uri: [
+          'http://joe.is-programmer.com/feed',
+          'http://joe.is-programmer.com/posts.rss',
+          'http://joe.is-programmer.com/feed.rss',
+          'http://joe.is-programmer.com/rss',
+          'http://joe.is-programmer.com/?format=rss',
+        ],
+        hint: { key: 'is-programmer:posts' },
+      }
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [isProgrammer])).toBe(expected)
+    })
+
+    it('should return undefined for a posts feed already at /feed', () => {
+      const value = 'http://erin.is-programmer.com/feed'
+
+      expect(getMainFeedUrl(value, [isProgrammer])).toBeUndefined()
+    })
+
+    it('should return undefined for a comments feed, which has one spelling', () => {
+      const value = 'http://carol.is-programmer.com/comments.rss'
+
+      expect(getMainFeedUrl(value, [isProgrammer])).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home page', () => {
+      const value = 'http://joe.is-programmer.com/'
+
+      expect(getMainFeedUrl(value, [isProgrammer])).toBeUndefined()
+    })
+  })
+})
