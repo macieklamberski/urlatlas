@@ -60,9 +60,8 @@ type CleanedUrl<Match extends AltMatch> = {
   match: Match
 }
 
-// A table reads a URL without its default `alt`, so the `alt` that stays picks the row. One that
-// stays with another value than `rss`, or on a row which sets none, as on `/atom.xml`, names a
-// feed no row knows, so that URL is neither claimed nor rewritten.
+// A table reads a URL without its default `alt`, so the `alt` that stays picks the row. One the
+// rows do not list, as `alt=rss2` or `alt=rss` on `/atom.xml`, is refused by the table itself.
 export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltTable<Match>>(
   table: Table,
 ): Table => {
@@ -88,10 +87,8 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
 
     const cleanedHref = isChanged ? cleanedUrl.href : parsedHref
     const match = table.read(cleanedHref)
-    const stayingAlts = otherPairs.filter(isAlt)
-    const isOtherFormat = stayingAlts.some((pair) => getPairValue(pair) !== 'rss')
 
-    if (!match || isOtherFormat || (stayingAlts.length > 0 && match.row.format !== 'rss')) {
+    if (!match) {
       return
     }
 
