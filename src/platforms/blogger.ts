@@ -6,6 +6,9 @@ import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
 
+// Every host a row of the feeds table is on.
+const feedHostRegex = /(?:^|\.)blogger\.com$/
+
 // The parameters of Blogger's feed API that select or order entries. `redirect=false` stops a
 // blog with FeedBurner set up from redirecting its feed there. `v`, the old API version, and any
 // `alt` a row does not set name the same feed.
@@ -73,12 +76,14 @@ type CleanedUrl<Match extends AltMatch> = {
 // rows do not list, as `alt=rss2` or `alt=rss` on `/atom.xml`, is refused by the table itself.
 export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltTable<Match>>(
   table: Table,
+  hostRegex: RegExp,
 ): Table => {
   const readCleaned = (url: string): CleanedUrl<Match> | undefined => {
     // The table parses the URL, so a name is read here as the parser leaves it, as `%61lt`.
     const cleanedUrl = parseUrl(url)
 
-    if (!cleanedUrl) {
+    // A URL on another host is none of the table's, so its query is never parsed.
+    if (!cleanedUrl || !hostRegex.test(cleanedUrl.hostname)) {
       return
     }
 
@@ -158,6 +163,6 @@ const sites = defineUrls([
 
 export const blogger = {
   hosts,
-  feeds: withDefaultAltDropped(feeds),
+  feeds: withDefaultAltDropped(feeds, feedHostRegex),
   sites,
 } satisfies Platform
