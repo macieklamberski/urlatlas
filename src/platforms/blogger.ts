@@ -1,6 +1,7 @@
 import { decodePercent, isAnyOf, parseUrl } from 'trousse'
 import type { FeedFormat, FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { cutHref, parseQuery, type QueryPair, writeHref } from '../utils/queries.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
@@ -24,22 +25,30 @@ export const feedParams = [
 // another `alt`, as `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=json`.
 const defaultAltValues = ['atom', 'json', '']
 
-const getPairName = (pair: string): string => {
-  return decodePercent(pair.split('=')[0])
+// A `+` is read as written here, so `alt+=atom` and `alt=+atom` stay for the table to refuse.
+const isDefaultAlt = ({ rawName, rawValue = '' }: QueryPair): boolean => {
+  return (
+    isAnyOf(decodePercent(rawName), 'alt') && isAnyOf(decodePercent(rawValue), defaultAltValues)
+  )
 }
 
-const getPairValue = (pair: string): string => {
-  const [, ...valueParts] = pair.split('=')
+// The URL without the pairs that give the default `alt`, and as it is where it gives none.
+const dropDefaultAlt = (url: URL): string => {
+  if (!url.search) {
+    return url.href
+  }
 
-  return decodePercent(valueParts.join('='))
-}
+  const parts = cutHref(url)
+  const pairs = parseQuery(parts.search)
+  const otherPairs = pairs.filter((pair) => !isDefaultAlt(pair))
 
-const isAlt = (pair: string): boolean => {
-  return isAnyOf(getPairName(pair), 'alt')
-}
+  if (otherPairs.length === pairs.length) {
+    return url.href
+  }
 
-const isDefaultAlt = (pair: string): boolean => {
-  return isAlt(pair) && isAnyOf(getPairValue(pair), defaultAltValues)
+  const keptPairs = otherPairs.filter((pair) => pair.text)
+
+  return writeHref(parts, keptPairs)
 }
 
 type AltMatch = {
@@ -73,26 +82,14 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
       return
     }
 
-    const parsedHref = cleanedUrl.href
-    const pairs = cleanedUrl.search.slice(1).split('&')
-    const otherPairs = pairs.filter((pair) => !isDefaultAlt(pair))
-    const isChanged = otherPairs.length !== pairs.length
-
-    if (isChanged) {
-      const keptPairs = otherPairs.filter((pair) => pair)
-
-      // The setter removes one leading `?`, which a pair can start with, so it is written here.
-      cleanedUrl.search = keptPairs.length > 0 ? `?${keptPairs.join('&')}` : ''
-    }
-
-    const cleanedHref = isChanged ? cleanedUrl.href : parsedHref
+    const cleanedHref = dropDefaultAlt(cleanedUrl)
     const match = table.read(cleanedHref)
 
     if (!match) {
       return
     }
 
-    return { url: cleanedHref, isChanged, match }
+    return { url: cleanedHref, isChanged: cleanedHref !== cleanedUrl.href, match }
   }
 
   return {
