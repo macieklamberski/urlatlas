@@ -6,6 +6,7 @@ import {
   getSubdomain,
   isAnyOf,
   isHttpUrl,
+  isNullish,
   isPresent,
   isSameText,
   isString,
@@ -415,6 +416,12 @@ const compileTemplate = (
   }
 
   const names = [...template.matchAll(placeholderRegex)].map(([, name]) => name)
+
+  // `?%7Bquery%7D` is read as the passed query `{query}`, which the template text never fills.
+  if (passedQueryNames.some((name) => !names.includes(name))) {
+    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
+  }
+
   // Two values in one host label, path segment or query value are split by a guess, and a
   // lowercase can move the split to another place. So are two `{name*}` values in one template.
   const hasTwoMultiSegment = names.filter(isMultiSegment).length > 1
@@ -775,7 +782,7 @@ const compileTemplate = (
     for (const name of names) {
       const value = getPlaceholderValue(params, name)
 
-      if (value === undefined || (!value && !passedQueryNames.includes(name))) {
+      if (isNullish(value) || (!value && !passedQueryNames.includes(name))) {
         return
       }
 
@@ -835,7 +842,8 @@ const compileTemplate = (
   }
 
   const getWrittenText: CompiledTemplate['getWrittenText'] = (pair) => {
-    const param = ownParams.find((own) => own.name === pair.rawName)
+    // `a+b` is read as the name `a b`, and may be the raw spelling of another parameter of the row.
+    const param = ownParams.find((own) => own.name === pair.rawName && own.name === pair.name)
 
     if (!param) {
       return pair.text

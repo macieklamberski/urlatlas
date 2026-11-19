@@ -444,6 +444,39 @@ const percentName = defineUrls([
   },
 ])
 
+const spaceAndPlusNames = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?a%2Bb={id}&a%20b={other}',
+    aliases: ['https://old.example.com/item/{id}/{other}'],
+  },
+])
+
+const letterAndEscapeNames = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?A={id}&%2541={other}',
+    aliases: ['https://old.example.com/item/{id}/{other}'],
+  },
+])
+
+const percentFlag = defineUrls([
+  {
+    key: 'list',
+    main: 'https://example.com/list?rate%25',
+    aliases: ['https://old.example.com/list'],
+  },
+])
+
+const formSecondName = defineUrls([
+  {
+    key: 'item',
+    main: 'https://example.com/items?v=2&item:id={id}',
+    aliases: ['https://old.example.com/item/{id}'],
+    queryEncoding: 'form',
+  },
+])
+
 const renamed = defineUrls([
   {
     key: 'item',
@@ -889,6 +922,22 @@ describe('defineUrls', () => {
         id: '7',
         query,
       }
+
+      expect(table.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should throw for a passed query whose braces the row escapes', () => {
+      const value = [{ key: 'list', main: 'https://example.com/list?%7Bquery%7D' }]
+      const throwing = () => defineUrls(value)
+
+      expect(throwing).toThrow('Not a feed URL template: https://example.com/list?%7Bquery%7D')
+    })
+
+    it('should build nothing from a passed query of null', () => {
+      const table = defineUrls([
+        { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
+      ])
+      const value = JSON.parse('{"id":"7","query":null}')
 
       expect(table.build('agenda', value)).toBeUndefined()
     })
@@ -2605,6 +2654,32 @@ describe('defineUrls', () => {
       const value = 'https://old.example.com/item/5?item%3aid=5'
 
       expect(formAlias.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should write an alias that gives a flag with a percent sign as the row names it', () => {
+      const value = 'https://old.example.com/list?rate%'
+      const expected = 'https://example.com/list?rate%25'
+
+      expect(percentFlag.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write an alias that gives the second parameter as the row spells it', () => {
+      const value = 'https://old.example.com/item/5?item:id=5'
+      const expected = 'https://example.com/items?item%3Aid=5&v=2'
+
+      expect(formSecondName.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should leave an alias with a name read as one parameter and spelled as another', () => {
+      const value = 'https://old.example.com/item/5/7?a+b=5'
+
+      expect(spaceAndPlusNames.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should leave an alias with an escaped name spelled as another parameter', () => {
+      const value = 'https://old.example.com/item/7/5?%41=5'
+
+      expect(letterAndEscapeNames.getMainUrl(value)).toBeUndefined()
     })
   })
 
