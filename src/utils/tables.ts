@@ -1118,22 +1118,45 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   }
   type FoundTemplate = Required<TakenTemplate>
 
-  // The first template that takes the URL decides: a value its check refuses refuses the URL, so
-  // a looser row such as one without the query does not take it in its place. So does a selector
-  // under a value no row lists.
+  const hasSameOwnNames = (template: CompiledTemplate, other: CompiledTemplate): boolean => {
+    return (
+      template.ownNames.length === other.ownNames.length &&
+      template.ownNames.every((name) => other.ownNames.includes(name))
+    )
+  }
+
+  // The first template that takes the URL decides. A value its check refuses passes the URL on
+  // only to a template with the same own parameters, as a row for another value of `format`, so
+  // a looser row such as one without the query does not take it. A selector under a value no row
+  // lists refuses the URL.
   const findTemplate = (tableUrl: TableUrl, isWwwOptional: boolean): TakenTemplate | undefined => {
+    let refused: TakenTemplate | undefined
+
     for (const template of bySpecificity) {
+      if (refused && !hasSameOwnNames(refused.template, template)) {
+        continue
+      }
+
       const params = template.readParams(tableUrl, isWwwOptional)
 
       if (!params) {
         continue
       }
 
-      const isRefused =
-        !template.passesChecks(params) || hasUnlistedSelector(template, tableUrl, isWwwOptional)
+      if (!template.passesChecks(params)) {
+        if (!refused) {
+          refused = { template, tableUrl, isWwwOptional }
+        }
+
+        continue
+      }
+
+      const isRefused = hasUnlistedSelector(template, tableUrl, isWwwOptional)
 
       return { template, params: isRefused ? undefined : params, tableUrl, isWwwOptional }
     }
+
+    return refused
   }
 
   // A trailing slash another row writes, as `/{user}/` beside `/{user}`, is what picks that row,
