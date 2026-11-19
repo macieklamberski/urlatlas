@@ -1,0 +1,141 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { royalroad } from './royalroad.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
+  ['https://royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
+  ['http://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
+  ['http://royalroad.com/syndication/12345/', { key: 'royalroad:fiction' }],
+  ['https://www.royalroad.com/syndication/12345?count=1', { key: 'royalroad:fiction' }],
+  ['https://www.royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
+  ['https://royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://www.royalroad.com/fiction/syndication/12345',
+    'https://www.royalroad.com/syndication/12345',
+  ],
+  [
+    'https://royalroad.com/fiction/syndication/12345',
+    'https://www.royalroad.com/syndication/12345',
+  ],
+  ['https://royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
+  ['http://www.royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
+  [
+    'http://royalroad.com/syndication/12345?count=1',
+    'https://www.royalroad.com/syndication/12345?count=1',
+  ],
+]
+
+describe('royalroad', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(royalroad.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a fiction page', () => {
+      const value = 'https://www.royalroad.com/fiction/12345'
+
+      expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction page with its title', () => {
+      const value = 'https://www.royalroad.com/fiction/12345/example-story'
+
+      expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the syndication path without a fiction id', () => {
+      const value = 'https://www.royalroad.com/syndication/'
+
+      expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a fiction feed', () => {
+      const value = 'https://www.royalroad.com/syndication/12345/chapters'
+
+      expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/syndication/12345'
+
+      expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a fiction', () => {
+      const value = { fictionId: '12345' }
+      const expected = 'https://www.royalroad.com/syndication/12345'
+
+      expect(royalroad.feeds.getFeedUrl('fiction', value)).toBe(expected)
+    })
+
+    it('should return undefined for the fiction feed without a fiction id', () => {
+      const value = {}
+
+      expect(royalroad.feeds.getFeedUrl('fiction', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a fiction with its hint', () => {
+      const value = { fictionId: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://www.royalroad.com/syndication/12345',
+        hint: { key: 'royalroad:fiction' },
+      }
+
+      expect(royalroad.feeds.getFeedEntry('fiction', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the fiction feed under /syndication and under /fiction/syndication', () => {
+      const value = { fictionId: '12345' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://www.royalroad.com/syndication/12345',
+          'https://www.royalroad.com/fiction/syndication/12345',
+        ],
+        hint: { key: 'royalroad:fiction' },
+      }
+
+      expect(royalroad.feeds.getFeedSpellings('fiction', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [royalroad])).toBe(expected)
+    })
+
+    it('should return undefined for a fiction feed already on its main URL', () => {
+      const value = 'https://www.royalroad.com/syndication/12345'
+
+      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction feed with a count already on its main URL', () => {
+      const value = 'https://www.royalroad.com/syndication/12345?count=1'
+
+      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction feed with a trailing slash', () => {
+      const value = 'http://royalroad.com/syndication/12345/'
+
+      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction page', () => {
+      const value = 'https://royalroad.com/fiction/12345'
+
+      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+  })
+})

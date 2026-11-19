@@ -1,0 +1,147 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { podcloud } from './podcloud.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
+  ['http://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
+  ['https://alice-podcast.lepodcast.fr/rss/', { key: 'podcloud:podcast' }],
+  ['https://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
+  ['http://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice-podcast.lepodcast.fr/feed', 'https://alice-podcast.lepodcast.fr/rss'],
+  ['http://alice-podcast.lepodcast.fr/feed', 'http://alice-podcast.lepodcast.fr/rss'],
+]
+
+describe('podcloud', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(podcloud.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an episode page', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/first-episode'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the home page of a show', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the site feed on the apex domain', () => {
+      const value = 'https://lepodcast.fr/rss.xml'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the apex domain', () => {
+      const value = 'https://lepodcast.fr/rss'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the www host', () => {
+      const value = 'https://www.lepodcast.fr/rss'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://feeds.alice-podcast.lepodcast.fr/rss'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the podcast feed of a show', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/first-episode'
+      const expected = 'https://alice-podcast.lepodcast.fr/rss'
+      const pageFeeds = podcloud.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http show', () => {
+      const value = 'http://alice-podcast.lepodcast.fr/'
+      const expected = 'http://alice-podcast.lepodcast.fr/rss'
+      const pageFeeds = podcloud.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a show', () => {
+      const value = 'podcast'
+
+      expect(podcloud.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the podcast feed of a show with its hint', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/'
+      const expected: FeedEntry = {
+        uri: 'https://alice-podcast.lepodcast.fr/rss',
+        hint: { key: 'podcloud:podcast' },
+      }
+      const pageFeeds = podcloud.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('podcast')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the podcast feed under /rss and under /feed', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/'
+      const expected: FeedEntry = {
+        uri: ['https://alice-podcast.lepodcast.fr/rss', 'https://alice-podcast.lepodcast.fr/feed'],
+        hint: { key: 'podcloud:podcast' },
+      }
+      const pageFeeds = podcloud.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('podcast')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [podcloud])).toBe(expected)
+    })
+
+    it('should return undefined for a podcast feed already on its main URL', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/rss'
+
+      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed over http', () => {
+      const value = 'http://alice-podcast.lepodcast.fr/rss'
+
+      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+    })
+
+    it('should return undefined for the /feed path with a trailing slash', () => {
+      const value = 'https://alice-podcast.lepodcast.fr/feed/'
+
+      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+    })
+
+    it('should return undefined for the /feed path on another host', () => {
+      const value = 'https://example.com/feed'
+
+      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+    })
+  })
+})
