@@ -1,0 +1,187 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { zenfolio } from './zenfolio.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://bobphotography.zenfolio.com/recent.rss', { key: 'zenfolio:recent', format: 'rss' }],
+  ['https://bobphotography.zenfolio.com/recent.atom', { key: 'zenfolio:recent', format: 'atom' }],
+  ['https://bobphotography.zenfolio.com/featured.rss', { key: 'zenfolio:featured', format: 'rss' }],
+  [
+    'https://bobphotography.zenfolio.com/featured.atom',
+    { key: 'zenfolio:featured', format: 'atom' },
+  ],
+  ['https://bobphotography.zenfolio.com/blog.rss', { key: 'zenfolio:blog', format: 'rss' }],
+  ['https://bobphotography.zenfolio.com/blog.atom', { key: 'zenfolio:blog', format: 'atom' }],
+  ['http://bobphotography.zenfolio.com/recent.rss', { key: 'zenfolio:recent', format: 'rss' }],
+]
+
+const unchangedValues: Array<string> = [
+  'https://bobphotography.zenfolio.com/recent.rss',
+  'http://bobphotography.zenfolio.com/recent.rss',
+  'https://bobphotography.zenfolio.com/blog.atom',
+  'http://www.alicephoto.example/recent.rss',
+]
+
+describe('zenfolio', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(zenfolio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a site page', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog page', () => {
+      const value = 'https://bobphotography.zenfolio.com/blog'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed name under another extension', () => {
+      const value = 'https://bobphotography.zenfolio.com/blog.xml'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed name below a path', () => {
+      const value = 'https://bobphotography.zenfolio.com/blog/recent.rss'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://zenfolio.com/blog.rss'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.zenfolio.com/recent.rss'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://photos.example.zenfolio.com/recent.rss'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://www.alicephoto.example/recent.rss'
+
+      expect(zenfolio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS recent feed of a site', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/recent.rss'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('recent', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom recent feed of a site', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/recent.atom'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('recent', {}, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS featured feed of a site', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/featured.rss'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('featured', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom featured feed of a site', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/featured.atom'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('featured', {}, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS blog feed of a site', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/blog.rss'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom blog feed of a site', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/blog.atom'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog', {}, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS blog feed without a format', () => {
+      const value = 'https://bobphotography.zenfolio.com/p411800779'
+      const expected = 'https://bobphotography.zenfolio.com/blog.rss'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http site', () => {
+      const value = 'http://bobphotography.zenfolio.com/'
+      const expected = 'http://bobphotography.zenfolio.com/recent.rss'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('recent', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the recent feed of a site on its own domain', () => {
+      const value = 'https://www.alicephoto.example/p411800779'
+      const expected = 'https://www.alicephoto.example/recent.rss'
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('recent', {}, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a site', () => {
+      const value = {}
+
+      expect(zenfolio.feeds.getFeedUrl('recent', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom blog feed of a site with its hint', () => {
+      const value = 'https://bobphotography.zenfolio.com/'
+      const expected: FeedEntry = {
+        uri: 'https://bobphotography.zenfolio.com/blog.atom',
+        hint: { key: 'zenfolio:blog', format: 'atom' },
+      }
+      const pageFeeds = zenfolio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('blog', {}, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(zenfolio.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(unchangedValues)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [zenfolio])).toBeUndefined()
+    })
+  })
+})

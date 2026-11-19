@@ -1,0 +1,172 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { rubygems } from './rubygems.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
+  ['http://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
+  ['https://www.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
+  ['https://rubygems.org/gems/example/versions.atom/', { key: 'rubygems:versions' }],
+  ['https://rubygems.org/gems/Example_Gem/versions.atom', { key: 'rubygems:versions' }],
+  ['https://index.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
+  ['https://bundler.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
+  ['https://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
+  ['http://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
+  ['https://www.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
+  ['https://rubygems.org/gems.atom/', { key: 'rubygems:latest-gems' }],
+  ['https://index.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
+  ['https://bundler.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
+  ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef', { key: 'rubygems:dashboard' }],
+]
+
+const pageValues: Array<string> = [
+  'https://rubygems.org/',
+  'https://rubygems.org/gems',
+  'https://rubygems.org/gems/example',
+  'https://rubygems.org/gems/example/versions',
+  'https://rubygems.org/gems/example/versions/1.0.0',
+  'https://index.rubygems.org/gems/example',
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'http://rubygems.org/gems/example/versions.atom',
+    'https://rubygems.org/gems/example/versions.atom',
+  ],
+  [
+    'https://www.rubygems.org/gems/example/versions.atom',
+    'https://rubygems.org/gems/example/versions.atom',
+  ],
+  [
+    'http://index.rubygems.org/gems/example/versions.atom',
+    'https://index.rubygems.org/gems/example/versions.atom',
+  ],
+  ['http://rubygems.org/gems.atom', 'https://rubygems.org/gems.atom'],
+  ['https://www.rubygems.org/gems.atom', 'https://rubygems.org/gems.atom'],
+]
+
+const unchangedValues: Array<string> = [
+  'https://rubygems.org/gems/example/versions.atom',
+  'https://index.rubygems.org/gems/example/versions.atom',
+  'https://bundler.rubygems.org/gems/example/versions.atom',
+  'https://rubygems.org/gems.atom',
+  'https://index.rubygems.org/gems.atom',
+  'https://bundler.rubygems.org/gems.atom',
+  'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef',
+  'https://rubygems.org/gems/example',
+]
+
+describe('rubygems', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(rubygems.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it.each(pageValues)('should return undefined for the page %s', (value) => {
+      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the dashboard feed without an API key', () => {
+      const value = 'https://rubygems.org/dashboard.atom'
+
+      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the dashboard feed on the index host', () => {
+      const value = 'https://index.rubygems.org/dashboard.atom?api_key=0123456789abcdef'
+
+      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a versions feed below a version', () => {
+      const value = 'https://rubygems.org/gems/example/1.0.0/versions.atom'
+
+      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another RubyGems host', () => {
+      const value = 'https://blog.rubygems.org/gems/example/versions.atom'
+
+      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/gems/example/versions.atom'
+
+      expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the versions feed of a gem', () => {
+      const value = { gem: 'example' }
+      const expected = 'https://rubygems.org/gems/example/versions.atom'
+
+      expect(rubygems.feeds.getFeedUrl('versions', value)).toBe(expected)
+    })
+
+    it('should keep the case of a gem name', () => {
+      const value = { gem: 'RedCloth' }
+      const expected = 'https://rubygems.org/gems/RedCloth/versions.atom'
+
+      expect(rubygems.feeds.getFeedUrl('versions', value)).toBe(expected)
+    })
+
+    it('should return undefined for the versions feed without a gem', () => {
+      const value = {}
+
+      expect(rubygems.feeds.getFeedUrl('versions', value)).toBeUndefined()
+    })
+
+    it('should build the latest gems feed', () => {
+      const expected = 'https://rubygems.org/gems.atom'
+
+      expect(rubygems.feeds.getFeedUrl('latest-gems')).toBe(expected)
+    })
+
+    it('should build the dashboard feed with an API key', () => {
+      const value = { apiKey: '0123456789abcdef' }
+      const expected = 'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef'
+
+      expect(rubygems.feeds.getFeedUrl('dashboard', value)).toBe(expected)
+    })
+
+    it('should return undefined for the dashboard feed without an API key', () => {
+      const value = {}
+
+      expect(rubygems.feeds.getFeedUrl('dashboard', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the versions feed of a gem with its hint', () => {
+      const value = { gem: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://rubygems.org/gems/example/versions.atom',
+        hint: { key: 'rubygems:versions' },
+      }
+
+      expect(rubygems.feeds.getFeedEntry('versions', value)).toEqual(expected)
+    })
+
+    it('should return the latest gems feed with its hint', () => {
+      const expected: FeedEntry = {
+        uri: 'https://rubygems.org/gems.atom',
+        hint: { key: 'rubygems:latest-gems' },
+      }
+
+      expect(rubygems.feeds.getFeedEntry('latest-gems')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [rubygems])).toBe(expected)
+    })
+
+    it.each(unchangedValues)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [rubygems])).toBeUndefined()
+    })
+  })
+})

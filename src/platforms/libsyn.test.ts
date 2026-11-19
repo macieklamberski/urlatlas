@@ -1,0 +1,233 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { libsyn } from './libsyn.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
+  ['http://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
+  ['https://feeds.libsyn.com/12345', { key: 'libsyn:podcast' }],
+  ['https://feeds.libsyn.com/12345/', { key: 'libsyn:podcast' }],
+  ['https://feeds.libsyn.com/12345/last100', { key: 'libsyn:podcast' }],
+  ['https://rss.libsyn.com/shows/12345/destinations/67890.xml', { key: 'libsyn:podcast' }],
+  ['https://sites.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
+  ['https://sites.libsyn.com/12345/rss/', { key: 'libsyn:podcast' }],
+  ['https://alice.libsyn.com/rss', { key: 'libsyn:podcast' }],
+  ['https://alice.libsyn.com/rss/', { key: 'libsyn:podcast' }],
+  ['http://alice.libsyn.com/rss', { key: 'libsyn:podcast' }],
+  ['https://alice.libsyn.com/rss/last150', { key: 'libsyn:podcast' }],
+  ['http://alice.libsyn.com/rss/last150', { key: 'libsyn:podcast' }],
+  ['https://alice.libsyn.com/rss/category/Example+Category', { key: 'libsyn:category' }],
+  ['https://alice.libsyn.com/rss/category/Example+Category/', { key: 'libsyn:category' }],
+  ['https://sites.libsyn.com/12345/rss/category/example_category', { key: 'libsyn:category' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://feeds.libsyn.com/12345', 'https://feeds.libsyn.com/12345/rss'],
+  ['http://feeds.libsyn.com/12345/rss', 'https://feeds.libsyn.com/12345/rss'],
+  [
+    'http://rss.libsyn.com/shows/12345/destinations/67890.xml',
+    'https://rss.libsyn.com/shows/12345/destinations/67890.xml',
+  ],
+]
+
+describe('libsyn', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(libsyn.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a podcast page', () => {
+      const value = 'https://alice.libsyn.com/website'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a show page on the sites host', () => {
+      const value = 'https://sites.libsyn.com/12345'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another path under a show on the feeds host', () => {
+      const value = 'https://feeds.libsyn.com/12345/example'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the category path without a category', () => {
+      const value = 'https://alice.libsyn.com/rss/category'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://blog.alice.libsyn.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on www in front of a show', () => {
+      const value = 'https://www.alice.libsyn.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://libsyn.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.libsyn.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the podcast feed of a show id', () => {
+      const value = { showId: '12345' }
+      const expected = 'https://feeds.libsyn.com/12345/rss'
+
+      expect(libsyn.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a show id or a page', () => {
+      const value = {}
+
+      expect(libsyn.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should build the podcast feed on the host of a podcast page', () => {
+      const value = 'https://alice.libsyn.com/website'
+      const expected = 'https://alice.libsyn.com/rss'
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http podcast page', () => {
+      const value = 'http://alice.libsyn.com/website'
+      const expected = 'http://alice.libsyn.com/rss'
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
+    })
+
+    it('should build the feed of a show id from a sites host page', () => {
+      const value = 'https://sites.libsyn.com/12345/example-episode'
+      const params = { showId: '12345' }
+      const expected = 'https://feeds.libsyn.com/12345/rss'
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+    })
+
+    it('should build the category feed on the host of a podcast page', () => {
+      const value = 'https://alice.libsyn.com/website'
+      const params = { category: 'example_category' }
+      const expected = 'https://alice.libsyn.com/rss/category/example_category'
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+    })
+
+    it('should encode a space in a category', () => {
+      const value = 'https://alice.libsyn.com/website'
+      const params = { category: 'Example Category' }
+      const expected = 'https://alice.libsyn.com/rss/category/Example%20Category'
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+    })
+
+    it('should build the category feed of a show id on the sites host', () => {
+      const value = {
+        showId: '12345',
+        category: 'example_category',
+      }
+      const expected = 'https://sites.libsyn.com/12345/rss/category/example_category'
+
+      expect(libsyn.feeds.getFeedUrl('category', value)).toBe(expected)
+    })
+
+    it('should return undefined for the category feed without a show id or a page', () => {
+      const value = { category: 'example_category' }
+
+      expect(libsyn.feeds.getFeedUrl('category', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the feed of a show id with and without the feed path', () => {
+      const value = { showId: '12345' }
+      const expected: FeedEntry = {
+        uri: ['https://feeds.libsyn.com/12345/rss', 'https://feeds.libsyn.com/12345'],
+        hint: { key: 'libsyn:podcast' },
+      }
+
+      expect(libsyn.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+    })
+
+    it('should return the one podcast feed of a podcast page', () => {
+      const value = 'https://alice.libsyn.com/website'
+      const expected: FeedEntry = {
+        uri: 'https://alice.libsyn.com/rss',
+        hint: { key: 'libsyn:podcast' },
+      }
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('podcast')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
+    })
+
+    it('should return undefined for a show feed already on its main URL', () => {
+      const value = 'https://feeds.libsyn.com/12345/rss'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+
+    it('should return undefined for a show feed without the feed path and with a trailing slash', () => {
+      const value = 'https://feeds.libsyn.com/12345/'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed on its own host, which names no show id', () => {
+      const value = 'https://alice.libsyn.com/rss'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed on its own host over http', () => {
+      const value = 'http://alice.libsyn.com/rss'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+
+    it('should return undefined for a show feed on the sites host', () => {
+      const value = 'https://sites.libsyn.com/12345/rss'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast page', () => {
+      const value = 'https://alice.libsyn.com/website'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+  })
+})

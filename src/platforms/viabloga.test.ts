@@ -1,0 +1,226 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { viabloga } from './viabloga.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['http://alice.viabloga.com/index.xml', { key: 'viabloga:posts', format: 'rss' }],
+  ['http://alice.viabloga.com/atom.xml', { key: 'viabloga:posts', format: 'atom' }],
+  ['http://alice.viabloga.com/atom', { key: 'viabloga:posts', format: 'atom' }],
+  ['http://alice.viabloga.com/index.rdf', { key: 'viabloga:posts', format: 'rdf' }],
+  ['http://alice.viabloga.com/comments.xml', { key: 'viabloga:comments', format: 'rss' }],
+  ['http://alice.viabloga.com/wiki.rdf', { key: 'viabloga:wiki', format: 'rdf' }],
+  ['https://alice.viabloga.com/wiki.rdf', { key: 'viabloga:wiki', format: 'rdf' }],
+  ['http://alice.viabloga.com/cinema.xml', { key: 'viabloga:category', format: 'rss' }],
+  ['http://alice.viabloga.com/cinema_full.xml', { key: 'viabloga:category', format: 'rss' }],
+  ['https://alice.viabloga.com/cinema_full.xml', { key: 'viabloga:category', format: 'rss' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://alice.viabloga.com/atom', 'http://alice.viabloga.com/atom.xml'],
+  ['https://alice.viabloga.com/atom', 'https://alice.viabloga.com/atom.xml'],
+]
+
+const leftAloneUrls = [
+  'http://alice.viabloga.com/index.xml',
+  'http://alice.viabloga.com/atom.xml',
+  'http://alice.viabloga.com/index.rdf',
+  'http://alice.viabloga.com/comments.xml',
+  'http://alice.viabloga.com/wiki.rdf',
+  'https://alice.viabloga.com/wiki.rdf',
+  'http://alice.viabloga.com/cinema.xml',
+  'http://alice.viabloga.com/cinema.shtml',
+  'http://example.com/atom',
+]
+
+describe('viabloga', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(viabloga.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'http://alice.viabloga.com/news/canal-du-midi'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'http://alice.viabloga.com/cinema.shtml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'http://alice.viabloga.com/'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a theme feed, which the table does not hold', () => {
+      const value = 'https://alice.viabloga.com/rss/theme/example.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category name with the RDF extension', () => {
+      const value = 'http://alice.viabloga.com/cinema.rdf'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'http://viabloga.com/index.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'http://www.viabloga.com/index.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'http://blog.alice.viabloga.com/index.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a blog host behind www', () => {
+      const value = 'http://www.alice.viabloga.com/index.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'http://example.com/index.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of the blog a post page is on', () => {
+      const value = 'http://alice.viabloga.com/news/canal-du-midi'
+      const params = {}
+      const expected = 'http://alice.viabloga.com/index.xml'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a blog', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = {}
+      const expected = 'http://alice.viabloga.com/atom.xml'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RDF posts feed of a blog', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = {}
+      const expected = 'http://alice.viabloga.com/index.rdf'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the comments feed of a blog', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = {}
+      const expected = 'http://alice.viabloga.com/comments.xml'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the wiki feed of a blog', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = {}
+      const expected = 'http://alice.viabloga.com/wiki.rdf'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('wiki', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the feed of a category', () => {
+      const value = 'http://alice.viabloga.com/cinema.shtml'
+      const params = { category: 'cinema' }
+      const expected = 'http://alice.viabloga.com/cinema.xml'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
+
+    it('should encode a non-ASCII letter in a category', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = { category: 'cinéma' }
+      const expected = 'http://alice.viabloga.com/cin%C3%A9ma.xml'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
+
+    it('should keep the scheme of an https blog', () => {
+      const value = 'https://alice.viabloga.com/'
+      const params = {}
+      const expected = 'https://alice.viabloga.com/index.xml'
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the category feed without a category', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = {}
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(viabloga.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the Atom posts feed with and without its extension', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: ['http://alice.viabloga.com/atom.xml', 'http://alice.viabloga.com/atom'],
+        hint: { key: 'viabloga:posts', format: 'atom' },
+      }
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+    })
+
+    it('should return the category feed and its full text feed', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = { category: 'cinema' }
+      const expected: FeedEntry = {
+        uri: ['http://alice.viabloga.com/cinema.xml', 'http://alice.viabloga.com/cinema_full.xml'],
+        hint: { key: 'viabloga:category', format: 'rss' },
+      }
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('category', params, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [viabloga])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [viabloga])).toBeUndefined()
+    })
+  })
+})

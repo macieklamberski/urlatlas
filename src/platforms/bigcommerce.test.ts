@@ -1,0 +1,379 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedFormat, FeedHint, UrlParams } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { bigcommerce } from './bigcommerce.js'
+
+type BigcommerceKey = Parameters<typeof bigcommerce.feeds.getFeedUrl>[0]
+
+const storeUrl = 'https://www.example.com/hats/'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  [
+    'https://alice.mybigcommerce.com/rss.php?categoryid=18&type=rss',
+    { key: 'bigcommerce:category-new-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?categoryid=18&type=atom',
+    { key: 'bigcommerce:category-new-products', format: 'atom' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?categoryid=18',
+    { key: 'bigcommerce:category-new-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?type=rss&categoryid=18',
+    { key: 'bigcommerce:category-new-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=18&type=rss',
+    { key: 'bigcommerce:category-popular-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=18&type=atom',
+    { key: 'bigcommerce:category-popular-products', format: 'atom' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=18',
+    { key: 'bigcommerce:category-popular-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes&type=rss',
+    { key: 'bigcommerce:search', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes&type=atom',
+    { key: 'bigcommerce:search', format: 'atom' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes',
+    { key: 'bigcommerce:search', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=red%20hat&type=rss',
+    { key: 'bigcommerce:search', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?type=rss',
+    { key: 'bigcommerce:new-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?type=atom',
+    { key: 'bigcommerce:new-products', format: 'atom' },
+  ],
+  ['https://alice.mybigcommerce.com/rss.php', { key: 'bigcommerce:new-products', format: 'rss' }],
+  [
+    'http://alice.mybigcommerce.com/rss.php?type=rss',
+    { key: 'bigcommerce:new-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
+    { key: 'bigcommerce:popular-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&type=atom',
+    { key: 'bigcommerce:popular-products', format: 'atom' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts',
+    { key: 'bigcommerce:popular-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
+    { key: 'bigcommerce:featured-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=featuredproducts&type=atom',
+    { key: 'bigcommerce:featured-products', format: 'atom' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=featuredproducts',
+    { key: 'bigcommerce:featured-products', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=rss',
+    { key: 'bigcommerce:blog', format: 'rss' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=atom',
+    { key: 'bigcommerce:blog', format: 'atom' },
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=newblogs',
+    { key: 'bigcommerce:blog', format: 'rss' },
+  ],
+]
+
+const buildCases: Array<[BigcommerceKey, FeedFormat, UrlParams, string]> = [
+  [
+    'category-new-products',
+    'rss',
+    { categoryId: '18' },
+    'https://www.example.com/rss.php?categoryid=18&type=rss',
+  ],
+  [
+    'category-new-products',
+    'atom',
+    { categoryId: '18' },
+    'https://www.example.com/rss.php?categoryid=18&type=atom',
+  ],
+  [
+    'category-popular-products',
+    'rss',
+    { categoryId: '18' },
+    'https://www.example.com/rss.php?action=popularproducts&categoryid=18&type=rss',
+  ],
+  [
+    'category-popular-products',
+    'atom',
+    { categoryId: '18' },
+    'https://www.example.com/rss.php?action=popularproducts&categoryid=18&type=atom',
+  ],
+  [
+    'search',
+    'rss',
+    { query: 'hat' },
+    'https://www.example.com/rss.php?action=searchproducts&search_query=hat&type=rss',
+  ],
+  [
+    'search',
+    'atom',
+    { query: 'hat' },
+    'https://www.example.com/rss.php?action=searchproducts&search_query=hat&type=atom',
+  ],
+  ['new-products', 'rss', {}, 'https://www.example.com/rss.php?type=rss'],
+  ['new-products', 'atom', {}, 'https://www.example.com/rss.php?type=atom'],
+  [
+    'popular-products',
+    'rss',
+    {},
+    'https://www.example.com/rss.php?action=popularproducts&type=rss',
+  ],
+  [
+    'popular-products',
+    'atom',
+    {},
+    'https://www.example.com/rss.php?action=popularproducts&type=atom',
+  ],
+  [
+    'featured-products',
+    'rss',
+    {},
+    'https://www.example.com/rss.php?action=featuredproducts&type=rss',
+  ],
+  [
+    'featured-products',
+    'atom',
+    {},
+    'https://www.example.com/rss.php?action=featuredproducts&type=atom',
+  ],
+  ['blog', 'rss', {}, 'https://www.example.com/rss.php?action=newblogs&type=rss'],
+  ['blog', 'atom', {}, 'https://www.example.com/rss.php?action=newblogs&type=atom'],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://alice.mybigcommerce.com/rss.php?categoryid=18',
+    'https://alice.mybigcommerce.com/rss.php?categoryid=18&type=rss',
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?type=rss&categoryid=18',
+    'https://alice.mybigcommerce.com/rss.php?categoryid=18&type=rss',
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=18',
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=18&type=rss',
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes',
+    'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes&type=rss',
+  ],
+  ['https://alice.mybigcommerce.com/rss.php', 'https://alice.mybigcommerce.com/rss.php?type=rss'],
+  ['http://alice.mybigcommerce.com/rss.php', 'http://alice.mybigcommerce.com/rss.php?type=rss'],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts',
+    'https://alice.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=featuredproducts',
+    'https://alice.mybigcommerce.com/rss.php?action=featuredproducts&type=rss',
+  ],
+  [
+    'https://alice.mybigcommerce.com/rss.php?action=newblogs',
+    'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=rss',
+  ],
+]
+
+describe('bigcommerce', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(bigcommerce.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a store page', () => {
+      const value = 'https://alice.mybigcommerce.com/shoes/'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another script of a store', () => {
+      const value = 'https://alice.mybigcommerce.com/feed.php?type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a type that is neither rss nor atom', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?type=json'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an action no row holds', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?action=unknown&type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the search action without a query', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?action=searchproducts&type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www in front of a store', () => {
+      const value = 'https://www.alice.mybigcommerce.com/rss.php?type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://mybigcommerce.com/rss.php?type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.mybigcommerce.com/rss.php?type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/rss.php?type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed without a type on a custom domain', () => {
+      const value = 'https://example.com/rss.php'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it.each(buildCases)('should build the %s feed as %s', (key, format, value, expected) => {
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http store', () => {
+      const value = 'http://alice.mybigcommerce.com/'
+      const expected = 'http://alice.mybigcommerce.com/rss.php?type=rss'
+      const pageFeeds = bigcommerce.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('new-products', undefined, 'rss')).toBe(expected)
+    })
+
+    it('should escape a space in the search query as %20', () => {
+      const value = { query: 'red hat' }
+      const expected =
+        'https://www.example.com/rss.php?action=searchproducts&search_query=red%20hat&type=rss'
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedUrl('search', value, 'rss')).toBe(expected)
+    })
+
+    it('should encode an & in the search query', () => {
+      const value = { query: 'hats & caps' }
+      const expected =
+        'https://www.example.com/rss.php?action=searchproducts&search_query=hats%20%26%20caps&type=atom'
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedUrl('search', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for a category feed without a category id', () => {
+      const value = {}
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for a feed without the page of a store', () => {
+      const value = {}
+
+      expect(bigcommerce.feeds.getFeedUrl('new-products', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the RSS feed with and without its type', () => {
+      const value = {}
+      const expected: FeedEntry = {
+        uri: ['https://www.example.com/rss.php?type=rss', 'https://www.example.com/rss.php'],
+        hint: { key: 'bigcommerce:new-products', format: 'rss' },
+      }
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedSpellings('new-products', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the one spelling of the Atom feed', () => {
+      const value = {}
+      const expected: FeedEntry = {
+        uri: 'https://www.example.com/rss.php?type=atom',
+        hint: { key: 'bigcommerce:new-products', format: 'atom' },
+      }
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedSpellings('new-products', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
+    })
+
+    it('should return undefined for an RSS feed already on its main URL', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?type=rss'
+
+      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+
+    it('should return undefined for an Atom feed, which has no other spelling', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?type=atom'
+
+      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+
+    it('should return undefined for an RSS feed over http', () => {
+      const value = 'http://alice.mybigcommerce.com/rss.php?type=rss'
+
+      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed without a type on a custom domain', () => {
+      const value = 'https://example.com/rss.php'
+
+      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+
+    it('should return undefined for a store page', () => {
+      const value = 'https://alice.mybigcommerce.com/shoes/'
+
+      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+  })
+})

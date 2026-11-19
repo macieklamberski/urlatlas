@@ -1,0 +1,307 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { itchio } from './itchio.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.itch.io/x-moon/devlog.rss', { key: 'itchio:devlog' }],
+  ['http://alice.itch.io/x-moon/devlog.rss', { key: 'itchio:devlog' }],
+  ['https://itch.io/games/by-alice.xml', { key: 'itchio:creator' }],
+  ['http://www.itch.io/games/by-alice.xml', { key: 'itchio:creator' }],
+  ['https://itch.io/games/newest/by-alice.xml', { key: 'itchio:creator' }],
+  ['https://itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
+  ['https://www.itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/newest/tag-horror.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/newest/tag-horror.xml/', { key: 'itchio:tag' }],
+  ['https://itch.io/Games/newest/tag-horror.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/top-rated/tag-pixel-art.xml', { key: 'itchio:tag' }],
+  ['http://www.itch.io/games/free/tag-anime.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/newest/tag-foo.bar.xml', { key: 'itchio:tag' }],
+  ['https://itch.io/games/platform-web.xml', { key: 'itchio:platform' }],
+  ['https://itch.io/games/genre-puzzle.xml', { key: 'itchio:genre' }],
+  ['https://itch.io/games/made-with-unity.xml', { key: 'itchio:made-with' }],
+  ['https://itch.io/games.xml', { key: 'itchio:games' }],
+  ['https://itch.io/games/newest.xml', { key: 'itchio:games' }],
+  ['https://itch.io/games/newest/tag-horror/by-alice.xml', { key: 'itchio:games' }],
+  [
+    'https://itch.io/games/15-dollars-or-less/accessibility-highcontrast/genre-puzzle.xml',
+    { key: 'itchio:games' },
+  ],
+  ['https://itch.io/devlogs.xml', { key: 'itchio:devlogs' }],
+  ['https://itch.io/feed/featured.xml', { key: 'itchio:featured' }],
+  ['https://itch.io/Feed/Featured.xml', { key: 'itchio:featured' }],
+  ['https://itch.io/feed/new.xml', { key: 'itchio:new' }],
+  ['https://itch.io/feed/sales.xml', { key: 'itchio:sales' }],
+  ['https://itch.io/tools.xml', { key: 'itchio:section' }],
+  ['https://itch.io/tools.xml/', { key: 'itchio:section' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://www.itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice.xml'],
+  ['https://www.itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror.xml'],
+  ['http://www.itch.io/games/free/tag-anime.xml', 'https://itch.io/games/free/tag-anime.xml'],
+]
+
+describe('itchio', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the site blog feed', () => {
+      const value = 'https://itch.io/blog.rss'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the site updates feed', () => {
+      const value = 'https://itch.io/updates.rss'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the site digest feed', () => {
+      const value = 'https://itch.io/digest.rss'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a curated feed no row lists', () => {
+      const value = 'https://itch.io/feed/popular.xml'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the games page', () => {
+      const value = 'https://itch.io/games'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a listing page', () => {
+      const value = 'https://itch.io/games/newest/tag-horror'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a game page', () => {
+      const value = 'https://alice.itch.io/x-moon'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a creator page', () => {
+      const value = 'https://alice.itch.io/'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a devlog feed path on the main host', () => {
+      const value = 'https://itch.io/x-moon/devlog.rss'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a devlog feed on a nested subdomain', () => {
+      const value = 'https://a.b.itch.io/x-moon/devlog.rss'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed path on a creator subdomain', () => {
+      const value = 'https://alice.itch.io/games/tag-horror.xml'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a listing feed path on a creator subdomain', () => {
+      const value = 'https://alice.itch.io/games/newest/tag-horror.xml'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a listing feed path on another host', () => {
+      const value = 'https://example.com/games/newest/tag-horror.xml'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not-a-url'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the devlog feed of a game', () => {
+      const value = { game: 'x-moon' }
+      const expected = 'https://alice.itch.io/x-moon/devlog.rss'
+      const pageFeeds = itchio.feeds.forUrl('https://alice.itch.io/x-moon')
+
+      expect(pageFeeds?.getFeedUrl('devlog', value)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http game page', () => {
+      const value = { game: 'x-moon' }
+      const expected = 'http://alice.itch.io/x-moon/devlog.rss'
+      const pageFeeds = itchio.feeds.forUrl('http://alice.itch.io/x-moon')
+
+      expect(pageFeeds?.getFeedUrl('devlog', value)).toBe(expected)
+    })
+
+    it('should build the games feed of a creator', () => {
+      const value = { creator: 'alice' }
+      const expected = 'https://itch.io/games/by-alice.xml'
+
+      expect(itchio.feeds.getFeedUrl('creator', value)).toBe(expected)
+    })
+
+    it('should build the sorted games feed of a creator', () => {
+      const value = {
+        creator: 'alice',
+        sort: 'newest',
+      }
+      const expected = 'https://itch.io/games/newest/by-alice.xml'
+
+      expect(itchio.feeds.getFeedUrl('creator', value)).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = { tag: 'horror' }
+      const expected = 'https://itch.io/games/tag-horror.xml'
+
+      expect(itchio.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should build the sorted feed of a tag', () => {
+      const value = {
+        tag: 'horror',
+        sort: 'newest',
+      }
+      const expected = 'https://itch.io/games/newest/tag-horror.xml'
+
+      expect(itchio.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should build the feed of a platform', () => {
+      const value = { platform: 'web' }
+      const expected = 'https://itch.io/games/platform-web.xml'
+
+      expect(itchio.feeds.getFeedUrl('platform', value)).toBe(expected)
+    })
+
+    it('should build the feed of a genre', () => {
+      const value = { genre: 'puzzle' }
+      const expected = 'https://itch.io/games/genre-puzzle.xml'
+
+      expect(itchio.feeds.getFeedUrl('genre', value)).toBe(expected)
+    })
+
+    it('should build the feed of an engine', () => {
+      const value = { engine: 'unity' }
+      const expected = 'https://itch.io/games/made-with-unity.xml'
+
+      expect(itchio.feeds.getFeedUrl('made-with', value)).toBe(expected)
+    })
+
+    it('should build the games feed', () => {
+      const expected = 'https://itch.io/games.xml'
+
+      expect(itchio.feeds.getFeedUrl('games')).toBe(expected)
+    })
+
+    it('should build the sorted games feed', () => {
+      const value = { sort: 'newest' }
+      const expected = 'https://itch.io/games/newest.xml'
+
+      expect(itchio.feeds.getFeedUrl('games', value)).toBe(expected)
+    })
+
+    it('should build the feed of a listing with several filters', () => {
+      const value = { filters: 'newest/tag-horror/by-alice' }
+      const expected = 'https://itch.io/games/newest/tag-horror/by-alice.xml'
+
+      expect(itchio.feeds.getFeedUrl('games', value)).toBe(expected)
+    })
+
+    it('should build the devlogs feed', () => {
+      const expected = 'https://itch.io/devlogs.xml'
+
+      expect(itchio.feeds.getFeedUrl('devlogs')).toBe(expected)
+    })
+
+    it('should build the featured feed', () => {
+      const expected = 'https://itch.io/feed/featured.xml'
+
+      expect(itchio.feeds.getFeedUrl('featured')).toBe(expected)
+    })
+
+    it('should build the new feed', () => {
+      const expected = 'https://itch.io/feed/new.xml'
+
+      expect(itchio.feeds.getFeedUrl('new')).toBe(expected)
+    })
+
+    it('should build the sales feed', () => {
+      const expected = 'https://itch.io/feed/sales.xml'
+
+      expect(itchio.feeds.getFeedUrl('sales')).toBe(expected)
+    })
+
+    it('should build the feed of a section', () => {
+      const value = { section: 'tools' }
+      const expected = 'https://itch.io/tools.xml'
+
+      expect(itchio.feeds.getFeedUrl('section', value)).toBe(expected)
+    })
+
+    it('should return undefined for the devlog feed without the page of a game', () => {
+      const value = { game: 'x-moon' }
+
+      expect(itchio.feeds.getFeedUrl('devlog', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the creator feed without a creator', () => {
+      const value = {}
+
+      expect(itchio.feeds.getFeedUrl('creator', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the section feed without a section', () => {
+      const value = {}
+
+      expect(itchio.feeds.getFeedUrl('section', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [itchio])).toBe(expected)
+    })
+
+    it('should return undefined for a tag feed already on its main URL', () => {
+      const value = 'https://itch.io/games/tag-horror.xml'
+
+      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+
+    it('should return undefined for a devlog feed over https', () => {
+      const value = 'https://alice.itch.io/x-moon/devlog.rss'
+
+      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+
+    it('should return undefined for a devlog feed over http', () => {
+      const value = 'http://alice.itch.io/x-moon/devlog.rss'
+
+      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+
+    it('should return undefined for a listing feed path on another host', () => {
+      const value = 'https://example.com/games/newest/tag-horror.xml'
+
+      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+  })
+})
