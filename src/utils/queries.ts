@@ -132,7 +132,7 @@ export const sortPairs = (pairs: Array<QueryPair>): Array<QueryPair> => {
   // A name is read in any case, so two cases of one name are one name here too.
   return pairs
     .filter((pair) => pair.text)
-    .toSorted((left, right) => {
+    .sort((left, right) => {
       const leftName = left.sortName.toLowerCase()
       const rightName = right.sortName.toLowerCase()
 

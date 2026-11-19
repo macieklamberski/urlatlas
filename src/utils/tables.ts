@@ -1008,7 +1008,7 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
         .filter(([fixedName]) => fixedName === name)
         .map(([, value]) => value)
 
-      return JSON.stringify(values.toSorted((left, right) => left.localeCompare(right)))
+      return JSON.stringify([...values].sort((left, right) => left.localeCompare(right)))
     }
 
     return [...new Set(fixedNames)].filter((name) => {
