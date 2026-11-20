@@ -1,0 +1,146 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { postachio } from './postachio.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.postach.io/feed.xml', { key: 'postachio:posts' }],
+  ['http://alice.postach.io/feed.xml', { key: 'postachio:posts' }],
+  ['https://alice.postach.io/feed', { key: 'postachio:posts' }],
+  ['http://alice.postach.io/feed', { key: 'postachio:posts' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice.postach.io/feed', 'https://alice.postach.io/feed.xml'],
+  ['http://alice.postach.io/feed', 'http://alice.postach.io/feed.xml'],
+]
+
+describe('postachio', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(postachio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a site page', () => {
+      const value = 'https://alice.postach.io/'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://alice.postach.io/post/some-post'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another feed path', () => {
+      const value = 'https://alice.postach.io/rss'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.postach.io/feed.xml'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://postach.io/feed.xml'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.postach.io/feed.xml'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/feed.xml'
+
+      expect(postachio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of a site', () => {
+      const value = 'https://alice.postach.io/post/some-post'
+      const expected = 'https://alice.postach.io/feed.xml'
+      const pageFeeds = postachio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http site', () => {
+      const value = 'http://alice.postach.io/'
+      const expected = 'http://alice.postach.io/feed.xml'
+      const pageFeeds = postachio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a site', () => {
+      const value = 'posts'
+
+      expect(postachio.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the posts feed of a site with its hint', () => {
+      const value = 'https://alice.postach.io/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.postach.io/feed.xml',
+        hint: { key: 'postachio:posts' },
+      }
+      const pageFeeds = postachio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the posts feed under feed.xml and under feed', () => {
+      const value = 'https://alice.postach.io/'
+      const expected: FeedEntry = {
+        uri: ['https://alice.postach.io/feed.xml', 'https://alice.postach.io/feed'],
+        hint: { key: 'postachio:posts' },
+      }
+      const pageFeeds = postachio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [postachio])).toBe(expected)
+    })
+
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'https://alice.postach.io/feed.xml'
+
+      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed over http', () => {
+      const value = 'http://alice.postach.io/feed.xml'
+
+      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+    })
+
+    it('should return undefined for the extensionless path with a trailing slash', () => {
+      const value = 'https://alice.postach.io/feed/'
+
+      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+    })
+
+    it('should return undefined for the extensionless path on another host', () => {
+      const value = 'https://example.com/feed'
+
+      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+    })
+  })
+})

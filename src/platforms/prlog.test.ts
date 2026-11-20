@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { prlog } from './prlog.js'
+
+const claimedValues: Array<string> = [
+  'https://pressroom.prlog.org/Example_Co/latest.xml',
+  'http://pressroom.prlog.org/Example_Co/latest.xml',
+  'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example',
+]
+
+describe('prlog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedValues)('should return the press releases hint of %s', (value) => {
+      const expected: FeedHint = { key: 'prlog:press-releases' }
+
+      expect(prlog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a pressroom page', () => {
+      const value = 'https://pressroom.prlog.org/Example_Co/'
+
+      expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the pressroom directory', () => {
+      const value = 'https://pressroom.prlog.org/latest.xml'
+
+      expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another file of a pressroom', () => {
+      const value = 'https://pressroom.prlog.org/Example_Co/rss.xml'
+
+      expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the main site', () => {
+      const value = 'https://www.prlog.org/news/rss.xml'
+
+      expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a pressroom feed path on the apex host', () => {
+      const value = 'https://prlog.org/Example_Co/latest.xml'
+
+      expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/Example_Co/latest.xml'
+
+      expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a pressroom', () => {
+      const value = { pressroomId: 'Example_Co' }
+      const expected = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+
+      expect(prlog.feeds.getFeedUrl('press-releases', value)).toBe(expected)
+    })
+
+    it('should return undefined for the press releases feed without a pressroom id', () => {
+      const value = {}
+
+      expect(prlog.feeds.getFeedUrl('press-releases', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a pressroom with its hint', () => {
+      const value = { pressroomId: 'Example_Co' }
+      const expected: FeedEntry = {
+        uri: 'https://pressroom.prlog.org/Example_Co/latest.xml',
+        hint: { key: 'prlog:press-releases' },
+      }
+
+      expect(prlog.feeds.getFeedEntry('press-releases', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write a pressroom feed over http as its main URL', () => {
+      const value = 'http://pressroom.prlog.org/Example_Co/latest.xml'
+      const expected = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+
+      expect(getMainFeedUrl(value, [prlog])).toBe(expected)
+    })
+
+    it('should return undefined for a pressroom feed already on its main URL', () => {
+      const value = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+
+      expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
+    })
+
+    it('should return undefined for a pressroom feed with a tracking query', () => {
+      const value = 'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example'
+
+      expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'http://example.com/Example_Co/latest.xml'
+
+      expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
+    })
+  })
+})

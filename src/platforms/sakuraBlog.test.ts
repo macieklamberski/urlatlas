@@ -1,0 +1,182 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { sakuraBlog } from './sakuraBlog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['http://alice.sblo.jp/index20.rdf', { key: 'sakura-blog:posts', format: 'rss' }],
+  ['http://alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
+  ['https://alice.sblo.jp/rss.xml', { key: 'sakura-blog:posts', format: 'rss' }],
+  ['http://www.alice.sblo.jp/index20.rdf', { key: 'sakura-blog:posts', format: 'rss' }],
+  ['http://www.alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
+]
+
+const leftAloneUrls = [
+  'http://alice.sblo.jp/index20.rdf',
+  'http://alice.sblo.jp/index.rdf',
+  'https://alice.sblo.jp/rss.xml',
+  'http://alice.sblo.jp/article/123456.html',
+  'http://example.com/index20.rdf',
+]
+
+describe('sakuraBlog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(sakuraBlog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an article page', () => {
+      const value = 'http://alice.sblo.jp/article/123456.html'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'http://alice.sblo.jp/'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another feed file on a blog', () => {
+      const value = 'http://alice.sblo.jp/atom.xml'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'http://blog.alice.sblo.jp/index20.rdf'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex domain', () => {
+      const value = 'http://sblo.jp/index20.rdf'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'http://www.sblo.jp/index.rdf'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the rss.xml path on the www host', () => {
+      const value = 'http://www.sblo.jp/rss.xml'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed of a Seesaa blog', () => {
+      const value = 'https://alice.seesaa.net/index20.rdf'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the RSS 2.0 feed path on another host', () => {
+      const value = 'http://example.com/index20.rdf'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the rss.xml path on another host', () => {
+      const value = 'https://example.com/rss.xml'
+
+      expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS 2.0 feed of the blog an article page is on', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
+      const params = {}
+      const expected = 'https://alice.sblo.jp/index20.rdf'
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the RDF feed of the blog an article page is on', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
+      const params = {}
+      const expected = 'https://alice.sblo.jp/index.rdf'
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the RSS 2.0 feed under a given scheme', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
+      const params = { scheme: 'http' }
+      const expected = 'http://alice.sblo.jp/index20.rdf'
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the RDF feed under a given scheme', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
+      const params = { scheme: 'http' }
+      const expected = 'http://alice.sblo.jp/index.rdf'
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      expect(sakuraBlog.feeds.getFeedUrl('posts')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the RSS 2.0 feed under a given scheme and rss.xml on the page scheme', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
+      const params = { scheme: 'http' }
+      const expected: FeedEntry = {
+        uri: ['http://alice.sblo.jp/index20.rdf', 'https://alice.sblo.jp/rss.xml'],
+        hint: { key: 'sakura-blog:posts', format: 'rss' },
+      }
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+    })
+
+    it('should build rss.xml over http for a page opened over http', () => {
+      const value = 'http://alice.sblo.jp/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: ['http://alice.sblo.jp/index20.rdf', 'http://alice.sblo.jp/rss.xml'],
+        hint: { key: 'sakura-blog:posts', format: 'rss' },
+      }
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+    })
+
+    it('should return the RDF feed alone', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
+      const params = { scheme: 'http' }
+      const expected: FeedEntry = {
+        uri: 'http://alice.sblo.jp/index.rdf',
+        hint: { key: 'sakura-blog:posts', format: 'rdf' },
+      }
+      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rdf')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(sakuraBlog.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [sakuraBlog])).toBeUndefined()
+    })
+  })
+})

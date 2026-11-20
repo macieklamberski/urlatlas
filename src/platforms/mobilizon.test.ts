@@ -1,0 +1,97 @@
+import { describe, expect, it } from 'bun:test'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { mobilizon } from './mobilizon.js'
+
+describe('mobilizon', () => {
+  describe('getFeedHint', () => {
+    it('should return undefined for a group feed on an instance, which nothing in the URL names', () => {
+      const value = 'https://example.org/@group/feed/atom'
+
+      expect(mobilizon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the instance feed', () => {
+      const value = 'https://example.org/feed/instance/atom'
+
+      expect(mobilizon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group page', () => {
+      const value = 'https://example.org/@group'
+
+      expect(mobilizon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the group feed on the instance of a group page', () => {
+      const value = 'https://example.org/@group/events'
+      const params = { group: 'group' }
+      const expected = 'https://example.org/@group/feed/atom'
+      const pageFeeds = mobilizon.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('group', params)).toBe(expected)
+    })
+
+    it('should build the instance feed on the instance of a group page', () => {
+      const value = 'https://example.org/@group/events'
+      const expected = 'https://example.org/feed/instance/atom'
+      const pageFeeds = mobilizon.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http instance', () => {
+      const value = 'http://example.org/'
+      const expected = 'http://example.org/feed/instance/atom'
+      const pageFeeds = mobilizon.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
+    })
+
+    it('should keep the port of an instance', () => {
+      const value = 'https://example.org:8443/search'
+      const expected = 'https://example.org:8443/feed/instance/atom'
+      const pageFeeds = mobilizon.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
+    })
+
+    it('should encode a space and a slash in the group name', () => {
+      const value = 'https://example.org/@group/events'
+      const params = { group: 'my group/x' }
+      const expected = 'https://example.org/@my%20group%2Fx/feed/atom'
+      const pageFeeds = mobilizon.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('group', params)).toBe(expected)
+    })
+
+    it('should return undefined for the group feed without a group', () => {
+      const value = 'https://example.org/@group/events'
+      const params = {}
+      const pageFeeds = mobilizon.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('group', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the instance feed without a page', () => {
+      expect(mobilizon.feeds.getFeedUrl('instance')).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(mobilizon.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a group feed on an instance', () => {
+      const value = 'http://example.org/@group/feed/atom'
+
+      expect(getMainFeedUrl(value, [mobilizon])).toBeUndefined()
+    })
+  })
+})

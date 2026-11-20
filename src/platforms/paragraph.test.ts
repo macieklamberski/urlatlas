@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { paragraph } from './paragraph.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
+  ['https://www.paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
+  ['https://paragraph.com/@alice/feed', { key: 'paragraph:blog' }],
+  ['https://paragraph.com/@alice/rss', { key: 'paragraph:blog' }],
+  ['https://paragraph.com/api/blogs/rss/@alice', { key: 'paragraph:blog' }],
+  ['https://paragraph.com/api/blogs/rss/%40alice', { key: 'paragraph:blog' }],
+  ['https://www.paragraph.com/api/blogs/rss/@alice', { key: 'paragraph:blog' }],
+  ['https://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
+  ['https://api.paragraph.com/blogs/rss/@alice/', { key: 'paragraph:blog' }],
+  ['http://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://paragraph.com/@alice/feed', 'https://paragraph.com/@alice/rss.xml'],
+  ['https://paragraph.com/@alice/rss', 'https://paragraph.com/@alice/rss.xml'],
+  ['https://paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
+  ['https://www.paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
+  ['https://www.paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
+  ['http://paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
+  ['http://api.paragraph.com/blogs/rss/@alice', 'https://api.paragraph.com/blogs/rss/@alice'],
+]
+
+describe('paragraph', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(paragraph.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://paragraph.com/@alice'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://paragraph.com/@alice/some-post'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the linked feed path without the at sign', () => {
+      const value = 'https://paragraph.com/alice/rss.xml'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the api feed path without the at sign', () => {
+      const value = 'https://api.paragraph.com/blogs/rss/alice'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the linked feed path on the api host', () => {
+      const value = 'https://api.paragraph.com/@alice/rss.xml'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the api feed path on another host', () => {
+      const value = 'https://example.com/blogs/rss/@alice'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the linked feed path on another host', () => {
+      const value = 'https://example.com/@alice/rss.xml'
+
+      expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed a blog page links', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://paragraph.com/@alice/rss.xml'
+
+      expect(paragraph.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a username', () => {
+      const value = {}
+
+      expect(paragraph.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the linked feed with the spellings that redirect to it', () => {
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://paragraph.com/@alice/rss.xml',
+          'https://paragraph.com/@alice/feed',
+          'https://paragraph.com/@alice/rss',
+          'https://paragraph.com/api/blogs/rss/@alice',
+        ],
+        hint: { key: 'paragraph:blog' },
+      }
+
+      expect(paragraph.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [paragraph])).toBe(expected)
+    })
+
+    it('should return undefined for the linked feed already on its main URL', () => {
+      const value = 'https://paragraph.com/@alice/rss.xml'
+
+      expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+    })
+
+    it('should return undefined for the api feed, which is no alias of the linked feed', () => {
+      const value = 'https://api.paragraph.com/blogs/rss/@alice'
+
+      expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+    })
+
+    it('should return undefined for the linked feed path on another host', () => {
+      const value = 'http://example.com/@alice/rss.xml'
+
+      expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+    })
+  })
+})
