@@ -70,6 +70,12 @@ describe('behance', () => {
 
       expect(behance.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a user feed of the search route', () => {
+      const value = 'https://www.behance.net/feeds/user?username=search'
+
+      expect(behance.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -89,6 +95,12 @@ describe('behance', () => {
 
     it('should return undefined for the portfolio feed without a username', () => {
       const value = {}
+
+      expect(behance.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the portfolio feed of the search route', () => {
+      const value = { username: 'search' }
 
       expect(behance.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
     })
@@ -140,6 +152,12 @@ describe('behance', () => {
 
     it('should return undefined for a profile page', () => {
       const value = 'https://behance.net/alice'
+
+      expect(getMainFeedUrl(value, [behance])).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed of the search route', () => {
+      const value = 'https://behance.net/feeds/user?username=search'
 
       expect(getMainFeedUrl(value, [behance])).toBeUndefined()
     })

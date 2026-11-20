@@ -79,6 +79,12 @@ describe('github', () => {
 
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a repository feed under the organizations route', () => {
+      const value = 'https://github.com/orgs/acme/releases.atom'
+
+      expect(github.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -100,6 +106,12 @@ describe('github', () => {
 
     it('should return undefined for a dotted name in place of the owner', () => {
       const value = 'http://www.github.com/robots.txt.atom'
+
+      expect(getMainFeedUrl(value, [github])).toBeUndefined()
+    })
+
+    it('should return undefined for a repository feed under the organizations route', () => {
+      const value = 'https://www.github.com/orgs/acme/releases.atom'
 
       expect(getMainFeedUrl(value, [github])).toBeUndefined()
     })
@@ -276,6 +288,15 @@ describe('github', () => {
       const value = { owner: 'robots.txt' }
 
       expect(github.feeds.getFeedUrl('activity', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a repository feed under the organizations route', () => {
+      const value = {
+        owner: 'orgs',
+        repo: 'acme',
+      }
+
+      expect(github.feeds.getFeedUrl('releases', value)).toBeUndefined()
     })
 
     it('should return undefined for an activity feed without an owner', () => {

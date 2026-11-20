@@ -79,6 +79,12 @@ describe('pinterest', () => {
 
       expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed path under a profile tab', () => {
+      const value = 'https://www.pinterest.com/alice/_saved.rss'
+
+      expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -120,6 +126,15 @@ describe('pinterest', () => {
 
       expect(pinterest.feeds.getFeedUrl('board', value)).toBeUndefined()
     })
+
+    it('should return undefined for the board feed of a profile tab', () => {
+      const value = {
+        username: 'alice',
+        board: '_saved',
+      }
+
+      expect(pinterest.feeds.getFeedUrl('board', value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -141,6 +156,12 @@ describe('pinterest', () => {
 
     it('should return undefined for a feed on a subdomain that is no country label', () => {
       const value = 'https://help.pinterest.com/alice/feed.rss'
+
+      expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under a profile tab', () => {
+      const value = 'https://uk.pinterest.com/alice/_saved.rss'
 
       expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
     })

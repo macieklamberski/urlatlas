@@ -76,6 +76,24 @@ describe('arena', () => {
 
       expect(arena.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed path under a profile view', () => {
+      const value = 'https://www.are.na/alice/followers/feed/rss'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under the feed of a profile', () => {
+      const value = 'https://www.are.na/alice/feed/feed/rss'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under an editorial article', () => {
+      const value = 'https://www.are.na/editorial/learning-to-float/feed/rss'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -113,6 +131,21 @@ describe('arena', () => {
 
       expect(arena.feeds.getFeedUrl('profile', value)).toBeUndefined()
     })
+
+    it('should return undefined for the channel feed of a profile view', () => {
+      const value = {
+        username: 'bob',
+        channel: 'followers',
+      }
+
+      expect(arena.feeds.getFeedUrl('channel', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the profile feed of the editorial route', () => {
+      const value = { username: 'editorial' }
+
+      expect(arena.feeds.getFeedUrl('profile', value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -121,6 +154,12 @@ describe('arena', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [arena])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under a profile view', () => {
+      const value = 'https://are.na/alice/followers/feed/rss'
+
       expect(getMainFeedUrl(value, [arena])).toBeUndefined()
     })
   })

@@ -80,6 +80,12 @@ describe('flipboard', () => {
 
       expect(flipboard.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed path under a profile tab', () => {
+      const value = 'https://flipboard.com/@BobWrites/followers.rss'
+
+      expect(flipboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -135,6 +141,15 @@ describe('flipboard', () => {
 
       expect(flipboard.feeds.getFeedUrl('profile', value)).toBeUndefined()
     })
+
+    it('should return undefined for the magazine feed of a profile tab', () => {
+      const value = {
+        username: 'erincooks',
+        magazine: 'followers',
+      }
+
+      expect(flipboard.feeds.getFeedUrl('magazine', value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -143,6 +158,12 @@ describe('flipboard', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [flipboard])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under a profile tab', () => {
+      const value = 'https://www.flipboard.com/@BobWrites/followers.rss'
+
       expect(getMainFeedUrl(value, [flipboard])).toBeUndefined()
     })
   })
