@@ -15,9 +15,7 @@ const feeds = defineFeedUrls(
     },
   ],
   // A show id is digits, and a word in its place answers 404.
-  {
-    checks: { showId: digitsRegex },
-  },
+  { checks: { showId: digitsRegex } },
 )
 
 export const spreaker = {

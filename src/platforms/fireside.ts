@@ -19,9 +19,7 @@ const feeds = defineFeedUrls(
     { key: 'tag', main: '{scheme}://{host}/tags/{tag}/rss' },
     { key: 'blog', main: '{scheme}://{host}/articles/rss' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const fireside = {

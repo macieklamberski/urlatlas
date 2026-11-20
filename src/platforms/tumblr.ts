@@ -17,9 +17,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/podcast/rss'],
     },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const tumblr = {

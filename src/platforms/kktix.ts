@@ -16,10 +16,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/events.atom', '{scheme}://{host}/events.atom?locale={locale}'],
     },
   ],
-  {
-    hosts,
-    checks: { locale: isLocale },
-  },
+  { hosts, checks: { locale: isLocale } },
 )
 
 export const kktix = {

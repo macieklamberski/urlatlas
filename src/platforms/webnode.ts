@@ -13,9 +13,7 @@ const feeds = defineFeedUrls(
     { key: 'articles', main: '{scheme}://{host}/rss/all.xml' },
     { key: 'section', main: '{scheme}://{host}/rss/{section}.xml' },
   ],
-  {
-    hosts,
-  },
+  { hosts },
 )
 
 export const webnode = {

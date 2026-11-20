@@ -24,9 +24,7 @@ const feeds = defineFeedUrls(
     { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
     { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
   ],
-  {
-    hosts,
-  },
+  { hosts },
 )
 
 export const gcsWeb = {

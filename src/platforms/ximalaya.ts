@@ -8,9 +8,7 @@ const feeds = defineFeedUrls(
   'ximalaya',
   [{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }],
   // An album id is digits.
-  {
-    checks: { albumId: digitsRegex },
-  },
+  { checks: { albumId: digitsRegex } },
 )
 
 export const ximalaya = {

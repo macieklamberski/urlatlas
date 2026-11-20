@@ -23,9 +23,7 @@ const feeds = defineFeedUrls(
     { key: 'comments', main: '{scheme}://{host}/latestcomments.rdf' },
     { key: 'commented', main: '{scheme}://{host}/comments.rdf' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const twoday = {

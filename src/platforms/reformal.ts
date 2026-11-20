@@ -8,9 +8,7 @@ const hosts = { tenants: ['reformal.ru', 'idea.informer.com'] }
 const feeds = defineFeedUrls(
   'reformal',
   [{ key: 'feedback', main: '{scheme}://{host}/proj/rss' }],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const reformal = {

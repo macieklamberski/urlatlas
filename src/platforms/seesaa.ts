@@ -15,9 +15,7 @@ const feeds = defineFeedUrls(
     // answers 404, which discovery drops.
     { key: 'podcast', main: '{scheme}://{host}/index_custom.rdf', format: 'rss' },
   ],
-  {
-    hosts,
-  },
+  { hosts },
 )
 
 export const seesaa = {

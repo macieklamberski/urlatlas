@@ -36,9 +36,7 @@ const feeds = defineFeedUrls(
     // A namespace or a project of any depth, after the rows its paths overlap.
     { key: 'activity', main: '{root}/{path*}.atom' },
   ],
-  {
-    hosts: { exact: hosts.exact },
-  },
+  { hosts: { exact: hosts.exact } },
 )
 
 export const gitlab = {

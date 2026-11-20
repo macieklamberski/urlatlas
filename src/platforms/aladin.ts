@@ -17,9 +17,7 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: 'https://blog.aladin.co.kr/{username}/rss' },
   ],
   // A category id is digits.
-  {
-    checks: { username: usernameRegex, categoryId: digitsRegex },
-  },
+  { checks: { username: usernameRegex, categoryId: digitsRegex } },
 )
 
 export const aladin = {

@@ -18,9 +18,7 @@ const feeds = defineFeedUrls(
     },
   ],
   // A podcast id is digits.
-  {
-    checks: { podcastId: digitsRegex },
-  },
+  { checks: { podcastId: digitsRegex } },
 )
 
 export const buzzsprout = {

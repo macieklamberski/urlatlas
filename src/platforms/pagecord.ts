@@ -17,9 +17,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/feed?tag={tag}', '{scheme}://{host}/feed.rss?tag={tag}'],
     },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const pagecord = {

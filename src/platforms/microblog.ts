@@ -31,9 +31,7 @@ const feeds = defineFeedUrls(
     { key: 'podcast', main: '{scheme}://{host}/podcast.xml', format: 'rss' },
     { key: 'podcast', main: '{scheme}://{host}/podcast.json', format: 'json' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const microblog = {

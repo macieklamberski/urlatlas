@@ -16,10 +16,7 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/rss?c={id}' },
   ],
   // A library id is digits, so a word in its place is no feed of the platform.
-  {
-    hosts,
-    checks: { id: digitsRegex },
-  },
+  { hosts, checks: { id: digitsRegex } },
 )
 
 export const bubblelife = {

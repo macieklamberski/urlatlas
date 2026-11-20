@@ -10,9 +10,7 @@ const feeds = defineFeedUrls(
     { key: 'products', main: '{scheme}://{host}/products.rss' },
     { key: 'products', main: '{scheme}://{host}/products.xml' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const bigCartel = {

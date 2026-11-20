@@ -9,9 +9,7 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/feed.xml' },
     { key: 'comments', main: '{scheme}://{host}/comentarios.xml' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const blogia = {

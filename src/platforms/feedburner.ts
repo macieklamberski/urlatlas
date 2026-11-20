@@ -19,9 +19,7 @@ const feeds = defineFeedUrls(
     },
   ],
   // FeedBurner reads no parameter of a feed URL, so every one is dropped.
-  {
-    keptParams: [],
-  },
+  { keptParams: [] },
 )
 
 // A path that starts with `~` is a click-through link to a post, as `/~r/{feed}/~3/{id}`. It is

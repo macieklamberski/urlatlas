@@ -13,9 +13,7 @@ const feeds = defineFeedUrls(
     { key: 'audiobook', main: 'https://librivox.org/rss/{audiobookId}' },
   ],
   // An audiobook id is digits, so a file such as rss/robots.txt is not one.
-  {
-    checks: { audiobookId: digitsRegex },
-  },
+  { checks: { audiobookId: digitsRegex } },
 )
 
 export const librivox = {

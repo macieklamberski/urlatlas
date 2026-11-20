@@ -35,9 +35,7 @@ const feeds = defineFeedUrls(
       main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}.atom',
     },
   ],
-  {
-    checks: { owner: ownerRegex },
-  },
+  { checks: { owner: ownerRegex } },
 )
 
 export const github = {

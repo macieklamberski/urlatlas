@@ -6,9 +6,7 @@ const hosts = { tenants: ['lepodcast.fr'] }
 const feeds = defineFeedUrls(
   'podcloud',
   [{ key: 'podcast', main: '{scheme}://{host}/rss', aliases: ['{scheme}://{host}/feed'] }],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const podcloud = {

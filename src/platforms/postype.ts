@@ -13,9 +13,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/rss'],
     },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const postype = {

@@ -12,9 +12,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/feed', '{scheme}://{host}/index.xml'],
     },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const tistory = {

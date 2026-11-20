@@ -17,9 +17,7 @@ const feeds = defineFeedUrls(
       aliases: ['https://api.plaza.rakuten.ne.jp/{username}/'],
     },
   ],
-  {
-    checks: { username: usernameRegex },
-  },
+  { checks: { username: usernameRegex } },
 )
 
 export const rakutenBlog = {

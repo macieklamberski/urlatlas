@@ -12,9 +12,7 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
     { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const dreamwidth = {

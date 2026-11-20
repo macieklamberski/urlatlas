@@ -7,9 +7,7 @@ const hosts = { tenants: ['ocnk.net'] }
 const feeds = defineFeedUrls(
   'ocnk',
   [{ key: 'products', main: '{scheme}://{host}/rss/rss.php', format: 'rdf' }],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const ocnk = {

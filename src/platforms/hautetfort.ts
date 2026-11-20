@@ -17,9 +17,7 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
     { key: 'posts', main: '{scheme}://{host}/index.rss', format: 'rss' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const hautetfort = {

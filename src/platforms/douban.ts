@@ -37,9 +37,7 @@ const feeds = defineFeedUrls(
     { key: 'popular-reviews', main: 'https://www.douban.com/feed/review/best' },
   ],
   // A subject id is digits.
-  {
-    checks: { subjectId: digitsRegex },
-  },
+  { checks: { subjectId: digitsRegex } },
 )
 
 export const douban = {

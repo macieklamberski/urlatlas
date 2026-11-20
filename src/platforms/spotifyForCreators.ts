@@ -9,9 +9,7 @@ const stationIdRegex = /^[\da-f].*$/i
 const feeds = defineFeedUrls(
   'spotify-for-creators',
   [{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }],
-  {
-    checks: { stationId: stationIdRegex },
-  },
+  { checks: { stationId: stationIdRegex } },
 )
 
 export const spotifyForCreators = {

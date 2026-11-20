@@ -7,9 +7,7 @@ const showIdRegex = /^[\w-]+$/
 const feeds = defineFeedUrls(
   'megaphone',
   [{ key: 'podcast', main: 'https://feeds.megaphone.fm/{showId}' }],
-  {
-    checks: { showId: showIdRegex },
-  },
+  { checks: { showId: showIdRegex } },
 )
 
 export const megaphone = {

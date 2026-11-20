@@ -25,9 +25,7 @@ const feeds = defineFeedUrls(
     { key: 'front-forum', main: '{scheme}://{host}/feed/front/{page}/{feed}.xml' },
     { key: 'pages', main: '{scheme}://{host}/feed/pages/{arguments*}' },
   ],
-  {
-    hosts,
-  },
+  { hosts },
 )
 
 export const wikidot = {

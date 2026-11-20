@@ -26,9 +26,7 @@ const feeds = defineFeedUrls(
     },
   ],
   // A user or playlist id is digits, and a word in its place answers 400 or 404.
-  {
-    checks: { userId: digitsRegex, playlistId: digitsRegex },
-  },
+  { checks: { userId: digitsRegex, playlistId: digitsRegex } },
 )
 
 export const soundcloud = {

@@ -71,10 +71,7 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
     },
   ],
-  {
-    hosts,
-    checks: { code: codeRegex },
-  },
+  { hosts, checks: { code: codeRegex } },
 )
 
 export const atypon = {

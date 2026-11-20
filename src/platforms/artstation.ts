@@ -14,9 +14,7 @@ const feeds = defineFeedUrls(
     { key: 'artwork', main: 'https://www.artstation.com/artwork.rss' },
     { key: 'portfolio', main: 'https://www.artstation.com/{username}.rss' },
   ],
-  {
-    checks: { username: usernameRegex },
-  },
+  { checks: { username: usernameRegex } },
 )
 
 export const artstation = {

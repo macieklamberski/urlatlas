@@ -208,10 +208,7 @@ const feeds = defineFeedUrls(
 // What holds for a feed's host holds for every page of the blog.
 const sites = defineUrls(
   [{ key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] }],
-  {
-    hosts,
-    isWwwTenantPrefix: true,
-  },
+  { hosts, isWwwTenantPrefix: true },
 )
 
 export const blogspot = {

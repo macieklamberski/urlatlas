@@ -27,10 +27,7 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/{locale}/collections/{handle}/{tags}.atom',
     },
   ],
-  {
-    hosts,
-    checks: { locale: isLocale },
-  },
+  { hosts, checks: { locale: isLocale } },
 )
 
 export const shopify = {

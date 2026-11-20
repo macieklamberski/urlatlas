@@ -11,9 +11,7 @@ const feedIdRegex =
 const feeds = defineFeedUrls(
   'podhome',
   [{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{feedId}' }],
-  {
-    checks: { feedId: feedIdRegex },
-  },
+  { checks: { feedId: feedIdRegex } },
 )
 
 export const podhome = {

@@ -23,10 +23,7 @@ const feeds = defineFeedUrls(
     { key: 'news', main: '{root}/cgi-bin/koha/opac-news-rss.pl' },
   ],
   // A list is named by its shelf number, which is digits.
-  {
-    hosts,
-    checks: { shelfNumber: digitsRegex },
-  },
+  { hosts, checks: { shelfNumber: digitsRegex } },
 )
 
 export const koha = {

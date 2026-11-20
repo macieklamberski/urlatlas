@@ -54,9 +54,7 @@ const feeds = defineFeedUrls(
       return { key, main: `${feedUrl}?playlist_id={playlistId}` }
     }),
   ],
-  {
-    checks: { channelId: channelIdRegex, playlistId: isPlaylistId },
-  },
+  { checks: { channelId: channelIdRegex, playlistId: isPlaylistId } },
 )
 
 export const youtube = {

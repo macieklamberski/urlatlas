@@ -9,9 +9,7 @@ const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
 const feeds = defineFeedUrls(
   'redcircle',
   [{ key: 'show', main: 'https://feeds.redcircle.com/{showUuid}' }],
-  {
-    checks: { showUuid: uuidRegex },
-  },
+  { checks: { showUuid: uuidRegex } },
 )
 
 export const redcircle = {

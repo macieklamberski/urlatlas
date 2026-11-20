@@ -21,9 +21,7 @@ const feeds = defineFeedUrls(
     },
     { key: 'tag', main: '{scheme}://{host}/tag/{tag}/feed.rss', format: 'rss' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const pika = {

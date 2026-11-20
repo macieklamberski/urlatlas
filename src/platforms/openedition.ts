@@ -54,9 +54,7 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  {
-    checks: { journal: journalRegex },
-  },
+  { checks: { journal: journalRegex } },
 )
 
 export const openedition = {

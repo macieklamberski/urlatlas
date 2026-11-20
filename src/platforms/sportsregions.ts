@@ -24,10 +24,7 @@ const feeds = defineFeedUrls(
     },
   ],
   // An event type id and a group id are digits.
-  {
-    hosts,
-    checks: { typeId: digitsRegex, groupId: digitsRegex },
-  },
+  { hosts, checks: { typeId: digitsRegex, groupId: digitsRegex } },
 )
 
 export const sportsregions = {

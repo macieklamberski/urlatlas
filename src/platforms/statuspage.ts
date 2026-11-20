@@ -11,9 +11,7 @@ const feeds = defineFeedUrls(
     { key: 'history', main: '{scheme}://{host}/history.rss', format: 'rss' },
     { key: 'history', main: '{scheme}://{host}/history.atom', format: 'atom' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const statuspage = {

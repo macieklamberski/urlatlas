@@ -12,9 +12,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/rss.xml'],
     },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const travellerspoint = {

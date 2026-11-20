@@ -20,9 +20,7 @@ const feeds = defineFeedUrls(
     },
   ],
   // A fiction id is digits.
-  {
-    checks: { fictionId: digitsRegex },
-  },
+  { checks: { fictionId: digitsRegex } },
 )
 
 export const royalroad = {

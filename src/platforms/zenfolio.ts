@@ -14,9 +14,7 @@ const feeds = defineFeedUrls(
     { key: 'blog', main: '{scheme}://{host}/blog.rss', format: 'rss' },
     { key: 'blog', main: '{scheme}://{host}/blog.atom', format: 'atom' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const zenfolio = {

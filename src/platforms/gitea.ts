@@ -36,9 +36,7 @@ const feeds = defineFeedUrls(
     },
     { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch/{path*}', format: 'rss' },
   ],
-  {
-    hosts: { exact: hosts.exact },
-  },
+  { hosts: { exact: hosts.exact } },
 )
 
 export const gitea = {

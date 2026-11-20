@@ -25,9 +25,7 @@ const feeds = defineFeedUrls(
     },
     { key: 'user-activity', main: '{scheme}://{host}/changes/profile/{user}?mode=rss' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const purot = {

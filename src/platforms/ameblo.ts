@@ -27,9 +27,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{username}/rss.html'],
     },
   ],
-  {
-    hosts: { exact: hosts.exact },
-  },
+  { hosts: { exact: hosts.exact } },
 )
 
 export const ameblo = {

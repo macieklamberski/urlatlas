@@ -22,9 +22,7 @@ const feeds = defineFeedUrls(
     { key: 'all-posts', main: 'https://zenn.dev/{username}/feed?all=1' },
     { key: 'trending', main: 'https://zenn.dev/feed' },
   ],
-  {
-    checks: { username: isUsername },
-  },
+  { checks: { username: isUsername } },
 )
 
 export const zenn = {

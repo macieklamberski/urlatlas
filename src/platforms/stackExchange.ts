@@ -42,10 +42,7 @@ const feeds = defineFeedUrls(
     { key: 'newest', main: '{scheme}://{host}/feeds/month' },
   ],
   // A question id and a user id are digits.
-  {
-    hosts,
-    checks: { questionId: digitsRegex, userId: digitsRegex },
-  },
+  { hosts, checks: { questionId: digitsRegex, userId: digitsRegex } },
 )
 
 export const stackExchange = {

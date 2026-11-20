@@ -156,9 +156,7 @@ const feeds = defineFeedUrls(
       aliases: ['https://beta.blogger.com/feeds/{path*}?alt=rss'],
     },
   ],
-  {
-    keptParams: feedParams,
-  },
+  { keptParams: feedParams },
 )
 
 const sites = defineUrls([

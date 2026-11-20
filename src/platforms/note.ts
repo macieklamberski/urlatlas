@@ -27,9 +27,7 @@ const feeds = defineFeedUrls(
       aliases: ['https://note.mu/{username}/rss'],
     },
   ],
-  {
-    checks: { username: usernameRegex },
-  },
+  { checks: { username: usernameRegex } },
 )
 
 export const note = {

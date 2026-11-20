@@ -10,9 +10,7 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
     { key: 'posts', main: '{scheme}://{host}/feed.json', format: 'json' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const weblogLol = {

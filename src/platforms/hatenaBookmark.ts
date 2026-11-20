@@ -50,9 +50,7 @@ const feeds = defineFeedUrls(
     { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?sort={sort}&mode=rss' },
     { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?mode=rss' },
   ],
-  {
-    checks: { category: isCategory, username: usernameRegex },
-  },
+  { checks: { category: isCategory, username: usernameRegex } },
 )
 
 export const hatenaBookmark = {

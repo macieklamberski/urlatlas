@@ -16,9 +16,7 @@ const feeds = defineFeedUrls(
     { key: 'tag', main: 'https://dev.to/feed/tag/{tag}' },
     { key: 'posts', main: 'https://dev.to/feed/{owner}' },
   ],
-  {
-    checks: { owner: ownerRegex },
-  },
+  { checks: { owner: ownerRegex } },
 )
 
 export const devto = {

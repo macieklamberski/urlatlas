@@ -26,9 +26,7 @@ const feeds = defineFeedUrls(
       aliases: ['https://gist.github.com/{username}/forks.atom'],
     },
   ],
-  {
-    checks: { username: isUsername },
-  },
+  { checks: { username: isUsername } },
 )
 
 export const githubGist = {

@@ -19,9 +19,7 @@ const feeds = defineFeedUrls(
     { key: 'messages', main: '{root}/new.atom', isBuildOnly: true },
     { key: 'thread', main: '{root}/{messageId}/t.atom', isBuildOnly: true },
   ],
-  {
-    checks: { inbox: (value) => !fileRegex.test(value) },
-  },
+  { checks: { inbox: (value) => !fileRegex.test(value) } },
 )
 
 export const publicInbox = {

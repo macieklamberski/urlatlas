@@ -10,9 +10,7 @@ const feeds = defineFeedUrls(
     { key: 'timeline', main: '{scheme}://{host}/feed/user/{username}/timeline' },
     { key: 'blog', main: '{scheme}://{host}/feed/blog/all' },
   ],
-  {
-    hosts,
-  },
+  { hosts },
 )
 
 export const bangumi = {

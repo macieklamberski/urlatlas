@@ -30,9 +30,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/RSS/100/RSS/'],
     },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const shinobi = {

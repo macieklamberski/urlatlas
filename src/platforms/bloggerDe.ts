@@ -16,9 +16,7 @@ const feeds = defineFeedUrls(
     { key: 'posts-comments', main: '{scheme}://{host}/rss?show=all' },
     { key: 'topic', main: '{scheme}://{host}/rss?topic={topic}' },
   ],
-  {
-    hosts: { tenants: hosts.tenants },
-  },
+  { hosts: { tenants: hosts.tenants } },
 )
 
 export const bloggerDe = {
