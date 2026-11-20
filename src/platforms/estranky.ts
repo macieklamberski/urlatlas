@@ -65,5 +65,5 @@ const pages = [] as const
 export const estranky = {
   hosts,
   feeds: defineFeedUrls('estranky', feeds, { hosts, isWwwTenantPrefix: true, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
 } satisfies Platform

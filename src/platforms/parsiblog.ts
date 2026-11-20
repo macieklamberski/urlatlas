@@ -26,5 +26,5 @@ const pages = [] as const
 export const parsiblog = {
   hosts,
   feeds: defineFeedUrls('parsiblog', feeds, { hosts, isWwwTenantPrefix: true }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform

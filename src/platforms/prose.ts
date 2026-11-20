@@ -37,5 +37,5 @@ const pages = [] as const
 export const prose = {
   hosts,
   feeds: defineFeedUrls('prose', feeds, { hosts, isWwwTenant: true }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isWwwTenant: true }),
 } satisfies Platform
