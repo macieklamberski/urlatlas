@@ -87,6 +87,19 @@ describe('comicfury', () => {
 
       expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the reader hint for a comic name with a hyphen', () => {
+      const value = 'https://comicfury.com/read/alice-comic/rss'
+      const expected: FeedHint = { key: 'comicfury:reader' }
+
+      expect(comicfury.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a reader feed of a comic name with an underscore', () => {
+      const value = 'https://comicfury.com/read/alice_comic/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -142,6 +155,12 @@ describe('comicfury', () => {
 
       expect(comicfury.feeds.getFeedUrl('reader', value)).toBeUndefined()
     })
+
+    it('should return undefined for the reader feed of a comic name with an underscore', () => {
+      const value = { comic: 'alice_comic' }
+
+      expect(comicfury.feeds.getFeedUrl('reader', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -188,6 +207,12 @@ describe('comicfury', () => {
 
     it('should return undefined for a comic feed on another comic domain', () => {
       const value = 'https://alice.webcomic.ws/rss'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+
+    it('should return undefined for a reader feed of a comic name with an underscore', () => {
+      const value = 'http://www.comicfury.com/read/alice_comic/rss'
 
       expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
     })

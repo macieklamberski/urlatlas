@@ -131,6 +131,12 @@ describe('douban', () => {
 
       expect(douban.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a subject feed of an id that is not digits', () => {
+      const value = 'https://www.douban.com/feed/subject/the-hobbit/reviews'
+
+      expect(douban.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -216,6 +222,12 @@ describe('douban', () => {
 
       expect(douban.feeds.getFeedUrl('popular-reviews')).toBe(expected)
     })
+
+    it('should return undefined for the subject reviews feed of an id that is not digits', () => {
+      const value = { subjectId: 'the-hobbit' }
+
+      expect(douban.feeds.getFeedUrl('subject-reviews', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedSpellings', () => {
@@ -251,6 +263,12 @@ describe('douban', () => {
     })
 
     it.each(unchangedValues)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [douban])).toBeUndefined()
+    })
+
+    it('should return undefined for a section host subject feed of an id that is not digits', () => {
+      const value = 'https://book.douban.com/feed/subject/the-hobbit/reviews'
+
       expect(getMainFeedUrl(value, [douban])).toBeUndefined()
     })
   })

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 // A blog is one label under fc2.net.
 const hosts = { tenants: ['fc2.net'] }
@@ -17,7 +18,8 @@ const feeds = defineFeedUrls(
     { key: 'category', main: '{scheme}://{host}/?xml&category={category}' },
     { key: 'tag', main: '{scheme}://{host}/?xml&utag={tag}' },
   ],
-  { hosts: { tenants: [...hosts.tenants, blogDomainRegex] } },
+  // A category is named by its number, as in /blog-category-12.html.
+  { hosts: { tenants: [...hosts.tenants, blogDomainRegex] }, checks: { category: digitsRegex } },
 )
 
 export const fc2 = {

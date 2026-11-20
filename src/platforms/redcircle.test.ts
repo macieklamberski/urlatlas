@@ -47,6 +47,12 @@ describe('redcircle', () => {
 
       expect(redcircle.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed path of a show slug', () => {
+      const value = 'https://feeds.redcircle.com/alice-show'
+
+      expect(redcircle.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -59,6 +65,12 @@ describe('redcircle', () => {
 
     it('should return undefined for the show feed without a show uuid', () => {
       const value = {}
+
+      expect(redcircle.feeds.getFeedUrl('show', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the show feed of a show slug', () => {
+      const value = { showUuid: 'alice-show' }
 
       expect(redcircle.feeds.getFeedUrl('show', value)).toBeUndefined()
     })
@@ -98,6 +110,12 @@ describe('redcircle', () => {
 
     it('should return undefined for another host', () => {
       const value = 'http://example.com/00000000-0000-4000-8000-000000000000'
+
+      expect(getMainFeedUrl(value, [redcircle])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path of a show slug', () => {
+      const value = 'http://feeds.redcircle.com/alice-show'
 
       expect(getMainFeedUrl(value, [redcircle])).toBeUndefined()
     })

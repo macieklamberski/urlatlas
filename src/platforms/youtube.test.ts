@@ -123,6 +123,32 @@ describe('youtube', () => {
 
       expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the playlist hint for a curated YouTube Music list', () => {
+      const value =
+        'https://www.youtube.com/feeds/videos.xml?playlist_id=RDCLAK5uy_aBcDeFgHiJkLmNoP'
+      const expected: FeedHint = { key: 'youtube:playlist' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a channel feed of an id without the UC prefix', () => {
+      const value = 'https://www.youtube.com/feeds/videos.xml?channel_id=alice'
+
+      expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist feed of the Watch Later list', () => {
+      const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=WL'
+
+      expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist feed of a mix', () => {
+      const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=RDaBcDeFgHiJk'
+
+      expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -170,6 +196,18 @@ describe('youtube', () => {
         expect(youtube.feeds.getFeedUrl(key, value)).toBe(expected)
       },
     )
+
+    it('should return undefined for the channel feed of an id without the UC prefix', () => {
+      const value = { channelId: 'alice' }
+
+      expect(youtube.feeds.getFeedUrl('all', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the playlist feed of the Watch Later list', () => {
+      const value = { playlistId: 'WL' }
+
+      expect(youtube.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -221,6 +259,18 @@ describe('youtube', () => {
 
     it('should return undefined for a channel page', () => {
       const value = 'https://www.youtube.com/channel/UCaBcDeFgHiJkLmNoPqRsTuV'
+
+      expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed of an id without the UC prefix', () => {
+      const value = 'https://youtube.com/feeds/videos.xml?channel_id=alice'
+
+      expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist feed of the Watch Later list', () => {
+      const value = 'https://youtube.com/feeds/videos.xml?playlist_id=WL'
 
       expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
     })

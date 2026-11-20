@@ -90,6 +90,24 @@ describe('libsyn', () => {
 
       expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed of a show id that is not digits', () => {
+      const value = 'https://feeds.libsyn.com/my-show/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the feeds host without a show id', () => {
+      const value = 'https://feeds.libsyn.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a sites host feed of a show id that is not digits', () => {
+      const value = 'https://sites.libsyn.com/my-show/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -164,6 +182,12 @@ describe('libsyn', () => {
 
       expect(libsyn.feeds.getFeedUrl('category', value)).toBeUndefined()
     })
+
+    it('should return undefined for the podcast feed of a show id that is not digits', () => {
+      const value = { showId: 'my-show' }
+
+      expect(libsyn.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedSpellings', () => {
@@ -226,6 +250,12 @@ describe('libsyn', () => {
 
     it('should return undefined for a podcast page', () => {
       const value = 'https://alice.libsyn.com/website'
+
+      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed of a show id that is not digits', () => {
+      const value = 'https://feeds.libsyn.com/my-show'
 
       expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
     })
