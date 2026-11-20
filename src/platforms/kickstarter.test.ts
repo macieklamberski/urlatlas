@@ -1,0 +1,158 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { kickstarter } from './kickstarter.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://www.kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
+  ['https://www.kickstarter.com/projects/12345/example/posts.atom', { key: 'kickstarter:updates' }],
+  ['https://kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
+  ['http://www.kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
+  ['https://www.kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
+  ['https://kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
+  ['http://www.kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
+  ['https://www.kickstarter.com/pages/example.atom', { key: 'kickstarter:page' }],
+  ['http://kickstarter.com/pages/example.atom', { key: 'kickstarter:page' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://kickstarter.com/projects/alice/example/posts.atom',
+    'https://www.kickstarter.com/projects/alice/example/posts.atom',
+  ],
+  [
+    'http://www.kickstarter.com/projects/alice/example/posts.atom',
+    'https://www.kickstarter.com/projects/alice/example/posts.atom',
+  ],
+  ['https://kickstarter.com/projects/feed.atom', 'https://www.kickstarter.com/projects/feed.atom'],
+  [
+    'http://www.kickstarter.com/projects/feed.atom',
+    'https://www.kickstarter.com/projects/feed.atom',
+  ],
+  ['http://kickstarter.com/pages/example.atom', 'https://www.kickstarter.com/pages/example.atom'],
+]
+
+const leftAloneUrls = [
+  'https://www.kickstarter.com/projects/alice/example/posts.atom',
+  'https://www.kickstarter.com/projects/feed.atom',
+  'https://www.kickstarter.com/pages/example.atom',
+  'https://kickstarter.com/projects/alice/example',
+]
+
+describe('kickstarter', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(kickstarter.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the site blog feed', () => {
+      const value = 'https://www.kickstarter.com/blog.atom'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a curated page', () => {
+      const value = 'https://www.kickstarter.com/pages/example'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a project page', () => {
+      const value = 'https://www.kickstarter.com/projects/alice/example'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an updates feed path without a project', () => {
+      const value = 'https://www.kickstarter.com/projects/alice/posts.atom'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed below a curated page', () => {
+      const value = 'https://www.kickstarter.com/pages/example/more.atom'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the projects feed path on a subdomain', () => {
+      const value = 'https://status.kickstarter.com/projects/feed.atom'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the updates feed path on another host', () => {
+      const value = 'https://example.com/projects/alice/example/posts.atom'
+
+      expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the new projects feed', () => {
+      const expected = 'https://www.kickstarter.com/projects/feed.atom'
+
+      expect(kickstarter.feeds.getFeedUrl('projects')).toBe(expected)
+    })
+
+    it('should build the updates feed of a project', () => {
+      const value = {
+        creator: 'alice',
+        project: 'example',
+      }
+      const expected = 'https://www.kickstarter.com/projects/alice/example/posts.atom'
+
+      expect(kickstarter.feeds.getFeedUrl('updates', value)).toBe(expected)
+    })
+
+    it('should return undefined for the updates feed without a project', () => {
+      const value = { creator: 'alice' }
+
+      expect(kickstarter.feeds.getFeedUrl('updates', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the updates feed without a creator', () => {
+      const value = { project: 'example' }
+
+      expect(kickstarter.feeds.getFeedUrl('updates', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a curated page', () => {
+      const value = { name: 'tees' }
+      const expected = 'https://www.kickstarter.com/pages/tees.atom'
+
+      expect(kickstarter.feeds.getFeedUrl('page', value)).toBe(expected)
+    })
+
+    it('should return undefined for the curated page feed without a name', () => {
+      const value = {}
+
+      expect(kickstarter.feeds.getFeedUrl('page', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the updates feed of a project with its hint', () => {
+      const value = {
+        creator: 'alice',
+        project: 'example',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://www.kickstarter.com/projects/alice/example/posts.atom',
+        hint: { key: 'kickstarter:updates' },
+      }
+
+      expect(kickstarter.feeds.getFeedEntry('updates', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [kickstarter])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [kickstarter])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { transistor } from './transistor.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://feeds.transistor.fm/bob-podcast', { key: 'transistor:podcast' }],
+  ['https://feeds.transistor.fm/alice.show', { key: 'transistor:podcast' }],
+  ['https://feeds.transistor.fm/bob-podcast/', { key: 'transistor:podcast' }],
+  ['http://feeds.transistor.fm/bob-podcast', { key: 'transistor:podcast' }],
+]
+
+describe('transistor', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(transistor.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'https://bob-podcast.transistor.fm/'
+
+      expect(transistor.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed host root', () => {
+      const value = 'https://feeds.transistor.fm/'
+
+      expect(transistor.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a nested path on the feed host', () => {
+      const value = 'https://feeds.transistor.fm/bob-podcast/episodes'
+
+      expect(transistor.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://transistor.fm/bob-podcast'
+
+      expect(transistor.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/bob-podcast'
+
+      expect(transistor.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the podcast feed of a slug', () => {
+      const value = { slug: 'bob-podcast' }
+      const expected = 'https://feeds.transistor.fm/bob-podcast'
+
+      expect(transistor.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should keep a dot in a slug', () => {
+      const value = { slug: 'alice.show' }
+      const expected = 'https://feeds.transistor.fm/alice.show'
+
+      expect(transistor.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should encode a space in a slug', () => {
+      const value = { slug: 'bob podcast' }
+      const expected = 'https://feeds.transistor.fm/bob%20podcast'
+
+      expect(transistor.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a slug', () => {
+      const value = {}
+
+      expect(transistor.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the podcast feed of a slug with its hint', () => {
+      const value = { slug: 'bob-podcast' }
+      const expected: FeedEntry = {
+        uri: 'https://feeds.transistor.fm/bob-podcast',
+        hint: { key: 'transistor:podcast' },
+      }
+
+      expect(transistor.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write a podcast feed over http under https', () => {
+      const value = 'http://feeds.transistor.fm/bob-podcast'
+      const expected = 'https://feeds.transistor.fm/bob-podcast'
+
+      expect(getMainFeedUrl(value, [transistor])).toBe(expected)
+    })
+
+    it('should return undefined for a podcast feed already on its main URL', () => {
+      const value = 'https://feeds.transistor.fm/bob-podcast'
+
+      expect(getMainFeedUrl(value, [transistor])).toBeUndefined()
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'http://bob-podcast.transistor.fm/'
+
+      expect(getMainFeedUrl(value, [transistor])).toBeUndefined()
+    })
+  })
+})

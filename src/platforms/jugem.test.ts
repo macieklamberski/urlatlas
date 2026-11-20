@@ -1,0 +1,216 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { jugem } from './jugem.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.jugem.jp/?mode=rss', { key: 'jugem:posts', format: 'rdf' }],
+  ['http://alice.jugem.cc/?mode=rss', { key: 'jugem:posts', format: 'rdf' }],
+  ['https://alice.jugem.jp/index.rdf', { key: 'jugem:posts', format: 'rdf' }],
+  ['https://alice.jugem.jp/?mode=atom', { key: 'jugem:posts', format: 'atom' }],
+  ['http://alice.jugem.jp/?mode=atom', { key: 'jugem:posts', format: 'atom' }],
+  ['https://alice.jugem.cc/?mode=atom', { key: 'jugem:posts', format: 'atom' }],
+  ['https://alice.jugem.jp/atom.xml', { key: 'jugem:posts', format: 'atom' }],
+  ['http://alice.jugem.jp/atom.xml', { key: 'jugem:posts', format: 'atom' }],
+  ['http://jugem.jp/theme/c12/3456/rss', { key: 'jugem:theme', format: 'rdf' }],
+  ['https://jugem.jp/theme/c12/3456/rss', { key: 'jugem:theme', format: 'rdf' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice.jugem.jp/index.rdf', 'https://alice.jugem.jp/?mode=rss'],
+  ['https://alice.jugem.jp/atom.xml', 'https://alice.jugem.jp/?mode=atom'],
+  ['http://alice.jugem.jp/atom.xml', 'http://alice.jugem.jp/?mode=atom'],
+]
+
+const leftAloneUrls = [
+  'https://alice.jugem.jp/?mode=rss',
+  'http://alice.jugem.cc/?mode=rss',
+  'https://alice.jugem.jp/?mode=atom',
+  'http://jugem.jp/theme/c12/3456/rss',
+  'https://alice.jugem.jp/?eid=123',
+  'http://blog.example.com/index.rdf',
+]
+
+describe('jugem', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(jugem.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a theme page', () => {
+      const value = 'http://jugem.jp/theme/c12/3456/'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a theme feed path on a blog', () => {
+      const value = 'http://alice.jugem.jp/theme/c12/3456/rss'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://alice.jugem.jp/?eid=123'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'https://alice.jugem.jp/'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a mode no row lists', () => {
+      const value = 'https://alice.jugem.jp/?mode=rss2'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query on the apex portal', () => {
+      const value = 'https://jugem.jp/?mode=rss'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query on the www portal', () => {
+      const value = 'https://www.jugem.jp/?mode=atom'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query on a nested subdomain', () => {
+      const value = 'https://blog.alice.jugem.jp/?mode=rss'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query on a custom domain', () => {
+      const value = 'http://blog.example.com/?mode=rss'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an index.rdf on a custom domain', () => {
+      const value = 'http://blog.example.com/index.rdf'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS 1.0 feed of the blog a post page is on', () => {
+      const value = 'https://alice.jugem.jp/?eid=123'
+      const expected = 'https://alice.jugem.jp/?mode=rss'
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rdf')).toBe(expected)
+    })
+
+    it('should build the Atom feed of the blog a post page is on', () => {
+      const value = 'https://alice.jugem.jp/?eid=123'
+      const expected = 'https://alice.jugem.jp/?mode=atom'
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog on jugem.cc', () => {
+      const value = 'http://alice.jugem.cc/'
+      const expected = 'http://alice.jugem.cc/?mode=rss'
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rdf')).toBe(expected)
+    })
+
+    it('should build the RSS 1.0 feed of a blog on a custom domain', () => {
+      const value = 'http://blog.example.com/'
+      const expected = 'http://blog.example.com/?mode=rss'
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rdf')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a blog on a custom domain', () => {
+      const value = 'http://blog.example.com/'
+      const expected = 'http://blog.example.com/?mode=atom'
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+    })
+
+    it('should build the feed of a theme', () => {
+      const value = {
+        category: 'c12',
+        theme: '3456',
+      }
+      const expected = 'http://jugem.jp/theme/c12/3456/rss'
+
+      expect(jugem.feeds.getFeedUrl('theme', value)).toBe(expected)
+    })
+
+    it('should build the theme feed over http for a theme page over https', () => {
+      const value = 'https://jugem.jp/theme/c12/3456/'
+      const params = {
+        category: 'c12',
+        theme: '3456',
+      }
+      const expected = 'http://jugem.jp/theme/c12/3456/rss'
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('theme', params, 'rdf')).toBe(expected)
+    })
+
+    it('should return undefined for the theme feed without a theme', () => {
+      const value = { category: 'c12' }
+
+      expect(jugem.feeds.getFeedUrl('theme', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(jugem.feeds.getFeedUrl('posts', value, 'rdf')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the RSS 1.0 feed under ?mode=rss and at /index.rdf', () => {
+      const value = 'https://alice.jugem.jp/?eid=123'
+      const expected: FeedEntry = {
+        uri: ['https://alice.jugem.jp/?mode=rss', 'https://alice.jugem.jp/index.rdf'],
+        hint: {
+          key: 'jugem:posts',
+          format: 'rdf',
+        },
+      }
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rdf')).toEqual(expected)
+    })
+
+    it('should return the Atom feed under ?mode=atom and at /atom.xml', () => {
+      const value = 'https://alice.jugem.jp/?eid=123'
+      const expected: FeedEntry = {
+        uri: ['https://alice.jugem.jp/?mode=atom', 'https://alice.jugem.jp/atom.xml'],
+        hint: {
+          key: 'jugem:posts',
+          format: 'atom',
+        },
+      }
+      const pageFeeds = jugem.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', {}, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [jugem])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [jugem])).toBeUndefined()
+    })
+  })
+})

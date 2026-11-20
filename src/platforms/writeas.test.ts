@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { writeas } from './writeas.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://write.as/quietquill/feed/', { key: 'writeas:blog' }],
+  ['https://write.as/quietquill/feed', { key: 'writeas:blog' }],
+  ['http://write.as/quietquill/feed/', { key: 'writeas:blog' }],
+  ['https://www.write.as/quietquill/feed/', { key: 'writeas:blog' }],
+  ['https://write.as/carol/tag:mindset/feed/', { key: 'writeas:tag' }],
+  ['https://write.as/bob/tag:s%C3%B6dermalm/feed/', { key: 'writeas:tag' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
+  ['https://www.write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
+]
+
+const leftAloneUrls = [
+  'https://write.as/quietquill/feed/',
+  'https://write.as/quietquill/feed',
+  'https://write.as/carol/tag:mindset/feed/',
+  'https://write.as/quietquill',
+  'https://example.com/quietquill/feed/',
+]
+
+describe('writeas', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(writeas.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://write.as/quietquill'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://write.as/carol/tag:mindset'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below a post', () => {
+      const value = 'https://write.as/quietquill/a-quiet-morning/feed/'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path with no blog above it', () => {
+      const value = 'https://write.as/feed/'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/quietquill/feed/'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a blog', () => {
+      const value = { username: 'quietquill' }
+      const expected = 'https://write.as/quietquill/feed/'
+
+      expect(writeas.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = {
+        username: 'carol',
+        tag: 'mindset',
+      }
+      const expected = 'https://write.as/carol/tag:mindset/feed/'
+
+      expect(writeas.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII tag', () => {
+      const value = {
+        username: 'bob',
+        tag: 'södermalm',
+      }
+      const expected = 'https://write.as/bob/tag:s%C3%B6dermalm/feed/'
+
+      expect(writeas.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should encode a space in a tag', () => {
+      const value = {
+        username: 'bob',
+        tag: 'slow living',
+      }
+      const expected = 'https://write.as/bob/tag:slow%20living/feed/'
+
+      expect(writeas.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = { username: 'carol' }
+
+      expect(writeas.feeds.getFeedUrl('tag', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog feed without a username', () => {
+      const value = {}
+
+      expect(writeas.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [writeas])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [writeas])).toBeUndefined()
+    })
+  })
+})

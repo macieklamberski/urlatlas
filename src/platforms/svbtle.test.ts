@@ -1,0 +1,119 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { svbtle } from './svbtle.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
+  ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
+  ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
+  ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
+]
+
+const leftAloneUrls = [
+  'https://alice.svbtle.com/feed',
+  'http://alice.svbtle.com/feed',
+  'https://alice.svbtle.com/a-post',
+  'http://example.com/feed',
+]
+
+describe('svbtle', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(svbtle.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://alice.svbtle.com/a-post'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below the feed', () => {
+      const value = 'https://alice.svbtle.com/feed/extra'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the apex', () => {
+      const value = 'https://svbtle.com/feed'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the www host', () => {
+      const value = 'https://www.svbtle.com/feed'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www in front of a blog', () => {
+      const value = 'https://www.alice.svbtle.com/feed'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.svbtle.com/feed'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/feed'
+
+      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of the blog a post is on', () => {
+      const value = 'https://alice.svbtle.com/a-post'
+      const expected = 'https://alice.svbtle.com/feed'
+      const pageFeeds = svbtle.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://alice.svbtle.com/'
+      const expected = 'http://alice.svbtle.com/feed'
+      const pageFeeds = svbtle.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog on a custom domain', () => {
+      const value = 'https://example.com/a-post'
+      const expected = 'https://example.com/feed'
+      const pageFeeds = svbtle.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a blog', () => {
+      const value = 'posts'
+
+      expect(svbtle.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the posts feed of a blog with its hint', () => {
+      const value = 'https://alice.svbtle.com/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.svbtle.com/feed',
+        hint: { key: 'svbtle:posts' },
+      }
+      const pageFeeds = svbtle.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [svbtle])).toBeUndefined()
+    })
+  })
+})

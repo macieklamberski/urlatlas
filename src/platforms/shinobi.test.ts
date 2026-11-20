@@ -1,0 +1,236 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { shinobi } from './shinobi.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.blog.shinobi.jp/RSS/', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/200/', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/200', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/RSS', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/200/RSS', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/OPML', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/091/', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/091', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/091/index.rdf', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/ATOM/', { key: 'shinobi:posts', format: 'atom' }],
+  ['http://example.blog.shinobi.jp/ATOM/', { key: 'shinobi:posts', format: 'atom' }],
+  ['http://example.blog.shinobi.jp/atom', { key: 'shinobi:posts', format: 'atom' }],
+  ['https://example.blog.shinobi.jp/RSS/100/', { key: 'shinobi:posts', format: 'rdf' }],
+  ['https://example.blog.shinobi.jp/RSS/100', { key: 'shinobi:posts', format: 'rdf' }],
+  ['https://example.blog.shinobi.jp/RSS/100/RSS', { key: 'shinobi:posts', format: 'rdf' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://example.blog.shinobi.jp/RSS/200/', 'https://example.blog.shinobi.jp/RSS/'],
+  ['https://example.blog.shinobi.jp/RSS/RSS/', 'https://example.blog.shinobi.jp/RSS/'],
+  ['https://example.blog.shinobi.jp/RSS/200/RSS/', 'https://example.blog.shinobi.jp/RSS/'],
+  ['https://example.blog.shinobi.jp/OPML', 'https://example.blog.shinobi.jp/RSS/'],
+  ['https://example.blog.shinobi.jp/RSS/091/', 'https://example.blog.shinobi.jp/RSS/'],
+  ['https://example.blog.shinobi.jp/RSS/091/index.rdf', 'https://example.blog.shinobi.jp/RSS/'],
+  ['https://example.blog.shinobi.jp/RSS/100/RSS/', 'https://example.blog.shinobi.jp/RSS/100/'],
+]
+
+const leftAloneUrls = [
+  'https://example.blog.shinobi.jp/RSS/',
+  'http://example.blog.shinobi.jp/RSS/',
+  'https://example.blog.shinobi.jp/ATOM/',
+  'https://example.blog.shinobi.jp/RSS/100/',
+  'https://example.blog.shinobi.jp/Entry/1/',
+  'https://example.3rin.net/RSS/200/',
+]
+
+describe('shinobi', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(shinobi.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an entry page', () => {
+      const value = 'https://example.blog.shinobi.jp/Entry/1/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'https://example.blog.shinobi.jp/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an RSS version no row lists', () => {
+      const value = 'https://example.blog.shinobi.jp/RSS/300/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below another path', () => {
+      const value = 'https://example.blog.shinobi.jp/Entry/RSS/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the blog portal', () => {
+      const value = 'https://blog.shinobi.jp/RSS/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://blog.example.blog.shinobi.jp/RSS/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www in front of a blog', () => {
+      const value = 'https://www.example.blog.shinobi.jp/RSS/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a Ninja Blog domain off the list', () => {
+      const value = 'https://example.3rin.net/RSS/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/RSS/'
+
+      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS feed of the blog an entry is on', () => {
+      const value = 'https://example.blog.shinobi.jp/Entry/1/'
+      const params = {}
+      const expected = 'https://example.blog.shinobi.jp/RSS/'
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of the blog an entry is on', () => {
+      const value = 'https://example.blog.shinobi.jp/Entry/1/'
+      const params = {}
+      const expected = 'https://example.blog.shinobi.jp/ATOM/'
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS 1.0 feed of the blog an entry is on', () => {
+      const value = 'https://example.blog.shinobi.jp/Entry/1/'
+      const params = {}
+      const expected = 'https://example.blog.shinobi.jp/RSS/100/'
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://example.blog.shinobi.jp/'
+      const params = {}
+      const expected = 'http://example.blog.shinobi.jp/RSS/'
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a blog on a Ninja Blog domain off the list', () => {
+      const value = 'https://example.3rin.net/Entry/1/'
+      const params = {}
+      const expected = 'https://example.3rin.net/RSS/'
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a blog', () => {
+      const value = {}
+
+      expect(shinobi.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RSS 1.0 feed of a blog with its hint', () => {
+      const value = 'https://example.blog.shinobi.jp/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: 'https://example.blog.shinobi.jp/RSS/100/',
+        hint: { key: 'shinobi:posts', format: 'rdf' },
+      }
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts', params, 'rdf')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return every path the RSS feed answers under', () => {
+      const value = 'https://example.blog.shinobi.jp/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.blog.shinobi.jp/RSS/',
+          'https://example.blog.shinobi.jp/RSS/200/',
+          'https://example.blog.shinobi.jp/RSS/RSS/',
+          'https://example.blog.shinobi.jp/RSS/200/RSS/',
+          'https://example.blog.shinobi.jp/OPML',
+          'https://example.blog.shinobi.jp/RSS/091/',
+          'https://example.blog.shinobi.jp/RSS/091/index.rdf',
+        ],
+        hint: { key: 'shinobi:posts', format: 'rss' },
+      }
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+    })
+
+    it('should return every path the RSS 1.0 feed answers under', () => {
+      const value = 'https://example.blog.shinobi.jp/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.blog.shinobi.jp/RSS/100/',
+          'https://example.blog.shinobi.jp/RSS/100/RSS/',
+        ],
+        hint: { key: 'shinobi:posts', format: 'rdf' },
+      }
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rdf')).toEqual(expected)
+    })
+
+    it('should return the one path the Atom feed answers under', () => {
+      const value = 'https://example.blog.shinobi.jp/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: 'https://example.blog.shinobi.jp/ATOM/',
+        hint: { key: 'shinobi:posts', format: 'atom' },
+      }
+      const pageFeeds = shinobi.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [shinobi])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [shinobi])).toBeUndefined()
+    })
+
+    it('should return undefined for an alias path without its trailing slash', () => {
+      const value = 'https://example.blog.shinobi.jp/RSS/200'
+
+      expect(getMainFeedUrl(value, [shinobi])).toBeUndefined()
+    })
+  })
+})

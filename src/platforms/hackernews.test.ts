@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { hackernews } from './hackernews.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://news.ycombinator.com/rss', { key: 'hackernews:front' }],
+  ['http://news.ycombinator.com/rss', { key: 'hackernews:front' }],
+  ['https://news.ycombinator.com/showrss', { key: 'hackernews:show' }],
+  ['http://news.ycombinator.com/showrss', { key: 'hackernews:show' }],
+  ['https://news.ycombinator.com/bigrss', { key: 'hackernews:front-full' }],
+  ['http://news.ycombinator.com/bigrss/', { key: 'hackernews:front-full' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://news.ycombinator.com/rss', 'https://news.ycombinator.com/rss'],
+  ['http://news.ycombinator.com/showrss', 'https://news.ycombinator.com/showrss'],
+  ['http://news.ycombinator.com/bigrss', 'https://news.ycombinator.com/bigrss'],
+]
+
+const leftAloneUrls = [
+  'https://news.ycombinator.com/rss',
+  'https://news.ycombinator.com/showrss',
+  'https://news.ycombinator.com/bigrss',
+  'http://news.ycombinator.com/show',
+]
+
+describe('hackernews', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(hackernews.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the Show HN page', () => {
+      const value = 'https://news.ycombinator.com/show'
+
+      expect(hackernews.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the front page', () => {
+      const value = 'https://news.ycombinator.com/'
+
+      expect(hackernews.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a feed', () => {
+      const value = 'https://news.ycombinator.com/rss/extra'
+
+      expect(hackernews.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path no row lists', () => {
+      const value = 'https://news.ycombinator.com/askrss'
+
+      expect(hackernews.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the apex', () => {
+      const value = 'https://ycombinator.com/rss'
+
+      expect(hackernews.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(hackernews.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the front page feed', () => {
+      const expected = 'https://news.ycombinator.com/rss'
+
+      expect(hackernews.feeds.getFeedUrl('front')).toBe(expected)
+    })
+
+    it('should build the Show HN feed', () => {
+      const expected = 'https://news.ycombinator.com/showrss'
+
+      expect(hackernews.feeds.getFeedUrl('show')).toBe(expected)
+    })
+
+    it('should build the full front page feed', () => {
+      const expected = 'https://news.ycombinator.com/bigrss'
+
+      expect(hackernews.feeds.getFeedUrl('front-full')).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the full front page feed with its hint', () => {
+      const expected: FeedEntry = {
+        uri: 'https://news.ycombinator.com/bigrss',
+        hint: { key: 'hackernews:front-full' },
+      }
+
+      expect(hackernews.feeds.getFeedEntry('front-full')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [hackernews])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [hackernews])).toBeUndefined()
+    })
+  })
+})

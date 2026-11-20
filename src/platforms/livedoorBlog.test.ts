@@ -1,0 +1,156 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { livedoorBlog } from './livedoorBlog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  [
+    'https://alice.blog.jp/archives/cat_601340.xml',
+    { key: 'livedoor-blog:category', format: 'rdf' },
+  ],
+  [
+    'https://bob-matome.blog.jp/archives/cat_103964.xml',
+    { key: 'livedoor-blog:category', format: 'rdf' },
+  ],
+  [
+    'https://example.livedoor.biz/archives/cat_184845.xml',
+    { key: 'livedoor-blog:category', format: 'rdf' },
+  ],
+  [
+    'http://example.doorblog.jp/archives/cat_184845.xml',
+    { key: 'livedoor-blog:category', format: 'rdf' },
+  ],
+  ['https://example.ldblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['http://example.blog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
+  ['https://example.blog.jp/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
+]
+
+const leftAloneUrls = [
+  'https://alice.blog.jp/archives/cat_601340.xml',
+  'http://example.doorblog.jp/archives/cat_184845.xml',
+  'https://example.ldblog.jp/index.rdf',
+  'http://example.blog.jp/index.rdf',
+  'https://example.blog.jp/atom.xml',
+  'https://example.blog.jp/archives/cat_184845.html',
+  'https://example.com/index.rdf',
+]
+
+describe('livedoorBlog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(livedoorBlog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'https://example.blog.jp/archives/cat_184845.html'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an archive file without the cat_ prefix', () => {
+      const value = 'https://example.blog.jp/archives/184845.xml'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home page', () => {
+      const value = 'https://example.blog.jp/'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.blog.jp/index.rdf'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a blog', () => {
+      const value = 'https://www.example.blog.jp/index.rdf'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex domain', () => {
+      const value = 'https://blog.jp/index.rdf'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a host ending in blog.jp without the dot', () => {
+      const value = 'https://example.hatenablog.jp/atom.xml'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a livedoor domain off the list', () => {
+      const value = 'https://example.livedoor.jp/index.rdf'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another host', () => {
+      const value = 'https://example.com/index.rdf'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a category of the blog a page is on', () => {
+      const value = 'https://example.blog.jp/archives/cat_184845.html'
+      const params = { category: '184845' }
+      const expected = 'https://example.blog.jp/archives/cat_184845.xml'
+      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the RDF posts feed of the blog a page is on', () => {
+      const value = 'https://example.blog.jp/'
+      const params = {}
+      const expected = 'https://example.blog.jp/index.rdf'
+      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of the blog a page is on', () => {
+      const value = 'https://example.blog.jp/'
+      const params = {}
+      const expected = 'https://example.blog.jp/atom.xml'
+      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog on livedoor.biz', () => {
+      const value = 'http://example.livedoor.biz/'
+      const params = {}
+      const expected = 'http://example.livedoor.biz/index.rdf'
+      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should return undefined for the category feed without a category', () => {
+      const value = 'https://example.blog.jp/'
+      const params = {}
+      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(livedoorBlog.feeds.getFeedUrl('posts', value, 'rdf')).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [livedoorBlog])).toBeUndefined()
+    })
+  })
+})

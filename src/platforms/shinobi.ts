@@ -1,0 +1,39 @@
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+
+const hosts = { tenants: ['blog.shinobi.jp'] }
+
+// A blog serves one feed under every path below: RSS 2.0 at /RSS/, /RSS/200/ and /OPML, RSS 0.91 at
+// /RSS/091/, RSS 1.0 at /RSS/100/ and Atom at /ATOM/. The server ignores what follows a feed path,
+// so /RSS/200/RSS is the RSS 2.0 feed too.
+const feeds = defineFeedUrls(
+  'shinobi',
+  [
+    {
+      key: 'posts',
+      main: '{scheme}://{host}/RSS/',
+      format: 'rss',
+      aliases: [
+        '{scheme}://{host}/RSS/200/',
+        '{scheme}://{host}/RSS/RSS/',
+        '{scheme}://{host}/RSS/200/RSS/',
+        '{scheme}://{host}/OPML',
+        '{scheme}://{host}/RSS/091/',
+        '{scheme}://{host}/RSS/091/index.rdf',
+      ],
+    },
+    { key: 'posts', main: '{scheme}://{host}/ATOM/', format: 'atom' },
+    {
+      key: 'posts',
+      main: '{scheme}://{host}/RSS/100/',
+      format: 'rdf',
+      aliases: ['{scheme}://{host}/RSS/100/RSS/'],
+    },
+  ],
+  { hosts: { tenants: hosts.tenants } },
+)
+
+export const shinobi = {
+  hosts,
+  feeds,
+} satisfies Platform
