@@ -1,18 +1,65 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { wpengine } from './wpengine.js'
 
-const feedValues: Array<string> = [
-  'https://example.wpenginepowered.com/feed/',
-  'https://example.wpenginepowered.com/tag/news/feed/atom/',
-  'https://example.wpengine.com/?feed=rss2',
-  'https://example.wpengine.com/comments/feed/',
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.wpenginepowered.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  [
+    'https://example.wpenginepowered.com/tag/news/feed/atom/',
+    { key: 'wordpress:tag', format: 'atom' },
+  ],
+  ['https://example.wpengine.com/?feed=rss2', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wpengine.com/comments/feed/', { key: 'wordpress:comments', format: 'rss' }],
+  [
+    'https://example.wpengine.com/2024/06/hello-world/feed/',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.wpenginepowered.com/2024/06/feed/rdf/',
+    { key: 'wordpress:date-archive', format: 'rdf' },
+  ],
 ]
 
 describe('wpengine', () => {
   describe('getFeedHint', () => {
-    it.each(feedValues)('should return undefined for %s, which names no page kind', (value) => {
+    it.each(claimedCases)('should return the WordPress hint of %s', (value, expected) => {
+      expect(wpengine.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a plugin feed under the feed path', () => {
+      const value = 'https://example.wpengine.com/feed/podcast/'
+
+      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://example.wpengine.com/2024/06/hello-world/'
+
+      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a tenant', () => {
+      const value = 'https://www.example.wpengine.com/feed/'
+
+      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://wpengine.com/feed/'
+
+      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a WordPress.com domain', () => {
+      const value = 'https://example.wordpress.com/feed/'
+
+      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a site of its own domain', () => {
+      const value = 'https://example.com/feed/'
+
       expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
@@ -46,8 +93,28 @@ describe('wpengine', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an alias spelling of the posts feed', () => {
+    it('should rewrite an alias spelling of the posts feed to its main URL', () => {
       const value = 'https://example.wpenginepowered.com/?feed=rss2'
+      const expected = 'https://example.wpenginepowered.com/feed/'
+
+      expect(getMainFeedUrl(value, [wpengine])).toBe(expected)
+    })
+
+    it('should rewrite an alias spelling of a tag feed on the legacy domain', () => {
+      const value = 'https://example.wpengine.com/tag/news/?feed=atom'
+      const expected = 'https://example.wpengine.com/tag/news/feed/atom/'
+
+      expect(getMainFeedUrl(value, [wpengine])).toBe(expected)
+    })
+
+    it('should return undefined for the main spelling of the posts feed', () => {
+      const value = 'https://example.wpengine.com/feed/'
+
+      expect(getMainFeedUrl(value, [wpengine])).toBeUndefined()
+    })
+
+    it('should return undefined for an alias spelling on a WordPress.com domain', () => {
+      const value = 'https://example.wordpress.com/?feed=rss2'
 
       expect(getMainFeedUrl(value, [wpengine])).toBeUndefined()
     })
