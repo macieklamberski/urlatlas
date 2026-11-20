@@ -948,15 +948,22 @@ describe('defineUrls', () => {
       expect(players.build('video', value)).toBe(expected)
     })
 
-    it('should throw when the selector takes no row of the key', () => {
+    it('should return undefined when the selector takes no row of the key', () => {
       const value = { videoId: 'x8abc' }
       const select = (row: PlayerRow) => row.ratio === '4/3'
-      const throwing = () => players.build('video', value, select)
 
-      expect(throwing).toThrow('No feed template for video')
+      expect(players.build('video', value, select)).toBeUndefined()
     })
 
-    it('should throw for a selector that tells a row by identity', () => {
+    it('should throw for a key the table does not hold, whatever the selector', () => {
+      const value = { videoId: 'x8abc' }
+      const select = (row: PlayerRow) => row.ratio === '4/3'
+      const throwing = () => players.build('unknown', value, select)
+
+      expect(throwing).toThrow('No feed template for unknown')
+    })
+
+    it('should return undefined for a selector that tells a row by identity', () => {
       const rows: Array<UrlRow> = [
         { key: 'item', main: 'https://example.com/items/{id}.rss' },
         { key: 'item', main: 'https://example.com/items/{id}.atom' },
@@ -964,9 +971,8 @@ describe('defineUrls', () => {
       const table = defineUrls(rows)
       const value = { id: '7' }
       const select = (row: UrlRow) => row === rows[1]
-      const throwing = () => table.build('item', value, select)
 
-      expect(throwing).toThrow('No feed template for item')
+      expect(table.build('item', value, select)).toBeUndefined()
     })
 
     it('should write back the URL it read', () => {
@@ -1686,6 +1692,17 @@ describe('defineUrls', () => {
       const expected = 'https://alice.example.net/feed.xml'
 
       expect(rooted.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write a slash before the query of a main URL with no path', () => {
+      const table = defineUrls(
+        [{ key: 'site', main: '{root}?format=feed', aliases: ['{root}/index.php?format=feed'] }],
+        { hosts: { exact: ['example.com'] } },
+      )
+      const value = 'https://example.com/index.php?format=feed'
+      const expected = 'https://example.com/?format=feed'
+
+      expect(table.getMainUrl(value)).toBe(expected)
     })
 
     it('should drop an empty pair between kept parameters', () => {

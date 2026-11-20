@@ -166,6 +166,8 @@ const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
 // A URL parser removes a tab, a line feed and a carriage return, so `I\nD` is fetched as `ID`.
 const parserRemovedRegex = /[\t\n\r]/
+// A scheme and host with no path, where a parser reads the path `/` before a query.
+const pathlessBaseRegex = /^[^/]+:\/\/[^/]+$/
 
 const rootPlaceholder = '{root}'
 const schemePlaceholder = '{scheme}'
@@ -547,6 +549,10 @@ const compileTemplate = (
   const passesChecks = (params: Record<string, string>): boolean => {
     return Object.entries(params).every(([name, value]) => checks[name]?.(value) ?? true)
   }
+  // A query on a host with no path sits behind the slash of its root, as `example.com/?rss`.
+  const writeBase = (base: string, pairs: Array<QueryPair>): string => {
+    return pairs.length > 0 && pathlessBaseRegex.test(base) ? `${base}/` : base
+  }
   const multiSegmentCaptures = Object.fromEntries(
     names.filter(isMultiSegment).map((name) => [name, multiSegmentCapture]),
   )
@@ -860,9 +866,11 @@ const compileTemplate = (
       return
     }
 
+    const writtenPairs = passedQueryNames.length > 0 ? pairs : [...pairs, ...keptPairs]
+
     return {
-      base: `${origin}${filledPath}`,
-      pairs: passedQueryNames.length > 0 ? pairs : [...pairs, ...keptPairs],
+      base: writeBase(`${origin}${filledPath}`, writtenPairs),
+      pairs: writtenPairs,
     }
   }
 
@@ -943,7 +951,9 @@ const compileTemplate = (
       ? fillPlaceholders(rootPlaceholder).replace(trailingSlashRegex, '')
       : `${fillPlaceholders(scheme)}://${fillPlaceholders(host)}`
 
-    return `${origin}${fillPlaceholders(path, encodePath)}${writeQuery(sortPairs(pairs))}`
+    const base = writeBase(`${origin}${fillPlaceholders(path, encodePath)}`, pairs)
+
+    return `${base}${writeQuery(sortPairs(pairs))}`
   }
 
   const getWrittenText: CompiledTemplate['getWrittenText'] = (pair) => {
@@ -1038,15 +1048,13 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
   // The templates of the key's rows in the order written, each row's main URL before its aliases.
   const getRowTemplates = (key: string, select?: Select): Array<Array<CompiledTemplate>> => {
-    const rowTemplates = compiledRows.filter((_templates, rowIndex) => {
-      return rows[rowIndex].key === key && (select?.(copyRow(rows[rowIndex])) ?? true)
-    })
-
-    if (rowTemplates.length === 0) {
+    if (!rows.some((row) => row.key === key)) {
       throw new Error(t(locales.errors.missingFeedTemplate, { key }))
     }
 
-    return rowTemplates
+    return compiledRows.filter((_templates, rowIndex) => {
+      return rows[rowIndex].key === key && (select?.(copyRow(rows[rowIndex])) ?? true)
+    })
   }
 
   const build: UrlTable<Key, Row>['build'] = (key, params, select) => {
