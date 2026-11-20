@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pika } from './pika.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.pika.page/posts_feed', { key: 'pika:posts', format: 'atom' }],
   ['http://alice.pika.page/posts_feed', { key: 'pika:posts', format: 'atom' }],
   ['https://alice.pika.page/posts_feed.atom', { key: 'pika:posts', format: 'atom' }],
@@ -15,7 +16,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.pika.page/tag/tech/feed.rss', { key: 'pika:tag', format: 'rss' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.pika.page/posts_feed.atom', 'https://alice.pika.page/posts_feed'],
   ['https://alice.pika.page/feed', 'https://alice.pika.page/posts_feed'],
   ['http://alice.pika.page/feed', 'http://alice.pika.page/posts_feed'],
@@ -23,7 +24,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://alice.pika.page/tag/tech/feed.atom', 'http://alice.pika.page/tag/tech/feed'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.pika.page/posts_feed',
   'http://alice.pika.page/posts_feed',
   'https://alice.pika.page/posts_feed.rss',
@@ -34,7 +35,7 @@ const leftAloneUrls = [
   'https://example.com/posts_feed',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://example.pika.page/tag/books',
     'tag',
@@ -80,7 +81,7 @@ const refusedPageValues: Array<string> = [
 
 describe('pika', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(pika.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -251,11 +252,11 @@ describe('pika', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pika])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pika])).toBeUndefined()
     })
   })

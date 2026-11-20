@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { wordpress } from './wordpress.js'
 
-const siteValues: Array<string> = [
+const feedSiteValues: Array<string> = [
   'https://example.com/feed/',
   'https://example.com/?feed=rss2',
   'https://example.com/comments/feed/atom/',
@@ -12,7 +13,7 @@ const siteValues: Array<string> = [
   'https://example.com/2024/06/hello-world/feed/',
 ]
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/Feed/', { key: 'wordpress:posts', format: 'rss' }],
@@ -219,7 +220,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.wordpress.com/about/feed/', { key: 'wordpress:post-comments', format: 'rss' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.wordpress.com/?feed=rss', 'https://example.wordpress.com/feed/'],
   ['https://example.wordpress.com/feed/rss2/', 'https://example.wordpress.com/feed/'],
   ['https://example.wordpress.com/?feed=rss2', 'https://example.wordpress.com/feed/'],
@@ -335,7 +336,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const rssPathCases: Array<[string, string]> = [
+const feedRssPathCases: Array<FeedMainUrlCase> = [
   ['https://example.wordpress.com/feed/rss/', 'https://example.wordpress.com/feed/'],
   [
     'https://example.wordpress.com/comments/feed/rss/',
@@ -363,7 +364,7 @@ const rssPathCases: Array<[string, string]> = [
   ],
 ]
 
-const mainSpellings: Array<string> = [
+const feedMainSpellings: Array<string> = [
   'https://example.wordpress.com/feed/',
   'https://example.wordpress.com/feed/atom/',
   'https://example.wordpress.com/feed/rdf/',
@@ -406,7 +407,7 @@ const tenantFeedCases: Array<[string, Record<string, string>, FeedFormat, string
   ['post-comments', { post: 'about' }, 'atom', 'https://example.wordpress.com/about/feed/atom/'],
 ]
 
-const refusedValueCases: Array<[string, Record<string, string>]> = [
+const feedRefusedValueCases: Array<[string, Record<string, string>]> = [
   ['date-archive', { date: 'hello-world' }],
   ['date-archive', { date: '2024/6' }],
   ['post-comments', { post: 'wp-admin' }],
@@ -436,7 +437,7 @@ const archiveFeedCases: Array<[string, FeedFormat, string]> = [
   ['post-comments', 'atom', 'https://example.com/category/news/feed/atom/'],
 ]
 
-const siteSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
+const feedSiteSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
   [
     'posts',
     'rss',
@@ -488,7 +489,7 @@ const siteSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
   ],
 ]
 
-const pageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
+const feedPageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
   [
     'category',
     'rss',
@@ -565,11 +566,11 @@ const pageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
 
 describe('wordpress', () => {
   describe('getFeedHint', () => {
-    it.each(siteValues)('should return undefined for %s, which names no platform', (value) => {
+    it.each(feedSiteValues)('should return undefined for %s, which names no platform', (value) => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -956,7 +957,7 @@ describe('wordpress', () => {
       expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
     })
 
-    it.each(refusedValueCases)(
+    it.each(feedRefusedValueCases)(
       'should return undefined for the %s feed of a tenant from the refused %o',
       (key, params) => {
         const value = 'https://example.wordpress.com/about/'
@@ -1007,7 +1008,7 @@ describe('wordpress', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it.each(siteSpellingCases)(
+    it.each(feedSiteSpellingCases)(
       'should return every spelling of the site %s feed as %s',
       (key, format, expected) => {
         const value = { root: 'https://example.com' }
@@ -1016,7 +1017,7 @@ describe('wordpress', () => {
       },
     )
 
-    it.each(pageSpellingCases)(
+    it.each(feedPageSpellingCases)(
       'should return every spelling of the %s feed of a page as %s',
       (key, format, expected) => {
         const value = {
@@ -1065,15 +1066,18 @@ describe('wordpress', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should rewrite %s to %s', (value, expected) => {
+    it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
       expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
-    it.each(rssPathCases)('should rewrite the /feed/rss/ spelling %s to %s', (value, expected) => {
-      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
-    })
+    it.each(feedRssPathCases)(
+      'should rewrite the /feed/rss/ spelling %s to %s',
+      (value, expected) => {
+        expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+      },
+    )
 
-    it.each(mainSpellings)('should return undefined for the main spelling %s', (value) => {
+    it.each(feedMainSpellings)('should return undefined for the main spelling %s', (value) => {
       expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
     })
 

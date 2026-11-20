@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { wikidot } from './wikidot.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wikidot.com/feed/site-changes.xml', { key: 'wikidot:site-changes' }],
   ['https://alice.wikidot.com/feed/forum/threads.xml', { key: 'wikidot:forum-threads' }],
   ['https://alice.wikidot.com/feed/forum/posts.xml', { key: 'wikidot:forum-posts' }],
@@ -23,7 +23,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag', { key: 'wikidot:pages' }],
 ]
 
-const customDomainCases = [
+const feedCustomDomainCases = [
   'https://example.com/feed/site-changes.xml',
   'https://example.com/feed/forum/t-12345.xml',
   'https://example.com/feed/forum/ct-678.xml',
@@ -34,7 +34,7 @@ const customDomainCases = [
   'http://example.com/feed/pages/tags/example/t/Example+Tag',
 ]
 
-const unchangedCases = [
+const feedUnchangedCases = [
   'https://alice.wikidot.com/feed/site-changes.xml',
   'http://alice.wikidot.com/feed/site-changes.xml',
   'http://alice.wikidot.com/feed/forum/t-12345.xml',
@@ -44,11 +44,11 @@ const unchangedCases = [
 
 describe('wikidot', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(wikidot.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(customDomainCases)('should return undefined for %s on a custom domain', (value) => {
+    it.each(feedCustomDomainCases)('should return undefined for %s on a custom domain', (value) => {
       expect(wikidot.feeds.getFeedHint(value)).toBeUndefined()
     })
 
@@ -179,7 +179,7 @@ describe('wikidot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedCases)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wikidot])).toBeUndefined()
     })
   })

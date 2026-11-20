@@ -5,7 +5,7 @@ import { civicplus } from './civicplus.js'
 
 type CivicplusKey = Parameters<typeof civicplus.feeds.getFeedUrl>[0]
 
-const builtCases: Array<[CivicplusKey, string]> = [
+const feedBuiltCases: Array<[CivicplusKey, string]> = [
   ['news-flash', 'https://example.com/RSSFeed.aspx?CID=All-newsflash.xml&ModID=1'],
   ['blog', 'https://example.com/RSSFeed.aspx?CID=All-blog.xml&ModID=51'],
   ['photo-gallery', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=53'],
@@ -20,7 +20,7 @@ const builtCases: Array<[CivicplusKey, string]> = [
 
 describe('civicplus', () => {
   describe('getFeedUrl', () => {
-    it.each(builtCases)('should build the %s feed of a site', (key, expected) => {
+    it.each(feedBuiltCases)('should build the %s feed of a site', (key, expected) => {
       const value = 'https://example.com/CivicAlerts.aspx'
       const pageFeeds = civicplus.feeds.forUrl(value)
 

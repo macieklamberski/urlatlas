@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { hautetfort } from './hautetfort.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://frank.hautetfort.com/web/index.rss', { key: 'hautetfort:category' }],
   ['http://grace.blogspirit.com/dans-le-18eme/index.rss', { key: 'hautetfort:category' }],
   ['http://alice.hautetfort.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
@@ -21,7 +22,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://dave.blogspirit-business.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'http://alice.hautetfort.com/index.rss',
   'https://alice.hautetfort.com/index.rss',
   'http://carol.blogspirit.com/atom.xml',
@@ -30,7 +31,7 @@ const leftAloneUrls = [
   'https://example.com/index.rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['http://bob.hautetfort.com/', 'blog', { host: 'bob.hautetfort.com', scheme: 'http' }],
   ['http://carol.blogspirit.com/', 'blog', { host: 'carol.blogspirit.com', scheme: 'http' }],
   [
@@ -84,7 +85,7 @@ const refusedPageValues: Array<string> = [
 
 describe('hautetfort', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hautetfort.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -232,7 +233,7 @@ describe('hautetfort', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hautetfort])).toBeUndefined()
     })
   })

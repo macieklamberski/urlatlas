@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 // Lemmy is self-hosted, so nothing in a feed URL names it and the table only builds. A sort and a
 // limit from the page carry into the feed, and the row with the most of them filled is built.
-const feeds = [
+const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'community', main: '{root}/feeds/c/{community}.xml?sort={sort}&limit={limit}' },
   // Removal candidate: a feed of one setting the reader picks.
@@ -33,9 +34,9 @@ const feeds = [
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'local', main: '{root}/feeds/local.xml?limit={limit}' },
   { key: 'local', main: '{root}/feeds/local.xml' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const lemmy = {
   feeds: defineFeedUrls('lemmy', feeds),

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { nethouse } from './nethouse.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.nethouse.ru/posts/rss', { key: 'nethouse:news' }],
   ['https://alice.nethouse.me/posts/rss', { key: 'nethouse:news' }],
   ['http://alice.nethouse.ru/posts/rss/', { key: 'nethouse:news' }],
@@ -13,7 +14,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.nethouse.me/articles/rss/', { key: 'nethouse:articles' }],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://alice.nethouse.ru/posts/rss',
   'http://alice.nethouse.ru/posts/rss',
   'https://alice.nethouse.me/articles/rss',
@@ -23,7 +24,7 @@ const unchangedValues: Array<string> = [
 
 describe('nethouse', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(nethouse.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -135,7 +136,7 @@ describe('nethouse', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [nethouse])).toBeUndefined()
     })
   })

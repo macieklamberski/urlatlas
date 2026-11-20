@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['estranky.cz', 'estranky.sk'] }
@@ -10,7 +11,7 @@ const checks = { language: isLocale }
 // A site keeps the scheme it picked. A site in another language serves its feeds under the language
 // segment too, as `/rss/en/slices/l/homepage/data.xml`. A section feed and the Web Slices of one
 // article, section or photo folder carry its id, which no page URL names, so they are only claimed.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/rss/articles/data.xml',
@@ -58,9 +59,9 @@ const feeds = [
     key: 'photo-folder-slice',
     main: '{scheme}://{host}/rss/{language}/slices/d/{folder}/data.xml',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const estranky = {
   hosts,

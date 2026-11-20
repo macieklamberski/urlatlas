@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { redmine } from './redmine.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.plan.io/news.atom', { key: 'redmine:news' }],
   ['http://example.plan.io/news.atom', { key: 'redmine:news' }],
   ['https://example.plan.io/projects/acme/news.atom', { key: 'redmine:project-news' }],
@@ -51,7 +52,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('redmine', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(redmine.feeds.getFeedHint(value)).toEqual(expected)
     })
 

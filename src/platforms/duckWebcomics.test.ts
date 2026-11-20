@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { duckWebcomics } from './duckWebcomics.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
   ['https://www.theduckwebcomics.com/Alice_Tales/rss/', { key: 'duck-webcomics:comic' }],
   ['https://theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://www.theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.theduckwebcomics.com/Alice_Tales/',
     'comic',
@@ -59,7 +60,7 @@ const refusedPageValues: Array<string> = [
 
 describe('duckWebcomics', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(duckWebcomics.feeds.getFeedHint(value)).toEqual(expected)
     })
 

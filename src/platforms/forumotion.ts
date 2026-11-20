@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
@@ -63,7 +64,7 @@ const hosts = { tenants: ['forum.co.ee', ...brands.map(getBrandDomainRegex)] }
 
 // A forum on its own domain is known only by its marker, so its feeds are built here but not
 // claimed.
-const feeds = [
+const feeds = feedRows([
   // Forumotion serves each feed at `/rss` too, which only claims.
   {
     key: 'forum',
@@ -89,9 +90,9 @@ const feeds = [
     format: 'atom',
     aliases: ['{scheme}://{host}/rss?type=atom'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const forumotion = {
   hosts,

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
@@ -9,7 +10,7 @@ const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gi
 // by its session cookie, which a feed URL does not carry. A slashed branch, such as v11.0/forgejo,
 // reads as the file history, so the one-segment rows come first, and a repo's activity comes
 // before its owner's, so a page with a repo builds the repo's.
-const feeds = [
+const feeds = feedRows([
   { key: 'activity', main: '{root}/{owner}/{repo}.atom', format: 'atom' },
   { key: 'activity', main: '{root}/{owner}/{repo}.rss', format: 'rss' },
   { key: 'activity', main: '{root}/{owner}.atom', format: 'atom' },
@@ -34,9 +35,9 @@ const feeds = [
     format: 'atom',
   },
   { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch/{path*}', format: 'rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const gitea = {
   hosts,

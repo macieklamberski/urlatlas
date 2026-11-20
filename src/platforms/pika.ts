@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['pika.page'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/posts_feed',
@@ -19,12 +20,12 @@ const feeds = [
     aliases: ['{scheme}://{host}/tag/{tag}/feed.atom'],
   },
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}/feed.rss', format: 'rss' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const pika = {
   hosts,

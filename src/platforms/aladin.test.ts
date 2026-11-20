@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { aladin } from './aladin.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.aladin.co.kr/alice/rss', { key: 'aladin:posts' }],
   ['https://blog.aladin.co.kr/712345678/rss', { key: 'aladin:posts' }],
   ['http://blog.aladin.co.kr/alice/rss', { key: 'aladin:posts' }],
@@ -11,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://blog.aladin.co.kr/712345678/category/12345678/rss', { key: 'aladin:category' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://blog.aladin.co.kr/alice/rss', 'https://blog.aladin.co.kr/alice/rss'],
   [
     'http://blog.aladin.co.kr/712345678/category/12345678/rss',
@@ -19,7 +20,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://blog.aladin.co.kr/alice',
     'blog',
@@ -93,7 +94,7 @@ const refusedPageValues: Array<string> = [
 
 describe('aladin', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(aladin.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -201,7 +202,7 @@ describe('aladin', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [aladin])).toBe(expected)
     })
 

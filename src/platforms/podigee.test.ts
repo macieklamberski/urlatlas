@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { podigee } from './podigee.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
   ['http://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
   ['https://alice.podigee.io/feed/mp3/', { key: 'podigee:podcast' }],
@@ -18,7 +19,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.podigee.io/feeds/new_feed_12345/vorbis', { key: 'podigee:feed-encoding' }],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://alice.podigee.io/feed/mp3',
   'http://alice.podigee.io/feed/mp3',
   'https://alice.podigee.io/feed/aac',
@@ -29,7 +30,7 @@ const unchangedValues: Array<string> = [
 
 describe('podigee', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(podigee.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -176,7 +177,7 @@ describe('podigee', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podigee])).toBeUndefined()
     })
   })

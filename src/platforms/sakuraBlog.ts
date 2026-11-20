@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['sblo.jp'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/index20.rdf',
@@ -17,9 +18,9 @@ const feeds = [
     ],
   },
   { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const sakuraBlog = {
   hosts,

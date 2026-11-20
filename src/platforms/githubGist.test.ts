@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { githubGist } from './githubGist.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gist.github.com/discover.atom', { key: 'github-gist:discover' }],
   ['http://gist.github.com/discover.atom', { key: 'github-gist:discover' }],
   ['https://gist.github.com/alice/starred.atom', { key: 'github-gist:starred' }],
@@ -16,13 +17,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://gist.github.com/alice/forks.atom', { key: 'github-gist:gists' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/alice.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/discover.atom', 'https://gist.github.com/discover.atom'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://gist.github.com/alice',
     'user',
@@ -100,7 +101,7 @@ const refusedPageValues: Array<string> = [
 
 describe('githubGist', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(githubGist.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -236,7 +237,7 @@ describe('githubGist', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [githubGist])).toBe(expected)
     })
 

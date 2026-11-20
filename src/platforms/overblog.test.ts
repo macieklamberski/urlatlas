@@ -3,7 +3,7 @@ import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { overblog } from './overblog.js'
 
-const claimedCases = [
+const feedClaimCases = [
   'https://alice.over-blog.com/rss',
   'http://alice.over-blog.com/rss',
   'http://alice.over-blog.fr/rss',
@@ -15,7 +15,7 @@ const claimedCases = [
   'https://alice.over.blog/rss/',
 ]
 
-const mainUrlCases = [
+const feedMainUrlCases = [
   'https://alice.over-blog.com/rss',
   'http://alice.over-blog.fr/rss',
   'https://alice.over.blog/rss',
@@ -24,7 +24,7 @@ const mainUrlCases = [
 
 describe('overblog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the posts hint of %s', (value) => {
+    it.each(feedClaimCases)('should return the posts hint of %s', (value) => {
       const expected: FeedHint = { key: 'overblog:posts' }
 
       expect(overblog.feeds.getFeedHint(value)).toEqual(expected)
@@ -123,7 +123,7 @@ describe('overblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should return undefined for %s', (value) => {
+    it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [overblog])).toBeUndefined()
     })
   })

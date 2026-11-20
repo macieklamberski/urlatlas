@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { eklablog } from './eklablog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
   ['http://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
@@ -11,7 +11,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.eklablog.com/rss',
   'http://alice.eklablog.com/rss',
   'https://alice.eklablog.com/rss/comments',
@@ -21,7 +21,7 @@ const leftAloneUrls = [
 
 describe('eklablog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(eklablog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -129,7 +129,7 @@ describe('eklablog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [eklablog])).toBeUndefined()
     })
   })

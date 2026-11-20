@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -29,7 +30,7 @@ const rootChecks = { host: isJournalHost }
 
 // A feed under a journal's path is built on the host of its page, so the build rows come first:
 // a page fills the `{host}` of a subdomain row too.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts-tag',
     main: '{scheme}://{host}/{journal}/data/rss?tag={tag}',
@@ -105,9 +106,9 @@ const feeds = [
   { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss', checks: rootChecks },
   { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom', checks: rootChecks },
   { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom', checks: rootChecks },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const insanejournal = {
   hosts,

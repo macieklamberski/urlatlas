@@ -1,21 +1,22 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { geoblog } from './geoblog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
   ['https://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'http://alice.geoblog.pl/podroz/rss/12345.xml',
   'https://alice.geoblog.pl/podroz/rss/12345.xml',
   'http://alice.geoblog.pl/podroz/12345/majorka-2024',
   'https://example.com/podroz/rss/12345.xml',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'http://alice.geoblog.pl/podroz/12345/majorka-2024',
     'trip',
@@ -54,7 +55,7 @@ const refusedPageValues: Array<string> = [
 
 describe('geoblog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(geoblog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -156,7 +157,7 @@ describe('geoblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [geoblog])).toBeUndefined()
     })
   })

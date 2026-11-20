@@ -1,18 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['learnku.com', 'www.learnku.com'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'site', main: 'https://learnku.com/feed' },
   { key: 'community', main: 'https://learnku.com/{community}/feed' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'home', main: 'https://learnku.com' },
   { key: 'community', main: 'https://learnku.com/{community}/{*}' },
-] as const
+])
 
 export const learnku = {
   hosts,

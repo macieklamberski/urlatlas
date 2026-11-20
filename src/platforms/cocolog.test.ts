@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { cocolog } from './cocolog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.cocolog-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
   ['https://example.cocolog-nifty.com/blog/index.rdf', { key: 'cocolog:posts', format: 'rdf' }],
   ['https://example.cocolog-nifty.com/blog/rss.xml', { key: 'cocolog:posts', format: 'rss' }],
@@ -30,7 +31,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://example.way-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.cocolog-nifty.com/blog/atom.xml',
   'http://example.cocolog-nifty.com/blog/index.rdf',
   'https://alice.moe-nifty.com/diary/rss.xml',
@@ -42,7 +43,7 @@ const leftAloneUrls = [
 
 describe('cocolog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(cocolog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -218,7 +219,7 @@ describe('cocolog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [cocolog])).toBeUndefined()
     })
   })

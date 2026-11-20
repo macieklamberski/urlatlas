@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { firstory } from './firstory.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno', { key: 'firstory:podcast' }],
   ['http://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno', { key: 'firstory:podcast' }],
   ['https://open.firstory.me/rss/user/ckabcdefgh0123456789klmno', { key: 'firstory:podcast' }],
   ['https://open.firstory.fm/rss/user/ckabcdefgh0123456789klmno', { key: 'firstory:podcast' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
     'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
@@ -27,7 +28,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('firstory', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(firstory.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -112,7 +113,7 @@ describe('firstory', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [firstory])).toBe(expected)
     })
 

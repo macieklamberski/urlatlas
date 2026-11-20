@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
@@ -7,15 +8,15 @@ const hosts = {
   tenants: [getBrandDomainRegex('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
 }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/index20.rdf', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
   // The podcast feed, RSS 2.0 despite its `.rdf` name. A blog that never set one up mostly
   // answers 404, which discovery drops.
   { key: 'podcast', main: '{scheme}://{host}/index_custom.rdf', format: 'rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const seesaa = {
   hosts,

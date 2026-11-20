@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['atlassian.net'] }
@@ -10,7 +11,7 @@ const issueKeyRegex = /^[a-z][a-z0-9_]+-\d+$/i
 const checks = { issue: issueKeyRegex }
 
 // A Data Center install runs on its own host, under a root its page names.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'project',
     main: '{root}/activity?key={key}',
@@ -23,9 +24,9 @@ const feeds = [
     main: '{root}/si/jira.issueviews:issue-xml/{issue}/{issue}.xml',
     format: 'rss',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const jira = {
   hosts,

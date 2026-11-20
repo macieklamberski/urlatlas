@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -12,7 +13,7 @@ const checks = { language: isLocale, post: digitsRegex }
 // The first row of a key is the feed Habr's pages link or, for a user, the one that link redirects
 // to. The hub and user spellings below it serve the same items, a top listing is the same feed
 // sorted, and a tag without its language prefix is the same tag.
-const feeds = [
+const feeds = feedRows([
   { key: 'articles', main: 'https://habr.com/{language}/rss/articles/' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'articles', main: 'https://habr.com/{language}/rss/articles/top/' },
@@ -65,9 +66,9 @@ const feeds = [
       'https://habr.com/{language}/rss/company/{company}/blog/',
     ],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const habr = {
   hosts,

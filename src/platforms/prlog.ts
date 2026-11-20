@@ -1,14 +1,17 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['pressroom.prlog.org'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'press-releases', main: 'https://pressroom.prlog.org/{pressroomId}/latest.xml' },
-] as const
+])
 
-const pages = [{ key: 'pressroom', main: 'https://pressroom.prlog.org/{pressroomId}/{*}' }] as const
+const pages = pageRows([
+  { key: 'pressroom', main: 'https://pressroom.prlog.org/{pressroomId}/{*}' },
+])
 
 export const prlog = {
   hosts,

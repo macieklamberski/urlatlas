@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { dreamwidth } from './dreamwidth.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.dreamwidth.org/data/rss', { key: 'dreamwidth:posts', format: 'rss' }],
   ['https://alice.dreamwidth.org/data/rss/', { key: 'dreamwidth:posts', format: 'rss' }],
   ['http://alice.dreamwidth.org/data/rss', { key: 'dreamwidth:posts', format: 'rss' }],
@@ -25,7 +26,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.dreamwidth.org/data/userpics', { key: 'dreamwidth:userpics', format: 'atom' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.dreamwidth.org/data/rss',
   'http://alice.dreamwidth.org/data/rss',
   'https://alice.dreamwidth.org/data/rss/',
@@ -36,7 +37,7 @@ const leftAloneUrls = [
   'https://example.com/data/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://example.dreamwidth.org/',
     'journal',
@@ -95,7 +96,7 @@ const refusedPageValues: Array<string> = [
 
 describe('dreamwidth', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(dreamwidth.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -245,7 +246,7 @@ describe('dreamwidth', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [dreamwidth])).toBeUndefined()
     })
   })

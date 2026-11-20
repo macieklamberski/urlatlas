@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { phpbb } from './phpbb.js'
 
 const feedValues: Array<string> = [
@@ -13,7 +14,7 @@ const feedValues: Array<string> = [
   'https://example.com/feed.php?mode=forums',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://example.com/', 'board', { root: 'https://example.com' }],
   ['https://example.com/community/', 'board', { root: 'https://example.com/community' }],
   [
@@ -118,6 +119,15 @@ describe('phpbb', () => {
       expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
     })
 
+    it('should return undefined for the topic feed of a topic id that is not digits', () => {
+      const value = {
+        root: 'https://example.com',
+        topicId: '42abc',
+      }
+
+      expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
+    })
+
     it('should build the feed of a forum', () => {
       const value = {
         root: 'https://example.com',
@@ -130,6 +140,15 @@ describe('phpbb', () => {
 
     it('should return undefined for the forum feed without a forum id', () => {
       const value = { root: 'https://example.com' }
+
+      expect(phpbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the forum feed of a forum id that is not digits', () => {
+      const value = {
+        root: 'https://example.com',
+        forumId: 'general',
+      }
 
       expect(phpbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
     })

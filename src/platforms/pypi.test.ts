@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pypi } from './pypi.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
   ['https://pypi.org/rss/project/micropython-uaioftp/releases.xml', { key: 'pypi:releases' }],
   ['https://pypi.org/rss/project/zope.interface/releases.xml', { key: 'pypi:releases' }],
@@ -13,7 +14,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://pypi.org/rss/updates.xml', { key: 'pypi:updates' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.pypi.org/rss/project/md5util/releases.xml',
     'https://pypi.org/rss/project/md5util/releases.xml',
@@ -26,7 +27,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://pypi.org/rss/updates.xml', 'https://pypi.org/rss/updates.xml'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://pypi.org/rss/project/md5util/releases.xml',
   'https://pypi.org/rss/packages.xml',
   'https://pypi.org/rss/updates.xml',
@@ -34,7 +35,7 @@ const leftAloneUrls = [
   'https://example.com/rss/updates.xml',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://pypi.org/project/example-package/', 'project', { project: 'example-package' }],
   ['https://pypi.org/', 'home', {}],
   ['https://pypi.org/help/', 'home', { tail: 'help' }],
@@ -57,7 +58,7 @@ const refusedPageValues: Array<string> = [
 
 describe('pypi', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(pypi.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -133,11 +134,11 @@ describe('pypi', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pypi])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pypi])).toBeUndefined()
     })
   })

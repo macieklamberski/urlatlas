@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hackernews } from './hackernews.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://news.ycombinator.com/rss', { key: 'hackernews:front' }],
   ['http://news.ycombinator.com/rss', { key: 'hackernews:front' }],
   ['https://news.ycombinator.com/showrss', { key: 'hackernews:show' }],
@@ -12,20 +13,20 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://news.ycombinator.com/bigrss/', { key: 'hackernews:front-full' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://news.ycombinator.com/rss', 'https://news.ycombinator.com/rss'],
   ['http://news.ycombinator.com/showrss', 'https://news.ycombinator.com/showrss'],
   ['http://news.ycombinator.com/bigrss', 'https://news.ycombinator.com/bigrss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://news.ycombinator.com/rss',
   'https://news.ycombinator.com/showrss',
   'https://news.ycombinator.com/bigrss',
   'http://news.ycombinator.com/show',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://news.ycombinator.com/show', 'show', {}],
   ['https://news.ycombinator.com/item?id=1', 'home', { tail: 'item' }],
   ['https://news.ycombinator.com', 'home', {}],
@@ -46,7 +47,7 @@ const refusedPageValues: Array<string> = [
 
 describe('hackernews', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hackernews.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -119,11 +120,11 @@ describe('hackernews', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [hackernews])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hackernews])).toBeUndefined()
     })
   })

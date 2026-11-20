@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { openstatus } from './openstatus.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.openstatus.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
   ['http://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('openstatus', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(openstatus.feeds.getFeedHint(value)).toEqual(expected)
     })
 

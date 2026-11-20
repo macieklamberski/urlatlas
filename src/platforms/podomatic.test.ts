@@ -1,22 +1,23 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { podomatic } from './podomatic.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example-show.podomatic.com/rss2.xml', { key: 'podomatic:show' }],
   ['http://example-show.podomatic.com/rss2.xml', { key: 'podomatic:show' }],
   ['https://example-show.podomatic.com/archive/rss2.xml', { key: 'podomatic:show' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example-show.podomatic.com/rss2.xml',
   'http://example-show.podomatic.com/rss2.xml',
   'https://www.podomatic.com/rss2.xml',
   'https://example.com/rss2.xml',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://www.podomatic.com/podcasts/example-show', 'podcast', { show: 'example-show' }],
   ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
   [
@@ -38,7 +39,7 @@ const refusedPageValues: Array<string> = [
 
 describe('podomatic', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(podomatic.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -148,7 +149,7 @@ describe('podomatic', () => {
       expect(getMainFeedUrl(value, [podomatic])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podomatic])).toBeUndefined()
     })
   })

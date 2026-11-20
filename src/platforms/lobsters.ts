@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -19,7 +20,7 @@ const checks = { host: isListedHost }
 
 // A top page links its feed as /top/{period}.rss, which /top/{period}/rss redirects to. /top/rss
 // and /top.rss redirect to the one-week feed, so their rows only claim.
-const feeds = [
+const feeds = feedRows([
   { key: 'tag', main: 'https://lobste.rs/t/{tags}.rss' },
   { key: 'domain', main: 'https://lobste.rs/domains/{domain}.rss' },
   { key: 'user-stories', main: 'https://lobste.rs/~{username}/stories.rss' },
@@ -38,11 +39,11 @@ const feeds = [
   },
   { key: 'newest', main: 'https://lobste.rs/newest.rss' },
   { key: 'comments', main: 'https://lobste.rs/comments.rss' },
-] as const
+])
 
 // A comma joins several tags, as /t/{tag1},{tag2}. A page the rows above refuse reads as the home
 // page.
-const pages = [
+const pages = pageRows([
   { key: 'tag', main: '{scheme}://{host}/t/{tags}/{*}', checks: { tags: tagsRegex } },
   { key: 'domain', main: '{scheme}://{host}/domains/{domain}/{*}' },
   {
@@ -59,7 +60,7 @@ const pages = [
   { key: 'newest', main: '{scheme}://{host}/newest' },
   { key: 'comments', main: '{scheme}://{host}/comments' },
   { key: 'home', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const lobsters = {
   hosts,

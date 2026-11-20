@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { syosetu } from './syosetu.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.syosetu.com/writernovel/12345.Atom', { key: 'syosetu:author' }],
   ['http://api.syosetu.com/writernovel/12345.atom', { key: 'syosetu:author' }],
   ['https://api.syosetu.com/writer/12345.Atom', { key: 'syosetu:activity' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://api.syosetu.com/allnovel.atom', { key: 'syosetu:all-novels' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://api.syosetu.com/writernovel/12345.Atom',
   'https://api.syosetu.com/writer/12345.Atom',
   'https://api.syosetu.com/writer/12345.Atom/',
@@ -21,7 +22,7 @@ const leftAloneUrls = [
   'https://example.com/writernovel/12345.Atom',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://mypage.syosetu.com/12345/', 'writer', { writerId: '12345' }],
   ['https://mypage.syosetu.com/1/', 'writer', { writerId: '1' }],
   ['https://mypage.syosetu.com/135790/', 'writer', { writerId: '135790' }],
@@ -38,7 +39,7 @@ const refusedPageValues: Array<string> = [
 
 describe('syosetu', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(syosetu.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -151,7 +152,7 @@ describe('syosetu', () => {
       expect(getMainFeedUrl(value, [syosetu])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [syosetu])).toBeUndefined()
     })
 

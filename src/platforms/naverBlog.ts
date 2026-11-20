@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -11,7 +12,7 @@ const checks = { blogId: dotlessRegex }
 // The feed host serves feeds only, so it stays out of `hosts` and its pages are not read as blogs.
 // The bare path and the old `blogRss.nhn` script serve the same items as `.xml`, and each serves
 // RSS 1.0 under `rss=1.0` and Atom under `atom=0.3`. The `.xml` path is the one blog pages link.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'blog',
     main: 'https://rss.blog.naver.com/{blogId}.xml',
@@ -39,11 +40,11 @@ const feeds = [
       'https://rss.blog.naver.com/rss/blogRss.nhn?atom=0.3&blogId={blogId}',
     ],
   },
-] as const
+])
 
 // A script page such as /PostView.naver names the blog in its `blogId` query and shows a post, as
 // /{blogId}/{logNo} does. /BlogList.naver names no blog.
-const pages = [
+const pages = pageRows([
   {
     key: 'post',
     main: '{scheme}://{host}/{script}/{*}?blogId={blogId}',
@@ -51,7 +52,7 @@ const pages = [
   },
   { key: 'post', main: '{scheme}://{host}/{blogId}/{logNo}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{blogId}' },
-] as const
+])
 
 export const naverBlog = {
   hosts,

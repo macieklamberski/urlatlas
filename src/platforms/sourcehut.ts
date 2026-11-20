@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['git.sr.ht'] }
@@ -8,7 +9,7 @@ const commitHashRegex = /^[0-9a-f]{40}$/i
 
 const checks = { hash: commitHashRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'commits', main: 'https://git.sr.ht/~{owner}/{repo}/log/rss.xml' },
   // A log at a full commit hash is the history up to that commit, which never changes, not the
   // log of a branch. No page links it, so `resolve` never builds it.
@@ -16,11 +17,11 @@ const feeds = [
   { key: 'commits', main: 'https://git.sr.ht/~{owner}/{repo}/log/{ref}/rss.xml' },
   { key: 'refs', main: 'https://git.sr.ht/~{owner}/{repo}/refs/rss.xml' },
   { key: 'project', main: 'https://sr.ht/~{owner}/{project}/feed.rss' },
-] as const
+])
 
 // A repository sits on the git host and a project on the apex, both under the owner. The owner's
 // own page is the same on the apex and on the service hosts.
-const pages = [
+const pages = pageRows([
   { key: 'repo', main: 'https://git.sr.ht/~{owner}/{repo}/{*}' },
   { key: 'project', main: 'https://sr.ht/~{owner}/{project}/{*}' },
   {
@@ -28,7 +29,7 @@ const pages = [
     main: 'https://sr.ht/~{owner}',
     aliases: ['https://git.sr.ht/~{owner}', 'https://todo.sr.ht/~{owner}'],
   },
-] as const
+])
 
 export const sourcehut = {
   hosts,

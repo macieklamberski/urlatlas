@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { odysee } from './odysee.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://odysee.com/$/rss/@alice:5', { key: 'odysee:videos' }],
   [
     'https://odysee.com/$/rss/@BobExample:0a1b2c3d4e5f60718293a4b5c6d7e8f901234567',
@@ -19,7 +20,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://odysee.com/$/rss/@alice/3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
     'https://odysee.com/$/rss/@alice:3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
@@ -31,7 +32,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('odysee', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(odysee.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -86,7 +87,7 @@ describe('odysee', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [odysee])).toBe(expected)
     })
 

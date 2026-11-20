@@ -3,7 +3,7 @@ import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { xenforo } from './xenforo.js'
 
-const unclaimedUrls = [
+const feedUnclaimedUrls = [
   'https://example.com/forums/general.17/index.rss',
   'https://example.com/forums/-/index.rss',
   'https://example.com/f/-/index.rss',
@@ -12,9 +12,12 @@ const unclaimedUrls = [
 
 describe('xenforo', () => {
   describe('getFeedHint', () => {
-    it.each(unclaimedUrls)('should return undefined for %s, which names no platform', (value) => {
-      expect(xenforo.feeds.getFeedHint(value)).toBeUndefined()
-    })
+    it.each(feedUnclaimedUrls)(
+      'should return undefined for %s, which names no platform',
+      (value) => {
+        expect(xenforo.feeds.getFeedHint(value)).toBeUndefined()
+      },
+    )
   })
 
   describe('getFeedUrl', () => {

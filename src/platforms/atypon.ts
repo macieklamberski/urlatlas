@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
 
@@ -26,7 +27,7 @@ const checks = { code: wordRegex }
 // The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
 // and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
 // RSS and every other feed as RSS 1.0, so its journal row comes before the row of every host.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'journal',
     main: 'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
@@ -71,9 +72,9 @@ const feeds = [
     key: 'topic',
     main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
   },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   {
     key: 'journal',
     main: '{scheme}://{host}/toc/{code}/{*}',
@@ -84,7 +85,7 @@ const pages = [
       '{scheme}://{host}/home/{code}/{*}',
     ],
   },
-] as const
+])
 
 export const atypon = {
   hosts,

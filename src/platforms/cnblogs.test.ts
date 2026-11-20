@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { cnblogs } from './cnblogs.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.cnblogs.com/example/rss', { key: 'cnblogs:posts' }],
   ['https://www.cnblogs.com/example/rss/', { key: 'cnblogs:posts' }],
   ['http://www.cnblogs.com/example/rss', { key: 'cnblogs:posts' }],
@@ -13,13 +14,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://feed.cnblogs.com/blog/u/12345/rss/', { key: 'cnblogs:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
   ['https://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
   ['http://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.cnblogs.com/someuser/p/123.html',
     'blog',
@@ -46,7 +47,7 @@ const refusedPageValues: Array<string> = [
 
 describe('cnblogs', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(cnblogs.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -151,7 +152,7 @@ describe('cnblogs', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [cnblogs])).toBe(expected)
     })
 

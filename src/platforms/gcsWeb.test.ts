@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { gcsWeb } from './gcsWeb.js'
 
 type GcsWebKey = Parameters<typeof gcsWeb.feeds.getFeedUrl>[0]
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.gcs-web.com/rss/news-releases.xml', { key: 'gcs-web:news-releases' }],
   ['https://example.gcs-web.com/rss/sec-filings.xml', { key: 'gcs-web:sec-filings' }],
   ['https://example.gcs-web.com/rss/events.xml', { key: 'gcs-web:events' }],
@@ -19,7 +20,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const sizedCases: Array<[string, FeedHint]> = [
+const feedSizedCases: Array<FeedClaimCase> = [
   ['https://example.gcs-web.com/rss/news-releases.xml?items=15', { key: 'gcs-web:news-releases' }],
   ['https://example.gcs-web.com/rss/sec-filings.xml?items=15', { key: 'gcs-web:sec-filings' }],
   ['https://example.gcs-web.com/rss/events.xml?items=15', { key: 'gcs-web:events' }],
@@ -33,13 +34,13 @@ const sizedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const builtCases: Array<[GcsWebKey, string]> = [
+const feedBuiltCases: Array<[GcsWebKey, string]> = [
   ['news-releases', 'https://example.gcs-web.com/rss/news-releases.xml'],
   ['sec-filings', 'https://example.gcs-web.com/rss/sec-filings.xml'],
   ['events', 'https://example.gcs-web.com/rss/events.xml'],
 ]
 
-const companyDomainCases: Array<[GcsWebKey, string]> = [
+const feedCompanyDomainCases: Array<[GcsWebKey, string]> = [
   ['news-releases', 'https://www.example.com/rss/news-releases.xml'],
   ['sec-filings', 'https://www.example.com/rss/sec-filings.xml'],
   ['events', 'https://www.example.com/rss/events.xml'],
@@ -47,11 +48,11 @@ const companyDomainCases: Array<[GcsWebKey, string]> = [
 
 describe('gcsWeb', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(sizedCases)(
+    it.each(feedSizedCases)(
       'should return the hint of %s, sized by an item count',
       (value, expected) => {
         expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
@@ -118,14 +119,14 @@ describe('gcsWeb', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(builtCases)('should build the %s feed of a company subdomain', (key, expected) => {
+    it.each(feedBuiltCases)('should build the %s feed of a company subdomain', (key, expected) => {
       const value = 'https://example.gcs-web.com/news-releases'
       const pageFeeds = gcsWeb.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl(key)).toBe(expected)
     })
 
-    it.each(companyDomainCases)(
+    it.each(feedCompanyDomainCases)(
       'should build the %s feed from the origin of a company domain',
       (key, expected) => {
         const value = 'https://www.example.com/investors/'

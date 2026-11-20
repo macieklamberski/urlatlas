@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 // lore.kernel.org answers a page request from a browser user agent with an Anubis challenge, and
 // from curl with 403, while its feeds still answer.
 const hosts = { exact: ['lore.kernel.org'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'messages', main: 'https://lore.kernel.org/{inbox}/new.atom' },
   { key: 'thread', main: 'https://lore.kernel.org/{inbox}/{messageId}/t.atom' },
   // An inbox can sit at any depth below its host, so its feeds are built under the inbox URL as
@@ -14,9 +15,9 @@ const feeds = [
   // not claimed.
   { key: 'messages', main: '{root}/new.atom', isBuildOnly: true },
   { key: 'thread', main: '{root}/{messageId}/t.atom', isBuildOnly: true },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const publicInbox = {
   hosts,

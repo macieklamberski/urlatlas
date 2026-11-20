@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { twoday } from './twoday.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.twoday.net/rss', { key: 'twoday:posts' }],
   ['https://alice.twoday.net/index.rdf', { key: 'twoday:posts' }],
   ['https://alice.twoday.net/rss.xml', { key: 'twoday:posts' }],
@@ -22,7 +23,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.twoday.net/comments.rdf', { key: 'twoday:commented' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.twoday.net/index.rdf', 'https://alice.twoday.net/rss'],
   ['https://alice.twoday.net/rss.xml', 'https://alice.twoday.net/rss'],
   ['http://alice.twoday.net/index.rdf', 'http://alice.twoday.net/rss'],
@@ -32,7 +33,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.twoday.net/rss',
   'http://alice.twoday.net/rss',
   'https://alice.twoday.net/summary.rdf',
@@ -44,7 +45,7 @@ const leftAloneUrls = [
   'https://example.com/index.rdf',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://alice.twoday.net/', 'blog', { host: 'alice.twoday.net', scheme: 'https' }],
   [
     'https://alice.twoday.net/stories/1022710479/',
@@ -104,7 +105,7 @@ const refusedPageValues: Array<string> = [
 
 describe('twoday', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(twoday.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -283,11 +284,11 @@ describe('twoday', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [twoday])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [twoday])).toBeUndefined()
     })
   })

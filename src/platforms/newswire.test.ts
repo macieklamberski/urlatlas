@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { newswire } from './newswire.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.newswire.com/browse/rss/beat/industries-travel', { key: 'newswire:beat' }],
   ['https://acme.newswire.com/browse/rss/news', { key: 'newswire:news' }],
   ['https://acme.newswire.com/browse/rss/pr', { key: 'newswire:press-releases' }],
@@ -19,7 +20,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://acme.newswire.com/browse/rss', { key: 'newswire:newsroom' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://acme.newswire.com/', 'newsroom', { host: 'acme.newswire.com', scheme: 'https' }],
   [
     'https://acme.newswire.com/news/acme-opens-a-new-office-12345678',
@@ -123,7 +124,7 @@ const refusedPageValues: Array<string> = [
 
 describe('newswire', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(newswire.feeds.getFeedHint(value)).toEqual(expected)
     })
 

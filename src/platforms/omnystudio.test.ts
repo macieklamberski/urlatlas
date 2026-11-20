@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { omnystudio } from './omnystudio.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   ['https://omny.fm/shows/example-show/playlists/podcast.rss/', { key: 'omnystudio:show' }],
   ['http://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
@@ -31,7 +32,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://omny.fm/shows/example-show/playlists/podcast.rss',
     'https://omny.fm/shows/example-show/playlists/podcast.rss',
@@ -42,7 +43,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
   [
     'https://omny.fm/shows/example-show/playlists/example-playlist',
@@ -73,7 +74,7 @@ const refusedPageValues: Array<string> = [
 
 describe('omnystudio', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(omnystudio.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -159,7 +160,7 @@ describe('omnystudio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [omnystudio])).toBe(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { isProgrammer } from './isProgrammer.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://joe.is-programmer.com/posts/17753.rss', { key: 'is-programmer:post-comments' }],
   ['http://heidi.is-programmer.com/posts/409.rss', { key: 'is-programmer:post-comments' }],
   ['http://Joe.is-programmer.com/posts/17753.rss', { key: 'is-programmer:post-comments' }],
@@ -17,14 +18,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://carol.is-programmer.com/site.rss', { key: 'is-programmer:site' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://carol.is-programmer.com/posts.rss', 'http://carol.is-programmer.com/feed'],
   ['http://grace.is-programmer.com/feed.rss', 'http://grace.is-programmer.com/feed'],
   ['http://frank.is-programmer.com/rss', 'http://frank.is-programmer.com/feed'],
   ['http://dave.is-programmer.com/?format=rss', 'http://dave.is-programmer.com/feed'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['http://alice.is-programmer.com/', 'blog', { host: 'alice.is-programmer.com', scheme: 'http' }],
   [
     'http://alice.is-programmer.com/categories/1234/posts',
@@ -65,7 +66,7 @@ const refusedPageValues: Array<string> = [
 
 describe('isProgrammer', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(isProgrammer.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -230,7 +231,7 @@ describe('isProgrammer', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [isProgrammer])).toBe(expected)
     })
 

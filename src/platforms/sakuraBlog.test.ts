@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { sakuraBlog } from './sakuraBlog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.sblo.jp/index20.rdf', { key: 'sakura-blog:posts', format: 'rss' }],
   ['http://alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
   ['https://alice.sblo.jp/rss.xml', { key: 'sakura-blog:posts', format: 'rss' }],
@@ -11,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://www.alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'http://alice.sblo.jp/index20.rdf',
   'http://alice.sblo.jp/index.rdf',
   'https://alice.sblo.jp/rss.xml',
@@ -21,7 +22,7 @@ const leftAloneUrls = [
 
 describe('sakuraBlog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sakuraBlog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -175,7 +176,7 @@ describe('sakuraBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sakuraBlog])).toBeUndefined()
     })
   })

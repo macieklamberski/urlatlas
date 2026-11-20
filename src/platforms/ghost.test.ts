@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { ghost } from './ghost.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/rss/', { key: 'ghost:blog' }],
   ['https://alice.ghost.io/rss', { key: 'ghost:blog' }],
   ['http://alice.ghost.io/rss/', { key: 'ghost:blog' }],
@@ -18,7 +19,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/', { key: 'ghost:private' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.ghost.io/rss/',
   'http://alice.ghost.io/rss/',
   'https://alice.ghost.io/tag/getting-started/rss/',
@@ -29,7 +30,7 @@ const leftAloneUrls = [
   'https://example.com/rss/',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://blog.ghost.io/tag/news/',
     'tag',
@@ -89,7 +90,7 @@ const refusedPageValues: Array<string> = [
 
 describe('ghost', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ghost.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -285,7 +286,7 @@ describe('ghost', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ghost])).toBeUndefined()
     })
   })

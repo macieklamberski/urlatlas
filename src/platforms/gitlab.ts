@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
@@ -42,7 +43,7 @@ const checks = { project: isProjectPath, path: isActivityPath }
 // instance is known by its page markup, which a feed URL does not carry. A project path has any
 // depth and ends at a `/-/` separator, not always the first: in
 // `/{ns}/{project}/-/{x}/-/releases.atom` the project is `{ns}/{project}/-/{x}`.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'branch-commits',
     main: '{root}/{project*}/-/commits/{branch}?format=atom',
@@ -68,9 +69,9 @@ const feeds = [
   { key: 'dashboard-merge-requests', main: '{root}/dashboard/merge_requests.atom' },
   // A namespace or a project of any depth, after the rows its paths overlap.
   { key: 'activity', main: '{root}/{path*}.atom' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const gitlab = {
   hosts,

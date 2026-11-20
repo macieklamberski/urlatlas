@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { castos } from './castos.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.castos.com/abc12', { key: 'castos:podcast' }],
   ['http://feeds.castos.com/abc12', { key: 'castos:podcast' }],
   ['https://feeds.castos.com/abc12/', { key: 'castos:podcast' }],
@@ -13,14 +14,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12?uuid=12345', 'https://feeds.castos.com/abc12?uuid=12345'],
 ]
 
 describe('castos', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(castos.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -147,7 +148,7 @@ describe('castos', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [castos])).toBe(expected)
     })
 

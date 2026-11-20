@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { proboards } from './proboards.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.proboards.com/rss/public', { key: 'proboards:posts' }],
   ['https://example.freeforums.net/rss/public', { key: 'proboards:posts' }],
   ['https://example.boards.net/rss/public', { key: 'proboards:posts' }],
@@ -11,7 +11,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.proboards.com/rss/public/', { key: 'proboards:posts' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.proboards.com/rss/public',
   'http://example.freeforums.net/rss/public',
   'https://example.boards.net/rss/public/',
@@ -21,7 +21,7 @@ const leftAloneUrls = [
 
 describe('proboards', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(proboards.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -121,7 +121,7 @@ describe('proboards', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [proboards])).toBeUndefined()
     })
   })

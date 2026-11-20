@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { posthaven } from './posthaven.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://erin.posthaven.com/posts.atom', { key: 'posthaven:posts' }],
   ['http://erin.posthaven.com/posts.atom', { key: 'posthaven:posts' }],
   ['https://bob.posthaven.com/tag/webapp.atom', { key: 'posthaven:tag' }],
@@ -16,14 +17,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://dave.posthaven.com/tag/NEST%20U.S.A.atom', { key: 'posthaven:tag' }],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://erin.posthaven.com/posts.atom',
   'http://erin.posthaven.com/posts.atom',
   'https://bob.posthaven.com/tag/webapp.atom',
   'http://example.com/posts.atom',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://example.posthaven.com/tag/travel',
     'tag',
@@ -66,7 +67,7 @@ const refusedPageValues: Array<string> = [
 
 describe('posthaven', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(posthaven.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -199,7 +200,7 @@ describe('posthaven', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [posthaven])).toBeUndefined()
     })
   })

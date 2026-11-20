@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { greasyFork } from './greasyFork.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0', { key: 'greasy-fork:user' }],
   ['https://api.greasyfork.org/en/scripts.atom?filter_locale=0&by=1', { key: 'greasy-fork:user' }],
   ['https://api.greasyfork.org/en/scripts.atom?by=1', { key: 'greasy-fork:user' }],
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('greasyFork', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(greasyFork.feeds.getFeedHint(value)).toEqual(expected)
     })
 

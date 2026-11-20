@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { ucoz } from './ucoz.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ucoz.ru/news/rss', { key: 'ucoz:news' }],
   ['https://example.ucoz.ru/news/rss/', { key: 'ucoz:news' }],
   ['https://example.ucoz.co.uk/news/rss', { key: 'ucoz:news' }],
@@ -30,20 +31,21 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://example.ucoz.net/forum/12-0-0-37', { key: 'ucoz:forum-section' }],
 ]
 
-const builtCases: Array<['blog' | 'board' | 'dir' | 'load' | 'photo' | 'publ' | 'stuff', string]> =
-  [
-    ['blog', 'https://example.ucoz.ru/blog/rss'],
-    ['board', 'https://example.ucoz.ru/board/rss'],
-    ['dir', 'https://example.ucoz.ru/dir/rss'],
-    ['load', 'https://example.ucoz.ru/load/rss'],
-    ['photo', 'https://example.ucoz.ru/photo/rss'],
-    ['publ', 'https://example.ucoz.ru/publ/rss'],
-    ['stuff', 'https://example.ucoz.ru/stuff/rss'],
-  ]
+const feedBuiltCases: Array<
+  ['blog' | 'board' | 'dir' | 'load' | 'photo' | 'publ' | 'stuff', string]
+> = [
+  ['blog', 'https://example.ucoz.ru/blog/rss'],
+  ['board', 'https://example.ucoz.ru/board/rss'],
+  ['dir', 'https://example.ucoz.ru/dir/rss'],
+  ['load', 'https://example.ucoz.ru/load/rss'],
+  ['photo', 'https://example.ucoz.ru/photo/rss'],
+  ['publ', 'https://example.ucoz.ru/publ/rss'],
+  ['stuff', 'https://example.ucoz.ru/stuff/rss'],
+]
 
 describe('ucoz', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ucoz.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -131,7 +133,7 @@ describe('ucoz', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it.each(builtCases)('should build the %s feed of the site of a page', (key, expected) => {
+    it.each(feedBuiltCases)('should build the %s feed of the site of a page', (key, expected) => {
       const value = 'https://example.ucoz.ru/'
       const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl(key)
 

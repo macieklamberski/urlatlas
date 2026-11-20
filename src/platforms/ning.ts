@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['ning.com'] }
@@ -8,7 +9,7 @@ const hosts = { tenants: ['ning.com'] }
 // claimed. Past the feeds `resolve` builds, the table only claims. A topic in a group, or one
 // named by its id, is still that one topic. A group topic page links its feed with `groupUrl`, so
 // that row goes first and builds when the page names a group.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'topic',
     main: '{scheme}://{host}/forum/topics/{topic}?groupUrl={group}&feed=yes&xn_auth=no',
@@ -209,9 +210,9 @@ const feeds = [
   { key: 'section-location', main: '{scheme}://{host}/{section*}/feed/at/{location}' },
   { key: 'section-featured', main: '{scheme}://{host}/{section*}/feed/featured' },
   { key: 'section', main: '{scheme}://{host}/{section*}/feed/all' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const ning = {
   hosts,

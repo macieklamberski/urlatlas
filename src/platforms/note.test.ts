@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { note } from './note.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://note.com/rss', { key: 'note:featured' }],
   ['https://note.com/rss/', { key: 'note:featured' }],
   ['https://note.mu/rss', { key: 'note:featured' }],
@@ -20,7 +21,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://note.mu/alice/rss', { key: 'note:blog' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://note.mu/rss', 'https://note.com/rss'],
   ['https://note.mu/hashtag/AI/rss', 'https://note.com/hashtag/AI/rss'],
   ['https://note.mu/notemag/m/m7244518f06ae/rss', 'https://note.com/notemag/m/m7244518f06ae/rss'],
@@ -29,7 +30,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://note.com/bob_smith',
     'user',
@@ -72,7 +73,7 @@ const refusedPageValues: Array<string> = [
 
 describe('note', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(note.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -242,7 +243,7 @@ describe('note', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [note])).toBe(expected)
     })
 

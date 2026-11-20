@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -12,7 +13,7 @@ const checks = { id: digitsRegex }
 // the install root the page gives, and claimed only on Omeka's own domain. A browse query other
 // than the dropped parameters makes a feed the filtered items one. The short `/items` route and an
 // item shown inside an exhibit serve the same feeds, so they are claimed under the same keys.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'items',
     main: '{root}/items/browse?output=rss2',
@@ -48,9 +49,9 @@ const feeds = [
     format: 'atom',
     aliases: ['{root}/exhibits/show/{exhibit}/item/{id}?output=atom'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const omeka = {
   hosts,

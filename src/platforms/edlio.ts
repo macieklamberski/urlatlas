@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -10,16 +11,16 @@ const checks = { categoryId: digitsRegex, classId: digitsRegex }
 
 // A school on its own domain is known only by its marker, so its feeds are built here but claimed
 // only on an edlio.com school.
-const feeds = [
+const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/apps/news/rss' },
   { key: 'news-category', main: '{scheme}://{host}/apps/news/rss?categoryid={categoryId}' },
   {
     key: 'assignments',
     main: '{scheme}://{host}/apps/classes/assignment_rss.jsp?classREC_ID={classId}',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const edlio = {
   hosts,

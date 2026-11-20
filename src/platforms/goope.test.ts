@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { goope } from './goope.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://r.goope.jp/example/feed.rss', { key: 'goope:news', format: 'rdf' }],
   ['http://r.goope.jp/example/feed.rss', { key: 'goope:news', format: 'rdf' }],
   ['https://r.goope.jp/example/feed.rss/', { key: 'goope:news', format: 'rdf' }],
@@ -28,7 +29,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://r.goope.jp/example/feed.rss', 'https://r.goope.jp/example/feed.rss'],
   ['https://r.goope.jp/example/t_123456/feed.rss', 'https://r.goope.jp/example/feed.rss'],
   [
@@ -43,7 +44,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('goope', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(goope.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -192,7 +193,7 @@ describe('goope', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [goope])).toBe(expected)
     })
 

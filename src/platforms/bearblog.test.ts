@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bearblog } from './bearblog.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bearblog.dev/discover/feed/', { key: 'bearblog:discover', format: 'atom' }],
   ['https://bearblog.dev/discover/feed/?type=rss', { key: 'bearblog:discover', format: 'rss' }],
   ['https://bearblog.dev/discover/feed/?newest=True', { key: 'bearblog:discover', format: 'atom' }],
@@ -30,7 +31,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.bearblog.dev/rss.xml', { key: 'bearblog:posts', format: 'rss' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://bearblog.dev/discover/feed/', 'https://bearblog.dev/discover/feed/'],
   ['https://alice.bearblog.dev/atom/', 'https://alice.bearblog.dev/feed/'],
   ['https://alice.bearblog.dev/atom.xml', 'https://alice.bearblog.dev/feed/'],
@@ -66,7 +67,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://bearblog.dev/discover/feed/',
   'https://bearblog.dev/discover/feed/?type=rss',
   'https://bearblog.dev/discover/feed/?newest=True',
@@ -79,7 +80,7 @@ const leftAloneUrls = [
   'https://example.com/feed/',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://bearblog.dev/', 'discover', {}],
   ['https://bob.bearblog.dev/', 'blog', { host: 'bob.bearblog.dev', scheme: 'https' }],
   [
@@ -113,7 +114,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bearblog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bearblog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -303,11 +304,11 @@ describe('bearblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bearblog])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bearblog])).toBeUndefined()
     })
   })

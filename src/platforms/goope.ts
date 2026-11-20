@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -9,7 +10,7 @@ const hosts = { exact: ['r.goope.jp'] }
 const checks = { templateId: digitsRegex }
 
 // A page under a `t_{id}` template segment links the plain feeds, so the template rows only claim.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'member-news',
     main: 'https://r.goope.jp/{site}/shokokai/member/feed.rss',
@@ -53,9 +54,9 @@ const feeds = [
     aliases: ['{scheme}://{host}/t_{templateId}/shokokai/feed.rss'],
     isBuildOnly: true,
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const goope = {
   hosts,

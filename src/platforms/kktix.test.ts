@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedMainUrlCase } from './cases.js'
 import { kktix } from './kktix.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://example.kktix.cc/events.atom?locale=zh-TW',
   'https://example.kktix.cc/events.atom',
   'https://example.kktix.cc/events.atom?locale=ja',
@@ -11,7 +12,7 @@ const claimedValues: Array<string> = [
   'http://example.kktix.cc/events.atom',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.kktix.cc/events.atom', 'https://example.kktix.cc/events.atom?locale=zh-TW'],
   [
     'https://example.kktix.cc/events.atom?locale=ja',
@@ -22,7 +23,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('kktix', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the events hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the events hint of %s', (value) => {
       const expected: FeedHint = { key: 'kktix:events' }
 
       expect(kktix.feeds.getFeedHint(value)).toEqual(expected)
@@ -163,7 +164,7 @@ describe('kktix', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should return the main URL of %s', (value, expected) => {
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
       expect(getMainFeedUrl(value, [kktix])).toBe(expected)
     })
 

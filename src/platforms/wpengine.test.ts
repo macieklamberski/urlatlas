@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { wpengine } from './wpengine.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wpenginepowered.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   [
     'https://example.wpenginepowered.com/tag/news/feed/atom/',
@@ -23,7 +24,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('wpengine', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the WordPress hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the WordPress hint of %s', (value, expected) => {
       expect(wpengine.feeds.getFeedHint(value)).toEqual(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bluesky } from './bluesky.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bsky.app/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
   ['http://bsky.app/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
   ['https://bsky.app/profile/alice.bsky.social/rss/', { key: 'bluesky:posts' }],
@@ -17,7 +18,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://main.bsky.dev/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://web-cdn.bsky.app/profile/alice.bsky.social/rss',
     'https://bsky.app/profile/alice.bsky.social/rss',
@@ -44,7 +45,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://bsky.app/profile/user.bsky.social',
     'profile',
@@ -101,7 +102,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bluesky', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bluesky.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -172,7 +173,7 @@ describe('bluesky', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bluesky])).toBe(expected)
     })
 

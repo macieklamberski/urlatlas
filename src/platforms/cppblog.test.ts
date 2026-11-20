@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { cppblog } from './cppblog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://www.cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
   ['https://www.cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
   ['http://cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['http://www.cppblog.com/alice/', 'blog', { username: 'alice' }],
   [
     'http://www.cppblog.com/alice/archive/2013/06/13/34178.html',
@@ -66,7 +67,7 @@ const refusedPageValues: Array<string> = [
 
 describe('cppblog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(cppblog.feeds.getFeedHint(value)).toEqual(expected)
     })
 

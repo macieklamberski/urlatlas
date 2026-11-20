@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { wildApricot } from './wildApricot.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS', { key: 'wild-apricot:blog' }],
   [
     'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
@@ -23,7 +24,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.wildapricot.org/widget/page-12345/RSS', { key: 'wild-apricot:page' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
   'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
   'https://alice.wildapricot.org/page-12345/RSS',
@@ -35,7 +36,7 @@ const leftAloneUrls = [
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(wildApricot.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -252,7 +253,7 @@ describe('wildApricot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
     })
   })

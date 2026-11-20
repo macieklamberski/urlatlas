@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -17,7 +18,7 @@ const hosts = {
 // A subject id is digits.
 const checks = { subjectId: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'interests', main: 'https://www.douban.com/feed/people/{username}/interests' },
   { key: 'reviews', main: 'https://www.douban.com/feed/people/{username}/reviews' },
   { key: 'notes', main: 'https://www.douban.com/feed/people/{username}/notes' },
@@ -37,13 +38,13 @@ const feeds = [
   { key: 'drama-reviews', main: 'https://www.douban.com/feed/review/drama' },
   { key: 'new-movie-reviews', main: 'https://www.douban.com/feed/review/movie_new' },
   { key: 'popular-reviews', main: 'https://www.douban.com/feed/review/best' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}/people/{username}/{*}' },
   { key: 'subject', main: '{scheme}://{host}/subject/{subjectId}/{*}' },
   { key: 'home', main: '{scheme}://{host}' },
-] as const
+])
 
 export const douban = {
   hosts,

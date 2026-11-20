@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { smeBlog } from './smeBlog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.sme.sk/rss', { key: 'sme-blog:site' }],
   ['https://blog.sme.sk/rss?vr=1', { key: 'sme-blog:site' }],
   ['http://blog.sme.sk/rss', { key: 'sme-blog:site' }],
@@ -12,12 +13,12 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://blog.sme.sk/alice/rss', { key: 'sme-blog:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://blog.sme.sk/rss', 'https://blog.sme.sk/rss'],
   ['http://blog.sme.sk/alice/rss', 'https://blog.sme.sk/alice/rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://blog.sme.sk/alice', 'blog', { username: 'alice' }],
   ['https://blog.sme.sk/bob/', 'blog', { username: 'bob' }],
   [
@@ -42,7 +43,7 @@ const refusedPageValues: Array<string> = [
 
 describe('smeBlog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(smeBlog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -124,7 +125,7 @@ describe('smeBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [smeBlog])).toBe(expected)
     })
 

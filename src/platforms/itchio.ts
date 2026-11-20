@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['itch.io'] }
@@ -41,7 +42,7 @@ const checks = { section: isSection, sort: isSort }
 // and /{section}.xml rows come after the rows whose feeds they also match. A sort keeps the key of
 // the listing it sorts, so a sorted tag or creator listing is that tag's or creator's feed, and a
 // listing with any other filters is a games listing.
-const feeds = [
+const feeds = feedRows([
   { key: 'devlog', main: '{scheme}://{host}/{game}/devlog.rss' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}.xml' },
@@ -70,7 +71,7 @@ const feeds = [
   { key: 'new', main: 'https://itch.io/feed/new.xml' },
   { key: 'sales', main: 'https://itch.io/feed/sales.xml' },
   { key: 'section', main: 'https://itch.io/{section}.xml' },
-] as const
+])
 
 // A listing of two or more filters, as /games/tag-horror/tag-pixel-art, is one page.
 const isCombinedListing = (value: string): boolean => {
@@ -79,7 +80,7 @@ const isCombinedListing = (value: string): boolean => {
 
 // A creator's own host holds the creator's page and, under it, each game. The main host lists
 // games by one filter, by a sort and a tag or a creator, or by any other filters.
-const pages = [
+const pages = pageRows([
   { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}' },
   { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}' },
   {
@@ -99,7 +100,7 @@ const pages = [
   { key: 'home', main: 'https://itch.io/{*}' },
   { key: 'game', main: '{scheme}://{host}/{game}/{*}' },
   { key: 'creator', main: '{scheme}://{host}' },
-] as const
+])
 
 export const itchio = {
   hosts,

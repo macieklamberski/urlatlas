@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { habr } from './habr.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://habr.com/ru/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/de/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/RU/RSS/Articles/', { key: 'habr:articles' }],
@@ -53,7 +54,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://habr.com/ru/rss/company/example/blog/', { key: 'habr:company' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://habr.com/ru/rss/post/123456/', 'https://habr.com/ru/rss/publications/123456/'],
   [
     'https://habr.com/ru/rss/post/123456/?fl=ru',
@@ -102,7 +103,7 @@ describe('habr', () => {
   })
 
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(habr.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -328,7 +329,7 @@ describe('habr', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [habr])).toBe(expected)
     })
 

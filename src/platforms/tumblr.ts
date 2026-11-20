@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenants: ['tumblr.com'] }
 
 // `?format=rss` holds the posts as the theme renders them, `/podcast` the audio posts. Both
 // answer a plain request with a browser check. `/podcast/rss` is a spelling of the podcast.
-const feeds = [
+const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/tagged/{tag}/rss' },
   { key: 'posts', main: '{scheme}://{host}/rss' },
   { key: 'theme-posts', main: '{scheme}://{host}/?format=rss' },
@@ -15,9 +16,9 @@ const feeds = [
     main: '{scheme}://{host}/podcast',
     aliases: ['{scheme}://{host}/podcast/rss'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const tumblr = {
   hosts,

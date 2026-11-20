@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { gitlab } from './gitlab.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/alice.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alice.atom/', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alice/project.atom', { key: 'gitlab:activity' }],
@@ -60,7 +61,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('gitlab', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(gitlab.feeds.getFeedHint(value)).toEqual(expected)
     })
 

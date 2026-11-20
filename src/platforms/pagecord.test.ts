@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pagecord } from './pagecord.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.pagecord.com/feed.xml', { key: 'pagecord:blog' }],
   ['http://alice.pagecord.com/feed.xml', { key: 'pagecord:blog' }],
   ['https://alice.pagecord.com/feed', { key: 'pagecord:blog' }],
@@ -18,7 +19,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.pagecord.com/feed.rss?tag=photography', { key: 'pagecord:tag' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.pagecord.com/feed', 'https://alice.pagecord.com/feed.xml'],
   ['https://alice.pagecord.com/feed.rss', 'https://alice.pagecord.com/feed.xml'],
   ['http://alice.pagecord.com/feed', 'http://alice.pagecord.com/feed.xml'],
@@ -36,14 +37,14 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://alice.pagecord.com/feed.xml',
   'http://alice.pagecord.com/feed.xml',
   'https://alice.pagecord.com/feed.xml?tag=photography',
   'https://example.com/feed',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://example.pagecord.com/', 'blog', { host: 'example.pagecord.com', scheme: 'https' }],
   [
     'https://example.pagecord.com/?tag=photography',
@@ -81,7 +82,7 @@ const refusedPageValues: Array<string> = [
 
 describe('pagecord', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(pagecord.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -203,11 +204,11 @@ describe('pagecord', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pagecord])).toBe(expected)
     })
 
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pagecord])).toBeUndefined()
     })
   })

@@ -2,8 +2,9 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { alloforum } from './alloforum.js'
+import type { FeedClaimCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.alloforum.com/derniers-sujets.xml', { key: 'alloforum:latest-topics' }],
   [
     'https://example.alloforum.com/derniers-sujets-sample-category-c12.xml',
@@ -17,7 +18,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('alloforum', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(alloforum.feeds.getFeedHint(value)).toEqual(expected)
     })
 

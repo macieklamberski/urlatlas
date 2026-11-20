@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { transistor } from './transistor.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.transistor.fm/bob-podcast', { key: 'transistor:podcast' }],
   ['https://feeds.transistor.fm/alice.show', { key: 'transistor:podcast' }],
   ['https://feeds.transistor.fm/bob-podcast/', { key: 'transistor:podcast' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('transistor', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(transistor.feeds.getFeedHint(value)).toEqual(expected)
     })
 

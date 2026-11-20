@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['myshopify.com'] }
@@ -10,7 +11,7 @@ const checks = { locale: isLocale }
 // A store on its own domain is known only by its header, so its feeds are built here but not
 // claimed. A collection and a collection narrowed to product tags are linked from pages `resolve`
 // does not read, so the table only claims them.
-const feeds = [
+const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/blogs/{handle}.atom' },
   { key: 'blog-tag', main: '{scheme}://{host}/blogs/{handle}/tagged/{tag}.atom' },
   { key: 'collection', main: '{scheme}://{host}/collections/{handle}.atom' },
@@ -27,9 +28,9 @@ const feeds = [
     key: 'collection-tag',
     main: '{scheme}://{host}/{locale}/collections/{handle}/{tags}.atom',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const shopify = {
   hosts,

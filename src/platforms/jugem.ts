@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -12,7 +13,7 @@ const checks = { category: themeCategoryRegex, theme: digitsRegex }
 
 // A custom domain is known only by its markers, so its feeds are built here but not claimed. An
 // older template links the same feeds at /index.rdf and /atom.xml.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/?mode=rss',
@@ -27,14 +28,14 @@ const feeds = [
   },
   // The portal answers https with a redirect to http, which the theme feed names as its own URL.
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/rss', format: 'rdf' },
-] as const
+])
 
 // A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
 // host under the domains is a blog's.
-const pages = [
+const pages = pageRows([
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const jugem = {
   hosts,

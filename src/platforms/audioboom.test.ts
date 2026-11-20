@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { audioboom } from './audioboom.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
   ['https://www.audioboom.com/channels/5050302.rss', { key: 'audioboom:podcast' }],
   ['http://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
@@ -11,7 +11,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://www.audioboom.com/playlists/12345.rss', { key: 'audioboom:playlist' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.audioboom.com/channels/5050302.rss', 'https://audioboom.com/channels/5050302.rss'],
   ['http://audioboom.com/channels/5016155.rss', 'https://audioboom.com/channels/5016155.rss'],
   ['http://www.audioboom.com/playlists/12345.rss', 'https://audioboom.com/playlists/12345.rss'],
@@ -19,7 +19,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('audioboom', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(audioboom.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -113,7 +113,7 @@ describe('audioboom', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [audioboom])).toBe(expected)
     })
 

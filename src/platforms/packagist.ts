@@ -1,6 +1,7 @@
 import { endsWithAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['packagist.org'] }
@@ -12,7 +13,7 @@ const isPage = (value: string): boolean => {
 
 const checks = { tail: isPage }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'releases',
     main: 'https://packagist.org/feeds/package.{vendor}/{name}.rss',
@@ -73,10 +74,10 @@ const feeds = [
     main: 'https://packagist.org/feeds/extension-releases.atom',
     format: 'atom',
   },
-] as const
+])
 
 // Every page other than a package's, a vendor's and the extensions advertises the site-wide feeds.
-const pages = [
+const pages = pageRows([
   {
     key: 'package',
     main: 'https://packagist.org/packages/{vendor}/{name}/{*}',
@@ -89,7 +90,7 @@ const pages = [
   },
   { key: 'extensions', main: 'https://packagist.org/extensions/{*}' },
   { key: 'home', main: 'https://packagist.org/{*}' },
-] as const
+])
 
 export const packagist = {
   hosts,

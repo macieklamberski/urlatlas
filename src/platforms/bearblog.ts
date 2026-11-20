@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['bearblog.dev'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'discover', main: 'https://bearblog.dev/discover/feed/', format: 'atom' },
   {
     key: 'discover',
@@ -47,14 +48,14 @@ const feeds = [
     format: 'rss',
     aliases: ['{scheme}://{host}/rss/', '{scheme}://{host}/rss.xml'],
   },
-] as const
+])
 
 // The apex shows the trending posts of every blog. A blog narrows its posts to a tag by `q`.
-const pages = [
+const pages = pageRows([
   { key: 'discover', main: 'https://bearblog.dev/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}?q={tag}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const bearblog = {
   hosts,

@@ -1,11 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['purot.net'] }
 
 // The wiki's changes come first, so its feeds are not read as the feeds of a page named all.
-const feeds = [
+const feeds = feedRows([
   { key: 'recent-changes', main: '{scheme}://{host}/changes/all?mode=rss' },
   { key: 'recent-page-changes', main: '{scheme}://{host}/changes/all?mode=rss&messages=0' },
   { key: 'recent-discussions', main: '{scheme}://{host}/changes/all?mode=rss&pages=0' },
@@ -23,9 +24,9 @@ const feeds = [
     main: '{scheme}://{host}/changes/profile/{user}?mode=rss&pages=0',
   },
   { key: 'user-activity', main: '{scheme}://{host}/changes/profile/{user}?mode=rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const purot = {
   hosts,

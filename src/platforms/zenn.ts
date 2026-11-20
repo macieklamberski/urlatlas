@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['zenn.dev', 'www.zenn.dev'] }
@@ -16,22 +17,22 @@ const checks = { username: isUsername }
 
 // A user's feed lists only the posts on their own page. With `all=1` it adds their posts in
 // publications.
-const feeds = [
+const feeds = feedRows([
   { key: 'topic', main: 'https://zenn.dev/topics/{topic}/feed' },
   { key: 'publication', main: 'https://zenn.dev/p/{publication}/feed' },
   { key: 'posts', main: 'https://zenn.dev/{username}/feed' },
   { key: 'all-posts', main: 'https://zenn.dev/{username}/feed?all=1' },
   { key: 'trending', main: 'https://zenn.dev/feed' },
-] as const
+])
 
 // A second segment under a user is one of their articles, books or scraps.
-const pages = [
+const pages = pageRows([
   { key: 'topic', main: 'https://zenn.dev/topics/{topic}/{*}' },
   { key: 'publication', main: 'https://zenn.dev/p/{publication}/{*}' },
   { key: 'home', main: 'https://zenn.dev' },
   { key: 'user', main: 'https://zenn.dev/{username}' },
   { key: 'post', main: 'https://zenn.dev/{username}/{*}' },
-] as const
+])
 
 export const zenn = {
   hosts,

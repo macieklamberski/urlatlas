@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { internetArchive } from './internetArchive.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://archive.org/services/collection-rss.php?collection=example-collection',
     { key: 'internet-archive:collection' },
@@ -76,7 +77,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.archive.org/bookmarks/alice?output=rss', { key: 'internet-archive:bookmarks' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://cors.archive.org/services/collection-rss.php?collection=Example_Collection',
     'https://archive.org/services/collection-rss.php?collection=Example_Collection',
@@ -121,7 +122,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('internetArchive', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(internetArchive.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -182,7 +183,7 @@ describe('internetArchive', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
     })
 

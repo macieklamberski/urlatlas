@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { gitea } from './gitea.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://codeberg.org/alice.atom', { key: 'gitea:activity', format: 'atom' }],
   ['https://codeberg.org/alice.rss', { key: 'gitea:activity', format: 'rss' }],
   ['https://gitea.com/alice/blog.atom', { key: 'gitea:activity', format: 'atom' }],
@@ -65,7 +66,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('gitea', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(gitea.feeds.getFeedHint(value)).toEqual(expected)
     })
 

@@ -1,11 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['captivate.fm'] }
 
 // The feed URL without the trailing slash answers 301.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feeds.captivate.fm/{slug}/',
@@ -21,9 +22,9 @@ const feeds = [
   { key: 'collection', main: 'https://feeds.captivate.fm/{slug}/{collection}/' },
   // A private feed for one listener, under tokens no page gives, is claimed and never built.
   { key: 'private', main: 'https://private.captivate.fm/{show}/{listener}' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const captivate = {
   hosts,

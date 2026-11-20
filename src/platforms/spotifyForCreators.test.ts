@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
-const claimedUrls = [
+const feedClaimUrls = [
   'https://anchor.fm/s/1a2b3c4d/podcast/rss',
   'http://anchor.fm/s/1a2b3c4d/podcast/rss',
   'https://www.anchor.fm/s/1a2b3c4d/podcast/rss',
@@ -13,12 +14,12 @@ const claimedUrls = [
   'https://anchor.fm/s/1a2b3c4dp/podcast/rss',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
   ['https://www.anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://anchor.fm/s/1a2b3c4d/podcast/rss',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss/',
   'https://anchor.fm/1a2b3c4d/podcast/rss',
@@ -26,7 +27,7 @@ const leftAloneUrls = [
   'https://example.com/s/1a2b3c4d/podcast/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://creators.spotify.com/pod/show/example', 'show', { show: 'example' }],
   ['https://creators.spotify.com/pod/profile/example', 'show', { show: 'example' }],
   ['https://creators.spotify.com/pod/profile/example/', 'show', { show: 'example' }],
@@ -51,7 +52,7 @@ const refusedPageValues: Array<string> = [
 
 describe('spotifyForCreators', () => {
   describe('getFeedHint', () => {
-    it.each(claimedUrls)('should return the podcast hint of %s', (value) => {
+    it.each(feedClaimUrls)('should return the podcast hint of %s', (value) => {
       const expected = { key: 'spotify-for-creators:podcast' }
 
       expect(spotifyForCreators.feeds.getFeedHint(value)).toEqual(expected)
@@ -122,11 +123,11 @@ describe('spotifyForCreators', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [spotifyForCreators])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [spotifyForCreators])).toBeUndefined()
     })
 

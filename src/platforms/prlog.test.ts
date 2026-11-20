@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { prlog } from './prlog.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://pressroom.prlog.org/Example_Co/latest.xml',
   'http://pressroom.prlog.org/Example_Co/latest.xml',
   'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://pressroom.prlog.org/Example_Co/', 'pressroom', { pressroomId: 'Example_Co' }],
   [
     'https://pressroom.prlog.org/Example_Co/latest.xml',
@@ -29,7 +30,7 @@ const refusedPageValues: Array<string> = [
 
 describe('prlog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the press releases hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the press releases hint of %s', (value) => {
       const expected: FeedHint = { key: 'prlog:press-releases' }
 
       expect(prlog.feeds.getFeedHint(value)).toEqual(expected)

@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
@@ -26,7 +27,7 @@ const isRssFormat = (value: string): boolean => {
 
 const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: nsidRegex }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'forum',
     main: 'https://www.flickr.com/services/feeds/forums.gne',
@@ -360,9 +361,9 @@ const feeds = [
       '{scheme}://{host}/services/feeds/geo/?g={id}&tags={tags}&format={rssFormat}',
     ],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const flickr = {
   hosts,

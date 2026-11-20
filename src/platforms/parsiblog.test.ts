@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { parsiblog } from './parsiblog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.parsiblog.com/rss/', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/rss', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.ir/rss', { key: 'parsiblog:posts', format: 'rss' }],
@@ -20,7 +21,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.parsiblog.ir/ATOM.aspx', { key: 'parsiblog:posts', format: 'atom' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.parsiblog.com/RSS.aspx', 'http://alice.parsiblog.com/rss/'],
   ['http://alice.parsiblog.ir/RSS.aspx', 'http://alice.parsiblog.ir/rss/'],
   ['http://alice.parsiblog.com/Mag/RSS.aspx', 'http://alice.parsiblog.com/rss/'],
@@ -30,7 +31,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('parsiblog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(parsiblog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -167,7 +168,7 @@ describe('parsiblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
     })
 

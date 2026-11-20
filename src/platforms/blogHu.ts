@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -13,7 +14,7 @@ const checks = { year: yearRegex, month: twoDigitsRegex, day: twoDigitsRegex, us
 
 // Blogs serve `/rss`, `/comments/rss`, `/comments/comments/rss` and `/comments/comments/rss2` with
 // the items of the `rss2` feeds their pages link.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/rss2',
@@ -46,16 +47,16 @@ const feeds = [
   { key: 'tag', main: '{scheme}://{host}/atom/tags/{tag}', format: 'atom' },
   // A user feed with a `token` query is the same feed signed for one reader.
   { key: 'user', main: 'https://blog.hu/user/{userId}/rss' },
-] as const
+])
 
 // A user's page sits on the apex. A post page of a blog is dated, /{year}/{month}/{day}/{slug},
 // and a tag page lists the posts with one tag.
-const pages = [
+const pages = pageRows([
   { key: 'user', main: 'https://blog.hu/user/{userId}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{year}/{month}/{day}/{slug}' },
   { key: 'blog', main: '{scheme}://{host}/tags/{tag}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const blogHu = {
   hosts,

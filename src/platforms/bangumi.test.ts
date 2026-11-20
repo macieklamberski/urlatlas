@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bangumi } from './bangumi.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bgm.tv/feed/user/alice/interests', { key: 'bangumi:collections' }],
   ['https://bangumi.tv/feed/user/alice/interests', { key: 'bangumi:collections' }],
   ['https://bgm.tv/feed/user/alice/timeline', { key: 'bangumi:timeline' }],
@@ -13,7 +14,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://bangumi.tv/feed/blog/all', { key: 'bangumi:blog' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://bgm.tv/user/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
   [
     'https://bangumi.tv/user/animeing',
@@ -41,7 +42,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bangumi', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bangumi.feeds.getFeedHint(value)).toEqual(expected)
     })
 

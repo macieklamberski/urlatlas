@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['ghost.io'] }
@@ -9,7 +10,7 @@ const privateTokenRegex = /^[\da-f]{30}$/i
 
 const checks = { token: privateTokenRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}/rss/' },
   { key: 'author', main: '{scheme}://{host}/author/{author}/rss/' },
   { key: 'blog', main: '{scheme}://{host}/rss/' },
@@ -18,14 +19,14 @@ const feeds = [
   // A collection a site's routes define, as `/archive/`, which a page path cannot tell apart from
   // a post, so `resolve` never builds it.
   { key: 'collection', main: '{scheme}://{host}/{collection}/rss/' },
-] as const
+])
 
 // Every other page of a site, a post included, is a page of the blog.
-const pages = [
+const pages = pageRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}/{*}' },
   { key: 'author', main: '{scheme}://{host}/author/{author}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const ghost = {
   hosts,

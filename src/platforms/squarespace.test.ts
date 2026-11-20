@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { squarespace } from './squarespace.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://alice.squarespace.com/blog?format=rss',
     { key: 'squarespace:collection', format: 'rss' },
@@ -99,7 +100,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const customDomainValues: Array<string> = [
+const feedCustomDomainValues: Array<string> = [
   'https://example.com/blog?format=rss',
   'https://example.com/?format=rss',
   'https://example.com/en/blog?format=rss',
@@ -122,7 +123,7 @@ const customDomainValues: Array<string> = [
   'http://example.com/blog/rss-comments.xml;jsessionid=ABC123.v5-web001',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://alice.squarespace.com/blog?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt',
     'https://alice.squarespace.com/blog?format=rss',
@@ -173,7 +174,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://alice.squarespace.com/blog?format=rss',
   'http://alice.squarespace.com/podcast?format=rss',
   'https://alice.squarespace.com/?format=rss',
@@ -192,13 +193,16 @@ const unchangedValues: Array<string> = [
 
 describe('squarespace', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(squarespace.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(customDomainValues)('should return undefined for %s on a custom domain', (value) => {
-      expect(squarespace.feeds.getFeedHint(value)).toBeUndefined()
-    })
+    it.each(feedCustomDomainValues)(
+      'should return undefined for %s on a custom domain',
+      (value) => {
+        expect(squarespace.feeds.getFeedHint(value)).toBeUndefined()
+      },
+    )
 
     it('should return undefined for a collection page', () => {
       const value = 'https://alice.squarespace.com/blog'
@@ -544,11 +548,11 @@ describe('squarespace', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [squarespace])).toBe(expected)
     })
 
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [squarespace])).toBeUndefined()
     })
   })

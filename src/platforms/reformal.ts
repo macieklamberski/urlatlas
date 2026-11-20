@@ -1,14 +1,15 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['reformal.ru', 'idea.informer.com'] }
 
 // A project serves the same feed with an `ia` idea id in the query, which the table reads as an
 // extra parameter.
-const feeds = [{ key: 'feedback', main: '{scheme}://{host}/proj/rss' }] as const
+const feeds = feedRows([{ key: 'feedback', main: '{scheme}://{host}/proj/rss' }])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const reformal = {
   hosts,

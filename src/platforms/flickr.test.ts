@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint, UrlParams } from '../types.js'
+import type { FeedEntry, FeedFormat, UrlParams } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { flickr } from './flickr.js'
 
 type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
   ['https://api.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
   ['https://flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
@@ -398,7 +399,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const buildCases: Array<[FlickrKey, FeedFormat, UrlParams, string]> = [
+const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlParams, string]> = [
   ['forum', 'atom', {}, 'https://www.flickr.com/services/feeds/forums.gne'],
   ['forum', 'rss', {}, 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200'],
   ['recent', 'atom', {}, 'https://www.flickr.com/services/feeds/photos_public.gne'],
@@ -582,7 +583,7 @@ const buildCases: Array<[FlickrKey, FeedFormat, UrlParams, string]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://api.flickr.com/services/feeds/forums.gne',
     'https://www.flickr.com/services/feeds/forums.gne',
@@ -667,7 +668,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('flickr', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(flickr.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -758,7 +759,7 @@ describe('flickr', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(buildCases)('should build the %s feed as %s', (key, format, value, expected) => {
+    it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
       expect(flickr.feeds.getFeedUrl(key, value, format)).toBe(expected)
     })
 
@@ -847,7 +848,7 @@ describe('flickr', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [flickr])).toBe(expected)
     })
 

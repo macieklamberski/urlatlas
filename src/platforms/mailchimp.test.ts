@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { mailchimp } from './mailchimp.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
   'https://us4.campaign-archive.com/feed?id=fedcba9876&u=fedcba9876543210fedcba987',
   'http://us17.campaign-archive.com/feed?u=abcdef0123456789abcdef012&id=abcdef0123',
@@ -11,7 +12,7 @@ const claimedValues: Array<string> = [
   'https://us17.campaign-archive2.com/feed?u=0123456789abcdef012345678&id=0123456789',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://us1.campaign-archive.com/home/?u=abc&id=def',
     'archive',
@@ -75,7 +76,7 @@ const refusedPageValues: Array<string> = [
 
 describe('mailchimp', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the archive hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the archive hint of %s', (value) => {
       const expected: FeedHint = { key: 'mailchimp:archive' }
 
       expect(mailchimp.feeds.getFeedHint(value)).toEqual(expected)

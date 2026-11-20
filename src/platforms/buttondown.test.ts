@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buttondown } from './buttondown.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
   ['http://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
   ['https://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://buttondown.com/alice.example/rss', { key: 'buttondown:newsletter' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
   ['https://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
   ['http://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
@@ -23,7 +24,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://buttondown.com/alice', 'newsletter', { username: 'alice' }],
   ['https://www.buttondown.com/user', 'newsletter', { username: 'user' }],
   ['https://buttondown.email/alice', 'newsletter', { username: 'alice' }],
@@ -42,7 +43,7 @@ const refusedPageValues: Array<string> = [
 
 describe('buttondown', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(buttondown.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -113,7 +114,7 @@ describe('buttondown', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [buttondown])).toBe(expected)
     })
 

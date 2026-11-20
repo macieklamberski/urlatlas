@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['blog.shinobi.jp'] }
@@ -7,7 +8,7 @@ const hosts = { tenants: ['blog.shinobi.jp'] }
 // A blog serves one feed under every path below: RSS 2.0 at /RSS/, /RSS/200/ and /OPML, RSS 0.91 at
 // /RSS/091/, RSS 1.0 at /RSS/100/ and Atom at /ATOM/. The server ignores what follows a feed path,
 // so /RSS/200/RSS is the RSS 2.0 feed too.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/RSS/',
@@ -28,9 +29,9 @@ const feeds = [
     format: 'rdf',
     aliases: ['{scheme}://{host}/RSS/100/RSS/'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const shinobi = {
   hosts,

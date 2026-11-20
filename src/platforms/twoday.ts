@@ -1,11 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['twoday.net'] }
 
 // A blog's skin links its posts feed as `/index.rdf` or `/rss`, the same stories.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: '{scheme}://{host}/rss',
@@ -21,12 +22,12 @@ const feeds = [
   // Every blog serves its newest comments, and its stories by their newest comment.
   { key: 'comments', main: '{scheme}://{host}/latestcomments.rdf' },
   { key: 'commented', main: '{scheme}://{host}/comments.rdf' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'topic', main: '{scheme}://{host}/topics/{topic}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const twoday = {
   hosts,

@@ -1,14 +1,15 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['lepodcast.fr'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'podcast', main: '{scheme}://{host}/rss', aliases: ['{scheme}://{host}/feed'] },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const podcloud = {
   hosts,

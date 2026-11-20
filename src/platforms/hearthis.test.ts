@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hearthis } from './hearthis.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://hearthis.at/new_tracks.rss', { key: 'hearthis:new-tracks' }],
   ['http://www.hearthis.at/new_tracks.rss', { key: 'hearthis:new-tracks' }],
   ['https://hearthis.at/alice/podcast/', { key: 'hearthis:tracks' }],
@@ -21,7 +22,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://hearthis.at/set/12345-67890/podcast/rss/', { key: 'hearthis:set' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice/podcast/'],
   ['http://www.hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice/podcast/'],
   ['http://www.hearthis.at/alice/podcast/', 'https://hearthis.at/alice/podcast/'],
@@ -43,7 +44,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://hearthis.at/set/12345-67890/podcast/', 'https://hearthis.at/set/12345-67890/podcast/'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://hearthis.at/alice/podcast/',
   'https://hearthis.at/alice/podcast',
   'https://hearthis.at/alice/rss/',
@@ -53,7 +54,7 @@ const leftAloneUrls = [
   'https://example.com/alice/podcast/',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://hearthis.at/djname/', 'profile', { username: 'djname' }],
   ['https://hearthis.at/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://www.hearthis.at/user', 'profile', { username: 'user' }],
@@ -74,7 +75,7 @@ const refusedPageValues: Array<string> = [
 
 describe('hearthis', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hearthis.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -174,11 +175,11 @@ describe('hearthis', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [hearthis])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hearthis])).toBeUndefined()
     })
   })

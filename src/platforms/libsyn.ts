@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -16,7 +17,7 @@ const isShowHost = (host: string): boolean => {
 // A show id is digits.
 const checks = { showId: digitsRegex, host: isShowHost }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feeds.libsyn.com/{showId}/rss',
@@ -36,14 +37,14 @@ const feeds = [
   { key: 'podcast', main: '{scheme}://{host}/rss/last{count}' },
   { key: 'category', main: '{scheme}://{host}/rss/category/{category}' },
   { key: 'category', main: 'https://sites.libsyn.com/{showId}/rss/category/{category}' },
-] as const
+])
 
 // The feeds and sites hosts name a show by its id in the first segment. Any other host is a show's.
-const pages = [
+const pages = pageRows([
   { key: 'feed', main: 'https://feeds.libsyn.com/{showId}/{*}' },
   { key: 'site', main: 'https://sites.libsyn.com/{showId}/{*}' },
   { key: 'podcast', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const libsyn = {
   hosts,
