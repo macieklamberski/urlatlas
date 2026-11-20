@@ -1,0 +1,178 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { bing } from './bing.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://www.bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
+  ['https://www.bing.com/search?format=rss&q=rss', { key: 'bing:search' }],
+  ['https://bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
+  ['https://cn.bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
+  ['http://www.bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
+  ['https://www.bing.com/search?q=site:github.io%20c%2B%2B&format=rss', { key: 'bing:search' }],
+  ['https://www.bing.com/news/search?q=rss&format=rss', { key: 'bing:news' }],
+  ['https://cn.bing.com/news/search?q=rss&format=rss', { key: 'bing:news' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://www.bing.com/search?q=rss&format=rss', 'https://www.bing.com/search?format=rss&q=rss'],
+  ['https://bing.com/search?q=rss&format=rss', 'https://bing.com/search?format=rss&q=rss'],
+  ['https://cn.bing.com/search?q=rss&format=rss', 'https://cn.bing.com/search?format=rss&q=rss'],
+  [
+    'https://www.bing.com/news/search?q=rss&format=rss',
+    'https://www.bing.com/news/search?format=rss&q=rss',
+  ],
+]
+
+describe('bing', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(bing.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a search page', () => {
+      const value = 'https://www.bing.com/search?q=rss'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a news search page', () => {
+      const value = 'https://www.bing.com/news/search?q=rss'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search feed without a query', () => {
+      const value = 'https://www.bing.com/search?format=rss'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search in another format', () => {
+      const value = 'https://www.bing.com/search?q=rss&format=atom'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an image search', () => {
+      const value = 'https://www.bing.com/images/search?q=rss&format=rss'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another Bing subdomain', () => {
+      const value = 'https://www2.bing.com/search?q=rss&format=rss'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search feed path on another host', () => {
+      const value = 'https://example.com/search?q=rss&format=rss'
+
+      expect(bing.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the search feed on the host of a search page', () => {
+      const value = 'https://www.bing.com/search?q=feedscout&form=QBLH'
+      const params = { query: 'rss' }
+      const expected = 'https://www.bing.com/search?format=rss&q=rss'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+    })
+
+    it('should build the news search feed on the host of a page', () => {
+      const value = 'https://www.bing.com/'
+      const params = { query: 'rss' }
+      const expected = 'https://www.bing.com/news/search?format=rss&q=rss'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
+    })
+
+    it('should keep the apex host of a page', () => {
+      const value = 'https://bing.com/search?q=feedscout'
+      const params = { query: 'rss' }
+      const expected = 'https://bing.com/search?format=rss&q=rss'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+    })
+
+    it('should keep the cn.bing.com host of a page', () => {
+      const value = 'https://cn.bing.com/news/search?q=rss'
+      const params = { query: 'rss' }
+      const expected = 'https://cn.bing.com/news/search?format=rss&q=rss'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page', () => {
+      const value = 'http://www.bing.com/search?q=feedscout'
+      const params = { query: 'rss' }
+      const expected = 'http://www.bing.com/search?format=rss&q=rss'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+    })
+
+    it('should encode a space and a plus in the query', () => {
+      const value = 'https://www.bing.com/search?q=feedscout'
+      const params = { query: 'site:github.io c++' }
+      const expected = 'https://www.bing.com/search?format=rss&q=site:github.io%20c%2B%2B'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+    })
+
+    it('should encode an ampersand and a hash in the query', () => {
+      const value = 'https://www.bing.com/search?q=feedscout'
+      const params = { query: 'a&b=c#d' }
+      const expected = 'https://www.bing.com/search?format=rss&q=a%26b=c%23d'
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+    })
+
+    it('should return undefined for the news search feed without a query', () => {
+      const value = 'https://www.bing.com/'
+      const params = {}
+      const pageFeeds = bing.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the search feed without a page', () => {
+      const value = { query: 'rss' }
+
+      expect(bing.feeds.getFeedUrl('search', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [bing])).toBe(expected)
+    })
+
+    it('should return undefined for a search feed already on its main URL', () => {
+      const value = 'https://www.bing.com/search?format=rss&q=rss'
+
+      expect(getMainFeedUrl(value, [bing])).toBeUndefined()
+    })
+
+    it('should return undefined for a search page', () => {
+      const value = 'https://www.bing.com/search?q=rss'
+
+      expect(getMainFeedUrl(value, [bing])).toBeUndefined()
+    })
+
+    it('should return undefined for a search feed path on another host', () => {
+      const value = 'https://example.com/search?q=rss&format=rss'
+
+      expect(getMainFeedUrl(value, [bing])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,147 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { canpan } from './canpan.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://blog.canpan.info/alice/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
+  ['https://blog.canpan.info/alice/index1_0.rdf', { key: 'canpan:posts', format: 'rdf' }],
+  ['http://blog.canpan.info/alice_example/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
+  ['http://blog.canpan.info/alice-example/index1_0.rdf', { key: 'canpan:posts', format: 'rdf' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'http://blog.canpan.info/alice_example/index2_0.xml',
+    'https://blog.canpan.info/alice_example/index2_0.xml',
+  ],
+  [
+    'http://blog.canpan.info/alice-example/index1_0.rdf',
+    'https://blog.canpan.info/alice-example/index1_0.rdf',
+  ],
+]
+
+describe('canpan', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(canpan.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://blog.canpan.info/alice/'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an entry page', () => {
+      const value = 'https://blog.canpan.info/alice/archive/573'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another file of a blog', () => {
+      const value = 'https://blog.canpan.info/alice/index.xml'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file outside a blog', () => {
+      const value = 'https://blog.canpan.info/index2_0.xml'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another canpan host', () => {
+      const value = 'https://fields.canpan.info/rss/topic_all.rdf'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed path on another canpan host', () => {
+      const value = 'https://fields.canpan.info/alice/index2_0.xml'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed path on another host', () => {
+      const value = 'https://example.com/alice/index2_0.xml'
+
+      expect(canpan.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS 2.0 feed of a blog', () => {
+      const value = { blog: 'alice' }
+      const expected = 'https://blog.canpan.info/alice/index2_0.xml'
+
+      expect(canpan.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the RDF feed of a blog', () => {
+      const value = { blog: 'alice' }
+      const expected = 'https://blog.canpan.info/alice/index1_0.rdf'
+
+      expect(canpan.feeds.getFeedUrl('posts', value, 'rdf')).toBe(expected)
+    })
+
+    it('should encode a slash in the blog name', () => {
+      const value = { blog: 'alice/bob' }
+      const expected = 'https://blog.canpan.info/alice%2Fbob/index2_0.xml'
+
+      expect(canpan.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a blog', () => {
+      const value = {}
+
+      expect(canpan.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RSS 2.0 feed with its format', () => {
+      const value = { blog: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://blog.canpan.info/alice/index2_0.xml',
+        hint: { key: 'canpan:posts', format: 'rss' },
+      }
+
+      expect(canpan.feeds.getFeedEntry('posts', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the RDF feed with its format', () => {
+      const value = { blog: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://blog.canpan.info/alice/index1_0.rdf',
+        hint: { key: 'canpan:posts', format: 'rdf' },
+      }
+
+      expect(canpan.feeds.getFeedEntry('posts', value, 'rdf')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [canpan])).toBe(expected)
+    })
+
+    it('should return undefined for an RSS 2.0 feed already on its main URL', () => {
+      const value = 'https://blog.canpan.info/alice/index2_0.xml'
+
+      expect(getMainFeedUrl(value, [canpan])).toBeUndefined()
+    })
+
+    it('should return undefined for an RDF feed already on its main URL', () => {
+      const value = 'https://blog.canpan.info/alice/index1_0.rdf'
+
+      expect(getMainFeedUrl(value, [canpan])).toBeUndefined()
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://blog.canpan.info/alice/'
+
+      expect(getMainFeedUrl(value, [canpan])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,195 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { comicfury } from './comicfury.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.thecomicseries.com/rss', { key: 'comicfury:comic' }],
+  ['https://alice.thecomicseries.com/rss/', { key: 'comicfury:comic' }],
+  ['http://alice.thecomicseries.com/rss', { key: 'comicfury:comic' }],
+  ['https://alice.thecomicstrip.org/rss', { key: 'comicfury:comic' }],
+  ['https://alice.the-comic.org/rss/', { key: 'comicfury:comic' }],
+  ['https://alice.webcomic.ws/rss/', { key: 'comicfury:comic' }],
+  ['https://alice.cfw.me/rss', { key: 'comicfury:comic' }],
+  ['https://comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
+  ['https://www.comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
+  ['http://comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+  ['http://comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+  ['http://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+]
+
+describe('comicfury', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(comicfury.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a comic page', () => {
+      const value = 'https://alice.thecomicseries.com/comics/1'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a reader page', () => {
+      const value = 'https://comicfury.com/read/alice/archive'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a comic profile page', () => {
+      const value = 'https://comicfury.com/comicprofile.php?url=alice'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the comic feed path on comicfury.com', () => {
+      const value = 'https://comicfury.com/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the reader feed path on a comic host', () => {
+      const value = 'https://alice.thecomicseries.com/read/bob/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a subdomain of comicfury.com', () => {
+      const value = 'https://alice.comicfury.com/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a comic domain', () => {
+      const value = 'https://www.thecomicseries.com/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex of a comic domain', () => {
+      const value = 'https://thecomicseries.com/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://a.alice.thecomicseries.com/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the comic feed of a comic site', () => {
+      const value = 'https://alice.webcomic.ws/comics/1'
+      const expected = 'https://alice.webcomic.ws/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http comic site', () => {
+      const value = 'http://alice.webcomic.ws/comics/1'
+      const expected = 'http://alice.webcomic.ws/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic')).toBe(expected)
+    })
+
+    it('should build the comic feed on the comic host given for a profile page', () => {
+      const value = 'https://comicfury.com/comicprofile.php?url=alice'
+      const params = { host: 'alice.thecomicseries.com' }
+      const expected = 'https://alice.thecomicseries.com/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+    })
+
+    it('should return undefined for the comic feed without the page of a comic', () => {
+      const value = 'comic'
+
+      expect(comicfury.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should build the reader feed of a comic', () => {
+      const value = { comic: 'alice' }
+      const expected = 'https://comicfury.com/read/alice/rss'
+
+      expect(comicfury.feeds.getFeedUrl('reader', value)).toBe(expected)
+    })
+
+    it('should build the reader feed on comicfury.com over https from an http www page', () => {
+      const value = 'http://www.comicfury.com/read/alice'
+      const params = { comic: 'alice' }
+      const expected = 'https://comicfury.com/read/alice/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('reader', params)).toBe(expected)
+    })
+
+    it('should return undefined for the reader feed without a comic', () => {
+      const value = {}
+
+      expect(comicfury.feeds.getFeedUrl('reader', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the comic feed of a comic site with its hint', () => {
+      const value = 'https://alice.thecomicseries.com/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.thecomicseries.com/rss',
+        hint: { key: 'comicfury:comic' },
+      }
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('comic')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
+    })
+
+    it('should return undefined for a reader feed already on its main URL', () => {
+      const value = 'https://comicfury.com/read/alice/rss'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+
+    it('should return undefined for a reader feed with a trailing slash', () => {
+      const value = 'http://www.comicfury.com/read/alice/rss/'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+
+    it('should return undefined for a comic feed over https', () => {
+      const value = 'https://alice.thecomicseries.com/rss'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+
+    it('should return undefined for a comic feed over http', () => {
+      const value = 'http://alice.thecomicseries.com/rss'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+
+    it('should return undefined for a comic feed on another comic domain', () => {
+      const value = 'https://alice.webcomic.ws/rss'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+  })
+})
