@@ -3,6 +3,9 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['atlassian.net'] }
 
+// An issue key is a project key, a hyphen and the issue's number, as ABC-12.
+const issueKeyRegex = /^[a-z][a-z0-9_]+-\d+$/i
+
 // A Data Center install runs on its own host, under a root its page names.
 const feeds = defineFeedUrls(
   'jira',
@@ -20,7 +23,7 @@ const feeds = defineFeedUrls(
       format: 'rss',
     },
   ],
-  { hosts },
+  { hosts, checks: { issue: issueKeyRegex } },
 )
 
 export const jira = {

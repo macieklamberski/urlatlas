@@ -101,6 +101,19 @@ describe('jira', () => {
 
       expect(jira.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of an issue key in lowercase with an underscore', () => {
+      const value = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/abc_2-7/abc_2-7.xml'
+      const expected: FeedHint = { key: 'jira:issue', format: 'rss' }
+
+      expect(jira.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an issue key without an issue number', () => {
+      const value = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC/ABC.xml'
+
+      expect(jira.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -167,6 +180,15 @@ describe('jira', () => {
       const value = jira.feeds.getFeedUrl('project', {
         root: 'https://jira.example.org',
         key: '',
+      })
+
+      expect(value).toBeUndefined()
+    })
+
+    it('should return undefined for an issue key without an issue number', () => {
+      const value = jira.feeds.getFeedUrl('issue', {
+        root: 'https://jira.example.org',
+        issue: 'ABC',
       })
 
       expect(value).toBeUndefined()

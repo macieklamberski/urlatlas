@@ -76,6 +76,12 @@ describe('goope', () => {
 
       expect(goope.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a template id that is not digits', () => {
+      const value = 'https://r.goope.jp/example/t_modern/feed.rss'
+
+      expect(goope.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -198,6 +204,12 @@ describe('goope', () => {
 
     it('should return undefined for the news feed of a custom domain under a template', () => {
       const value = 'https://example.com/t_123456/feed.rss'
+
+      expect(getMainFeedUrl(value, [goope])).toBeUndefined()
+    })
+
+    it('should return undefined for a template id that is not digits', () => {
+      const value = 'https://r.goope.jp/example/t_modern/feed.rss'
 
       expect(getMainFeedUrl(value, [goope])).toBeUndefined()
     })

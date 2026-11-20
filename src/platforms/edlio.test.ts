@@ -76,6 +76,18 @@ describe('edlio', () => {
 
       expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = 'https://example.edlio.com/apps/news/rss?categoryid=sports'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a class id that is not digits', () => {
+      const value = 'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=algebra'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -141,6 +153,22 @@ describe('edlio', () => {
     it('should return undefined for the assignments feed without a class id', () => {
       const value = 'https://example.edlio.com/apps/news/'
       const params = {}
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('assignments', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = 'https://example.edlio.com/apps/news/'
+      const params = { categoryId: 'sports' }
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news-category', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a class id that is not digits', () => {
+      const value = 'https://example.edlio.com/apps/classes/67890/'
+      const params = { classId: 'algebra' }
       const pageFeeds = edlio.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('assignments', params)).toBeUndefined()

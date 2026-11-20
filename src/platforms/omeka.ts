@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['omeka.net'] }
 
@@ -46,7 +47,8 @@ const feeds = defineFeedUrls(
       aliases: ['{root}/exhibits/show/{exhibit}/item/{id}?output=atom'],
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  // An item id is digits.
+  { hosts: { tenants: hosts.tenants }, checks: { id: digitsRegex } },
 )
 
 export const omeka = {

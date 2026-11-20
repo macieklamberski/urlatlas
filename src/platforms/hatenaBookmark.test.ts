@@ -167,6 +167,37 @@ describe('hatenaBookmark', () => {
 
       expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a hot entries category Hatena does not have', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry/sports.rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a new entries category Hatena does not have', () => {
+      const value = 'https://b.hatena.ne.jp/entrylist/sports.rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the hint of a category in uppercase', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry/IT.rss'
+      const expected: FeedHint = { key: 'hatena-bookmark:hot-category' }
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a username that starts with a digit', () => {
+      const value = 'https://b.hatena.ne.jp/1alice/bookmark.rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = 'https://b.hatena.ne.jp/alice.example/bookmark.rss?tag=atom'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -343,6 +374,33 @@ describe('hatenaBookmark', () => {
 
       expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBeUndefined()
     })
+
+    it('should return undefined for a hot entries category Hatena does not have', () => {
+      const value = { category: 'sports' }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a new entries category Hatena does not have', () => {
+      const value = { category: 'sports' }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('new-category', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username that starts with a digit', () => {
+      const value = { username: '1alice' }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the tag feed of a username with a dot', () => {
+      const value = {
+        username: 'alice.example',
+        tag: 'atom',
+      }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -426,6 +484,18 @@ describe('hatenaBookmark', () => {
 
     it('should return undefined for a hot entries feed on another host', () => {
       const value = 'http://example.com/hotentry/all.rss'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a category Hatena does not have', () => {
+      const value = 'http://b.hatena.ne.jp/entrylist/sports.rss'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a username that starts with a digit', () => {
+      const value = 'http://b.hatena.ne.jp/1alice/bookmark.rss'
 
       expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
     })
