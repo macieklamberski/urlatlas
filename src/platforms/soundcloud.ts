@@ -4,9 +4,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
 
-// A user or playlist id is digits, and a word in its place answers 400 or 404.
-const isDigits = (value: string): boolean => digitsRegex.test(value)
-
 const feeds = defineFeedUrls(
   'soundcloud',
   [
@@ -28,7 +25,8 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { userId: isDigits, playlistId: isDigits } },
+  // A user or playlist id is digits, and a word in its place answers 400 or 404.
+  { checks: { userId: digitsRegex, playlistId: digitsRegex } },
 )
 
 export const soundcloud = {
