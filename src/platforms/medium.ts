@@ -4,15 +4,15 @@ import { defineFeedUrls } from '../utils/feeds.js'
 const hosts = { exact: ['medium.com', 'www.medium.com'], tenants: ['medium.com'] }
 
 // The `@` row comes before the publication row, which would read `@{username}` as a publication.
-// A user feed is also served at `/@{username}/feed`. A user subdomain serves its feeds on its own
-// host, since medium.com/feed/{subdomain} answers 404.
+// A user feed names `/@{username}/feed` as its own URL and is also served at `/feed/@{username}`.
+// A user subdomain serves its feeds on its own host, since medium.com/feed/{subdomain} answers 404.
 const feeds = defineFeedUrls(
   'medium',
   [
     {
       key: 'posts',
-      main: 'https://medium.com/feed/@{username}',
-      aliases: ['https://medium.com/@{username}/feed'],
+      main: 'https://medium.com/@{username}/feed',
+      aliases: ['https://medium.com/feed/@{username}'],
     },
     { key: 'tag', main: 'https://medium.com/feed/tag/{tag}' },
     { key: 'tagged', main: 'https://medium.com/feed/{publication}/tagged/{tag}' },

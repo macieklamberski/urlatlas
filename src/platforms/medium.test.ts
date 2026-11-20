@@ -23,17 +23,17 @@ const claimedCases: Array<[string, FeedHint]> = [
 ]
 
 const mainUrlCases: Array<[string, string]> = [
-  ['https://medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
-  ['http://medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
-  ['https://www.medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
-  ['http://www.medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
-  ['https://medium.com/@alice.example/feed', 'https://medium.com/feed/@alice.example'],
-  ['https://medium.com/@Carol/feed', 'https://medium.com/feed/@Carol'],
-  ['https://medium.com/@carol/feed?source=rss', 'https://medium.com/feed/@carol?source=rss'],
-  ['https://medium.com/@carol/feed#top', 'https://medium.com/feed/@carol#top'],
-  ['http://medium.com/feed/@carol', 'https://medium.com/feed/@carol'],
-  ['https://www.medium.com/feed/@carol', 'https://medium.com/feed/@carol'],
-  ['http://www.medium.com/feed/@carol?source=rss', 'https://medium.com/feed/@carol?source=rss'],
+  ['https://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['http://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['https://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['http://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['https://medium.com/feed/@alice.example', 'https://medium.com/@alice.example/feed'],
+  ['https://medium.com/feed/@Carol', 'https://medium.com/@Carol/feed'],
+  ['https://medium.com/feed/@carol?source=rss', 'https://medium.com/@carol/feed?source=rss'],
+  ['https://medium.com/feed/@carol#top', 'https://medium.com/@carol/feed#top'],
+  ['http://medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
+  ['https://www.medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
+  ['http://www.medium.com/@carol/feed?source=rss', 'https://medium.com/@carol/feed?source=rss'],
   ['http://medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
   ['https://www.medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
   [
@@ -53,8 +53,8 @@ const mainUrlCases: Array<[string, string]> = [
 ]
 
 const mainUrls: Array<string> = [
-  'https://medium.com/feed/@carol',
-  'https://medium.com/feed/@carol?source=rss',
+  'https://medium.com/@carol/feed',
+  'https://medium.com/@carol/feed?source=rss',
   'https://medium.com/feed/tag/fake-news',
   'https://medium.com/feed/tag/fake-news?source=rss',
   'https://medium.com/feed/example-weekly/tagged/machine-learning',
@@ -73,9 +73,9 @@ const tenantFeedUrls: Array<string> = [
 ]
 
 const trailingSlashUrls: Array<string> = [
-  'https://medium.com/feed/@carol/',
   'https://medium.com/@carol/feed/',
-  'http://www.medium.com/@carol/feed/',
+  'https://medium.com/feed/@carol/',
+  'http://www.medium.com/feed/@carol/',
   'https://medium.com/feed/tag/fake-news/',
   'https://medium.com/feed/example-weekly/tagged/machine-learning/',
   'https://medium.com/feed/example-weekly/',
@@ -190,7 +190,7 @@ describe('medium', () => {
   describe('getFeedUrl', () => {
     it('should build the feed of a user', () => {
       const value = { username: 'carol' }
-      const expected = 'https://medium.com/feed/@carol'
+      const expected = 'https://medium.com/@carol/feed'
 
       expect(medium.feeds.getFeedUrl('posts', value)).toBe(expected)
     })
@@ -242,7 +242,7 @@ describe('medium', () => {
     it('should return the feed of a user with its hint', () => {
       const value = { username: 'carol' }
       const expected: FeedEntry = {
-        uri: 'https://medium.com/feed/@carol',
+        uri: 'https://medium.com/@carol/feed',
         hint: { key: 'medium:posts' },
       }
 
@@ -254,7 +254,7 @@ describe('medium', () => {
     it('should return both spellings of a user feed, the main URL first', () => {
       const value = { username: 'carol' }
       const expected: FeedEntry = {
-        uri: ['https://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+        uri: ['https://medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
         hint: { key: 'medium:posts' },
       }
 
@@ -310,7 +310,7 @@ describe('medium', () => {
 
     it('should build the feed of a user on medium.com from a subdomain page', () => {
       const value = 'https://example-press.medium.com/some-article'
-      const expected = 'https://medium.com/feed/@carol'
+      const expected = 'https://medium.com/@carol/feed'
       const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('posts', { username: 'carol' })
 
       expect(feedUrl).toBe(expected)
@@ -339,19 +339,19 @@ describe('medium', () => {
     })
 
     it('should return undefined for a feed on another host', () => {
-      const value = 'https://example.com/@carol/feed'
+      const value = 'https://example.com/feed/@carol'
 
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
     it('should return undefined for an alias with credentials', () => {
-      const value = 'https://alice:secret@medium.com/@carol/feed'
+      const value = 'https://alice:secret@medium.com/feed/@carol'
 
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
     it('should return undefined for a main URL in another letter case', () => {
-      const value = 'https://medium.com/Feed/@carol'
+      const value = 'https://medium.com/@carol/Feed'
 
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
