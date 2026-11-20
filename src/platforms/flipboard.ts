@@ -4,7 +4,8 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['flipboard.com', 'www.flipboard.com'] }
 
-// Flipboard redirects these profile tabs to the profile itself, so none names a magazine.
+// The tabs of a profile. Flipboard serves the profile's own feed under each, so none names a
+// magazine.
 const profileSubpaths = ['followers', 'following', 'magazines']
 
 const isMagazine = (value: string): boolean => {
@@ -14,7 +15,11 @@ const isMagazine = (value: string): boolean => {
 const feeds = defineFeedUrls(
   'flipboard',
   [
-    { key: 'profile', main: 'https://flipboard.com/@{username}.rss' },
+    {
+      key: 'profile',
+      main: 'https://flipboard.com/@{username}.rss',
+      aliases: profileSubpaths.map((subpath) => `https://flipboard.com/@{username}/${subpath}.rss`),
+    },
     { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}.rss' },
     { key: 'topic', main: 'https://flipboard.com/topic/{topic}.rss' },
   ],

@@ -81,10 +81,11 @@ describe('flipboard', () => {
       expect(flipboard.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed path under a profile tab', () => {
+    it('should return the profile hint for a feed path under a profile tab', () => {
       const value = 'https://flipboard.com/@BobWrites/followers.rss'
+      const expected: FeedHint = { key: 'flipboard:profile' }
 
-      expect(flipboard.feeds.getFeedHint(value)).toBeUndefined()
+      expect(flipboard.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 
@@ -161,10 +162,11 @@ describe('flipboard', () => {
       expect(getMainFeedUrl(value, [flipboard])).toBeUndefined()
     })
 
-    it('should return undefined for a feed path under a profile tab', () => {
-      const value = 'https://www.flipboard.com/@BobWrites/followers.rss'
+    it('should write a feed path under a profile tab as the profile feed', () => {
+      const value = 'https://www.flipboard.com/@BobWrites/magazines.rss'
+      const expected = 'https://flipboard.com/@BobWrites.rss'
 
-      expect(getMainFeedUrl(value, [flipboard])).toBeUndefined()
+      expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
     })
   })
 })
