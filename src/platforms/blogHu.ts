@@ -1,7 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenants: ['blog.hu'] }
+
+// A post path is dated: a four-digit year, then a two-digit month and day. A user id is digits.
+const yearRegex = /^\d{4}$/
+const twoDigitsRegex = /^\d{2}$/
 
 // Blogs serve `/rss`, `/comments/rss`, `/comments/comments/rss` and `/comments/comments/rss2` with
 // the items of the `rss2` feeds their pages link.
@@ -41,7 +46,10 @@ const feeds = defineFeedUrls(
     // A user feed with a `token` query is the same feed signed for one reader.
     { key: 'user', main: 'https://blog.hu/user/{userId}/rss' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { year: yearRegex, month: twoDigitsRegex, day: twoDigitsRegex, userId: digitsRegex },
+  },
 )
 
 export const blogHu = {

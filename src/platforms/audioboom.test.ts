@@ -58,6 +58,18 @@ describe('audioboom', () => {
 
       expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a channel id that is not digits', () => {
+      const value = 'https://audioboom.com/channels/5016155-daily-news.rss'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist id that is not digits', () => {
+      const value = 'https://audioboom.com/playlists/12345-best-of.rss'
+
+      expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -83,6 +95,18 @@ describe('audioboom', () => {
 
     it('should return undefined for the playlist feed without a playlist id', () => {
       const value = {}
+
+      expect(audioboom.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel id that is not digits', () => {
+      const value = { channelId: '5016155-daily-news' }
+
+      expect(audioboom.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist id that is not digits', () => {
+      const value = { playlistId: '12345-best-of' }
 
       expect(audioboom.feeds.getFeedUrl('playlist', value)).toBeUndefined()
     })
@@ -113,6 +137,18 @@ describe('audioboom', () => {
 
     it('should return undefined for a channel page', () => {
       const value = 'http://www.audioboom.com/channels/5016155'
+
+      expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+
+    it('should return undefined for a channel id that is not digits', () => {
+      const value = 'http://www.audioboom.com/channels/5016155-daily-news.rss'
+
+      expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist id that is not digits', () => {
+      const value = 'http://www.audioboom.com/playlists/12345-best-of.rss'
 
       expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
     })

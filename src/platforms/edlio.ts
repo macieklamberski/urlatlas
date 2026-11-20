@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['edlio.com'] }
 
@@ -15,7 +16,11 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/apps/classes/assignment_rss.jsp?classREC_ID={classId}',
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  // A news category id and a class id are digits.
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { categoryId: digitsRegex, classId: digitsRegex },
+  },
 )
 
 export const edlio = {

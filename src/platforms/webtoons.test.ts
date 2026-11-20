@@ -64,6 +64,12 @@ describe('webtoons', () => {
 
       expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a title number that is not digits', () => {
+      const value = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=latest'
+
+      expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -108,6 +114,17 @@ describe('webtoons', () => {
         language: 'en',
         genre: 'challenge',
         name: 'example-series',
+      }
+
+      expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a title number that is not digits', () => {
+      const value = {
+        language: 'en',
+        genre: 'challenge',
+        name: 'example-series',
+        titleNo: 'latest',
       }
 
       expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
@@ -165,6 +182,12 @@ describe('webtoons', () => {
 
     it('should return undefined for a feed under a segment that is no language', () => {
       const value = 'https://sg.webtoons.com/xx/challenge/example-series/rss?title_no=97265'
+
+      expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
+    })
+
+    it('should return undefined for a title number that is not digits', () => {
+      const value = 'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=latest'
 
       expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
     })

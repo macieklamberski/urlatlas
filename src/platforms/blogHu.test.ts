@@ -106,6 +106,36 @@ describe('blogHu', () => {
 
       expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a post year that is not four digits', () => {
+      const value = 'https://example.blog.hu/13/06/30/example_post/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post month that is not two digits', () => {
+      const value = 'https://example.blog.hu/2013/6/30/example_post/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post day that is not two digits', () => {
+      const value = 'https://example.blog.hu/2013/06/3/example_post/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for four segments that are no dated post path', () => {
+      const value = 'https://example.blog.hu/page/about/the/authors/atom'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user id that is not digits', () => {
+      const value = 'https://blog.hu/user/alice/rss'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -224,6 +254,48 @@ describe('blogHu', () => {
 
       expect(blogHu.feeds.getFeedUrl('user', value)).toBeUndefined()
     })
+
+    it('should return undefined for a post year that is not four digits', () => {
+      const value = {
+        year: '13',
+        month: '06',
+        day: '30',
+        slug: 'example_post',
+      }
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('post-comments', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for a post month that is not two digits', () => {
+      const value = {
+        year: '2013',
+        month: '6',
+        day: '30',
+        slug: 'example_post',
+      }
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('post-comments', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for a post day that is not two digits', () => {
+      const value = {
+        year: '2013',
+        month: '06',
+        day: '3',
+        slug: 'example_post',
+      }
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('post-comments', value, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for a user id that is not digits', () => {
+      const value = { userId: 'alice' }
+
+      expect(blogHu.feeds.getFeedUrl('user', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedSpellings', () => {
@@ -296,6 +368,12 @@ describe('blogHu', () => {
 
     it('should return undefined for a feed path on the apex', () => {
       const value = 'https://blog.hu/rss'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+
+    it('should return undefined for a user id that is not digits', () => {
+      const value = 'http://blog.hu/user/alice/rss'
 
       expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
     })

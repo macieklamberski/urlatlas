@@ -104,6 +104,19 @@ describe('legistar', () => {
 
       expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a record id that is not digits', () => {
+      const value =
+        'https://springfield.legistar.com/Feed.ashx?M=LD&ID=agenda&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
+
+      expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a GUID that is not hex digits and hyphens', () => {
+      const value = 'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=not-a-guid'
+
+      expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -169,6 +182,28 @@ describe('legistar', () => {
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBeUndefined()
     })
 
+    it('should return undefined for a record id that is not digits', () => {
+      const value = 'https://springfield.legistar.com/LegislationDetail.aspx'
+      const params = {
+        id: 'agenda',
+        guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
+      }
+      const pageFeeds = legistar.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('legislation', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a GUID that is not hex digits and hyphens', () => {
+      const value = 'https://springfield.legistar.com/MeetingDetail.aspx'
+      const params = {
+        id: '1234567',
+        guid: 'not-a-guid',
+      }
+      const pageFeeds = legistar.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('meeting', params)).toBeUndefined()
+    })
+
     it('should return undefined without the page of a site', () => {
       const value = {
         id: '1234567',
@@ -231,6 +266,20 @@ describe('legistar', () => {
     it('should return undefined for a feed on a custom domain', () => {
       const value =
         'https://example.com/Feed.ashx?M=LD&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
+
+      expect(getMainFeedUrl(value, [legistar])).toBeUndefined()
+    })
+
+    it('should return undefined for a record id that is not digits', () => {
+      const value =
+        'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=agenda&amp;GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
+
+      expect(getMainFeedUrl(value, [legistar])).toBeUndefined()
+    })
+
+    it('should return undefined for a GUID that is not hex digits and hyphens', () => {
+      const value =
+        'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=1234567&amp;GUID=not-a-guid'
 
       expect(getMainFeedUrl(value, [legistar])).toBeUndefined()
     })

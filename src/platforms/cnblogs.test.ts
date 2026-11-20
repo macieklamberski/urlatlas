@@ -54,6 +54,12 @@ describe('cnblogs', () => {
 
       expect(cnblogs.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = 'https://www.cnblogs.com/skins.aspx/rss'
+
+      expect(cnblogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -83,6 +89,12 @@ describe('cnblogs', () => {
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
+
+      expect(cnblogs.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = { username: 'skins.aspx' }
 
       expect(cnblogs.feeds.getFeedUrl('posts', value)).toBeUndefined()
     })
@@ -138,6 +150,12 @@ describe('cnblogs', () => {
 
     it('should return undefined for a blog page', () => {
       const value = 'http://cnblogs.com/example/'
+
+      expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
+    })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = 'http://cnblogs.com/skins.aspx/rss'
 
       expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
     })
