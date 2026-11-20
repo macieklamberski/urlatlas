@@ -35,6 +35,12 @@ describe('librivox', () => {
       expect(librivox.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a file in place of the audiobook id', () => {
+      const value = 'https://librivox.org/rss/robots.txt'
+
+      expect(librivox.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a path below an audiobook feed', () => {
       const value = 'https://librivox.org/rss/12345/extra'
 
@@ -68,6 +74,12 @@ describe('librivox', () => {
       expect(librivox.feeds.getFeedUrl('audiobook', value)).toBe(expected)
     })
 
+    it('should return undefined for the audiobook feed of a file in place of the id', () => {
+      const value = { audiobookId: 'robots.txt' }
+
+      expect(librivox.feeds.getFeedUrl('audiobook', value)).toBeUndefined()
+    })
+
     it('should return undefined for the audiobook feed without an audiobook id', () => {
       const value = {}
 
@@ -88,6 +100,12 @@ describe('librivox', () => {
 
     it('should return undefined for the new releases feed already on its main URL', () => {
       const value = 'https://librivox.org/rss/latest_releases'
+
+      expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
+    })
+
+    it('should return undefined for a file in place of the audiobook id', () => {
+      const value = 'http://librivox.org/rss/robots.txt'
 
       expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
     })

@@ -49,6 +49,18 @@ describe('writeas', () => {
       expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a file in place of the username', () => {
+      const value = 'https://write.as/robots.txt/feed/'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed under a file in place of the username', () => {
+      const value = 'https://write.as/robots.txt/tag:mindset/feed/'
+
+      expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed path with no blog above it', () => {
       const value = 'https://write.as/feed/'
 
@@ -106,6 +118,12 @@ describe('writeas', () => {
       expect(writeas.feeds.getFeedUrl('tag', value)).toBeUndefined()
     })
 
+    it('should return undefined for the blog feed of a file in place of the username', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(writeas.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+
     it('should return undefined for the blog feed without a username', () => {
       const value = {}
 
@@ -119,6 +137,12 @@ describe('writeas', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [writeas])).toBeUndefined()
+    })
+
+    it('should return undefined for a file in place of the username', () => {
+      const value = 'http://www.write.as/robots.txt/feed/'
+
       expect(getMainFeedUrl(value, [writeas])).toBeUndefined()
     })
   })

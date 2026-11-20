@@ -180,6 +180,12 @@ describe('openedition', () => {
       expect(openedition.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a file in place of the journal', () => {
+      const value = 'https://journals.openedition.org/feed.php/backend?format=rssdocuments'
+
+      expect(openedition.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed of the portal', () => {
       const value = 'https://journals.openedition.org/?page=backend&format=rssarticles'
 
@@ -251,6 +257,12 @@ describe('openedition', () => {
       expect(openedition.feeds.getFeedUrl('documents', value)).toBe(expected)
     })
 
+    it('should return undefined for the documents feed of a file in place of the journal', () => {
+      const value = { journal: 'feed.php' }
+
+      expect(openedition.feeds.getFeedUrl('documents', value)).toBeUndefined()
+    })
+
     it('should return undefined for the documents feed without a journal', () => {
       const value = {}
 
@@ -286,6 +298,12 @@ describe('openedition', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [openedition])).toBeUndefined()
+    })
+
+    it('should return undefined for a file in place of the journal', () => {
+      const value = 'https://journals.openedition.org/feed.php/backend.html?format=rssdocuments'
+
       expect(getMainFeedUrl(value, [openedition])).toBeUndefined()
     })
   })

@@ -52,6 +52,18 @@ describe('rakutenBlog', () => {
       expect(rakutenBlog.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a file in place of the username', () => {
+      const value = 'https://api.plaza.rakuten.ne.jp/robots.txt'
+
+      expect(rakutenBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the rss path under a file in place of the username', () => {
+      const value = 'https://api.plaza.rakuten.ne.jp/robots.txt/rss/'
+
+      expect(rakutenBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the root of the feed host', () => {
       const value = 'https://api.plaza.rakuten.ne.jp/'
 
@@ -78,6 +90,12 @@ describe('rakutenBlog', () => {
       const expected = 'https://api.plaza.rakuten.ne.jp/alice%20staff/rss/'
 
       expect(rakutenBlog.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed of a file in place of the username', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(rakutenBlog.feeds.getFeedUrl('posts', value)).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a username', () => {
@@ -127,6 +145,12 @@ describe('rakutenBlog', () => {
 
     it('should return undefined for the home page of a blog', () => {
       const value = 'https://plaza.rakuten.co.jp/alicestaff/'
+
+      expect(getMainFeedUrl(value, [rakutenBlog])).toBeUndefined()
+    })
+
+    it('should return undefined for a file in place of the username', () => {
+      const value = 'https://api.plaza.rakuten.ne.jp/robots.txt'
 
       expect(getMainFeedUrl(value, [rakutenBlog])).toBeUndefined()
     })
