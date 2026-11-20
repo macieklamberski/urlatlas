@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { positiveIntegerRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['mybigcommerce.com'] }
-
-// A category id is a number above zero: rss.php answers a made-up one with an empty feed.
-const categoryIdRegex = /^[1-9]\d*$/
 
 // A store on a custom domain is known only by its session cookie, so its feeds are built here but
 // claimed only on BigCommerce's own domain.
@@ -92,7 +90,8 @@ const feeds = defineFeedUrls(
   ],
   {
     hosts: { tenants: hosts.tenants },
-    checks: { categoryId: categoryIdRegex },
+    // A category id is a number above zero: rss.php answers a made-up one with an empty feed.
+    checks: { categoryId: positiveIntegerRegex },
   },
 )
 

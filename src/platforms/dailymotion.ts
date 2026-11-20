@@ -1,11 +1,10 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
 
-// A channel outside [\w-], such as news.tv, has no /rss/channel/ feed: it answers 404.
-const channelRegex = /^[\w-]+$/
 // A username is three or more letters, digits, underscores or hyphens.
 const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 
@@ -33,7 +32,8 @@ const feeds = defineFeedUrls(
     // A group feed, which no page links since groups left the site.
     { key: 'group', main: 'https://www.dailymotion.com/rss/group/{id}/{page}' },
   ],
-  { checks: { language: isLocale, channel: channelRegex, username: usernameRegex } },
+  // A channel outside [\w-], such as news.tv, has no /rss/channel/ feed: it answers 404.
+  { checks: { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex } },
 )
 
 export const dailymotion = {

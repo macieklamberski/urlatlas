@@ -1,15 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
-import { getBrandDomainRegex } from '../utils/urls.js'
+import { getBrandDomainRegex, positiveIntegerRegex } from '../utils/urls.js'
 
 // uCoz's own `ucoz.*` domains. A site on uCoz's free domains, such as at.ua or narod.ru, or on its
 // own domain is known only by its marker, so its feeds are built but not claimed.
 const hosts = { tenants: [getBrandDomainRegex('ucoz')] }
 
 const modules = ['blog', 'board', 'dir', 'forum', 'load', 'news', 'photo', 'publ', 'stuff'] as const
-
-// A forum section id is a number from 1 up: section 0 is the forum index.
-const sectionIdRegex = /^[1-9]\d*$/
 
 const feeds = defineFeedUrls(
   'ucoz',
@@ -31,7 +28,8 @@ const feeds = defineFeedUrls(
   {
     hosts,
     isWwwTenantPrefix: true,
-    checks: { sectionId: sectionIdRegex },
+    // A forum section id is a number from 1 up: section 0 is the forum index.
+    checks: { sectionId: positiveIntegerRegex },
   },
 )
 

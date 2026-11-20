@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
-
-// A blog id carries no dot, so a file on the feed host such as /robots.txt is no blog's feed.
-const blogIdRegex = /^[^.]+$/
 
 // The feed host serves feeds only, so it stays out of `hosts` and its pages are not read as blogs.
 // The bare path and the old `blogRss.nhn` script serve the same items as `.xml`, and each serves
@@ -40,7 +38,8 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { blogId: blogIdRegex } },
+  // A blog id carries no dot, so a file on the feed host such as /robots.txt is no blog's feed.
+  { checks: { blogId: dotlessRegex } },
 )
 
 export const naverBlog = {

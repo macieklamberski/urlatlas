@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['github.com', 'www.github.com'] }
-
-// A user or organization name carries no dot, so a dotted segment such as robots.txt is a file.
-const ownerRegex = /^[^.]+$/
 
 // The private feed of a signed-in user answers only with its `token`, so it is claimed and never
 // built. Its tokenless spelling goes before the activity row, which would read it as the owner
@@ -35,7 +33,8 @@ const feeds = defineFeedUrls(
       main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}.atom',
     },
   ],
-  { checks: { owner: ownerRegex } },
+  // A user or organization name carries no dot, so a dotted segment such as robots.txt is a file.
+  { checks: { owner: dotlessRegex } },
 )
 
 export const github = {

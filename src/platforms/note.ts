@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['note.com', 'note.mu'] }
-
-// A note name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const usernameRegex = /^[^.]+$/
 
 // note.mu, the old domain, redirects every feed to the same path on note.com.
 const feeds = defineFeedUrls(
@@ -27,7 +25,8 @@ const feeds = defineFeedUrls(
       aliases: ['https://note.mu/{username}/rss'],
     },
   ],
-  { checks: { username: usernameRegex } },
+  // A note name carries no dot, so a dotted segment such as robots.txt is a file of the site.
+  { checks: { username: dotlessRegex } },
 )
 
 export const note = {
