@@ -27,10 +27,15 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// An embed route names the blog behind the route, as a reblog card and an image page do.
+const pages = [
+  { key: 'blog', main: '{scheme}://{host}/s/embed/reblog-card/{username}/entry-{entry}.html' },
+  { key: 'blog', main: '{scheme}://{host}/p/embed/{username}/image-{image}.html' },
+  { key: 'blog', main: '{scheme}://{host}/{username}/{*}' },
+] as const
 
 export const ameblo = {
   hosts,
   feeds: defineFeedUrls('ameblo', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

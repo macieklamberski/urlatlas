@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { fireside } from './fireside.js'
 
@@ -27,6 +27,33 @@ const leftAloneUrls = [
   'https://alice.fireside.fm/articles/rss',
   'https://alicecast.fireside.fm/',
   'https://example.com/json',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://myshow.fireside.fm/', 'podcast', { host: 'myshow.fireside.fm', scheme: 'https' }],
+  [
+    'https://alice.fireside.fm/tags/example%20tag',
+    'podcast',
+    { host: 'alice.fireside.fm', tag: 'example tag', scheme: 'https' },
+  ],
+  ['https://alice.fireside.fm', 'podcast', { host: 'alice.fireside.fm', scheme: 'https' }],
+  ['http://alice.fireside.fm', 'podcast', { host: 'alice.fireside.fm', scheme: 'http' }],
+  [
+    'https://alice.fireside.fm/episodes/some-episode',
+    'podcast',
+    { host: 'alice.fireside.fm', tail: 'episodes/some-episode', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.fireside.fm/',
+  'https://example.com/',
+  'https://blog.example.fireside.fm',
+  'https://www.fireside.fm',
+  'https://fireside.fm',
+  'https://example.com',
+  'https://fireside.fm/',
+  'not-a-url',
 ]
 
 describe('fireside', () => {
@@ -218,6 +245,19 @@ describe('fireside', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [fireside])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = fireside.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(fireside.pages.read(value)).toBeUndefined()
     })
   })
 })

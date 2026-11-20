@@ -9,10 +9,13 @@ const feeds = [
   { key: 'subscriptions', main: 'https://acomics.ru/-{username}/rss' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'comic', main: 'https://acomics.ru/~{comic}/{*}' },
+  { key: 'user', main: 'https://acomics.ru/-{username}/{*}' },
+] as const
 
 export const acomics = {
   hosts,
   feeds: defineFeedUrls('acomics', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

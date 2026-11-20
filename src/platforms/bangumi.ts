@@ -10,10 +10,13 @@ const feeds = [
   { key: 'blog', main: '{scheme}://{host}/feed/blog/all' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'user', main: '{scheme}://{host}/user/{username}/{*}' },
+  { key: 'home', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const bangumi = {
   hosts,
   feeds: defineFeedUrls('bangumi', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

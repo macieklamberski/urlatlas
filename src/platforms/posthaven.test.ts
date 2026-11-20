@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { posthaven } from './posthaven.js'
 
@@ -21,6 +21,47 @@ const unchangedValues: Array<string> = [
   'http://erin.posthaven.com/posts.atom',
   'https://bob.posthaven.com/tag/webapp.atom',
   'http://example.com/posts.atom',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://example.posthaven.com/tag/travel',
+    'tag',
+    { host: 'example.posthaven.com', tag: 'travel', scheme: 'https' },
+  ],
+  ['https://example.posthaven.com/', 'blog', { host: 'example.posthaven.com', scheme: 'https' }],
+  ['https://alice.posthaven.com', 'blog', { host: 'alice.posthaven.com', scheme: 'https' }],
+  [
+    'https://anything.posthaven.com/post',
+    'blog',
+    { host: 'anything.posthaven.com', tail: 'post', scheme: 'https' },
+  ],
+  [
+    'https://alice.posthaven.com/some-post-slug',
+    'blog',
+    { host: 'alice.posthaven.com', tail: 'some-post-slug', scheme: 'https' },
+  ],
+  ['http://alice.posthaven.com', 'blog', { host: 'alice.posthaven.com', scheme: 'http' }],
+  [
+    'https://alice.posthaven.com/tag/Feature%20Releases',
+    'tag',
+    { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
+  ],
+  [
+    'https://alice.posthaven.com/Tag/Feature%20Releases',
+    'tag',
+    { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/tag/travel',
+  'https://posthaven.com',
+  'https://www.posthaven.com',
+  'https://blog.example.posthaven.com',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('posthaven', () => {
@@ -160,6 +201,19 @@ describe('posthaven', () => {
   describe('getMainFeedUrl', () => {
     it.each(unchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [posthaven])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = posthaven.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(posthaven.pages.read(value)).toBeUndefined()
     })
   })
 })

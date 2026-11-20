@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bluesky } from './bluesky.js'
 
@@ -42,6 +42,61 @@ const mainUrlCases: Array<[string, string]> = [
     'http://main.bsky.dev/profile/alice.bsky.social/rss',
     'https://main.bsky.dev/profile/alice.bsky.social/rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://bsky.app/profile/user.bsky.social',
+    'profile',
+    { host: 'bsky.app', handle: 'user.bsky.social', scheme: 'https' },
+  ],
+  [
+    'https://bsky.app/profile/example.com',
+    'profile',
+    { host: 'bsky.app', handle: 'example.com', scheme: 'https' },
+  ],
+  [
+    'https://bsky.app/profile/did:plc:z72i7hdynmk6r22z27h6tvur',
+    'profile',
+    { host: 'bsky.app', handle: 'did:plc:z72i7hdynmk6r22z27h6tvur', scheme: 'https' },
+  ],
+  [
+    'https://bsky.app/profile/user.bsky.social/post/123',
+    'profile',
+    { host: 'bsky.app', handle: 'user.bsky.social', tail: 'post/123', scheme: 'https' },
+  ],
+  [
+    'https://bsky.app/profile/user.bsky.social/followers',
+    'profile',
+    { host: 'bsky.app', handle: 'user.bsky.social', tail: 'followers', scheme: 'https' },
+  ],
+  [
+    'https://deer.social/profile/user.bsky.social',
+    'profile',
+    { host: 'deer.social', handle: 'user.bsky.social', scheme: 'https' },
+  ],
+  [
+    'https://main.bsky.dev/profile/user.bsky.social',
+    'profile',
+    { host: 'main.bsky.dev', handle: 'user.bsky.social', scheme: 'https' },
+  ],
+  [
+    'https://bsky.app/Profile/user.bsky.social',
+    'profile',
+    { host: 'bsky.app', handle: 'user.bsky.social', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.bsky.app/profile/user.bsky.social',
+  'https://bsky.app/profile',
+  'https://bsky.app/profile/',
+  'https://bsky.app/about',
+  'https://bsky.app/settings',
+  'https://bsky.app/',
+  'https://example.com/profile/user',
+  'https://example.com/user',
+  'not-a-url',
 ]
 
 describe('bluesky', () => {
@@ -143,6 +198,19 @@ describe('bluesky', () => {
       const value = 'https://web-cdn.bsky.app/profile/alice.bsky.social'
 
       expect(getMainFeedUrl(value, [bluesky])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bluesky.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bluesky.pages.read(value)).toBeUndefined()
     })
   })
 })

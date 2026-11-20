@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['crates.io', 'www.crates.io'] }
 
@@ -10,10 +11,18 @@ const feeds = [
   { key: 'updates', main: 'https://static.crates.io/rss/updates.xml' },
 ] as const
 
-const pages = [] as const
+// A crate name is letters, digits, underscores and hyphens.
+const pages = [
+  {
+    key: 'crate',
+    main: 'https://crates.io/crates/{crate}/{*}',
+    checks: { crate: wordOrHyphenRegex },
+  },
+  { key: 'home', main: 'https://crates.io' },
+] as const
 
 export const cratesIo = {
   hosts,
   feeds: defineFeedUrls('crates-io', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

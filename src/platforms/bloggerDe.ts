@@ -16,10 +16,13 @@ const feeds = [
   { key: 'topic', main: '{scheme}://{host}/rss?topic={topic}' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'topic', main: '{scheme}://{host}/topics/{topic}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const bloggerDe = {
   hosts,
   feeds: defineFeedUrls('blogger-de', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

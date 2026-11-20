@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { writeas } from './writeas.js'
 
@@ -23,6 +23,25 @@ const leftAloneUrls = [
   'https://write.as/carol/tag:mindset/feed/',
   'https://write.as/quietquill',
   'https://example.com/quietquill/feed/',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://write.as/alice/tag:writing', 'tag', { username: 'alice', tag: 'writing' }],
+  ['https://write.as/alice', 'blog', { username: 'alice' }],
+  ['https://www.write.as/user', 'blog', { username: 'user' }],
+  ['https://write.as/alice/some-post-slug', 'blog', { username: 'alice', tail: 'some-post-slug' }],
+  ['https://write.as/alice/tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
+  ['https://write.as/alice/Tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://write.as/',
+  'https://write.as/robots.txt',
+  'https://example.com/alice',
+  'https://write.as',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('writeas', () => {
@@ -144,6 +163,19 @@ describe('writeas', () => {
       const value = 'http://www.write.as/robots.txt/feed/'
 
       expect(getMainFeedUrl(value, [writeas])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = writeas.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(writeas.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { naverBlog } from './naverBlog.js'
 
@@ -53,6 +53,49 @@ const leftAloneUrls = [
   'https://rss.blog.naver.com/alice.xml?atom=0.3',
   'https://blog.naver.com/prologue',
   'https://example.com/prologue',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://blog.naver.com/prologue',
+    'blog',
+    { host: 'blog.naver.com', blogId: 'prologue', scheme: 'https' },
+  ],
+  [
+    'https://m.blog.naver.com/prologue',
+    'blog',
+    { host: 'm.blog.naver.com', blogId: 'prologue', scheme: 'https' },
+  ],
+  [
+    'https://m.blog.naver.com/prologue/223000000000',
+    'post',
+    { host: 'm.blog.naver.com', blogId: 'prologue', logNo: '223000000000', scheme: 'https' },
+  ],
+  [
+    'https://blog.naver.com/PostView.naver?blogId=prologue&logNo=223000000000',
+    'post',
+    { host: 'blog.naver.com', script: 'PostView.naver', blogId: 'prologue', scheme: 'https' },
+  ],
+  [
+    'https://m.blog.naver.com/PostView.naver?blogId=prologue&logNo=223000000000',
+    'post',
+    { host: 'm.blog.naver.com', script: 'PostView.naver', blogId: 'prologue', scheme: 'https' },
+  ],
+  [
+    'https://blog.naver.com/prologue/223000000000',
+    'post',
+    { host: 'blog.naver.com', blogId: 'prologue', logNo: '223000000000', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.naver.com/BlogList.naver',
+  'https://blog.naver.com/',
+  'https://blog.naver.com',
+  'https://naver.com/prologue',
+  'https://example.com/prologue',
+  'https://naver.com',
+  'not-a-url',
 ]
 
 describe('naverBlog', () => {
@@ -242,6 +285,19 @@ describe('naverBlog', () => {
       const value = 'https://rss.blog.naver.com/rss/blogRss.nhn?blogId=robots.txt'
 
       expect(getMainFeedUrl(value, [naverBlog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = naverBlog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(naverBlog.pages.read(value)).toBeUndefined()
     })
   })
 })

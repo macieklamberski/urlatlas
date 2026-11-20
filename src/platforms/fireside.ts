@@ -19,10 +19,14 @@ const feeds = [
   { key: 'blog', main: '{scheme}://{host}/articles/rss' },
 ] as const
 
-const pages = [] as const
+// A tag page has a feed of the episodes with that tag.
+const pages = [
+  { key: 'podcast', main: '{scheme}://{host}/tags/{tag}' },
+  { key: 'podcast', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const fireside = {
   hosts,
   feeds: defineFeedUrls('fireside', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

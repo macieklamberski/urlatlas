@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { hackernews } from './hackernews.js'
 
@@ -23,6 +23,25 @@ const leftAloneUrls = [
   'https://news.ycombinator.com/showrss',
   'https://news.ycombinator.com/bigrss',
   'http://news.ycombinator.com/show',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://news.ycombinator.com/show', 'show', {}],
+  ['https://news.ycombinator.com/item?id=1', 'home', { tail: 'item' }],
+  ['https://news.ycombinator.com', 'home', {}],
+  ['https://news.ycombinator.com/news', 'home', { tail: 'news' }],
+  ['https://news.ycombinator.com/item?id=12345', 'home', { tail: 'item' }],
+  ['https://news.ycombinator.com/show/', 'show', {}],
+  ['https://news.ycombinator.com/shownew', 'show', {}],
+  ['https://news.ycombinator.com/shownew/', 'show', {}],
+  ['https://news.ycombinator.com/Show', 'show', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://ycombinator.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('hackernews', () => {
@@ -106,6 +125,19 @@ describe('hackernews', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hackernews])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hackernews.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hackernews.pages.read(value)).toBeUndefined()
     })
   })
 })

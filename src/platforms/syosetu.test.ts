@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { syosetu } from './syosetu.js'
 
@@ -19,6 +19,21 @@ const leftAloneUrls = [
   'https://api.syosetu.com/allnovel.Atom',
   'https://mypage.syosetu.com/12345/',
   'https://example.com/writernovel/12345.Atom',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://mypage.syosetu.com/12345/', 'writer', { writerId: '12345' }],
+  ['https://mypage.syosetu.com/1/', 'writer', { writerId: '1' }],
+  ['https://mypage.syosetu.com/135790/', 'writer', { writerId: '135790' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://mypage.syosetu.com/372556abc/',
+  'https://mypage.syosetu.com/',
+  'https://example.com/12345/',
+  'https://ncode.syosetu.com/n4830bu/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('syosetu', () => {
@@ -144,6 +159,19 @@ describe('syosetu', () => {
       const value = 'http://api.syosetu.com/writernovel/x1234a.Atom'
 
       expect(getMainFeedUrl(value, [syosetu])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = syosetu.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(syosetu.pages.read(value)).toBeUndefined()
     })
   })
 })

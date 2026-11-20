@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { exblog } from './exblog.js'
 
@@ -23,6 +23,44 @@ const leftAloneUrls = [
   'https://example.exblog.jp/i12/',
   'https://www.exblog.jp/index.xml',
   'https://example.com/index.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://example.exblog.jp', 'blog', { host: 'example.exblog.jp', scheme: 'https' }],
+  [
+    'https://example.exblog.jp/30123456/',
+    'blog',
+    { host: 'example.exblog.jp', tail: '30123456', scheme: 'https' },
+  ],
+  [
+    'https://example.exblog.jp/i2',
+    'category',
+    { host: 'example.exblog.jp', category: '2', scheme: 'https' },
+  ],
+  [
+    'https://example.exblog.jp/I2',
+    'category',
+    { host: 'example.exblog.jp', category: '2', scheme: 'https' },
+  ],
+  [
+    'https://example.exblog.jp/i2/',
+    'category',
+    { host: 'example.exblog.jp', category: '2', scheme: 'https' },
+  ],
+  [
+    'https://example.exblog.jp/i2x/',
+    'blog',
+    { host: 'example.exblog.jp', tail: 'i2x', scheme: 'https' },
+  ],
+  ['http://example.exblog.jp/', 'blog', { host: 'example.exblog.jp', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.exblog.jp/',
+  'https://exblog.jp/',
+  'https://blog.example.exblog.jp/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('exblog', () => {
@@ -199,6 +237,19 @@ describe('exblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [exblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = exblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(exblog.pages.read(value)).toBeUndefined()
     })
   })
 })

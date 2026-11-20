@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { livedoorBlog } from './livedoorBlog.js'
 
@@ -33,6 +33,44 @@ const leftAloneUrls = [
   'https://example.blog.jp/atom.xml',
   'https://example.blog.jp/archives/cat_184845.html',
   'https://example.com/index.rdf',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://example.blog.jp/', 'blog', { host: 'example.blog.jp', scheme: 'https' }],
+  ['https://example.doorblog.jp/', 'blog', { host: 'example.doorblog.jp', scheme: 'https' }],
+  ['https://example.ldblog.jp/', 'blog', { host: 'example.ldblog.jp', scheme: 'https' }],
+  ['https://example.livedoor.biz/', 'blog', { host: 'example.livedoor.biz', scheme: 'https' }],
+  [
+    'https://example.blog.jp/archives/12345678.html',
+    'blog',
+    { host: 'example.blog.jp', tail: 'archives/12345678.html', scheme: 'https' },
+  ],
+  [
+    'https://example.blog.jp/archives/cat_184845.html',
+    'category',
+    { host: 'example.blog.jp', category: '184845', scheme: 'https' },
+  ],
+  [
+    'https://example.blog.jp/Archives/Cat_184845.html',
+    'category',
+    { host: 'example.blog.jp', category: '184845', scheme: 'https' },
+  ],
+  [
+    'https://example.blog.jp/archives/cat_184845x.html',
+    'blog',
+    { host: 'example.blog.jp', tail: 'archives/cat_184845x.html', scheme: 'https' },
+  ],
+  ['http://example.ldblog.jp/', 'blog', { host: 'example.ldblog.jp', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.jp/',
+  'https://www.blog.jp/',
+  'https://www.example.blog.jp/',
+  'https://example.hatenablog.jp/',
+  'https://blog.livedoor.jp/example/',
+  'https://livedoor.biz/',
+  'not-a-url',
 ]
 
 describe('livedoorBlog', () => {
@@ -165,6 +203,19 @@ describe('livedoorBlog', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livedoorBlog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = livedoorBlog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(livedoorBlog.pages.read(value)).toBeUndefined()
     })
   })
 })

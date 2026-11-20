@@ -11,10 +11,17 @@ const feeds = [
   { key: 'front-full', main: 'https://news.ycombinator.com/bigrss' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  {
+    key: 'show',
+    main: 'https://news.ycombinator.com/show',
+    aliases: ['https://news.ycombinator.com/shownew'],
+  },
+  { key: 'home', main: 'https://news.ycombinator.com/{*}' },
+] as const
 
 export const hackernews = {
   hosts,
   feeds: defineFeedUrls('hackernews', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

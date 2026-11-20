@@ -10,10 +10,14 @@ const feeds = [
   { key: 'category', main: 'https://www.producthunt.com/feed?category={category}' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'product', main: 'https://www.producthunt.com/products/{slug}/{*}' },
+  { key: 'topic', main: 'https://www.producthunt.com/topics/{topic}' },
+  { key: 'home', main: 'https://www.producthunt.com/{*}' },
+] as const
 
 export const producthunt = {
   hosts,
   feeds: defineFeedUrls('producthunt', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

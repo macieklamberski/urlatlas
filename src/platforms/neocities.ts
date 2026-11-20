@@ -6,10 +6,11 @@ const hosts = { exact: ['neocities.org', 'www.neocities.org'], tenants: ['neocit
 
 const feeds = [{ key: 'updates', main: 'https://neocities.org/site/{username}.rss' }] as const
 
-const pages = [] as const
+// A site's profile sits on the apex, and the site itself on its own subdomain.
+const pages = [{ key: 'site', main: 'https://neocities.org/site/{username}/{*}' }] as const
 
 export const neocities = {
   hosts,
   feeds: defineFeedUrls('neocities', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform
