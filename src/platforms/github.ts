@@ -1,8 +1,15 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['github.com', 'www.github.com'] }
+
+// A user or organization name carries no dot, so a dotted segment such as robots.txt is a file.
+// /orgs is the route of the organization pages, so /orgs/acme/releases.atom names no repository.
+const isOwner = (value: string): boolean => {
+  return dotlessRegex.test(value) && !isAnyOf(value, 'orgs')
+}
 
 // The private feed of a signed-in user answers only with its `token`, so it is claimed and never
 // built. Its tokenless spelling goes before the activity row, which would read it as the owner
@@ -17,15 +24,15 @@ const feeds = defineFeedUrls(
     { key: 'commits', main: 'https://github.com/{owner}/{repo}/commits.atom' },
     { key: 'tags', main: 'https://github.com/{owner}/{repo}/tags.atom' },
     { key: 'wiki', main: 'https://github.com/{owner}/{repo}/wiki.atom' },
-    { key: 'discussions', main: 'https://github.com/{owner}/{repo}/discussions.atom' },
     { key: 'discussions', main: 'https://github.com/orgs/{org}/discussions.atom' },
-    {
-      key: 'discussion-category',
-      main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}.atom',
-    },
+    { key: 'discussions', main: 'https://github.com/{owner}/{repo}/discussions.atom' },
     {
       key: 'discussion-category',
       main: 'https://github.com/orgs/{org}/discussions/categories/{category}.atom',
+    },
+    {
+      key: 'discussion-category',
+      main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}.atom',
     },
     { key: 'branch-commits', main: 'https://github.com/{owner}/{repo}/commits/{branch}.atom' },
     {
@@ -33,8 +40,7 @@ const feeds = defineFeedUrls(
       main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}.atom',
     },
   ],
-  // A user or organization name carries no dot, so a dotted segment such as robots.txt is a file.
-  { checks: { owner: dotlessRegex } },
+  { checks: { owner: isOwner } },
 )
 
 export const github = {

@@ -1,4 +1,4 @@
-import { isHostOf, isRegion, parseUrl } from 'trousse'
+import { isAnyOf, isHostOf, isRegion, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { getTenantSubdomain } from '../utils/urls.js'
@@ -19,6 +19,13 @@ const isPinterestHost = (host: string): boolean => {
   )
 }
 
+// Profile tabs of a user, which name the user, not a board.
+const userSubpaths = ['pins', 'boards', '_saved', '_created', 'followers', 'following']
+
+const isBoard = (value: string): boolean => {
+  return !isAnyOf(value, userSubpaths)
+}
+
 const feeds = defineFeedUrls(
   'pinterest',
   [
@@ -34,7 +41,10 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{username}/{board}.rss'],
     },
   ],
-  { hosts, checks: { host: isPinterestHost } },
+  {
+    hosts,
+    checks: { host: isPinterestHost, board: isBoard },
+  },
 )
 
 export const pinterest = {
