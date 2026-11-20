@@ -558,16 +558,6 @@
     ],
     "exblog:posts": ["https://petitcc.exblog.jp/index.xml", "https://petitcc.exblog.jp/atom.xml"]
   },
-  "exportersIndia": {
-    "exporters-india:products": [
-      "https://www.targetchem.in/products.rss",
-      "https://www.makerwine.com/products.rss"
-    ],
-    "exporters-india:services": [
-      "https://www.lawyersdelhi.in/services.rss",
-      "https://www.gaganprinters.com/services.rss"
-    ]
-  },
   "fc2": {
     "fc2:category": "http://fc2blogmanual.blog60.fc2.com/?xml&category=1",
     "fc2:comments": [
@@ -802,9 +792,6 @@
     "hackernews:front": "https://news.ycombinator.com/rss",
     "hackernews:front-full": "https://news.ycombinator.com/bigrss",
     "hackernews:show": "https://news.ycombinator.com/showrss"
-  },
-  "haleyJobs": {
-    "haley-jobs:jobs": "https://jobs.akraya.com/rss/rss.smpl?ff=1"
   },
   "hashnode": {
     "hashnode:blog": "https://townhall.hashnode.com/rss.xml"
@@ -1541,10 +1528,6 @@
   "pixelfed": {
     "pixelfed:posts": "https://pixelfed.social/users/dansup.atom"
   },
-  "placementIndia": {
-    "placement-india:job-opening": "https://www.careerentry.in/vacancy_1458548.rss",
-    "placement-india:vacancy": "https://www.dishaconsultant.com/vacancy.rss"
-  },
   "pleroma": {
     "pleroma:posts": [
       "https://lain.com/users/lain/feed.atom",
@@ -1717,9 +1700,6 @@
   },
   "rakutenBlog": {
     "rakuten-blog:posts": "https://api.plaza.rakuten.ne.jp/buntankingdam/rss/"
-  },
-  "realEstateIndia": {
-    "real-estate-india:properties": "https://www.urbanghar.in/property.rss"
   },
   "redcircle": {
     "redcircle:show": "https://feeds.redcircle.com/e8ab057c-683d-4375-a197-2dcc42d4f851"
@@ -2041,13 +2021,6 @@
     "syosetu:all-novels": "https://api.syosetu.com/allnovel.Atom",
     "syosetu:author": "https://api.syosetu.com/writernovel/372556.Atom"
   },
-  "talentsoft": {
-    "talentsoft:offers": [
-      "https://sciencespo-career.talent-soft.com/handlers/offerRss.ashx?LCID=1036",
-      "https://jobs.amundi.com/handlers/offerRss.ashx?LCID=1036"
-    ],
-    "talentsoft:search": "https://www.emploi.cea.fr/handlers/offerRss.ashx?lcid=1036&Rss_ApplicantCriteria_CustomCodeTableValue3=1852"
-  },
   "teletype": {
     "teletype:posts": ["https://teletype.in/rss/durov", "https://teletype.in/atom/durov"]
   },
@@ -2121,9 +2094,6 @@
     "togetter:hot": "https://togetter.com/rss/hot",
     "togetter:news": "https://togetter.com/rss/news",
     "togetter:recent": "https://togetter.com/rss/recent"
-  },
-  "tourTravelWorld": {
-    "tour-travel-world:tour-packages": "https://www.kirtytours.com/tour-packages.rss"
   },
   "transistor": {
     "transistor:podcast": "https://feeds.transistor.fm/build-your-saas"
@@ -2499,10 +2469,6 @@
     "yeswiki:entries": "https://yeswiki.net/?BazaR/rss",
     "yeswiki:form-entries": "https://yeswiki.net/?BazaR/rss&id=3",
     "yeswiki:recent-changes": "https://yeswiki.net/?DerniersChangementsRSS/xml"
-  },
-  "ymCareers": {
-    "ym-careers:browse": "https://ncaamarket.ncaa.org/jobs/category/coaching-basketball?display=rss",
-    "ym-careers:search": "https://careers.tappi.org/jobs?display=rss&keywords=engineer"
   },
   "youtube": {
     "youtube:all": [

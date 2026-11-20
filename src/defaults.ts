@@ -87,7 +87,6 @@ import { grav } from './platforms/grav.js'
 import { greasyFork } from './platforms/greasyFork.js'
 import { habr } from './platforms/habr.js'
 import { hackernews } from './platforms/hackernews.js'
-import { haleyJobs } from './platforms/haleyJobs.js'
 import { hashnode } from './platforms/hashnode.js'
 import { hatenaAntenna } from './platforms/hatenaAntenna.js'
 import { hatenaBookmark } from './platforms/hatenaBookmark.js'
@@ -234,7 +233,6 @@ import { substack } from './platforms/substack.js'
 import { svbtle } from './platforms/svbtle.js'
 import { sverigesRadio } from './platforms/sverigesRadio.js'
 import { syosetu } from './platforms/syosetu.js'
-import { talentsoft } from './platforms/talentsoft.js'
 import { teletype } from './platforms/teletype.js'
 import { tender } from './platforms/tender.js'
 import { textpattern } from './platforms/textpattern.js'
@@ -267,7 +265,6 @@ import { writefreely } from './platforms/writefreely.js'
 import { xenforo } from './platforms/xenforo.js'
 import { ximalaya } from './platforms/ximalaya.js'
 import { yeswiki } from './platforms/yeswiki.js'
-import { ymCareers } from './platforms/ymCareers.js'
 import { youtube } from './platforms/youtube.js'
 import { zenfolio } from './platforms/zenfolio.js'
 import { zenn } from './platforms/zenn.js'
@@ -364,7 +361,6 @@ export const defaultPlatforms: Array<Platform> = [
   greasyFork,
   habr,
   hackernews,
-  haleyJobs,
   hashnode,
   hatenaAntenna,
   hatenablog,
@@ -511,7 +507,6 @@ export const defaultPlatforms: Array<Platform> = [
   svbtle,
   sverigesRadio,
   syosetu,
-  talentsoft,
   teletype,
   tender,
   textpattern,
@@ -545,7 +540,6 @@ export const defaultPlatforms: Array<Platform> = [
   xenforo,
   ximalaya,
   yeswiki,
-  ymCareers,
   youtube,
   zenfolio,
   zenn,
