@@ -78,6 +78,25 @@ describe('sportsregions', () => {
 
       expect(sportsregions.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an events feed whose type id is not digits', () => {
+      const value = 'https://example-club.sportsregions.fr/rss/evenement?type_id=match'
+
+      expect(sportsregions.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an events feed whose group id is not digits', () => {
+      const value = 'https://example-club.sportsregions.fr/rss/evenement?groupe_id=seniors'
+
+      expect(sportsregions.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a type id in digits beside a group id that is not', () => {
+      const value =
+        'https://example-club.sportsregions.fr/rss/evenement?type_id=2&groupe_id=seniors'
+
+      expect(sportsregions.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -171,6 +190,22 @@ describe('sportsregions', () => {
       expect(feedUrl).toBeUndefined()
     })
 
+    it('should return undefined for the events feed filtered by a type id that is not digits', () => {
+      const value = 'https://example.com/evenements?type_id=match'
+      const params = { typeId: 'match' }
+      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+
+      expect(feedUrl).toBeUndefined()
+    })
+
+    it('should return undefined for the events feed filtered by a group id that is not digits', () => {
+      const value = 'https://example.com/evenements?groupe_id=seniors'
+      const params = { groupId: 'seniors' }
+      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+
+      expect(feedUrl).toBeUndefined()
+    })
+
     it('should return the filtered events feed with its hint', () => {
       const value = 'https://example.com/evenements?type_id=2'
       const params = { typeId: '2' }
@@ -197,6 +232,13 @@ describe('sportsregions', () => {
         'https://example-club.sportsregions.fr/rss/evenement?groupe_id=12345&type_id=2'
 
       expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
+    })
+
+    it('should return undefined for an events feed whose group id is not digits', () => {
+      const value =
+        'https://example-club.sportsregions.fr/rss/evenement?type_id=2&groupe_id=seniors'
+
+      expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
     })
 
     it('should return undefined for a news feed over http, which keeps its scheme', () => {

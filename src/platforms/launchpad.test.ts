@@ -99,6 +99,12 @@ describe('launchpad', () => {
 
       expect(launchpad.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a bug feed whose id is not digits', () => {
+      const value = 'http://feeds.launchpad.net/bugs/bugtrackers/bug.atom'
+
+      expect(launchpad.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -156,6 +162,12 @@ describe('launchpad', () => {
       const expected = 'http://feeds.launchpad.net/bugs/123/bug.atom'
 
       expect(launchpad.feeds.getFeedUrl('bug', value)).toBe(expected)
+    })
+
+    it('should return undefined for the feed of a bug whose id is not digits', () => {
+      const value = { bugId: 'bugtrackers' }
+
+      expect(launchpad.feeds.getFeedUrl('bug', value)).toBeUndefined()
     })
 
     it('should build the feed of a project branch', () => {

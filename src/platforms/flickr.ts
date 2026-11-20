@@ -7,6 +7,10 @@ const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
 // under `format=rss_200`.
 const feedHosts = [...hosts.exact, 'api.flickr.com']
 
+// The feeds take a member or a group only by NSID, as 12345678@N00, and answer 404 for a path
+// alias.
+const nsidRegex = /^\d+@N\d+$/
+
 // The other names Flickr answers each format under.
 const atomFormats = ['atom', 'atom_1', 'atom_03']
 const rssFormats = ['rss', 'rss2', 'rss_091', 'rss_092']
@@ -358,7 +362,7 @@ const feeds = defineFeedUrls(
   ],
   {
     hosts: { exact: feedHosts },
-    checks: { atomFormat: isAtomFormat, rssFormat: isRssFormat },
+    checks: { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: nsidRegex },
   },
 )
 

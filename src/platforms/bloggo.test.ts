@@ -75,6 +75,12 @@ describe('bloggo', () => {
 
       expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed path under the about page', () => {
+      const value = 'https://dave.bloggo.nu/about/feed/'
+
+      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -115,6 +121,14 @@ describe('bloggo', () => {
     it('should return undefined for the post comments feed without a slug', () => {
       const value = 'https://dave.bloggo.nu/'
       const params = {}
+      const pageFeeds = bloggo.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the post comments feed of the about page', () => {
+      const value = 'https://dave.bloggo.nu/'
+      const params = { slug: 'about' }
       const pageFeeds = bloggo.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()

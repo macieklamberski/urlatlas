@@ -714,6 +714,18 @@ describe('flickr', () => {
       expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a photostream feed naming the member by path alias', () => {
+      const value = 'https://www.flickr.com/services/feeds/photos_public.gne?id=alicephotos'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group pool feed naming the group by path alias', () => {
+      const value = 'https://www.flickr.com/services/feeds/groups_pool.gne?id=catlovers'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed path no row holds', () => {
       const value = 'https://www.flickr.com/services/feeds/activity.gne'
 
@@ -774,6 +786,12 @@ describe('flickr', () => {
       const value = { id: '87654321@N07' }
 
       expect(flickr.feeds.getFeedUrl('photoset', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the photostream feed of a path alias', () => {
+      const value = { id: 'alicephotos' }
+
+      expect(flickr.feeds.getFeedUrl('photos', value, 'atom')).toBeUndefined()
     })
   })
 
@@ -859,6 +877,12 @@ describe('flickr', () => {
 
     it('should return undefined for a photostream page', () => {
       const value = 'https://www.flickr.com/photos/87654321@N07/'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+
+    it('should return undefined for a photostream feed naming the member by path alias', () => {
+      const value = 'https://api.flickr.com/services/feeds/photos_public.gne?id=alicephotos'
 
       expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
     })

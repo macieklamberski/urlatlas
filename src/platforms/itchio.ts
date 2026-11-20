@@ -1,7 +1,23 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['itch.io'] }
+
+// The sections itch.io lists. Any other single-segment .xml is no section feed, as /sitemap.xml.
+const sections = [
+  'tools',
+  'game-assets',
+  'soundtracks',
+  'physical-games',
+  'books',
+  'comics',
+  'misc',
+]
+
+const isSection = (value: string): boolean => {
+  return isAnyOf(value, sections)
+}
 
 // A URL takes the key of the first row it matches, so the /games/{sort}.xml, /games/{filters*}.xml
 // and /{section}.xml rows come after the rows whose feeds they also match. A sort keeps the key of
@@ -27,7 +43,10 @@ const feeds = defineFeedUrls(
     { key: 'sales', main: 'https://itch.io/feed/sales.xml' },
     { key: 'section', main: 'https://itch.io/{section}.xml' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { section: isSection },
+  },
 )
 
 export const itchio = {

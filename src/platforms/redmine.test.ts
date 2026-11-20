@@ -108,6 +108,30 @@ describe('redmine', () => {
 
       expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an issue feed whose id is not digits', () => {
+      const value = 'https://example.plan.io/issues/gantt.atom'
+
+      expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user activity feed whose user id is not digits', () => {
+      const value = 'https://example.plan.io/activity.atom?user_id=alice'
+
+      expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a project user activity feed whose user id is not digits', () => {
+      const value = 'https://example.plan.io/projects/acme/activity.atom?user_id=alice'
+
+      expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a forum feed whose id is not digits', () => {
+      const value = 'https://example.plan.io/projects/acme/boards/general.atom'
+
+      expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -240,6 +264,34 @@ describe('redmine', () => {
       expect(redmine.feeds.getFeedUrl('board', value)).toBe(expected)
     })
 
+    it('should return undefined for the feed of an issue whose id is not digits', () => {
+      const value = {
+        root: 'https://example.com',
+        issueId: 'gantt',
+      }
+
+      expect(redmine.feeds.getFeedUrl('issue', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the activity feed of a user whose id is not digits', () => {
+      const value = {
+        root: 'https://example.com',
+        userId: 'alice',
+      }
+
+      expect(redmine.feeds.getFeedUrl('user-activity', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed of a forum whose id is not digits', () => {
+      const value = {
+        root: 'https://example.com',
+        project: 'acme',
+        boardId: 'general',
+      }
+
+      expect(redmine.feeds.getFeedUrl('board', value)).toBeUndefined()
+    })
+
     it('should build the forums feed of a project', () => {
       const value = {
         root: 'https://example.com',
@@ -358,6 +410,24 @@ describe('redmine', () => {
 
     it('should return undefined for a feed on a custom domain', () => {
       const value = 'https://example.com/news.atom'
+
+      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+    })
+
+    it('should return undefined for an http issue feed whose id is not digits', () => {
+      const value = 'http://example.plan.io/issues/gantt.atom'
+
+      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+    })
+
+    it('should return undefined for an http user activity feed whose user id is not digits', () => {
+      const value = 'http://example.plan.io/activity.atom?user_id=alice'
+
+      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+    })
+
+    it('should return undefined for an http forum feed whose id is not digits', () => {
+      const value = 'http://example.plan.io/projects/acme/boards/general.atom'
 
       expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
     })
