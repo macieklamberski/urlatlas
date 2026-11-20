@@ -66,10 +66,16 @@ const pages = [
     main: 'https://github.com/{owner}/{repo}/{section}/{*}',
     checks: { section: /^(?:wiki|discussions)$/i },
   },
-  { key: 'repo', main: 'https://github.com/{owner}/{repo}/tree/{branch}' },
-  { key: 'repo', main: 'https://github.com/{owner}/{repo}/commits/{branch}' },
-  { key: 'repo', main: 'https://github.com/{owner}/{repo}/blob/{branch}/{path*}' },
-  { key: 'repo', main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}' },
+  {
+    key: 'repo',
+    main: 'https://github.com/{owner}/{repo}/tree/{branch}',
+    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}'],
+  },
+  {
+    key: 'repo',
+    main: 'https://github.com/{owner}/{repo}/blob/{branch}/{path*}',
+    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}/{path*}'],
+  },
   { key: 'repo', main: 'https://github.com/{owner}/{repo}/{*}' },
 ] as const
 
