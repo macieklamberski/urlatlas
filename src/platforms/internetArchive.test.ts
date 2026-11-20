@@ -87,7 +87,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
   [
     'http://archive.org/advancedsearch.php?output=rss&q=creator%3Aalice',
-    'https://archive.org/services/collection-rss.php?query=creator%3Aalice',
+    'https://archive.org/advancedsearch.php?output=rss&q=creator%3Aalice',
   ],
   [
     'https://cors.archive.org/services/collection-rss.php?mediatype=movies',
@@ -192,6 +192,13 @@ describe('internetArchive', () => {
       expect(getMainFeedUrl(value, [internetArchive])).toBeUndefined()
     })
 
+    it('should keep an advanced search feed with a row count on its own endpoint', () => {
+      const value =
+        'https://archive.org/advancedsearch.php?fl%5B%5D=identifier&output=rss&q=creator%3Aalice&rows=50'
+
+      expect(getMainFeedUrl(value, [internetArchive])).toBeUndefined()
+    })
+
     it('should return undefined for a collection page', () => {
       const value = 'http://www.archive.org/details/example-collection'
 
@@ -286,13 +293,12 @@ describe('internetArchive', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should list the cors host and advanced search spellings of a search feed', () => {
+    it('should list the cors host spelling of a search feed', () => {
       const value = internetArchive.feeds.getFeedSpellings('search', { query: 'example' })
       const expected: FeedEntry = {
         uri: [
           'https://archive.org/services/collection-rss.php?query=example',
           'https://cors.archive.org/services/collection-rss.php?query=example',
-          'https://archive.org/advancedsearch.php?output=rss&q=example',
         ],
         hint: { key: 'internet-archive:search' },
       }
