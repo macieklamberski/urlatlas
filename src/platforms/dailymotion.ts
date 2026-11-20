@@ -37,10 +37,30 @@ const feeds = [
   { key: 'group', main: 'https://www.dailymotion.com/rss/group/{id}/{page}' },
 ] as const
 
-const pages = [] as const
+// The older /user/{name} address still serves the user's page. A share URL appends a title slug
+// to a playlist id, and the feed answers with it as well.
+const pages = [
+  {
+    key: 'trending',
+    main: 'https://www.dailymotion.com',
+    aliases: ['https://www.dailymotion.com/trending'],
+  },
+  {
+    key: 'playlist',
+    main: 'https://www.dailymotion.com/playlist/{id}/{*}',
+    checks: { id: wordOrHyphenRegex },
+  },
+  { key: 'search', main: 'https://www.dailymotion.com/search/{query}/{*}' },
+  { key: 'channel', main: 'https://www.dailymotion.com/channel/{channel}/{*}' },
+  {
+    key: 'user',
+    main: 'https://www.dailymotion.com/{username}',
+    aliases: ['https://www.dailymotion.com/user/{username}'],
+  },
+] as const
 
 export const dailymotion = {
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

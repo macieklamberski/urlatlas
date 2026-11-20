@@ -15,10 +15,15 @@ const feeds = [
   { key: 'antenna', main: 'http://a.hatena.ne.jp/{username}/rss' },
 ] as const
 
-const pages = [] as const
+// The simple view, the feed, the OPML and the paged views are pages of the whole antenna. A page
+// of one group names it in `gid`.
+const pages = [
+  { key: 'group', main: 'https://a.hatena.ne.jp/{username}/{*}?gid={groupId}' },
+  { key: 'antenna', main: 'https://a.hatena.ne.jp/{username}/{*}' },
+] as const
 
 export const hatenaAntenna = {
   hosts,
   feeds: defineFeedUrls('hatena-antenna', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

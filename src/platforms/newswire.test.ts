@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { newswire } from './newswire.js'
 
@@ -17,6 +17,108 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://acme.newswire.com/browse/rss/social/vimeo', { key: 'newswire:social-network' }],
   ['https://acme.newswire.com/browse/rss', { key: 'newswire:newsroom' }],
   ['http://acme.newswire.com/browse/rss', { key: 'newswire:newsroom' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://acme.newswire.com/', 'newsroom', { host: 'acme.newswire.com', scheme: 'https' }],
+  [
+    'https://acme.newswire.com/news/acme-opens-a-new-office-12345678',
+    'newsroom',
+    { host: 'acme.newswire.com', tail: 'news/acme-opens-a-new-office-12345678', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/beat/business-marketing',
+    'beat',
+    { host: 'acme.newswire.com', beat: 'business-marketing', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/Browse/Beat/business-marketing',
+    'beat',
+    { host: 'acme.newswire.com', beat: 'business-marketing', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/beat/business-marketing/extra',
+    'newsroom',
+    { host: 'acme.newswire.com', tail: 'browse/beat/business-marketing/extra', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/pr',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'pr', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/news',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'news', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/social/',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'social', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/PR',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'PR', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/social/twitter',
+    'newsroom',
+    { host: 'acme.newswire.com', tail: 'browse/social/twitter', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/podcasts',
+    'newsroom',
+    { host: 'acme.newswire.com', tail: 'browse/podcasts', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/tag/marketing',
+    'newsroom',
+    { host: 'acme.newswire.com', tail: 'browse/tag/marketing', scheme: 'https' },
+  ],
+  [
+    'https://mediaroom.newswire.com/',
+    'newsroom',
+    { host: 'mediaroom.newswire.com', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/image',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'image', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/video',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'video', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/audio',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'audio', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/event',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'event', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/social',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'social', scheme: 'https' },
+  ],
+  [
+    'http://acme.newswire.com/browse/pr',
+    'contentType',
+    { host: 'acme.newswire.com', contentType: 'pr', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.acme.newswire.com/',
+  'https://www.newswire.com/',
+  'https://newswire.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('newswire', () => {
@@ -212,6 +314,19 @@ describe('newswire', () => {
       const value = 'https://newswire.com/browse/rss'
 
       expect(getMainFeedUrl(value, [newswire])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = newswire.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(newswire.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,12 +1,9 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
-import { digitsRegex } from '../utils/urls.js'
+import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
-
-// A slug on public-api.sr.se is letters, digits and hyphens: a file such as robots.txt answers 404.
-const slugRegex = /^[a-z0-9-]+$/i
 
 // An id on api.sr.se is digits, and a word in its place answers 400.
 const checks = {
@@ -14,7 +11,9 @@ const checks = {
   podId: digitsRegex,
   groupId: digitsRegex,
   areaId: digitsRegex,
-  slug: slugRegex,
+  // A slug on public-api.sr.se is letters, digits and hyphens: a file such as robots.txt answers
+  // 404.
+  slug: alphanumericOrHyphenRegex,
 }
 
 // A podcast feed on /api/rss/pod/{id}, with or without /itunes, mostly answers a 301 to the program

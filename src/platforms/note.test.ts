@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { note } from './note.js'
 
@@ -27,6 +27,47 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://note.mu/alice/rss', 'https://note.com/alice/rss'],
   ['http://note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
   ['https://www.note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://note.com/bob_smith',
+    'user',
+    { host: 'note.com', username: 'bob_smith', scheme: 'https' },
+  ],
+  [
+    'https://note.com/bob_smith/n/some-note',
+    'note',
+    { host: 'note.com', username: 'bob_smith', note: 'some-note', scheme: 'https' },
+  ],
+  ['https://note.mu/alice', 'user', { host: 'note.mu', username: 'alice', scheme: 'https' }],
+  [
+    'https://note.com/notemag/m/m7244518f06ae',
+    'magazine',
+    { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
+  ],
+  [
+    'https://note.com/notemag/M/m7244518f06ae',
+    'magazine',
+    { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
+  ],
+  ['https://note.com/hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
+  ['https://note.com/Hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
+  ['https://note.com/tag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
+  ['https://note.com/', 'home', { host: 'note.com', scheme: 'https' }],
+  ['https://note.com', 'home', { host: 'note.com', scheme: 'https' }],
+  [
+    'https://note.com/bob_smith/n/n1234567890ab',
+    'note',
+    { host: 'note.com', username: 'bob_smith', note: 'n1234567890ab', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://note.com/robots.txt',
+  'https://example.com/alice',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('note', () => {
@@ -227,6 +268,19 @@ describe('note', () => {
       const value = 'https://note.mu/alice'
 
       expect(getMainFeedUrl(value, [note])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = note.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(note.pages.read(value)).toBeUndefined()
     })
   })
 })

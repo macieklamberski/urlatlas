@@ -29,10 +29,15 @@ const feeds = [
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/rss', format: 'rdf' },
 ] as const
 
-const pages = [] as const
+// A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
+// host under the domains is a blog's.
+const pages = [
+  { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const jugem = {
   hosts,
   feeds: defineFeedUrls('jugem', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

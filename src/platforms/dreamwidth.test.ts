@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { dreamwidth } from './dreamwidth.js'
 
@@ -34,6 +34,63 @@ const leftAloneUrls = [
   'https://alice.dreamwidth.org/data/userpics',
   'https://alice.dreamwidth.org/tag/feedback',
   'https://example.com/data/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://example.dreamwidth.org/',
+    'journal',
+    { host: 'example.dreamwidth.org', scheme: 'https' },
+  ],
+  [
+    'https://www.dreamwidth.org/users/alice/tag/books',
+    'journal',
+    { username: 'alice', tag: 'books' },
+  ],
+  [
+    'https://example.dreamwidth.org/tag/books',
+    'journal',
+    { host: 'example.dreamwidth.org', tag: 'books', scheme: 'https' },
+  ],
+  ['https://www.dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
+  ['https://dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
+  ['https://alice.dreamwidth.org', 'journal', { host: 'alice.dreamwidth.org', scheme: 'https' }],
+  ['https://www.dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
+  ['https://www.dreamwidth.org/~carol-jones', 'journal', { username: 'carol-jones' }],
+  ['https://dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
+  ['https://www.dreamwidth.org/~carol@alice', 'journal', { username: 'carol@alice' }],
+  ['https://www.dreamwidth.org/~www', 'journal', { username: 'www' }],
+  ['http://alice.dreamwidth.org', 'journal', { host: 'alice.dreamwidth.org', scheme: 'http' }],
+  [
+    'https://alice.dreamwidth.org/123456.html',
+    'journal',
+    { host: 'alice.dreamwidth.org', tail: '123456.html', scheme: 'https' },
+  ],
+  [
+    'https://bob.dreamwidth.org/tag/ghc09',
+    'journal',
+    { host: 'bob.dreamwidth.org', tag: 'ghc09', scheme: 'https' },
+  ],
+  [
+    'https://bob.dreamwidth.org/tag/caf%C3%A9',
+    'journal',
+    { host: 'bob.dreamwidth.org', tag: 'café', scheme: 'https' },
+  ],
+  ['https://www.dreamwidth.org/Users/carol_jones', 'journal', { username: 'carol_jones' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.dreamwidth.org/',
+  'https://www.dreamwidth.org/users/robots.txt',
+  'https://example.com/',
+  'https://blog.example.dreamwidth.org',
+  'https://www.alice.dreamwidth.org',
+  'https://www.dreamwidth.org',
+  'https://dreamwidth.org',
+  'https://example.com',
+  'https://www.dreamwidth.org/~..',
+  'https://www.dreamwidth.org/random',
+  'not-a-url',
 ]
 
 describe('dreamwidth', () => {
@@ -190,6 +247,19 @@ describe('dreamwidth', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [dreamwidth])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = dreamwidth.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(dreamwidth.pages.read(value)).toBeUndefined()
     })
   })
 })

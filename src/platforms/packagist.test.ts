@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { packagist } from './packagist.js'
 
@@ -74,6 +74,27 @@ const leftAloneUrls = [
   'https://packagist.org/feeds/extension-releases.atom',
   'http://packagist.org/packages/alice/example-package',
   'http://example.com/feeds/packages.rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://packagist.org/packages/acme/logger', 'package', { vendor: 'acme', name: 'logger' }],
+  ['https://packagist.org/packages/acme', 'vendor', { vendor: 'acme' }],
+  ['https://packagist.org/extensions', 'extensions', {}],
+  ['https://packagist.org/', 'home', {}],
+  [
+    'https://packagist.org/packages/acme/logger/stats',
+    'package',
+    { vendor: 'acme', name: 'logger', tail: 'stats' },
+  ],
+  ['https://packagist.org/packages/acme/', 'vendor', { vendor: 'acme' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://packagist.org/packages/list.json',
+  'https://packagist.org/packages/monolog/monolog.json',
+  'https://example.com/packages/acme/logger',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('packagist', () => {
@@ -276,6 +297,19 @@ describe('packagist', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [packagist])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = packagist.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(packagist.pages.read(value)).toBeUndefined()
     })
   })
 })

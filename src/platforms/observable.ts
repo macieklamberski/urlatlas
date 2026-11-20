@@ -14,10 +14,29 @@ const feeds = [
   { key: 'notebooks', main: 'https://api.observablehq.com/documents/@{owner}.rss' },
 ] as const
 
-const pages = [] as const
+// /recent redirects to /public?sort=publish_time and /trending to /public. A collection's live
+// address carries a `-` segment.
+const pages = [
+  {
+    key: 'recent',
+    main: 'https://observablehq.com/recent',
+    aliases: ['https://observablehq.com/public?sort=publish_time'],
+  },
+  {
+    key: 'trending',
+    main: 'https://observablehq.com/trending',
+    aliases: ['https://observablehq.com/public?sort={sort}', 'https://observablehq.com/public'],
+  },
+  {
+    key: 'collection',
+    main: 'https://observablehq.com/@{owner}/collection/{collection}/{*}',
+    aliases: ['https://observablehq.com/@{owner}/-/collection/{collection}/{*}'],
+  },
+  { key: 'user', main: 'https://observablehq.com/@{owner}/{*}' },
+] as const
 
 export const observable = {
   hosts,
   feeds: defineFeedUrls('observable', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

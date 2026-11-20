@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { megaphone } from './megaphone.js'
 
@@ -9,6 +9,30 @@ const claimedValues: Array<string> = [
   'http://feeds.megaphone.fm/ABC1234567890',
   'https://feeds.megaphone.fm/ABC1234567890?limit=300',
   'https://feeds.megaphone.fm/example-show',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://playlist.megaphone.fm/?p=ADL1234567890', 'playlist', { showId: 'ADL1234567890' }],
+  ['https://player.megaphone.fm/ADL1234567890', 'episode', { episodeId: 'ADL1234567890' }],
+  ['https://playlist.megaphone.fm/?p=ABC1234567890', 'playlist', { showId: 'ABC1234567890' }],
+  ['https://playlist.megaphone.fm/?p=my-show', 'playlist', { showId: 'my-show' }],
+  ['https://player.megaphone.fm/ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
+  ['https://player.megaphone.fm/ABC9876543210/', 'episode', { episodeId: 'ABC9876543210' }],
+  ['https://player.megaphone.fm/?e=ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://playlist.megaphone.fm/',
+  'https://player.megaphone.fm/about',
+  'https://example.com/?p=ADL1234567890',
+  'https://playlist.megaphone.fm/?p=bad%20id',
+  'https://player.megaphone.fm/',
+  'https://player.megaphone.fm/services',
+  'https://player.megaphone.fm/services/oembed',
+  'https://feeds.megaphone.fm/ABC1234567890',
+  'https://example.com/?p=ABC1234567890',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('megaphone', () => {
@@ -119,6 +143,19 @@ describe('megaphone', () => {
       const value = 'http://feeds.megaphone.fm/robots.txt'
 
       expect(getMainFeedUrl(value, [megaphone])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = megaphone.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(megaphone.pages.read(value)).toBeUndefined()
     })
   })
 })

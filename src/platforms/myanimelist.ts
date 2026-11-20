@@ -20,10 +20,25 @@ const feeds = [
   { key: 'blog', main: 'https://myanimelist.net/rss.php?type=blog&u={username}' },
 ] as const
 
-const pages = [] as const
+// The lists, the history and the tabs under a profile are pages of their user. Any other page
+// reads as the news.
+const pages = [
+  { key: 'featured', main: 'https://myanimelist.net/featured/{*}' },
+  { key: 'profile', main: 'https://myanimelist.net/profile/{username}' },
+  {
+    key: 'user',
+    main: 'https://myanimelist.net/profile/{username}/{*}',
+    aliases: [
+      'https://myanimelist.net/animelist/{username}/{*}',
+      'https://myanimelist.net/mangalist/{username}/{*}',
+      'https://myanimelist.net/history/{username}/{*}',
+    ],
+  },
+  { key: 'news', main: 'https://myanimelist.net/{*}' },
+] as const
 
 export const myanimelist = {
   hosts,
   feeds: defineFeedUrls('myanimelist', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

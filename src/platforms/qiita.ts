@@ -40,10 +40,17 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'tag', main: 'https://qiita.com/tags/{tag}/{*}' },
+  { key: 'organization', main: 'https://qiita.com/organizations/{organization}/{*}' },
+  { key: 'popularItems', main: 'https://qiita.com/popular-items/{*}' },
+  // Qiita Zine.
+  { key: 'officialColumns', main: 'https://qiita.com/official-columns/{*}' },
+  { key: 'user', main: 'https://qiita.com/{username}/{*}' },
+] as const
 
 export const qiita = {
   hosts,
   feeds: defineFeedUrls('qiita', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

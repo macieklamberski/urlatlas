@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { hatenaAntenna } from './hatenaAntenna.js'
 
@@ -9,6 +9,42 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://a.hatena.ne.jp/alice/rss?gid=12345', { key: 'hatena-antenna:group' }],
   ['https://a.hatena.ne.jp/alice/rss?gid=12345', { key: 'hatena-antenna:group' }],
   ['http://a.hatena.ne.jp/alice/rss?gid=null', { key: 'hatena-antenna:group' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://a.hatena.ne.jp/alice/', 'antenna', { username: 'alice' }],
+  ['https://a.hatena.ne.jp/Alice-Smith/', 'antenna', { username: 'Alice-Smith' }],
+  ['https://a.hatena.ne.jp/alice/simple', 'antenna', { username: 'alice', tail: 'simple' }],
+  ['https://a.hatena.ne.jp/alice/?of=20', 'antenna', { username: 'alice' }],
+  ['http://a.hatena.ne.jp/alice/rss', 'antenna', { username: 'alice', tail: 'rss' }],
+  ['https://a.hatena.ne.jp/alice/?gid=', 'antenna', { username: 'alice' }],
+  ['https://a.hatena.ne.jp/alice/?gid=390986', 'group', { username: 'alice', groupId: '390986' }],
+  ['https://a.hatena.ne.jp/alice/?gid=null', 'group', { username: 'alice', groupId: 'null' }],
+  [
+    'https://a.hatena.ne.jp/alice/simple?gid=390986',
+    'group',
+    { username: 'alice', tail: 'simple', groupId: '390986' },
+  ],
+  [
+    'http://a.hatena.ne.jp/alice/rss?gid=390986',
+    'group',
+    { username: 'alice', tail: 'rss', groupId: '390986' },
+  ],
+  ['https://a.hatena.ne.jp/alice/?gid=441421', 'group', { username: 'alice', groupId: '441421' }],
+  ['https://a.hatena.ne.jp/alice/?gid=441420', 'group', { username: 'alice', groupId: '441420' }],
+  [
+    'https://a.hatena.ne.jp/alice/?gid=99999999',
+    'group',
+    { username: 'alice', groupId: '99999999' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://a.hatena.ne.jp/',
+  'https://a.hatena.ne.jp/robots.txt',
+  'https://b.hatena.ne.jp/alice/',
+  'https://example.com/alice/',
+  'not-a-url',
 ]
 
 describe('hatenaAntenna', () => {
@@ -168,6 +204,19 @@ describe('hatenaAntenna', () => {
       const value = 'http://a.hatena.ne.jp/alice/'
 
       expect(getMainFeedUrl(value, [hatenaAntenna])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hatenaAntenna.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hatenaAntenna.pages.read(value)).toBeUndefined()
     })
   })
 })

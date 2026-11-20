@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { huffduffer } from './huffduffer.js'
 
@@ -97,6 +97,31 @@ const leftAloneUrls = [
   'https://huffduffer.com/alice/collective/rss/',
   'http://www.huffduffer.com/alice',
   'http://example.com/alice/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://huffduffer.com/alice', 'profile', { username: 'alice' }],
+  ['https://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
+  ['https://huffduffer.com/alice/rss', 'profile', { username: 'alice', tail: 'rss' }],
+  ['https://huffduffer.com/alice/12345', 'huffduff', { username: 'alice', id: '12345' }],
+  ['https://huffduffer.com/alice/12345/related', 'related', { username: 'alice', id: '12345' }],
+  ['https://huffduffer.com/alice/12345abc', 'profile', { username: 'alice', tail: '12345abc' }],
+  ['https://huffduffer.com/alice/collective', 'collective', { username: 'alice' }],
+  ['https://huffduffer.com/popular', 'popular', {}],
+  ['https://huffduffer.com/search?q=example+query', 'search', { query: 'example query' }],
+  ['https://huffduffer.com/', 'home', {}],
+  ['https://huffduffer.com/alice/123456', 'huffduff', { username: 'alice', id: '123456' }],
+  ['https://huffduffer.com/search', 'search', {}],
+  ['http://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
+  ['https://huffduffer.com/alicesmith', 'profile', { username: 'alicesmith' }],
+  ['https://huffduffer.com/AliceSmith/12345', 'huffduff', { username: 'AliceSmith', id: '12345' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.alice.huffduffer.com/alice',
+  'https://example.com/alice',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('huffduffer', () => {
@@ -320,6 +345,19 @@ describe('huffduffer', () => {
       const value = 'http://www.huffduffer.com/alice/latest/related/rss'
 
       expect(getMainFeedUrl(value, [huffduffer])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = huffduffer.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(huffduffer.pages.read(value)).toBeUndefined()
     })
   })
 })

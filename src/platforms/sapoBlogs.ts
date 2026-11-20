@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['blogs.sapo.pt'] }
 
@@ -15,10 +16,22 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A post page ends in its id, as /a-new-address-1234567 or /12345.html. A tag can hold a slash,
+// and the later pages of its listing name it in the query of the home page.
+const pages = [
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{slug}-{postId}',
+    aliases: ['{scheme}://{host}/{postId}.html'],
+    checks: { postId: digitsRegex },
+  },
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag*}' },
+  { key: 'tag', main: '{scheme}://{host}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const sapoBlogs = {
   hosts,
   feeds: defineFeedUrls('sapo-blogs', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

@@ -1,8 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['dreamwidth.org'] }
+
+// A journal name carries no dot, so a dotted segment such as robots.txt is a file of the site.
+const checks = { username: dotlessRegex }
 
 const feeds = [
   { key: 'posts-tag', main: '{scheme}://{host}/data/rss?tag={tag}', format: 'rss' },
@@ -12,10 +16,25 @@ const feeds = [
   { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom' },
 ] as const
 
-const pages = [] as const
+// The site's own host names a journal in the path, under /users/ or /~. Any other host is a
+// journal's. A tag page names its tag after the journal.
+const pages = [
+  {
+    key: 'journal',
+    main: 'https://www.dreamwidth.org/users/{username}/tag/{tag}/{*}',
+    aliases: ['https://www.dreamwidth.org/~{username}/tag/{tag}/{*}'],
+  },
+  {
+    key: 'journal',
+    main: 'https://www.dreamwidth.org/users/{username}/{*}',
+    aliases: ['https://www.dreamwidth.org/~{username}/{*}'],
+  },
+  { key: 'journal', main: '{scheme}://{host}/tag/{tag}/{*}' },
+  { key: 'journal', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const dreamwidth = {
   hosts,
-  feeds: defineFeedUrls('dreamwidth', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  feeds: defineFeedUrls('dreamwidth', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

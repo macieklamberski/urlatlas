@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { observable } from './observable.js'
 
@@ -23,6 +23,50 @@ const mainUrlCases: Array<[string, string]> = [
     'http://api.observablehq.com/documents/@alice.rss',
     'https://api.observablehq.com/documents/@alice.rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://observablehq.com/@alice', 'user', { owner: 'alice' }],
+  [
+    'https://observablehq.com/@alice/some-notebook',
+    'user',
+    { owner: 'alice', tail: 'some-notebook' },
+  ],
+  ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
+  [
+    'https://observablehq.com/@observablehq/collection/visualization',
+    'collection',
+    { owner: 'observablehq', collection: 'visualization' },
+  ],
+  [
+    'https://observablehq.com/@observablehq/Collection/visualization',
+    'collection',
+    { owner: 'observablehq', collection: 'visualization' },
+  ],
+  [
+    'https://observablehq.com/@observablehq/-/collection/working-with-data',
+    'collection',
+    { owner: 'observablehq', collection: 'working-with-data' },
+  ],
+  ['https://observablehq.com/recent', 'recent', {}],
+  ['https://observablehq.com/public?sort=publish_time', 'recent', {}],
+  ['https://observablehq.com/trending', 'trending', {}],
+  ['https://observablehq.com/public', 'trending', {}],
+  ['https://observablehq.com/public?sort=Publish_Time', 'recent', {}],
+  ['https://observablehq.com/Public', 'trending', {}],
+  ['https://observablehq.com/public/', 'trending', {}],
+  ['https://observablehq.com/Recent', 'recent', {}],
+  ['https://observablehq.com/Trending', 'trending', {}],
+  ['https://observablehq.com/recent/', 'recent', {}],
+  ['https://observablehq.com/trending/', 'trending', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://observablehq.com/about',
+  'https://observablehq.com/',
+  'https://example.com/@alice',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('observable', () => {
@@ -144,6 +188,19 @@ describe('observable', () => {
       const value = observable.feeds.getFeedUrl('notebooks')
 
       expect(value).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = observable.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(observable.pages.read(value)).toBeUndefined()
     })
   })
 })

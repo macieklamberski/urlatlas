@@ -48,10 +48,21 @@ const feeds = [
   { key: 'user', main: 'https://blog.hu/user/{userId}/rss' },
 ] as const
 
-const pages = [] as const
+// A user's page sits on the apex. A post page of a blog is dated, /{year}/{month}/{day}/{slug},
+// and a tag page lists the posts with one tag.
+const pages = [
+  { key: 'user', main: 'https://blog.hu/user/{userId}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{year}/{month}/{day}/{slug}' },
+  { key: 'blog', main: '{scheme}://{host}/tags/{tag}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const blogHu = {
   hosts,
   feeds: defineFeedUrls('blog-hu', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: defineUrls(pages, {
+    hosts: { tenants: hosts.tenants },
+    checks,
+    isFallThrough: true,
+  }),
 } satisfies Platform

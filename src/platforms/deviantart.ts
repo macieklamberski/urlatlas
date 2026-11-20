@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['deviantart.com', 'www.deviantart.com'] }
 
@@ -45,10 +46,39 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A user is named in letters, digits, underscores and hyphens, so a dotted segment is a file of
+// the site. The tag row reads /tag/favourites before the favourites row reads it as a user's.
+const pages = [
+  { key: 'dailyDeviations', main: 'https://www.deviantart.com/daily-deviations' },
+  {
+    key: 'tag',
+    main: 'https://www.deviantart.com/tag/{tag}',
+    aliases: ['https://www.deviantart.com/tag/{tag}/{*}'],
+  },
+  {
+    key: 'favourites',
+    main: 'https://www.deviantart.com/{username}/favourites',
+    checks: { username: wordOrHyphenRegex },
+  },
+  {
+    key: 'folder',
+    main: 'https://www.deviantart.com/{username}/gallery/{folderId}/{*}',
+    checks: { username: wordOrHyphenRegex, folderId: digitsRegex },
+  },
+  {
+    key: 'journal',
+    main: 'https://www.deviantart.com/{username}/journal/{*}',
+    checks: { username: wordOrHyphenRegex },
+  },
+  {
+    key: 'profile',
+    main: 'https://www.deviantart.com/{username}/{*}',
+    checks: { username: wordOrHyphenRegex },
+  },
+] as const
 
 export const deviantart = {
   hosts,
   feeds: defineFeedUrls('deviantart', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

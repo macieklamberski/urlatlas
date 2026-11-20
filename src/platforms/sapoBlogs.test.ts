@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { sapoBlogs } from './sapoBlogs.js'
 
@@ -49,6 +49,75 @@ const leftAloneUrls = [
   'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
   'http://blogs.sapo.pt/commentsrss.bml',
   'https://example.com/data/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
+  [
+    'https://alice.blogs.sapo.pt/2024/05/',
+    'blog',
+    { host: 'alice.blogs.sapo.pt', tail: '2024/05', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/a-new-address-1234567',
+    'post',
+    { host: 'alice.blogs.sapo.pt', slug: 'a-new-address', postId: '1234567', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/12345.html',
+    'post',
+    { host: 'alice.blogs.sapo.pt', postId: '12345', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/blogs',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/ant%C3%B3nio+costa',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: 'antónio+costa', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: 'fim+de+ano+2010/11', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/TAG/blogs',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/?skip=20&tag=ant%C3%B3nio+costa',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/?skip=20&tag=',
+    'blog',
+    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/a-new-address-123',
+    'post',
+    { host: 'alice.blogs.sapo.pt', slug: 'a-new-address', postId: '123', scheme: 'https' },
+  ],
+  ['http://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'http' }],
+  [
+    'https://alice.blogs.sapo.pt/tag/don%27t+kill+%28me%29%21',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: "don't+kill+(me)!", scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.alice.blogs.sapo.pt/',
+  'https://www.blogs.sapo.pt/',
+  'https://blogs.sapo.pt/',
+  'https://alice.sapo.pt/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('sapoBlogs', () => {
@@ -266,6 +335,19 @@ describe('sapoBlogs', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sapoBlogs])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sapoBlogs.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sapoBlogs.pages.read(value)).toBeUndefined()
     })
   })
 })

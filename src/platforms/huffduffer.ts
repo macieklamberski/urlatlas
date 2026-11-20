@@ -71,10 +71,19 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'home', main: 'https://huffduffer.com' },
+  { key: 'popular', main: 'https://huffduffer.com/popular/{*}' },
+  { key: 'search', main: 'https://huffduffer.com/search/{*}?q={query}' },
+  { key: 'search', main: 'https://huffduffer.com/search/{*}' },
+  { key: 'collective', main: 'https://huffduffer.com/{username}/collective/{*}' },
+  { key: 'related', main: 'https://huffduffer.com/{username}/{id}/related/{*}' },
+  { key: 'huffduff', main: 'https://huffduffer.com/{username}/{id}/{*}' },
+  { key: 'profile', main: 'https://huffduffer.com/{username}/{*}' },
+] as const
 
 export const huffduffer = {
   hosts,
   feeds: defineFeedUrls('huffduffer', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

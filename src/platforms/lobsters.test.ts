@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { lobsters } from './lobsters.js'
 
@@ -28,6 +28,107 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://lobste.rs/t/openbsd.rss', 'https://lobste.rs/t/openbsd.rss'],
   ['https://www.lobste.rs/t/kotlin.rss', 'https://lobste.rs/t/kotlin.rss'],
   ['http://www.lobste.rs/rss?token=abc123', 'https://lobste.rs/rss?token=abc123'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://lobste.rs/t/programming',
+    'tag',
+    { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/T/programming',
+    'tag',
+    { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/t/programming,security',
+    'tag',
+    { host: 'lobste.rs', tags: 'programming,security', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/domains/example.com',
+    'domain',
+    { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/Domains/example.com',
+    'domain',
+    { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
+  ],
+  ['https://lobste.rs/~alice', 'user', { host: 'lobste.rs', username: 'alice', scheme: 'https' }],
+  ['https://lobste.rs/~bob/', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
+  [
+    'https://lobste.rs/~bob/stories',
+    'user',
+    { host: 'lobste.rs', username: 'bob', tail: 'stories', scheme: 'https' },
+  ],
+  ['https://lobste.rs/~Bob', 'user', { host: 'lobste.rs', username: 'Bob', scheme: 'https' }],
+  ['https://lobste.rs/top/1d', 'top', { host: 'lobste.rs', period: '1d', scheme: 'https' }],
+  ['https://lobste.rs/top', 'top', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/top/2y', 'top', { host: 'lobste.rs', period: '2y', scheme: 'https' }],
+  [
+    'https://lobste.rs/~@invalid',
+    'home',
+    { host: 'lobste.rs', tail: '~@invalid', scheme: 'https' },
+  ],
+  ['https://lobste.rs/t/a', 'tag', { host: 'lobste.rs', tags: 'a', scheme: 'https' }],
+  [
+    'https://lobste.rs/t/rust.lang',
+    'home',
+    { host: 'lobste.rs', tail: 't/rust.lang', scheme: 'https' },
+  ],
+  ['https://lobste.rs/~a', 'user', { host: 'lobste.rs', username: 'a', scheme: 'https' }],
+  [
+    'https://lobste.rs/~alice.old',
+    'home',
+    { host: 'lobste.rs', tail: '~alice.old', scheme: 'https' },
+  ],
+  ['https://lobste.rs/newest', 'newest', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/comments', 'comments', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  [
+    'https://lobste.rs/s/abc123/some_story',
+    'home',
+    { host: 'lobste.rs', tail: 's/abc123/some_story', scheme: 'https' },
+  ],
+  ['https://lobste.rs/newest/', 'newest', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/Newest', 'newest', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/~bob', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
+  ['https://lobste.rs/top/3d', 'top', { host: 'lobste.rs', period: '3d', scheme: 'https' }],
+  [
+    'https://lobste.rs/top/3d.rss',
+    'home',
+    { host: 'lobste.rs', tail: 'top/3d.rss', scheme: 'https' },
+  ],
+  ['https://lobste.rs/top/1w', 'top', { host: 'lobste.rs', period: '1w', scheme: 'https' }],
+  [
+    'https://lobste.rs/top/1w.rss',
+    'home',
+    { host: 'lobste.rs', tail: 'top/1w.rss', scheme: 'https' },
+  ],
+  ['https://lobste.rs/top/1m', 'top', { host: 'lobste.rs', period: '1m', scheme: 'https' }],
+  [
+    'https://lobste.rs/top/1m.rss',
+    'home',
+    { host: 'lobste.rs', tail: 'top/1m.rss', scheme: 'https' },
+  ],
+  ['https://lobste.rs/top/1y', 'top', { host: 'lobste.rs', period: '1y', scheme: 'https' }],
+  [
+    'https://lobste.rs/top/1y.rss',
+    'home',
+    { host: 'lobste.rs', tail: 'top/1y.rss', scheme: 'https' },
+  ],
+  ['https://lobste.rs/comments/', 'comments', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/Comments', 'comments', { host: 'lobste.rs', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.lobste.rs/~alice',
+  'https://example.com/~user',
+  'https://example.com/lobsters',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('lobsters', () => {
@@ -179,6 +280,19 @@ describe('lobsters', () => {
       const value = 'https://lobste.rs/t/kotlin'
 
       expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = lobsters.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(lobsters.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -24,10 +24,17 @@ const feeds = [
   { key: 'trending', main: 'https://zenn.dev/feed' },
 ] as const
 
-const pages = [] as const
+// A second segment under a user is one of their articles, books or scraps.
+const pages = [
+  { key: 'topic', main: 'https://zenn.dev/topics/{topic}/{*}' },
+  { key: 'publication', main: 'https://zenn.dev/p/{publication}/{*}' },
+  { key: 'home', main: 'https://zenn.dev' },
+  { key: 'user', main: 'https://zenn.dev/{username}' },
+  { key: 'post', main: 'https://zenn.dev/{username}/{*}' },
+] as const
 
 export const zenn = {
   hosts,
   feeds: defineFeedUrls('zenn', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform
