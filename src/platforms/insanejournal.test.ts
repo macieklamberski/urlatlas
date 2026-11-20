@@ -109,6 +109,12 @@ describe('insanejournal', () => {
       expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a feed under a dotted name on the users host', () => {
+      const value = 'https://users.insanejournal.com/robots.txt/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a journal feed with www before the journal', () => {
       const value = 'https://www.alice.insanejournal.com/data/rss'
 

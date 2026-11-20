@@ -104,6 +104,24 @@ describe('livejournal', () => {
       expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a feed on the mobile host', () => {
+      const value = 'https://m.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the syndication host', () => {
+      const value = 'https://syndicated.livejournal.com/data/atom'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a dotted name on the users host', () => {
+      const value = 'https://users.livejournal.com/robots.txt/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed on a nested image host', () => {
       const value = 'https://ic.pics.livejournal.com/data/rss'
 
