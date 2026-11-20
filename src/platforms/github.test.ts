@@ -67,6 +67,18 @@ describe('github', () => {
     it.each(refusedValues)('should return undefined for %s', (value) => {
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a dotted name in place of the owner', () => {
+      const value = 'https://github.com/robots.txt.atom'
+
+      expect(github.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a repository feed under a dotted name', () => {
+      const value = 'https://github.com/robots.txt/app/releases.atom'
+
+      expect(github.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -82,6 +94,12 @@ describe('github', () => {
 
     it('should return undefined for a repository page', () => {
       const value = 'http://www.github.com/acme/app'
+
+      expect(getMainFeedUrl(value, [github])).toBeUndefined()
+    })
+
+    it('should return undefined for a dotted name in place of the owner', () => {
+      const value = 'http://www.github.com/robots.txt.atom'
 
       expect(getMainFeedUrl(value, [github])).toBeUndefined()
     })
@@ -252,6 +270,12 @@ describe('github', () => {
       const value = github.feeds.getFeedUrl('discussions', {})
 
       expect(value).toBeUndefined()
+    })
+
+    it('should return undefined for the activity feed of a dotted name', () => {
+      const value = { owner: 'robots.txt' }
+
+      expect(github.feeds.getFeedUrl('activity', value)).toBeUndefined()
     })
 
     it('should return undefined for an activity feed without an owner', () => {

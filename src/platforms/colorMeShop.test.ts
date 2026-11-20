@@ -46,6 +46,18 @@ describe('colorMeShop', () => {
       expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a feed on a numbered image host', () => {
+      const value = 'https://img15.shop-pro.jp/?mode=rss'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a numbered access-log host', () => {
+      const value = 'https://acclog001.shop-pro.jp/?mode=atom'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed on the apex domain', () => {
       const value = 'https://shop-pro.jp/?mode=rss'
 

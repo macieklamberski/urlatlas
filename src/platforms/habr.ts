@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['habr.com', 'www.habr.com'] }
 
@@ -59,7 +60,8 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { language: isLocale } },
+  // An article id is digits.
+  { checks: { language: isLocale, post: digitsRegex } },
 )
 
 export const habr = {
