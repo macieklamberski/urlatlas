@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['pinboard.in', 'www.pinboard.in'] }
 
-const feeds = defineFeedUrls('pinboard', [
+const feeds = [
   { key: 'bookmarks', main: 'https://feeds.pinboard.in/rss/u:{username}/' },
   // A private feed, whose token only its owner knows, so it is claimed and never built.
   {
@@ -36,9 +37,12 @@ const feeds = defineFeedUrls('pinboard', [
     key: 'starred',
     main: 'https://feeds.pinboard.in/rss/secret:{token}/u:{username}/starred/',
   },
-])
+] as const
+
+const pages = [] as const
 
 export const pinboard = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('pinboard', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

@@ -1,20 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['theduckwebcomics.com', 'www.theduckwebcomics.com'] }
 
-const feeds = defineFeedUrls(
-  'duck-webcomics',
-  [{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }],
-  {
-    hosts: { exact: hosts.exact },
-    // A comic name is letters, digits and underscores, so favicon.ico is no comic.
-    checks: { comic: wordRegex },
-  },
-)
+// A comic name is letters, digits and underscores, so favicon.ico is no comic.
+const checks = { comic: wordRegex }
+
+const feeds = [{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }] as const
+
+const pages = [] as const
 
 export const duckWebcomics = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('duck-webcomics', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

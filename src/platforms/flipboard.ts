@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['flipboard.com', 'www.flipboard.com'] }
 
@@ -12,21 +13,22 @@ const isMagazine = (value: string): boolean => {
   return !isAnyOf(value, profileSubpaths)
 }
 
-const feeds = defineFeedUrls(
-  'flipboard',
-  [
-    {
-      key: 'profile',
-      main: 'https://flipboard.com/@{username}.rss',
-      aliases: profileSubpaths.map((subpath) => `https://flipboard.com/@{username}/${subpath}.rss`),
-    },
-    { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}.rss' },
-    { key: 'topic', main: 'https://flipboard.com/topic/{topic}.rss' },
-  ],
-  { checks: { magazine: isMagazine } },
-)
+const checks = { magazine: isMagazine }
+
+const feeds = [
+  {
+    key: 'profile',
+    main: 'https://flipboard.com/@{username}.rss',
+    aliases: profileSubpaths.map((subpath) => `https://flipboard.com/@{username}/${subpath}.rss`),
+  },
+  { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}.rss' },
+  { key: 'topic', main: 'https://flipboard.com/topic/{topic}.rss' },
+] as const
+
+const pages = [] as const
 
 export const flipboard = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('flipboard', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

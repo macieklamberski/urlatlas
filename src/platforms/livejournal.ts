@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { FeedUrlRow, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 type JournalFeedKey = 'posts' | 'posts-tag' | 'userpics'
@@ -30,28 +31,26 @@ const pathRows = hosts.exact.flatMap((host): Array<FeedUrlRow<JournalFeedKey>> =
   ]
 })
 
+// A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
+// site.
+const checks = { host: isJournalHost, journal: dotlessRegex }
+
 // The feeds of a journal from its root: its own subdomain, as `https://alice.livejournal.com`, or
 // the path the users host serves it under, as `https://users.livejournal.com/-alice-`. A tag's
 // feeds keep their own rows, so the posts row, which takes any query, reads none as posts.
-const feeds = defineFeedUrls<JournalFeedKey>(
-  'livejournal',
-  [
-    { key: 'posts-tag', main: '{root}/data/rss?tag={tag}', format: 'rss' },
-    { key: 'posts-tag', main: '{root}/data/atom?tag={tag}', format: 'atom' },
-    { key: 'posts', main: '{root}/data/rss', format: 'rss' },
-    { key: 'posts', main: '{root}/data/atom', format: 'atom' },
-    { key: 'userpics', main: '{root}/data/userpics', format: 'atom' },
-    ...pathRows,
-  ],
-  {
-    hosts: { tenants: hosts.tenants },
-    // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
-    // site.
-    checks: { host: isJournalHost, journal: dotlessRegex },
-  },
-)
+const feeds = [
+  { key: 'posts-tag', main: '{root}/data/rss?tag={tag}', format: 'rss' },
+  { key: 'posts-tag', main: '{root}/data/atom?tag={tag}', format: 'atom' },
+  { key: 'posts', main: '{root}/data/rss', format: 'rss' },
+  { key: 'posts', main: '{root}/data/atom', format: 'atom' },
+  { key: 'userpics', main: '{root}/data/userpics', format: 'atom' },
+  ...pathRows,
+] as const
+
+const pages = [] as const
 
 export const livejournal = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('livejournal', feeds, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
 } satisfies Platform

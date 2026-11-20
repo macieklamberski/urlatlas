@@ -1,5 +1,6 @@
-import type { Platform } from '../types.js'
+import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Standalone domains from SE API: https://api.stackexchange.com/2.3/sites
@@ -20,47 +21,47 @@ const feedDomains = [...domains, 'meta.stackexchange.com', 'meta.stackoverflow.c
 
 const hosts = { exact: domains, tenants: feedDomains }
 
+// A question id and a user id are digits.
+const checks = { questionId: digitsRegex, userId: digitsRegex }
+
+const options: UrlTableOptions = { hosts: { exact: siteDomains, tenants: feedDomains }, checks }
+
 // The `tagnames` query serves the same items as the tag path, and the weekly and monthly hot lists
 // are the site feed sorted. The rows past the user feed are claimed only: chat starred messages,
 // Area 51 proposals and a network tag set. The network host, stackexchange.com, serves only the
 // network-wide feed and tag sets, and a user id there is a network profile id. So it is no
 // `{host}` of the table, and the last rows write it out.
-const feeds = defineFeedUrls(
-  'stackexchange',
-  [
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'tag', main: '{scheme}://{host}/feeds/tag/{tag}?sort={sort}' },
-    {
-      key: 'tag',
-      main: '{scheme}://{host}/feeds/tag/{tag}',
-      aliases: ['{scheme}://{host}/feeds/tag?tagnames={tag}'],
-    },
-    { key: 'question', main: '{scheme}://{host}/feeds/question/{questionId}' },
-    { key: 'user', main: '{scheme}://{host}/feeds/user/{userId}' },
-    { key: 'chat-starred', main: '{scheme}://{host}/feeds/rooms/starred/{roomId}' },
-    { key: 'proposal', main: '{scheme}://{host}/feeds/proposal/{proposalId}' },
-    { key: 'tagset', main: '{scheme}://{host}/feeds/tagsets/{tagsetId}/{name}' },
-    { key: 'collective', main: '{scheme}://{host}/feeds/collectives/{collective}' },
-    { key: 'newest', main: '{scheme}://{host}/feeds' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'newest', main: '{scheme}://{host}/feeds/week' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'newest', main: '{scheme}://{host}/feeds/month' },
-    { key: 'tagset', main: '{scheme}://stackexchange.com/feeds/tagsets/{tagsetId}/{name}' },
-    { key: 'newest', main: '{scheme}://stackexchange.com/feeds' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'newest', main: '{scheme}://stackexchange.com/feeds/week' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'newest', main: '{scheme}://stackexchange.com/feeds/month' },
-  ],
-  // A question id and a user id are digits.
+const feeds = [
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'tag', main: '{scheme}://{host}/feeds/tag/{tag}?sort={sort}' },
   {
-    hosts: { exact: siteDomains, tenants: feedDomains },
-    checks: { questionId: digitsRegex, userId: digitsRegex },
+    key: 'tag',
+    main: '{scheme}://{host}/feeds/tag/{tag}',
+    aliases: ['{scheme}://{host}/feeds/tag?tagnames={tag}'],
   },
-)
+  { key: 'question', main: '{scheme}://{host}/feeds/question/{questionId}' },
+  { key: 'user', main: '{scheme}://{host}/feeds/user/{userId}' },
+  { key: 'chat-starred', main: '{scheme}://{host}/feeds/rooms/starred/{roomId}' },
+  { key: 'proposal', main: '{scheme}://{host}/feeds/proposal/{proposalId}' },
+  { key: 'tagset', main: '{scheme}://{host}/feeds/tagsets/{tagsetId}/{name}' },
+  { key: 'collective', main: '{scheme}://{host}/feeds/collectives/{collective}' },
+  { key: 'newest', main: '{scheme}://{host}/feeds' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'newest', main: '{scheme}://{host}/feeds/week' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'newest', main: '{scheme}://{host}/feeds/month' },
+  { key: 'tagset', main: '{scheme}://stackexchange.com/feeds/tagsets/{tagsetId}/{name}' },
+  { key: 'newest', main: '{scheme}://stackexchange.com/feeds' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'newest', main: '{scheme}://stackexchange.com/feeds/week' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'newest', main: '{scheme}://stackexchange.com/feeds/month' },
+] as const
+
+const pages = [] as const
 
 export const stackExchange = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('stackexchange', feeds, options),
+  pages: defineUrls(pages, options),
 } satisfies Platform

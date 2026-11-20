@@ -1,25 +1,27 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['lichess.org'] }
 
-const feeds = defineFeedUrls(
-  'lichess',
-  [
-    {
-      key: 'blog',
-      main: 'https://lichess.org/@/{username}/blog.atom',
-      aliases: ['https://lichess.org/blog.atom'],
-    },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'community', main: 'https://lichess.org/blog/community.atom?lang={language}' },
-    { key: 'community', main: 'https://lichess.org/blog/community.atom' },
-  ],
-  { checks: { language: isLocale } },
-)
+const checks = { language: isLocale }
+
+const feeds = [
+  {
+    key: 'blog',
+    main: 'https://lichess.org/@/{username}/blog.atom',
+    aliases: ['https://lichess.org/blog.atom'],
+  },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'community', main: 'https://lichess.org/blog/community.atom?lang={language}' },
+  { key: 'community', main: 'https://lichess.org/blog/community.atom' },
+] as const
+
+const pages = [] as const
 
 export const lichess = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('lichess', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

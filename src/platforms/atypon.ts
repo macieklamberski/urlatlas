@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -19,62 +20,63 @@ const hosts = {
   ],
 }
 
+// A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
+const checks = { code: wordRegex }
+
 // The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
 // and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
 // RSS and every other feed as RSS 1.0, so its journal row comes before the row of every host.
-const feeds = defineFeedUrls(
-  'atypon',
-  [
-    {
-      key: 'journal',
-      main: 'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
-      format: 'rss',
-      aliases: [
-        'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
-        'https://onlinelibrary.wiley.com/feed/{code}/most-recent',
-      ],
-    },
-    {
-      key: 'journal',
-      main: '{scheme}://{host}/action/showFeed?type=etoc&feed=rss&jc={code}',
-      format: 'rdf',
-      aliases: [
-        '{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}',
-        'https://www.tandfonline.com/feed/rss/{code}',
-      ],
-    },
-    {
-      key: 'most-cited',
-      main: 'https://onlinelibrary.wiley.com/feed/{code}/most-cited',
-      format: 'rss',
-      aliases: [
-        'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode={code}',
-      ],
-    },
-    {
-      key: 'ahead-of-print',
-      main: '{scheme}://{host}/action/showFeed?type=axatoc&feed=rss&jc={code}',
-      format: 'rdf',
-      aliases: ['{scheme}://{host}/action/showFeed/feed?type=axatoc&jc={code}'],
-    },
-    // Removal candidate: a feed of the reader's own search.
-    // A saved search or a topic feed names its query in values no page URL gives.
-    {
-      key: 'search',
-      main: '{scheme}://{host}/action/showFeed?type=search&feed=rss&query={query}',
-      format: 'rdf',
-      aliases: ['{scheme}://{host}/action/showFeed/feed?type=search&query={query}'],
-    },
-    {
-      key: 'topic',
-      main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
-    },
-  ],
-  // A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
-  { hosts, checks: { code: wordRegex } },
-)
+const feeds = [
+  {
+    key: 'journal',
+    main: 'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
+    format: 'rss',
+    aliases: [
+      'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
+      'https://onlinelibrary.wiley.com/feed/{code}/most-recent',
+    ],
+  },
+  {
+    key: 'journal',
+    main: '{scheme}://{host}/action/showFeed?type=etoc&feed=rss&jc={code}',
+    format: 'rdf',
+    aliases: [
+      '{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}',
+      'https://www.tandfonline.com/feed/rss/{code}',
+    ],
+  },
+  {
+    key: 'most-cited',
+    main: 'https://onlinelibrary.wiley.com/feed/{code}/most-cited',
+    format: 'rss',
+    aliases: [
+      'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode={code}',
+    ],
+  },
+  {
+    key: 'ahead-of-print',
+    main: '{scheme}://{host}/action/showFeed?type=axatoc&feed=rss&jc={code}',
+    format: 'rdf',
+    aliases: ['{scheme}://{host}/action/showFeed/feed?type=axatoc&jc={code}'],
+  },
+  // Removal candidate: a feed of the reader's own search.
+  // A saved search or a topic feed names its query in values no page URL gives.
+  {
+    key: 'search',
+    main: '{scheme}://{host}/action/showFeed?type=search&feed=rss&query={query}',
+    format: 'rdf',
+    aliases: ['{scheme}://{host}/action/showFeed/feed?type=search&query={query}'],
+  },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
+  },
+] as const
+
+const pages = [] as const
 
 export const atypon = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('atypon', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // A blog on any host is known only by its theme or plugin assets, which a feed URL does not carry,
 // so the feeds are built under the site root and never claimed. A page path keeps its trailing
 // slash, as `/archives/13/`, or its lack of one, as `/archives/13.html`, so each has its own row.
-const feeds = defineFeedUrls('typecho', [
+const feeds = [
   // The `/index.php` spelling answers whether or not the site rewrites URLs, the short one only
   // when it does, so a site without rewriting gets its feeds through the script.
   {
@@ -79,8 +80,11 @@ const feeds = defineFeedUrls('typecho', [
     format: 'atom',
     aliases: ['{root}/index.php/feed/atom/{path*}'],
   },
-])
+] as const
+
+const pages = [] as const
 
 export const typecho = {
-  feeds,
+  feeds: defineFeedUrls('typecho', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

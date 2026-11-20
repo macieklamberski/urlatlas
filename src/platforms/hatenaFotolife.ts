@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['f.hatena.ne.jp'] }
 
@@ -22,34 +23,32 @@ const isFolder = (value: string): boolean => {
   return !isAnyOf(value, 'rss') && !photoIdRegex.test(value)
 }
 
-const feeds = defineFeedUrls(
-  'hatena-fotolife',
-  [
-    { key: 'photos', main: 'https://f.hatena.ne.jp/{username}/rss' },
-    { key: 'model', main: 'https://f.hatena.ne.jp/{username}/rss?model={model}' },
-    { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },
-    { key: 'tag', main: 'https://f.hatena.ne.jp/{username}/t/{tag}?mode=rss' },
-    { key: 'stars', main: 'https://f.hatena.ne.jp/{username}/favorite?mode=rss' },
-    {
-      key: 'star-friends',
-      main: 'https://f.hatena.ne.jp/{username}/starfriends?mode=rss',
-    },
-    // Site-wide listings: the newest photos, and photos by camera model, focal length or color.
-    { key: 'recent', main: 'https://f.hatena.ne.jp/userlist?mode=rss' },
-    { key: 'site-model', main: 'https://f.hatena.ne.jp/model/{model}?mode=rss' },
-    {
-      key: 'focal-length',
-      main: 'https://f.hatena.ne.jp/focallength/{focalLength}?mode=rss',
-    },
-    { key: 'color', main: 'https://f.hatena.ne.jp/fotocolor/{color}?mode=rss' },
-  ],
+const checks = { username: isUsername, folder: isFolder }
+
+const feeds = [
+  { key: 'photos', main: 'https://f.hatena.ne.jp/{username}/rss' },
+  { key: 'model', main: 'https://f.hatena.ne.jp/{username}/rss?model={model}' },
+  { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },
+  { key: 'tag', main: 'https://f.hatena.ne.jp/{username}/t/{tag}?mode=rss' },
+  { key: 'stars', main: 'https://f.hatena.ne.jp/{username}/favorite?mode=rss' },
   {
-    hosts: { exact: hosts.exact },
-    checks: { username: isUsername, folder: isFolder },
+    key: 'star-friends',
+    main: 'https://f.hatena.ne.jp/{username}/starfriends?mode=rss',
   },
-)
+  // Site-wide listings: the newest photos, and photos by camera model, focal length or color.
+  { key: 'recent', main: 'https://f.hatena.ne.jp/userlist?mode=rss' },
+  { key: 'site-model', main: 'https://f.hatena.ne.jp/model/{model}?mode=rss' },
+  {
+    key: 'focal-length',
+    main: 'https://f.hatena.ne.jp/focallength/{focalLength}?mode=rss',
+  },
+  { key: 'color', main: 'https://f.hatena.ne.jp/fotocolor/{color}?mode=rss' },
+] as const
+
+const pages = [] as const
 
 export const hatenaFotolife = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('hatena-fotolife', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

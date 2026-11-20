@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
@@ -7,38 +8,37 @@ const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
 // A slug on public-api.sr.se is letters, digits and hyphens: a file such as robots.txt answers 404.
 const slugRegex = /^[a-z0-9-]+$/i
 
+// An id on api.sr.se is digits, and a word in its place answers 400.
+const checks = {
+  programId: digitsRegex,
+  podId: digitsRegex,
+  groupId: digitsRegex,
+  areaId: digitsRegex,
+  slug: slugRegex,
+}
+
 // A podcast feed on /api/rss/pod/{id}, with or without /itunes, mostly answers a 301 to the program
 // feed on public-api.sr.se, and a few serve a podcast of their own. resolve builds neither.
-const feeds = defineFeedUrls(
-  'sveriges-radio',
-  [
-    { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
-    // Removal candidate: a feed of one setting the reader picks.
-    // A format id filters the program's articles to one format, and no page links it.
-    {
-      key: 'program-format',
-      main: 'https://api.sr.se/api/rss/program/{programId}?format={format}',
-    },
-    { key: 'program', main: 'https://public-api.sr.se/rss/{slug}' },
-    { key: 'program', main: 'https://api.sr.se/api/rss/pod/{podId}' },
-    { key: 'program', main: 'https://api.sr.se/api/rss/pod/itunes/{podId}' },
-    // A group of programs, and a region's traffic reports, which no page the handler reads names.
-    { key: 'group', main: 'https://api.sr.se/api/rss/group/{groupId}' },
-    { key: 'traffic', main: 'https://api.sr.se/api/rss/traffic/{areaId}' },
-  ],
-  // An id on api.sr.se is digits, and a word in its place answers 400.
+const feeds = [
+  { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
+  // Removal candidate: a feed of one setting the reader picks.
+  // A format id filters the program's articles to one format, and no page links it.
   {
-    checks: {
-      programId: digitsRegex,
-      podId: digitsRegex,
-      groupId: digitsRegex,
-      areaId: digitsRegex,
-      slug: slugRegex,
-    },
+    key: 'program-format',
+    main: 'https://api.sr.se/api/rss/program/{programId}?format={format}',
   },
-)
+  { key: 'program', main: 'https://public-api.sr.se/rss/{slug}' },
+  { key: 'program', main: 'https://api.sr.se/api/rss/pod/{podId}' },
+  { key: 'program', main: 'https://api.sr.se/api/rss/pod/itunes/{podId}' },
+  // A group of programs, and a region's traffic reports, which no page the handler reads names.
+  { key: 'group', main: 'https://api.sr.se/api/rss/group/{groupId}' },
+  { key: 'traffic', main: 'https://api.sr.se/api/rss/traffic/{areaId}' },
+] as const
+
+const pages = [] as const
 
 export const sverigesRadio = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('sveriges-radio', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

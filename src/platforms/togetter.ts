@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['togetter.com', 'www.togetter.com'] }
 
-const feeds = defineFeedUrls('togetter', [
+const feeds = [
   { key: 'news', main: 'https://togetter.com/rss/news' },
   { key: 'hot', main: 'https://togetter.com/rss/hot' },
   { key: 'recent', main: 'https://togetter.com/rss/recent' },
@@ -13,9 +14,12 @@ const feeds = defineFeedUrls('togetter', [
     main: 'https://posfie.com/@{username}/rss',
     aliases: ['https://togetter.com/rss/id/{username}'],
   },
-])
+] as const
+
+const pages = [] as const
 
 export const togetter = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('togetter', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

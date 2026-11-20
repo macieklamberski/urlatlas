@@ -1,20 +1,22 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['write.as', 'www.write.as'] }
 
-const feeds = defineFeedUrls(
-  'writeas',
-  [
-    { key: 'tag', main: 'https://write.as/{username}/tag:{tag}/feed/' },
-    { key: 'blog', main: 'https://write.as/{username}/feed/' },
-  ],
-  // A blog name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-  { checks: { username: dotlessRegex } },
-)
+// A blog name carries no dot, so a dotted segment such as robots.txt is a file of the site.
+const checks = { username: dotlessRegex }
+
+const feeds = [
+  { key: 'tag', main: 'https://write.as/{username}/tag:{tag}/feed/' },
+  { key: 'blog', main: 'https://write.as/{username}/feed/' },
+] as const
+
+const pages = [] as const
 
 export const writeas = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('writeas', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

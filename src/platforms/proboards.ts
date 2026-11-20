@@ -1,16 +1,16 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['proboards.com', 'freeforums.net', 'boards.net'] }
 
 // A forum on its own domain is known only by its markers, so its feed is built but not claimed.
-const feeds = defineFeedUrls(
-  'proboards',
-  [{ key: 'posts', main: '{scheme}://{host}/rss/public' }],
-  { hosts: { tenants: hosts.tenants } },
-)
+const feeds = [{ key: 'posts', main: '{scheme}://{host}/rss/public' }] as const
+
+const pages = [] as const
 
 export const proboards = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('proboards', feeds, { hosts }),
+  pages: defineUrls(pages, { hosts }),
 } satisfies Platform

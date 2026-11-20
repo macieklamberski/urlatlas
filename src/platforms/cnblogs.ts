@@ -1,26 +1,28 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['cnblogs.com', 'www.cnblogs.com'] }
 
-const feeds = defineFeedUrls(
-  'cnblogs',
-  [
-    {
-      key: 'posts',
-      main: 'https://www.cnblogs.com/{username}/rss',
-      aliases: [
-        // The posts feed answers 302 to this spelling, under the blog's numeric id.
-        'https://feed.cnblogs.com/blog/u/{blogId}/rss',
-      ],
-    },
-  ],
-  // A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
-  { checks: { username: dotlessRegex } },
-)
+// A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
+const checks = { username: dotlessRegex }
+
+const feeds = [
+  {
+    key: 'posts',
+    main: 'https://www.cnblogs.com/{username}/rss',
+    aliases: [
+      // The posts feed answers 302 to this spelling, under the blog's numeric id.
+      'https://feed.cnblogs.com/blog/u/{blogId}/rss',
+    ],
+  },
+] as const
+
+const pages = [] as const
 
 export const cnblogs = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('cnblogs', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform
