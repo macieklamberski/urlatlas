@@ -31,8 +31,7 @@
     "arena:profile": "https://www.are.na/cab/feed/rss"
   },
   "art19": {
-    // An invented token: the feed is private to its listener, so this sample answers 404.
-    "art19:private": "https://rss.art19.com/alternate_feeds/user/american-scandal/0123456789abcdef",
+    "art19:private": { "skip": "The feed is private to its listener" },
     "art19:show": "https://rss.art19.com/american-scandal"
   },
   "artstation": {
@@ -272,8 +271,7 @@
     "captivate:latest": "https://feeds.captivate.fm/theknurdproject/latest/",
     "captivate:network": "https://feeds.captivate.fm/n/iacast-network/",
     "captivate:podcast": "https://feeds.captivate.fm/school-of-podcasting/",
-    // An invented token: the feed is private to its listener, so this sample answers 401.
-    "captivate:private": "https://private.captivate.fm/school-of-podcasting/0123456789abcdef"
+    "captivate:private": { "skip": "The feed is private to its listener" }
   },
   "castopod": {
     "castopod:podcast": "https://castopod.it/@PlinPlon/feed.xml"
@@ -667,8 +665,7 @@
     "ghost:author": "https://demo.ghost.io/author/ghost/rss/",
     "ghost:blog": "https://demo.ghost.io/rss/",
     "ghost:collection": "https://unprecedented.ghost.io/archive/rss/",
-    // An invented token: the site is private to its members, so this sample answers 404.
-    "ghost:private": "https://demo.ghost.io/0123456789abcdef0123456789abcd/rss/",
+    "ghost:private": { "skip": "The site is private to its members" },
     "ghost:tag": "https://demo.ghost.io/tag/getting-started/rss/"
   },
   "gitea": {
@@ -708,8 +705,7 @@
       "https://github.com/orgs/community/discussions.atom"
     ],
     "github:file-history": "https://github.com/macieklamberski/feedscout/commits/main/package.json.atom",
-    // An invented token: the feed is private to its owner, so this sample answers 401.
-    "github:private-activity": "https://github.com/macieklamberski.private.atom?token=0123456789abcdef0123456789abcdef",
+    "github:private-activity": { "skip": "The feed is private to its owner" },
     "github:releases": "https://github.com/macieklamberski/feedscout/releases.atom",
     "github:tags": "https://github.com/macieklamberski/feedscout/tags.atom",
     "github:wiki": "https://github.com/microsoft/vscode/wiki.atom"
@@ -727,10 +723,9 @@
       "https://gitlab.com/gitlab-org/gitlab.atom"
     ],
     "gitlab:branch-commits": "https://gitlab.com/gitlab-org/gitlab/-/commits/master?format=atom",
-    // Invented tokens: the feeds are private to their owner, so these samples answer 401.
-    "gitlab:dashboard": "https://gitlab.com/dashboard/projects.atom?feed_token=0123456789abcdefghij",
-    "gitlab:dashboard-issues": "https://gitlab.com/dashboard/issues.atom?feed_token=0123456789abcdefghij",
-    "gitlab:dashboard-merge-requests": "https://gitlab.com/dashboard/merge_requests.atom?feed_token=0123456789abcdefghij",
+    "gitlab:dashboard": { "skip": "The feeds are private to their owner" },
+    "gitlab:dashboard-issues": { "skip": "The feeds are private to their owner" },
+    "gitlab:dashboard-merge-requests": { "skip": "The feeds are private to their owner" },
     "gitlab:issues": "https://gitlab.com/gitlab-org/gitlab/-/issues.atom",
     "gitlab:merge-requests": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests.atom",
     "gitlab:releases": "https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/releases.atom",
@@ -743,11 +738,15 @@
     ]
   },
   "goodreads": {
-    // Invented keys: the feeds are private to their owner, and Goodreads removed RSS in October
-    // 2026, so these samples answer 404.
-    "goodreads:private-reviews": "https://www.goodreads.com/review/list_rss/1?key=0123456789abcdef",
-    "goodreads:private-shelf": "https://www.goodreads.com/review/list_rss/1?key=0123456789abcdef&shelf=read",
-    "goodreads:private-updates": "https://www.goodreads.com/user/updates_rss/1?key=0123456789abcdef",
+    "goodreads:private-reviews": {
+      "skip": "The feeds are private to their owner, and Goodreads removed RSS in October 2026"
+    },
+    "goodreads:private-shelf": {
+      "skip": "The feeds are private to their owner, and Goodreads removed RSS in October 2026"
+    },
+    "goodreads:private-updates": {
+      "skip": "The feeds are private to their owner, and Goodreads removed RSS in October 2026"
+    },
     "goodreads:reviews": {
       "skip": "Goodreads removed RSS in October 2026, so every feed answers 404"
     },
@@ -783,8 +782,7 @@
     "habr:hub-posts": "https://habr.com/en/rss/hubs/javascript/posts",
     "habr:news": "https://habr.com/ru/rss/news/",
     "habr:search": "https://habr.com/ru/rss/search/?order=date&q=%5BJabber%5D&target_type=posts",
-    // An invented token: the feed is private to its owner, so this sample answers 404.
-    "habr:subscriptions": "https://habr.com/ru/rss/feed/0123456789abcdef0123456789abcdef/",
+    "habr:subscriptions": { "skip": "The feed is private to its owner" },
     "habr:tag": "https://habr.com/ru/rss/tag/haskell/",
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
   },
@@ -1131,7 +1129,7 @@
     "lobsters:comments": "https://lobste.rs/comments.rss",
     "lobsters:domain": "https://lobste.rs/domains/github.com.rss",
     "lobsters:newest": "https://lobste.rs/newest.rss",
-    "lobsters:private": "https://lobste.rs/rss?token=0123456789abcdef",
+    "lobsters:private": { "skip": "The feed is private to its owner" },
     "lobsters:stories": "https://lobste.rs/rss",
     "lobsters:tag": "https://lobste.rs/t/programming.rss",
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
@@ -1508,14 +1506,13 @@
   },
   "pinboard": {
     "pinboard:bookmarks": "https://feeds.pinboard.in/rss/u:pinboard/",
-    "pinboard:network": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/network/",
+    "pinboard:network": { "skip": "The feed is private to its owner" },
     "pinboard:popular": "https://feeds.pinboard.in/rss/popular/",
-    // Invented tokens: the feeds are private to their owner, so these samples answer 401.
-    "pinboard:private-bookmarks": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/",
-    "pinboard:private-tag": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/t:llm/",
+    "pinboard:private-bookmarks": { "skip": "The feeds are private to their owner" },
+    "pinboard:private-tag": { "skip": "The feeds are private to their owner" },
     "pinboard:recent": "https://feeds.pinboard.in/rss/recent/",
     "pinboard:source": "https://feeds.pinboard.in/rss/u:friedelitis/from:twitter",
-    "pinboard:starred": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/starred/",
+    "pinboard:starred": { "skip": "The feed is private to its owner" },
     "pinboard:tag": {
       "skip": "Every site-wide tag feed, as https://feeds.pinboard.in/rss/t:llm/, answered 500 on 2026-09-26 and 2026-11-14 while Pinboard's search backend was down"
     },
@@ -1766,8 +1763,7 @@
     "rss-com:podcast": "https://media.rss.com/podcasting101/feed.xml"
   },
   "rubygems": {
-    // An invented key: the feed is private to its owner, so this sample redirects to the sign-in page.
-    "rubygems:dashboard": "https://rubygems.org/dashboard.atom?api_key=0123456789abcdef0123456789abcdef",
+    "rubygems:dashboard": { "skip": "The feed is private to its owner" },
     "rubygems:latest-gems": "https://rubygems.org/gems.atom",
     "rubygems:versions": "https://rubygems.org/gems/rails/versions.atom"
   },
@@ -1999,10 +1995,8 @@
     "substack:newsletter-section": "https://biggersisterchannel.substack.com/feed?sectionId=194387",
     "substack:podcast": "https://api.substack.com/feed/podcast/1055993.rss",
     "substack:podcast-section": "https://api.substack.com/feed/podcast/1047751/s/25347.rss",
-    // Invented tokens: the feeds are private to their listener or to Spotify, so these samples
-    // answer 400.
-    "substack:private-podcast": "https://api.substack.com/feed/podcast/1055993/private/0123456789abcdef.rss",
-    "substack:spotify-podcast": "https://api.substack.com/feed/podcast/spotify/0123456789abcdef/1055993.rss"
+    "substack:private-podcast": { "skip": "The feeds are private to their listener or to Spotify" },
+    "substack:spotify-podcast": { "skip": "The feeds are private to their listener or to Spotify" }
   },
   "svbtle": {
     "svbtle:posts": "https://dcurt.is/feed"
