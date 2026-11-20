@@ -1,7 +1,39 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
+
+// The first path segments that are routes of the site, which name no namespace when more
+// segments follow: /groups/{group}, /users/{user} and /dashboard/{list}.
+const reservedRoots = ['groups', 'users', 'dashboard']
+// Legacy project URLs put the feature straight after the project path, with no `-` separator. A
+// project can itself be named `tree`, so only a segment past the second is one.
+const legacyFeaturePaths = ['tree', 'commits']
+
+// A project is a namespace and a project at least, so its `/-/` separator comes after two
+// segments or more.
+const isProjectPath = (value: string): boolean => {
+  const [namespace, project] = value.split('/')
+
+  if (!project || namespace === '-' || project === '-') {
+    return false
+  }
+
+  return !isAnyOf(namespace, reservedRoots)
+}
+
+// The segments before the last are the groups a namespace or project sits in: none is a `-`
+// separator or a legacy feature path, and the first is no route of the site.
+const isActivityPath = (value: string): boolean => {
+  const parents = value.split('/').slice(0, -1)
+
+  if (isAnyOf(parents[0], reservedRoots) || parents.includes('-')) {
+    return false
+  }
+
+  return !parents.slice(2).some((segment) => isAnyOf(segment, legacyFeaturePaths))
+}
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
 // instance is known by its page markup, which a feed URL does not carry. A project path has any
@@ -22,7 +54,7 @@ const feeds = defineFeedUrls(
     // The commits of one file or folder under a branch, another feed under the same key.
     {
       key: 'branch-commits',
-      main: '{root}/{project*}/-/commits/{branch}/{path*}?format=atom',
+      main: '{root}/{project*}/-/commits/{branch}/{file*}?format=atom',
     },
     { key: 'releases', main: '{root}/{project*}/-/releases.atom' },
     { key: 'tags', main: '{root}/{project*}/-/tags?format=atom' },
@@ -36,7 +68,10 @@ const feeds = defineFeedUrls(
     // A namespace or a project of any depth, after the rows its paths overlap.
     { key: 'activity', main: '{root}/{path*}.atom' },
   ],
-  { hosts: { exact: hosts.exact } },
+  {
+    hosts: { exact: hosts.exact },
+    checks: { project: isProjectPath, path: isActivityPath },
+  },
 )
 
 export const gitlab = {

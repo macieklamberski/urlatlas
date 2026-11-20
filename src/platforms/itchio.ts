@@ -15,11 +15,26 @@ const sections = [
   'misc',
 ]
 
+// The orders itch.io sorts a listing by, each the first filter of a sorted listing's path.
+const sorts = [
+  'newest',
+  'top-rated',
+  'top-sellers',
+  'on-sale',
+  'free',
+  'released',
+  'in-development',
+]
+
 const isSection = (value: string): boolean => {
   return isAnyOf(value, sections)
 }
 
-// A URL takes the key of the first row it matches, so the /games/{sort}.xml, /games/{filters*}.xml
+const isSort = (value: string): boolean => {
+  return isAnyOf(value, sorts)
+}
+
+// A URL takes the key of the first row it matches, so the /games/{filters*}.xml, /games/{sort}.xml
 // and /{section}.xml rows come after the rows whose feeds they also match. A sort keeps the key of
 // the listing it sorts, so a sorted tag or creator listing is that tag's or creator's feed, and a
 // listing with any other filters is a games listing.
@@ -31,11 +46,18 @@ const feeds = defineFeedUrls(
     { key: 'creator', main: 'https://itch.io/games/by-{creator}.xml' },
     { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}.xml' },
     { key: 'tag', main: 'https://itch.io/games/tag-{tag}.xml' },
+    // A creator or tag listing under a first filter that is no sort is a games listing, as
+    // /games/genre-puzzle/by-alice. These rows read the URLs the sort check refuses on the rows
+    // above.
+    { key: 'games', main: 'https://itch.io/games/{filter}/by-{creator}.xml' },
+    { key: 'games', main: 'https://itch.io/games/{filter}/tag-{tag}.xml' },
     { key: 'platform', main: 'https://itch.io/games/platform-{platform}.xml' },
     { key: 'genre', main: 'https://itch.io/games/genre-{genre}.xml' },
     { key: 'made-with', main: 'https://itch.io/games/made-with-{engine}.xml' },
-    { key: 'games', main: 'https://itch.io/games/{sort}.xml' },
+    // The filters row reads a sorted listing too, and the sort row under it only builds one. Above
+    // it, the sort check would refuse a single filter that is no sort, as /games/last-7-days.xml.
     { key: 'games', main: 'https://itch.io/games/{filters*}.xml' },
+    { key: 'games', main: 'https://itch.io/games/{sort}.xml' },
     { key: 'games', main: 'https://itch.io/games.xml' },
     { key: 'devlogs', main: 'https://itch.io/devlogs.xml' },
     { key: 'featured', main: 'https://itch.io/feed/featured.xml' },
@@ -45,7 +67,7 @@ const feeds = defineFeedUrls(
   ],
   {
     hosts: { tenants: hosts.tenants },
-    checks: { section: isSection },
+    checks: { section: isSection, sort: isSort },
   },
 )
 

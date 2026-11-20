@@ -3,15 +3,16 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Standalone domains from SE API: https://api.stackexchange.com/2.3/sites
-const domains = [
+const siteDomains = [
   'stackoverflow.com',
   'serverfault.com',
   'superuser.com',
   'askubuntu.com',
   'stackapps.com',
   'mathoverflow.net',
-  'stackexchange.com',
 ]
+
+const domains = [...siteDomains, 'stackexchange.com']
 
 // A site's meta, such as music.meta.stackexchange.com or ru.meta.stackoverflow.com, serves the
 // same feeds one label deeper.
@@ -21,7 +22,9 @@ const hosts = { exact: domains, tenants: feedDomains }
 
 // The `tagnames` query serves the same items as the tag path, and the weekly and monthly hot lists
 // are the site feed sorted. The rows past the user feed are claimed only: chat starred messages,
-// Area 51 proposals and a network tag set.
+// Area 51 proposals and a network tag set. The network host, stackexchange.com, serves only the
+// network-wide feed and tag sets, and a user id there is a network profile id. So it is no
+// `{host}` of the table, and the last rows write it out.
 const feeds = defineFeedUrls(
   'stackexchange',
   [
@@ -40,9 +43,16 @@ const feeds = defineFeedUrls(
     { key: 'newest', main: '{scheme}://{host}/feeds' },
     { key: 'newest', main: '{scheme}://{host}/feeds/week' },
     { key: 'newest', main: '{scheme}://{host}/feeds/month' },
+    { key: 'tagset', main: '{scheme}://stackexchange.com/feeds/tagsets/{tagsetId}/{name}' },
+    { key: 'newest', main: '{scheme}://stackexchange.com/feeds' },
+    { key: 'newest', main: '{scheme}://stackexchange.com/feeds/week' },
+    { key: 'newest', main: '{scheme}://stackexchange.com/feeds/month' },
   ],
   // A question id and a user id are digits.
-  { hosts, checks: { questionId: digitsRegex, userId: digitsRegex } },
+  {
+    hosts: { exact: siteDomains, tenants: feedDomains },
+    checks: { questionId: digitsRegex, userId: digitsRegex },
+  },
 )
 
 export const stackExchange = {

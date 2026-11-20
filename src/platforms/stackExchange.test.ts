@@ -81,6 +81,32 @@ describe('stackExchange', () => {
 
       expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the newest hint for the weekly feed of the network host', () => {
+      const value = 'https://stackexchange.com/feeds/week'
+      const expected: FeedHint = { key: 'stackexchange:newest' }
+
+      expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the tag set hint for the network host with www', () => {
+      const value = 'https://www.stackexchange.com/feeds/tagsets/12345/example'
+      const expected: FeedHint = { key: 'stackexchange:tagset' }
+
+      expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a user feed on the network host', () => {
+      const value = 'https://stackexchange.com/feeds/user/12345'
+
+      expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed on the network host with www', () => {
+      const value = 'https://www.stackexchange.com/feeds/tag/javascript'
+
+      expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -270,6 +296,14 @@ describe('stackExchange', () => {
 
       expect(pageFeeds?.getFeedUrl('newest')).toBe(expected)
     })
+
+    it('should build the newest questions feed on the network host', () => {
+      const value = 'https://www.stackexchange.com/'
+      const expected = 'https://www.stackexchange.com/feeds'
+      const pageFeeds = stackExchange.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('newest')).toBe(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -300,6 +334,18 @@ describe('stackExchange', () => {
 
     it('should return undefined for another host', () => {
       const value = 'https://example.com/feeds/tag?tagnames=javascript'
+
+      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+    })
+
+    it('should return undefined for the network feed, which is its own main URL', () => {
+      const value = 'https://stackexchange.com/feeds'
+
+      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed by the tagnames query on the network host', () => {
+      const value = 'https://stackexchange.com/feeds/tag?tagnames=javascript'
 
       expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
     })

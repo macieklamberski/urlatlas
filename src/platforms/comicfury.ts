@@ -9,6 +9,11 @@ const hosts = {
 // A comic name is letters, digits and hyphens.
 const comicRegex = /^[A-Za-z0-9-]+$/
 
+// A comic's host names the comic in its first label.
+const isComicHost = (host: string): boolean => {
+  return comicRegex.test(host.split('.')[0])
+}
+
 const feeds = defineFeedUrls(
   'comicfury',
   [
@@ -17,7 +22,7 @@ const feeds = defineFeedUrls(
   ],
   {
     hosts: { tenants: hosts.tenants },
-    checks: { comic: comicRegex },
+    checks: { comic: comicRegex, host: isComicHost },
   },
 )
 

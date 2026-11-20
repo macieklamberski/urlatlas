@@ -1,8 +1,16 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['libsyn.com'] }
+// The feeds and sites hosts name a show by its id in the path and are no show's own host:
+// feeds.libsyn.com/rss answers 404.
+const showIdHosts = ['feeds.libsyn.com', 'sites.libsyn.com']
+
+const isShowHost = (host: string): boolean => {
+  return !isAnyOf(host, showIdHosts)
+}
 
 const feeds = defineFeedUrls(
   'libsyn',
@@ -28,7 +36,7 @@ const feeds = defineFeedUrls(
   // A show id is digits.
   {
     hosts: { tenants: hosts.tenants },
-    checks: { showId: digitsRegex },
+    checks: { showId: digitsRegex, host: isShowHost },
   },
 )
 
