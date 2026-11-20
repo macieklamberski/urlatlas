@@ -144,6 +144,34 @@ describe('itchio', () => {
 
       expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
     })
+
+    it('should return the tag hint for a sort in another case', () => {
+      const value = 'https://itch.io/games/Top-Rated/tag-horror.xml'
+      const expected: FeedHint = { key: 'itchio:tag' }
+
+      expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the games hint for a tag listing under a first filter that is no sort', () => {
+      const value = 'https://itch.io/games/genre-puzzle/tag-pixel-art.xml'
+      const expected: FeedHint = { key: 'itchio:games' }
+
+      expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the games hint for a creator listing under a first filter that is no sort', () => {
+      const value = 'https://itch.io/games/tag-horror/by-alice.xml'
+      const expected: FeedHint = { key: 'itchio:games' }
+
+      expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the games hint for a single filter that is no sort', () => {
+      const value = 'https://itch.io/games/last-7-days.xml'
+      const expected: FeedHint = { key: 'itchio:games' }
+
+      expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -292,6 +320,16 @@ describe('itchio', () => {
 
       expect(itchio.feeds.getFeedUrl('section', value)).toBeUndefined()
     })
+
+    it('should build the unsorted feed of a tag for a sort that is no sort', () => {
+      const value = {
+        tag: 'horror',
+        sort: 'genre-puzzle',
+      }
+      const expected = 'https://itch.io/games/tag-horror.xml'
+
+      expect(itchio.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -332,6 +370,13 @@ describe('itchio', () => {
     it('should write a section feed on the www host as its main URL', () => {
       const value = 'http://www.itch.io/tools.xml'
       const expected = 'https://itch.io/tools.xml'
+
+      expect(getMainFeedUrl(value, [itchio])).toBe(expected)
+    })
+
+    it('should write a tag listing under a first filter that is no sort as its main URL', () => {
+      const value = 'http://www.itch.io/games/genre-puzzle/tag-anime.xml'
+      const expected = 'https://itch.io/games/genre-puzzle/tag-anime.xml'
 
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })

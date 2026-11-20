@@ -111,6 +111,55 @@ describe('gitlab', () => {
 
       expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an activity feed path under /groups', () => {
+      const value = 'https://gitlab.com/groups/alicegroup.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an activity feed path under /users', () => {
+      const value = 'https://gitlab.com/users/alice.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a dashboard feed no row lists', () => {
+      const value = 'https://gitlab.com/dashboard/todos.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a route after the separator that no row lists', () => {
+      const value = 'https://gitlab.com/alice/project/-/pipelines.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a legacy commits path without the separator', () => {
+      const value = 'https://gitlab.com/alice/project/commits/master.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a project feed under a project of one segment', () => {
+      const value = 'https://gitlab.com/alice/-/releases.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a project feed under /groups', () => {
+      const value = 'https://gitlab.com/groups/alicegroup/-/issues.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the branch commits hint for a file under a folder named as a route', () => {
+      const value = 'https://gitlab.com/alice/project/-/commits/master/groups/index.md?format=atom'
+      const expected: FeedHint = { key: 'gitlab:branch-commits' }
+
+      expect(gitlab.feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -240,6 +289,22 @@ describe('gitlab', () => {
 
       expect(gitlab.feeds.getFeedUrl('releases', value)).toBeUndefined()
     })
+
+    it('should return undefined for the activity feed of a path under /groups', () => {
+      const value = 'https://gitlab.com/groups/alicegroup'
+      const params = { path: 'groups/alicegroup' }
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('activity', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the releases feed of a project of one segment', () => {
+      const value = 'https://gitlab.com/alice'
+      const params = { project: 'alice' }
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('releases', params)).toBeUndefined()
+    })
   })
 
   describe('getFeedSpellings', () => {
@@ -304,6 +369,12 @@ describe('gitlab', () => {
 
     it('should return undefined for a branch commits feed on a self-hosted instance', () => {
       const value = 'https://gitlab.example.com/team/project/-/commits/master.atom'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+
+    it('should return undefined for a branch commits feed under a project of one segment', () => {
+      const value = 'https://gitlab.com/alice/-/commits/master.atom'
 
       expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
     })
