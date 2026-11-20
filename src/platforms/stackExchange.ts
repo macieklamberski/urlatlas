@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 // Standalone domains from SE API: https://api.stackexchange.com/2.3/sites
 const domains = [
@@ -40,7 +41,8 @@ const feeds = defineFeedUrls(
     { key: 'newest', main: '{scheme}://{host}/feeds/week' },
     { key: 'newest', main: '{scheme}://{host}/feeds/month' },
   ],
-  { hosts },
+  // A question id and a user id are digits.
+  { hosts, checks: { questionId: digitsRegex, userId: digitsRegex } },
 )
 
 export const stackExchange = {

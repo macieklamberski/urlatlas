@@ -69,6 +69,18 @@ describe('stackExchange', () => {
 
       expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a question feed of an id that is not digits', () => {
+      const value = 'https://stackoverflow.com/feeds/question/ask'
+
+      expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed of an id that is not digits', () => {
+      const value = 'https://stackoverflow.com/feeds/user/alice'
+
+      expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -196,6 +208,26 @@ describe('stackExchange', () => {
       const value = {}
 
       expect(stackExchange.feeds.getFeedUrl('newest', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the question feed of an id that is not digits', () => {
+      const value = {
+        scheme: 'https',
+        host: 'stackoverflow.com',
+        questionId: 'ask',
+      }
+
+      expect(stackExchange.feeds.getFeedUrl('question', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the user feed of an id that is not digits', () => {
+      const value = {
+        scheme: 'https',
+        host: 'stackoverflow.com',
+        userId: 'alice',
+      }
+
+      expect(stackExchange.feeds.getFeedUrl('user', value)).toBeUndefined()
     })
   })
 
