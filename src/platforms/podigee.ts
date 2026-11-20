@@ -1,0 +1,28 @@
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+
+const hosts = { tenants: ['podigee.io'] }
+
+// The aac, opus and vorbis feeds list the mp3 feed's episodes with other enclosures, so each
+// encoding is a feed of its own. A show's further feeds live under /feeds/{feed} and can list
+// fewer episodes than the main one. No page links either, and a show without an encoding
+// answers 302 to /feed/mp3, so they are claimed and never built.
+const feeds = defineFeedUrls(
+  'podigee',
+  [
+    { key: 'podcast', main: '{scheme}://{host}/feed/mp3' },
+    { key: 'podcast-encoding', main: '{scheme}://{host}/feed/aac' },
+    { key: 'podcast-encoding', main: '{scheme}://{host}/feed/opus' },
+    { key: 'podcast-encoding', main: '{scheme}://{host}/feed/vorbis' },
+    { key: 'feed', main: '{scheme}://{host}/feeds/{feed}/mp3' },
+    { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/aac' },
+    { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/opus' },
+    { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/vorbis' },
+  ],
+  { hosts: { tenants: hosts.tenants } },
+)
+
+export const podigee = {
+  hosts,
+  feeds,
+} satisfies Platform
