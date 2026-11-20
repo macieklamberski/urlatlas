@@ -62,7 +62,6 @@ import { edlio } from './platforms/edlio.js'
 import { eklablog } from './platforms/eklablog.js'
 import { estranky } from './platforms/estranky.js'
 import { exblog } from './platforms/exblog.js'
-import { exportersIndia } from './platforms/exportersIndia.js'
 import { fc2 } from './platforms/fc2.js'
 import { feedburner } from './platforms/feedburner.js'
 import { fireside } from './platforms/fireside.js'
@@ -174,7 +173,6 @@ import { pika } from './platforms/pika.js'
 import { pinboard } from './platforms/pinboard.js'
 import { pinterest } from './platforms/pinterest.js'
 import { pixelfed } from './platforms/pixelfed.js'
-import { placementIndia } from './platforms/placementIndia.js'
 import { pleroma } from './platforms/pleroma.js'
 import { plone } from './platforms/plone.js'
 import { plurk } from './platforms/plurk.js'
@@ -200,7 +198,6 @@ import { purot } from './platforms/purot.js'
 import { pypi } from './platforms/pypi.js'
 import { qiita } from './platforms/qiita.js'
 import { rakutenBlog } from './platforms/rakutenBlog.js'
-import { realEstateIndia } from './platforms/realEstateIndia.js'
 import { redcircle } from './platforms/redcircle.js'
 import { reddit } from './platforms/reddit.js'
 import { redmine } from './platforms/redmine.js'
@@ -245,7 +242,6 @@ import { tildes } from './platforms/tildes.js'
 import { tischtennislive } from './platforms/tischtennislive.js'
 import { tistory } from './platforms/tistory.js'
 import { togetter } from './platforms/togetter.js'
-import { tourTravelWorld } from './platforms/tourTravelWorld.js'
 import { transistor } from './platforms/transistor.js'
 import { travellerspoint } from './platforms/travellerspoint.js'
 import { tumblr } from './platforms/tumblr.js'
@@ -343,7 +339,6 @@ export const defaultPlatforms: Array<Platform> = [
   eklablog,
   estranky,
   exblog,
-  exportersIndia,
   fc2,
   feedburner,
   fireside,
@@ -455,7 +450,6 @@ export const defaultPlatforms: Array<Platform> = [
   pinboard,
   pinterest,
   pixelfed,
-  placementIndia,
   pleroma,
   plone,
   plurk,
@@ -481,7 +475,6 @@ export const defaultPlatforms: Array<Platform> = [
   pypi,
   qiita,
   rakutenBlog,
-  realEstateIndia,
   redcircle,
   reddit,
   redmine,
@@ -526,7 +519,6 @@ export const defaultPlatforms: Array<Platform> = [
   tischtennislive,
   tistory,
   togetter,
-  tourTravelWorld,
   transistor,
   travellerspoint,
   tumblr,
