@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
   exact: [
@@ -39,25 +40,26 @@ const isPlaylistId = (value: string): boolean => {
   return !feedlessListRegex.test(value)
 }
 
+const checks = { channelId: channelIdRegex, playlistId: isPlaylistId }
+
 // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
 // Atom content as `?channel_id=`. YouTube's own autodiscovery always uses `channel_id`.
-const feeds = defineFeedUrls(
-  'youtube',
-  [
-    {
-      key: 'all',
-      main: `${feedUrl}?channel_id={channelId}`,
-      aliases: [`${feedUrl}?user={user}`],
-    },
-    { key: 'playlist', main: `${feedUrl}?playlist_id={playlistId}` },
-    ...Object.values(uploadsPlaylistKeys).map((key) => {
-      return { key, main: `${feedUrl}?playlist_id={playlistId}` }
-    }),
-  ],
-  { checks: { channelId: channelIdRegex, playlistId: isPlaylistId } },
-)
+const feeds = [
+  {
+    key: 'all',
+    main: `${feedUrl}?channel_id={channelId}`,
+    aliases: [`${feedUrl}?user={user}`],
+  },
+  { key: 'playlist', main: `${feedUrl}?playlist_id={playlistId}` },
+  ...Object.values(uploadsPlaylistKeys).map((key) => {
+    return { key, main: `${feedUrl}?playlist_id={playlistId}` }
+  }),
+] as const
+
+const pages = [] as const
 
 export const youtube = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('youtube', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

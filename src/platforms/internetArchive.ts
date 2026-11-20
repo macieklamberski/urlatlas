@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['archive.org', 'www.archive.org'] }
 
-const feeds = defineFeedUrls('internet-archive', [
+const feeds = [
   {
     key: 'collection',
     main: 'https://archive.org/services/collection-rss.php?collection={collection}',
@@ -35,9 +36,12 @@ const feeds = defineFeedUrls('internet-archive', [
   // An account page names the account, and the feed answers where the account's screen name is
   // its handle.
   { key: 'bookmarks', main: 'https://archive.org/bookmarks/{user}?output=rss' },
-])
+] as const
+
+const pages = [] as const
 
 export const internetArchive = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('internet-archive', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
 // The brands Forumotion lists on forumotion.com/languages, each under any of its domains. Other
@@ -62,39 +63,38 @@ const hosts = { tenants: ['forum.co.ee', ...brands.map(getBrandDomainRegex)] }
 
 // A forum on its own domain is known only by its marker, so its feeds are built here but not
 // claimed.
-const feeds = defineFeedUrls(
-  'forumotion',
-  [
-    // Forumotion serves each feed at `/rss` too, which only claims.
-    {
-      key: 'forum',
-      main: '{scheme}://{host}/feed/?f={forumId}',
-      format: 'rss',
-      aliases: ['{scheme}://{host}/rss?f={forumId}'],
-    },
-    {
-      key: 'forum',
-      main: '{scheme}://{host}/feed/?f={forumId}&type=atom',
-      format: 'atom',
-      aliases: ['{scheme}://{host}/rss?f={forumId}&type=atom'],
-    },
-    {
-      key: 'latest-topics',
-      main: '{scheme}://{host}/feed/',
-      format: 'rss',
-      aliases: ['{scheme}://{host}/rss'],
-    },
-    {
-      key: 'latest-topics',
-      main: '{scheme}://{host}/feed/?type=atom',
-      format: 'atom',
-      aliases: ['{scheme}://{host}/rss?type=atom'],
-    },
-  ],
-  { hosts },
-)
+const feeds = [
+  // Forumotion serves each feed at `/rss` too, which only claims.
+  {
+    key: 'forum',
+    main: '{scheme}://{host}/feed/?f={forumId}',
+    format: 'rss',
+    aliases: ['{scheme}://{host}/rss?f={forumId}'],
+  },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}/feed/?f={forumId}&type=atom',
+    format: 'atom',
+    aliases: ['{scheme}://{host}/rss?f={forumId}&type=atom'],
+  },
+  {
+    key: 'latest-topics',
+    main: '{scheme}://{host}/feed/',
+    format: 'rss',
+    aliases: ['{scheme}://{host}/rss'],
+  },
+  {
+    key: 'latest-topics',
+    main: '{scheme}://{host}/feed/?type=atom',
+    format: 'atom',
+    aliases: ['{scheme}://{host}/rss?type=atom'],
+  },
+] as const
+
+const pages = [] as const
 
 export const forumotion = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('forumotion', feeds, { hosts }),
+  pages: defineUrls(pages, { hosts }),
 } satisfies Platform

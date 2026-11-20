@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
 
@@ -8,38 +9,37 @@ const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gi
 // by its session cookie, which a feed URL does not carry. A slashed branch, such as v11.0/forgejo,
 // reads as the file history, so the one-segment rows come first, and a repo's activity comes
 // before its owner's, so a page with a repo builds the repo's.
-const feeds = defineFeedUrls(
-  'gitea',
-  [
-    { key: 'activity', main: '{root}/{owner}/{repo}.atom', format: 'atom' },
-    { key: 'activity', main: '{root}/{owner}/{repo}.rss', format: 'rss' },
-    { key: 'activity', main: '{root}/{owner}.atom', format: 'atom' },
-    { key: 'activity', main: '{root}/{owner}.rss', format: 'rss' },
-    { key: 'releases', main: '{root}/{owner}/{repo}/releases.atom', format: 'atom' },
-    { key: 'releases', main: '{root}/{owner}/{repo}/releases.rss', format: 'rss' },
-    { key: 'tags', main: '{root}/{owner}/{repo}/tags.atom', format: 'atom' },
-    { key: 'tags', main: '{root}/{owner}/{repo}/tags.rss', format: 'rss' },
-    {
-      key: 'branch-commits',
-      main: '{root}/{owner}/{repo}/atom/branch/{branch}',
-      format: 'atom',
-    },
-    {
-      key: 'branch-commits',
-      main: '{root}/{owner}/{repo}/rss/branch/{branch}',
-      format: 'rss',
-    },
-    {
-      key: 'file-history',
-      main: '{root}/{owner}/{repo}/atom/branch/{path*}',
-      format: 'atom',
-    },
-    { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch/{path*}', format: 'rss' },
-  ],
-  { hosts: { exact: hosts.exact } },
-)
+const feeds = [
+  { key: 'activity', main: '{root}/{owner}/{repo}.atom', format: 'atom' },
+  { key: 'activity', main: '{root}/{owner}/{repo}.rss', format: 'rss' },
+  { key: 'activity', main: '{root}/{owner}.atom', format: 'atom' },
+  { key: 'activity', main: '{root}/{owner}.rss', format: 'rss' },
+  { key: 'releases', main: '{root}/{owner}/{repo}/releases.atom', format: 'atom' },
+  { key: 'releases', main: '{root}/{owner}/{repo}/releases.rss', format: 'rss' },
+  { key: 'tags', main: '{root}/{owner}/{repo}/tags.atom', format: 'atom' },
+  { key: 'tags', main: '{root}/{owner}/{repo}/tags.rss', format: 'rss' },
+  {
+    key: 'branch-commits',
+    main: '{root}/{owner}/{repo}/atom/branch/{branch}',
+    format: 'atom',
+  },
+  {
+    key: 'branch-commits',
+    main: '{root}/{owner}/{repo}/rss/branch/{branch}',
+    format: 'rss',
+  },
+  {
+    key: 'file-history',
+    main: '{root}/{owner}/{repo}/atom/branch/{path*}',
+    format: 'atom',
+  },
+  { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch/{path*}', format: 'rss' },
+] as const
+
+const pages = [] as const
 
 export const gitea = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('gitea', feeds, { hosts }),
+  pages: defineUrls(pages, { hosts }),
 } satisfies Platform

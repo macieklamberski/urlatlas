@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['open.firstory.me', 'open.firstory.fm'], tenants: ['firstory.cc'] }
 
-const feeds = defineFeedUrls('firstory', [
+const feeds = [
   {
     key: 'podcast',
     main: 'https://feed.firstory.me/rss/user/{cuid}',
@@ -13,9 +14,12 @@ const feeds = defineFeedUrls('firstory', [
       'https://open.firstory.fm/rss/user/{cuid}',
     ],
   },
-])
+] as const
+
+const pages = [] as const
 
 export const firstory = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('firstory', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

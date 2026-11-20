@@ -1,36 +1,36 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['gcs-web.com'] }
 
 // A site on its own domain is known only by its markup, so its feeds are built but not claimed.
 // No page URL names a news category or an SEC filing group, so those feeds are claimed only. An
 // `items` count stays under the feed it sizes, with its rows last, so a filter decides the key.
-const feeds = defineFeedUrls(
-  'gcs-web',
-  [
-    { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml' },
-    {
-      key: 'news-releases-category',
-      main: '{scheme}://{host}/rss/news-releases.xml?category={category}',
-    },
-    { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml' },
-    {
-      key: 'sec-filings-group',
-      main: '{scheme}://{host}/rss/sec-filings.xml?sub_group={group}',
-    },
-    { key: 'events', main: '{scheme}://{host}/rss/events.xml' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml?items={items}' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
-  ],
-  { hosts },
-)
+const feeds = [
+  { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml' },
+  {
+    key: 'news-releases-category',
+    main: '{scheme}://{host}/rss/news-releases.xml?category={category}',
+  },
+  { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml' },
+  {
+    key: 'sec-filings-group',
+    main: '{scheme}://{host}/rss/sec-filings.xml?sub_group={group}',
+  },
+  { key: 'events', main: '{scheme}://{host}/rss/events.xml' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml?items={items}' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
+] as const
+
+const pages = [] as const
 
 export const gcsWeb = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('gcs-web', feeds, { hosts }),
+  pages: defineUrls(pages, { hosts }),
 } satisfies Platform

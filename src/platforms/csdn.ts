@@ -1,11 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['blog.csdn.net'] }
 
 // blog.csdn.net serves the feed of rss.csdn.net under the same path, and redirects `rss/list`
 // to it.
-const feeds = defineFeedUrls('csdn', [
+const feeds = [
   {
     key: 'blog',
     main: 'https://rss.csdn.net/{username}/rss/map',
@@ -14,9 +15,12 @@ const feeds = defineFeedUrls('csdn', [
       'https://blog.csdn.net/{username}/rss/list',
     ],
   },
-])
+] as const
+
+const pages = [] as const
 
 export const csdn = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('csdn', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

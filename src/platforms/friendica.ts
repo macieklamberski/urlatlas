@@ -1,14 +1,18 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // A server is self-hosted on any domain, so the table only builds its feeds.
-const feeds = defineFeedUrls('friendica', [
+const feeds = [
   { key: 'posts', main: '{root}/feed/{username}' },
   { key: 'comments', main: '{root}/feed/{username}/comments' },
   { key: 'replies', main: '{root}/feed/{username}/replies' },
   { key: 'activity', main: '{root}/feed/{username}/activity' },
-])
+] as const
+
+const pages = [] as const
 
 export const friendica = {
-  feeds,
+  feeds: defineFeedUrls('friendica', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

@@ -1,24 +1,26 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['letterboxd.com', 'www.letterboxd.com'] }
 
-const feeds = defineFeedUrls(
-  'letterboxd',
-  [
-    { key: 'journal', main: 'https://letterboxd.com/journal/rss/' },
-    {
-      key: 'diary',
-      main: 'https://letterboxd.com/{username}/rss/',
-      aliases: ['https://embed.letterboxd.com/{username}/rss/'],
-    },
-  ],
-  // A member name holds no dot, so a dotted segment such as robots.txt is a file of the site.
-  { checks: { username: dotlessRegex } },
-)
+// A member name holds no dot, so a dotted segment such as robots.txt is a file of the site.
+const checks = { username: dotlessRegex }
+
+const feeds = [
+  { key: 'journal', main: 'https://letterboxd.com/journal/rss/' },
+  {
+    key: 'diary',
+    main: 'https://letterboxd.com/{username}/rss/',
+    aliases: ['https://embed.letterboxd.com/{username}/rss/'],
+  },
+] as const
+
+const pages = [] as const
 
 export const letterboxd = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('letterboxd', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

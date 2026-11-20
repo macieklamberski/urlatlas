@@ -1,23 +1,28 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // A board runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. `discuz` serves Discuz! X, and `discuzLegacy` Discuz! 7 and older, which serve the
 // same feeds from `rss.php`.
-const feeds = defineFeedUrls('discuz', [
+const feeds = [
   { key: 'board', main: '{root}/forum.php?mod=rss&fid={boardId}&auth=0' },
   { key: 'site', main: '{root}/forum.php?mod=rss' },
-])
+] as const
 
-const legacyFeeds = defineFeedUrls('discuz', [
+const legacyFeeds = [
   { key: 'board', main: '{root}/rss.php?fid={boardId}&auth=0' },
   { key: 'site', main: '{root}/rss.php?auth=0' },
-])
+] as const
+
+const pages = [] as const
 
 export const discuz = {
-  feeds,
+  feeds: defineFeedUrls('discuz', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform
 
 export const discuzLegacy = {
-  feeds: legacyFeeds,
+  feeds: defineFeedUrls('discuz', legacyFeeds),
+  pages: defineUrls(pages),
 } satisfies Platform

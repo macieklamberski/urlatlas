@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['are.na', 'www.are.na'] }
 
@@ -26,18 +27,19 @@ const isChannel = (value: string): boolean => {
   return !isAnyOf(value, profilePaths)
 }
 
+const checks = { username: isUsername, channel: isChannel }
+
 // `/editorial/feed/rss` reads before `/{username}/feed/rss`, so it reads as the editorial feed.
-const feeds = defineFeedUrls(
-  'arena',
-  [
-    { key: 'editorial', main: 'https://www.are.na/editorial/feed/rss' },
-    { key: 'profile', main: 'https://www.are.na/{username}/feed/rss' },
-    { key: 'channel', main: 'https://www.are.na/{username}/{channel}/feed/rss' },
-  ],
-  { checks: { username: isUsername, channel: isChannel } },
-)
+const feeds = [
+  { key: 'editorial', main: 'https://www.are.na/editorial/feed/rss' },
+  { key: 'profile', main: 'https://www.are.na/{username}/feed/rss' },
+  { key: 'channel', main: 'https://www.are.na/{username}/{channel}/feed/rss' },
+] as const
+
+const pages = [] as const
 
 export const arena = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('arena', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

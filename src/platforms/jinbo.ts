@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['blog.jinbo.net'] }
 
-const feeds = defineFeedUrls('jinbo', [
+const feeds = [
   {
     key: 'category',
     main: 'https://blog.jinbo.net/{username}/rss/category/{categoryId}',
@@ -48,9 +49,12 @@ const feeds = defineFeedUrls('jinbo', [
   },
   { key: 'lines', main: 'https://blog.jinbo.net/{username}/rss/line', format: 'rss' },
   { key: 'lines', main: 'https://blog.jinbo.net/{username}/atom/line', format: 'atom' },
-])
+] as const
+
+const pages = [] as const
 
 export const jinbo = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('jinbo', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

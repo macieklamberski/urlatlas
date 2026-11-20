@@ -1,5 +1,6 @@
 import type { FeedFormat, FeedUrlRow, FeedUrlTable, Platform, UrlHosts } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
@@ -90,9 +91,17 @@ const getSiteRows = (key: string, page: string, formats: Array<FeedFormat>): Arr
   return getFeedRows(key, `{root}${page}`, formats).map((row) => ({ ...row, isBuildOnly: true }))
 }
 
+const checks = {
+  category: archiveSlugRegex,
+  tag: archiveSlugRegex,
+  author: archiveSlugRegex,
+  date: dateArchiveRegex,
+  post: isPostPath,
+}
+
 // The site-wide comments feed takes its query form from the site root, not /comments. Without
 // pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
-const rows: Array<FeedUrlRow> = [
+const feeds: Array<FeedUrlRow> = [
   {
     key: 'comments',
     main: `${tenant}/comments/feed/`,
@@ -136,21 +145,15 @@ const rows: Array<FeedUrlRow> = [
   },
 ]
 
+const pages = [] as const
+
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
-  return defineFeedUrls('wordpress', rows, {
-    hosts: tenantHosts,
-    checks: {
-      category: archiveSlugRegex,
-      tag: archiveSlugRegex,
-      author: archiveSlugRegex,
-      date: dateArchiveRegex,
-      post: isPostPath,
-    },
-  })
+  return defineFeedUrls('wordpress', feeds, { hosts: tenantHosts, checks })
 }
 
 export const wordpress = {
   hosts,
   feeds: defineWordpressFeeds(hosts),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

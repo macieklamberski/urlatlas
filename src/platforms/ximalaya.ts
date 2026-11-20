@@ -1,17 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['www.ximalaya.com', 'ximalaya.com'] }
 
-const feeds = defineFeedUrls(
-  'ximalaya',
-  [{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }],
-  // An album id is digits.
-  { checks: { albumId: digitsRegex } },
-)
+// An album id is digits.
+const checks = { albumId: digitsRegex }
+
+const feeds = [{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }] as const
+
+const pages = [] as const
 
 export const ximalaya = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('ximalaya', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

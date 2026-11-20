@@ -1,24 +1,24 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
 const hosts = {
   tenants: [getBrandDomainRegex('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
 }
 
-const feeds = defineFeedUrls(
-  'seesaa',
-  [
-    { key: 'posts', main: '{scheme}://{host}/index20.rdf', format: 'rss' },
-    { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
-    // The podcast feed, RSS 2.0 despite its `.rdf` name. A blog that never set one up mostly
-    // answers 404, which discovery drops.
-    { key: 'podcast', main: '{scheme}://{host}/index_custom.rdf', format: 'rss' },
-  ],
-  { hosts },
-)
+const feeds = [
+  { key: 'posts', main: '{scheme}://{host}/index20.rdf', format: 'rss' },
+  { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
+  // The podcast feed, RSS 2.0 despite its `.rdf` name. A blog that never set one up mostly
+  // answers 404, which discovery drops.
+  { key: 'podcast', main: '{scheme}://{host}/index_custom.rdf', format: 'rss' },
+] as const
+
+const pages = [] as const
 
 export const seesaa = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('seesaa', feeds, { hosts }),
+  pages: defineUrls(pages, { hosts }),
 } satisfies Platform
