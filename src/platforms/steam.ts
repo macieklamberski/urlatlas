@@ -7,8 +7,6 @@ const hosts = { exact: ['store.steampowered.com', 'steamcommunity.com'] }
 // The app page links /feeds/news/app/{id}/. The news hub path and a trailing name serve the same
 // feed, for an app, a group and a collection alike. The community /games/{id}/rss carries the
 // same announcements under its own guids.
-const isDigits = (value: string): boolean => digitsRegex.test(value)
-
 const feeds = defineFeedUrls(
   'steam',
   [
@@ -48,7 +46,7 @@ const feeds = defineFeedUrls(
   // A store app or clan id is digits: /feeds/news/app/{word}/ answers 404 and
   // /feeds/news/group/{word} an empty feed. The community feed takes a game's name too, as
   // /games/CSGO/rss.
-  { checks: { appId: isDigits, clanId: isDigits } },
+  { checks: { appId: digitsRegex, clanId: digitsRegex } },
 )
 
 export const steam = {

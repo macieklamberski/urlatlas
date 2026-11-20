@@ -4,13 +4,11 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['www.ximalaya.com', 'ximalaya.com'] }
 
-// An album id is digits.
-const isDigits = (value: string): boolean => digitsRegex.test(value)
-
 const feeds = defineFeedUrls(
   'ximalaya',
   [{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }],
-  { checks: { albumId: isDigits } },
+  // An album id is digits.
+  { checks: { albumId: digitsRegex } },
 )
 
 export const ximalaya = {

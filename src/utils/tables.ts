@@ -5,6 +5,7 @@ import {
   getQueryParamValues,
   getSubdomain,
   isAnyOf,
+  isFunction,
   isHttpUrl,
   isNullish,
   isPresent,
@@ -17,7 +18,14 @@ import {
   trimObject,
 } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
-import type { UrlLenient, UrlParams, UrlRow, UrlTable, UrlTableOptions } from '../types.js'
+import type {
+  UrlCheck,
+  UrlLenient,
+  UrlParams,
+  UrlRow,
+  UrlTable,
+  UrlTableOptions,
+} from '../types.js'
 import {
   appendValue,
   decodeQueryValue,
@@ -83,6 +91,8 @@ type CompiledTemplate = {
 type UrlPart = 'host' | 'path' | 'query'
 
 type MapText = (text: string) => string
+
+type CheckFunction = (value: string) => boolean
 
 // The pattern of a value, and of one character of it where a value can sit behind fixed text.
 type Capture = {
@@ -239,6 +249,32 @@ const decodePath = (path: string): string => {
     .join('/')
 }
 
+// Every check as a function. A pattern with a `g` or `y` flag answers differently on a second
+// call, and one without both anchors takes a value that only holds a match.
+const toCheckFunctions = (checks: Record<string, UrlCheck> = {}): Record<string, CheckFunction> => {
+  const functions: Record<string, CheckFunction> = {}
+
+  for (const [name, check] of Object.entries(checks)) {
+    if (isFunction(check)) {
+      functions[name] = check
+
+      continue
+    }
+
+    if (check.global || check.sticky) {
+      throw new Error(t(locales.errors.statefulCheckRegex, { name }))
+    }
+
+    if (!check.source.startsWith('^') || !check.source.endsWith('$')) {
+      throw new Error(t(locales.errors.unanchoredCheckRegex, { name }))
+    }
+
+    functions[name] = (value) => check.test(value)
+  }
+
+  return functions
+}
+
 // A row the table keeps to itself, so an edit of a row given, returned or selected changes no read.
 const copyRow = <Row extends UrlRow>(row: Row): Row => {
   if (!row.keptParams) {
@@ -356,6 +392,7 @@ const compileTemplate = (
   rowIndex: number,
   isAlias: boolean,
   options: UrlTableOptions,
+  checks: Record<string, CheckFunction>,
   lenient: UrlLenient | undefined,
   hasAmpersandMark: boolean,
 ): CompiledTemplate => {
@@ -497,7 +534,6 @@ const compileTemplate = (
     throw new Error(t(locales.errors.sharedCaseMark, { key, name: sharedName }))
   }
 
-  const checks = options.checks ?? {}
   // A name the template holds twice keeps the first value read.
   const readGroups = (params: Record<string, string>, groups: Record<string, string> = {}) => {
     for (const [group, value] of Object.entries(groups)) {
@@ -967,11 +1003,19 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
   }
   const lenients = rows.map(getLenient)
   const hasAmpersandMark = lenients.some((lenient) => lenient.ampersandEntity === true)
+  const checks = toCheckFunctions(options.checks)
   const compiledRows = rows.map((row, rowIndex) => {
     return [row.main, ...(row.aliases ?? [])].map((template, index) => {
-      const lenient = lenients[rowIndex]
-
-      return compileTemplate(template, row, rowIndex, index > 0, options, lenient, hasAmpersandMark)
+      return compileTemplate(
+        template,
+        row,
+        rowIndex,
+        index > 0,
+        options,
+        checks,
+        lenients[rowIndex],
+        hasAmpersandMark,
+      )
     })
   })
   const compiled = compiledRows.flat()
