@@ -11,7 +11,10 @@ const feeds = defineFeedUrls(
     { key: 'news', main: '{scheme}://{host}/rss/' },
   ],
   // A section id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { sectionId: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { sectionId: digitsRegex },
+  },
 )
 
 export const sportadmin = {

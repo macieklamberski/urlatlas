@@ -198,7 +198,11 @@ const feeds = defineFeedUrls(
       isBuildOnly: true,
     },
   ],
-  { hosts, isWwwTenantPrefix: true, keptParams: feedParams },
+  {
+    hosts,
+    isWwwTenantPrefix: true,
+    keptParams: feedParams,
+  },
 )
 
 // What holds for a feed's host holds for every page of the blog.

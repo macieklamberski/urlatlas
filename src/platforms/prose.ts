@@ -32,7 +32,10 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { hosts: { tenants: hosts.tenants }, isWwwTenant: true },
+  {
+    hosts: { tenants: hosts.tenants },
+    isWwwTenant: true,
+  },
 )
 
 export const prose = {

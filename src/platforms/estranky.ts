@@ -58,7 +58,11 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/rss/{language}/slices/d/{folder}/data.xml',
     },
   ],
-  { hosts, isWwwTenantPrefix: true, checks: { language: isLocale } },
+  {
+    hosts,
+    isWwwTenantPrefix: true,
+    checks: { language: isLocale },
+  },
 )
 
 export const estranky = {

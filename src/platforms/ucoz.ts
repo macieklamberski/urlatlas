@@ -28,7 +28,11 @@ const feeds = defineFeedUrls(
     },
     { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-0-0-37' },
   ],
-  { hosts, isWwwTenantPrefix: true, checks: { sectionId: sectionIdRegex } },
+  {
+    hosts,
+    isWwwTenantPrefix: true,
+    checks: { sectionId: sectionIdRegex },
+  },
 )
 
 export const ucoz = {

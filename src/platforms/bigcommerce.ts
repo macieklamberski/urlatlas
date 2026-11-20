@@ -90,7 +90,10 @@ const feeds = defineFeedUrls(
       format: 'atom',
     },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { categoryId: categoryIdRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { categoryId: categoryIdRegex },
+  },
 )
 
 export const bigcommerce = {

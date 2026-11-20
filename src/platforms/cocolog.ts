@@ -28,7 +28,10 @@ const feeds = defineFeedUrls(
     { key: 'comments', main: '{scheme}://{host}/{blog}/comment-index.rdf', format: 'rdf' },
     { key: 'comments', main: '{scheme}://{host}/{blog}/comments.xml', format: 'rss' },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { blog: blogRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { blog: blogRegex },
+  },
 )
 
 export const cocolog = {

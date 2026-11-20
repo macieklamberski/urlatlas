@@ -13,7 +13,10 @@ const feeds = defineFeedUrls(
     { key: 'news', main: 'https://www.laget.se/{team}/Home/NewsRss' },
     { key: 'news', main: '{scheme}://{host}/Home/NewsRss', isBuildOnly: true },
   ],
-  { hosts: { exact: hosts.exact }, checks: { team: teamRegex } },
+  {
+    hosts: { exact: hosts.exact },
+    checks: { team: teamRegex },
+  },
 )
 
 export const laget = {

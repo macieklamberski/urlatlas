@@ -19,7 +19,10 @@ const feeds = defineFeedUrls(
     },
     { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
   ],
-  { hosts: { tenants: hosts.tenants }, isWwwTenantPrefix: true },
+  {
+    hosts: { tenants: hosts.tenants },
+    isWwwTenantPrefix: true,
+  },
 )
 
 export const sakuraBlog = {
