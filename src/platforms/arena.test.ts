@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { arena } from './arena.js'
 
@@ -27,6 +27,45 @@ const leftAloneUrls = [
   'http://are.na/jane-artist/feed/rss/',
   'https://www.are.na/alice',
   'https://example.com/alice/feed/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.are.na/alice-smith', 'profile', { username: 'alice-smith' }],
+  ['https://are.na/alice-smith', 'profile', { username: 'alice-smith' }],
+  [
+    'https://www.are.na/bob-jones/followers',
+    'profile',
+    { username: 'bob-jones', tail: 'followers' },
+  ],
+  [
+    'https://www.are.na/bob-jones/Following',
+    'profile',
+    { username: 'bob-jones', tail: 'Following' },
+  ],
+  ['https://www.are.na/bob-jones/channels', 'profile', { username: 'bob-jones', tail: 'channels' }],
+  ['https://www.are.na/bob-jones/blocks', 'profile', { username: 'bob-jones', tail: 'blocks' }],
+  ['https://www.are.na/bob-jones/table', 'profile', { username: 'bob-jones', tail: 'table' }],
+  ['https://www.are.na/bob-jones/feed/rss', 'profile', { username: 'bob-jones', tail: 'feed/rss' }],
+  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones', tail: 'Feed/rss' }],
+  [
+    'https://www.are.na/bob-jones/good-sign-offs',
+    'channel',
+    { username: 'bob-jones', channel: 'good-sign-offs' },
+  ],
+  [
+    'https://www.are.na/bob-jones/good-sign-offs/table',
+    'channel',
+    { username: 'bob-jones', channel: 'good-sign-offs', tail: 'table' },
+  ],
+  ['https://www.are.na/editorial', 'editorial', {}],
+  ['https://www.are.na/Editorial/learning-to-float', 'editorial', { tail: 'learning-to-float' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.are.na',
+  'https://www.are.na/',
+  'https://example.com/alice-smith',
+  'not-a-url',
 ]
 
 describe('arena', () => {
@@ -161,6 +200,19 @@ describe('arena', () => {
       const value = 'https://are.na/alice/followers/feed/rss'
 
       expect(getMainFeedUrl(value, [arena])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = arena.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(arena.pages.read(value)).toBeUndefined()
     })
   })
 })

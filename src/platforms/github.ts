@@ -42,10 +42,39 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// An organization page under /orgs is the page of that owner. A tree or blob path the rows above
+// do not read, as `/tree/main/src`, falls to the open repository row.
+const pages = [
+  {
+    key: 'discussions',
+    main: 'https://github.com/orgs/{org}/discussions/categories/{category}/{*}',
+  },
+  { key: 'discussions', main: 'https://github.com/orgs/{org}/discussions/{*}' },
+  { key: 'user', main: 'https://github.com/orgs/{owner}/{*}' },
+  { key: 'user', main: 'https://github.com/{owner}' },
+  { key: 'user', main: 'https://github.com/{owner}.atom' },
+  { key: 'user', main: 'https://github.com/{owner}.gpg' },
+  { key: 'user', main: 'https://github.com/{owner}.keys' },
+  { key: 'user', main: 'https://github.com/{owner}.png' },
+  {
+    key: 'repo',
+    main: 'https://github.com/{owner}/{repo}/{section}/categories/{category}/{*}',
+    checks: { section: /^discussions$/i },
+  },
+  {
+    key: 'repo',
+    main: 'https://github.com/{owner}/{repo}/{section}/{*}',
+    checks: { section: /^(?:wiki|discussions)$/i },
+  },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}/tree/{branch}' },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}/commits/{branch}' },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}/blob/{branch}/{path*}' },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}' },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}/{*}' },
+] as const
 
 export const github = {
   hosts,
   feeds: defineFeedUrls('github', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform
