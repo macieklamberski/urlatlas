@@ -12,6 +12,7 @@ const feeds = defineFeedUrls('lobsters', [
   { key: 'stories', main: 'https://lobste.rs/rss' },
   // A reader's private feed, filtered by their settings, is claimed and never built.
   { key: 'private', main: 'https://lobste.rs/rss?token={token}' },
+  // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'top',
     main: 'https://lobste.rs/top/{period}.rss',

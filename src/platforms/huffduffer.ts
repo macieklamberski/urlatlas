@@ -23,12 +23,15 @@ const feeds = defineFeedUrls(
     { key: 'popular', main: 'https://huffduffer.com/popular/rss', format: 'rss' },
     { key: 'popular', main: 'https://huffduffer.com/popular/atom', format: 'atom' },
     { key: 'popular', main: 'https://huffduffer.com/popular/json', format: 'json' },
+    // Removal candidate: a feed of the reader's own search.
     { key: 'search', main: 'https://huffduffer.com/search/rss?q={query}', format: 'rss' },
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'search',
       main: 'https://huffduffer.com/search/atom?q={query}',
       format: 'atom',
     },
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'search',
       main: 'https://huffduffer.com/search/json?q={query}',

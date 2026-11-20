@@ -13,6 +13,7 @@ const feeds = defineFeedUrls(
   'sveriges-radio',
   [
     { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
+    // Removal candidate: a feed of one setting the reader picks.
     // A format id filters the program's articles to one format, and no page links it.
     {
       key: 'program-format',

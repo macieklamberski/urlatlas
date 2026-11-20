@@ -8,6 +8,7 @@ const hosts = { exact: ['artstation.com', 'www.artstation.com'], tenants: ['arts
 const feeds = defineFeedUrls(
   'artstation',
   [
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'artwork', main: 'https://www.artstation.com/artwork.rss?sorting={sorting}' },
     { key: 'artwork', main: 'https://www.artstation.com/artwork.rss' },
     { key: 'portfolio', main: 'https://www.artstation.com/{username}.rss' },

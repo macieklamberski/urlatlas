@@ -8,6 +8,7 @@ const feeds = defineFeedUrls(
   'spreaker',
   [
     { key: 'podcast', main: 'https://www.spreaker.com/show/{showId}/episodes/feed' },
+    // Removal candidate: a feed of one setting the reader picks.
     // The same feed cut to its newest episodes, as `items/3`.
     {
       key: 'podcast',

@@ -57,6 +57,7 @@ const feeds = defineFeedUrls(
       format: 'rdf',
       aliases: ['{scheme}://{host}/action/showFeed/feed?type=axatoc&jc={code}'],
     },
+    // Removal candidate: a feed of the reader's own search.
     // A saved search or a topic feed names its query in values no page URL gives.
     {
       key: 'search',
