@@ -1,0 +1,155 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { togetter } from './togetter.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://togetter.com/rss/news', { key: 'togetter:news' }],
+  ['https://togetter.com/rss/hot', { key: 'togetter:hot' }],
+  ['https://www.togetter.com/rss/hot', { key: 'togetter:hot' }],
+  ['https://togetter.com/rss/recent', { key: 'togetter:recent' }],
+  ['https://posfie.com/@example/rss', { key: 'togetter:curator' }],
+  ['http://posfie.com/@example/rss', { key: 'togetter:curator' }],
+  ['https://togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
+  ['https://togetter.com/rss/id/bob54465820', { key: 'togetter:curator' }],
+  ['https://www.togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
+  ['http://togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
+  ['https://togetter.com/rss/id/bob54465820', 'https://posfie.com/@bob54465820/rss'],
+  ['https://www.togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
+  ['http://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
+  ['http://posfie.com/@example/rss', 'https://posfie.com/@example/rss'],
+  ['https://www.togetter.com/rss/hot', 'https://togetter.com/rss/hot'],
+  ['http://www.togetter.com/rss/news', 'https://togetter.com/rss/news'],
+  ['http://togetter.com/rss/recent', 'https://togetter.com/rss/recent'],
+]
+
+const leftAloneUrls = [
+  'https://posfie.com/@example/rss',
+  'https://togetter.com/rss/news',
+  'https://togetter.com/rss/hot',
+  'https://togetter.com/rss/recent',
+  'https://togetter.com/id/alice_blue',
+  'https://example.com/rss/id/alice_blue',
+]
+
+describe('togetter', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(togetter.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a curator page', () => {
+      const value = 'https://togetter.com/id/alice_blue'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a curator page on posfie.com', () => {
+      const value = 'https://posfie.com/@example'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a summary page', () => {
+      const value = 'https://togetter.com/li/123456'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed name the site does not serve', () => {
+      const value = 'https://togetter.com/rss/other'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posfie.com feed path without the @', () => {
+      const value = 'https://posfie.com/example/rss'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the posfie.com curator path on togetter.com', () => {
+      const value = 'https://togetter.com/@example/rss'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the recent feed path on posfie.com', () => {
+      const value = 'https://posfie.com/rss/recent'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss/id/alice_blue'
+
+      expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the news feed', () => {
+      const expected = 'https://togetter.com/rss/news'
+
+      expect(togetter.feeds.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the popular feed', () => {
+      const expected = 'https://togetter.com/rss/hot'
+
+      expect(togetter.feeds.getFeedUrl('hot')).toBe(expected)
+    })
+
+    it('should build the recent feed', () => {
+      const expected = 'https://togetter.com/rss/recent'
+
+      expect(togetter.feeds.getFeedUrl('recent')).toBe(expected)
+    })
+
+    it('should build the feed of a curator on posfie.com', () => {
+      const value = { username: 'alice_blue' }
+      const expected = 'https://posfie.com/@alice_blue/rss'
+
+      expect(togetter.feeds.getFeedUrl('curator', value)).toBe(expected)
+    })
+
+    it('should encode a space in the username', () => {
+      const value = { username: 'alice blue' }
+      const expected = 'https://posfie.com/@alice%20blue/rss'
+
+      expect(togetter.feeds.getFeedUrl('curator', value)).toBe(expected)
+    })
+
+    it('should return undefined for the curator feed without a username', () => {
+      const value = {}
+
+      expect(togetter.feeds.getFeedUrl('curator', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the curator feed on posfie.com and on togetter.com', () => {
+      const value = { username: 'alice_blue' }
+      const expected: FeedEntry = {
+        uri: ['https://posfie.com/@alice_blue/rss', 'https://togetter.com/rss/id/alice_blue'],
+        hint: { key: 'togetter:curator' },
+      }
+
+      expect(togetter.feeds.getFeedSpellings('curator', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [togetter])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [togetter])).toBeUndefined()
+    })
+  })
+})

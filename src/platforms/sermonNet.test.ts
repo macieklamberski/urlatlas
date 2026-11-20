@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { sermonNet } from './sermonNet.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.sermon.net/rss/sermons/audio', { key: 'sermon-net:channel' }],
+  ['http://example.sermon.net/rss/sermons/audio', { key: 'sermon-net:channel' }],
+  ['https://example.sermon.net/rss/main%2Fextra/audio', { key: 'sermon-net:channel' }],
+  ['https://example.sermon.net/rss/sermons', { key: 'sermon-net:channel-media' }],
+  ['https://example.sermon.net/rss/sermons/video', { key: 'sermon-net:channel-video' }],
+  ['https://example.sermon.net/rss/sermons/audio_pdf', { key: 'sermon-net:channel-audio-pdf' }],
+  ['https://example.sermon.net/rss', { key: 'sermon-net:church' }],
+  ['https://example.sermon.net/rss/', { key: 'sermon-net:church' }],
+  ['http://example.sermon.net/rss', { key: 'sermon-net:church' }],
+]
+
+const leftAloneUrls = [
+  'https://example.sermon.net/rss/sermons/audio',
+  'http://example.sermon.net/rss/sermons/audio',
+  'https://example.sermon.net/rss/sermons',
+  'https://example.sermon.net/rss',
+  'https://example.sermon.net/rss/',
+  'http://example.sermon.net/rss',
+  'https://example.sermon.net/main/sermons',
+  'https://example.com/rss',
+]
+
+describe('sermonNet', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(sermonNet.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://example.sermon.net/main/sermons'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the church home', () => {
+      const value = 'https://example.sermon.net/'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a media kind no row lists', () => {
+      const value = 'https://example.sermon.net/rss/sermons/text'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the church feed path on the www host', () => {
+      const value = 'https://www.sermon.net/rss'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the church feed path on the apex', () => {
+      const value = 'https://sermon.net/rss'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the church feed path on a nested subdomain', () => {
+      const value = 'https://blog.example.sermon.net/rss'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(sermonNet.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the audio feed of the channel a channel page names', () => {
+      const value = 'https://example.sermon.net/main/sermons'
+      const params = { channel: 'sermons' }
+      const expected = 'https://example.sermon.net/rss/sermons/audio'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should build the all-media feed of a channel', () => {
+      const value = 'https://example.sermon.net/main/sermons'
+      const params = { channel: 'sermons' }
+      const expected = 'https://example.sermon.net/rss/sermons'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel-media', params)).toBe(expected)
+    })
+
+    it('should build the video feed of a channel', () => {
+      const value = 'https://example.sermon.net/main/sermons'
+      const params = { channel: 'sermons' }
+      const expected = 'https://example.sermon.net/rss/sermons/video'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel-video', params)).toBe(expected)
+    })
+
+    it('should build the audio and PDF feed of a channel', () => {
+      const value = 'https://example.sermon.net/main/sermons'
+      const params = { channel: 'sermons' }
+      const expected = 'https://example.sermon.net/rss/sermons/audio_pdf'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel-audio-pdf', params)).toBe(expected)
+    })
+
+    it('should build the church feed', () => {
+      const value = 'https://example.sermon.net/main/sermons'
+      const expected = 'https://example.sermon.net/rss'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('church')).toBe(expected)
+    })
+
+    it('should encode a slash in a channel', () => {
+      const value = 'https://example.sermon.net/'
+      const params = { channel: 'main/extra' }
+      const expected = 'https://example.sermon.net/rss/main%2Fextra/audio'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http church page', () => {
+      const value = 'http://example.sermon.net/'
+      const expected = 'http://example.sermon.net/rss'
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('church')).toBe(expected)
+    })
+
+    it('should return undefined for the channel feed without a channel', () => {
+      const value = 'https://example.sermon.net/'
+      const params = {}
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('channel', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the church feed without a page', () => {
+      expect(sermonNet.feeds.getFeedUrl('church')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the church feed with its hint', () => {
+      const value = 'https://example.sermon.net/'
+      const expected: FeedEntry = {
+        uri: 'https://example.sermon.net/rss',
+        hint: { key: 'sermon-net:church' },
+      }
+      const pageFeeds = sermonNet.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('church')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [sermonNet])).toBeUndefined()
+    })
+  })
+})

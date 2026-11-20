@@ -1,0 +1,162 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { gancio } from './gancio.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/feed/rss',
+  'https://example.com/feed/rss/tag/music',
+  'https://example.com/events/feed/rss/place/12',
+  'https://example.com/feed/rss/collection/Concerts',
+]
+
+describe('gancio', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(gancio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the site feed under a root', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/feed/rss'
+
+      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = {
+        root: 'https://example.com',
+        tag: 'music',
+      }
+      const expected = 'https://example.com/feed/rss/tag/music'
+
+      expect(gancio.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should build the feed of a place', () => {
+      const value = {
+        root: 'https://example.com',
+        place: '12',
+      }
+      const expected = 'https://example.com/feed/rss/place/12'
+
+      expect(gancio.feeds.getFeedUrl('place', value)).toBe(expected)
+    })
+
+    it('should build the feed of a collection', () => {
+      const value = {
+        root: 'https://example.com',
+        collection: 'Concerts',
+      }
+      const expected = 'https://example.com/feed/rss/collection/Concerts'
+
+      expect(gancio.feeds.getFeedUrl('collection', value)).toBe(expected)
+    })
+
+    it('should build the site feed under a root with a base path', () => {
+      const value = { root: 'https://example.com/events' }
+      const expected = 'https://example.com/events/feed/rss'
+
+      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should drop the trailing slash of a root', () => {
+      const value = { root: 'https://example.com/events/' }
+      const expected = 'https://example.com/events/feed/rss'
+
+      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should keep the http scheme of a root', () => {
+      const value = { root: 'http://example.org' }
+      const expected = 'http://example.org/feed/rss'
+
+      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should encode a space in a tag', () => {
+      const value = {
+        root: 'https://example.com',
+        tag: 'live music',
+      }
+      const expected = 'https://example.com/feed/rss/tag/live%20music'
+
+      expect(gancio.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should encode a slash in a tag', () => {
+      const value = {
+        root: 'https://example.com',
+        tag: 'rock/pop',
+      }
+      const expected = 'https://example.com/feed/rss/tag/rock%2Fpop'
+
+      expect(gancio.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should return undefined for the site feed without a root', () => {
+      const value = {}
+
+      expect(gancio.feeds.getFeedUrl('site', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = { root: 'https://example.com' }
+
+      expect(gancio.feeds.getFeedUrl('tag', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a tag with its hint', () => {
+      const value = {
+        root: 'https://example.com',
+        tag: 'music',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/feed/rss/tag/music',
+        hint: { key: 'gancio:tag' },
+      }
+
+      expect(gancio.feeds.getFeedEntry('tag', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the site feed at the origin of an event page', () => {
+      const value = 'https://example.com/event/concert'
+      const expected = 'https://example.com/feed/rss'
+      const pageFeeds = gancio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
+    })
+
+    it('should keep the http scheme of the page', () => {
+      const value = 'http://example.org/tag/music'
+      const params = { tag: 'music' }
+      const expected = 'http://example.org/feed/rss/tag/music'
+      const pageFeeds = gancio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+    })
+
+    it('should build under the root given for a page below a base path', () => {
+      const value = 'https://example.com/events/tag/music'
+      const params = { root: 'https://example.com/events' }
+      const expected = 'https://example.com/events/feed/rss'
+      const pageFeeds = gancio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('site', params)).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a site feed over http', () => {
+      const value = 'http://example.com/feed/rss'
+
+      expect(getMainFeedUrl(value, [gancio])).toBeUndefined()
+    })
+  })
+})

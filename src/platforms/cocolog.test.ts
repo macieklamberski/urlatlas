@@ -1,0 +1,211 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { cocolog } from './cocolog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.cocolog-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+  ['https://example.cocolog-nifty.com/blog/index.rdf', { key: 'cocolog:posts', format: 'rdf' }],
+  ['https://example.cocolog-nifty.com/blog/rss.xml', { key: 'cocolog:posts', format: 'rss' }],
+  ['http://example.cocolog-nifty.com/blog/index.rdf', { key: 'cocolog:posts', format: 'rdf' }],
+  [
+    'https://example.cocolog-nifty.com/blog/comment-index.rdf',
+    { key: 'cocolog:comments', format: 'rdf' },
+  ],
+  [
+    'https://example.cocolog-nifty.com/blog/comments.xml',
+    { key: 'cocolog:comments', format: 'rss' },
+  ],
+  [
+    'http://example.cocolog-nifty.com/blog/comment-index.rdf',
+    { key: 'cocolog:comments', format: 'rdf' },
+  ],
+  ['http://alice.moe-nifty.com/diary/index.rdf', { key: 'cocolog:posts', format: 'rdf' }],
+  ['https://alice.moe-nifty.com/diary/rss.xml', { key: 'cocolog:posts', format: 'rss' }],
+  ['http://example.air-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+  ['http://example.cocolog-tnc.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+  ['http://example.cocolog-wbs.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+  ['http://example.tea-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+  ['http://example.txt-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+  ['http://example.way-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
+]
+
+const leftAloneUrls = [
+  'https://example.cocolog-nifty.com/blog/atom.xml',
+  'http://example.cocolog-nifty.com/blog/index.rdf',
+  'https://alice.moe-nifty.com/diary/rss.xml',
+  'http://example.cocolog-nifty.com/blog/comment-index.rdf',
+  'https://example.cocolog-nifty.com/blog/comments.xml',
+  'https://example.cocolog-nifty.com/blog/',
+  'https://example.com/blog/atom.xml',
+]
+
+describe('cocolog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(cocolog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://example.cocolog-nifty.com/blog/2024/01/post-1a2b.html'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://example.cocolog-nifty.com/blog/'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file on the root of an account', () => {
+      const value = 'https://example.cocolog-nifty.com/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file below a second segment', () => {
+      const value = 'https://example.cocolog-nifty.com/blog/2024/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a file no row names', () => {
+      const value = 'https://example.cocolog-nifty.com/blog/index.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a service host', () => {
+      const value = 'https://app.f.cocolog-nifty.com/t/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.cocolog-nifty.com/blog/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://cocolog-nifty.com/blog/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/blog/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the Atom posts feed of a blog', () => {
+      const value = 'https://example.cocolog-nifty.com/consulting/2024/01/post-1a2b.html'
+      const params = { blog: 'consulting' }
+      const expected = 'https://example.cocolog-nifty.com/consulting/atom.xml'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RDF posts feed of a blog', () => {
+      const value = 'https://example.cocolog-nifty.com/consulting/2024/01/post-1a2b.html'
+      const params = { blog: 'consulting' }
+      const expected = 'https://example.cocolog-nifty.com/consulting/index.rdf'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the RSS posts feed of a blog', () => {
+      const value = 'https://example.cocolog-nifty.com/consulting/2024/01/post-1a2b.html'
+      const params = { blog: 'consulting' }
+      const expected = 'https://example.cocolog-nifty.com/consulting/rss.xml'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the RDF comments feed of a blog', () => {
+      const value = 'https://example.cocolog-nifty.com/consulting/2024/01/post-1a2b.html'
+      const params = { blog: 'consulting' }
+      const expected = 'https://example.cocolog-nifty.com/consulting/comment-index.rdf'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments', params, 'rdf')).toBe(expected)
+    })
+
+    it('should build the RSS comments feed of a blog', () => {
+      const value = 'https://example.cocolog-nifty.com/consulting/2024/01/post-1a2b.html'
+      const params = { blog: 'consulting' }
+      const expected = 'https://example.cocolog-nifty.com/consulting/comments.xml'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments', params, 'rss')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page', () => {
+      const value = 'http://example.cocolog-nifty.com/consulting/'
+      const params = { blog: 'consulting' }
+      const expected = 'http://example.cocolog-nifty.com/consulting/atom.xml'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog on another domain', () => {
+      const value = 'http://alice.moe-nifty.com/diary/'
+      const params = { blog: 'diary' }
+      const expected = 'http://alice.moe-nifty.com/diary/index.rdf'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+    })
+
+    it('should encode a space in a blog path', () => {
+      const value = 'https://example.cocolog-nifty.com/'
+      const params = { blog: 'my blog' }
+      const expected = 'https://example.cocolog-nifty.com/my%20blog/atom.xml'
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a blog', () => {
+      const value = 'https://example.cocolog-nifty.com/'
+      const params = {}
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = { blog: 'consulting' }
+
+      expect(cocolog.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RDF comments feed of a blog with its hint', () => {
+      const value = 'https://example.cocolog-nifty.com/consulting/'
+      const params = { blog: 'consulting' }
+      const expected: FeedEntry = {
+        uri: 'https://example.cocolog-nifty.com/consulting/comment-index.rdf',
+        hint: { key: 'cocolog:comments', format: 'rdf' },
+      }
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('comments', params, 'rdf')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [cocolog])).toBeUndefined()
+    })
+  })
+})

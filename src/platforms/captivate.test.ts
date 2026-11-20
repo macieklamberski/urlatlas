@@ -1,0 +1,202 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { captivate } from './captivate.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
+  ['https://feeds.captivate.fm/carol-podcast/', { key: 'captivate:podcast' }],
+  ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
+  ['http://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
+  ['https://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
+  ['https://carol-podcast.captivate.fm/feed', { key: 'captivate:podcast' }],
+  ['http://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
+  ['https://feeds.captivate.fm/example/latest/', { key: 'captivate:latest' }],
+  ['https://feeds.captivate.fm/example/latest', { key: 'captivate:latest' }],
+  ['https://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
+  ['http://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
+  ['https://feeds.captivate.fm/example/season-1/', { key: 'captivate:collection' }],
+  ['https://feeds.captivate.fm/example/season-1', { key: 'captivate:collection' }],
+  ['https://private.captivate.fm/abc123/def456', { key: 'captivate:private' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
+  ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
+]
+
+describe('captivate', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'https://bobcast.captivate.fm/'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another page of a show', () => {
+      const value = 'https://bobcast.captivate.fm/episodes'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed host root', () => {
+      const value = 'https://feeds.captivate.fm/'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a collection feed', () => {
+      const value = 'https://feeds.captivate.fm/example/season-1/extra/'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a private feed without a listener', () => {
+      const value = 'https://private.captivate.fm/abc123'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for /feed on the apex', () => {
+      const value = 'https://captivate.fm/feed'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for /feed on a host below a show host', () => {
+      const value = 'https://blog.bobcast.captivate.fm/feed'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a show path on another host', () => {
+      const value = 'https://example.com/bobcast/'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for /feed on another host', () => {
+      const value = 'https://example.com/feed'
+
+      expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the podcast feed of a show', () => {
+      const value = { slug: 'bobcast' }
+      const expected = 'https://feeds.captivate.fm/bobcast/'
+
+      expect(captivate.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a slug', () => {
+      const value = {}
+
+      expect(captivate.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should build the latest episode feed of a show', () => {
+      const value = { slug: 'bobcast' }
+      const expected = 'https://feeds.captivate.fm/bobcast/latest/'
+
+      expect(captivate.feeds.getFeedUrl('latest', value)).toBe(expected)
+    })
+
+    it('should build the feed of a network', () => {
+      const value = { network: 'example-network' }
+      const expected = 'https://feeds.captivate.fm/n/example-network/'
+
+      expect(captivate.feeds.getFeedUrl('network', value)).toBe(expected)
+    })
+
+    it('should build the feed of a collection', () => {
+      const value = {
+        slug: 'bobcast',
+        collection: 'season-1',
+      }
+      const expected = 'https://feeds.captivate.fm/bobcast/season-1/'
+
+      expect(captivate.feeds.getFeedUrl('collection', value)).toBe(expected)
+    })
+
+    it('should return undefined for the collection feed without a collection', () => {
+      const value = { slug: 'bobcast' }
+
+      expect(captivate.feeds.getFeedUrl('collection', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a show on feeds.captivate.fm for a page on the show host', () => {
+      const value = 'https://bobcast.captivate.fm/'
+      const params = { slug: 'bobcast' }
+      const expected = 'https://feeds.captivate.fm/bobcast/'
+      const pageFeeds = captivate.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the latest episode feed of a show with its hint', () => {
+      const value = { slug: 'bobcast' }
+      const expected: FeedEntry = {
+        uri: 'https://feeds.captivate.fm/bobcast/latest/',
+        hint: { key: 'captivate:latest' },
+      }
+
+      expect(captivate.feeds.getFeedEntry('latest', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the podcast feed on feeds.captivate.fm alone without a page', () => {
+      const value = { slug: 'bobcast' }
+      const expected: FeedEntry = {
+        uri: 'https://feeds.captivate.fm/bobcast/',
+        hint: { key: 'captivate:podcast' },
+      }
+
+      expect(captivate.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+    })
+
+    it('should return the podcast feed on feeds.captivate.fm and on the show host of a page', () => {
+      const value = 'https://bobcast.captivate.fm/'
+      const params = { slug: 'bobcast' }
+      const expected: FeedEntry = {
+        uri: ['https://feeds.captivate.fm/bobcast/', 'https://bobcast.captivate.fm/feed'],
+        hint: { key: 'captivate:podcast' },
+      }
+      const pageFeeds = captivate.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [captivate])).toBe(expected)
+    })
+
+    it('should return undefined for a podcast feed already on its main URL', () => {
+      const value = 'https://feeds.captivate.fm/bobcast/'
+
+      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed without the trailing slash', () => {
+      const value = 'https://feeds.captivate.fm/bobcast'
+
+      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'https://bobcast.captivate.fm/'
+
+      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
+    })
+  })
+})

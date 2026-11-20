@@ -1,0 +1,236 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { twoday } from './twoday.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.twoday.net/rss', { key: 'twoday:posts' }],
+  ['https://alice.twoday.net/index.rdf', { key: 'twoday:posts' }],
+  ['https://alice.twoday.net/rss.xml', { key: 'twoday:posts' }],
+  ['http://alice.twoday.net/index.rdf', { key: 'twoday:posts' }],
+  ['https://alice.twoday.net/summary.rdf', { key: 'twoday:summary' }],
+  ['https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf', { key: 'twoday:topic' }],
+  ['https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss', { key: 'twoday:topic' }],
+  ['https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/index.rdf', { key: 'twoday:topic' }],
+  [
+    'https://alice.twoday.net/topics/kreative+einsatzm%C3%B6glichkeiten/index.rdf',
+    { key: 'twoday:topic' },
+  ],
+  ['https://alice.twoday.net/latestcomments.rdf', { key: 'twoday:comments' }],
+  ['http://alice.twoday.net/latestcomments.rdf', { key: 'twoday:comments' }],
+  ['https://alice.twoday.net/comments.rdf', { key: 'twoday:commented' }],
+  ['http://alice.twoday.net/comments.rdf', { key: 'twoday:commented' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice.twoday.net/index.rdf', 'https://alice.twoday.net/rss'],
+  ['https://alice.twoday.net/rss.xml', 'https://alice.twoday.net/rss'],
+  ['http://alice.twoday.net/index.rdf', 'http://alice.twoday.net/rss'],
+  [
+    'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss',
+    'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf',
+  ],
+]
+
+const leftAloneUrls = [
+  'https://alice.twoday.net/rss',
+  'http://alice.twoday.net/rss',
+  'https://alice.twoday.net/summary.rdf',
+  'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf',
+  'https://alice.twoday.net/latestcomments.rdf',
+  'https://alice.twoday.net/comments.rdf',
+  'https://alice.twoday.net/stories/1022710479/',
+  'https://www.twoday.net/index.rdf',
+  'https://example.com/index.rdf',
+]
+
+describe('twoday', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(twoday.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a story page', () => {
+      const value = 'https://alice.twoday.net/stories/1022710479/'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home page', () => {
+      const value = 'https://alice.twoday.net/'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a topic page', () => {
+      const value = 'https://alice.twoday.net/topics/Reisen/'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts alias file below a topic', () => {
+      const value = 'https://alice.twoday.net/topics/Reisen/rss.xml'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a topic feed without a topic', () => {
+      const value = 'https://alice.twoday.net/topics/index.rdf'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a file no row names', () => {
+      const value = 'https://alice.twoday.net/atom.xml'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the platform news feed', () => {
+      const value = 'https://www.twoday.net/rss'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://twoday.net/index.rdf'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.twoday.net/index.rdf'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/index.rdf'
+
+      expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of the blog a page is on', () => {
+      const value = 'https://alice.twoday.net/stories/1022710479/'
+      const expected = 'https://alice.twoday.net/rss'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the summary feed of the blog a page is on', () => {
+      const value = 'https://alice.twoday.net/'
+      const expected = 'https://alice.twoday.net/summary.rdf'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('summary')).toBe(expected)
+    })
+
+    it('should build the feed of a topic', () => {
+      const value = 'https://alice.twoday.net/topics/Reisen/'
+      const params = { topic: 'Reisen' }
+      const expected = 'https://alice.twoday.net/topics/Reisen/index.rdf'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+    })
+
+    it('should keep a plus in a topic', () => {
+      const value = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/'
+      const params = { topic: 'Wo+der+Hase+hinlief' }
+      const expected = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+    })
+
+    it('should encode a space in a topic', () => {
+      const value = 'https://alice.twoday.net/'
+      const params = { topic: 'Wo der Hase hinlief' }
+      const expected = 'https://alice.twoday.net/topics/Wo%20der%20Hase%20hinlief/index.rdf'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+    })
+
+    it('should return undefined for the topic feed without a topic', () => {
+      const value = 'https://alice.twoday.net/'
+      const params = {}
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
+    })
+
+    it('should build the comments feed of the blog a page is on', () => {
+      const value = 'https://alice.twoday.net/'
+      const expected = 'https://alice.twoday.net/latestcomments.rdf'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
+    })
+
+    it('should build the commented stories feed of the blog a page is on', () => {
+      const value = 'https://alice.twoday.net/'
+      const expected = 'https://alice.twoday.net/comments.rdf'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('commented')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page', () => {
+      const value = 'http://alice.twoday.net/'
+      const expected = 'http://alice.twoday.net/rss'
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      expect(twoday.feeds.getFeedUrl('posts')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the posts feed as rss, index.rdf and rss.xml', () => {
+      const value = 'https://alice.twoday.net/'
+      const expected: FeedEntry = {
+        uri: [
+          'https://alice.twoday.net/rss',
+          'https://alice.twoday.net/index.rdf',
+          'https://alice.twoday.net/rss.xml',
+        ],
+        hint: { key: 'twoday:posts' },
+      }
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
+    })
+
+    it('should return the topic feed as index.rdf and rss', () => {
+      const value = 'https://alice.twoday.net/topics/Reisen/'
+      const params = { topic: 'Reisen' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://alice.twoday.net/topics/Reisen/index.rdf',
+          'https://alice.twoday.net/topics/Reisen/rss',
+        ],
+        hint: { key: 'twoday:topic' },
+      }
+      const pageFeeds = twoday.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('topic', params)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [twoday])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [twoday])).toBeUndefined()
+    })
+  })
+})

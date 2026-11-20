@@ -1,0 +1,148 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { cppblog } from './cppblog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['http://www.cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
+  ['https://www.cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
+  ['http://cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
+  ['https://cppblog.com/alice/Rss.aspx', { key: 'cppblog:posts' }],
+  ['http://www.cppblog.com/alice/CommentsRSS.aspx', { key: 'cppblog:comments' }],
+  ['https://www.cppblog.com/alice/CommentsRSS.aspx', { key: 'cppblog:comments' }],
+  ['http://www.cppblog.com/alice/category/5356.html/rss', { key: 'cppblog:category' }],
+  ['http://cppblog.com/alice/category/5356.html/rss', { key: 'cppblog:category' }],
+  ['http://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
+  ['https://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
+]
+
+describe('cppblog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(cppblog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'http://www.cppblog.com/alice/category/5356.html'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home', () => {
+      const value = 'http://www.cppblog.com/alice/'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the site feed', () => {
+      const value = 'http://www.cppblog.com/rss.aspx'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed path one segment deeper', () => {
+      const value = 'http://www.cppblog.com/alice/archive/rss.aspx'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed without the page extension', () => {
+      const value = 'http://www.cppblog.com/alice/category/5356/rss'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another subdomain', () => {
+      const value = 'http://m.cppblog.com/alice/rss.aspx'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'http://example.com/alice/rss.aspx'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of a blog', () => {
+      const value = { username: 'alice' }
+      const expected = 'http://www.cppblog.com/alice/rss.aspx'
+
+      expect(cppblog.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should build the comments feed of a blog', () => {
+      const value = { username: 'alice' }
+      const expected = 'http://www.cppblog.com/alice/CommentsRSS.aspx'
+
+      expect(cppblog.feeds.getFeedUrl('comments', value)).toBe(expected)
+    })
+
+    it('should build the feed of a category', () => {
+      const value = {
+        username: 'alice',
+        categoryId: '5356',
+      }
+      const expected = 'http://www.cppblog.com/alice/category/5356.html/rss'
+
+      expect(cppblog.feeds.getFeedUrl('category', value)).toBe(expected)
+    })
+
+    it('should build the feed of a favorites list', () => {
+      const value = {
+        username: 'alice',
+        favoriteId: '1914',
+      }
+      const expected = 'http://www.cppblog.com/alice/favorite/1914.html/rss'
+
+      expect(cppblog.feeds.getFeedUrl('favorites', value)).toBe(expected)
+    })
+
+    it('should encode a number sign in the username', () => {
+      const value = { username: 'c#dev' }
+      const expected = 'http://www.cppblog.com/c%23dev/rss.aspx'
+
+      expect(cppblog.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a username', () => {
+      const value = {}
+
+      expect(cppblog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the category feed without a category id', () => {
+      const value = { username: 'alice' }
+
+      expect(cppblog.feeds.getFeedUrl('category', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the comments feed of a blog with its hint', () => {
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'http://www.cppblog.com/alice/CommentsRSS.aspx',
+        hint: { key: 'cppblog:comments' },
+      }
+
+      expect(cppblog.feeds.getFeedEntry('comments', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'http://www.cppblog.com/alice/rss.aspx'
+
+      expect(getMainFeedUrl(value, [cppblog])).toBeUndefined()
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'http://www.cppblog.com/alice/category/5356.html'
+
+      expect(getMainFeedUrl(value, [cppblog])).toBeUndefined()
+    })
+  })
+})
