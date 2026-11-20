@@ -1,17 +1,422 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { wordpress } from './wordpress.js'
 
-const feedValues: Array<string> = [
+const siteValues: Array<string> = [
   'https://example.com/feed/',
   'https://example.com/?feed=rss2',
   'https://example.com/comments/feed/atom/',
   'https://example.com/category/news/feed/',
+  'https://example.com/tag/news/feed/rdf/',
+  'https://example.com/2024/06/hello-world/feed/',
+]
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/Feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['http://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/?feed=rss', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/feed/rss2/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/?feed=rss2', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/?feed=RSS2', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/feed/rss/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/feed/atom/', { key: 'wordpress:posts', format: 'atom' }],
+  ['https://example.wordpress.com/?feed=atom', { key: 'wordpress:posts', format: 'atom' }],
+  ['https://example.wordpress.com/feed/rdf/', { key: 'wordpress:posts', format: 'rdf' }],
+  ['https://example.wordpress.com/?feed=rdf', { key: 'wordpress:posts', format: 'rdf' }],
+  ['https://example.edublogs.org/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.home.blog/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.hypotheses.org/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['http://example.unblog.fr/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wpcomstaging.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
+  ['https://example.wordpress.com/comments/feed/', { key: 'wordpress:comments', format: 'rss' }],
+  [
+    'https://example.wordpress.com/comments/feed/rss2/',
+    { key: 'wordpress:comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/?feed=comments-rss2',
+    { key: 'wordpress:comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/comments/feed/rss/',
+    { key: 'wordpress:comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/comments/feed/atom/',
+    { key: 'wordpress:comments', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/?feed=comments-atom',
+    { key: 'wordpress:comments', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/Category/news/feed/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/feed/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/c%2B%2B/?feed=rss',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/rss2/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=rss2',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/rss/',
+    { key: 'wordpress:category', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/atom/',
+    { key: 'wordpress:category', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=atom',
+    { key: 'wordpress:category', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/rdf/',
+    { key: 'wordpress:category', format: 'rdf' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=rdf',
+    { key: 'wordpress:category', format: 'rdf' },
+  ],
+  ['https://example.wordpress.com/tag/news/feed/', { key: 'wordpress:tag', format: 'rss' }],
+  ['https://example.wordpress.com/tag/news/?feed=rss', { key: 'wordpress:tag', format: 'rss' }],
+  ['https://example.wordpress.com/tag/news/feed/rss2/', { key: 'wordpress:tag', format: 'rss' }],
+  ['https://example.wordpress.com/tag/news/?feed=rss2', { key: 'wordpress:tag', format: 'rss' }],
+  ['https://example.wordpress.com/tag/news/feed/rss/', { key: 'wordpress:tag', format: 'rss' }],
+  ['https://example.wordpress.com/tag/news/feed/atom/', { key: 'wordpress:tag', format: 'atom' }],
+  ['https://example.wordpress.com/tag/news/?feed=atom', { key: 'wordpress:tag', format: 'atom' }],
+  ['https://example.wordpress.com/tag/news/feed/rdf/', { key: 'wordpress:tag', format: 'rdf' }],
+  ['https://example.wordpress.com/tag/news/?feed=rdf', { key: 'wordpress:tag', format: 'rdf' }],
+  ['https://example.wordpress.com/author/alice/feed/', { key: 'wordpress:author', format: 'rss' }],
+  [
+    'https://example.wordpress.com/author/alice/?feed=rss',
+    { key: 'wordpress:author', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/feed/rss2/',
+    { key: 'wordpress:author', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=rss2',
+    { key: 'wordpress:author', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/feed/rss/',
+    { key: 'wordpress:author', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/feed/atom/',
+    { key: 'wordpress:author', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=atom',
+    { key: 'wordpress:author', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/feed/rdf/',
+    { key: 'wordpress:author', format: 'rdf' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=rdf',
+    { key: 'wordpress:author', format: 'rdf' },
+  ],
+  ['https://example.wordpress.com/2024/feed/', { key: 'wordpress:date-archive', format: 'rss' }],
+  ['https://example.wordpress.com/2024/06/feed/', { key: 'wordpress:date-archive', format: 'rss' }],
+  [
+    'https://example.wordpress.com/2024/06/15/feed/',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.hypotheses.org/date/2024/06/feed/',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/page/2/feed/',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=rss',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/feed/rss2/',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=rss2',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/feed/rss/',
+    { key: 'wordpress:date-archive', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/feed/atom/',
+    { key: 'wordpress:date-archive', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=atom',
+    { key: 'wordpress:date-archive', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/feed/rdf/',
+    { key: 'wordpress:date-archive', format: 'rdf' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=rdf',
+    { key: 'wordpress:date-archive', format: 'rdf' },
+  ],
+  [
+    'https://example.edublogs.org/2024/06/hello-world/feed/',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/?feed=rss',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/feed/rss2/',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/?feed=rss2',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/feed/rss/',
+    { key: 'wordpress:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/feed/atom/',
+    { key: 'wordpress:post-comments', format: 'atom' },
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/?feed=atom',
+    { key: 'wordpress:post-comments', format: 'atom' },
+  ],
+  ['https://example.wordpress.com/about/feed/', { key: 'wordpress:post-comments', format: 'rss' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://example.wordpress.com/?feed=rss', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/feed/rss2/', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/?feed=rss2', 'https://example.wordpress.com/feed/'],
+  ['https://example.wordpress.com/?feed=atom', 'https://example.wordpress.com/feed/atom/'],
+  ['https://example.wordpress.com/?feed=rdf', 'https://example.wordpress.com/feed/rdf/'],
+  [
+    'https://example.wordpress.com/comments/feed/rss2/',
+    'https://example.wordpress.com/comments/feed/',
+  ],
+  [
+    'https://example.wordpress.com/?feed=comments-rss2',
+    'https://example.wordpress.com/comments/feed/',
+  ],
+  [
+    'https://example.wordpress.com/?feed=comments-atom',
+    'https://example.wordpress.com/comments/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/?feed=rss',
+    'https://example.wordpress.com/category/news/local/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/rss2/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/c%2B%2B/?feed=rss2',
+    'https://example.wordpress.com/category/c%2B%2B/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=atom',
+    'https://example.wordpress.com/category/news/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/?feed=rdf',
+    'https://example.wordpress.com/category/news/feed/rdf/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/?feed=rss',
+    'https://example.wordpress.com/tag/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/feed/rss2/',
+    'https://example.wordpress.com/tag/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/?feed=rss2',
+    'https://example.wordpress.com/tag/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/?feed=atom',
+    'https://example.wordpress.com/tag/news/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/?feed=rdf',
+    'https://example.wordpress.com/tag/news/feed/rdf/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=rss',
+    'https://example.wordpress.com/author/alice/feed/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/feed/rss2/',
+    'https://example.wordpress.com/author/alice/feed/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=rss2',
+    'https://example.wordpress.com/author/alice/feed/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=atom',
+    'https://example.wordpress.com/author/alice/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/?feed=rdf',
+    'https://example.wordpress.com/author/alice/feed/rdf/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=rss',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/feed/rss2/',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=rss2',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=atom',
+    'https://example.wordpress.com/2024/06/feed/atom/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/?feed=rdf',
+    'https://example.wordpress.com/2024/06/feed/rdf/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/?feed=rss',
+    'https://example.wordpress.com/2024/06/hello-world/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/feed/rss2/',
+    'https://example.wordpress.com/2024/06/hello-world/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/?feed=rss2',
+    'https://example.wordpress.com/2024/06/hello-world/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/?feed=atom',
+    'https://example.wordpress.com/2024/06/hello-world/feed/atom/',
+  ],
+]
+
+const rssPathCases: Array<[string, string]> = [
+  ['https://example.wordpress.com/feed/rss/', 'https://example.wordpress.com/feed/'],
+  [
+    'https://example.wordpress.com/comments/feed/rss/',
+    'https://example.wordpress.com/comments/feed/',
+  ],
+  [
+    'https://example.wordpress.com/category/news/feed/rss/',
+    'https://example.wordpress.com/category/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/tag/news/feed/rss/',
+    'https://example.wordpress.com/tag/news/feed/',
+  ],
+  [
+    'https://example.wordpress.com/author/alice/feed/rss/',
+    'https://example.wordpress.com/author/alice/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/feed/rss/',
+    'https://example.wordpress.com/2024/06/feed/',
+  ],
+  [
+    'https://example.wordpress.com/2024/06/hello-world/feed/rss/',
+    'https://example.wordpress.com/2024/06/hello-world/feed/',
+  ],
+]
+
+const mainSpellings: Array<string> = [
   'https://example.wordpress.com/feed/',
-  'https://example.wordpress.com/?feed=atom',
-  'https://example.wordpress.com/tag/news/feed/rdf/',
-  'https://example.edublogs.org/2024/06/hello-world/feed/',
+  'https://example.wordpress.com/feed/atom/',
+  'https://example.wordpress.com/feed/rdf/',
+  'https://example.wordpress.com/comments/feed/',
+  'https://example.wordpress.com/comments/feed/atom/',
+  'https://example.wordpress.com/category/news/feed/',
+  'https://example.wordpress.com/tag/news/feed/atom/',
+  'https://example.wordpress.com/author/alice/feed/rdf/',
+  'https://example.wordpress.com/2024/06/feed/',
+  'https://example.wordpress.com/2024/06/hello-world/feed/',
+]
+
+const tenantFeedCases: Array<[string, Record<string, string>, FeedFormat, string]> = [
+  ['posts', {}, 'rss', 'https://example.wordpress.com/feed/'],
+  ['posts', {}, 'atom', 'https://example.wordpress.com/feed/atom/'],
+  ['posts', {}, 'rdf', 'https://example.wordpress.com/feed/rdf/'],
+  ['comments', {}, 'rss', 'https://example.wordpress.com/comments/feed/'],
+  ['comments', {}, 'atom', 'https://example.wordpress.com/comments/feed/atom/'],
+  [
+    'category',
+    { category: 'news/local' },
+    'rss',
+    'https://example.wordpress.com/category/news/local/feed/',
+  ],
+  ['tag', { tag: 'news' }, 'atom', 'https://example.wordpress.com/tag/news/feed/atom/'],
+  ['author', { author: 'alice' }, 'rdf', 'https://example.wordpress.com/author/alice/feed/rdf/'],
+  ['date-archive', { date: '2024/06' }, 'rss', 'https://example.wordpress.com/2024/06/feed/'],
+  [
+    'date-archive',
+    { date: 'date/2024/06/15' },
+    'atom',
+    'https://example.wordpress.com/date/2024/06/15/feed/atom/',
+  ],
+  [
+    'post-comments',
+    { post: '2024/06/hello-world' },
+    'rss',
+    'https://example.wordpress.com/2024/06/hello-world/feed/',
+  ],
+  ['post-comments', { post: 'about' }, 'atom', 'https://example.wordpress.com/about/feed/atom/'],
+]
+
+const refusedValueCases: Array<[string, Record<string, string>]> = [
+  ['date-archive', { date: 'hello-world' }],
+  ['date-archive', { date: '2024/6' }],
+  ['post-comments', { post: 'wp-admin' }],
+  ['post-comments', { post: 'search/news' }],
+  ['post-comments', { post: 'category' }],
+  ['post-comments', { post: 'about/feed' }],
+  ['post-comments', { post: 'page/2' }],
+  ['category', { category: 'news/feed' }],
+  ['tag', { tag: 'news/feed' }],
+  ['author', { author: 'alice/feed' }],
 ]
 
 const archiveFeedCases: Array<[string, FeedFormat, string]> = [
@@ -160,7 +565,216 @@ const pageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
 
 describe('wordpress', () => {
   describe('getFeedHint', () => {
-    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+    it.each(siteValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the tag hint for the feed of the tag named feed', () => {
+      const value = 'https://example.wordpress.com/tag/feed/feed/'
+      const expected: FeedHint = { key: 'wordpress:tag', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the tag hint for the feed query of the tag named feed', () => {
+      const value = 'https://example.wordpress.com/tag/feed/?feed=atom'
+      const expected: FeedHint = { key: 'wordpress:tag', format: 'atom' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint for a post under a year that is no month', () => {
+      const value = 'https://example.wordpress.com/2024/hello-world/feed/'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint for a path of three digits', () => {
+      const value = 'https://example.wordpress.com/123/feed/'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint for the post whose slug is comments', () => {
+      const value = 'https://example.wordpress.com/2024/06/15/comments/feed/'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint for a slug starting with wp-', () => {
+      const value = 'https://example.wordpress.com/wp-tips-for-beginners/feed/'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the posts hint for a feed with a parameter no row names', () => {
+      const value = 'https://example.wordpress.com/feed/?utm_source=newsletter'
+      const expected: FeedHint = { key: 'wordpress:posts', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it.todo('should return the post comments hint for a hypotheses.org post id of four digits', () => {
+      // hypotheses.org posts are /{post_id} and its date archives sit under /date/, so
+      // https://example.hypotheses.org/1009/feed/ is a post's feed. A check sees no host, so the
+      // table reads it as the year 1009, and feedscout's handler corrects it.
+    })
+
+    it('should return undefined for the home page', () => {
+      const value = 'https://example.wordpress.com/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://example.wordpress.com/2024/06/hello-world/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'https://example.wordpress.com/category/news/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the page of the tag named feed', () => {
+      const value = 'https://example.wordpress.com/tag/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the page of the category named feed', () => {
+      const value = 'https://example.wordpress.com/category/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the page of the author named feed', () => {
+      const value = 'https://example.wordpress.com/author/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query on an archive route without its slug', () => {
+      const value = 'https://example.wordpress.com/category/?feed=rss'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a plugin feed under the feed path', () => {
+      const value = 'https://example.wordpress.com/feed/podcast/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query value no row lists', () => {
+      const value = 'https://example.wordpress.com/?feed=podcast'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the RDF form of a post comments feed', () => {
+      const value = 'https://example.wordpress.com/2024/06/hello-world/feed/rdf/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the RDF query of a post comments feed', () => {
+      const value = 'https://example.wordpress.com/2024/06/hello-world/?feed=rdf'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the RDF form of the site comments feed', () => {
+      const value = 'https://example.wordpress.com/comments/feed/rdf/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the site comments query on a post', () => {
+      const value = 'https://example.wordpress.com/2024/06/hello-world/?feed=comments-rss2'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under the admin folder', () => {
+      const value = 'https://example.wordpress.com/wp-admin/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed query on a script', () => {
+      const value = 'https://example.wordpress.com/wp-login.php?feed=rss'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed of a search', () => {
+      const value = 'https://example.wordpress.com/search/news/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under a page number of the home', () => {
+      const value = 'https://example.wordpress.com/page/2/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under the feed path', () => {
+      const value = 'https://example.wordpress.com/feed/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path with a feed query of another format', () => {
+      const value = 'https://example.wordpress.com/feed/?feed=atom'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed path with a feed query', () => {
+      const value = 'https://example.wordpress.com/category/news/feed/?feed=atom'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a tenant', () => {
+      const value = 'https://www.example.wordpress.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.wordpress.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://wordpress.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www', () => {
+      const value = 'https://www.wordpress.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a WP Engine domain', () => {
+      const value = 'https://example.wpengine.com/feed/'
+
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
@@ -261,6 +875,56 @@ describe('wordpress', () => {
 
       expect(wordpress.feeds.getFeedUrl('category', value, 'rss')).toBeUndefined()
     })
+
+    it.each(tenantFeedCases)(
+      'should build the %s feed of a tenant from %o as %s',
+      (key, params, format, expected) => {
+        const value = 'https://example.wordpress.com/about/'
+        const pageFeeds = wordpress.feeds.forUrl(value)
+
+        expect(pageFeeds?.getFeedUrl(key, params, format)).toBe(expected)
+      },
+    )
+
+    it('should keep the http scheme of a tenant page', () => {
+      const value = 'http://example.unblog.fr/2010/11/14/hello-world/'
+      const params = { tag: 'news' }
+      const expected = 'http://example.unblog.fr/tag/news/feed/'
+      const pageFeeds = wordpress.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
+    })
+
+    it.each(refusedValueCases)(
+      'should return undefined for the %s feed of a tenant from the refused %o',
+      (key, params) => {
+        const value = 'https://example.wordpress.com/about/'
+        const pageFeeds = wordpress.feeds.forUrl(value)
+
+        expect(pageFeeds?.getFeedUrl(key, params, 'rss')).toBeUndefined()
+      },
+    )
+
+    it('should build the category feed of the category named feed', () => {
+      const value = 'https://example.wordpress.com/about/'
+      const params = { category: 'feed' }
+      const expected = 'https://example.wordpress.com/category/feed/feed/'
+      const pageFeeds = wordpress.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the category feed of a tenant page from a root and a path', () => {
+      const value = 'https://example.wordpress.com/about/'
+      const params = {
+        root: 'https://example.wordpress.com',
+        path: '/category/news',
+      }
+      const expected = 'https://example.wordpress.com/category/news/feed/'
+      const pageFeeds = wordpress.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -340,8 +1004,46 @@ describe('wordpress', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an alias spelling of the posts feed', () => {
-      const value = 'https://example.wordpress.com/?feed=rss2'
+    it.each(mainUrlCases)('should rewrite %s to %s', (value, expected) => {
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+    })
+
+    it.each(rssPathCases)('should rewrite the /feed/rss/ spelling %s to %s', (value, expected) => {
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+    })
+
+    it.each(mainSpellings)('should return undefined for the main spelling %s', (value) => {
+      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    })
+
+    it('should keep the http scheme of a tenant', () => {
+      const value = 'http://example.unblog.fr/?feed=rss2'
+      const expected = 'http://example.unblog.fr/feed/'
+
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+    })
+
+    it('should keep a parameter no row names', () => {
+      const value = 'https://example.wordpress.com/?feed=rss2&utm_source=newsletter'
+      const expected = 'https://example.wordpress.com/feed/?utm_source=newsletter'
+
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+    })
+
+    it('should return undefined for an alias without its trailing slash', () => {
+      const value = 'https://example.wordpress.com/feed/rss2'
+
+      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    })
+
+    it('should return undefined for an alias in another letter case', () => {
+      const value = 'https://example.wordpress.com/Feed/RSS2/'
+
+      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    })
+
+    it('should return undefined for an alias spelling on a site of its own domain', () => {
+      const value = 'https://example.com/?feed=rss2'
 
       expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
     })
