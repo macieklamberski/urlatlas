@@ -7,6 +7,11 @@ type PlayerRow = UrlRow & { ratio?: string }
 
 const regionLocaleRegex = /^[a-z]{2}-[A-Z]{2}$/
 const digitsRegex = /^\d+$/
+const hexRegex = /^[0-9a-f]+$/i
+const globalDigitsRegex = /^\d+$/g
+const stickyDigitsRegex = /^\d+$/y
+const endAnchoredDigitsRegex = /\d+$/
+const startAnchoredDigitsRegex = /^\d+/
 
 const playerRows: Array<PlayerRow> = [
   {
@@ -502,6 +507,25 @@ const checkedRepeat = defineUrls(
     { key: 'other', main: 'https://example.com/search?types={type}&other=b' },
   ],
   { checks: { count: (value) => digitsRegex.test(value) } },
+)
+
+const checkedByRegex = defineUrls(
+  [
+    {
+      key: 'item',
+      main: 'https://example.com/items/{id}',
+      aliases: ['https://example.com/item?id={id}'],
+    },
+    { key: 'tag', main: 'https://example.com/tags/{tag}' },
+    { key: 'commit', main: 'https://example.com/commits/{hash}' },
+  ],
+  {
+    checks: {
+      id: digitsRegex,
+      tag: (value) => isAnyOf(value, ['news', 'tech']),
+      hash: hexRegex,
+    },
+  },
 )
 
 const movedFormat = defineUrls([
@@ -3104,6 +3128,115 @@ describe('defineUrls', () => {
       const value = 'https://example.com/search?types=a&types=bad&other=b'
 
       expect(checkedRepeat.read(value)).toBeUndefined()
+    })
+  })
+
+  describe('with a pattern as a check', () => {
+    it('should read a value the pattern takes', () => {
+      const value = 'https://example.com/items/123'
+      const match = checkedByRegex.read(value)
+
+      expect(match?.key).toBe('item')
+    })
+
+    it('should return undefined for a value the pattern refuses', () => {
+      const value = 'https://example.com/items/alice'
+
+      expect(checkedByRegex.read(value)).toBeUndefined()
+    })
+
+    it('should build a URL from a value the pattern takes', () => {
+      const value = { id: '123' }
+      const expected = 'https://example.com/items/123'
+
+      expect(checkedByRegex.build('item', value)).toBe(expected)
+    })
+
+    it('should build no URL from a value the pattern refuses', () => {
+      const value = { id: 'alice' }
+
+      expect(checkedByRegex.build('item', value)).toBeUndefined()
+    })
+
+    it('should write the main URL of a value the pattern takes', () => {
+      const value = 'https://example.com/item?id=123'
+      const expected = 'https://example.com/items/123'
+
+      expect(checkedByRegex.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should write no main URL of a value the pattern refuses', () => {
+      const value = 'https://example.com/item?id=alice'
+
+      expect(checkedByRegex.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should read a value in the other letter case under a pattern with the i flag', () => {
+      const value = 'https://example.com/commits/5F3A'
+      const match = checkedByRegex.read(value)
+
+      expect(match?.key).toBe('commit')
+    })
+
+    it('should read a value a function takes beside a pattern', () => {
+      const value = 'https://example.com/tags/news'
+      const match = checkedByRegex.read(value)
+
+      expect(match?.key).toBe('tag')
+    })
+
+    it('should return undefined for a value a function refuses beside a pattern', () => {
+      const value = 'https://example.com/tags/sports'
+
+      expect(checkedByRegex.read(value)).toBeUndefined()
+    })
+
+    it('should throw for a pattern with the g flag', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'item', main: 'https://example.com/items/{id}' }], {
+          checks: { id: globalDigitsRegex },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The check of id is a pattern with a g or y flag, which answers differently on a second call',
+      )
+    })
+
+    it('should throw for a pattern with the y flag', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'item', main: 'https://example.com/items/{id}' }], {
+          checks: { id: stickyDigitsRegex },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The check of id is a pattern with a g or y flag, which answers differently on a second call',
+      )
+    })
+
+    it('should throw for a pattern without ^ at its start', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'item', main: 'https://example.com/items/{id}' }], {
+          checks: { id: endAnchoredDigitsRegex },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The check of id is a pattern without ^ at its start and $ at its end',
+      )
+    })
+
+    it('should throw for a pattern without $ at its end', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'item', main: 'https://example.com/items/{id}' }], {
+          checks: { id: startAnchoredDigitsRegex },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The check of id is a pattern without ^ at its start and $ at its end',
+      )
     })
   })
 
