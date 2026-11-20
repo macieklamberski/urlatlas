@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['promodj.com', 'www.promodj.com'] }
 
-const feeds = defineFeedUrls('promodj', [
+const feeds = [
   {
     key: 'podcast',
     main: 'https://promodj.com/{username}/podcast.xml',
@@ -13,9 +14,12 @@ const feeds = defineFeedUrls('promodj', [
   { key: 'blog', main: 'https://promodj.com/{username}/blog.xml' },
   { key: 'favorites', main: 'https://promodj.com/{username}/bookmarks.xml' },
   { key: 'events', main: 'https://promodj.com/{username}/avisha.xml' },
-])
+] as const
+
+const pages = [] as const
 
 export const promodj = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('promodj', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

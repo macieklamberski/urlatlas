@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // A repository runs on its own domain and is known only by its marker, so its search feeds are
 // built here, under the REST API root, but not claimed. DSpace 6 and older feeds are the links the
 // page prints.
-const feeds = defineFeedUrls('dspace', [
+const feeds = [
   {
     key: 'collection',
     main: '{root}/opensearch/search?format=atom&scope={uuid}&query=*',
@@ -27,8 +28,11 @@ const feeds = defineFeedUrls('dspace', [
   },
   { key: 'site', main: '{root}/opensearch/search?format=atom&query=*', format: 'atom' },
   { key: 'site', main: '{root}/opensearch/search?format=rss&query=*', format: 'rss' },
-])
+] as const
+
+const pages = [] as const
 
 export const dspace = {
-  feeds,
+  feeds: defineFeedUrls('dspace', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

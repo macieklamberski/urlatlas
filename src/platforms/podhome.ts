@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['serve.podhome.fm'] }
 
@@ -8,13 +9,14 @@ const hosts = { exact: ['serve.podhome.fm'] }
 const feedIdRegex =
   /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{32})$/i
 
-const feeds = defineFeedUrls(
-  'podhome',
-  [{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{feedId}' }],
-  { checks: { feedId: feedIdRegex } },
-)
+const checks = { feedId: feedIdRegex }
+
+const feeds = [{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{feedId}' }] as const
+
+const pages = [] as const
 
 export const podhome = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('podhome', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

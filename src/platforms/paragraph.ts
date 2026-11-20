@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['paragraph.com', 'www.paragraph.com'] }
 
 // A blog page links `/@{username}/rss.xml`, and `/feed` and `/rss` answer 308 to it. The
 // api.paragraph.com feed holds the same posts under other guids, and `/api/blogs/rss/` answers 308
 // to the linked feed.
-const feeds = defineFeedUrls('paragraph', [
+const feeds = [
   {
     key: 'blog',
     main: 'https://paragraph.com/@{username}/rss.xml',
@@ -17,9 +18,12 @@ const feeds = defineFeedUrls('paragraph', [
     ],
   },
   { key: 'blog', main: 'https://api.paragraph.com/blogs/rss/@{username}' },
-])
+] as const
+
+const pages = [] as const
 
 export const paragraph = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('paragraph', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

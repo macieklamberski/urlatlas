@@ -140,31 +140,33 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
 
 // Blogger serves every feed of a blog under the blog's id on www.blogger.com. The id names no
 // blog host, so these feeds are no alias of a blogspot.com one.
-const feeds = defineFeedUrls(
-  'blogger',
-  [
-    {
-      key: 'feed',
-      main: 'https://www.blogger.com/feeds/{path*}',
-      format: 'atom',
-      aliases: ['https://beta.blogger.com/feeds/{path*}'],
-    },
-    {
-      key: 'feed',
-      main: 'https://www.blogger.com/feeds/{path*}?alt=rss',
-      format: 'rss',
-      aliases: ['https://beta.blogger.com/feeds/{path*}?alt=rss'],
-    },
-  ],
-  { keptParams: feedParams },
-)
+const feeds = [
+  {
+    key: 'feed',
+    main: 'https://www.blogger.com/feeds/{path*}',
+    format: 'atom',
+    aliases: ['https://beta.blogger.com/feeds/{path*}'],
+  },
+  {
+    key: 'feed',
+    main: 'https://www.blogger.com/feeds/{path*}?alt=rss',
+    format: 'rss',
+    aliases: ['https://beta.blogger.com/feeds/{path*}?alt=rss'],
+  },
+] as const
 
-const sites = defineUrls([
+const sites = [
   { key: 'site', main: 'https://www.blogger.com', aliases: ['https://beta.blogger.com'] },
-])
+] as const
+
+const pages = [] as const
 
 export const blogger = {
   hosts,
-  feeds: withDefaultAltDropped(feeds, feedHostRegex),
-  sites,
+  feeds: withDefaultAltDropped(
+    defineFeedUrls('blogger', feeds, { keptParams: feedParams }),
+    feedHostRegex,
+  ),
+  sites: defineUrls(sites),
+  pages: defineUrls(pages),
 } satisfies Platform

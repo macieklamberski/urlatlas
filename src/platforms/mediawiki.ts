@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // A wiki runs on its own domain, under its script path, and is known only by its marker, so its
 // feeds are built here but not claimed. Its pages link a title encoded as a form, as
 // `title=Talk%3AMain+Page`.
-const feeds = defineFeedUrls('mediawiki', [
+const feeds = [
   {
     key: 'history',
     main: '{root}/index.php?title={title}&action=history&feed=atom',
@@ -17,8 +18,11 @@ const feeds = defineFeedUrls('mediawiki', [
     format: 'atom',
     queryEncoding: 'form',
   },
-])
+] as const
+
+const pages = [] as const
 
 export const mediawiki = {
-  feeds,
+  feeds: defineFeedUrls('mediawiki', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

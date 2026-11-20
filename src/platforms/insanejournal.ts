@@ -1,5 +1,6 @@
 import type { FeedUrlRow, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 type JournalFeedKey = 'posts' | 'posts-tag' | 'userpics'
@@ -22,57 +23,55 @@ const pathRows = hosts.exact.flatMap((host): Array<FeedUrlRow<JournalFeedKey>> =
   ]
 })
 
+// A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
+// site.
+const checks = { journal: dotlessRegex }
+
 // A feed under a journal's path is built on the host of its page, so the build rows come first:
 // a page fills the `{host}` of a subdomain row too.
-const feeds = defineFeedUrls<JournalFeedKey>(
-  'insanejournal',
-  [
-    {
-      key: 'posts-tag',
-      main: '{scheme}://{host}/{journal}/data/rss?tag={tag}',
-      format: 'rss',
-      isBuildOnly: true,
-    },
-    {
-      key: 'posts-tag',
-      main: '{scheme}://{host}/{journal}/data/atom?tag={tag}',
-      format: 'atom',
-      isBuildOnly: true,
-    },
-    {
-      key: 'posts',
-      main: '{scheme}://{host}/{journal}/data/rss',
-      format: 'rss',
-      isBuildOnly: true,
-    },
-    {
-      key: 'posts',
-      main: '{scheme}://{host}/{journal}/data/atom',
-      format: 'atom',
-      isBuildOnly: true,
-    },
-    {
-      key: 'userpics',
-      main: '{scheme}://{host}/{journal}/data/userpics',
-      format: 'atom',
-      isBuildOnly: true,
-    },
-    ...pathRows,
-    { key: 'posts-tag', main: '{scheme}://{host}/data/rss?tag={tag}', format: 'rss' },
-    { key: 'posts-tag', main: '{scheme}://{host}/data/atom?tag={tag}', format: 'atom' },
-    { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss' },
-    { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
-    { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom' },
-  ],
+const feeds = [
   {
-    hosts: { tenants: hosts.tenants },
-    // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
-    // site.
-    checks: { journal: dotlessRegex },
+    key: 'posts-tag',
+    main: '{scheme}://{host}/{journal}/data/rss?tag={tag}',
+    format: 'rss',
+    isBuildOnly: true,
   },
-)
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{host}/{journal}/data/atom?tag={tag}',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/{journal}/data/rss',
+    format: 'rss',
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/{journal}/data/atom',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  {
+    key: 'userpics',
+    main: '{scheme}://{host}/{journal}/data/userpics',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  ...pathRows,
+  { key: 'posts-tag', main: '{scheme}://{host}/data/rss?tag={tag}', format: 'rss' },
+  { key: 'posts-tag', main: '{scheme}://{host}/data/atom?tag={tag}', format: 'atom' },
+  { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss' },
+  { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
+  { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom' },
+] as const
+
+const pages = [] as const
 
 export const insanejournal = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('insanejournal', feeds, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
 } satisfies Platform
