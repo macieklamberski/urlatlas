@@ -32,12 +32,14 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
       format: 'atom',
     },
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'search',
       main: '{scheme}://{host}/rss.php?action=searchproducts&search_query={query}&type=rss',
       format: 'rss',
       aliases: ['{scheme}://{host}/rss.php?action=searchproducts&search_query={query}'],
     },
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'search',
       main: '{scheme}://{host}/rss.php?action=searchproducts&search_query={query}&type=atom',

@@ -18,7 +18,9 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}&filter_locale=0',
     },
     { key: 'user', main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'new', main: '{scheme}://{host}/{locale}/scripts.atom?sort=created' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
   ],
   // The first path segment is a locale, as `en` or `zh-CN`, and a user id is digits.

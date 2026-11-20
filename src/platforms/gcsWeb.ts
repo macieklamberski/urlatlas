@@ -20,8 +20,11 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/rss/sec-filings.xml?sub_group={group}',
     },
     { key: 'events', main: '{scheme}://{host}/rss/events.xml' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml?items={items}' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
   ],
   { hosts },

@@ -7,7 +7,9 @@ const hosts = { exact: ['bing.com', 'cn.bing.com', 'www.bing.com'] }
 const feeds = defineFeedUrls(
   'bing',
   [
+    // Removal candidate: a feed of the reader's own search.
     { key: 'search', main: '{scheme}://{host}/search?q={query}&format=rss' },
+    // Removal candidate: a feed of the reader's own search.
     { key: 'news', main: '{scheme}://{host}/news/search?q={query}&format=rss' },
   ],
   { hosts: { exact: hosts.exact } },

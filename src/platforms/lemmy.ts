@@ -4,20 +4,32 @@ import { defineFeedUrls } from '../utils/feeds.js'
 // Lemmy is self-hosted, so nothing in a feed URL names it and the table only builds. A sort and a
 // limit from the page carry into the feed, and the row with the most of them filled is built.
 const feeds = defineFeedUrls('lemmy', [
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'community', main: '{root}/feeds/c/{community}.xml?sort={sort}&limit={limit}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'community', main: '{root}/feeds/c/{community}.xml?sort={sort}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'community', main: '{root}/feeds/c/{community}.xml?limit={limit}' },
   { key: 'community', main: '{root}/feeds/c/{community}.xml' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'user', main: '{root}/feeds/u/{username}.xml?sort={sort}&limit={limit}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'user', main: '{root}/feeds/u/{username}.xml?sort={sort}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'user', main: '{root}/feeds/u/{username}.xml?limit={limit}' },
   { key: 'user', main: '{root}/feeds/u/{username}.xml' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'all', main: '{root}/feeds/all.xml?sort={sort}&limit={limit}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'all', main: '{root}/feeds/all.xml?sort={sort}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'all', main: '{root}/feeds/all.xml?limit={limit}' },
   { key: 'all', main: '{root}/feeds/all.xml' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'local', main: '{root}/feeds/local.xml?sort={sort}&limit={limit}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'local', main: '{root}/feeds/local.xml?sort={sort}' },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'local', main: '{root}/feeds/local.xml?limit={limit}' },
   { key: 'local', main: '{root}/feeds/local.xml' },
 ])

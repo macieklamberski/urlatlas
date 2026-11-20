@@ -9,11 +9,13 @@ const feeds = defineFeedUrls('internet-archive', [
     main: 'https://archive.org/services/collection-rss.php?collection={collection}',
     aliases: ['https://cors.archive.org/services/collection-rss.php?collection={collection}'],
   },
+  // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
     main: 'https://archive.org/services/collection-rss.php?query={query}',
     aliases: ['https://cors.archive.org/services/collection-rss.php?query={query}'],
   },
+  // Removal candidate: a feed of the reader's own search.
   // A row of its own: the advanced search reads `rows` and `fl[]`, which the search feed ignores,
   // so the two serve the same items only without them.
   { key: 'search', main: 'https://archive.org/advancedsearch.php?output=rss&q={query}' },

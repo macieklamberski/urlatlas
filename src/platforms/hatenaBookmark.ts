@@ -41,12 +41,14 @@ const feeds = defineFeedUrls(
       aliases: ['https://b.hatena.ne.jp/entrylist/all.rss'],
     },
     { key: 'new-category', main: 'https://b.hatena.ne.jp/entrylist/{category}.rss' },
+    // Removal candidate: a feed of the reader's own search.
     { key: 'search', main: 'https://b.hatena.ne.jp/q/{query}?{filters}&mode=rss' },
     { key: 'bookmarks', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss' },
     {
       key: 'user-tag',
       main: 'https://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}',
     },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?sort={sort}&mode=rss' },
     { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?mode=rss' },
   ],

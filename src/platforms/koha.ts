@@ -10,6 +10,7 @@ const hosts = { tenants: ['kohacatalog.com'] }
 const feeds = defineFeedUrls(
   'koha',
   [
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'search',
       main: '{scheme}://{host}/cgi-bin/koha/opac-search.pl?format=rss',

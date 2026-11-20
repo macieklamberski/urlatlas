@@ -10,10 +10,12 @@ const feeds = defineFeedUrls(
   [
     { key: 'news', main: '{scheme}://{host}/rss/news' },
     { key: 'events', main: '{scheme}://{host}/rss/evenement' },
+    // Removal candidate: a feed of one setting the reader picks.
     {
       key: 'filtered-events',
       main: '{scheme}://{host}/rss/evenement?type_id={typeId}&groupe_id={groupId}',
     },
+    // Removal candidate: a feed of one setting the reader picks.
     {
       key: 'filtered-events',
       main: '{scheme}://{host}/rss/evenement?type_id={typeId}',
