@@ -1,0 +1,167 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { odoo } from './odoo.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://acme.odoo.com/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
+  ['http://acme.odoo.com/blog/1/feed/', { key: 'odoo:blog', format: 'atom' }],
+  ['https://acme.odoo.com/fr/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
+  ['https://acme.odoo.com/fr_FR/blog/actualites-5/feed', { key: 'odoo:blog', format: 'atom' }],
+  ['http://acme.odoo.com/en_GB/blog/news-2/feed', { key: 'odoo:blog', format: 'atom' }],
+  ['https://acme.odoo.com/es_419/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
+]
+
+describe('odoo', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(odoo.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a feed under a prefix that names no language', () => {
+      const value = 'https://acme.odoo.com/xx/blog/news-1/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a word in place of the language', () => {
+      const value = 'https://acme.odoo.com/shop/blog/news-1/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog page on a database subdomain', () => {
+      const value = 'https://acme.odoo.com/blog/news-1'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path without a blog', () => {
+      const value = 'https://acme.odoo.com/blog/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/blog/news-1/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://odoo.com/blog/news-1/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www', () => {
+      const value = 'https://www.odoo.com/blog/odoo-news-5/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://shop.acme.odoo.com/blog/news-1/feed'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not a url'
+
+      expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the blog feed on a database subdomain', () => {
+      const value = { blog: 'news-1' }
+      const expected = 'https://acme.odoo.com/blog/news-1/feed'
+      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/blog/news-1/a-post-12')
+
+      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+    })
+
+    it('should keep the http scheme and drop the language prefix of the page', () => {
+      const value = { blog: 'news-1' }
+      const expected = 'http://acme.odoo.com/blog/news-1/feed'
+      const pageFeeds = odoo.feeds.forUrl('http://acme.odoo.com/fr/blog/news-1')
+
+      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the blog feed on a custom domain', () => {
+      const value = { blog: 'news-1' }
+      const expected = 'https://www.example.com/blog/news-1/feed'
+      const pageFeeds = odoo.feeds.forUrl('https://www.example.com/blog/news-1')
+
+      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+    })
+
+    it('should encode a space in a blog', () => {
+      const value = { blog: 'our news-1' }
+      const expected = 'https://acme.odoo.com/blog/our%20news-1/feed'
+      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/')
+
+      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a blog', () => {
+      const value = {}
+      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/')
+
+      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for a feed without the page of a site', () => {
+      const value = { blog: 'news-1' }
+
+      expect(odoo.feeds.getFeedUrl('blog', value, 'atom')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the blog feed of a site with its hint', () => {
+      const value = { blog: 'news-1' }
+      const expected: FeedEntry = {
+        uri: 'https://acme.odoo.com/blog/news-1/feed',
+        hint: { key: 'odoo:blog', format: 'atom' },
+      }
+      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/blog/news-1')
+
+      expect(pageFeeds?.getFeedEntry('blog', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a blog feed already on its main URL', () => {
+      const value = 'https://acme.odoo.com/blog/news-1/feed'
+
+      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed over http, which is no alias of https', () => {
+      const value = 'http://acme.odoo.com/blog/news-1/feed'
+
+      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a language, which is no alias of the bare feed', () => {
+      const value = 'https://acme.odoo.com/fr_FR/blog/news-1/feed'
+
+      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a prefix that names no language', () => {
+      const value = 'https://acme.odoo.com/xx/blog/news-1/feed'
+
+      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/blog/news-1/feed'
+
+      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    })
+  })
+})

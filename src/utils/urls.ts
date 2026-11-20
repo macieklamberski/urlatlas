@@ -1,6 +1,12 @@
-import { getSubdomain, isAnyOf } from 'trousse'
+import { escapeRegex, getSubdomain, isAnyOf } from 'trousse'
 
 export const digitsRegex = /^\d+$/
+
+// A brand's domain under any top-level domain of two or more letters, or under a `co.` or `com.`
+// country second level, as `example.de`, `example.cat`, `example.co.uk` and `example.com.br`.
+export const getBrandDomainRegex = (brand: string): RegExp => {
+  return new RegExp(`^${escapeRegex(brand)}\\.(?:[a-z]{2,}|(?:co|com)\\.[a-z]{2})$`)
+}
 
 // The subdomain a platform gives one of its users: a single label other than `www`, which is the
 // platform's own site everywhere.

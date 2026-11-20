@@ -1,0 +1,196 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { seesaa } from './seesaa.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.seesaa.net/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
+  ['http://alice.seesaa.net/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
+  ['https://alice.seesaa.net/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
+  ['http://alice.seesaa.net/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
+  ['https://alice.seesaa.net/index_custom.rdf', { key: 'seesaa:podcast', format: 'rss' }],
+  ['https://alice.seesaa.space/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
+  ['https://alice.seesaa.space/index_custom.rdf', { key: 'seesaa:podcast', format: 'rss' }],
+  ['https://alice.seesaa.co.jp/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
+  ['https://alice.iiblog.jp/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
+  ['https://alice.sokuho.org/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
+  ['http://alice.stablo.jp/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
+  ['http://alice.stablo.jp/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
+  ['https://alice.xblog.jp/index_custom.rdf', { key: 'seesaa:podcast', format: 'rss' }],
+]
+
+describe('seesaa', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(seesaa.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an article page', () => {
+      const value = 'https://alice.seesaa.net/article/123.html'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed name the table does not hold', () => {
+      const value = 'https://alice.seesaa.net/index.xml'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed name below a path', () => {
+      const value = 'https://alice.seesaa.net/category/index20.rdf'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a blog image host', () => {
+      const value = 'https://alice.up.seesaa.net/index.rdf'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://seesaa.net/index.rdf'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.seesaa.net/index.rdf'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a listed domain under another top-level domain', () => {
+      const value = 'https://alice.iiblog.com/index20.rdf'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/index.rdf'
+
+      expect(seesaa.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of a blog', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.seesaa.net',
+      }
+      const expected = 'https://alice.seesaa.net/index20.rdf'
+
+      expect(seesaa.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the RDF posts feed of a blog', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.seesaa.net',
+      }
+      const expected = 'https://alice.seesaa.net/index.rdf'
+
+      expect(seesaa.feeds.getFeedUrl('posts', value, 'rdf')).toBe(expected)
+    })
+
+    it('should build the posts feed of a stablo.jp blog over http', () => {
+      const value = {
+        scheme: 'http',
+        host: 'alice.stablo.jp',
+      }
+      const expected = 'http://alice.stablo.jp/index20.rdf'
+
+      expect(seesaa.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the podcast feed of a blog', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.seesaa.net',
+      }
+      const expected = 'https://alice.seesaa.net/index_custom.rdf'
+
+      expect(seesaa.feeds.getFeedUrl('podcast', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a host', () => {
+      const value = {}
+
+      expect(seesaa.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RDF posts feed with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'alice.seesaa.net',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://alice.seesaa.net/index.rdf',
+        hint: {
+          key: 'seesaa:posts',
+          format: 'rdf',
+        },
+      }
+
+      expect(seesaa.feeds.getFeedEntry('posts', value, 'rdf')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the posts feed on the host of an article page', () => {
+      const value = 'https://alice.seesaa.net/article/123.html'
+      const expected = 'https://alice.seesaa.net/index20.rdf'
+      const pageFeeds = seesaa.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the posts feed under a scheme passed for a stablo.jp page', () => {
+      const value = 'https://alice.stablo.jp/'
+      const params = { scheme: 'http' }
+      const expected = 'http://alice.stablo.jp/index20.rdf'
+      const pageFeeds = seesaa.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the podcast feed under a scheme passed for an http page', () => {
+      const value = 'http://alice.xblog.jp/'
+      const params = { scheme: 'https' }
+      const expected = 'https://alice.xblog.jp/index_custom.rdf'
+      const pageFeeds = seesaa.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast', params, 'rss')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'https://alice.seesaa.net/index20.rdf'
+
+      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed over http', () => {
+      const value = 'http://alice.stablo.jp/index20.rdf'
+
+      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+    })
+
+    it('should return undefined for an RDF posts feed, which is no alias of the RSS feed', () => {
+      const value = 'https://alice.seesaa.net/index.rdf'
+
+      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/index20.rdf'
+
+      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+    })
+  })
+})

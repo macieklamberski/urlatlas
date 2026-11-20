@@ -1,0 +1,67 @@
+import { isLocale } from 'trousse'
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+
+const hosts = { tenants: ['estranky.cz', 'estranky.sk'] }
+
+// A site keeps the scheme it picked. A site in another language serves its feeds under the language
+// segment too, as `/rss/en/slices/l/homepage/data.xml`. A section feed and the Web Slices of one
+// article, section or photo folder carry its id, which no page URL names, so they are only claimed.
+const feeds = defineFeedUrls(
+  'estranky',
+  [
+    {
+      key: 'posts',
+      main: '{scheme}://{host}/rss/articles/data.xml',
+      aliases: [
+        // Any file name under `/rss/articles/` serves the posts feed.
+        '{scheme}://{host}/rss/articles/photos.xml',
+        '{scheme}://{host}/rss/articles/comments.xml',
+      ],
+    },
+    { key: 'posts', main: '{scheme}://{host}/rss/{language}/articles/data.xml' },
+    { key: 'photos', main: '{scheme}://{host}/rss/photos/data.xml' },
+    { key: 'photos', main: '{scheme}://{host}/rss/{language}/photos/data.xml' },
+    { key: 'comments', main: '{scheme}://{host}/rss/comments/data.xml' },
+    { key: 'comments', main: '{scheme}://{host}/rss/{language}/comments/data.xml' },
+    { key: 'homepage-slice', main: '{scheme}://{host}/rss/slices/l/homepage/data.xml' },
+    {
+      key: 'homepage-slice',
+      main: '{scheme}://{host}/rss/{language}/slices/l/homepage/data.xml',
+    },
+    { key: 'photos-slice', main: '{scheme}://{host}/rss/slices/l/photos/data.xml' },
+    {
+      key: 'photos-slice',
+      main: '{scheme}://{host}/rss/{language}/slices/l/photos/data.xml',
+    },
+    { key: 'section', main: '{scheme}://{host}/rss/section/{section}/data.xml' },
+    {
+      key: 'section',
+      main: '{scheme}://{host}/rss/{language}/section/{section}/data.xml',
+    },
+    { key: 'article-slice', main: '{scheme}://{host}/rss/slices/a/{article}/data.xml' },
+    {
+      key: 'article-slice',
+      main: '{scheme}://{host}/rss/{language}/slices/a/{article}/data.xml',
+    },
+    { key: 'section-slice', main: '{scheme}://{host}/rss/slices/s/{section}/data.xml' },
+    {
+      key: 'section-slice',
+      main: '{scheme}://{host}/rss/{language}/slices/s/{section}/data.xml',
+    },
+    {
+      key: 'photo-folder-slice',
+      main: '{scheme}://{host}/rss/slices/d/{folder}/data.xml',
+    },
+    {
+      key: 'photo-folder-slice',
+      main: '{scheme}://{host}/rss/{language}/slices/d/{folder}/data.xml',
+    },
+  ],
+  { hosts, isWwwTenantPrefix: true, checks: { language: isLocale } },
+)
+
+export const estranky = {
+  hosts,
+  feeds,
+} satisfies Platform

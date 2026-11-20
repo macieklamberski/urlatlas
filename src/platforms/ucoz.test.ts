@@ -1,0 +1,239 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { ucoz } from './ucoz.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.ucoz.ru/news/rss', { key: 'ucoz:news' }],
+  ['https://example.ucoz.ru/news/rss/', { key: 'ucoz:news' }],
+  ['https://example.ucoz.co.uk/news/rss', { key: 'ucoz:news' }],
+  ['http://www.example.ucoz.ru/news/rss', { key: 'ucoz:news' }],
+  ['https://example.ucoz.ua/publ/rss', { key: 'ucoz:publ' }],
+  ['https://example.ucoz.ua/publ/rss/', { key: 'ucoz:publ' }],
+  ['https://example.ucoz.org/load/rss', { key: 'ucoz:load' }],
+  ['http://example.ucoz.ru/load/rss/', { key: 'ucoz:load' }],
+  ['http://www.example.ucoz.ru/load/rss', { key: 'ucoz:load' }],
+  ['https://example.ucoz.net/photo/rss', { key: 'ucoz:photo' }],
+  ['https://example.ucoz.org/photo/rss/', { key: 'ucoz:photo' }],
+  ['https://example.ucoz.com.br/blog/rss', { key: 'ucoz:blog' }],
+  ['https://example.ucoz.com.br/blog/rss/', { key: 'ucoz:blog' }],
+  ['https://example.ucoz.de/dir/rss', { key: 'ucoz:dir' }],
+  ['https://example.ucoz.de/dir/rss/', { key: 'ucoz:dir' }],
+  ['https://example.ucoz.es/board/rss', { key: 'ucoz:board' }],
+  ['https://example.ucoz.es/board/rss/', { key: 'ucoz:board' }],
+  ['https://example.ucoz.club/stuff/rss', { key: 'ucoz:stuff' }],
+  ['https://example.ucoz.club/stuff/rss/', { key: 'ucoz:stuff' }],
+  ['https://example.ucoz.site/forum/rss', { key: 'ucoz:forum' }],
+  ['https://example.ucoz.site/forum/rss/', { key: 'ucoz:forum' }],
+  ['https://example.ucoz.kz/forum/0-0-0-37', { key: 'ucoz:forum' }],
+  ['https://example.ucoz.ru/forum/12-0-0-37', { key: 'ucoz:forum-section' }],
+  ['http://example.ucoz.net/forum/12-0-0-37', { key: 'ucoz:forum-section' }],
+]
+
+const builtCases: Array<['blog' | 'board' | 'dir' | 'load' | 'photo' | 'publ' | 'stuff', string]> =
+  [
+    ['blog', 'https://example.ucoz.ru/blog/rss'],
+    ['board', 'https://example.ucoz.ru/board/rss'],
+    ['dir', 'https://example.ucoz.ru/dir/rss'],
+    ['load', 'https://example.ucoz.ru/load/rss'],
+    ['photo', 'https://example.ucoz.ru/photo/rss'],
+    ['publ', 'https://example.ucoz.ru/publ/rss'],
+    ['stuff', 'https://example.ucoz.ru/stuff/rss'],
+  ]
+
+describe('ucoz', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(ucoz.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a module page', () => {
+      const value = 'https://example.ucoz.ru/news/'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path of an unknown module', () => {
+      const value = 'https://example.ucoz.ru/gb/rss'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a forum path with a topic number', () => {
+      const value = 'https://example.ucoz.ru/forum/12-3-0-37'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a forum path ending in another number', () => {
+      const value = 'https://example.ucoz.ru/forum/12-0-0-38'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the uCoz apex', () => {
+      const value = 'https://ucoz.ru/news/rss'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host of uCoz', () => {
+      const value = 'https://www.ucoz.ru/news/rss'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://forum.example.ucoz.ru/news/rss'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a free domain', () => {
+      const value = 'https://example.at.ua/publ/rss'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the news feed of a custom domain', () => {
+      const value = 'https://example.com/news/rss'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should return undefined for the news feed without a page', () => {
+      const value = {}
+
+      expect(ucoz.feeds.getFeedUrl('news', value)).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the news feed of the site of a page', () => {
+      const value = 'https://example.ucoz.ru/blog/'
+      const expected = 'https://example.ucoz.ru/news/rss'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('news')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it.each(builtCases)('should build the %s feed of the site of a page', (key, expected) => {
+      const value = 'https://example.ucoz.ru/'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl(key)
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the forum feed of the site of a page', () => {
+      const value = 'https://example.ucoz.ru/forum/'
+      const expected = 'https://example.ucoz.ru/forum/rss'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return the forum feed under its name and as section 0', () => {
+      const value = 'https://example.ucoz.ru/forum/'
+      const expected: FeedEntry = {
+        uri: ['https://example.ucoz.ru/forum/rss', 'https://example.ucoz.ru/forum/0-0-0-37'],
+        hint: { key: 'ucoz:forum' },
+      }
+      const forum = ucoz.feeds.forUrl(value)?.getFeedSpellings('forum')
+
+      expect(forum).toEqual(expected)
+    })
+
+    it('should build the feed of a forum section', () => {
+      const value = 'https://example.ucoz.ru/forum/12-345-1'
+      const params = { sectionId: '12' }
+      const expected = 'https://example.ucoz.ru/forum/12-0-0-37'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return undefined for the forum section feed without a section', () => {
+      const value = 'https://example.ucoz.ru/forum/'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section')
+
+      expect(feedUrl).toBeUndefined()
+    })
+
+    it('should return the articles feed with its hint', () => {
+      const value = 'https://example.ucoz.ru/publ/'
+      const expected: FeedEntry = {
+        uri: 'https://example.ucoz.ru/publ/rss',
+        hint: { key: 'ucoz:publ' },
+      }
+      const articles = ucoz.feeds.forUrl(value)?.getFeedEntry('publ')
+
+      expect(articles).toEqual(expected)
+    })
+
+    it('should keep the http scheme of a page', () => {
+      const value = 'http://example.ucoz.ru/'
+      const expected = 'http://example.ucoz.ru/load/rss'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('load')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the news feed of a site on its own domain', () => {
+      const value = 'http://example.com/'
+      const expected = 'http://example.com/news/rss'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('news')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the forum section feed of a site on a free domain', () => {
+      const value = 'https://example.at.ua/forum/12'
+      const params = { sectionId: '12' }
+      const expected = 'https://example.at.ua/forum/12-0-0-37'
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not a url'
+
+      expect(ucoz.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write the forum feed as section 0 as its main URL', () => {
+      const value = 'https://example.ucoz.kz/forum/0-0-0-37'
+      const expected = 'https://example.ucoz.kz/forum/rss'
+
+      expect(getMainFeedUrl(value, [ucoz])).toBe(expected)
+    })
+
+    it('should return undefined for a forum feed already on its main URL', () => {
+      const value = 'https://example.ucoz.site/forum/rss'
+
+      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+    })
+
+    it('should return undefined for a forum section feed, which is no alias of the forum feed', () => {
+      const value = 'https://example.ucoz.ru/forum/12-0-0-37'
+
+      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+    })
+
+    it('should return undefined for a module feed over http', () => {
+      const value = 'http://example.ucoz.ru/load/rss'
+
+      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+    })
+
+    it('should return undefined for the news feed of a custom domain', () => {
+      const value = 'https://example.com/news/rss'
+
+      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+    })
+  })
+})
