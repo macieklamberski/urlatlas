@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['cnblogs.com', 'www.cnblogs.com'] }
-
-// A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
-const usernameRegex = /^[^.]+$/
 
 const feeds = defineFeedUrls(
   'cnblogs',
@@ -18,7 +16,8 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { username: usernameRegex } },
+  // A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
+  { checks: { username: dotlessRegex } },
 )
 
 export const cnblogs = {

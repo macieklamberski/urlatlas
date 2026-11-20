@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['laget.se', 'www.laget.se'], tenants: ['laget.se'] }
-
-// A team name carries no dot, so a dotted first segment is a file of the site.
-const teamRegex = /^[^.]+$/
 
 // A club on its own domain is known only by its markers, so its feed is built but not claimed.
 const feeds = defineFeedUrls(
@@ -15,7 +13,8 @@ const feeds = defineFeedUrls(
   ],
   {
     hosts: { exact: hosts.exact },
-    checks: { team: teamRegex },
+    // A team name carries no dot, so a dotted first segment is a file of the site.
+    checks: { team: dotlessRegex },
   },
 )
 

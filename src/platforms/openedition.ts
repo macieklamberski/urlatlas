@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['journals.openedition.org'] }
-
-// A journal name carries no dot, so a dotted segment such as feed.php is a file of the site.
-const journalRegex = /^[^.]+$/
 
 // Each feed also answers at `backend.html` and at the journal home with `page=backend`. The
 // documents feed narrows to one entity, such as an issue, by `identity`, and to one index entry
@@ -54,7 +52,8 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { journal: journalRegex } },
+  // A journal name carries no dot, so a dotted segment such as feed.php is a file of the site.
+  { checks: { journal: dotlessRegex } },
 )
 
 export const openedition = {

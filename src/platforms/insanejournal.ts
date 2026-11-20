@@ -1,5 +1,6 @@
 import type { FeedUrlRow, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 type JournalFeedKey = 'posts' | 'posts-tag' | 'userpics'
 
@@ -8,9 +9,6 @@ const hosts = {
   exact: ['asylums.insanejournal.com', 'feeds.insanejournal.com', 'users.insanejournal.com'],
   tenants: ['insanejournal.com'],
 }
-
-// A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the site.
-const journalRegex = /^[^.]+$/
 
 // A `{host}` row claims on every subdomain, so a feed under a journal's path is claimed by a row
 // of its own host alone.
@@ -68,7 +66,9 @@ const feeds = defineFeedUrls<JournalFeedKey>(
   ],
   {
     hosts: { tenants: hosts.tenants },
-    checks: { journal: journalRegex },
+    // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
+    // site.
+    checks: { journal: dotlessRegex },
   },
 )
 

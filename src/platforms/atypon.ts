@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -17,9 +18,6 @@ const hosts = {
     'www.tandfonline.com',
   ],
 }
-
-// A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
-const codeRegex = /^\w+$/
 
 // The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
 // and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
@@ -71,7 +69,8 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
     },
   ],
-  { hosts, checks: { code: codeRegex } },
+  // A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
+  { hosts, checks: { code: wordRegex } },
 )
 
 export const atypon = {

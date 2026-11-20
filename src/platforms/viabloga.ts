@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['viabloga.com'] }
-
-// A category name carries no dot: its page is `/{category}.shtml`.
-const categoryRegex = /^[^.]+$/
 
 const feeds = defineFeedUrls(
   'viabloga',
@@ -30,7 +28,8 @@ const feeds = defineFeedUrls(
   ],
   {
     hosts: { tenants: hosts.tenants },
-    checks: { category: categoryRegex },
+    // A category name carries no dot: its page is `/{category}.shtml`.
+    checks: { category: dotlessRegex },
   },
 )
 

@@ -1,12 +1,11 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['gist.github.com'] }
 
 // A GitHub name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const dotlessRegex = /^[^.]+$/
-
 // /discover is the site's page, so /discover/starred.atom names no user.
 const isUsername = (value: string): boolean => {
   return dotlessRegex.test(value) && !isAnyOf(value, 'discover')

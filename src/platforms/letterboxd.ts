@@ -1,10 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['letterboxd.com', 'www.letterboxd.com'] }
-
-// A member name holds no dot, so a dotted segment such as robots.txt is a file of the site.
-const usernameRegex = /^[^.]+$/
 
 const feeds = defineFeedUrls(
   'letterboxd',
@@ -16,7 +14,8 @@ const feeds = defineFeedUrls(
       aliases: ['https://embed.letterboxd.com/{username}/rss/'],
     },
   ],
-  { checks: { username: usernameRegex } },
+  // A member name holds no dot, so a dotted segment such as robots.txt is a file of the site.
+  { checks: { username: dotlessRegex } },
 )
 
 export const letterboxd = {
