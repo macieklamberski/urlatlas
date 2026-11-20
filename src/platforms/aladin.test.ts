@@ -54,6 +54,18 @@ describe('aladin', () => {
 
       expect(aladin.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = 'https://blog.aladin.co.kr/ScriptResource.axd/rss'
+
+      expect(aladin.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = 'https://blog.aladin.co.kr/alice/category/books/rss'
+
+      expect(aladin.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -99,6 +111,21 @@ describe('aladin', () => {
 
       expect(aladin.feeds.getFeedUrl('category', value)).toBeUndefined()
     })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = { username: 'ScriptResource.axd' }
+
+      expect(aladin.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = {
+        username: 'alice',
+        categoryId: 'books',
+      }
+
+      expect(aladin.feeds.getFeedUrl('category', value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -126,6 +153,18 @@ describe('aladin', () => {
 
     it('should return undefined for a feed path on another host', () => {
       const value = 'http://example.com/alice/rss'
+
+      expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
+    })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = 'http://blog.aladin.co.kr/ScriptResource.axd/rss'
+
+      expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
+    })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = 'http://blog.aladin.co.kr/alice/category/books/rss'
 
       expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
     })

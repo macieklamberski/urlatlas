@@ -65,6 +65,12 @@ describe('royalroad', () => {
 
       expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a fiction id that is not digits', () => {
+      const value = 'https://www.royalroad.com/syndication/example-story'
+
+      expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -77,6 +83,12 @@ describe('royalroad', () => {
 
     it('should return undefined for the fiction feed without a fiction id', () => {
       const value = {}
+
+      expect(royalroad.feeds.getFeedUrl('fiction', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction id that is not digits', () => {
+      const value = { fictionId: 'example-story' }
 
       expect(royalroad.feeds.getFeedUrl('fiction', value)).toBeUndefined()
     })
@@ -134,6 +146,12 @@ describe('royalroad', () => {
 
     it('should return undefined for a fiction page', () => {
       const value = 'https://royalroad.com/fiction/12345'
+
+      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+
+    it('should return undefined for a fiction id that is not digits', () => {
+      const value = 'https://royalroad.com/fiction/syndication/example-story'
 
       expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
     })

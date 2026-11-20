@@ -94,6 +94,12 @@ describe('livedoorBlog', () => {
 
       expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = 'https://example.blog.jp/archives/cat_news.xml'
+
+      expect(livedoorBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -136,6 +142,14 @@ describe('livedoorBlog', () => {
     it('should return undefined for the category feed without a category', () => {
       const value = 'https://example.blog.jp/'
       const params = {}
+      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()
+    })
+
+    it('should return undefined for a category id that is not digits', () => {
+      const value = 'https://example.blog.jp/'
+      const params = { category: 'news' }
       const pageFeeds = livedoorBlog.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()

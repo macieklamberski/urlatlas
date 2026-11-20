@@ -134,6 +134,18 @@ describe('omeka', () => {
 
       expect(omeka.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an item id that is not digits', () => {
+      const value = 'https://alice.omeka.net/items/show/maps?output=atom'
+
+      expect(omeka.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an item id that is not digits inside an exhibit', () => {
+      const value = 'https://alice.omeka.net/exhibits/show/maps/item/letter?output=atom'
+
+      expect(omeka.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -217,6 +229,15 @@ describe('omeka', () => {
 
       expect(omeka.feeds.getFeedUrl('filtered-items', value, 'atom')).toBeUndefined()
     })
+
+    it('should return undefined for an item id that is not digits', () => {
+      const value = {
+        root: 'https://example.com',
+        id: 'maps',
+      }
+
+      expect(omeka.feeds.getFeedUrl('item', value, 'atom')).toBeUndefined()
+    })
   })
 
   describe('getFeedSpellings', () => {
@@ -297,6 +318,12 @@ describe('omeka', () => {
 
     it('should return undefined for a short route feed on a custom domain', () => {
       const value = 'https://example.com/items?output=rss2'
+
+      expect(getMainFeedUrl(value, [omeka])).toBeUndefined()
+    })
+
+    it('should return undefined for an item id that is not digits inside an exhibit', () => {
+      const value = 'https://alice.omeka.net/exhibits/show/maps/item/letter?output=atom'
 
       expect(getMainFeedUrl(value, [omeka])).toBeUndefined()
     })

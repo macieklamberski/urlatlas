@@ -71,6 +71,48 @@ describe('sverigesRadio', () => {
 
       expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a program id that is not digits', () => {
+      const value = 'https://api.sr.se/api/rss/program/example-program'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a program id that is not digits under a format', () => {
+      const value = 'https://api.sr.se/api/rss/program/example-program?format=145'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast id that is not digits', () => {
+      const value = 'https://api.sr.se/api/rss/pod/example-program'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast id that is not digits under /itunes', () => {
+      const value = 'https://api.sr.se/api/rss/pod/itunes/example-program'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group id that is not digits', () => {
+      const value = 'https://api.sr.se/api/rss/group/example-group'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an area id that is not digits', () => {
+      const value = 'https://api.sr.se/api/rss/traffic/example-area'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a file on public-api.sr.se', () => {
+      const value = 'https://public-api.sr.se/rss/robots.txt'
+
+      expect(sverigesRadio.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -137,6 +179,36 @@ describe('sverigesRadio', () => {
 
       expect(sverigesRadio.feeds.getFeedUrl('traffic', value)).toBe(expected)
     })
+
+    it('should return undefined for a program id that is not digits', () => {
+      const value = { programId: 'example-program' }
+
+      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug with a dot', () => {
+      const value = { slug: 'robots.txt' }
+
+      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast id that is not digits', () => {
+      const value = { podId: 'example-program' }
+
+      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group id that is not digits', () => {
+      const value = { groupId: 'example-group' }
+
+      expect(sverigesRadio.feeds.getFeedUrl('group', value)).toBeUndefined()
+    })
+
+    it('should return undefined for an area id that is not digits', () => {
+      const value = { areaId: 'example-area' }
+
+      expect(sverigesRadio.feeds.getFeedUrl('traffic', value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -170,6 +242,36 @@ describe('sverigesRadio', () => {
 
     it('should return undefined for another host', () => {
       const value = 'http://example.com/api/rss/program/12345'
+
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+
+    it('should return undefined for a program id that is not digits', () => {
+      const value = 'http://api.sr.se/api/rss/program/example-program'
+
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast id that is not digits', () => {
+      const value = 'http://api.sr.se/api/rss/pod/itunes/example-program'
+
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+
+    it('should return undefined for a group id that is not digits', () => {
+      const value = 'http://api.sr.se/api/rss/group/example-group'
+
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+
+    it('should return undefined for an area id that is not digits', () => {
+      const value = 'http://api.sr.se/api/rss/traffic/example-area'
+
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+
+    it('should return undefined for a file on public-api.sr.se', () => {
+      const value = 'http://public-api.sr.se/rss/robots.txt'
 
       expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
     })

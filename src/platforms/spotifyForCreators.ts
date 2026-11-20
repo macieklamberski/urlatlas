@@ -3,9 +3,14 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { exact: ['creators.spotify.com'] }
 
-const feeds = defineFeedUrls('spotify-for-creators', [
-  { key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' },
-])
+// A station id starts with a hex digit, and a word in its place answers 404.
+const stationIdRegex = /^[\da-f].*$/i
+
+const feeds = defineFeedUrls(
+  'spotify-for-creators',
+  [{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }],
+  { checks: { stationId: stationIdRegex } },
+)
 
 export const spotifyForCreators = {
   hosts,
