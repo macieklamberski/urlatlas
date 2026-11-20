@@ -12,7 +12,10 @@ const feeds = defineFeedUrls(
     { key: 'list', main: '{scheme}://{host}/{list}/maillist.xml', format: 'rss' },
     { key: 'list', main: '{scheme}://{host}/{list}/maillist.rdf', format: 'rdf' },
   ],
-  { hosts: { exact: hosts.exact }, checks: { list: listRegex } },
+  {
+    hosts: { exact: hosts.exact },
+    checks: { list: listRegex },
+  },
 )
 
 export const mailArchive = {

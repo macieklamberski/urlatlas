@@ -61,7 +61,9 @@ const feeds = defineFeedUrls(
     },
   ],
   // An article id is digits.
-  { checks: { language: isLocale, post: digitsRegex } },
+  {
+    checks: { language: isLocale, post: digitsRegex },
+  },
 )
 
 export const habr = {

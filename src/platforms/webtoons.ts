@@ -18,7 +18,9 @@ const feeds = defineFeedUrls(
     },
   ],
   // A title number is digits.
-  { checks: { language: isLocale, titleNo: digitsRegex } },
+  {
+    checks: { language: isLocale, titleNo: digitsRegex },
+  },
 )
 
 export const webtoons = {

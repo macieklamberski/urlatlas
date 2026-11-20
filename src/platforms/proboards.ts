@@ -7,7 +7,9 @@ const hosts = { tenants: ['proboards.com', 'freeforums.net', 'boards.net'] }
 const feeds = defineFeedUrls(
   'proboards',
   [{ key: 'posts', main: '{scheme}://{host}/rss/public' }],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const proboards = {

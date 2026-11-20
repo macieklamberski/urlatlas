@@ -91,7 +91,9 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/rss?type=atom'],
     },
   ],
-  { hosts },
+  {
+    hosts,
+  },
 )
 
 export const forumotion = {

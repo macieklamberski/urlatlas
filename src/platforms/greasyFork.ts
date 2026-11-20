@@ -22,7 +22,10 @@ const feeds = defineFeedUrls(
     { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
   ],
   // The first path segment is a locale, as `en` or `zh-CN`, and a user id is digits.
-  { hosts: { exact: feedHosts }, checks: { locale: isLocale, userId: digitsRegex } },
+  {
+    hosts: { exact: feedHosts },
+    checks: { locale: isLocale, userId: digitsRegex },
+  },
 )
 
 export const greasyFork = {

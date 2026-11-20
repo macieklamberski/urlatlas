@@ -31,7 +31,9 @@ const feeds = defineFeedUrls(
     // The page parser reads no store page, so this row only claims.
     { key: 'new-products', main: '{scheme}://{host}/store/newproducts/rss' },
   ],
-  { hosts: { tenants: [...hosts.tenants, ...previewDomains] } },
+  {
+    hosts: { tenants: [...hosts.tenants, ...previewDomains] },
+  },
 )
 
 export const chambermaster = {

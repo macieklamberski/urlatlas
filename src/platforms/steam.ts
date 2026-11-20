@@ -46,7 +46,9 @@ const feeds = defineFeedUrls(
   // A store app or clan id is digits: /feeds/news/app/{word}/ answers 404 and
   // /feeds/news/group/{word} an empty feed. The community feed takes a game's name too, as
   // /games/CSGO/rss.
-  { checks: { appId: digitsRegex, clanId: digitsRegex } },
+  {
+    checks: { appId: digitsRegex, clanId: digitsRegex },
+  },
 )
 
 export const steam = {

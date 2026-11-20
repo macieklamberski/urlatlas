@@ -19,7 +19,9 @@ const feeds = defineFeedUrls(
     { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/opus' },
     { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/vorbis' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const podigee = {

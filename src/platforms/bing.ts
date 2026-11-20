@@ -10,7 +10,9 @@ const feeds = defineFeedUrls(
     { key: 'search', main: '{scheme}://{host}/search?q={query}&format=rss' },
     { key: 'news', main: '{scheme}://{host}/news/search?q={query}&format=rss' },
   ],
-  { hosts: { exact: hosts.exact } },
+  {
+    hosts: { exact: hosts.exact },
+  },
 )
 
 export const bing = {

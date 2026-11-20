@@ -10,7 +10,9 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/rss' },
     { key: 'comments', main: '{scheme}://{host}/rss/comments' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const eklablog = {

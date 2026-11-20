@@ -45,7 +45,9 @@ const feeds = defineFeedUrls(
     },
   ],
   // A bug id is digits.
-  { checks: { bugId: digitsRegex } },
+  {
+    checks: { bugId: digitsRegex },
+  },
 )
 
 export const launchpad = {

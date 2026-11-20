@@ -16,7 +16,10 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
   ],
   // A category id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { category: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { category: digitsRegex },
+  },
 )
 
 export const livedoorBlog = {

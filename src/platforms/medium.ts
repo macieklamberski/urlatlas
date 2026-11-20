@@ -20,7 +20,9 @@ const feeds = defineFeedUrls(
     { key: 'publication', main: 'https://medium.com/feed/{publication}' },
     { key: 'publication', main: '{scheme}://{host}/feed' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const medium = {

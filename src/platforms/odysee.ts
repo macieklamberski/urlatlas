@@ -20,7 +20,9 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { name: nameRegex, claimId: hexRegex } },
+  {
+    checks: { name: nameRegex, claimId: hexRegex },
+  },
 )
 
 export const odysee = {

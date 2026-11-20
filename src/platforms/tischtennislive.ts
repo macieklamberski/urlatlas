@@ -33,7 +33,10 @@ const feeds = defineFeedUrls(
     },
   ],
   // A group or league id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { group: digitsRegex, league: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { group: digitsRegex, league: digitsRegex },
+  },
 )
 
 export const tischtennislive = {

@@ -213,7 +213,9 @@ const feeds = defineFeedUrls(
     { key: 'section-featured', main: '{scheme}://{host}/{section*}/feed/featured' },
     { key: 'section', main: '{scheme}://{host}/{section*}/feed/all' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const ning = {

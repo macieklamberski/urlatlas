@@ -13,7 +13,9 @@ const feeds = defineFeedUrls(
     { key: 'workspaces', main: '{scheme}://{host}/workspaces/feed', format: 'atom' },
     { key: 'profile', main: '{scheme}://{host}/-{username}/?rss' },
   ],
-  { hosts },
+  {
+    hosts,
+  },
 )
 
 export const dasauge = {

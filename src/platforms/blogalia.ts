@@ -10,7 +10,10 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{scheme}://{host}/rdf.xml', format: 'rdf' },
     { key: 'posts', main: '{scheme}://{host}/rss20.xml', format: 'rss' },
   ],
-  { hosts: { tenants: hosts.tenants }, isWwwTenant: true },
+  {
+    hosts: { tenants: hosts.tenants },
+    isWwwTenant: true,
+  },
 )
 
 export const blogalia = {

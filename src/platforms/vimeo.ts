@@ -23,7 +23,9 @@ const feeds = defineFeedUrls(
       aliases: ['https://vimeo.com/{username}/videos/all/rss'],
     },
   ],
-  { checks: { albumId: digitsRegex, username: isUsername } },
+  {
+    checks: { albumId: digitsRegex, username: isUsername },
+  },
 )
 
 export const vimeo = {

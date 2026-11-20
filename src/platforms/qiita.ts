@@ -38,7 +38,9 @@ const feeds = defineFeedUrls(
       aliases: ['https://qiita.com/{username}/feed.atom'],
     },
   ],
-  { checks: { username: isUsername } },
+  {
+    checks: { username: isUsername },
+  },
 )
 
 export const qiita = {

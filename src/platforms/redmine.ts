@@ -36,7 +36,10 @@ const feeds = defineFeedUrls(
     { key: 'boards', main: '{root}/projects/{project}/boards.atom' },
   ],
   // An issue id, a user id and a forum id are digits.
-  { hosts, checks: { issueId: digitsRegex, userId: digitsRegex, boardId: digitsRegex } },
+  {
+    hosts,
+    checks: { issueId: digitsRegex, userId: digitsRegex, boardId: digitsRegex },
+  },
 )
 
 export const redmine = {

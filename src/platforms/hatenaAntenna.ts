@@ -13,7 +13,9 @@ const feeds = defineFeedUrls(
     { key: 'group', main: 'http://a.hatena.ne.jp/{username}/rss?gid={groupId}' },
     { key: 'antenna', main: 'http://a.hatena.ne.jp/{username}/rss' },
   ],
-  { checks: { username: usernameRegex } },
+  {
+    checks: { username: usernameRegex },
+  },
 )
 
 export const hatenaAntenna = {

@@ -27,7 +27,9 @@ const feeds = defineFeedUrls(
     { key: 'videos-all-plus', main: 'https://rss.nebula.app/video.rss?plus=true' },
     { key: 'channels', main: 'https://rss.nebula.app/video/channels.rss' },
   ],
-  { checks: { slug: isChannelSlug } },
+  {
+    checks: { slug: isChannelSlug },
+  },
 )
 
 export const nebula = {

@@ -21,7 +21,9 @@ const feeds = defineFeedUrls(
     // redirect away.
     { key: 'latest', main: 'https://feed.podbean.com/{show}/last1/feed.xml' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const podbean = {

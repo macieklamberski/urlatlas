@@ -97,7 +97,9 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{collection}/rss-comments.xml;jsessionid={session}'],
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const squarespace = {

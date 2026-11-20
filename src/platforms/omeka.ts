@@ -48,7 +48,10 @@ const feeds = defineFeedUrls(
     },
   ],
   // An item id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { id: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { id: digitsRegex },
+  },
 )
 
 export const omeka = {

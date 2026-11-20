@@ -23,7 +23,9 @@ const feeds = defineFeedUrls(
     },
     { key: 'playlist', main: 'https://omny.fm/shows/{show}/playlists/{playlist}.rss' },
   ],
-  { checks: { playlist: isNamedPlaylist } },
+  {
+    checks: { playlist: isNamedPlaylist },
+  },
 )
 
 export const omnystudio = {

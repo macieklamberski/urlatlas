@@ -23,7 +23,9 @@ const feeds = defineFeedUrls(
     // A private feed for one listener, under tokens no page gives, is claimed and never built.
     { key: 'private', main: 'https://private.captivate.fm/{show}/{listener}' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const captivate = {

@@ -18,7 +18,9 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const talentsoft = {

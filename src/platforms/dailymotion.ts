@@ -33,7 +33,9 @@ const feeds = defineFeedUrls(
     // A group feed, which no page links since groups left the site.
     { key: 'group', main: 'https://www.dailymotion.com/rss/group/{id}/{page}' },
   ],
-  { checks: { language: isLocale, channel: channelRegex, username: usernameRegex } },
+  {
+    checks: { language: isLocale, channel: channelRegex, username: usernameRegex },
+  },
 )
 
 export const dailymotion = {

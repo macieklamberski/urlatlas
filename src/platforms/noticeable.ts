@@ -18,7 +18,10 @@ const feeds = defineFeedUrls(
     { key: 'label', main: '{scheme}://{host}/{label}.atom', format: 'atom' },
     { key: 'label', main: '{scheme}://{host}/{label}.json', format: 'json' },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { label: labelRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { label: labelRegex },
+  },
 )
 
 export const noticeable = {

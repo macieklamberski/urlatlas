@@ -21,7 +21,10 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/ATOM.aspx'],
     },
   ],
-  { hosts: { tenants: hosts.tenants }, isWwwTenantPrefix: true },
+  {
+    hosts: { tenants: hosts.tenants },
+    isWwwTenantPrefix: true,
+  },
 )
 
 export const parsiblog = {

@@ -40,7 +40,9 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { blogId: blogIdRegex } },
+  {
+    checks: { blogId: blogIdRegex },
+  },
 )
 
 export const naverBlog = {

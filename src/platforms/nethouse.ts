@@ -9,7 +9,9 @@ const feeds = defineFeedUrls(
     { key: 'news', main: '{scheme}://{host}/posts/rss' },
     { key: 'articles', main: '{scheme}://{host}/articles/rss' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const nethouse = {

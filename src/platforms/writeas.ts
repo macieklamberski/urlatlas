@@ -12,7 +12,9 @@ const feeds = defineFeedUrls(
     { key: 'tag', main: 'https://write.as/{username}/tag:{tag}/feed/' },
     { key: 'blog', main: 'https://write.as/{username}/feed/' },
   ],
-  { checks: { username: usernameRegex } },
+  {
+    checks: { username: usernameRegex },
+  },
 )
 
 export const writeas = {

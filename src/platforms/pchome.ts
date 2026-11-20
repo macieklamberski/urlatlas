@@ -14,7 +14,9 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: 'https://mypaper.pchome.com.tw/{username}/rss' },
   ],
   // A category id is digits.
-  { checks: { username: usernameRegex, category: digitsRegex } },
+  {
+    checks: { username: usernameRegex, category: digitsRegex },
+  },
 )
 
 export const pchome = {

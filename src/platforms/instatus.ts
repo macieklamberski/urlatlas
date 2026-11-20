@@ -22,7 +22,10 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{language}/history.atom'],
     },
   ],
-  { hosts, checks: { language: isLocale } },
+  {
+    hosts,
+    checks: { language: isLocale },
+  },
 )
 
 export const instatus = {

@@ -19,7 +19,10 @@ const feeds = defineFeedUrls(
     { key: 'latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
   ],
   // A subcategory id is digits.
-  { hosts, checks: { subcategoryId: digitsRegex } },
+  {
+    hosts,
+    checks: { subcategoryId: digitsRegex },
+  },
 )
 
 export const alloforum = {

@@ -15,7 +15,9 @@ const feeds = defineFeedUrls(
     { key: 'community', main: 'https://lichess.org/blog/community.atom?lang={language}' },
     { key: 'community', main: 'https://lichess.org/blog/community.atom' },
   ],
-  { checks: { language: isLocale } },
+  {
+    checks: { language: isLocale },
+  },
 )
 
 export const lichess = {

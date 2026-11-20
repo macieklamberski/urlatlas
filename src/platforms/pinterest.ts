@@ -34,7 +34,10 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{username}/{board}.rss'],
     },
   ],
-  { hosts, checks: { host: isPinterestHost } },
+  {
+    hosts,
+    checks: { host: isPinterestHost },
+  },
 )
 
 export const pinterest = {

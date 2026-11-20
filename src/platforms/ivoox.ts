@@ -24,7 +24,9 @@ const feeds = defineFeedUrls(
       main: 'https://www.ivoox.com/{locale}/itunes-feed_fp_{playlistId}-_{date}_{page}.xml',
     },
   ],
-  { checks: { locale: isLocale } },
+  {
+    checks: { locale: isLocale },
+  },
 )
 
 export const ivoox = {

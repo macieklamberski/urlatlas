@@ -15,7 +15,9 @@ const feeds = defineFeedUrls(
       main: 'https://blogs.sapo.pt/commentsrss.bml?blog={blog}&ditemid={postId}',
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const sapoBlogs = {

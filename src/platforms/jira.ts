@@ -23,7 +23,10 @@ const feeds = defineFeedUrls(
       format: 'rss',
     },
   ],
-  { hosts, checks: { issue: issueKeyRegex } },
+  {
+    hosts,
+    checks: { issue: issueKeyRegex },
+  },
 )
 
 export const jira = {

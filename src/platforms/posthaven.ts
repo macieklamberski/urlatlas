@@ -10,7 +10,9 @@ const feeds = defineFeedUrls(
     // Posthaven serves an undocumented per-tag Atom feed.
     { key: 'tag', main: '{scheme}://{host}/tag/{tag}.atom' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const posthaven = {

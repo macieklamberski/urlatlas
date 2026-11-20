@@ -97,7 +97,9 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: 'https://www.reddit.com/{sort}/.rss' },
     { key: 'posts', main: 'https://www.reddit.com/.rss' },
   ],
-  { hosts: { exact: mirrorHosts } },
+  {
+    hosts: { exact: mirrorHosts },
+  },
 )
 
 export const reddit = {

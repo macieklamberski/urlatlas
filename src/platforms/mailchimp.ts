@@ -9,7 +9,9 @@ const feedDomains = [...hosts.tenants, 'campaign-archive1.com', 'campaign-archiv
 const feeds = defineFeedUrls(
   'mailchimp',
   [{ key: 'archive', main: '{scheme}://{host}/feed?u={userId}&id={listId}' }],
-  { hosts: { tenants: feedDomains } },
+  {
+    hosts: { tenants: feedDomains },
+  },
 )
 
 export const mailchimp = {

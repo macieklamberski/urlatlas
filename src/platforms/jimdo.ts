@@ -11,7 +11,9 @@ const feeds = defineFeedUrls(
     { key: 'blog', main: '{scheme}://{host}/rss/blog' },
     { key: 'blog-tag', main: '{scheme}://{host}/rss/blog/{tag}' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const jimdo = {

@@ -17,7 +17,10 @@ const feeds = defineFeedUrls(
     { key: 'products', main: '{scheme}://{host}/?mode=rss', format: 'rdf' },
     { key: 'products', main: '{scheme}://{host}/?mode=atom', format: 'atom' },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { host: isShopHost } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { host: isShopHost },
+  },
 )
 
 export const colorMeShop = {

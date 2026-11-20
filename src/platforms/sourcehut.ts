@@ -16,7 +16,9 @@ const feeds = defineFeedUrls(
     { key: 'refs', main: 'https://git.sr.ht/~{owner}/{repo}/refs/rss.xml' },
     { key: 'project', main: 'https://sr.ht/~{owner}/{project}/feed.rss' },
   ],
-  { checks: { hash: commitHashRegex } },
+  {
+    checks: { hash: commitHashRegex },
+  },
 )
 
 export const sourcehut = {

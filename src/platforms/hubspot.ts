@@ -16,7 +16,9 @@ const feeds = defineFeedUrls(
     { key: 'blog', main: '{root}/rss.xml' },
     { key: 'podcast', main: '{root}/podcasts/{id}/rss.xml' },
   ],
-  { hosts },
+  {
+    hosts,
+  },
 )
 
 export const hubspot = {

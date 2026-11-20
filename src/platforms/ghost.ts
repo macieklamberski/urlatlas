@@ -18,7 +18,10 @@ const feeds = defineFeedUrls(
     // a post, so `resolve` never builds it.
     { key: 'collection', main: '{scheme}://{host}/{collection}/rss/' },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { token: privateTokenRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { token: privateTokenRegex },
+  },
 )
 
 export const ghost = {

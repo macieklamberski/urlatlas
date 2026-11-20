@@ -23,7 +23,10 @@ const feeds = defineFeedUrls(
     { key: 'posts', main: '{root}/posts.rss' },
   ],
   // A topic id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { topicId: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { topicId: digitsRegex },
+  },
 )
 
 export const discourse = {

@@ -12,7 +12,9 @@ const feeds = defineFeedUrls(
     { key: 'all-novels', main: 'https://api.syosetu.com/allnovel.Atom' },
   ],
   // A writer id is digits.
-  { checks: { writerId: digitsRegex } },
+  {
+    checks: { writerId: digitsRegex },
+  },
 )
 
 export const syosetu = {

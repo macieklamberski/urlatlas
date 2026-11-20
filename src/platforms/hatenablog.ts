@@ -30,7 +30,9 @@ const feeds = defineFeedUrls(
     { key: 'author', main: '{scheme}://{host}/rss/author/{author}', format: 'rss' },
     { key: 'author', main: '{scheme}://{host}/feed/author/{author}', format: 'atom' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const hatenablog = {

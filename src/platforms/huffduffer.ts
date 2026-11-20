@@ -68,7 +68,9 @@ const feeds = defineFeedUrls(
       format: 'json',
     },
   ],
-  { checks: { username: isUsername, id: digitsRegex } },
+  {
+    checks: { username: isUsername, id: digitsRegex },
+  },
 )
 
 export const huffduffer = {

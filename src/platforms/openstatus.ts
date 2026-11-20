@@ -12,7 +12,9 @@ const feeds = defineFeedUrls(
     { key: 'updates', main: '{root}/feed/rss', format: 'rss' },
     { key: 'updates', main: '{root}/feed/atom', format: 'atom' },
   ],
-  { hosts },
+  {
+    hosts,
+  },
 )
 
 export const openstatus = {

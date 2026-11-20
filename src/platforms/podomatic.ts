@@ -12,7 +12,9 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/archive/rss2.xml'],
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const podomatic = {

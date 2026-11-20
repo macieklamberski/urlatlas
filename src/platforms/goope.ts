@@ -52,7 +52,10 @@ const feeds = defineFeedUrls(
     },
   ],
   // A template id is digits.
-  { hosts, checks: { templateId: digitsRegex } },
+  {
+    hosts,
+    checks: { templateId: digitsRegex },
+  },
 )
 
 export const goope = {

@@ -16,7 +16,9 @@ const feeds = defineFeedUrls(
     // A site on its own domain is known only by its markers, so its feed is built but not claimed.
     { key: 'blog', main: '{scheme}://{host}/blog-feed.xml', isBuildOnly: true },
   ],
-  { hosts },
+  {
+    hosts,
+  },
 )
 
 export const wix = {

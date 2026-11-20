@@ -18,7 +18,9 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { username: usernameRegex } },
+  {
+    checks: { username: usernameRegex },
+  },
 )
 
 export const cnblogs = {

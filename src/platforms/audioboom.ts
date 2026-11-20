@@ -11,7 +11,9 @@ const feeds = defineFeedUrls(
     { key: 'playlist', main: 'https://audioboom.com/playlists/{playlistId}.rss' },
   ],
   // A channel id and a playlist id are digits.
-  { checks: { channelId: digitsRegex, playlistId: digitsRegex } },
+  {
+    checks: { channelId: digitsRegex, playlistId: digitsRegex },
+  },
 )
 
 export const audioboom = {

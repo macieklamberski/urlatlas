@@ -18,7 +18,9 @@ const feeds = defineFeedUrls(
     { key: 'social-network', main: '{scheme}://{host}/browse/rss/social/{network}' },
     { key: 'newsroom', main: '{scheme}://{host}/browse/rss' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const newswire = {

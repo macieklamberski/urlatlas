@@ -16,7 +16,9 @@ const feeds = defineFeedUrls(
       aliases: ['https://embed.letterboxd.com/{username}/rss/'],
     },
   ],
-  { checks: { username: usernameRegex } },
+  {
+    checks: { username: usernameRegex },
+  },
 )
 
 export const letterboxd = {

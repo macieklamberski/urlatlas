@@ -28,7 +28,10 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{category}_full.xml'],
     },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { category: categoryRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { category: categoryRegex },
+  },
 )
 
 export const viabloga = {

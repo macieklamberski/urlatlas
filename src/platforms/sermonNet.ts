@@ -13,7 +13,9 @@ const feeds = defineFeedUrls(
     { key: 'channel-audio-pdf', main: '{scheme}://{host}/rss/{channel}/audio_pdf' },
     { key: 'church', main: '{scheme}://{host}/rss' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+  },
 )
 
 export const sermonNet = {
