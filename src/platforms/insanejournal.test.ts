@@ -115,6 +115,42 @@ describe('insanejournal', () => {
       expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a feed path at the root of the asylums host', () => {
+      const value = 'https://asylums.insanejournal.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path at the root of the feeds host', () => {
+      const value = 'https://feeds.insanejournal.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a userpics path at the root of the users host', () => {
+      const value = 'https://users.insanejournal.com/data/userpics'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed path at the root of the asylums host', () => {
+      const value = 'https://asylums.insanejournal.com/data/atom?tag=photography'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path at the root of the asylums host with a port', () => {
+      const value = 'https://asylums.insanejournal.com:8080/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a journal with www before the asylums host', () => {
+      const value = 'https://www.asylums.insanejournal.com/example/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a journal feed with www before the journal', () => {
       const value = 'https://www.alice.insanejournal.com/data/rss'
 
@@ -169,6 +205,7 @@ describe('insanejournal', () => {
       const value = 'https://asylums.insanejournal.com/example/data/rss'
       const expected = {
         scheme: 'https',
+        host: 'asylums.insanejournal.com',
         journal: 'example',
       }
       const match = insanejournal.feeds.read(value)
@@ -299,6 +336,14 @@ describe('insanejournal', () => {
       const pageFeeds = insanejournal.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed at the root of the asylums host', () => {
+      const value = 'https://asylums.insanejournal.com/'
+      const params = {}
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {

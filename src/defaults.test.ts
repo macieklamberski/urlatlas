@@ -45,7 +45,8 @@ const buildOnOneRowTable = (platform: Platform, row: FeedUrlRow): BuiltRow => {
     host,
     root: `https://${host}`,
   }
-  const mainRow: FeedUrlRow = { ...row, aliases: [] }
+  // The row is built from made-up values, which its own checks need not take.
+  const mainRow: FeedUrlRow = { ...row, aliases: [], checks: undefined }
   const table = defineUrls([mainRow], { hosts: { exact: [host] } })
   const value = table.build(row.key, params)
 
