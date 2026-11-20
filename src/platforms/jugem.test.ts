@@ -96,6 +96,18 @@ describe('jugem', () => {
 
       expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the theme category', () => {
+      const value = 'http://jugem.jp/theme/hobby/3456/rss'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the theme id', () => {
+      const value = 'http://jugem.jp/theme/c12/cooking/rss'
+
+      expect(jugem.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -161,6 +173,24 @@ describe('jugem', () => {
       expect(pageFeeds?.getFeedUrl('theme', params, 'rdf')).toBe(expected)
     })
 
+    it('should return undefined for the theme feed of a word in place of the category', () => {
+      const value = {
+        category: 'hobby',
+        theme: '3456',
+      }
+
+      expect(jugem.feeds.getFeedUrl('theme', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the theme feed of a word in place of the theme id', () => {
+      const value = {
+        category: 'c12',
+        theme: 'cooking',
+      }
+
+      expect(jugem.feeds.getFeedUrl('theme', value)).toBeUndefined()
+    })
+
     it('should return undefined for the theme feed without a theme', () => {
       const value = { category: 'c12' }
 
@@ -210,6 +240,12 @@ describe('jugem', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [jugem])).toBeUndefined()
+    })
+
+    it('should return undefined for a theme feed over https with a word as its category', () => {
+      const value = 'https://jugem.jp/theme/hobby/3456/rss'
+
       expect(getMainFeedUrl(value, [jugem])).toBeUndefined()
     })
   })

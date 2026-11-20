@@ -119,6 +119,30 @@ describe('hatenaFotolife', () => {
 
       expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a username that starts with a digit', () => {
+      const value = 'https://f.hatena.ne.jp/123abc/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the userlist route in place of the username', () => {
+      const value = 'https://f.hatena.ne.jp/userlist/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a photo id in place of the folder', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/20240101120000/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for rss in place of the folder', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/rss/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -134,6 +158,36 @@ describe('hatenaFotolife', () => {
       const expected = 'https://f.hatena.ne.jp/bob%2Dcam/rss'
 
       expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+    })
+
+    it('should return undefined for the photos feed of a username that starts with a digit', () => {
+      const value = { username: '123abc' }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the photos feed of the userlist route as the username', () => {
+      const value = { username: 'userlist' }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the folder feed of a photo id in place of the folder', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: '20240101120000',
+      }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the folder feed of rss in place of the folder', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: 'rss',
+      }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBeUndefined()
     })
 
     it('should return undefined for the photos feed without a username', () => {
@@ -279,6 +333,12 @@ describe('hatenaFotolife', () => {
 
     it('should return undefined for a feed on another Hatena host', () => {
       const value = 'http://d.hatena.ne.jp/alice_photos/rss'
+
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+
+    it('should return undefined for a username that starts with a digit over http', () => {
+      const value = 'http://f.hatena.ne.jp/123abc/rss'
 
       expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
     })

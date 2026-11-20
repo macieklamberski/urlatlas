@@ -43,6 +43,12 @@ describe('letterboxd', () => {
 
       expect(letterboxd.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a file name in place of the member', () => {
+      const value = 'https://letterboxd.com/robots.txt/rss/'
+
+      expect(letterboxd.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -57,6 +63,12 @@ describe('letterboxd', () => {
       const expected = 'https://letterboxd.com/alice/rss/'
 
       expect(letterboxd.feeds.getFeedUrl('diary', value)).toBe(expected)
+    })
+
+    it('should return undefined for the diary feed of a file name in place of the member', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(letterboxd.feeds.getFeedUrl('diary', value)).toBeUndefined()
     })
 
     it('should return undefined for the diary feed without a username', () => {
@@ -112,6 +124,12 @@ describe('letterboxd', () => {
 
     it('should return undefined for a member feed on another host', () => {
       const value = 'http://example.com/alice/rss/'
+
+      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+
+    it('should return undefined for a file name in place of the member on the www host', () => {
+      const value = 'https://www.letterboxd.com/robots.txt/rss/'
 
       expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
     })

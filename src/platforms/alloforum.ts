@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['alloforum.com'] }
 
@@ -17,7 +18,8 @@ const feeds = defineFeedUrls(
     },
     { key: 'latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
   ],
-  { hosts },
+  // A subcategory id is digits.
+  { hosts, checks: { subcategoryId: digitsRegex } },
 )
 
 export const alloforum = {
