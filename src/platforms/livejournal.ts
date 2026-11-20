@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { FeedUrlRow, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 type JournalFeedKey = 'posts' | 'posts-tag' | 'userpics'
 
@@ -12,8 +13,6 @@ const hosts = {
 // The mobile site and the syndication host name a journal in the path, in a form no feed is
 // served under.
 const pathOnlyHosts = ['m.livejournal.com', 'syndicated.livejournal.com']
-// A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the site.
-const journalRegex = /^[^.]+$/
 
 const isJournalHost = (host: string): boolean => {
   return !isAnyOf(host, pathOnlyHosts)
@@ -46,7 +45,9 @@ const feeds = defineFeedUrls<JournalFeedKey>(
   ],
   {
     hosts: { tenants: hosts.tenants },
-    checks: { host: isJournalHost, journal: journalRegex },
+    // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
+    // site.
+    checks: { host: isJournalHost, journal: dotlessRegex },
   },
 )
 
