@@ -1,18 +1,11 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['omny.fm', 'www.omny.fm'] }
 
-// The playlist named `podcast` is the show's own, whose feed is the show feed.
-const isNamedPlaylist = (value: string): boolean => {
-  return !isAnyOf(value, 'podcast')
-}
-
-const checks = { playlist: isNamedPlaylist }
-
 const feeds = [
+  // Before the playlist row, so the show feed never reads as a playlist named podcast.
   {
     key: 'show',
     main: 'https://omny.fm/shows/{show}/playlists/podcast.rss',
@@ -29,6 +22,6 @@ const pages = [] as const
 
 export const omnystudio = {
   hosts,
-  feeds: defineFeedUrls('omnystudio', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  feeds: defineFeedUrls('omnystudio', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

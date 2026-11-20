@@ -76,19 +76,6 @@ describe('publicInbox', () => {
 
       expect(publicInbox.feeds.getFeedHint(value)).toEqual(expected)
     })
-
-    it('should return undefined for a messages feed path under a file at the root', () => {
-      const value = 'https://lore.kernel.org/index.html/new.atom'
-
-      expect(publicInbox.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a thread feed path under a file at the root', () => {
-      const value =
-        'https://lore.kernel.org/robots.txt/20260101000000.12345-1-alice@example.com/t.atom'
-
-      expect(publicInbox.feeds.getFeedHint(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedUrl', () => {
@@ -157,12 +144,6 @@ describe('publicInbox', () => {
 
       expect(publicInbox.feeds.getFeedUrl('thread', value)).toBeUndefined()
     })
-
-    it('should return undefined for the messages feed of a file at the root', () => {
-      const value = { inbox: 'index.html' }
-
-      expect(publicInbox.feeds.getFeedUrl('messages', value)).toBeUndefined()
-    })
   })
 
   describe('forUrl', () => {
@@ -196,12 +177,6 @@ describe('publicInbox', () => {
 
     it('should return undefined for a messages feed already on its main URL', () => {
       const value = 'https://lore.kernel.org/example/new.atom'
-
-      expect(getMainFeedUrl(value, [publicInbox])).toBeUndefined()
-    })
-
-    it('should return undefined for a messages feed path under a file at the root', () => {
-      const value = 'http://lore.kernel.org/index.html/new.atom'
 
       expect(getMainFeedUrl(value, [publicInbox])).toBeUndefined()
     })

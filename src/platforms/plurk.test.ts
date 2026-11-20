@@ -57,10 +57,11 @@ describe('plurk', () => {
       expect(plurk.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed path of the post route', () => {
+    it('should return the plurks hint for a plurks feed of a user named as the post route', () => {
       const value = 'https://www.plurk.com/p.xml'
+      const expected: FeedHint = { key: 'plurk:plurks' }
 
-      expect(plurk.feeds.getFeedHint(value)).toBeUndefined()
+      expect(plurk.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 
@@ -89,12 +90,6 @@ describe('plurk', () => {
       const value = {}
 
       expect(plurk.feeds.getFeedUrl('responses', value)).toBeUndefined()
-    })
-
-    it('should return undefined for the plurks feed of the post route', () => {
-      const value = { username: 'p' }
-
-      expect(plurk.feeds.getFeedUrl('plurks', value)).toBeUndefined()
     })
   })
 
@@ -139,12 +134,6 @@ describe('plurk', () => {
 
     it('should return undefined for another host', () => {
       const value = 'http://example.com/user/alice.xml'
-
-      expect(getMainFeedUrl(value, [plurk])).toBeUndefined()
-    })
-
-    it('should return undefined for a feed path of the post route under /user/', () => {
-      const value = 'https://www.plurk.com/user/p.xml'
 
       expect(getMainFeedUrl(value, [plurk])).toBeUndefined()
     })

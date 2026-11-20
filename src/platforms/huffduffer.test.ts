@@ -164,6 +164,13 @@ describe('huffduffer', () => {
 
       expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the collective hint for a collective feed of a user named popular', () => {
+      const value = 'https://huffduffer.com/popular/collective/rss'
+      const expected: FeedHint = { key: 'huffduffer:collective', format: 'rss' }
+
+      expect(huffduffer.feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {

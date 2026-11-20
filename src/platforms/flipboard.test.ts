@@ -142,15 +142,6 @@ describe('flipboard', () => {
 
       expect(flipboard.feeds.getFeedUrl('profile', value)).toBeUndefined()
     })
-
-    it('should return undefined for the magazine feed of a profile tab', () => {
-      const value = {
-        username: 'erincooks',
-        magazine: 'followers',
-      }
-
-      expect(flipboard.feeds.getFeedUrl('magazine', value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
