@@ -1,5 +1,7 @@
-import type { FeedFormat, FeedUrlRow, Platform } from '../types.js'
+import type { FeedFormat, FeedUrlRow, FeedUrlTable, Platform, UrlHosts } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+
+type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
 const hosts = {
   tenants: [
@@ -12,10 +14,32 @@ const hosts = {
   ],
 }
 
+// A year, month or day archive, under /date/ where the permalinks start with the post id, and a
+// later page of one.
+const dateArchiveRegex = /^(?:date\/)?\d{4}(?:\/\d{2}){0,2}(?:\/page\/\d+)?$/i
+// The segment after an archive route is its slug: /tag/feed/ is the tag named feed. A later
+// `feed` is the feed endpoint, so the path names its feed twice.
+const archiveSlugRegex = /^[^/]+(?:\/(?!feed(?:\/|$))[^/]+)*$/i
+// suffixes: WordPress's own scripts and folders, the search results, and an archive route
+// without its slug.
+const reservedPathRegex =
+  /^(?:wp-(?:admin|content|includes|json)|[^/]*\.(?:php|xml)|search|category|tag|author)(?:\/|$)/i
+const feedSegmentRegex = /(?:^|\/)feed(?:\/|$)/i
+const pageNumberRegex = /^page\/\d+$/i
+
 // WordPress serves every feed of a page both under its /feed/ path and as a ?feed= query, so each
 // spelling after the first is an alias of it.
 const feedSpellings: Array<[FeedFormat, Array<string>]> = [
   ['rss', ['/feed/', '/?feed=rss', '/feed/rss2/', '/?feed=rss2']],
+  ['atom', ['/feed/atom/', '/?feed=atom']],
+  ['rdf', ['/feed/rdf/', '/?feed=rdf']],
+]
+
+// Fetched on terrytao.wordpress.com and gowers.wordpress.com on 2026-11-20, for the site and the
+// comments feeds: each alias answers 301 to its main URL, /feed/rss/ included. A post's and an
+// archive's are the same routes under their page and were not fetched.
+const tenantSpellings: Array<[FeedFormat, Array<string>]> = [
+  ['rss', ['/feed/', '/?feed=rss', '/feed/rss2/', '/?feed=rss2', '/feed/rss/']],
   ['atom', ['/feed/atom/', '/?feed=atom']],
   ['rdf', ['/feed/rdf/', '/?feed=rdf']],
 ]
@@ -26,41 +50,107 @@ const commentsFormats: Array<FeedFormat> = ['rss', 'atom']
 
 const archiveKeys = ['category', 'tag', 'author', 'date-archive']
 
-const getFeedRows = (key: string, page: string, formats: Array<FeedFormat>): Array<FeedUrlRow> => {
-  return feedSpellings
+const tenant = '{scheme}://{host}'
+
+// The path of a post or a page: none of WordPress's own, no feed endpoint, no page number alone.
+const isPostPath = (path: string): boolean => {
+  return (
+    !reservedPathRegex.test(path) && !feedSegmentRegex.test(path) && !pageNumberRegex.test(path)
+  )
+}
+
+const getFeedRows = (
+  key: string,
+  page: string,
+  formats: Array<FeedFormat>,
+  spellings = feedSpellings,
+): Array<FeedUrlRow> => {
+  return spellings
     .filter(([format]) => formats.includes(format))
     .map(([format, [main, ...aliases]]) => {
       return {
         key,
-        main: `{root}${page}${main}`,
+        main: `${page}${main}`,
         format,
-        aliases: aliases.map((alias) => `{root}${page}${alias}`),
+        aliases: aliases.map((alias) => `${page}${alias}`),
       }
     })
 }
 
-// A site on any host is a WordPress site, so the feeds are built under the page's origin and
-// never claimed. The site-wide comments feed takes its query form from the site root, not
-// /comments. Without pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
-const feeds = defineFeedUrls('wordpress', [
-  ...archiveKeys.flatMap((key) => getFeedRows(key, '/{path*}', postsFormats)),
-  ...getFeedRows('post-comments', '/{path*}', commentsFormats),
-  ...getFeedRows('posts', '', postsFormats),
+const getTenantRows = (
+  key: string,
+  page: string,
+  formats: Array<FeedFormat>,
+): Array<FeedUrlRow> => {
+  return getFeedRows(key, `${tenant}${page}`, formats, tenantSpellings)
+}
+
+// A site on its own domain, where nothing in the URL names WordPress.
+const getSiteRows = (key: string, page: string, formats: Array<FeedFormat>): Array<FeedUrlRow> => {
+  return getFeedRows(key, `{root}${page}`, formats).map((row) => ({ ...row, isBuildOnly: true }))
+}
+
+// The site-wide comments feed takes its query form from the site root, not /comments. Without
+// pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
+const rows: Array<FeedUrlRow> = [
+  {
+    key: 'comments',
+    main: `${tenant}/comments/feed/`,
+    format: 'rss',
+    aliases: [
+      `${tenant}/comments/feed/rss2/`,
+      `${tenant}/?feed=comments-rss2`,
+      `${tenant}/comments/feed/rss/`,
+    ],
+  },
+  {
+    key: 'comments',
+    main: `${tenant}/comments/feed/atom/`,
+    format: 'atom',
+    aliases: [`${tenant}/?feed=comments-atom`],
+  },
+  ...getTenantRows('posts', '', postsFormats),
+  // A slug can carry a parent category or a page number behind it.
+  ...getTenantRows('category', '/category/{category*}', postsFormats),
+  ...getTenantRows('tag', '/tag/{tag*}', postsFormats),
+  ...getTenantRows('author', '/author/{author*}', postsFormats),
+  // The two open paths share a shape, so a path that is no date is read as a post's.
+  ...getTenantRows('date-archive', '/{date*}', postsFormats),
+  ...getTenantRows('post-comments', '/{post*}', commentsFormats),
+  ...archiveKeys.flatMap((key) => getSiteRows(key, '/{path*}', postsFormats)),
+  ...getSiteRows('post-comments', '/{path*}', commentsFormats),
+  ...getSiteRows('posts', '', postsFormats),
   {
     key: 'comments',
     main: '{root}/comments/feed/',
     format: 'rss',
     aliases: ['{root}/comments/feed/rss2/', '{root}/?feed=comments-rss2'],
+    isBuildOnly: true,
   },
   {
     key: 'comments',
     main: '{root}/comments/feed/atom/',
     format: 'atom',
     aliases: ['{root}/?feed=comments-atom'],
+    isBuildOnly: true,
   },
-])
+]
+
+// The WordPress feeds of one hosting service, claimed on its tenant domains.
+export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
+  return defineFeedUrls('wordpress', rows, {
+    hosts: tenantHosts,
+    checks: {
+      category: archiveSlugRegex,
+      tag: archiveSlugRegex,
+      author: archiveSlugRegex,
+      date: dateArchiveRegex,
+      post: isPostPath,
+    },
+  })
+}
 
 export const wordpress = {
   hosts,
-  feeds,
+  feeds: defineWordpressFeeds(hosts),
 } satisfies Platform
