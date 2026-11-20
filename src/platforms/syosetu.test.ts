@@ -62,6 +62,18 @@ describe('syosetu', () => {
 
       expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an author feed with letters in the writer id', () => {
+      const value = 'https://api.syosetu.com/writernovel/x1234a.Atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an activity feed with letters in the writer id', () => {
+      const value = 'https://api.syosetu.com/writer/x1234a.Atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -83,6 +95,12 @@ describe('syosetu', () => {
       const expected = 'https://api.syosetu.com/allnovel.Atom'
 
       expect(syosetu.feeds.getFeedUrl('all-novels')).toBe(expected)
+    })
+
+    it('should return undefined for the author feed of a writer id with letters', () => {
+      const value = { writerId: 'x1234a' }
+
+      expect(syosetu.feeds.getFeedUrl('author', value)).toBeUndefined()
     })
 
     it('should return undefined for the author feed without a writer id', () => {
@@ -119,6 +137,12 @@ describe('syosetu', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [syosetu])).toBeUndefined()
+    })
+
+    it('should return undefined for an author feed over http with letters in the writer id', () => {
+      const value = 'http://api.syosetu.com/writernovel/x1234a.Atom'
+
       expect(getMainFeedUrl(value, [syosetu])).toBeUndefined()
     })
   })

@@ -89,6 +89,12 @@ describe('nebula', () => {
 
       expect(nebula.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for the explore page in place of the channel', () => {
+      const value = 'https://rss.nebula.app/video/channels/explore.rss'
+
+      expect(nebula.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -97,6 +103,12 @@ describe('nebula', () => {
       const expected = 'https://rss.nebula.app/video/channels/alice-film-club.rss'
 
       expect(nebula.feeds.getFeedUrl('videos', value)).toBe(expected)
+    })
+
+    it('should return undefined for the videos feed of the explore page as the channel', () => {
+      const value = { slug: 'explore' }
+
+      expect(nebula.feeds.getFeedUrl('videos', value)).toBeUndefined()
     })
 
     it('should return undefined for the videos feed without a slug', () => {
@@ -181,6 +193,12 @@ describe('nebula', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [nebula])).toBeUndefined()
+    })
+
+    it('should return undefined for the explore page in place of the channel over http', () => {
+      const value = 'http://rss.nebula.app/video/channels/explore.rss'
+
       expect(getMainFeedUrl(value, [nebula])).toBeUndefined()
     })
   })

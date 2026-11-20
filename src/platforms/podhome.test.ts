@@ -55,6 +55,18 @@ describe('podhome', () => {
 
       expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for the stylesheet every feed links', () => {
+      const value = 'https://serve.podhome.fm/rss/xslsheet'
+
+      expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a hex word in place of the feed id', () => {
+      const value = 'https://serve.podhome.fm/rss/feed'
+
+      expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -63,6 +75,12 @@ describe('podhome', () => {
       const expected = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
 
       expect(podhome.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed of a word in place of the feed id', () => {
+      const value = { feedId: 'xslsheet' }
+
+      expect(podhome.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a feed id', () => {
@@ -106,6 +124,12 @@ describe('podhome', () => {
 
     it('should return undefined for a feed path on another host', () => {
       const value = 'http://example.com/rss/00000000-0000-4000-8000-000000000000'
+
+      expect(getMainFeedUrl(value, [podhome])).toBeUndefined()
+    })
+
+    it('should return undefined for the stylesheet every feed links over http', () => {
+      const value = 'http://serve.podhome.fm/rss/xslsheet'
 
       expect(getMainFeedUrl(value, [podhome])).toBeUndefined()
     })

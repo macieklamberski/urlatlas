@@ -14,6 +14,9 @@ const hosts = {
   ],
 }
 
+// A blog path holds no dot: a first segment with one is an uploaded file or the `.shared` assets.
+const blogRegex = /^[^/.]+$/
+
 const feeds = defineFeedUrls(
   'cocolog',
   [
@@ -25,7 +28,7 @@ const feeds = defineFeedUrls(
     { key: 'comments', main: '{scheme}://{host}/{blog}/comment-index.rdf', format: 'rdf' },
     { key: 'comments', main: '{scheme}://{host}/{blog}/comments.xml', format: 'rss' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  { hosts: { tenants: hosts.tenants }, checks: { blog: blogRegex } },
 )
 
 export const cocolog = {

@@ -67,6 +67,18 @@ describe('greasyFork', () => {
 
       expect(greasyFork.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a name in place of the user id', () => {
+      const value = 'https://api.greasyfork.org/en/scripts.atom?by=alice'
+
+      expect(greasyFork.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a route word in place of the locale', () => {
+      const value = 'https://api.greasyfork.org/scripts/scripts.atom?sort=updated'
+
+      expect(greasyFork.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -90,6 +102,27 @@ describe('greasyFork', () => {
       }
 
       expect(greasyFork.feeds.getFeedUrl('user', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the user feed of a name in place of the user id', () => {
+      const value = {
+        scheme: 'https',
+        host: 'api.greasyfork.org',
+        locale: 'en',
+        userId: 'alice',
+      }
+
+      expect(greasyFork.feeds.getFeedUrl('user', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the updated scripts feed of a route word as the locale', () => {
+      const value = {
+        scheme: 'https',
+        host: 'api.greasyfork.org',
+        locale: 'scripts',
+      }
+
+      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBeUndefined()
     })
 
     it('should build the new scripts feed', () => {
@@ -198,6 +231,12 @@ describe('greasyFork', () => {
 
     it('should return undefined for a feed path on the page host', () => {
       const value = 'https://greasyfork.org/en/scripts.atom?sort=updated'
+
+      expect(getMainFeedUrl(value, [greasyFork])).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed with a name in place of the user id', () => {
+      const value = 'https://api.greasyfork.org/en/scripts.atom?filter_locale=0&by=alice'
 
       expect(getMainFeedUrl(value, [greasyFork])).toBeUndefined()
     })

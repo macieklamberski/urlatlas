@@ -68,6 +68,12 @@ describe('geoblog', () => {
 
       expect(geoblog.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the trip id', () => {
+      const value = 'http://alice.geoblog.pl/podroz/rss/majorka.xml'
+
+      expect(geoblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -87,6 +93,14 @@ describe('geoblog', () => {
       const pageFeeds = geoblog.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('trip', params)).toBe(expected)
+    })
+
+    it('should return undefined for the trip feed of a word in place of the trip id', () => {
+      const value = 'http://alice.geoblog.pl/'
+      const params = { tripId: 'majorka' }
+      const pageFeeds = geoblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('trip', params)).toBeUndefined()
     })
 
     it('should return undefined for the trip feed without a trip id', () => {

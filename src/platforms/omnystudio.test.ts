@@ -104,6 +104,15 @@ describe('omnystudio', () => {
       expect(omnystudio.feeds.getFeedUrl('playlist', value)).toBe(expected)
     })
 
+    it('should return undefined for the playlist feed of the playlist named podcast', () => {
+      const value = {
+        show: 'example-show',
+        playlist: 'podcast',
+      }
+
+      expect(omnystudio.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+    })
+
     it('should return undefined for the show feed without a show', () => {
       const value = {}
 
