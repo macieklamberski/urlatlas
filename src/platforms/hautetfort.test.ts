@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { hautetfort } from './hautetfort.js'
 
@@ -28,6 +28,58 @@ const leftAloneUrls = [
   'http://frank.hautetfort.com/web/index.rss',
   'http://alice.hautetfort.com/histoire/',
   'https://example.com/index.rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['http://bob.hautetfort.com/', 'blog', { host: 'bob.hautetfort.com', scheme: 'http' }],
+  ['http://carol.blogspirit.com/', 'blog', { host: 'carol.blogspirit.com', scheme: 'http' }],
+  [
+    'http://dave.blog.blogspirit-business.com/',
+    'blog',
+    { host: 'dave.blog.blogspirit-business.com', scheme: 'http' },
+  ],
+  [
+    'http://alice.hautetfort.com/archive/2016/06/15/erin-smith-5815631.html',
+    'blog',
+    {
+      host: 'alice.hautetfort.com',
+      tail: 'archive/2016/06/15/erin-smith-5815631.html',
+      scheme: 'http',
+    },
+  ],
+  [
+    'http://alice.hautetfort.com/about.html',
+    'blog',
+    { host: 'alice.hautetfort.com', tail: 'about.html', scheme: 'http' },
+  ],
+  [
+    'http://alice.hautetfort.com/histoire/',
+    'category',
+    { host: 'alice.hautetfort.com', category: 'histoire', scheme: 'http' },
+  ],
+  [
+    'http://alice.hautetfort.com/a_contre-temps',
+    'category',
+    { host: 'alice.hautetfort.com', category: 'a_contre-temps', scheme: 'http' },
+  ],
+  [
+    'http://alice.hautetfort.com/archives/category/histoire/index-2.html',
+    'category',
+    { host: 'alice.hautetfort.com', category: 'histoire', tail: 'index-2.html', scheme: 'http' },
+  ],
+  ['https://carol.blogspirit.com/', 'blog', { host: 'carol.blogspirit.com', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.hautetfort.com/',
+  'https://www.hautetfort.com/explore/posts/tag/graveyard',
+  'https://www.blogspirit.com/en/index.php',
+  'https://hautetfort.com/',
+  'https://www.alice.hautetfort.com/',
+  'https://www.alice.blogspirit.com/',
+  'https://example.com/histoire/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('hautetfort', () => {
@@ -182,6 +234,19 @@ describe('hautetfort', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hautetfort])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hautetfort.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hautetfort.pages.read(value)).toBeUndefined()
     })
   })
 })

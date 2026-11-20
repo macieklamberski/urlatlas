@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { postype } from './postype.js'
 
@@ -16,6 +16,27 @@ const claimedCases: Array<[string, FeedHint]> = [
 const mainUrlCases: Array<[string, string]> = [
   ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
   ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.postype.com/@example', 'channel', { channel: 'example' }],
+  ['https://postype.com/@example', 'channel', { channel: 'example' }],
+  [
+    'https://www.postype.com/@example/post/23216701',
+    'post',
+    { channel: 'example', tail: 'post/23216701' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.postype.com/',
+  'https://www.postype.com/@',
+  'https://www.postype.com/explore',
+  'https://www.postype.com/',
+  'https://a.b.postype.com',
+  'https://example.com/@example',
+  'http://example.postype.com/',
+  'not-a-url',
 ]
 
 describe('postype', () => {
@@ -164,6 +185,19 @@ describe('postype', () => {
       const value = 'http://example.com/@example/rss'
 
       expect(getMainFeedUrl(value, [postype])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = postype.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(postype.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -19,10 +19,27 @@ const feeds = [
   { key: 'channels', main: 'https://rss.nebula.app/video/channels.rss' },
 ] as const
 
-const pages = [] as const
+// The root and /videos redirect to /explore, the videos of every channel, which a `category` query
+// narrows. Any other first segment names a channel.
+const pages = [
+  {
+    key: 'explore',
+    main: 'https://nebula.tv/explore/{*}?category={category}',
+    aliases: [
+      'https://nebula.tv/videos/{*}?category={category}',
+      'https://nebula.tv?category={category}',
+    ],
+  },
+  {
+    key: 'explore',
+    main: 'https://nebula.tv/explore/{*}',
+    aliases: ['https://nebula.tv/videos/{*}', 'https://nebula.tv'],
+  },
+  { key: 'channel', main: 'https://nebula.tv/{slug}/{*}' },
+] as const
 
 export const nebula = {
   hosts,
   feeds: defineFeedUrls('nebula', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { soundcloud } from './soundcloud.js'
 
@@ -45,6 +45,62 @@ const mainUrlCases: Array<[string, string]> = [
     'https://feeds.soundcloud.com/playlists/soundcloud:playlists:12345/sounds.rss',
     'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://soundcloud.com/alice',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/alice/',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://www.soundcloud.com/alice',
+    'user',
+    { host: 'www.soundcloud.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://m.soundcloud.com/alice',
+    'user',
+    { host: 'm.soundcloud.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/alice/tracks',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', tail: 'tracks', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/alice/likes',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', tail: 'likes', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/alice/first-song',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', tail: 'first-song', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/alice/sets/summer',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', tail: 'sets/summer', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/alice/sets/example',
+    'user',
+    { host: 'soundcloud.com', username: 'alice', tail: 'sets/example', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://soundcloud.com',
+  'https://soundcloud.com/robots.txt',
+  'https://soundcloud.com/%40alice',
+  'https://example.com/alice',
+  'not-a-url',
 ]
 
 describe('soundcloud', () => {
@@ -180,6 +236,19 @@ describe('soundcloud', () => {
       const value = 'http://feeds.soundcloud.com/users/soundcloud:users:alice'
 
       expect(getMainFeedUrl(value, [soundcloud])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = soundcloud.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(soundcloud.pages.read(value)).toBeUndefined()
     })
   })
 })

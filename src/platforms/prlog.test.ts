@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { prlog } from './prlog.js'
 
@@ -7,6 +7,24 @@ const claimedValues: Array<string> = [
   'https://pressroom.prlog.org/Example_Co/latest.xml',
   'http://pressroom.prlog.org/Example_Co/latest.xml',
   'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://pressroom.prlog.org/Example_Co/', 'pressroom', { pressroomId: 'Example_Co' }],
+  [
+    'https://pressroom.prlog.org/Example_Co/latest.xml',
+    'pressroom',
+    { pressroomId: 'Example_Co', tail: 'latest.xml' },
+  ],
+  ['https://pressroom.prlog.org/example_co/', 'pressroom', { pressroomId: 'example_co' }],
+  ['http://pressroom.prlog.org/Example_Co/', 'pressroom', { pressroomId: 'Example_Co' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://pressroom.prlog.org/',
+  'https://www.prlog.org/news/tag/equity/',
+  'https://example.com/Example_Co/',
+  'not-a-url',
 ]
 
 describe('prlog', () => {
@@ -105,6 +123,19 @@ describe('prlog', () => {
       const value = 'http://example.com/Example_Co/latest.xml'
 
       expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = prlog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(prlog.pages.read(value)).toBeUndefined()
     })
   })
 })

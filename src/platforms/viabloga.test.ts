@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { viabloga } from './viabloga.js'
 
@@ -31,6 +31,28 @@ const leftAloneUrls = [
   'http://alice.viabloga.com/cinema.xml',
   'http://alice.viabloga.com/cinema.shtml',
   'http://example.com/atom',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['http://alice.viabloga.com/', 'blog', { host: 'alice.viabloga.com', scheme: 'http' }],
+  [
+    'http://alice.viabloga.com/news/canal-du-midi',
+    'blog',
+    { host: 'alice.viabloga.com', tail: 'news/canal-du-midi', scheme: 'http' },
+  ],
+  [
+    'http://alice.viabloga.com/cinema.shtml',
+    'category',
+    { host: 'alice.viabloga.com', category: 'cinema', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://www.viabloga.com/',
+  'http://www.alice.viabloga.com/',
+  'http://viabloga.com/',
+  'http://example.com/',
+  'not-a-url',
 ]
 
 describe('viabloga', () => {
@@ -235,6 +257,19 @@ describe('viabloga', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [viabloga])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = viabloga.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(viabloga.pages.read(value)).toBeUndefined()
     })
   })
 })

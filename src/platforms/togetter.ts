@@ -16,10 +16,14 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'user', main: 'https://togetter.com/id/{username}/{*}' },
+  { key: 'recent', main: 'https://togetter.com/recent/{*}' },
+  { key: 'home', main: 'https://togetter.com/{*}' },
+] as const
 
 export const togetter = {
   hosts,
   feeds: defineFeedUrls('togetter', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { isProgrammer } from './isProgrammer.js'
 
@@ -22,6 +22,45 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://grace.is-programmer.com/feed.rss', 'http://grace.is-programmer.com/feed'],
   ['http://frank.is-programmer.com/rss', 'http://frank.is-programmer.com/feed'],
   ['http://dave.is-programmer.com/?format=rss', 'http://dave.is-programmer.com/feed'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['http://alice.is-programmer.com/', 'blog', { host: 'alice.is-programmer.com', scheme: 'http' }],
+  [
+    'http://alice.is-programmer.com/categories/1234/posts',
+    'blog',
+    { host: 'alice.is-programmer.com', tail: 'categories/1234/posts', scheme: 'http' },
+  ],
+  ['http://Alice.is-programmer.com/', 'blog', { host: 'alice.is-programmer.com', scheme: 'http' }],
+  [
+    'http://alice.is-programmer.com/posts/12345.html',
+    'post',
+    { host: 'alice.is-programmer.com', postId: '12345', scheme: 'http' },
+  ],
+  [
+    'http://alice.is-programmer.com/posts/12345',
+    'post',
+    { host: 'alice.is-programmer.com', postId: '12345', scheme: 'http' },
+  ],
+  [
+    'http://alice.is-programmer.com/posts/latest',
+    'blog',
+    { host: 'alice.is-programmer.com', tail: 'posts/latest', scheme: 'http' },
+  ],
+  [
+    'https://alice.is-programmer.com/',
+    'blog',
+    { host: 'alice.is-programmer.com', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://www.is-programmer.com/',
+  'http://is-programmer.com/',
+  'http://www.alice.is-programmer.com/',
+  'http://alice.example.com/',
+  'http://example.com/',
+  'not-a-url',
 ]
 
 describe('isProgrammer', () => {
@@ -211,6 +250,19 @@ describe('isProgrammer', () => {
       const value = 'http://joe.is-programmer.com/'
 
       expect(getMainFeedUrl(value, [isProgrammer])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = isProgrammer.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(isProgrammer.pages.read(value)).toBeUndefined()
     })
   })
 })

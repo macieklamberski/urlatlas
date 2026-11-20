@@ -24,10 +24,16 @@ const feeds = [
   { key: 'topics', main: 'https://tildes.net/topics.atom', format: 'atom' },
 ] as const
 
-const pages = [] as const
+// A group's topics and the topics of every group each narrow to a tag by the `tag` query.
+const pages = [
+  { key: 'group', main: 'https://tildes.net/~{group}/{*}?tag={tag}' },
+  { key: 'group', main: 'https://tildes.net/~{group}/{*}' },
+  { key: 'home', main: 'https://tildes.net/{*}?tag={tag}' },
+  { key: 'home', main: 'https://tildes.net/{*}' },
+] as const
 
 export const tildes = {
   hosts,
   feeds: defineFeedUrls('tildes', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

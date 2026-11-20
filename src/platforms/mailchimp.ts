@@ -9,10 +9,14 @@ const feedDomains = [...hosts.tenants, 'campaign-archive1.com', 'campaign-archiv
 
 const feeds = [{ key: 'archive', main: '{scheme}://{host}/feed?u={userId}&id={listId}' }] as const
 
-const pages = [] as const
+// The archive page names its list in `id`. On any other page `id` names one campaign.
+const pages = [
+  { key: 'archive', main: '{scheme}://{host}/home?u={userId}&id={listId}' },
+  { key: 'campaign', main: '{scheme}://{host}/{*}?u={userId}&id={campaignId}' },
+] as const
 
 export const mailchimp = {
   hosts,
   feeds: defineFeedUrls('mailchimp', feeds, { hosts: { tenants: feedDomains } }),
-  pages: defineUrls(pages, { hosts: { tenants: feedDomains } }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { nebula } from './nebula.js'
 
@@ -40,6 +40,41 @@ const leftAloneUrls = [
   'https://rss.nebula.app/video/channels.rss',
   'https://nebula.tv/alice-film-club',
   'http://nebula.tv/video/channels/bob-explores.rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
+  [
+    'https://nebula.tv/alicescience/videos/some-video',
+    'channel',
+    { slug: 'alicescience', tail: 'videos/some-video' },
+  ],
+  ['https://www.nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
+  ['https://nebula.tv/', 'explore', {}],
+  ['https://nebula.tv/videos', 'explore', {}],
+  [
+    'https://nebula.tv/videos/alicescience-why-ships-float',
+    'explore',
+    { tail: 'alicescience-why-ships-float' },
+  ],
+  ['https://nebula.tv/explore?category=Science', 'explore', { category: 'Science' }],
+  ['https://nebula.tv/Explore', 'explore', {}],
+  ['https://nebula.tv', 'explore', {}],
+  ['https://nebula.tv/Videos', 'explore', {}],
+  ['https://nebula.tv/explore', 'explore', {}],
+  ['https://nebula.tv/explore/podcasts', 'explore', { tail: 'podcasts' }],
+  ['https://nebula.tv/videos?category=technology', 'explore', { category: 'technology' }],
+  [
+    'https://nebula.tv/explore/videos?category=science%2Ftech',
+    'explore',
+    { tail: 'videos', category: 'science/tech' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/alicescience',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('nebula', () => {
@@ -182,6 +217,19 @@ describe('nebula', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [nebula])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = nebula.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(nebula.pages.read(value)).toBeUndefined()
     })
   })
 })

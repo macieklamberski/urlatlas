@@ -8,10 +8,10 @@ const feeds = [
   { key: 'press-releases', main: 'https://pressroom.prlog.org/{pressroomId}/latest.xml' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'pressroom', main: 'https://pressroom.prlog.org/{pressroomId}/{*}' }] as const
 
 export const prlog = {
   hosts,
   feeds: defineFeedUrls('prlog', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

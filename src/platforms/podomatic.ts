@@ -12,10 +12,11 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// The directory on the apex lists a show at /podcasts/{show}. The show sits on its own subdomain.
+const pages = [{ key: 'podcast', main: 'https://www.podomatic.com/podcasts/{show}/{*}' }] as const
 
 export const podomatic = {
   hosts,
   feeds: defineFeedUrls('podomatic', feeds, { hosts: { tenants: hosts.tenants } }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants } }),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { kickstarter } from './kickstarter.js'
 
@@ -37,6 +37,56 @@ const leftAloneUrls = [
   'https://www.kickstarter.com/projects/feed.atom',
   'https://www.kickstarter.com/pages/example.atom',
   'https://kickstarter.com/projects/alice/example',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.kickstarter.com/projects/creator/project',
+    'project',
+    { creator: 'creator', project: 'project' },
+  ],
+  ['https://www.kickstarter.com/pages/example', 'page', { name: 'example' }],
+  ['https://www.kickstarter.com/discover', 'home', { tail: 'discover' }],
+  [
+    'https://kickstarter.com/projects/creator/project',
+    'project',
+    { creator: 'creator', project: 'project' },
+  ],
+  ['https://kickstarter.com/discover', 'home', { tail: 'discover' }],
+  ['https://kickstarter.com', 'home', {}],
+  [
+    'https://www.kickstarter.com/projects/alicesplace/alices-place',
+    'project',
+    { creator: 'alicesplace', project: 'alices-place' },
+  ],
+  [
+    'https://www.kickstarter.com/Projects/alicesplace/alices-place',
+    'project',
+    { creator: 'alicesplace', project: 'alices-place' },
+  ],
+  [
+    'https://www.kickstarter.com/projects/alicesplace/alices-place/description',
+    'project',
+    { creator: 'alicesplace', project: 'alices-place', tail: 'description' },
+  ],
+  ['https://www.kickstarter.com/', 'home', {}],
+  ['https://www.kickstarter.com/help', 'home', { tail: 'help' }],
+  [
+    'https://www.kickstarter.com/projects/creator/project?ref=discovery',
+    'project',
+    { creator: 'creator', project: 'project' },
+  ],
+  [
+    'https://www.kickstarter.com/projects/creator/project/',
+    'project',
+    { creator: 'creator', project: 'project' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('kickstarter', () => {
@@ -153,6 +203,19 @@ describe('kickstarter', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [kickstarter])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = kickstarter.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(kickstarter.pages.read(value)).toBeUndefined()
     })
   })
 })

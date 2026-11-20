@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
 
@@ -28,10 +28,17 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A permalink holds only letters, digits, underscores and hyphens, so robots.txt is no user.
+const pages = [
+  {
+    key: 'user',
+    main: '{scheme}://{host}/{username}/{*}',
+    checks: { username: wordOrHyphenRegex },
+  },
+] as const
 
 export const soundcloud = {
   hosts,
   feeds: defineFeedUrls('soundcloud', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

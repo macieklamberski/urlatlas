@@ -2,7 +2,7 @@ import { isAnyOf, isHostOf, isRegion, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
-import { getTenantSubdomain } from '../utils/urls.js'
+import { dotlessRegex, getTenantSubdomain } from '../utils/urls.js'
 
 const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenants: ['pinterest.com'] }
 
@@ -43,10 +43,20 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
+// A profile tab fails the board check and reads as a tab of its user.
+const pages = [
+  {
+    key: 'board',
+    main: '{scheme}://{host}/{username}/{board}/{*}',
+    checks: { username: dotlessRegex },
+  },
+  { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
+  { key: 'tab', main: '{scheme}://{host}/{username}/{*}', checks: { username: dotlessRegex } },
+] as const
 
 export const pinterest = {
   hosts,
   feeds: defineFeedUrls('pinterest', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

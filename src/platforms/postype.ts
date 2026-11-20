@@ -13,10 +13,14 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A channel's own page, and under it a post or a tab of the channel.
+const pages = [
+  { key: 'channel', main: 'https://www.postype.com/@{channel}' },
+  { key: 'post', main: 'https://www.postype.com/@{channel}/{*}' },
+] as const
 
 export const postype = {
   hosts,
   feeds: defineFeedUrls('postype', feeds, { hosts: { tenants: hosts.tenants } }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants } }),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

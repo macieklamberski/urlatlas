@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { v2ex } from './v2ex.js'
 
@@ -36,6 +36,30 @@ const leftAloneUrls = [
   'https://www.v2ex.com/index.xml',
   'https://v2ex.com/member/alicelucky',
   'https://example.com/index.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.v2ex.com/go/Python', 'node', { node: 'Python' }],
+  ['https://www.v2ex.com/member/Alice', 'member', { username: 'Alice' }],
+  ['https://www.v2ex.com/?tab=tech', 'tab', { tab: 'tech' }],
+  ['https://www.v2ex.com/', 'home', {}],
+  ['https://www.v2ex.com/t/123456', 'home', { tail: 't/123456' }],
+  ['https://v2ex.com/', 'home', {}],
+  ['https://www.v2ex.com/go/programmer', 'node', { node: 'programmer' }],
+  ['https://www.v2ex.com/Go/programmer', 'node', { node: 'programmer' }],
+  ['https://www.v2ex.com/member/alice', 'member', { username: 'alice' }],
+  ['https://www.v2ex.com/Member/alice', 'member', { username: 'alice' }],
+  ['https://www.v2ex.com/?tab=TECH', 'tab', { tab: 'TECH' }],
+  ['https://www.v2ex.com/t/12345?tab=tech', 'tab', { tail: 't/12345', tab: 'tech' }],
+  ['https://www.v2ex.com/?tab=tech%2Fnews', 'tab', { tab: 'tech/news' }],
+  ['https://www.v2ex.com/?tab=..%5C..%5Cmember%5Cfoo', 'tab', { tab: '..\\..\\member\\foo' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/go/python',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('v2ex', () => {
@@ -173,6 +197,19 @@ describe('v2ex', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [v2ex])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = v2ex.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(v2ex.pages.read(value)).toBeUndefined()
     })
   })
 })
