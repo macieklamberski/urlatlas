@@ -17,8 +17,6 @@ const feeds = defineFeedUrls(
         // One fixed value every site answers with the same feed as `format=rss`. Any other value
         // after `sqsp_rss_` answers the page.
         '{scheme}://{host}/{collection}?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt',
-        '{scheme}://{host}/{collection}/rss.xml',
-        '{scheme}://{host}/{collection}/rss.xml;jsessionid={session}',
       ],
     },
     {
@@ -31,6 +29,14 @@ const feeds = defineFeedUrls(
       key: 'collection',
       main: '{scheme}://{host}/{parent}/{collection}?format=rss',
       format: 'rss',
+    },
+    // A row of its own, since only a newer site redirects it to `?format=rss`. A Squarespace 5
+    // site serves the feed here and a page there.
+    {
+      key: 'collection',
+      main: '{scheme}://{host}/{collection}/rss.xml',
+      format: 'rss',
+      aliases: ['{scheme}://{host}/{collection}/rss.xml;jsessionid={session}'],
     },
     {
       key: 'collection',

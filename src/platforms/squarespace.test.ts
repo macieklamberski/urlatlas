@@ -132,6 +132,10 @@ const mainUrlCases: Array<[string, string]> = [
     'https://alice.squarespace.com/?format=rss',
   ],
   [
+    'http://alice.squarespace.com/blog/rss.xml;jsessionid=ABC123.v5-web001',
+    'http://alice.squarespace.com/blog/rss.xml',
+  ],
+  [
     'http://alice.squarespace.com/blog/atom.xml;jsessionid=ABC123.v5-web001',
     'http://alice.squarespace.com/blog/atom.xml',
   ],
@@ -174,6 +178,8 @@ const unchangedValues: Array<string> = [
   'http://alice.squarespace.com/podcast?format=rss',
   'https://alice.squarespace.com/?format=rss',
   'https://alice.squarespace.com/en/blog?format=rss',
+  'http://alice.squarespace.com/blog/rss.xml',
+  'https://alice.squarespace.com/blog/rss.xml',
   'http://alice.squarespace.com/blog/atom.xml',
   'http://alice.squarespace.com/blog/rdf.xml',
   'https://alice.squarespace.com/blog?category=News&format=rss',
