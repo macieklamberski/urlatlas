@@ -8,7 +8,10 @@ const feeds = defineFeedUrls(
   'geoblog',
   [{ key: 'trip', main: '{scheme}://{host}/podroz/rss/{tripId}.xml' }],
   // A trip id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { tripId: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { tripId: digitsRegex },
+  },
 )
 
 export const geoblog = {

@@ -26,7 +26,10 @@ const feeds = defineFeedUrls(
     { key: 'category', main: 'https://sites.libsyn.com/{showId}/rss/category/{category}' },
   ],
   // A show id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { showId: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { showId: digitsRegex },
+  },
 )
 
 export const libsyn = {

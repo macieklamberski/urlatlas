@@ -9,7 +9,10 @@ const comicRegex = /^\w+$/
 const feeds = defineFeedUrls(
   'duck-webcomics',
   [{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }],
-  { hosts: { exact: hosts.exact }, checks: { comic: comicRegex } },
+  {
+    hosts: { exact: hosts.exact },
+    checks: { comic: comicRegex },
+  },
 )
 
 export const duckWebcomics = {

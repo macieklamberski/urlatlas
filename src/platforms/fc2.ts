@@ -19,7 +19,10 @@ const feeds = defineFeedUrls(
     { key: 'tag', main: '{scheme}://{host}/?xml&utag={tag}' },
   ],
   // A category is named by its number, as in /blog-category-12.html.
-  { hosts: { tenants: [...hosts.tenants, blogDomainRegex] }, checks: { category: digitsRegex } },
+  {
+    hosts: { tenants: [...hosts.tenants, blogDomainRegex] },
+    checks: { category: digitsRegex },
+  },
 )
 
 export const fc2 = {

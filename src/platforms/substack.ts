@@ -38,7 +38,10 @@ const feeds = defineFeedUrls(
     },
   ],
   // A publication id or section id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { publication: digitsRegex, section: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { publication: digitsRegex, section: digitsRegex },
+  },
 )
 
 export const substack = {

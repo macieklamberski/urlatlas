@@ -18,7 +18,10 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { feedId: feedIdRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { feedId: feedIdRegex },
+  },
 )
 
 export const castos = {

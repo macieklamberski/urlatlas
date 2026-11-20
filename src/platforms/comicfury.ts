@@ -15,7 +15,10 @@ const feeds = defineFeedUrls(
     { key: 'comic', main: '{scheme}://{host}/rss' },
     { key: 'reader', main: 'https://comicfury.com/read/{comic}/rss' },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { comic: comicRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { comic: comicRegex },
+  },
 )
 
 export const comicfury = {

@@ -43,7 +43,10 @@ const feeds = defineFeedUrls(
     },
     { key: 'color', main: 'https://f.hatena.ne.jp/fotocolor/{color}?mode=rss' },
   ],
-  { hosts: { exact: hosts.exact }, checks: { username: isUsername, folder: isFolder } },
+  {
+    hosts: { exact: hosts.exact },
+    checks: { username: isUsername, folder: isFolder },
+  },
 )
 
 export const hatenaFotolife = {

@@ -26,7 +26,10 @@ const feeds = defineFeedUrls(
     },
     { key: 'discussion', main: '{root}/help/discussions/{category}/{discussion}.atom' },
   ],
-  { hosts: { tenants: hosts.tenants }, checks: { discussion: discussionRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { discussion: discussionRegex },
+  },
 )
 
 export const tender = {

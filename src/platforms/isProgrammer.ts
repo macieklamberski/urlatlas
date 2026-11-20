@@ -23,7 +23,10 @@ const feeds = defineFeedUrls(
     { key: 'site', main: '{scheme}://{host}/site.rss' },
   ],
   // A post id is digits.
-  { hosts: { tenants: hosts.tenants }, checks: { postId: digitsRegex } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { postId: digitsRegex },
+  },
 )
 
 export const isProgrammer = {
