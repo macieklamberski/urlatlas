@@ -9,6 +9,9 @@ const hosts = {
   tenants: ['insanejournal.com'],
 }
 
+// A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the site.
+const journalRegex = /^[^.]+$/
+
 // A `{host}` row claims on every subdomain, so a feed under a journal's path is claimed by a row
 // of its own host alone.
 const pathRows = hosts.exact.flatMap((host): Array<FeedUrlRow<JournalFeedKey>> => {
@@ -63,7 +66,10 @@ const feeds = defineFeedUrls<JournalFeedKey>(
     { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
     { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  {
+    hosts: { tenants: hosts.tenants },
+    checks: { journal: journalRegex },
+  },
 )
 
 export const insanejournal = {
