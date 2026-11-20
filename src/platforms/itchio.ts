@@ -72,10 +72,37 @@ const feeds = [
   { key: 'section', main: 'https://itch.io/{section}.xml' },
 ] as const
 
-const pages = [] as const
+// A listing of two or more filters, as /games/tag-horror/tag-pixel-art, is one page.
+const isCombinedListing = (value: string): boolean => {
+  return value.includes('/')
+}
+
+// A creator's own host holds the creator's page and, under it, each game. The main host lists
+// games by one filter, by a sort and a tag or a creator, or by any other filters.
+const pages = [
+  { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}' },
+  { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}' },
+  {
+    key: 'listing',
+    main: 'https://itch.io/games/{filters*}',
+    checks: { filters: isCombinedListing },
+  },
+  { key: 'creator', main: 'https://itch.io/games/by-{creator}' },
+  { key: 'tag', main: 'https://itch.io/games/tag-{tag}' },
+  { key: 'platform', main: 'https://itch.io/games/platform-{platform}' },
+  { key: 'genre', main: 'https://itch.io/games/genre-{genre}' },
+  { key: 'madeWith', main: 'https://itch.io/games/made-with-{engine}' },
+  { key: 'games', main: 'https://itch.io/games/{sort}' },
+  { key: 'games', main: 'https://itch.io/games' },
+  { key: 'devlogs', main: 'https://itch.io/devlogs' },
+  { key: 'section', main: 'https://itch.io/{section}/{*}' },
+  { key: 'home', main: 'https://itch.io/{*}' },
+  { key: 'game', main: '{scheme}://{host}/{game}/{*}' },
+  { key: 'creator', main: '{scheme}://{host}' },
+] as const
 
 export const itchio = {
   hosts,
   feeds: defineFeedUrls('itchio', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

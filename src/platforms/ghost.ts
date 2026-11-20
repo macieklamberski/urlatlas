@@ -20,10 +20,15 @@ const feeds = [
   { key: 'collection', main: '{scheme}://{host}/{collection}/rss/' },
 ] as const
 
-const pages = [] as const
+// Every other page of a site, a post included, is a page of the blog.
+const pages = [
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag}/{*}' },
+  { key: 'author', main: '{scheme}://{host}/author/{author}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const ghost = {
   hosts,
   feeds: defineFeedUrls('ghost', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

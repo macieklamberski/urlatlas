@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
@@ -23,6 +24,29 @@ const leftAloneUrls = [
   'https://anchor.fm/1a2b3c4d/podcast/rss',
   'https://creators.spotify.com/pod/show/example',
   'https://example.com/s/1a2b3c4d/podcast/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://creators.spotify.com/pod/show/example', 'show', { show: 'example' }],
+  ['https://creators.spotify.com/pod/profile/example', 'show', { show: 'example' }],
+  ['https://creators.spotify.com/pod/profile/example/', 'show', { show: 'example' }],
+  [
+    'https://creators.spotify.com/pod/profile/example/episodes/Episode-e2abcde',
+    'show',
+    { show: 'example', tail: 'episodes/Episode-e2abcde' },
+  ],
+  ['https://creators.spotify.com/POD/Profile/example', 'show', { show: 'example' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://creators.spotify.com/',
+  'https://example.com/pod/show/example',
+  'https://creators.spotify.com/pod/profile/',
+  'https://creators.spotify.com/pod/dashboard',
+  'https://anchor.fm/s/133d445c/podcast/rss',
+  'https://example.com/pod/profile/example',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('spotifyForCreators', () => {
@@ -110,6 +134,19 @@ describe('spotifyForCreators', () => {
       const value = 'http://anchor.fm/s/podcast/podcast/rss'
 
       expect(getMainFeedUrl(value, [spotifyForCreators])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = spotifyForCreators.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(spotifyForCreators.pages.read(value)).toBeUndefined()
     })
   })
 })

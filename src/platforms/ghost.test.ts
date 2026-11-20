@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ghost } from './ghost.js'
 
@@ -27,6 +27,64 @@ const leftAloneUrls = [
   'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
   'https://alice.ghost.io/some-post/',
   'https://example.com/rss/',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://blog.ghost.io/tag/news/',
+    'tag',
+    { host: 'blog.ghost.io', tag: 'news', scheme: 'https' },
+  ],
+  [
+    'https://blog.ghost.io/author/jane/',
+    'author',
+    { host: 'blog.ghost.io', author: 'jane', scheme: 'https' },
+  ],
+  [
+    'https://blog.ghost.io/some-post/',
+    'blog',
+    { host: 'blog.ghost.io', tail: 'some-post', scheme: 'https' },
+  ],
+  ['https://alice.ghost.io', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
+  [
+    'https://alice.ghost.io/tag/getting-started',
+    'tag',
+    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
+  ],
+  [
+    'https://alice.ghost.io/Tag/getting-started',
+    'tag',
+    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
+  ],
+  [
+    'https://alice.ghost.io/author/ghost',
+    'author',
+    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
+  ],
+  [
+    'https://alice.ghost.io/Author/ghost',
+    'author',
+    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
+  ],
+  [
+    'http://alice.ghost.io/tag/news/',
+    'tag',
+    { host: 'alice.ghost.io', tag: 'news', scheme: 'http' },
+  ],
+  [
+    'https://alice.ghost.io/some-article-slug',
+    'blog',
+    { host: 'alice.ghost.io', tail: 'some-article-slug', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://blog.example.ghost.io',
+  'https://ghost.io',
+  'https://www.ghost.io',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('ghost', () => {
@@ -229,6 +287,19 @@ describe('ghost', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ghost])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ghost.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ghost.pages.read(value)).toBeUndefined()
     })
   })
 })
