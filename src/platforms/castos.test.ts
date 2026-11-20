@@ -71,6 +71,19 @@ describe('castos', () => {
 
       expect(castos.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of a feed id in uppercase', () => {
+      const value = 'https://feeds.castos.com/ABC12'
+      const expected: FeedHint = { key: 'castos:podcast' }
+
+      expect(castos.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a hyphen in the feed id', () => {
+      const value = 'https://feeds.castos.com/abc-12'
+
+      expect(castos.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -108,6 +121,12 @@ describe('castos', () => {
 
     it('should return undefined without a feed id or the page of a show', () => {
       const value = {}
+
+      expect(castos.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a hyphen in the feed id', () => {
+      const value = { feedId: 'abc-12' }
 
       expect(castos.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
@@ -158,6 +177,12 @@ describe('castos', () => {
 
     it('should return undefined for a show page', () => {
       const value = 'http://alice-podcast.castos.com/'
+
+      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
+    })
+
+    it('should return undefined for a hyphen in the feed id', () => {
+      const value = 'http://feeds.castos.com/abc-12'
 
       expect(getMainFeedUrl(value, [castos])).toBeUndefined()
     })

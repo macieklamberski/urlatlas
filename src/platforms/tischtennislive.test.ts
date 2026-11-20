@@ -138,6 +138,20 @@ describe('tischtennislive', () => {
 
       expect(tischtennislive.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the group id', () => {
+      const value =
+        'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=herren&Next=0'
+
+      expect(tischtennislive.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the league id', () => {
+      const value =
+        'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=herren&Next=1'
+
+      expect(tischtennislive.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -172,6 +186,26 @@ describe('tischtennislive', () => {
       }
 
       expect(tischtennislive.feeds.getFeedUrl('group-results', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the group id', () => {
+      const value = {
+        scheme: 'https',
+        host: 'musterkreis.tischtennislive.de',
+        group: 'herren',
+      }
+
+      expect(tischtennislive.feeds.getFeedUrl('group-results', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the league id', () => {
+      const value = {
+        scheme: 'https',
+        host: 'musterkreis.tischtennislive.de',
+        league: 'herren',
+      }
+
+      expect(tischtennislive.feeds.getFeedUrl('league-fixtures', value)).toBeUndefined()
     })
 
     it('should build the results feed of a league', () => {
@@ -332,6 +366,20 @@ describe('tischtennislive', () => {
 
     it('should return undefined for a news feed on the apex domain', () => {
       const value = 'https://tischtennislive.de/Export/RSS.aspx'
+
+      expect(getMainFeedUrl(value, [tischtennislive])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the group id', () => {
+      const value =
+        'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=herren&Next=0'
+
+      expect(getMainFeedUrl(value, [tischtennislive])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the league id', () => {
+      const value =
+        'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=herren&Next=1'
 
       expect(getMainFeedUrl(value, [tischtennislive])).toBeUndefined()
     })

@@ -71,6 +71,12 @@ describe('isProgrammer', () => {
 
       expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the post id', () => {
+      const value = 'http://joe.is-programmer.com/posts/first-post.rss'
+
+      expect(isProgrammer.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -129,6 +135,14 @@ describe('isProgrammer', () => {
     it('should return undefined for the post comments feed without a post id', () => {
       const value = 'http://joe.is-programmer.com/'
       const params = {}
+      const pageFeeds = isProgrammer.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the post id', () => {
+      const value = 'http://joe.is-programmer.com/'
+      const params = { postId: 'first-post' }
       const pageFeeds = isProgrammer.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()

@@ -63,6 +63,31 @@ describe('cppblog', () => {
 
       expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of a username with a hyphen', () => {
+      const value = 'http://www.cppblog.com/alice-dev/rss.aspx'
+      const expected: FeedHint = { key: 'cppblog:posts' }
+
+      expect(cppblog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a dot in the username', () => {
+      const value = 'http://www.cppblog.com/robots.txt/rss.aspx'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the category id', () => {
+      const value = 'http://www.cppblog.com/alice/category/boost.html/rss'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the favorites list id', () => {
+      const value = 'http://www.cppblog.com/alice/favorite/boost.html/rss'
+
+      expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -117,6 +142,30 @@ describe('cppblog', () => {
       const value = { username: 'alice' }
 
       expect(cppblog.feeds.getFeedUrl('category', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a dot in the username', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(cppblog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the category id', () => {
+      const value = {
+        username: 'alice',
+        categoryId: 'boost',
+      }
+
+      expect(cppblog.feeds.getFeedUrl('category', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the favorites list id', () => {
+      const value = {
+        username: 'alice',
+        favoriteId: 'boost',
+      }
+
+      expect(cppblog.feeds.getFeedUrl('favorites', value)).toBeUndefined()
     })
   })
 

@@ -3,6 +3,9 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['mybigcommerce.com'] }
 
+// A category id is a number above zero: rss.php answers a made-up one with an empty feed.
+const categoryIdRegex = /^[1-9]\d*$/
+
 // A store on a custom domain is known only by its session cookie, so its feeds are built here but
 // claimed only on BigCommerce's own domain.
 const feeds = defineFeedUrls(
@@ -87,7 +90,7 @@ const feeds = defineFeedUrls(
       format: 'atom',
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  { hosts: { tenants: hosts.tenants }, checks: { categoryId: categoryIdRegex } },
 )
 
 export const bigcommerce = {

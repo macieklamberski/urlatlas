@@ -3,6 +3,9 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['castos.com'] }
 
+// A feed id is letters and digits.
+const feedIdRegex = /^[a-z0-9]+$/i
+
 const feeds = defineFeedUrls(
   'castos',
   [
@@ -15,7 +18,7 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  { hosts: { tenants: hosts.tenants }, checks: { feedId: feedIdRegex } },
 )
 
 export const castos = {
