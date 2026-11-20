@@ -27,8 +27,9 @@ const feeds = defineFeedUrls(
       format: 'rdf',
       aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/feed.rss'],
     },
-    // A site on its own domain is known only by its markers, so its feeds are built but not claimed.
-    // Claimed, these rows would read r.goope.jp/shokokai/member/feed.rss, a redirect to goope.jp.
+    // A site on its own domain is known only by its markers, so its feeds are built but not
+    // claimed. Claimed, these rows would read r.goope.jp/shokokai/member/feed.rss, a redirect to
+    // goope.jp.
     {
       key: 'member-news',
       main: '{scheme}://{host}/shokokai/member/feed.rss',
