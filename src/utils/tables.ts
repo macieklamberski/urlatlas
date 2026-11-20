@@ -1398,7 +1398,12 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
       }
     }
 
-    return defineUrls<Key, Extra & { rootRowIndex: number }>(rootRows, {
+    // The rows are built here, so they are already the row type the table copies them to.
+    const givenRootRows = rootRows as ReadonlyArray<
+      DeepReadonly<UrlRow<Key>> & Extra & { rootRowIndex: number }
+    >
+
+    return defineUrls<Key, Extra & { rootRowIndex: number }>(givenRootRows, {
       ...options,
       hosts: undefined,
     })
