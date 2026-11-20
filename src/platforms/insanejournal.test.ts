@@ -1,0 +1,324 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { insanejournal } from './insanejournal.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
+  ['https://alice.insanejournal.com/data/rss/', { key: 'insanejournal:posts', format: 'rss' }],
+  ['http://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
+  ['https://alice-b.insanejournal.com/data/atom', { key: 'insanejournal:posts', format: 'atom' }],
+  [
+    'https://alice.insanejournal.com/data/userpics',
+    { key: 'insanejournal:userpics', format: 'atom' },
+  ],
+  [
+    'https://alice.insanejournal.com/data/rss?tag=alice+bob',
+    { key: 'insanejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://alice.insanejournal.com/data/rss?tag=café',
+    { key: 'insanejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://alice.insanejournal.com/data/atom?tag=a+long+example+tag',
+    { key: 'insanejournal:posts-tag', format: 'atom' },
+  ],
+  [
+    'https://asylums.insanejournal.com/example/data/rss',
+    { key: 'insanejournal:posts', format: 'rss' },
+  ],
+  [
+    'https://asylums.insanejournal.com/07example/data/userpics',
+    { key: 'insanejournal:userpics', format: 'atom' },
+  ],
+  [
+    'https://asylums.insanejournal.com/example/data/atom?tag=contributor%3A+alice',
+    { key: 'insanejournal:posts-tag', format: 'atom' },
+  ],
+  [
+    'https://feeds.insanejournal.com/example_feed/data/rss',
+    { key: 'insanejournal:posts', format: 'rss' },
+  ],
+  [
+    'http://feeds.insanejournal.com/example_feed/data/atom',
+    { key: 'insanejournal:posts', format: 'atom' },
+  ],
+  [
+    'https://users.insanejournal.com/_alice/data/rss',
+    { key: 'insanejournal:posts', format: 'rss' },
+  ],
+  [
+    'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
+    { key: 'insanejournal:posts-tag', format: 'atom' },
+  ],
+]
+
+const leftAloneUrls = [
+  'https://alice.insanejournal.com/data/rss',
+  'http://alice.insanejournal.com/data/rss',
+  'https://alice.insanejournal.com/data/rss/',
+  'https://alice.insanejournal.com/data/rss?tag=alice+bob',
+  'https://alice.insanejournal.com/data/userpics',
+  'https://asylums.insanejournal.com/example/data/rss',
+  'http://feeds.insanejournal.com/example_feed/data/atom',
+  'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
+  'https://alice.insanejournal.com/tag/photography',
+  'https://example.com/data/rss',
+]
+
+describe('insanejournal', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(insanejournal.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the journal home', () => {
+      const value = 'https://alice.insanejournal.com/'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page of a journal', () => {
+      const value = 'https://alice.insanejournal.com/tag/photography'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another path under /data', () => {
+      const value = 'https://alice.insanejournal.com/data/foaf'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a path on a journal subdomain', () => {
+      const value = 'https://alice.insanejournal.com/bob/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an asylum page', () => {
+      const value = 'https://asylums.insanejournal.com/carol'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed two segments deep on the asylums host', () => {
+      const value = 'https://asylums.insanejournal.com/carol/extra/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a journal feed with www before the journal', () => {
+      const value = 'https://www.alice.insanejournal.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.insanejournal.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on www', () => {
+      const value = 'https://www.insanejournal.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a users path on www', () => {
+      const value = 'https://www.insanejournal.com/users/bob/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://insanejournal.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a path on an asylums host of another site', () => {
+      const value = 'https://asylums.example.com/carol/data/rss'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not-a-url'
+
+      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('read', () => {
+    it('should read the journal of a feed under a path', () => {
+      const value = 'https://asylums.insanejournal.com/example/data/rss'
+      const expected = {
+        scheme: 'https',
+        journal: 'example',
+      }
+      const match = insanejournal.feeds.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read no journal for a feed of a journal subdomain', () => {
+      const value = 'https://alice.insanejournal.com/data/rss'
+      const expected = {
+        scheme: 'https',
+        host: 'alice.insanejournal.com',
+      }
+      const match = insanejournal.feeds.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of the journal a tag page is on', () => {
+      const value = 'https://alice.insanejournal.com/tag/photography'
+      const params = {}
+      const expected = 'https://alice.insanejournal.com/data/rss'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a journal', () => {
+      const value = 'https://alice.insanejournal.com/'
+      const params = {}
+      const expected = 'https://alice.insanejournal.com/data/atom'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the userpics feed of a journal', () => {
+      const value = 'https://alice.insanejournal.com/'
+      const params = {}
+      const expected = 'https://alice.insanejournal.com/data/userpics'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tag', () => {
+      const value = 'https://alice.insanejournal.com/tag/photography'
+      const params = { tag: 'photography' }
+      const expected = 'https://alice.insanejournal.com/data/rss?tag=photography'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+    })
+
+    it('should encode a space in the tag of an Atom tag feed', () => {
+      const value = 'https://alice.insanejournal.com/'
+      const params = { tag: 'dvd sets' }
+      const expected = 'https://alice.insanejournal.com/data/atom?tag=dvd%20sets'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+    })
+
+    it('should encode a non-ASCII letter in a tag', () => {
+      const value = 'https://alice.insanejournal.com/'
+      const params = { tag: 'café' }
+      const expected = 'https://alice.insanejournal.com/data/rss?tag=caf%C3%A9'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http journal', () => {
+      const value = 'http://alice.insanejournal.com/'
+      const params = {}
+      const expected = 'http://alice.insanejournal.com/data/rss'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the posts feed under a journal on the feeds host of its http page', () => {
+      const value = 'http://feeds.insanejournal.com/example_feed'
+      const params = { journal: 'example_feed' }
+      const expected = 'http://feeds.insanejournal.com/example_feed/data/rss'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the userpics feed under a journal on the users host', () => {
+      const value = 'https://users.insanejournal.com/_alice_/'
+      const params = { journal: '_alice_' }
+      const expected = 'https://users.insanejournal.com/_alice_/data/userpics'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the tag feed under a journal on the users host', () => {
+      const value = 'https://users.insanejournal.com/_alice_/tag/books'
+      const params = {
+        journal: '_alice_',
+        tag: 'books',
+      }
+      const expected = 'https://users.insanejournal.com/_alice_/data/atom?tag=books'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the posts feed of an asylum on the host given', () => {
+      const value = {
+        scheme: 'https',
+        host: 'asylums.insanejournal.com',
+        journal: 'carol',
+      }
+      const expected = 'https://asylums.insanejournal.com/carol/data/rss'
+
+      expect(insanejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = 'https://alice.insanejournal.com/'
+      const params = {}
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(insanejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the userpics feed of a journal with its hint', () => {
+      const value = 'https://alice.insanejournal.com/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: 'https://alice.insanejournal.com/data/userpics',
+        hint: { key: 'insanejournal:userpics', format: 'atom' },
+      }
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('userpics', params, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [insanejournal])).toBeUndefined()
+    })
+  })
+})
