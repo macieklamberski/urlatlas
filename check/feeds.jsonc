@@ -7,8 +7,8 @@
     "acomics:subscriptions": "https://acomics.ru/-Lilim/rss"
   },
   "aladin": {
-    "aladin:category": { "skip": "Aladin's CDN answers 403 to datacenter addresses" },
-    "aladin:posts": { "skip": "Aladin's CDN answers 403 to datacenter addresses" }
+    "aladin:category": false, // Aladin's CDN answers 403 to datacenter addresses.
+    "aladin:posts": false // Aladin's CDN answers 403 to datacenter addresses.
   },
   "alloforum": {
     "alloforum:category": "https://mondeavicole.alloforum.com/derniers-sujets-pigeons-c460.xml",
@@ -31,8 +31,7 @@
     "arena:profile": "https://www.are.na/cab/feed/rss"
   },
   "art19": {
-    // An invented token: the feed is private to its listener, so this sample answers 404.
-    "art19:private": "https://rss.art19.com/alternate_feeds/user/american-scandal/0123456789abcdef",
+    "art19:private": false, // The feed is private to its listener.
     "art19:show": "https://rss.art19.com/american-scandal"
   },
   "artstation": {
@@ -191,7 +190,7 @@
     "bloggang:posts": "https://gonga.bloggang.com/rss"
   },
   "blogger": {
-    "blogger:feed": { "skip": "No sample picked yet" }
+    "blogger:feed": false // No sample picked yet.
   },
   "bloggerDe": {
     "blogger-de:posts": "https://kid37.blogger.de/rss",
@@ -272,8 +271,7 @@
     "captivate:latest": "https://feeds.captivate.fm/theknurdproject/latest/",
     "captivate:network": "https://feeds.captivate.fm/n/iacast-network/",
     "captivate:podcast": "https://feeds.captivate.fm/school-of-podcasting/",
-    // An invented token: the feed is private to its listener, so this sample answers 401.
-    "captivate:private": "https://private.captivate.fm/school-of-podcasting/0123456789abcdef"
+    "captivate:private": false // The feed is private to its listener.
   },
   "castopod": {
     "castopod:podcast": "https://castopod.it/@PlinPlon/feed.xml"
@@ -385,9 +383,8 @@
       "https://dasauge.de/jobs/feed",
       "https://dasauge.es/jobs/feed"
     ],
-    "dasauge:profile": {
-      "skip": "claim-only since the 2026-10-26 relaunch, every profile's ?rss serves the profile page"
-    },
+    // claim-only since the 2026-10-26 relaunch, every profile's ?rss serves the profile page.
+    "dasauge:profile": false,
     "dasauge:workspaces": [
       "https://dasauge.at/workspaces/feed",
       "https://dasauge.ch/workspaces/feed",
@@ -572,7 +569,7 @@
     ]
   },
   "feedburner": {
-    "feedburner:feed": { "skip": "No sample picked yet" }
+    "feedburner:feed": false // No sample picked yet.
   },
   "fireside": {
     "fireside:blog": "https://nintendodispatch.fireside.fm/articles/rss",
@@ -667,8 +664,7 @@
     "ghost:author": "https://demo.ghost.io/author/ghost/rss/",
     "ghost:blog": "https://demo.ghost.io/rss/",
     "ghost:collection": "https://unprecedented.ghost.io/archive/rss/",
-    // An invented token: the site is private to its members, so this sample answers 404.
-    "ghost:private": "https://demo.ghost.io/0123456789abcdef0123456789abcd/rss/",
+    "ghost:private": false, // The site is private to its members.
     "ghost:tag": "https://demo.ghost.io/tag/getting-started/rss/"
   },
   "gitea": {
@@ -708,8 +704,7 @@
       "https://github.com/orgs/community/discussions.atom"
     ],
     "github:file-history": "https://github.com/macieklamberski/feedscout/commits/main/package.json.atom",
-    // An invented token: the feed is private to its owner, so this sample answers 401.
-    "github:private-activity": "https://github.com/macieklamberski.private.atom?token=0123456789abcdef0123456789abcdef",
+    "github:private-activity": false, // The feed is private to its owner.
     "github:releases": "https://github.com/macieklamberski/feedscout/releases.atom",
     "github:tags": "https://github.com/macieklamberski/feedscout/tags.atom",
     "github:wiki": "https://github.com/microsoft/vscode/wiki.atom"
@@ -727,10 +722,9 @@
       "https://gitlab.com/gitlab-org/gitlab.atom"
     ],
     "gitlab:branch-commits": "https://gitlab.com/gitlab-org/gitlab/-/commits/master?format=atom",
-    // Invented tokens: the feeds are private to their owner, so these samples answer 401.
-    "gitlab:dashboard": "https://gitlab.com/dashboard/projects.atom?feed_token=0123456789abcdefghij",
-    "gitlab:dashboard-issues": "https://gitlab.com/dashboard/issues.atom?feed_token=0123456789abcdefghij",
-    "gitlab:dashboard-merge-requests": "https://gitlab.com/dashboard/merge_requests.atom?feed_token=0123456789abcdefghij",
+    "gitlab:dashboard": false, // The feeds are private to their owner.
+    "gitlab:dashboard-issues": false, // The feeds are private to their owner.
+    "gitlab:dashboard-merge-requests": false, // The feeds are private to their owner.
     "gitlab:issues": "https://gitlab.com/gitlab-org/gitlab/-/issues.atom",
     "gitlab:merge-requests": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests.atom",
     "gitlab:releases": "https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/releases.atom",
@@ -743,20 +737,15 @@
     ]
   },
   "goodreads": {
-    // Invented keys: the feeds are private to their owner, and Goodreads removed RSS in October
-    // 2026, so these samples answer 404.
-    "goodreads:private-reviews": "https://www.goodreads.com/review/list_rss/1?key=0123456789abcdef",
-    "goodreads:private-shelf": "https://www.goodreads.com/review/list_rss/1?key=0123456789abcdef&shelf=read",
-    "goodreads:private-updates": "https://www.goodreads.com/user/updates_rss/1?key=0123456789abcdef",
-    "goodreads:reviews": {
-      "skip": "Goodreads removed RSS in October 2026, so every feed answers 404"
-    },
-    "goodreads:shelf": {
-      "skip": "Goodreads removed RSS in October 2026, so every feed answers 404"
-    },
-    "goodreads:updates": {
-      "skip": "Goodreads removed RSS in October 2026, so every feed answers 404"
-    }
+    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
+    "goodreads:private-reviews": false,
+    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
+    "goodreads:private-shelf": false,
+    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
+    "goodreads:private-updates": false,
+    "goodreads:reviews": false, // Goodreads removed RSS in October 2026, so every feed answers 404.
+    "goodreads:shelf": false, // Goodreads removed RSS in October 2026, so every feed answers 404.
+    "goodreads:updates": false // Goodreads removed RSS in October 2026, so every feed answers 404.
   },
   "goope": {
     "goope:association-news": "https://r.goope.jp/srp-45/shokokai/feed.rss",
@@ -783,8 +772,7 @@
     "habr:hub-posts": "https://habr.com/en/rss/hubs/javascript/posts",
     "habr:news": "https://habr.com/ru/rss/news/",
     "habr:search": "https://habr.com/ru/rss/search/?order=date&q=%5BJabber%5D&target_type=posts",
-    // An invented token: the feed is private to its owner, so this sample answers 404.
-    "habr:subscriptions": "https://habr.com/ru/rss/feed/0123456789abcdef0123456789abcdef/",
+    "habr:subscriptions": false, // The feed is private to its owner.
     "habr:tag": "https://habr.com/ru/rss/tag/haskell/",
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
   },
@@ -1131,7 +1119,7 @@
     "lobsters:comments": "https://lobste.rs/comments.rss",
     "lobsters:domain": "https://lobste.rs/domains/github.com.rss",
     "lobsters:newest": "https://lobste.rs/newest.rss",
-    "lobsters:private": "https://lobste.rs/rss?token=0123456789abcdef",
+    "lobsters:private": false, // The feed is private to its owner.
     "lobsters:stories": "https://lobste.rs/rss",
     "lobsters:tag": "https://lobste.rs/t/programming.rss",
     "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
@@ -1251,12 +1239,9 @@
     "newswire:beat": "https://hubstor.newswire.com/browse/rss/beat/information-technology",
     "newswire:events": "https://rrventuresllc.newswire.com/browse/rss/event",
     "newswire:images": "https://rrventuresllc.newswire.com/browse/rss/image",
-    "newswire:news": {
-      "skip": "the host rate-limits feed requests, so three newswire urls stay"
-    },
-    "newswire:newsroom": {
-      "skip": "generic discovery finds it, and the host rate-limits feed requests"
-    },
+    "newswire:news": false, // the host rate-limits feed requests, so three newswire urls stay.
+    // generic discovery finds it, and the host rate-limits feed requests.
+    "newswire:newsroom": false,
     "newswire:press-releases": "https://orthoatlanta.newswire.com/browse/rss/pr",
     "newswire:social": "https://aespire.newswire.com/browse/rss/social",
     "newswire:social-network": "https://highperformancecounsel.newswire.com/browse/rss/social/vimeo",
@@ -1508,17 +1493,16 @@
   },
   "pinboard": {
     "pinboard:bookmarks": "https://feeds.pinboard.in/rss/u:pinboard/",
-    "pinboard:network": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/network/",
+    "pinboard:network": false, // The feed is private to its owner.
     "pinboard:popular": "https://feeds.pinboard.in/rss/popular/",
-    // Invented tokens: the feeds are private to their owner, so these samples answer 401.
-    "pinboard:private-bookmarks": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/",
-    "pinboard:private-tag": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/t:llm/",
+    "pinboard:private-bookmarks": false, // The feeds are private to their owner.
+    "pinboard:private-tag": false, // The feeds are private to their owner.
     "pinboard:recent": "https://feeds.pinboard.in/rss/recent/",
     "pinboard:source": "https://feeds.pinboard.in/rss/u:friedelitis/from:twitter",
-    "pinboard:starred": "https://feeds.pinboard.in/rss/secret:0123456789abcdef/u:pinboard/starred/",
-    "pinboard:tag": {
-      "skip": "Every site-wide tag feed, as https://feeds.pinboard.in/rss/t:llm/, answered 500 on 2026-09-26 and 2026-11-14 while Pinboard's search backend was down"
-    },
+    "pinboard:starred": false, // The feed is private to its owner.
+    // Every site-wide tag feed, as https://feeds.pinboard.in/rss/t:llm/, answered 500 on 2026-09-26
+    // and 2026-11-14 while Pinboard's search backend was down.
+    "pinboard:tag": false,
     "pinboard:user-tag": "https://feeds.pinboard.in/rss/u:mshook/t:llm/"
   },
   "pinterest": {
@@ -1722,9 +1706,7 @@
     "reddit:user": "https://www.reddit.com/user/spez/.rss",
     "reddit:user-comments": "https://www.reddit.com/user/spez/comments/.rss",
     "reddit:user-submitted": "https://www.reddit.com/user/spez/submitted/.rss",
-    "reddit:wiki": {
-      "skip": "empty feed on every subreddit tried"
-    }
+    "reddit:wiki": false // empty feed on every subreddit tried.
   },
   "redmine": {
     "redmine:activity": "https://www.redmine.org/activity.atom",
@@ -1766,8 +1748,7 @@
     "rss-com:podcast": "https://media.rss.com/podcasting101/feed.xml"
   },
   "rubygems": {
-    // An invented key: the feed is private to its owner, so this sample redirects to the sign-in page.
-    "rubygems:dashboard": "https://rubygems.org/dashboard.atom?api_key=0123456789abcdef0123456789abcdef",
+    "rubygems:dashboard": false, // The feed is private to its owner.
     "rubygems:latest-gems": "https://rubygems.org/gems.atom",
     "rubygems:versions": "https://rubygems.org/gems/rails/versions.atom"
   },
@@ -1999,10 +1980,8 @@
     "substack:newsletter-section": "https://biggersisterchannel.substack.com/feed?sectionId=194387",
     "substack:podcast": "https://api.substack.com/feed/podcast/1055993.rss",
     "substack:podcast-section": "https://api.substack.com/feed/podcast/1047751/s/25347.rss",
-    // Invented tokens: the feeds are private to their listener or to Spotify, so these samples
-    // answer 400.
-    "substack:private-podcast": "https://api.substack.com/feed/podcast/1055993/private/0123456789abcdef.rss",
-    "substack:spotify-podcast": "https://api.substack.com/feed/podcast/spotify/0123456789abcdef/1055993.rss"
+    "substack:private-podcast": false, // The feeds are private to their listener or to Spotify.
+    "substack:spotify-podcast": false // The feeds are private to their listener or to Spotify.
   },
   "svbtle": {
     "svbtle:posts": "https://dcurt.is/feed"
@@ -2069,21 +2048,16 @@
   "tischtennislive": {
     "tischtennislive:dates": "https://bettv.tischtennislive.de/Export/RSS_Termine.aspx",
     "tischtennislive:documents": "https://bettv.tischtennislive.de/Export/RSS_Dokumente.aspx",
-    "tischtennislive:group-fixtures": {
-      "skip": "generic discovery finds it, and the host rate-limits feed requests"
-    },
-    "tischtennislive:group-results": {
-      "skip": "generic discovery finds it, and the host rate-limits feed requests"
-    },
-    "tischtennislive:league-fixtures": {
-      "skip": "generic discovery finds it, and the host rate-limits feed requests"
-    },
-    "tischtennislive:league-results": {
-      "skip": "generic discovery finds it, and the host rate-limits feed requests"
-    },
-    "tischtennislive:news": {
-      "skip": "generic discovery finds it, and the host rate-limits feed requests"
-    },
+    // generic discovery finds it, and the host rate-limits feed requests.
+    "tischtennislive:group-fixtures": false,
+    // generic discovery finds it, and the host rate-limits feed requests.
+    "tischtennislive:group-results": false,
+    // generic discovery finds it, and the host rate-limits feed requests.
+    "tischtennislive:league-fixtures": false,
+    // generic discovery finds it, and the host rate-limits feed requests.
+    "tischtennislive:league-results": false,
+    // generic discovery finds it, and the host rate-limits feed requests.
+    "tischtennislive:news": false,
     "tischtennislive:tournaments": "https://kiel.tischtennislive.de/Export/Tischtennis/RSS_Turniere.aspx"
   },
   "tistory": {
@@ -2102,12 +2076,11 @@
     "travellerspoint:posts": "https://debtravels.travellerspoint.com/atom.xml"
   },
   "tumblr": {
-    "tumblr:podcast": { "skip": "Tumblr answers plain requests to /podcast with a browser check" },
+    "tumblr:podcast": false, // Tumblr answers plain requests to /podcast with a browser check.
     "tumblr:posts": "https://staff.tumblr.com/rss",
     "tumblr:tag": "https://staff.tumblr.com/tagged/updates/rss",
-    "tumblr:theme-posts": {
-      "skip": "Tumblr answers plain requests to ?format=rss with a browser check"
-    }
+    // Tumblr answers plain requests to ?format=rss with a browser check.
+    "tumblr:theme-posts": false
   },
   "twoday": {
     "twoday:commented": "https://safinabianca.twoday.net/comments.rdf",
@@ -2477,9 +2450,7 @@
     ],
     "youtube:live": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULVXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:member-live": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUMVBJycsmduvYEL83R_U4JriQ",
-    "youtube:member-shorts": {
-      "skip": "404 on every channel tried"
-    },
+    "youtube:member-shorts": false, // 404 on every channel tried.
     "youtube:member-videos": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUMOXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:playlist": "https://www.youtube.com/feeds/videos.xml?playlist_id=PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf",
     "youtube:popular-live": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUPVXuqSBlHAE6Xw-yeJA0Tunw",
