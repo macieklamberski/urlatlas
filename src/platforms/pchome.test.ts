@@ -54,6 +54,25 @@ describe('pchome', () => {
 
       expect(pchome.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the posts hint for a username with an underscore', () => {
+      const value = 'https://mypaper.pchome.com.tw/carol_123/rss'
+      const expected: FeedHint = { key: 'pchome:posts' }
+
+      expect(pchome.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a first segment that is a file at the root', () => {
+      const value = 'https://mypaper.pchome.com.tw/oops.htm/rss'
+
+      expect(pchome.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category that is not digits', () => {
+      const value = 'https://mypaper.pchome.com.tw/carol123/rss?cid=travel'
+
+      expect(pchome.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -84,6 +103,21 @@ describe('pchome', () => {
       const value = {}
 
       expect(pchome.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed of a file at the root', () => {
+      const value = { username: 'oops.htm' }
+
+      expect(pchome.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed of a category that is not digits', () => {
+      const value = {
+        username: 'carol123',
+        category: 'travel',
+      }
+
+      expect(pchome.feeds.getFeedUrl('category', value)).toBeUndefined()
     })
   })
 
@@ -121,6 +155,18 @@ describe('pchome', () => {
 
     it('should return undefined for another host', () => {
       const value = 'http://example.com/carol123/rss'
+
+      expect(getMainFeedUrl(value, [pchome])).toBeUndefined()
+    })
+
+    it('should return undefined for a first segment that is a file at the root', () => {
+      const value = 'http://mypaper.pchome.com.tw/oops.htm/rss'
+
+      expect(getMainFeedUrl(value, [pchome])).toBeUndefined()
+    })
+
+    it('should return undefined for a category that is not digits', () => {
+      const value = 'http://mypaper.pchome.com.tw/carol123/rss?cid=travel'
 
       expect(getMainFeedUrl(value, [pchome])).toBeUndefined()
     })

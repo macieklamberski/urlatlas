@@ -99,6 +99,12 @@ describe('cocolog', () => {
 
       expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed file under the shared assets', () => {
+      const value = 'https://example.cocolog-nifty.com/.shared/atom.xml'
+
+      expect(cocolog.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -172,6 +178,14 @@ describe('cocolog', () => {
       const pageFeeds = cocolog.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed of a blog path with a dot', () => {
+      const value = 'https://example.cocolog-nifty.com/.shared/'
+      const params = { blog: '.shared' }
+      const pageFeeds = cocolog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a blog', () => {

@@ -75,6 +75,12 @@ describe('devto', () => {
 
       expect(devto.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a file name in place of the owner', () => {
+      const value = 'https://dev.to/feed/robots.txt'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -115,6 +121,12 @@ describe('devto', () => {
       const expected = 'https://dev.to/feed/carol'
 
       expect(devto.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed of a file name in place of the owner', () => {
+      const value = { owner: 'robots.txt' }
+
+      expect(devto.feeds.getFeedUrl('posts', value)).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without an owner', () => {
@@ -182,6 +194,12 @@ describe('devto', () => {
 
     it('should return undefined for a profile page', () => {
       const value = 'https://dev.to/carol'
+
+      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+    })
+
+    it('should return undefined for a file name in place of the owner on the www host', () => {
+      const value = 'https://www.dev.to/feed/robots.txt'
 
       expect(getMainFeedUrl(value, [devto])).toBeUndefined()
     })

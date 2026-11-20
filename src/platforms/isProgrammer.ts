@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['is-programmer.com'] }
 
@@ -21,7 +22,8 @@ const feeds = defineFeedUrls(
     { key: 'messages', main: '{scheme}://{host}/messages.rss' },
     { key: 'site', main: '{scheme}://{host}/site.rss' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  // A post id is digits.
+  { hosts: { tenants: hosts.tenants }, checks: { postId: digitsRegex } },
 )
 
 export const isProgrammer = {

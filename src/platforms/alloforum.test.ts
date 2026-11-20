@@ -90,6 +90,13 @@ describe('alloforum', () => {
 
       expect(alloforum.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the subcategory id', () => {
+      const value =
+        'https://example.alloforum.com/derniers-sujets-sample-category-c12-sample-board-sabc.xml'
+
+      expect(alloforum.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -149,6 +156,19 @@ describe('alloforum', () => {
       const params = {
         slug: 'sample-category',
         categoryId: '12',
+      }
+      const pageFeeds = alloforum.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('subcategory', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a subcategory with a word in place of its id', () => {
+      const value = 'https://example.alloforum.com/'
+      const params = {
+        slug: 'sample-category',
+        categoryId: '12',
+        subcategorySlug: 'sample-board',
+        subcategoryId: 'abc',
       }
       const pageFeeds = alloforum.feeds.forUrl(value)
 

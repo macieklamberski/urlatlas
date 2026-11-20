@@ -82,6 +82,12 @@ describe('mailArchive', () => {
 
       expect(mailArchive.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a feed file under a page of the site', () => {
+      const value = 'https://www.mail-archive.com/faq/maillist.xml'
+
+      expect(mailArchive.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -127,6 +133,14 @@ describe('mailArchive', () => {
       const feedUrl = mailArchive.feeds.forUrl(value)?.getFeedUrl('list', params, 'rss')
 
       expect(feedUrl).toBe(expected)
+    })
+
+    it('should return undefined for the list feed of a name without an at sign', () => {
+      const value = 'https://www.mail-archive.com/faq/'
+      const params = { list: 'faq' }
+      const feedUrl = mailArchive.feeds.forUrl(value)?.getFeedUrl('list', params, 'rss')
+
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the list feed without a list', () => {

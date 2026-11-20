@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['r.goope.jp'] }
 
@@ -50,7 +51,8 @@ const feeds = defineFeedUrls(
       isBuildOnly: true,
     },
   ],
-  { hosts },
+  // A template id is digits.
+  { hosts, checks: { templateId: digitsRegex } },
 )
 
 export const goope = {

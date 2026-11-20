@@ -68,6 +68,19 @@ describe('artstation', () => {
 
       expect(artstation.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of a username with a hyphen', () => {
+      const value = 'https://www.artstation.com/alice-3dvfx.rss'
+      const expected: FeedHint = { key: 'artstation:portfolio' }
+
+      expect(artstation.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a dot in the username', () => {
+      const value = 'https://www.artstation.com/robots.txt.rss'
+
+      expect(artstation.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -103,6 +116,12 @@ describe('artstation', () => {
 
       expect(artstation.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
     })
+
+    it('should return undefined for a dot in the username', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(artstation.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -133,6 +152,12 @@ describe('artstation', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [artstation])).toBeUndefined()
+    })
+
+    it('should return undefined for a dot in the username', () => {
+      const value = 'https://artstation.com/robots.txt.rss'
+
       expect(getMainFeedUrl(value, [artstation])).toBeUndefined()
     })
   })

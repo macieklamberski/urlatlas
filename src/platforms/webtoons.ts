@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['webtoons.com', 'www.webtoons.com', 'm.webtoons.com'] }
 
@@ -16,7 +17,8 @@ const feeds = defineFeedUrls(
       ],
     },
   ],
-  { checks: { language: isLocale } },
+  // A title number is digits.
+  { checks: { language: isLocale, titleNo: digitsRegex } },
 )
 
 export const webtoons = {

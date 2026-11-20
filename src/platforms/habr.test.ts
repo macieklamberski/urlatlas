@@ -130,6 +130,18 @@ describe('habr', () => {
       expect(habr.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a word in place of the article id', () => {
+      const value = 'https://habr.com/ru/rss/publications/top/'
+
+      expect(habr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the article id in the page spelling', () => {
+      const value = 'https://habr.com/ru/rss/post/top/'
+
+      expect(habr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a search feed without its target type', () => {
       const value = 'https://habr.com/ru/rss/search/?q=example'
 
@@ -251,6 +263,15 @@ describe('habr', () => {
       expect(habr.feeds.getFeedUrl('comments', value)).toBe(expected)
     })
 
+    it('should return undefined for the comments feed of a word in place of the article id', () => {
+      const value = {
+        language: 'ru',
+        post: 'top',
+      }
+
+      expect(habr.feeds.getFeedUrl('comments', value)).toBeUndefined()
+    })
+
     it('should build the feed of a hub', () => {
       const value = {
         language: 'ru',
@@ -313,6 +334,12 @@ describe('habr', () => {
 
     it('should return undefined for a user feed already on its main URL', () => {
       const value = 'https://habr.com/ru/rss/users/bob/publications/articles/'
+
+      expect(getMainFeedUrl(value, [habr])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the article id', () => {
+      const value = 'https://habr.com/ru/rss/post/top/'
 
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()
     })

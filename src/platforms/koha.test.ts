@@ -119,6 +119,13 @@ describe('koha', () => {
 
       expect(koha.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a list feed of a shelf number that is not digits', () => {
+      const value =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=favourites'
+
+      expect(koha.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -198,6 +205,15 @@ describe('koha', () => {
       const value = {}
 
       expect(koha.feeds.getFeedUrl('news', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the list feed of a shelf number that is not digits', () => {
+      const value = {
+        root: 'https://example.org',
+        shelfNumber: 'favourites',
+      }
+
+      expect(koha.feeds.getFeedUrl('list', value)).toBeUndefined()
     })
   })
 
@@ -283,6 +299,13 @@ describe('koha', () => {
 
     it('should return undefined for a news feed on a custom domain', () => {
       const value = 'https://example.com/cgi-bin/koha/opac-news-rss.pl'
+
+      expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+    })
+
+    it('should return undefined for a list feed of a shelf number that is not digits', () => {
+      const value =
+        'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=favourites'
 
       expect(getMainFeedUrl(value, [koha])).toBeUndefined()
     })

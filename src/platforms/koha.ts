@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['kohacatalog.com'] }
 
@@ -21,7 +22,8 @@ const feeds = defineFeedUrls(
     { key: 'comments', main: '{root}/cgi-bin/koha/opac-showreviews.pl?format=rss' },
     { key: 'news', main: '{root}/cgi-bin/koha/opac-news-rss.pl' },
   ],
-  { hosts },
+  // A list is named by its shelf number, which is digits.
+  { hosts, checks: { shelfNumber: digitsRegex } },
 )
 
 export const koha = {

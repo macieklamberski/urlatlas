@@ -50,6 +50,18 @@ describe('tender', () => {
       expect(tender.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for the new discussion form in place of a discussion', () => {
+      const value = 'https://alice.tenderapp.com/discussions/questions/new.atom'
+
+      expect(tender.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the new discussion form under /help', () => {
+      const value = 'https://alice.tenderapp.com/help/discussions/questions/new.atom'
+
+      expect(tender.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the discussions feed as RSS', () => {
       const value = 'https://alice.tenderapp.com/discussions.rss'
 
@@ -174,6 +186,16 @@ describe('tender', () => {
       expect(tender.feeds.getFeedUrl('discussions', value)).toBeUndefined()
     })
 
+    it('should return undefined for a discussion feed of the new discussion form', () => {
+      const value = {
+        root: 'https://support.example.com',
+        category: 'questions',
+        discussion: 'new',
+      }
+
+      expect(tender.feeds.getFeedUrl('discussion', value)).toBeUndefined()
+    })
+
     it('should return undefined for a discussion feed without a discussion', () => {
       const value = {
         root: 'https://support.example.com',
@@ -220,6 +242,12 @@ describe('tender', () => {
 
     it('should return undefined for a discussion feed without its id', () => {
       const value = 'https://alice.tenderapp.com/discussions/questions/123-printing.atom'
+
+      expect(getMainFeedUrl(value, [tender])).toBeUndefined()
+    })
+
+    it('should return undefined for the new discussion form over http', () => {
+      const value = 'http://alice.tenderapp.com/discussions/questions/new.atom'
 
       expect(getMainFeedUrl(value, [tender])).toBeUndefined()
     })

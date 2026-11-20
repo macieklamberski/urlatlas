@@ -63,6 +63,12 @@ describe('spreaker', () => {
 
       expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the show id', () => {
+      const value = 'https://www.spreaker.com/show/my-show/episodes/feed'
+
+      expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -71,6 +77,12 @@ describe('spreaker', () => {
       const expected = 'https://www.spreaker.com/show/12345/episodes/feed'
 
       expect(spreaker.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed of a word in place of the show id', () => {
+      const value = { showId: 'my-show' }
+
+      expect(spreaker.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a show id', () => {
@@ -86,6 +98,12 @@ describe('spreaker', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [spreaker])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the show id on the apex host', () => {
+      const value = 'https://spreaker.com/show/my-show/episodes/feed'
+
       expect(getMainFeedUrl(value, [spreaker])).toBeUndefined()
     })
   })

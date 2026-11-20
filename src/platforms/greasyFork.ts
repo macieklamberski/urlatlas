@@ -1,5 +1,7 @@
+import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 // Sleazy Fork runs the same software, with its feeds on its own api host.
 const hosts = { exact: ['greasyfork.org', 'sleazyfork.org'] }
@@ -19,7 +21,8 @@ const feeds = defineFeedUrls(
     { key: 'new', main: '{scheme}://{host}/{locale}/scripts.atom?sort=created' },
     { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
   ],
-  { hosts: { exact: feedHosts } },
+  // The first path segment is a locale, as `en` or `zh-CN`, and a user id is digits.
+  { hosts: { exact: feedHosts }, checks: { locale: isLocale, userId: digitsRegex } },
 )
 
 export const greasyFork = {

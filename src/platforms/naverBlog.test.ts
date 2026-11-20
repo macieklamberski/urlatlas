@@ -108,6 +108,24 @@ describe('naverBlog', () => {
 
       expect(naverBlog.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a file on the feed host', () => {
+      const value = 'https://rss.blog.naver.com/robots.txt'
+
+      expect(naverBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a dotted name in front of .xml', () => {
+      const value = 'https://rss.blog.naver.com/robots.txt.xml'
+
+      expect(naverBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed script with a dotted blog id', () => {
+      const value = 'https://rss.blog.naver.com/rss/blogRss.nhn?blogId=robots.txt'
+
+      expect(naverBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -141,6 +159,12 @@ describe('naverBlog', () => {
 
     it('should return undefined for the blog feed without a blog id', () => {
       const value = {}
+
+      expect(naverBlog.feeds.getFeedUrl('blog', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for a blog id with a dot', () => {
+      const value = { blogId: 'robots.txt' }
 
       expect(naverBlog.feeds.getFeedUrl('blog', value, 'rss')).toBeUndefined()
     })
@@ -205,6 +229,18 @@ describe('naverBlog', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [naverBlog])).toBeUndefined()
+    })
+
+    it('should return undefined for a file on the feed host', () => {
+      const value = 'https://rss.blog.naver.com/robots.txt'
+
+      expect(getMainFeedUrl(value, [naverBlog])).toBeUndefined()
+    })
+
+    it('should return undefined for the feed script with a dotted blog id', () => {
+      const value = 'https://rss.blog.naver.com/rss/blogRss.nhn?blogId=robots.txt'
+
       expect(getMainFeedUrl(value, [naverBlog])).toBeUndefined()
     })
   })

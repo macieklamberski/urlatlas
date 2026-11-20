@@ -8,6 +8,9 @@ const hosts = { tenants: [getBrandDomainRegex('ucoz')] }
 
 const modules = ['blog', 'board', 'dir', 'forum', 'load', 'news', 'photo', 'publ', 'stuff'] as const
 
+// A forum section id is a number from 1 up: section 0 is the forum index.
+const sectionIdRegex = /^[1-9]\d*$/
+
 const feeds = defineFeedUrls(
   'ucoz',
   [
@@ -25,7 +28,7 @@ const feeds = defineFeedUrls(
     },
     { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-0-0-37' },
   ],
-  { hosts, isWwwTenantPrefix: true },
+  { hosts, isWwwTenantPrefix: true, checks: { sectionId: sectionIdRegex } },
 )
 
 export const ucoz = {

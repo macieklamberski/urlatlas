@@ -64,6 +64,12 @@ describe('discourse', () => {
       expect(discourse.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a word in place of the topic id', () => {
+      const value = 'https://example.discourse.group/t/hello-world/last.rss'
+
+      expect(discourse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a user feed outside the activity path', () => {
       const value = 'https://example.discourse.group/u/alice.rss'
 
@@ -145,6 +151,16 @@ describe('discourse', () => {
       const expected = 'https://example.com/forum/t/hello-world/123.rss'
 
       expect(discourse.feeds.getFeedUrl('topic', value)).toBe(expected)
+    })
+
+    it('should return undefined for the topic feed of a word in place of the topic id', () => {
+      const value = {
+        root: 'https://example.com',
+        slug: 'hello-world',
+        topicId: 'last',
+      }
+
+      expect(discourse.feeds.getFeedUrl('topic', value)).toBeUndefined()
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
@@ -385,6 +401,12 @@ describe('discourse', () => {
 
     it('should return undefined for the latest topics feed already on its main URL', () => {
       const value = 'https://example.discourse.group/latest.rss'
+
+      expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the topic id', () => {
+      const value = 'http://example.discourse.group/t/hello-world/last.rss'
 
       expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
     })

@@ -71,6 +71,18 @@ describe('note', () => {
       expect(note.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a file in place of the username', () => {
+      const value = 'https://note.com/robots.txt/rss'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a magazine feed under a file in place of the username', () => {
+      const value = 'https://note.com/robots.txt/m/m7244518f06ae/rss'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed path on another host', () => {
       const value = 'https://example.com/bob_smith/rss'
 
@@ -126,6 +138,12 @@ describe('note', () => {
       const expected = 'https://note.com/bob_smith/rss'
 
       expect(note.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed of a file in place of the username', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(note.feeds.getFeedUrl('blog', value)).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a username', () => {
@@ -195,6 +213,12 @@ describe('note', () => {
 
     it('should return undefined for the featured feed already on its main URL', () => {
       const value = 'https://note.com/rss'
+
+      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+    })
+
+    it('should return undefined for a file in place of the username on note.mu', () => {
+      const value = 'https://note.mu/robots.txt/rss'
 
       expect(getMainFeedUrl(value, [note])).toBeUndefined()
     })

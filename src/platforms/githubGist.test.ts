@@ -69,6 +69,18 @@ describe('githubGist', () => {
 
       expect(githubGist.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a gists feed of a name with a dot', () => {
+      const value = 'https://gist.github.com/robots.txt.atom'
+
+      expect(githubGist.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a starred feed under the discover page', () => {
+      const value = 'https://gist.github.com/discover/starred.atom'
+
+      expect(githubGist.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -103,6 +115,18 @@ describe('githubGist', () => {
       const value = {}
 
       expect(githubGist.feeds.getFeedUrl('gists', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the gists feed of a name with a dot', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(githubGist.feeds.getFeedUrl('gists', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the starred feed of the discover page', () => {
+      const value = { username: 'discover' }
+
+      expect(githubGist.feeds.getFeedUrl('starred', value)).toBeUndefined()
     })
   })
 
@@ -159,6 +183,12 @@ describe('githubGist', () => {
 
     it('should return undefined for a user page', () => {
       const value = 'https://gist.github.com/alice'
+
+      expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
+    })
+
+    it('should return undefined for a forks feed of a name with a dot', () => {
+      const value = 'https://gist.github.com/alice.example/forks.atom'
 
       expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
     })

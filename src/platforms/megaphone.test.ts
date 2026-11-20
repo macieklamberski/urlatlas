@@ -48,6 +48,12 @@ describe('megaphone', () => {
 
       expect(megaphone.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a file on the feeds host', () => {
+      const value = 'https://feeds.megaphone.fm/robots.txt'
+
+      expect(megaphone.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -60,6 +66,12 @@ describe('megaphone', () => {
 
     it('should return undefined for the podcast feed without a show id', () => {
       const value = {}
+
+      expect(megaphone.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the podcast feed of a show id with a dot', () => {
+      const value = { showId: 'robots.txt' }
 
       expect(megaphone.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
@@ -99,6 +111,12 @@ describe('megaphone', () => {
 
     it('should return undefined for a show path on another host', () => {
       const value = 'http://example.com/ABC1234567890'
+
+      expect(getMainFeedUrl(value, [megaphone])).toBeUndefined()
+    })
+
+    it('should return undefined for a file on the feeds host over http', () => {
+      const value = 'http://feeds.megaphone.fm/robots.txt'
 
       expect(getMainFeedUrl(value, [megaphone])).toBeUndefined()
     })

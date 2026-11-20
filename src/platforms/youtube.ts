@@ -29,19 +29,33 @@ const uploadsPlaylistKeys: Record<string, string> = {
   UUMV: 'member-live',
 }
 
+// A channel ID is UC and then word characters and hyphens.
+const channelIdRegex = /^UC[\w-]+$/
+// Watch Later, Liked videos and the Music likes are private, and a mix is generated per viewer, so
+// none of them has a feed. RDCLAK lists are curated YouTube Music playlists, not mixes.
+const feedlessListRegex = /^(?:WL|LL|LM)$|^RD(?!CLAK)/
+
+const isPlaylistId = (value: string): boolean => {
+  return !feedlessListRegex.test(value)
+}
+
 // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
 // Atom content as `?channel_id=`. YouTube's own autodiscovery always uses `channel_id`.
-const feeds = defineFeedUrls('youtube', [
-  {
-    key: 'all',
-    main: `${feedUrl}?channel_id={channelId}`,
-    aliases: [`${feedUrl}?user={user}`],
-  },
-  { key: 'playlist', main: `${feedUrl}?playlist_id={playlistId}` },
-  ...Object.values(uploadsPlaylistKeys).map((key) => {
-    return { key, main: `${feedUrl}?playlist_id={playlistId}` }
-  }),
-])
+const feeds = defineFeedUrls(
+  'youtube',
+  [
+    {
+      key: 'all',
+      main: `${feedUrl}?channel_id={channelId}`,
+      aliases: [`${feedUrl}?user={user}`],
+    },
+    { key: 'playlist', main: `${feedUrl}?playlist_id={playlistId}` },
+    ...Object.values(uploadsPlaylistKeys).map((key) => {
+      return { key, main: `${feedUrl}?playlist_id={playlistId}` }
+    }),
+  ],
+  { checks: { channelId: channelIdRegex, playlistId: isPlaylistId } },
+)
 
 export const youtube = {
   hosts,

@@ -42,6 +42,12 @@ describe('buzzsprout', () => {
       expect(buzzsprout.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a word in place of the podcast id', () => {
+      const value = 'https://rss.buzzsprout.com/my-show.rss'
+
+      expect(buzzsprout.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the feed host root', () => {
       const value = 'https://rss.buzzsprout.com/'
 
@@ -61,6 +67,12 @@ describe('buzzsprout', () => {
       const expected = 'https://rss.buzzsprout.com/12345.rss'
 
       expect(buzzsprout.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed of a word in place of the podcast id', () => {
+      const value = { podcastId: 'my-show' }
+
+      expect(buzzsprout.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a podcast id', () => {
@@ -105,6 +117,12 @@ describe('buzzsprout', () => {
 
     it('should return undefined for a podcast feed already on its main URL', () => {
       const value = 'https://rss.buzzsprout.com/12345.rss'
+
+      expect(getMainFeedUrl(value, [buzzsprout])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the podcast id', () => {
+      const value = 'https://feeds.buzzsprout.com/my-show.rss'
 
       expect(getMainFeedUrl(value, [buzzsprout])).toBeUndefined()
     })

@@ -100,6 +100,18 @@ describe('ucoz', () => {
 
       expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a forum section id that is not a number', () => {
+      const value = 'https://example.ucoz.ru/forum/general-0-0-37'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a forum section id with a leading zero', () => {
+      const value = 'https://example.ucoz.ru/forum/012-0-0-37'
+
+      expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -157,6 +169,22 @@ describe('ucoz', () => {
     it('should return undefined for the forum section feed without a section', () => {
       const value = 'https://example.ucoz.ru/forum/'
       const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section')
+
+      expect(feedUrl).toBeUndefined()
+    })
+
+    it('should return undefined for a forum section id that is not a number', () => {
+      const value = 'https://example.ucoz.ru/forum/'
+      const params = { sectionId: 'general' }
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+
+      expect(feedUrl).toBeUndefined()
+    })
+
+    it('should return undefined for section 0, which is the forum index', () => {
+      const value = 'https://example.ucoz.ru/forum/'
+      const params = { sectionId: '0' }
+      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
 
       expect(feedUrl).toBeUndefined()
     })
