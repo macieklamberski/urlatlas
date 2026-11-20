@@ -3,6 +3,9 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['noticeable.news'] }
 
+// A comma joins labels on a page, and `/{a},{b}.rss` answers 404.
+const labelRegex = /^[^,]+$/
+
 // A newspage serves its feeds on its own host, custom domains too. The `feed.*` rows read before
 // the label rows, so a label named feed reads as the newspage feed.
 const feeds = defineFeedUrls(
@@ -15,7 +18,7 @@ const feeds = defineFeedUrls(
     { key: 'label', main: '{scheme}://{host}/{label}.atom', format: 'atom' },
     { key: 'label', main: '{scheme}://{host}/{label}.json', format: 'json' },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  { hosts: { tenants: hosts.tenants }, checks: { label: labelRegex } },
 )
 
 export const noticeable = {

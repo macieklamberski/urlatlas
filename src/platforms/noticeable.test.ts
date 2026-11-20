@@ -113,6 +113,12 @@ describe('noticeable', () => {
 
       expect(noticeable.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a label feed of labels joined by a comma', () => {
+      const value = 'https://example.noticeable.news/releases,fixes.rss'
+
+      expect(noticeable.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -182,6 +188,14 @@ describe('noticeable', () => {
       const value = 'not-a-url'
 
       expect(noticeable.feeds.forUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the label feed of labels joined by a comma', () => {
+      const value = 'https://example.noticeable.news/'
+      const params = { label: 'releases,fixes' }
+      const pageFeeds = noticeable.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBeUndefined()
     })
   })
 

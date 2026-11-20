@@ -85,6 +85,24 @@ describe('vimeo', () => {
 
       expect(vimeo.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an album feed of an id that is not digits', () => {
+      const value = 'https://vimeo.com/album/holiday/rss'
+
+      expect(vimeo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a videos feed under a video id', () => {
+      const value = 'https://vimeo.com/123456789/videos/rss'
+
+      expect(vimeo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a likes feed under a video id', () => {
+      const value = 'https://vimeo.com/123456789/likes/rss'
+
+      expect(vimeo.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -135,6 +153,18 @@ describe('vimeo', () => {
 
       expect(vimeo.feeds.getFeedUrl('videos', value)).toBeUndefined()
     })
+
+    it('should return undefined for the album feed of an id that is not digits', () => {
+      const value = { albumId: 'holiday' }
+
+      expect(vimeo.feeds.getFeedUrl('album', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the videos feed of a username that is digits', () => {
+      const value = { username: '123456789' }
+
+      expect(vimeo.feeds.getFeedUrl('videos', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedSpellings', () => {
@@ -155,6 +185,18 @@ describe('vimeo', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
+    })
+
+    it('should return undefined for an album feed of an id that is not digits', () => {
+      const value = 'http://vimeo.com/album/holiday/rss'
+
+      expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
+    })
+
+    it('should return undefined for a videos feed under a video id', () => {
+      const value = 'https://vimeo.com/123456789/videos/all/rss'
+
       expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
     })
   })

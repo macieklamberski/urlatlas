@@ -121,6 +121,12 @@ describe('fc2', () => {
 
       expect(fc2.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a category feed of a category that is not digits', () => {
+      const value = 'https://alice.blog.fc2.com/?xml&category=news'
+
+      expect(fc2.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -165,6 +171,13 @@ describe('fc2', () => {
       const value = {}
 
       expect(fc2.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the category feed of a category that is not digits', () => {
+      const value = { category: 'news' }
+      const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/')
+
+      expect(pageFeeds?.getFeedUrl('category', value)).toBeUndefined()
     })
   })
 
@@ -212,6 +225,12 @@ describe('fc2', () => {
 
     it('should return undefined for a feed query on another host', () => {
       const value = 'https://example.com/?xml'
+
+      expect(getMainFeedUrl(value, [fc2])).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed of a category that is not digits', () => {
+      const value = 'https://alice.blog.fc2.com/?xml=&category=news'
 
       expect(getMainFeedUrl(value, [fc2])).toBeUndefined()
     })
