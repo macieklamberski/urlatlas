@@ -1022,6 +1022,12 @@
   "kktix": {
     "kktix:events": "https://kafka.kktix.cc/events.atom?locale=zh-TW"
   },
+  "koha": {
+    "koha:comments": "https://library.hekima.ac.ke/cgi-bin/koha/opac-showreviews.pl?format=rss",
+    "koha:list": "https://koha.ffzg.hr/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=6649",
+    "koha:news": "https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl",
+    "koha:search": "https://biblioteca.unach.edu.ec/cgi-bin/koha/opac-search.pl?q=agua&count=50&sort_by=acqdate_dsc&format=rss"
+  },
   "laget": {
     "laget:news": [
       "https://www.laget.se/89ers/Home/NewsRss",
@@ -1369,6 +1375,17 @@
       "https://revistas.uned.es/index.php/rif/gateway/plugin/WebFeedGatewayPlugin/rss2"
     ]
   },
+  "omeka": {
+    "omeka:filtered-items": [
+      "https://digitalsc.lib.vt.edu/items/browse?collection=10&output=rss2",
+      "https://digitalsc.lib.vt.edu/items/browse?collection=10&output=atom"
+    ],
+    "omeka:item": "https://digitalsc.lib.vt.edu/items/show/53238?output=atom",
+    "omeka:items": [
+      "https://digitalsc.lib.vt.edu/items/browse?output=rss2",
+      "https://digitalsc.lib.vt.edu/items/browse?output=atom"
+    ]
+  },
   "omnystudio": {
     "omnystudio:playlist": "https://omny.fm/shows/capetalk-breakfast/playlists/money-on-a-monday.rss",
     "omnystudio:show": "https://omny.fm/shows/stuff-you-should-know/playlists/podcast.rss"
@@ -1401,6 +1418,10 @@
       "https://status.openstatus.dev/feed/rss",
       "https://status.openstatus.dev/feed/atom"
     ]
+  },
+  "opus": {
+    "opus:collection": "https://zeitgeschichte-digital.de/doks/rss/index/index/searchtype/collection/id/444",
+    "opus:search": "https://opus-htw-aalen.bsz-bw.de/rss/index/index/searchtype/simple/query/%2A%3A%2A/yearfq/2011"
   },
   "overblog": {
     "overblog:posts": [

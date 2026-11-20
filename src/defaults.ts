@@ -113,6 +113,7 @@ import { joomla } from './platforms/joomla.js'
 import { jugem } from './platforms/jugem.js'
 import { kickstarter } from './platforms/kickstarter.js'
 import { kktix } from './platforms/kktix.js'
+import { koha } from './platforms/koha.js'
 import { laget } from './platforms/laget.js'
 import { launchpad } from './platforms/launchpad.js'
 import { learnku } from './platforms/learnku.js'
@@ -154,6 +155,7 @@ import { ocnk } from './platforms/ocnk.js'
 import { odoo } from './platforms/odoo.js'
 import { odysee } from './platforms/odysee.js'
 import { ojs } from './platforms/ojs.js'
+import { omeka } from './platforms/omeka.js'
 import { omnystudio } from './platforms/omnystudio.js'
 import { opencartJournal } from './platforms/opencartJournal.js'
 import { openedition } from './platforms/openedition.js'
@@ -385,6 +387,7 @@ export const defaultPlatforms: Array<Platform> = [
   jugem,
   kickstarter,
   kktix,
+  koha,
   laget,
   launchpad,
   learnku,
@@ -426,6 +429,7 @@ export const defaultPlatforms: Array<Platform> = [
   odoo,
   odysee,
   ojs,
+  omeka,
   omnystudio,
   opencartJournal,
   openedition,
