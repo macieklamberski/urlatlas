@@ -82,6 +82,31 @@ describe('zenn', () => {
 
       expect(zenn.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for the page of a topic named feed', () => {
+      const value = 'https://zenn.dev/topics/feed'
+
+      expect(zenn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the page of a publication named feed', () => {
+      const value = 'https://zenn.dev/p/feed'
+
+      expect(zenn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the page of a topic named feed under all=1', () => {
+      const value = 'https://zenn.dev/topics/feed?all=1'
+
+      expect(zenn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the hint of the feed of a topic named feed', () => {
+      const value = 'https://zenn.dev/topics/feed/feed'
+      const expected: FeedHint = { key: 'zenn:topic' }
+
+      expect(zenn.feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -144,6 +169,18 @@ describe('zenn', () => {
       expect(zenn.feeds.getFeedUrl('all-posts', value)).toBeUndefined()
     })
 
+    it('should return undefined for the posts feed of the topics route', () => {
+      const value = { username: 'topics' }
+
+      expect(zenn.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the all posts feed of the publication route', () => {
+      const value = { username: 'p' }
+
+      expect(zenn.feeds.getFeedUrl('all-posts', value)).toBeUndefined()
+    })
+
     it('should build the trending feed', () => {
       const expected = 'https://zenn.dev/feed'
 
@@ -169,6 +206,12 @@ describe('zenn', () => {
     })
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [zenn])).toBeUndefined()
+    })
+
+    it('should return undefined for the page of a topic named feed', () => {
+      const value = 'https://www.zenn.dev/topics/feed'
+
       expect(getMainFeedUrl(value, [zenn])).toBeUndefined()
     })
   })
