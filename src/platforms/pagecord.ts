@@ -17,10 +17,14 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A page filtered by `?tag=` links the feed under the same filter.
+const pages = [
+  { key: 'tag', main: '{scheme}://{host}/{*}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const pagecord = {
   hosts,
   feeds: defineFeedUrls('pagecord', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

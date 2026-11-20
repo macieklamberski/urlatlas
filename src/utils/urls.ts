@@ -9,6 +9,9 @@ export const positiveIntegerRegex = /^[1-9]\d*$/
 export const wordRegex = /^\w+$/
 // Letters, digits, underscores and hyphens.
 export const wordOrHyphenRegex = /^[\w-]+$/
+// Hex digits and hyphens.
+export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
+export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // A brand's domain under any top-level domain of two or more letters, or under a `co.` or `com.`
 // country second level, as `example.de`, `example.cat`, `example.co.uk` and `example.com.br`.

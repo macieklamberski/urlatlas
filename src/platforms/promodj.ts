@@ -16,10 +16,10 @@ const feeds = [
   { key: 'events', main: 'https://promodj.com/{username}/avisha.xml' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'profile', main: 'https://promodj.com/{username}/{*}' }] as const
 
 export const promodj = {
   hosts,
   feeds: defineFeedUrls('promodj', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

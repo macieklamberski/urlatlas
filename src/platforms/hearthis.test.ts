@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { hearthis } from './hearthis.js'
 
@@ -51,6 +51,25 @@ const leftAloneUrls = [
   'https://hearthis.at/set/12345-67890/podcast/',
   'https://hearthis.at/alice/',
   'https://example.com/alice/podcast/',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://hearthis.at/djname/', 'profile', { username: 'djname' }],
+  ['https://hearthis.at/alice-smith', 'profile', { username: 'alice-smith' }],
+  ['https://www.hearthis.at/user', 'profile', { username: 'user' }],
+  [
+    'https://hearthis.at/alice-smith/some-track',
+    'profile',
+    { username: 'alice-smith', tail: 'some-track' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://hearthis.at/',
+  'https://example.com/',
+  'https://hearthis.at',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('hearthis', () => {
@@ -161,6 +180,19 @@ describe('hearthis', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hearthis])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hearthis.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hearthis.pages.read(value)).toBeUndefined()
     })
   })
 })

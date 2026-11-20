@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { paragraph } from './paragraph.js'
 
@@ -24,6 +24,25 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
   ['http://paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
   ['http://api.paragraph.com/blogs/rss/@alice', 'https://api.paragraph.com/blogs/rss/@alice'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://paragraph.com/@example', 'blog', { username: 'example' }],
+  ['https://paragraph.com/@blog', 'blog', { username: 'blog' }],
+  ['https://www.paragraph.com/@user', 'blog', { username: 'user' }],
+  [
+    'https://paragraph.com/@optimism/some-post-slug',
+    'blog',
+    { username: 'optimism', tail: 'some-post-slug' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://paragraph.com/',
+  'https://example.com/@example',
+  'https://example.com',
+  'https://paragraph.com/about',
+  'not-a-url',
 ]
 
 describe('paragraph', () => {
@@ -128,6 +147,19 @@ describe('paragraph', () => {
       const value = 'http://example.com/@alice/rss.xml'
 
       expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = paragraph.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(paragraph.pages.read(value)).toBeUndefined()
     })
   })
 })

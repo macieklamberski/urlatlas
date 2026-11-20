@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { promodj } from './promodj.js'
 
@@ -20,6 +20,25 @@ const mainUrlCases: Array<[string, string]> = [
     'https://promodj.com/dj.someartist/podcast.xml',
   ],
   ['http://www.promodj.com/SomeArtist/podcast.xml', 'https://promodj.com/SomeArtist/podcast.xml'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://promodj.com/someartist', 'profile', { username: 'someartist' }],
+  [
+    'https://promodj.com/someartist/mixes/1234567/Summer_Mix',
+    'profile',
+    { username: 'someartist', tail: 'mixes/1234567/Summer_Mix' },
+  ],
+  ['https://promodj.com/dj.someartist', 'profile', { username: 'dj.someartist' }],
+  ['https://www.promodj.com/someartist', 'profile', { username: 'someartist' }],
+  ['https://promodj.com/SomeArtist', 'profile', { username: 'SomeArtist' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://promodj.com/',
+  'https://example.com/someartist',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('promodj', () => {
@@ -161,6 +180,19 @@ describe('promodj', () => {
       const value = 'https://promodj.com/dj.someartist'
 
       expect(getMainFeedUrl(value, [promodj])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = promodj.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(promodj.pages.read(value)).toBeUndefined()
     })
   })
 })

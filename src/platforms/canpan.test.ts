@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canpan } from './canpan.js'
 
@@ -19,6 +19,21 @@ const mainUrlCases: Array<[string, string]> = [
     'http://blog.canpan.info/alice-example/index1_0.rdf',
     'https://blog.canpan.info/alice-example/index1_0.rdf',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://blog.canpan.info/alice/', 'blog', { blog: 'alice' }],
+  ['https://blog.canpan.info/alice/archive/573', 'blog', { blog: 'alice', tail: 'archive/573' }],
+  ['https://blog.canpan.info/Alice_Blog/', 'blog', { blog: 'Alice_Blog' }],
+  ['http://blog.canpan.info/alice/', 'blog', { blog: 'alice' }],
+  ['https://blog.canpan.info/Alice/', 'blog', { blog: 'Alice' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.canpan.info/',
+  'https://fields.canpan.info/alice/',
+  'https://example.com/alice/',
+  'not-a-url',
 ]
 
 describe('canpan', () => {
@@ -142,6 +157,19 @@ describe('canpan', () => {
       const value = 'https://blog.canpan.info/alice/'
 
       expect(getMainFeedUrl(value, [canpan])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = canpan.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(canpan.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
 
@@ -23,6 +23,42 @@ const mainUrlCases: Array<[string, string]> = [
     'http://feeds.acast.com/public/shows/alicetravels',
     'https://feeds.acast.com/public/shows/alicetravels',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://shows.acast.com/my-show', 'show', { slug: 'my-show' }],
+  ['https://play.acast.com/s/my-show', 'show', { slug: 'my-show' }],
+  ['https://embed.acast.com/my-show', 'show', { slug: 'my-show' }],
+  [
+    'https://embed.acast.com/$/e6282aaf-1856-5081-9647-61ca6e74ad82/reimagining-urban-planning',
+    'show',
+    { slug: 'e6282aaf-1856-5081-9647-61ca6e74ad82', tail: 'reimagining-urban-planning' },
+  ],
+  [
+    'https://player.acast.com/5cd07163ad694b18367aeb03/episodes/homebrew-6',
+    'show',
+    { slug: '5cd07163ad694b18367aeb03', tail: 'episodes/homebrew-6' },
+  ],
+  ['https://shows.acast.com/my-dad-wrote-a-porno', 'show', { slug: 'my-dad-wrote-a-porno' }],
+  ['https://play.acast.com/s/my-dad-wrote-a-porno', 'show', { slug: 'my-dad-wrote-a-porno' }],
+  ['https://embed.acast.com/my-dad-wrote-a-porno', 'show', { slug: 'my-dad-wrote-a-porno' }],
+  [
+    'https://shows.acast.com/my-dad-wrote-a-porno/some-episode',
+    'show',
+    { slug: 'my-dad-wrote-a-porno', tail: 'some-episode' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://embed.acast.com/$',
+  'https://shows.acast.com/',
+  'https://example.com/my-show',
+  'https://shows.acast.com',
+  'https://acast.com/show',
+  'https://example.com',
+  'https://example.com/',
+  'https://play.acast.com/s',
+  'not-a-url',
 ]
 
 describe('acast', () => {
@@ -150,6 +186,19 @@ describe('acast', () => {
       const value = 'https://shows.acast.com/bob-sea-podcast'
 
       expect(getMainFeedUrl(value, [acast])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = acast.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(acast.pages.read(value)).toBeUndefined()
     })
   })
 })

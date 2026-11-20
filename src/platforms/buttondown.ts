@@ -15,10 +15,16 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  {
+    key: 'newsletter',
+    main: 'https://buttondown.com/{username}/{*}',
+    aliases: ['https://buttondown.email/{username}/{*}'],
+  },
+] as const
 
 export const buttondown = {
   hosts,
   feeds: defineFeedUrls('buttondown', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

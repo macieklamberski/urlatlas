@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buzzsprout } from './buzzsprout.js'
 
@@ -16,6 +16,27 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://feeds.buzzsprout.com/12345.rss', 'https://rss.buzzsprout.com/12345.rss'],
   ['https://buzzsprout.com/12345.rss', 'https://rss.buzzsprout.com/12345.rss'],
   ['https://www.buzzsprout.com/12345.rss', 'https://rss.buzzsprout.com/12345.rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.buzzsprout.com/1765577', 'podcast', { podcastId: '1765577' }],
+  ['https://buzzsprout.com/1765577', 'podcast', { podcastId: '1765577' }],
+  [
+    'https://www.buzzsprout.com/1765577/episodes/some-episode',
+    'podcast',
+    { podcastId: '1765577', tail: 'episodes/some-episode' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.buzzsprout.com/features',
+  'https://example.com/1765577',
+  'https://buzzsprout.com',
+  'https://example.com',
+  'https://example.com/',
+  'https://www.buzzsprout.com/',
+  'https://www.buzzsprout.com/about',
+  'not-a-url',
 ]
 
 describe('buzzsprout', () => {
@@ -131,6 +152,19 @@ describe('buzzsprout', () => {
       const value = 'https://www.buzzsprout.com/12345'
 
       expect(getMainFeedUrl(value, [buzzsprout])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = buzzsprout.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(buzzsprout.pages.read(value)).toBeUndefined()
     })
   })
 })

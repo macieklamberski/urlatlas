@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { pagecord } from './pagecord.js'
 
@@ -41,6 +41,42 @@ const unchangedValues: Array<string> = [
   'http://alice.pagecord.com/feed.xml',
   'https://alice.pagecord.com/feed.xml?tag=photography',
   'https://example.com/feed',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://example.pagecord.com/', 'blog', { host: 'example.pagecord.com', scheme: 'https' }],
+  [
+    'https://example.pagecord.com/?tag=photography',
+    'tag',
+    { host: 'example.pagecord.com', tag: 'photography', scheme: 'https' },
+  ],
+  ['https://alice.pagecord.com', 'blog', { host: 'alice.pagecord.com', scheme: 'https' }],
+  [
+    'https://alice.pagecord.com/some-post-slug',
+    'blog',
+    { host: 'alice.pagecord.com', tail: 'some-post-slug', scheme: 'https' },
+  ],
+  [
+    'https://alice.pagecord.com/?tag=photography',
+    'tag',
+    { host: 'alice.pagecord.com', tag: 'photography', scheme: 'https' },
+  ],
+  [
+    'http://alice.pagecord.com/some-post-slug',
+    'blog',
+    { host: 'alice.pagecord.com', tail: 'some-post-slug', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.pagecord.com/',
+  'https://blog.example.pagecord.com/',
+  'https://example.com/',
+  'https://blog.example.pagecord.com',
+  'https://pagecord.com',
+  'https://www.pagecord.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('pagecord', () => {
@@ -173,6 +209,19 @@ describe('pagecord', () => {
 
     it.each(unchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pagecord])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = pagecord.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(pagecord.pages.read(value)).toBeUndefined()
     })
   })
 })

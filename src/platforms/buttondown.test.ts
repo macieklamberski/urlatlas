@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buttondown } from './buttondown.js'
 
@@ -21,6 +21,23 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
   ['http://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
   ['https://www.buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://buttondown.com/alice', 'newsletter', { username: 'alice' }],
+  ['https://www.buttondown.com/user', 'newsletter', { username: 'user' }],
+  ['https://buttondown.email/alice', 'newsletter', { username: 'alice' }],
+  ['https://www.buttondown.email/alice', 'newsletter', { username: 'alice' }],
+  ['https://buttondown.com/alice/archive', 'newsletter', { username: 'alice', tail: 'archive' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://buttondown.com/',
+  'https://example.com/alice',
+  'https://buttondown.com',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('buttondown', () => {
@@ -116,6 +133,19 @@ describe('buttondown', () => {
       const value = 'http://example.com/alice/rss'
 
       expect(getMainFeedUrl(value, [buttondown])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = buttondown.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(buttondown.pages.read(value)).toBeUndefined()
     })
   })
 })

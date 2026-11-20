@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { art19 } from './art19.js'
 
@@ -18,6 +18,28 @@ const mainUrlCases: Array<[string, string]> = [
     'http://rss.art19.com/alternate_feeds/user/example-show/abc123',
     'https://rss.art19.com/alternate_feeds/user/example-show/abc123',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://art19.com/shows/my-show', 'show', { slug: 'my-show' }],
+  ['https://www.art19.com/Shows/my-show', 'show', { slug: 'my-show' }],
+  ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
+  ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
+  ['https://art19.com/Shows/example-show', 'show', { slug: 'example-show' }],
+  [
+    'https://art19.com/shows/example-show/episodes/abc123',
+    'show',
+    { slug: 'example-show', tail: 'episodes/abc123' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://art19.com/shows/58dacbdc-646e-4585-9914-19c3de11d1ba',
+  'https://art19.com/',
+  'https://example.com/shows/my-show',
+  'https://example.com/shows/example-show',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('art19', () => {
@@ -146,6 +168,19 @@ describe('art19', () => {
       const value = 'https://art19.com/shows/alice-show'
 
       expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = art19.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(art19.pages.read(value)).toBeUndefined()
     })
   })
 })

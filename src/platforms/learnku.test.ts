@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { learnku } from './learnku.js'
 
@@ -19,6 +19,18 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.learnku.com/feed', 'https://learnku.com/feed'],
   ['http://learnku.com/example/feed', 'https://learnku.com/example/feed'],
   ['https://www.learnku.com/example/feed', 'https://learnku.com/example/feed'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://learnku.com/laravel', 'community', { community: 'laravel' }],
+  ['https://learnku.com/', 'home', {}],
+  ['http://www.learnku.com/laravel', 'community', { community: 'laravel' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://example.com/laravel',
+  'not-a-url',
 ]
 
 describe('learnku', () => {
@@ -133,6 +145,19 @@ describe('learnku', () => {
       const value = 'https://www.learnku.com/example'
 
       expect(getMainFeedUrl(value, [learnku])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = learnku.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(learnku.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -19,10 +19,29 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// play.acast.com answers 302 to shows.acast.com and keeps the slug behind /s/. player.acast.com
+// answers 302 to embed.acast.com, whose embed code writes `/$/{slug}/{episode}`, so `$` is no slug.
+const pages = [
+  {
+    key: 'show',
+    main: 'https://play.acast.com/s/{slug}/{*}',
+    aliases: ['https://play.acast.com/$/s/{slug}/{*}'],
+  },
+  {
+    key: 'show',
+    main: 'https://shows.acast.com/$/{slug}/{*}',
+    aliases: ['https://embed.acast.com/$/{slug}/{*}', 'https://player.acast.com/$/{slug}/{*}'],
+  },
+  {
+    key: 'show',
+    main: 'https://shows.acast.com/{slug}/{*}',
+    aliases: ['https://embed.acast.com/{slug}/{*}', 'https://player.acast.com/{slug}/{*}'],
+    checks: { slug: /^[^$].*$/ },
+  },
+] as const
 
 export const acast = {
   hosts,
   feeds: defineFeedUrls('acast', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

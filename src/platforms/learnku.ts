@@ -9,10 +9,13 @@ const feeds = [
   { key: 'community', main: 'https://learnku.com/{community}/feed' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'home', main: 'https://learnku.com' },
+  { key: 'community', main: 'https://learnku.com/{community}/{*}' },
+] as const
 
 export const learnku = {
   hosts,
   feeds: defineFeedUrls('learnku', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

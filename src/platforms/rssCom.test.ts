@@ -1,11 +1,39 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { rssCom } from './rssCom.js'
 
 const claimedValues: Array<string> = [
   'https://media.rss.com/alice-show/feed.xml',
   'http://media.rss.com/alice-show/feed.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://rss.com/podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
+  ['https://rss.com/es/podcasts/podcasting101', 'podcast', { locale: 'es', show: 'podcasting101' }],
+  [
+    'https://rss.com/fil/podcasts/podcasting101',
+    'podcast',
+    { locale: 'fil', show: 'podcasting101' },
+  ],
+  ['https://www.rss.com/podcasts/some-show', 'podcast', { show: 'some-show' }],
+  ['https://rss.com/Podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
+  [
+    'https://rss.com/podcasts/podcasting101/episodes/some-episode',
+    'podcast',
+    { show: 'podcasting101', tail: 'episodes/some-episode' },
+  ],
+  ['https://rss.com/it/podcasts/podcasting101', 'podcast', { locale: 'it', show: 'podcasting101' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://rss.com/xx/podcasts/podcasting101',
+  'https://rss.com/',
+  'https://example.com/podcasts/podcasting101',
+  'https://rss.com',
+  'https://example.com',
+  'https://rss.com/about',
+  'not-a-url',
 ]
 
 describe('rssCom', () => {
@@ -98,6 +126,19 @@ describe('rssCom', () => {
       const value = 'http://example.com/alice-show/feed.xml'
 
       expect(getMainFeedUrl(value, [rssCom])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = rssCom.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(rssCom.pages.read(value)).toBeUndefined()
     })
   })
 })
