@@ -1,9 +1,10 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['packagist.org'] }
 
-const feeds = defineFeedUrls('packagist', [
+const feeds = [
   {
     key: 'releases',
     main: 'https://packagist.org/feeds/package.{vendor}/{name}.rss',
@@ -64,9 +65,12 @@ const feeds = defineFeedUrls('packagist', [
     main: 'https://packagist.org/feeds/extension-releases.atom',
     format: 'atom',
   },
-])
+] as const
+
+const pages = [] as const
 
 export const packagist = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('packagist', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

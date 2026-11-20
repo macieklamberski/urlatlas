@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['b.hatena.ne.jp'] }
 
@@ -24,38 +25,39 @@ const isCategory = (value: string): boolean => {
   return isAnyOf(value, categories)
 }
 
+const checks = { category: isCategory, username: usernameRegex }
+
 // A search feed carries the filters its page carries, in the page's own query.
 // A site feed carries the site's whole path, and answers the same with or without a trailing slash.
-const feeds = defineFeedUrls(
-  'hatena-bookmark',
-  [
-    {
-      key: 'hot',
-      main: 'https://b.hatena.ne.jp/hotentry.rss',
-      aliases: ['https://b.hatena.ne.jp/hotentry/all.rss'],
-    },
-    { key: 'hot-category', main: 'https://b.hatena.ne.jp/hotentry/{category}.rss' },
-    {
-      key: 'new',
-      main: 'https://b.hatena.ne.jp/entrylist.rss',
-      aliases: ['https://b.hatena.ne.jp/entrylist/all.rss'],
-    },
-    { key: 'new-category', main: 'https://b.hatena.ne.jp/entrylist/{category}.rss' },
-    // Removal candidate: a feed of the reader's own search.
-    { key: 'search', main: 'https://b.hatena.ne.jp/q/{query}?{filters}&mode=rss' },
-    { key: 'bookmarks', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss' },
-    {
-      key: 'user-tag',
-      main: 'https://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}',
-    },
-    // Removal candidate: a feed of one setting the reader picks.
-    { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?sort={sort}&mode=rss' },
-    { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?mode=rss' },
-  ],
-  { checks: { category: isCategory, username: usernameRegex } },
-)
+const feeds = [
+  {
+    key: 'hot',
+    main: 'https://b.hatena.ne.jp/hotentry.rss',
+    aliases: ['https://b.hatena.ne.jp/hotentry/all.rss'],
+  },
+  { key: 'hot-category', main: 'https://b.hatena.ne.jp/hotentry/{category}.rss' },
+  {
+    key: 'new',
+    main: 'https://b.hatena.ne.jp/entrylist.rss',
+    aliases: ['https://b.hatena.ne.jp/entrylist/all.rss'],
+  },
+  { key: 'new-category', main: 'https://b.hatena.ne.jp/entrylist/{category}.rss' },
+  // Removal candidate: a feed of the reader's own search.
+  { key: 'search', main: 'https://b.hatena.ne.jp/q/{query}?{filters}&mode=rss' },
+  { key: 'bookmarks', main: 'https://b.hatena.ne.jp/{username}/bookmark.rss' },
+  {
+    key: 'user-tag',
+    main: 'https://b.hatena.ne.jp/{username}/bookmark.rss?tag={tag}',
+  },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?sort={sort}&mode=rss' },
+  { key: 'site', main: 'https://b.hatena.ne.jp/site/{site*}?mode=rss' },
+] as const
+
+const pages = [] as const
 
 export const hatenaBookmark = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('hatena-bookmark', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

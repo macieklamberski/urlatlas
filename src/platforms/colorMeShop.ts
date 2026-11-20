@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['shop-pro.jp'] }
 
@@ -10,20 +11,18 @@ const isShopHost = (host: string): boolean => {
   return !numberedHostRegex.test(host)
 }
 
+const checks = { host: isShopHost }
+
 // A shop on its own domain is known only by its cookie, so its feeds are built but not claimed.
-const feeds = defineFeedUrls(
-  'color-me-shop',
-  [
-    { key: 'products', main: '{scheme}://{host}/?mode=rss', format: 'rdf' },
-    { key: 'products', main: '{scheme}://{host}/?mode=atom', format: 'atom' },
-  ],
-  {
-    hosts: { tenants: hosts.tenants },
-    checks: { host: isShopHost },
-  },
-)
+const feeds = [
+  { key: 'products', main: '{scheme}://{host}/?mode=rss', format: 'rdf' },
+  { key: 'products', main: '{scheme}://{host}/?mode=atom', format: 'atom' },
+] as const
+
+const pages = [] as const
 
 export const colorMeShop = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('color-me-shop', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

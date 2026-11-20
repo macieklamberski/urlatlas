@@ -1,28 +1,27 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['blog.jp', 'doorblog.jp', 'ldblog.jp', 'livedoor.biz'] }
 
-const feeds = defineFeedUrls(
-  'livedoor-blog',
-  [
-    {
-      key: 'category',
-      main: '{scheme}://{host}/archives/cat_{category}.xml',
-      format: 'rdf',
-    },
-    { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
-    { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
-  ],
-  // A category id is digits.
+// A category id is digits.
+const checks = { category: digitsRegex }
+
+const feeds = [
   {
-    hosts: { tenants: hosts.tenants },
-    checks: { category: digitsRegex },
+    key: 'category',
+    main: '{scheme}://{host}/archives/cat_{category}.xml',
+    format: 'rdf',
   },
-)
+  { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
+  { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
+] as const
+
+const pages = [] as const
 
 export const livedoorBlog = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('livedoor-blog', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

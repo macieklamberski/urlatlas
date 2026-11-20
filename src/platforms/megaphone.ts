@@ -1,14 +1,16 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
-const feeds = defineFeedUrls(
-  'megaphone',
-  [{ key: 'podcast', main: 'https://feeds.megaphone.fm/{showId}' }],
-  // A show id is word characters and hyphens. The feeds host also serves files, as robots.txt.
-  { checks: { showId: wordOrHyphenRegex } },
-)
+// A show id is word characters and hyphens. The feeds host also serves files, as robots.txt.
+const checks = { showId: wordOrHyphenRegex }
+
+const feeds = [{ key: 'podcast', main: 'https://feeds.megaphone.fm/{showId}' }] as const
+
+const pages = [] as const
 
 export const megaphone = {
-  feeds,
+  feeds: defineFeedUrls('megaphone', feeds, { checks }),
+  pages: defineUrls(pages, { checks }),
 } satisfies Platform

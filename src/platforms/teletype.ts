@@ -1,14 +1,18 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['teletype.in'] }
 
-const feeds = defineFeedUrls('teletype', [
+const feeds = [
   { key: 'posts', main: 'https://teletype.in/rss/{username}', format: 'rss' },
   { key: 'posts', main: 'https://teletype.in/atom/{username}', format: 'atom' },
-])
+] as const
+
+const pages = [] as const
 
 export const teletype = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('teletype', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

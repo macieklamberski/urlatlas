@@ -1,20 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['geoblog.pl'] }
 
-const feeds = defineFeedUrls(
-  'geoblog',
-  [{ key: 'trip', main: '{scheme}://{host}/podroz/rss/{tripId}.xml' }],
-  // A trip id is digits.
-  {
-    hosts: { tenants: hosts.tenants },
-    checks: { tripId: digitsRegex },
-  },
-)
+// A trip id is digits.
+const checks = { tripId: digitsRegex }
+
+const feeds = [{ key: 'trip', main: '{scheme}://{host}/podroz/rss/{tripId}.xml' }] as const
+
+const pages = [] as const
 
 export const geoblog = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('geoblog', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform

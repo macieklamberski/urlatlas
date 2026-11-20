@@ -1,18 +1,22 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['listed.to', 'www.listed.to'] }
 
 // Listed serves the same feed at `/feed` and, by numeric author id, at `/authors/{id}/feed`.
-const feeds = defineFeedUrls('listed', [
+const feeds = [
   {
     key: 'blog',
     main: 'https://listed.to/@{username}/feed.rss',
     aliases: ['https://listed.to/@{username}/feed', 'https://listed.to/authors/{id}/feed'],
   },
-])
+] as const
+
+const pages = [] as const
 
 export const listed = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('listed', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

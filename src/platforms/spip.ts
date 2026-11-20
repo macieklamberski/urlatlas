@@ -1,16 +1,20 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 
 // A site of any domain is known only by its headers, so its feeds are built here but not claimed.
 // The root holds the sub-path the site is installed under.
-const feeds = defineFeedUrls('spip', [
+const feeds = [
   { key: 'article-comments', main: '{root}/spip.php?page=comments-rss&id_article={id}' },
   { key: 'section', main: '{root}/spip.php?page=backend&id_rubrique={id}' },
   { key: 'keyword', main: '{root}/spip.php?page=backend&id_mot={id}' },
   { key: 'author', main: '{root}/spip.php?page=backend&id_auteur={id}' },
   { key: 'articles', main: '{root}/spip.php?page=backend' },
-])
+] as const
+
+const pages = [] as const
 
 export const spip = {
-  feeds,
+  feeds: defineFeedUrls('spip', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

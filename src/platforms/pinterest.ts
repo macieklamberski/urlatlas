@@ -1,6 +1,7 @@
 import { isAnyOf, isHostOf, isRegion, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { defineUrls } from '../utils/tables.js'
 import { getTenantSubdomain } from '../utils/urls.js'
 
 const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenants: ['pinterest.com'] }
@@ -26,28 +27,26 @@ const isBoard = (value: string): boolean => {
   return !isAnyOf(value, userSubpaths)
 }
 
-const feeds = defineFeedUrls(
-  'pinterest',
-  [
-    // Before the board rows, so a pins feed never reads as a board named feed.
-    {
-      key: 'pins',
-      main: 'https://www.pinterest.com/{username}/feed.rss',
-      aliases: ['{scheme}://{host}/{username}/feed.rss'],
-    },
-    {
-      key: 'board',
-      main: 'https://www.pinterest.com/{username}/{board}.rss',
-      aliases: ['{scheme}://{host}/{username}/{board}.rss'],
-    },
-  ],
+const checks = { host: isPinterestHost, board: isBoard }
+
+const feeds = [
+  // Before the board rows, so a pins feed never reads as a board named feed.
   {
-    hosts,
-    checks: { host: isPinterestHost, board: isBoard },
+    key: 'pins',
+    main: 'https://www.pinterest.com/{username}/feed.rss',
+    aliases: ['{scheme}://{host}/{username}/feed.rss'],
   },
-)
+  {
+    key: 'board',
+    main: 'https://www.pinterest.com/{username}/{board}.rss',
+    aliases: ['{scheme}://{host}/{username}/{board}.rss'],
+  },
+] as const
+
+const pages = [] as const
 
 export const pinterest = {
   hosts,
-  feeds,
+  feeds: defineFeedUrls('pinterest', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks }),
 } satisfies Platform
