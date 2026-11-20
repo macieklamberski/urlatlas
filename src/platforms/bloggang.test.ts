@@ -40,6 +40,12 @@ describe('bloggang', () => {
       expect(bloggang.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for the rss path on the mobile host', () => {
+      const value = 'https://m.bloggang.com/rss'
+
+      expect(bloggang.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a blog page on www', () => {
       const value = 'https://www.bloggang.com/mainblog.php?id=alice'
 

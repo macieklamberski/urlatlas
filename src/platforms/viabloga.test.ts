@@ -63,6 +63,12 @@ describe('viabloga', () => {
       expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a dotted name in place of a category', () => {
+      const value = 'http://alice.viabloga.com/sitemap.old.xml'
+
+      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a category name with the RDF extension', () => {
       const value = 'http://alice.viabloga.com/cinema.rdf'
 
@@ -171,6 +177,14 @@ describe('viabloga', () => {
       const pageFeeds = viabloga.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the category feed of a dotted name', () => {
+      const value = 'http://alice.viabloga.com/'
+      const params = { category: 'sitemap.old' }
+      const pageFeeds = viabloga.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
     })
 
     it('should return undefined for the category feed without a category', () => {

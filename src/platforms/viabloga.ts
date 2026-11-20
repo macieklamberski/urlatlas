@@ -3,6 +3,9 @@ import { defineFeedUrls } from '../utils/feeds.js'
 
 const hosts = { tenants: ['viabloga.com'] }
 
+// A category name carries no dot: its page is `/{category}.shtml`.
+const categoryRegex = /^[^.]+$/
+
 const feeds = defineFeedUrls(
   'viabloga',
   [
@@ -25,7 +28,7 @@ const feeds = defineFeedUrls(
       aliases: ['{scheme}://{host}/{category}_full.xml'],
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  { hosts: { tenants: hosts.tenants }, checks: { category: categoryRegex } },
 )
 
 export const viabloga = {

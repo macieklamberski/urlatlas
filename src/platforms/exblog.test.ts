@@ -55,6 +55,12 @@ describe('exblog', () => {
       expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a word in place of the category id', () => {
+      const value = 'https://example.exblog.jp/index/index.xml'
+
+      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed below a segment without the i prefix', () => {
       const value = 'https://example.exblog.jp/12/index.xml'
 
@@ -151,6 +157,14 @@ describe('exblog', () => {
       const pageFeeds = exblog.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the category feed of a word in place of the category id', () => {
+      const value = 'https://example.exblog.jp/'
+      const params = { category: 'ndex' }
+      const pageFeeds = exblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
     })
 
     it('should return undefined for the category feed without a category', () => {
