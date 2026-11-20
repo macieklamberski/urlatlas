@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedFormat, FeedHint, UrlParams } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
 
@@ -13,6 +13,135 @@ const claimedCases: Array<[string, FeedHint]> = [
   [
     'https://example.blogspot.com/feeds/posts/default/-/tech',
     { key: 'blogspot:label', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default?alt=rss',
+    { key: 'blogspot:posts', format: 'rss' },
+  ],
+  ['https://example.blogspot.com/feeds/posts/full', { key: 'blogspot:posts', format: 'atom' }],
+  [
+    'https://example.blogspot.com/feeds/posts/full?alt=rss',
+    { key: 'blogspot:posts', format: 'rss' },
+  ],
+  ['https://example.blogspot.com/atom.xml', { key: 'blogspot:posts', format: 'atom' }],
+  ['https://example.blogspot.co.uk/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
+  ['https://example.blogspot.co.jp/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
+  ['http://example.blogspot.com/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
+  [
+    'https://www.example.blogspot.com/feeds/posts/default',
+    { key: 'blogspot:posts', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/summary',
+    { key: 'blogspot:posts-summary', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/summary?alt=rss',
+    { key: 'blogspot:posts-summary', format: 'rss' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/comments/default?alt=rss',
+    { key: 'blogspot:comments', format: 'rss' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/comments/full',
+    { key: 'blogspot:comments', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/comments/summary',
+    { key: 'blogspot:comments-summary', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/comments/summary?alt=rss',
+    { key: 'blogspot:comments-summary', format: 'rss' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/12345/comments/default',
+    { key: 'blogspot:post-comments', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/12345/comments/default?alt=rss',
+    { key: 'blogspot:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default/-/Call%20of%20Cthulhu',
+    { key: 'blogspot:label', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default/-/Open%20Source?alt=rss',
+    { key: 'blogspot:label', format: 'rss' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default/-/Books/Comics',
+    { key: 'blogspot:label', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default/-/Books/Comics?alt=rss',
+    { key: 'blogspot:label', format: 'rss' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/summary/-/Books',
+    { key: 'blogspot:label-summary', format: 'atom' },
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/summary/-/Books?alt=rss',
+    { key: 'blogspot:label-summary', format: 'rss' },
+  ],
+]
+
+const refusedUrls = [
+  'https://example.blogspot.com/search/label/News',
+  'https://www.blogspot.com/feeds/posts/default',
+  'https://blog.example.blogspot.com/feeds/posts/default',
+  'https://example.org/feeds/posts/default',
+  'http://www.example.org/feeds/posts/default?alt=rss',
+  'https://example.org/feeds/12345/comments/default',
+  'https://example.org/feeds/posts/default/-/Books',
+]
+
+type FeedKey = Parameters<typeof blogspot.feeds.getFeedUrl>[0]
+
+type HostCase = [string, FeedKey, FeedFormat, UrlParams]
+
+const hostCases: Array<HostCase> = [
+  ['http://www.example.org/feeds/posts/default', 'posts', 'atom', {}],
+  ['http://www.example.org/feeds/posts/default?alt=rss', 'posts', 'rss', {}],
+  ['http://www.example.org/feeds/posts/summary', 'posts-summary', 'atom', {}],
+  ['http://www.example.org/feeds/posts/summary?alt=rss', 'posts-summary', 'rss', {}],
+  ['http://www.example.org/feeds/comments/default', 'comments', 'atom', {}],
+  ['http://www.example.org/feeds/comments/default?alt=rss', 'comments', 'rss', {}],
+  ['http://www.example.org/feeds/comments/summary', 'comments-summary', 'atom', {}],
+  ['http://www.example.org/feeds/comments/summary?alt=rss', 'comments-summary', 'rss', {}],
+  [
+    'http://www.example.org/feeds/12345/comments/default',
+    'post-comments',
+    'atom',
+    { postId: '12345' },
+  ],
+  [
+    'http://www.example.org/feeds/12345/comments/default?alt=rss',
+    'post-comments',
+    'rss',
+    { postId: '12345' },
+  ],
+  ['http://www.example.org/feeds/posts/default/-/Books', 'label', 'atom', { labels: 'Books' }],
+  [
+    'http://www.example.org/feeds/posts/default/-/Books?alt=rss',
+    'label',
+    'rss',
+    { labels: 'Books' },
+  ],
+  [
+    'http://www.example.org/feeds/posts/summary/-/Books',
+    'label-summary',
+    'atom',
+    { labels: 'Books' },
+  ],
+  [
+    'http://www.example.org/feeds/posts/summary/-/Books?alt=rss',
+    'label-summary',
+    'rss',
+    { labels: 'Books' },
   ],
 ]
 
@@ -133,9 +262,80 @@ describe('blogspot', () => {
 
       expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
     })
+
+    it.each(refusedUrls)('should return undefined for %s', (value) => {
+      expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    const customDomainPage = 'http://www.example.org/2024/01/post.html'
+    const countryDomainPage = 'http://example.blogspot.de/2024/01/post.html'
+
+    it.each(hostCases)(
+      'should write %s for a page on its own domain',
+      (expected, key, format, value) => {
+        const pageFeeds = blogspot.feeds.forUrl(customDomainPage)
+
+        expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
+      },
+    )
+
+    it('should write the labels of a page on its own domain with a space escaped', () => {
+      const value = { labels: 'Call of Cthulhu' }
+      const expected = 'http://www.example.org/feeds/posts/default/-/Call%20of%20Cthulhu'
+      const pageFeeds = blogspot.feeds.forUrl(customDomainPage)
+
+      expect(pageFeeds?.getFeedUrl('label', value, 'atom')).toBe(expected)
+    })
+
+    it('should write the feed on blogspot.com over https for a blog name', () => {
+      const value = { blog: 'example' }
+      const expected = 'https://example.blogspot.com/feeds/posts/default?alt=rss'
+      const pageFeeds = blogspot.feeds.forUrl(countryDomainPage)
+
+      expect(pageFeeds?.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should write the label feed on blogspot.com for a blog name', () => {
+      const value = {
+        blog: 'example',
+        labels: 'Call of Cthulhu',
+      }
+      const expected = 'https://example.blogspot.com/feeds/posts/default/-/Call%20of%20Cthulhu'
+      const pageFeeds = blogspot.feeds.forUrl(countryDomainPage)
+
+      expect(pageFeeds?.getFeedUrl('label', value, 'atom')).toBe(expected)
+    })
+
+    it('should write the feed on the page host for a Blogspot page without a blog name', () => {
+      const value = {}
+      const expected = 'http://example.blogspot.de/feeds/posts/default'
+      const pageFeeds = blogspot.feeds.forUrl(countryDomainPage)
+
+      expect(pageFeeds?.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined without a blog name and a page', () => {
+      const value = {}
+
+      expect(blogspot.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'http://www.example.org/feeds/posts/default'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
+    it('should return undefined for an RSS feed on a custom domain', () => {
+      const value = 'https://example.org/feeds/posts/default?alt=rss'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+    })
+
     it('should return undefined for an escaped alt=rss on a path that names the Atom feed', () => {
       const value = 'https://example.blogspot.com/atom.xml?%61lt=rss'
 
