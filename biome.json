@@ -4,5 +4,17 @@
     "kvalita/biome-library",
     "kvalita/biome-trousse",
     "kvalita/biome-locales"
+  ],
+  "overrides": [
+    {
+      "includes": ["check/constants.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noProcessEnv": "off"
+          }
+        }
+      }
+    }
   ]
 }
