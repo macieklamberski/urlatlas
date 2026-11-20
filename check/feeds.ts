@@ -17,7 +17,7 @@ const checkUrl = async (url: string) => {
   }
 }
 
-// A kind with no public sample holds `{ "skip": reason }` in place of its URLs.
+// A kind with no public sample holds `false` in place of its URLs.
 const checkList: Record<string, Record<string, unknown>> = feeds
 const platforms = Object.entries(checkList).map(([platform, kinds]): [string, Array<string>] => {
   const urls = Object.values(kinds).flatMap(coerceArray).filter(isString)
