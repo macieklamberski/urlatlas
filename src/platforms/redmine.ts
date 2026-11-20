@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 // Planio hosts an install on a site subdomain of either domain. An install on its own domain is
 // known only by its marker, so its feeds are built here but not claimed.
@@ -34,7 +35,8 @@ const feeds = defineFeedUrls(
     },
     { key: 'boards', main: '{root}/projects/{project}/boards.atom' },
   ],
-  { hosts },
+  // An issue id, a user id and a forum id are digits.
+  { hosts, checks: { issueId: digitsRegex, userId: digitsRegex, boardId: digitsRegex } },
 )
 
 export const redmine = {

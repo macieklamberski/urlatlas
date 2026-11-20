@@ -53,6 +53,12 @@ describe('duckWebcomics', () => {
 
       expect(duckWebcomics.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a comic name with a dot', () => {
+      const value = 'https://www.theduckwebcomics.com/favicon.ico/rss/'
+
+      expect(duckWebcomics.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -88,6 +94,14 @@ describe('duckWebcomics', () => {
       const pageFeeds = duckWebcomics.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('comic')).toBeUndefined()
+    })
+
+    it('should return undefined for a comic name with a dot', () => {
+      const value = 'https://www.theduckwebcomics.com/favicon.ico'
+      const params = { comic: 'favicon.ico' }
+      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic', params)).toBeUndefined()
     })
 
     it('should return undefined for a comic without the page of the site', () => {

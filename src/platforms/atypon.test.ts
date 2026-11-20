@@ -196,6 +196,25 @@ describe('atypon', () => {
 
       expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of a journal code with an underscore', () => {
+      const value = 'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=tprs_20'
+      const expected: FeedHint = { key: 'atypon:journal', format: 'rdf' }
+
+      expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a journal code with a hyphen', () => {
+      const value = 'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=tprs-20'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a journal code with a dot in the most cited feed', () => {
+      const value = 'https://onlinelibrary.wiley.com/feed/1234.5678/most-cited'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -216,6 +235,12 @@ describe('atypon', () => {
 
     it('should return undefined for the most cited feed without a journal code', () => {
       const value = {}
+
+      expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for a journal code with a hyphen', () => {
+      const value = { code: 'tprs-20' }
 
       expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBeUndefined()
     })
@@ -364,6 +389,12 @@ describe('atypon', () => {
 
     it('should return undefined for a most cited feed outside Wiley', () => {
       const value = 'https://www.tandfonline.com/feed/example/most-cited'
+
+      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+    })
+
+    it('should return undefined for a journal code with a hyphen', () => {
+      const value = 'https://www.science.org/action/showFeed/feed?jc=tprs-20&type=etoc'
 
       expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
     })

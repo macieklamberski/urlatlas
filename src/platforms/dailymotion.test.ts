@@ -141,6 +141,44 @@ describe('dailymotion', () => {
       expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return the channel hint for a channel with a hyphen', () => {
+      const value = 'https://www.dailymotion.com/rss/channel/kids-tv'
+      const expected: FeedHint = { key: 'dailymotion:channel' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a channel with a dot', () => {
+      const value = 'https://www.dailymotion.com/rss/channel/news.tv'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the videos hint for a username of three characters', () => {
+      const value = 'https://www.dailymotion.com/rss/bob'
+      const expected: FeedHint = { key: 'dailymotion:videos' }
+
+      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a username of two characters', () => {
+      const value = 'https://www.dailymotion.com/rss/fr'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username with a dot', () => {
+      const value = 'https://www.dailymotion.com/rss/robots.txt'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a legacy user feed with a dot in the username', () => {
+      const value = 'https://www.dailymotion.com/rss/user/alice.tv/1'
+
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a user page', () => {
       const value = 'https://www.dailymotion.com/alicetv'
 
@@ -249,6 +287,18 @@ describe('dailymotion', () => {
 
       expect(dailymotion.feeds.getFeedUrl('videos', value)).toBeUndefined()
     })
+
+    it('should return undefined for a videos feed of a username of two characters', () => {
+      const value = { username: 'fr' }
+
+      expect(dailymotion.feeds.getFeedUrl('videos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed of a channel with a dot', () => {
+      const value = { channel: 'news.tv' }
+
+      expect(dailymotion.feeds.getFeedUrl('channel', value)).toBeUndefined()
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -297,6 +347,18 @@ describe('dailymotion', () => {
 
     it('should return undefined for a user page', () => {
       const value = 'https://www.dailymotion.com/alicetv'
+
+      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+    })
+
+    it('should return undefined for a legacy user feed of a username of two characters', () => {
+      const value = 'https://www.dailymotion.com/rss/user/fr'
+
+      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+    })
+
+    it('should return undefined for a channel with a dot on the host without www', () => {
+      const value = 'https://dailymotion.com/rss/channel/news.tv'
 
       expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
     })
