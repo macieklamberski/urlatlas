@@ -131,6 +131,19 @@ describe('itchio', () => {
 
       expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a single-segment feed that is no section', () => {
+      const value = 'https://itch.io/sitemap.xml'
+
+      expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the section hint for a section in another case', () => {
+      const value = 'https://itch.io/Game-Assets.xml'
+      const expected: FeedHint = { key: 'itchio:section' }
+
+      expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -273,6 +286,12 @@ describe('itchio', () => {
 
       expect(itchio.feeds.getFeedUrl('section', value)).toBeUndefined()
     })
+
+    it('should return undefined for the section feed of a name that is no section', () => {
+      const value = { section: 'sitemap' }
+
+      expect(itchio.feeds.getFeedUrl('section', value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -302,6 +321,19 @@ describe('itchio', () => {
       const value = 'https://example.com/games/newest/tag-horror.xml'
 
       expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+
+    it('should return undefined for a single-segment feed that is no section', () => {
+      const value = 'http://www.itch.io/sitemap.xml'
+
+      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+
+    it('should write a section feed on the www host as its main URL', () => {
+      const value = 'http://www.itch.io/tools.xml'
+      const expected = 'https://itch.io/tools.xml'
+
+      expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })
   })
 })

@@ -18,6 +18,9 @@ const hosts = {
   ],
 }
 
+// A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
+const codeRegex = /^\w+$/
+
 // The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
 // and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
 // RSS and every other feed as RSS 1.0, so its journal row comes before the row of every host.
@@ -68,7 +71,7 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/action/showFeed?type=searchTopic&taxonomyCode={taxonomy}&tagCode={tag}',
     },
   ],
-  { hosts },
+  { hosts, checks: { code: codeRegex } },
 )
 
 export const atypon = {

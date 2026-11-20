@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['sportsregions.fr'] }
 
@@ -22,7 +23,8 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/rss/evenement?groupe_id={groupId}',
     },
   ],
-  { hosts },
+  // An event type id and a group id are digits.
+  { hosts, checks: { typeId: digitsRegex, groupId: digitsRegex } },
 )
 
 export const sportsregions = {

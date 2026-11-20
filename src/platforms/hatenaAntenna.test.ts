@@ -58,6 +58,25 @@ describe('hatenaAntenna', () => {
 
       expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of a username with a hyphen', () => {
+      const value = 'http://a.hatena.ne.jp/Alice-Smith/rss'
+      const expected: FeedHint = { key: 'hatena-antenna:antenna' }
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a first segment that is a file of the site', () => {
+      const value = 'https://a.hatena.ne.jp/robots.txt/rss'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username that starts with a digit', () => {
+      const value = 'http://a.hatena.ne.jp/1alice/rss?gid=12345'
+
+      expect(hatenaAntenna.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -98,6 +117,12 @@ describe('hatenaAntenna', () => {
       const value = { username: 'alice' }
 
       expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the antenna feed of a file of the site', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(hatenaAntenna.feeds.getFeedUrl('antenna', value)).toBeUndefined()
     })
   })
 
