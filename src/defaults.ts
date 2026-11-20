@@ -51,6 +51,7 @@ import { deviantart } from './platforms/deviantart.js'
 import { devto } from './platforms/devto.js'
 import { diaspora } from './platforms/diaspora.js'
 import { discourse } from './platforms/discourse.js'
+import { discuz, discuzLegacy } from './platforms/discuz.js'
 import { dokuwiki } from './platforms/dokuwiki.js'
 import { douban } from './platforms/douban.js'
 import { dreamwidth } from './platforms/dreamwidth.js'
@@ -74,6 +75,7 @@ import { funkwhale } from './platforms/funkwhale.js'
 import { gancio } from './platforms/gancio.js'
 import { gcsWeb } from './platforms/gcsWeb.js'
 import { geoblog } from './platforms/geoblog.js'
+import { ghost } from './platforms/ghost.js'
 import { gitea } from './platforms/gitea.js'
 import { github } from './platforms/github.js'
 import { githubGist } from './platforms/githubGist.js'
@@ -98,6 +100,7 @@ import { homeland } from './platforms/homeland.js'
 import { hubspot } from './platforms/hubspot.js'
 import { hubzilla } from './platforms/hubzilla.js'
 import { huffduffer } from './platforms/huffduffer.js'
+import { insanejournal } from './platforms/insanejournal.js'
 import { instatus } from './platforms/instatus.js'
 import { internetArchive } from './platforms/internetArchive.js'
 import { isProgrammer } from './platforms/isProgrammer.js'
@@ -123,6 +126,7 @@ import { libsyn } from './platforms/libsyn.js'
 import { lichess } from './platforms/lichess.js'
 import { listed } from './platforms/listed.js'
 import { livedoorBlog } from './platforms/livedoorBlog.js'
+import { livejournal } from './platforms/livejournal.js'
 import { lobsters } from './platforms/lobsters.js'
 import { mailArchive } from './platforms/mailArchive.js'
 import { mailchimp } from './platforms/mailchimp.js'
@@ -216,6 +220,7 @@ import { snac } from './platforms/snac.js'
 import { soundcloud } from './platforms/soundcloud.js'
 import { soundon } from './platforms/soundon.js'
 import { sourceforge } from './platforms/sourceforge.js'
+import { sourcehut } from './platforms/sourcehut.js'
 import { spip } from './platforms/spip.js'
 import { sportadmin } from './platforms/sportadmin.js'
 import { sportsregions } from './platforms/sportsregions.js'
@@ -244,6 +249,7 @@ import { twoday } from './platforms/twoday.js'
 import { typecho } from './platforms/typecho.js'
 import { ucoz } from './platforms/ucoz.js'
 import { v2ex } from './platforms/v2ex.js'
+import { vbulletin, vbulletinLegacy } from './platforms/vbulletin.js'
 import { velog } from './platforms/velog.js'
 import { viabloga } from './platforms/viabloga.js'
 import { vimeo } from './platforms/vimeo.js'
@@ -320,6 +326,8 @@ export const defaultPlatforms: Array<Platform> = [
   devto,
   diaspora,
   discourse,
+  discuz,
+  discuzLegacy,
   dokuwiki,
   douban,
   dreamwidth,
@@ -343,6 +351,7 @@ export const defaultPlatforms: Array<Platform> = [
   gancio,
   gcsWeb,
   geoblog,
+  ghost,
   gitea,
   github,
   githubGist,
@@ -367,6 +376,7 @@ export const defaultPlatforms: Array<Platform> = [
   hubspot,
   hubzilla,
   huffduffer,
+  insanejournal,
   instatus,
   internetArchive,
   isProgrammer,
@@ -392,6 +402,7 @@ export const defaultPlatforms: Array<Platform> = [
   lichess,
   listed,
   livedoorBlog,
+  livejournal,
   lobsters,
   mailArchive,
   mailchimp,
@@ -485,6 +496,7 @@ export const defaultPlatforms: Array<Platform> = [
   soundcloud,
   soundon,
   sourceforge,
+  sourcehut,
   spip,
   sportadmin,
   sportsregions,
@@ -513,6 +525,8 @@ export const defaultPlatforms: Array<Platform> = [
   typecho,
   ucoz,
   v2ex,
+  vbulletin,
+  vbulletinLegacy,
   velog,
   viabloga,
   vimeo,
