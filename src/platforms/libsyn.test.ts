@@ -108,6 +108,24 @@ describe('libsyn', () => {
 
       expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a file on the feeds host', () => {
+      const value = 'https://feeds.libsyn.com/robots.txt'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the sites host without a show id', () => {
+      const value = 'https://sites.libsyn.com/rss'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed path on the feeds host', () => {
+      const value = 'https://feeds.libsyn.com/rss/category/example_category'
+
+      expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -187,6 +205,13 @@ describe('libsyn', () => {
       const value = { showId: 'my-show' }
 
       expect(libsyn.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the podcast feed on the feeds host without a show id', () => {
+      const value = 'https://feeds.libsyn.com/12345'
+      const pageFeeds = libsyn.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast')).toBeUndefined()
     })
   })
 
