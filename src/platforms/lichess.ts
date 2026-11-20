@@ -12,6 +12,7 @@ const feeds = defineFeedUrls(
       main: 'https://lichess.org/@/{username}/blog.atom',
       aliases: ['https://lichess.org/blog.atom'],
     },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'community', main: 'https://lichess.org/blog/community.atom?lang={language}' },
     { key: 'community', main: 'https://lichess.org/blog/community.atom' },
   ],

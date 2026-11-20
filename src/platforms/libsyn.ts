@@ -28,7 +28,9 @@ const feeds = defineFeedUrls(
     // The sites host's feed, which on show 45546 redirects to an empty category feed, and the feed
     // cut to its last episodes, as `last100`.
     { key: 'podcast', main: 'https://sites.libsyn.com/{showId}/rss' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'podcast', main: 'https://feeds.libsyn.com/{showId}/last{count}' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'podcast', main: '{scheme}://{host}/rss/last{count}' },
     { key: 'category', main: '{scheme}://{host}/rss/category/{category}' },
     { key: 'category', main: 'https://sites.libsyn.com/{showId}/rss/category/{category}' },

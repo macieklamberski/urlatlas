@@ -12,14 +12,18 @@ const feeds = defineFeedUrls(
   'habr',
   [
     { key: 'articles', main: 'https://habr.com/{language}/rss/articles/' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'articles', main: 'https://habr.com/{language}/rss/articles/top/' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'articles', main: 'https://habr.com/{language}/rss/articles/top/{period}/' },
     { key: 'news', main: 'https://habr.com/{language}/rss/news/' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'news', main: 'https://habr.com/{language}/rss/news/top/{period}/' },
     { key: 'hub-posts', main: 'https://habr.com/{language}/rss/hubs/{hub}/posts/' },
     { key: 'flow', main: 'https://habr.com/{language}/rss/flows/{flow}/articles/' },
     { key: 'tag', main: 'https://habr.com/{language}/rss/tag/{tag}/' },
     { key: 'tag', main: 'https://habr.com/rss/tag/{tag}/' },
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'search',
       main: 'https://habr.com/{language}/rss/search/?q={query}&target_type=posts',

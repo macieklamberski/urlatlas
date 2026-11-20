@@ -10,6 +10,7 @@ const hosts = { exact: ['reddit.com', 'www.reddit.com', ...mirrorHosts] }
 const feeds = defineFeedUrls(
   'reddit',
   [
+    // Removal candidate: a feed of the reader's own search.
     {
       key: 'subreddit-search',
       main: 'https://www.reddit.com/r/{subreddit}/search.rss?q={query}&restrict_sr=on',
@@ -19,6 +20,7 @@ const feeds = defineFeedUrls(
         '{scheme}://{host}/r/{subreddit}/search.rss?q={query}&restrict_sr=on',
       ],
     },
+    // Removal candidate: a feed of the reader's own search.
     { key: 'search', main: 'https://www.reddit.com/search.rss?q={query}' },
     {
       key: 'wiki',
@@ -55,6 +57,7 @@ const feeds = defineFeedUrls(
       main: 'https://www.reddit.com/user/{username}/comments/.rss',
       aliases: ['{scheme}://{host}/user/{username}/comments/.rss'],
     },
+    // Removal candidate: a feed of one setting the reader picks.
     {
       key: 'subreddits',
       main: 'https://www.reddit.com/subreddits/{sort}/.rss',
@@ -65,10 +68,12 @@ const feeds = defineFeedUrls(
       main: 'https://www.reddit.com/subreddits/.rss',
       aliases: ['{scheme}://{host}/subreddits/.rss'],
     },
+    // Removal candidate: a feed of one setting the reader picks.
     {
       key: 'subreddit',
       main: 'https://www.reddit.com/r/{subreddit}/{sort}/.rss?t={timeframe}',
     },
+    // Removal candidate: a feed of one setting the reader picks.
     {
       key: 'subreddit',
       main: 'https://www.reddit.com/r/{subreddit}/{sort}/.rss',
@@ -93,7 +98,9 @@ const feeds = defineFeedUrls(
       main: 'https://www.reddit.com/domain/{domain}/.rss',
       aliases: ['{scheme}://{host}/domain/{domain}/.rss'],
     },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'posts', main: 'https://www.reddit.com/{sort}/.rss?t={timeframe}' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'posts', main: 'https://www.reddit.com/{sort}/.rss' },
     { key: 'posts', main: 'https://www.reddit.com/.rss' },
   ],

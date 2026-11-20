@@ -14,6 +14,7 @@ const feeds = defineFeedUrls(
       main: 'https://www.royalroad.com/syndication/{fictionId}',
       aliases: ['https://www.royalroad.com/fiction/syndication/{fictionId}'],
     },
+    // Removal candidate: a feed of one setting the reader picks.
     {
       key: 'fiction',
       main: 'https://www.royalroad.com/syndication/{fictionId}?count={count}',

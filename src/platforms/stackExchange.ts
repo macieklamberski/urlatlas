@@ -28,6 +28,7 @@ const hosts = { exact: domains, tenants: feedDomains }
 const feeds = defineFeedUrls(
   'stackexchange',
   [
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'tag', main: '{scheme}://{host}/feeds/tag/{tag}?sort={sort}' },
     {
       key: 'tag',
@@ -41,11 +42,15 @@ const feeds = defineFeedUrls(
     { key: 'tagset', main: '{scheme}://{host}/feeds/tagsets/{tagsetId}/{name}' },
     { key: 'collective', main: '{scheme}://{host}/feeds/collectives/{collective}' },
     { key: 'newest', main: '{scheme}://{host}/feeds' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'newest', main: '{scheme}://{host}/feeds/week' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'newest', main: '{scheme}://{host}/feeds/month' },
     { key: 'tagset', main: '{scheme}://stackexchange.com/feeds/tagsets/{tagsetId}/{name}' },
     { key: 'newest', main: '{scheme}://stackexchange.com/feeds' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'newest', main: '{scheme}://stackexchange.com/feeds/week' },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'newest', main: '{scheme}://stackexchange.com/feeds/month' },
   ],
   // A question id and a user id are digits.

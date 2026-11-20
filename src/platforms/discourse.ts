@@ -17,6 +17,7 @@ const feeds = defineFeedUrls(
       main: '{root}/tag/{slug}/{id}.rss',
       aliases: ['{root}/tag/{slug}.rss'],
     },
+    // Removal candidate: a feed of one setting the reader picks.
     { key: 'top', main: '{root}/top.rss?period={period}' },
     { key: 'top', main: '{root}/top.rss' },
     { key: 'latest', main: '{root}/latest.rss' },
