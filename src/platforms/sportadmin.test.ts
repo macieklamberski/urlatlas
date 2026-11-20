@@ -71,6 +71,12 @@ describe('sportadmin', () => {
 
       expect(sportadmin.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the section id', () => {
+      const value = 'https://exampleclub.web.sportadmin.se/rss/?SID=herrlag'
+
+      expect(sportadmin.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -102,6 +108,14 @@ describe('sportadmin', () => {
     it('should return undefined for the team feed without a section', () => {
       const value = 'https://exampleclub.web.sportadmin.se/'
       const params = {}
+      const pageFeeds = sportadmin.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('team', params)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the section id', () => {
+      const value = 'https://exampleclub.web.sportadmin.se/'
+      const params = { sectionId: 'herrlag' }
       const pageFeeds = sportadmin.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('team', params)).toBeUndefined()

@@ -120,6 +120,42 @@ describe('substack', () => {
 
       expect(substack.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a slug in place of the newsletter section id', () => {
+      const value = 'https://alice.substack.com/feed?sectionId=essays'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the publication id', () => {
+      const value = 'https://api.substack.com/feed/podcast/my-show.rss'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the publication id on its own host', () => {
+      const value = 'https://alice.substack.com/feed/podcast/my-show.rss'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the podcast section id', () => {
+      const value = 'https://api.substack.com/feed/podcast/12345/s/essays.rss'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the private podcast publication id', () => {
+      const value = 'https://alice.substack.com/feed/podcast/my-show/private/abc-123.rss'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the Spotify podcast publication id', () => {
+      const value = 'https://alice.substack.com/feed/podcast/spotify/abc-123/my-show.rss'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -214,6 +250,31 @@ describe('substack', () => {
       const expected = 'https://example.substack.com/feed/podcast/spotify/abc-123/12345.rss'
 
       expect(substack.feeds.getFeedUrl('spotify-podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for a slug in place of the newsletter section id', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+        section: 'essays',
+      }
+
+      expect(substack.feeds.getFeedUrl('newsletter-section', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the publication id', () => {
+      const value = { publication: 'my-show' }
+
+      expect(substack.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the podcast section id', () => {
+      const value = {
+        publication: '12345',
+        section: 'essays',
+      }
+
+      expect(substack.feeds.getFeedUrl('podcast-section', value)).toBeUndefined()
     })
   })
 
@@ -366,6 +427,18 @@ describe('substack', () => {
 
     it('should return undefined for a feed.xml on a custom domain', () => {
       const value = 'https://www.example.com/feed.xml'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the publication id', () => {
+      const value = 'https://alice.substack.com/feed/podcast/my-show.rss'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a slug in place of the podcast section id', () => {
+      const value = 'https://alice.substack.com/feed/podcast/12345/s/essays.rss'
 
       expect(getMainFeedUrl(value, [substack])).toBeUndefined()
     })

@@ -268,6 +268,25 @@ describe('bigcommerce', () => {
 
       expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a word in place of the category id', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?categoryid=shoes&type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category id of zero', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?categoryid=0&type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the popular products category id', () => {
+      const value =
+        'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=shoes&type=rss'
+
+      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -305,6 +324,13 @@ describe('bigcommerce', () => {
 
     it('should return undefined for a category feed without a category id', () => {
       const value = {}
+      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+
+      expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the category id', () => {
+      const value = { categoryId: 'shoes' }
       const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
 
       expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
@@ -372,6 +398,12 @@ describe('bigcommerce', () => {
 
     it('should return undefined for a store page', () => {
       const value = 'https://alice.mybigcommerce.com/shoes/'
+
+      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+
+    it('should return undefined for a word in place of the category id', () => {
+      const value = 'https://alice.mybigcommerce.com/rss.php?categoryid=shoes'
 
       expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
     })

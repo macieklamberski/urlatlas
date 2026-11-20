@@ -59,6 +59,12 @@ describe('laget', () => {
 
       expect(laget.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a dot in the team name', () => {
+      const value = 'https://www.laget.se/robots.txt/Home/NewsRss'
+
+      expect(laget.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -74,6 +80,12 @@ describe('laget', () => {
 
     it('should return undefined for a club feed on its own domain', () => {
       const value = 'http://example.com/Home/NewsRss'
+
+      expect(getMainFeedUrl(value, [laget])).toBeUndefined()
+    })
+
+    it('should return undefined for a dot in the team name', () => {
+      const value = 'https://laget.se/robots.txt/Home/NewsRss'
 
       expect(getMainFeedUrl(value, [laget])).toBeUndefined()
     })
@@ -98,6 +110,12 @@ describe('laget', () => {
       const value = laget.feeds.getFeedUrl('news')
 
       expect(value).toBeUndefined()
+    })
+
+    it('should return undefined for a dot in the team name', () => {
+      const value = { team: 'robots.txt' }
+
+      expect(laget.feeds.getFeedUrl('news', value)).toBeUndefined()
     })
   })
 

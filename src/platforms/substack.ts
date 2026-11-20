@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['substack.com'] }
 
@@ -36,7 +37,8 @@ const feeds = defineFeedUrls(
       main: '{scheme}://{host}/feed/podcast/spotify/{token}/{publication}.rss',
     },
   ],
-  { hosts: { tenants: hosts.tenants } },
+  // A publication id or section id is digits.
+  { hosts: { tenants: hosts.tenants }, checks: { publication: digitsRegex, section: digitsRegex } },
 )
 
 export const substack = {
