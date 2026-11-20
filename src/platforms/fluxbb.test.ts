@@ -1,0 +1,160 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { fluxbb } from './fluxbb.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/extern.php?action=feed&type=atom',
+  'https://example.com/extern.php?action=feed&type=RSS',
+  'https://example.com/forum/extern.php?action=feed&fid=3&type=atom',
+  'https://example.com/extern.php?action=feed&tid=7&type=atom',
+]
+
+describe('fluxbb', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(fluxbb.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a forum', () => {
+      const value = {
+        root: 'https://example.com',
+        forumId: '3',
+      }
+      const expected = 'https://example.com/extern.php?action=feed&fid=3&type=atom'
+
+      expect(fluxbb.feeds.getFeedUrl('forum', value)).toBe(expected)
+    })
+
+    it('should build the feed of a forum under a root with a board path', () => {
+      const value = {
+        root: 'https://example.com/forum/',
+        forumId: '3',
+      }
+      const expected = 'https://example.com/forum/extern.php?action=feed&fid=3&type=atom'
+
+      expect(fluxbb.feeds.getFeedUrl('forum', value)).toBe(expected)
+    })
+
+    it('should return undefined for the forum feed without a forum id', () => {
+      const value = { root: 'https://example.com' }
+
+      expect(fluxbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the forum feed without a root', () => {
+      const value = { forumId: '3' }
+
+      expect(fluxbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a topic', () => {
+      const value = {
+        root: 'https://example.com',
+        topicId: '7',
+      }
+      const expected = 'https://example.com/extern.php?action=feed&tid=7&type=atom'
+
+      expect(fluxbb.feeds.getFeedUrl('topic', value)).toBe(expected)
+    })
+
+    it('should return undefined for the topic feed without a topic id', () => {
+      const value = { root: 'https://example.com' }
+
+      expect(fluxbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
+    })
+
+    it('should build the RSS posts feed of a board', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/extern.php?action=feed&type=RSS'
+
+      expect(fluxbb.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a board', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/extern.php?action=feed&type=atom'
+
+      expect(fluxbb.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should keep the http scheme of a root', () => {
+      const value = { root: 'http://example.org/forum' }
+      const expected = 'http://example.org/forum/extern.php?action=feed&type=atom'
+
+      expect(fluxbb.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a root', () => {
+      const value = {}
+
+      expect(fluxbb.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RSS posts feed with its hint and format', () => {
+      const value = { root: 'https://example.com' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/extern.php?action=feed&type=RSS',
+        hint: {
+          key: 'fluxbb:posts',
+          format: 'rss',
+        },
+      }
+
+      expect(fluxbb.feeds.getFeedEntry('posts', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the feed of a forum with its hint', () => {
+      const value = {
+        root: 'https://example.com',
+        forumId: '3',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/extern.php?action=feed&fid=3&type=atom',
+        hint: { key: 'fluxbb:forum' },
+      }
+
+      expect(fluxbb.feeds.getFeedEntry('forum', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the posts feed at the origin of a page', () => {
+      const value = 'https://example.com/viewforum.php?id=3'
+      const expected = 'https://example.com/extern.php?action=feed&type=RSS'
+      const pageFeeds = fluxbb.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the forum feed at the origin of a page', () => {
+      const value = 'https://example.com/viewforum.php?id=3'
+      const params = { forumId: '3' }
+      const expected = 'https://example.com/extern.php?action=feed&fid=3&type=atom'
+      const pageFeeds = fluxbb.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
+    })
+
+    it('should build the posts feed under a root passed for a page', () => {
+      const value = 'https://example.com/forum/viewtopic.php?id=7'
+      const params = { root: 'https://example.com/forum' }
+      const expected = 'https://example.com/forum/extern.php?action=feed&type=atom'
+      const pageFeeds = fluxbb.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a posts feed over http', () => {
+      const value = 'http://example.com/extern.php?action=feed&type=atom'
+
+      expect(getMainFeedUrl(value, [fluxbb])).toBeUndefined()
+    })
+  })
+})

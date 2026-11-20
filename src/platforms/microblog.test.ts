@@ -1,0 +1,293 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { microblog } from './microblog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.micro.blog/feed.xml', { key: 'microblog:posts', format: 'rss' }],
+  ['https://alice.micro.blog/feed.json', { key: 'microblog:posts', format: 'json' }],
+  ['https://alice.micro.blog/replies.xml', { key: 'microblog:posts', format: 'rss' }],
+  ['http://alice.micro.blog/feed.xml', { key: 'microblog:posts', format: 'rss' }],
+  ['https://alice.micro.blog/podcast.xml', { key: 'microblog:podcast', format: 'rss' }],
+  ['https://alice.micro.blog/podcast.json', { key: 'microblog:podcast', format: 'json' }],
+  [
+    'https://alice.micro.blog/categories/public-health/feed.xml',
+    { key: 'microblog:category', format: 'rss' },
+  ],
+  [
+    'https://alice.micro.blog/categories/long-covid/feed.json',
+    { key: 'microblog:category', format: 'json' },
+  ],
+  [
+    'https://alice.micro.blog/categories/%E6%9C%AC/feed.xml',
+    { key: 'microblog:category', format: 'rss' },
+  ],
+  ['https://carol1.micro.blog/archive/index.json', { key: 'microblog:archive' }],
+  ['https://alice.micro.blog/photos/index.json', { key: 'microblog:photos' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice.micro.blog/replies.xml', 'https://alice.micro.blog/feed.xml'],
+  ['http://alice.micro.blog/replies.xml', 'http://alice.micro.blog/feed.xml'],
+]
+
+describe('microblog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(microblog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://alice.micro.blog/'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category page', () => {
+      const value = 'https://alice.micro.blog/categories/books/'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an archive page', () => {
+      const value = 'https://alice.micro.blog/archive/'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed path without a category', () => {
+      const value = 'https://alice.micro.blog/categories/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a category', () => {
+      const value = 'https://alice.micro.blog/categories/books/2024/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a replies feed as JSON', () => {
+      const value = 'https://alice.micro.blog/replies.json'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file no row names', () => {
+      const value = 'https://alice.micro.blog/feed.atom'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www.micro.blog', () => {
+      const value = 'https://www.micro.blog/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www in front of a blog', () => {
+      const value = 'https://www.alice.micro.blog/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.micro.blog/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://micro.blog/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a host that only starts with a blog on micro.blog', () => {
+      const value = 'https://alice.micro.blog.example.com/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/feed.xml'
+
+      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(microblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a scheme', () => {
+      const value = { host: 'alice.micro.blog' }
+
+      expect(microblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the RSS posts feed of the blog a post page is on', () => {
+      const value = 'https://alice.micro.blog/2024/01/01/some-post'
+      const expected = 'https://alice.micro.blog/feed.xml'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'rss')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the JSON posts feed of the blog a post page is on', () => {
+      const value = 'https://alice.micro.blog/2024/01/01/some-post'
+      const expected = 'https://alice.micro.blog/feed.json'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'json')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the RSS podcast feed of a blog', () => {
+      const value = 'https://alice.micro.blog/'
+      const expected = 'https://alice.micro.blog/podcast.xml'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('podcast', {}, 'rss')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the JSON podcast feed of a blog', () => {
+      const value = 'https://alice.micro.blog/'
+      const expected = 'https://alice.micro.blog/podcast.json'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('podcast', {}, 'json')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the archive feed of a blog', () => {
+      const value = 'https://alice.micro.blog/archive/'
+      const expected = 'https://alice.micro.blog/archive/index.json'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('archive')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the photos feed of a blog', () => {
+      const value = 'https://alice.micro.blog/photos/'
+      const expected = 'https://alice.micro.blog/photos/index.json'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('photos')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the RSS feed of a category', () => {
+      const value = 'https://alice.micro.blog/categories/books/'
+      const params = { category: 'books' }
+      const expected = 'https://alice.micro.blog/categories/books/feed.xml'
+      const pageFeeds = microblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the JSON feed of a category', () => {
+      const value = 'https://alice.micro.blog/categories/books/'
+      const params = { category: 'books' }
+      const expected = 'https://alice.micro.blog/categories/books/feed.json'
+      const pageFeeds = microblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'json')).toBe(expected)
+    })
+
+    it('should encode a non-ASCII category', () => {
+      const value = 'https://alice.micro.blog/'
+      const params = { category: '本' }
+      const expected = 'https://alice.micro.blog/categories/%E6%9C%AC/feed.xml'
+      const pageFeeds = microblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the category feed without a category', () => {
+      const value = 'https://alice.micro.blog/'
+      const pageFeeds = microblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('category', {}, 'rss')).toBeUndefined()
+    })
+
+    it('should keep the http scheme of the page', () => {
+      const value = 'http://alice.micro.blog/'
+      const expected = 'http://alice.micro.blog/feed.xml'
+      const feedUrl = microblog.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'rss')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return the JSON posts feed with its format in the hint', () => {
+      const value = 'https://alice.micro.blog/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.micro.blog/feed.json',
+        hint: { key: 'microblog:posts', format: 'json' },
+      }
+      const feed = microblog.feeds.forUrl(value)?.getFeedEntry('posts', {}, 'json')
+
+      expect(feed).toEqual(expected)
+    })
+
+    it('should return the archive feed with a hint that names no format', () => {
+      const value = 'https://alice.micro.blog/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.micro.blog/archive/index.json',
+        hint: { key: 'microblog:archive' },
+      }
+      const feed = microblog.feeds.forUrl(value)?.getFeedEntry('archive')
+
+      expect(feed).toEqual(expected)
+    })
+
+    it('should return the RSS posts feed under feed.xml and under replies.xml', () => {
+      const value = 'https://alice.micro.blog/'
+      const expected: FeedEntry = {
+        uri: ['https://alice.micro.blog/feed.xml', 'https://alice.micro.blog/replies.xml'],
+        hint: { key: 'microblog:posts', format: 'rss' },
+      }
+      const feed = microblog.feeds.forUrl(value)?.getFeedSpellings('posts', {}, 'rss')
+
+      expect(feed).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [microblog])).toBe(expected)
+    })
+
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'https://alice.micro.blog/feed.xml'
+
+      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed over http', () => {
+      const value = 'http://alice.micro.blog/feed.xml'
+
+      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+    })
+
+    it('should return undefined for a JSON posts feed, which is no alias of the RSS feed', () => {
+      const value = 'https://alice.micro.blog/feed.json'
+
+      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://alice.micro.blog/'
+
+      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+    })
+
+    it('should return undefined for a replies feed on another host', () => {
+      const value = 'https://example.com/replies.xml'
+
+      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+    })
+  })
+})

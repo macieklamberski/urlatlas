@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { buttondown } from './buttondown.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
+  ['http://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
+  ['https://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
+  ['http://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
+  ['https://buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
+  ['http://buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
+  ['https://www.buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
+  ['https://buttondown.com/alice.example/rss', { key: 'buttondown:newsletter' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['https://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['http://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['https://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['http://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['https://www.buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
+]
+
+describe('buttondown', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(buttondown.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a newsletter page', () => {
+      const value = 'https://buttondown.com/alice'
+
+      expect(buttondown.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below the archive', () => {
+      const value = 'https://buttondown.com/alice/archive/rss'
+
+      expect(buttondown.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path without a username', () => {
+      const value = 'https://buttondown.com/rss'
+
+      expect(buttondown.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/alice/rss'
+
+      expect(buttondown.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a newsletter', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://buttondown.com/alice/rss'
+
+      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should build the feed of a newsletter with a dotted username', () => {
+      const value = { username: 'alice.example' }
+      const expected = 'https://buttondown.com/alice.example/rss'
+
+      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should encode a slash in the username', () => {
+      const value = { username: 'alice/bob' }
+      const expected = 'https://buttondown.com/alice%2Fbob/rss'
+
+      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should return undefined for the newsletter feed without a username', () => {
+      const value = {}
+
+      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the newsletter feed on buttondown.com and on buttondown.email', () => {
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: ['https://buttondown.com/alice/rss', 'https://buttondown.email/alice/rss'],
+        hint: { key: 'buttondown:newsletter' },
+      }
+
+      expect(buttondown.feeds.getFeedSpellings('newsletter', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [buttondown])).toBe(expected)
+    })
+
+    it('should return undefined for a newsletter feed already on its main URL', () => {
+      const value = 'https://buttondown.com/alice/rss'
+
+      expect(getMainFeedUrl(value, [buttondown])).toBeUndefined()
+    })
+
+    it('should return undefined for a newsletter page on the legacy host', () => {
+      const value = 'https://buttondown.email/alice'
+
+      expect(getMainFeedUrl(value, [buttondown])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'http://example.com/alice/rss'
+
+      expect(getMainFeedUrl(value, [buttondown])).toBeUndefined()
+    })
+  })
+})

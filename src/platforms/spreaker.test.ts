@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'bun:test'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { spreaker } from './spreaker.js'
+
+const claimedUrls = [
+  'https://www.spreaker.com/show/12345/episodes/feed',
+  'https://spreaker.com/show/12345/episodes/feed',
+  'http://www.spreaker.com/show/12345/episodes/feed',
+  'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+  'https://spreaker.com/show/12345/episodes/feed/items/1',
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://spreaker.com/show/12345/episodes/feed',
+    'https://www.spreaker.com/show/12345/episodes/feed',
+  ],
+  [
+    'http://www.spreaker.com/show/12345/episodes/feed',
+    'https://www.spreaker.com/show/12345/episodes/feed',
+  ],
+  [
+    'https://spreaker.com/show/12345/episodes/feed/items/1',
+    'https://www.spreaker.com/show/12345/episodes/feed/items/1',
+  ],
+]
+
+const leftAloneUrls = [
+  'https://www.spreaker.com/show/12345/episodes/feed',
+  'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+  'https://www.spreaker.com/show/12345/episodes',
+  'https://example.com/show/12345/episodes/feed',
+]
+
+describe('spreaker', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedUrls)('should return the podcast hint of %s', (value) => {
+      const expected = { key: 'spreaker:podcast' }
+
+      expect(spreaker.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a show page', () => {
+      const value = 'https://www.spreaker.com/show/12345/episodes'
+
+      expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast page', () => {
+      const value = 'https://www.spreaker.com/podcast/my-show--12345'
+
+      expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the items path without a count', () => {
+      const value = 'https://www.spreaker.com/show/12345/episodes/feed/items'
+
+      expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/show/12345/episodes/feed'
+
+      expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the podcast feed of a show', () => {
+      const value = { showId: '12345' }
+      const expected = 'https://www.spreaker.com/show/12345/episodes/feed'
+
+      expect(spreaker.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a show id', () => {
+      const value = {}
+
+      expect(spreaker.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [spreaker])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [spreaker])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,136 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { eklablog } from './eklablog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
+  ['http://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
+  ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
+  ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
+  ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
+]
+
+const leftAloneUrls = [
+  'https://alice.eklablog.com/rss',
+  'http://alice.eklablog.com/rss',
+  'https://alice.eklablog.com/rss/comments',
+  'https://alice.kazeo.com/rss',
+  'https://alice.eklablog.com/critique-en-serie-a129920826',
+]
+
+describe('eklablog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(eklablog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://alice.eklablog.com/critique-en-serie-a129920826'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another path below the posts feed', () => {
+      const value = 'https://alice.eklablog.com/rss/articles'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on an Eklablog domain off the list', () => {
+      const value = 'https://alice.kazeo.com/rss'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://eklablog.com/rss'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.eklablog.com/rss'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a blog', () => {
+      const value = 'https://www.alice.eklablog.com/rss'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.alice.eklablog.com/rss'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://www.example.com/rss'
+
+      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of the blog a page is on', () => {
+      const value = 'https://alice.eklablog.com/critique-en-serie-a129920826'
+      const expected = 'https://alice.eklablog.com/rss'
+      const pageFeeds = eklablog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the comments feed of the blog a page is on', () => {
+      const value = 'https://alice.eklablog.com/'
+      const expected = 'https://alice.eklablog.com/rss/comments'
+      const pageFeeds = eklablog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://alice.eklablog.com/'
+      const expected = 'http://alice.eklablog.com/rss'
+      const pageFeeds = eklablog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog on an Eklablog domain off the list', () => {
+      const value = 'https://alice.kazeo.com/critique-en-serie-a129920826'
+      const expected = 'https://alice.kazeo.com/rss'
+      const pageFeeds = eklablog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the comments feed of a blog on an Eklablog domain off the list', () => {
+      const value = 'https://alice.kazeo.com/'
+      const expected = 'https://alice.kazeo.com/rss/comments'
+      const pageFeeds = eklablog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog on a custom domain', () => {
+      const value = 'https://www.example.com/'
+      const expected = 'https://www.example.com/rss'
+      const pageFeeds = eklablog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      expect(eklablog.feeds.getFeedUrl('posts')).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [eklablog])).toBeUndefined()
+    })
+  })
+})

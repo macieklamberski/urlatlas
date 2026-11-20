@@ -1,0 +1,259 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { wildApricot } from './wildApricot.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS', { key: 'wild-apricot:blog' }],
+  [
+    'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
+    { key: 'wild-apricot:events' },
+  ],
+  [
+    'https://alice.wildapricot.org/page-12345/EventModule/67890/rss',
+    { key: 'wild-apricot:events' },
+  ],
+  ['https://alice.wildapricot.org/page-12345/RSS', { key: 'wild-apricot:page' }],
+  ['http://alice.wildapricot.org/page-12345/RSS', { key: 'wild-apricot:page' }],
+  ['https://alice.wildapricot.org/RSS', { key: 'wild-apricot:page' }],
+  ['https://alice.wildapricot.org/news/RSS', { key: 'wild-apricot:page' }],
+  ['http://alice.wildapricot.org/news/RSS', { key: 'wild-apricot:page' }],
+  ['https://alice.wildapricot.org/widget/RSS', { key: 'wild-apricot:page' }],
+  ['https://alice.wildapricot.org/widget/Events/RSS', { key: 'wild-apricot:page' }],
+  ['https://alice.wildapricot.org/widget/page-12345/RSS', { key: 'wild-apricot:page' }],
+]
+
+const leftAloneUrls = [
+  'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
+  'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
+  'https://alice.wildapricot.org/page-12345/RSS',
+  'http://alice.wildapricot.org/page-12345/RSS',
+  'https://alice.wildapricot.org/news/RSS',
+  'https://alice.wildapricot.org/widget/Events/RSS',
+  'http://example.com/page-12345/BlogPost/67890/RSS',
+]
+
+describe('wildApricot', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(wildApricot.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a friendly path feed on a custom domain', () => {
+      const value = 'https://example.com/news/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a page feed on a custom domain', () => {
+      const value = 'https://example.com/page-12345/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a module feed on a custom domain', () => {
+      const value = 'https://example.com/page-12345/BlogPost/67890/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog post page', () => {
+      const value = 'https://alice.wildapricot.org/page-12345/BlogPost/67890'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a page under its friendly path', () => {
+      const value = 'https://alice.wildapricot.org/news'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed of a module no row lists', () => {
+      const value = 'https://alice.wildapricot.org/page-12345/Other/67890/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.wildapricot.org/page-12345/BlogPost/67890/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://wildapricot.org/page-12345/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www in front of a site', () => {
+      const value = 'https://www.alice.wildapricot.org/page-12345/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://a.alice.wildapricot.org/page-12345/RSS'
+
+      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a blog module under a root', () => {
+      const value = {
+        root: 'https://example.com',
+        page: '12345',
+        id: '67890',
+      }
+      const expected = 'https://example.com/page-12345/BlogPost/67890/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should build the feed of an events module under a root', () => {
+      const value = {
+        root: 'https://example.com',
+        page: '12345',
+        id: '67890',
+      }
+      const expected = 'https://example.com/page-12345/EventModule/67890/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('events', value)).toBe(expected)
+    })
+
+    it('should drop the trailing slash of a root', () => {
+      const value = {
+        root: 'https://alice.wildapricot.org/',
+        page: '12345',
+        id: '67890',
+      }
+      const expected = 'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a module id', () => {
+      const value = {
+        root: 'https://example.com',
+        page: '12345',
+      }
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the events feed without a page id', () => {
+      const value = {
+        root: 'https://example.com',
+        id: '67890',
+      }
+
+      expect(wildApricot.feeds.getFeedUrl('events', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog feed without a root', () => {
+      const value = {
+        page: '12345',
+        id: '67890',
+      }
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the page feed of an id without the page of a site', () => {
+      const value = { page: '12345' }
+
+      expect(wildApricot.feeds.getFeedUrl('page', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of an events module with its hint', () => {
+      const value = {
+        root: 'https://example.com',
+        page: '12345',
+        id: '67890',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/page-12345/EventModule/67890/RSS',
+        hint: { key: 'wild-apricot:events' },
+      }
+
+      expect(wildApricot.feeds.getFeedEntry('events', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the feed of a blog module at the origin of a page', () => {
+      const value = 'https://alice.wildapricot.org/news'
+      const params = {
+        page: '12345',
+        id: '67890',
+      }
+      const expected = 'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS'
+      const pageFeeds = wildApricot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+    })
+
+    it('should build the feed of an events module of a site on a custom domain', () => {
+      const value = 'http://example.org/Events'
+      const params = {
+        page: '12345',
+        id: '67890',
+      }
+      const expected = 'http://example.org/page-12345/EventModule/67890/RSS'
+      const pageFeeds = wildApricot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('events', params)).toBe(expected)
+    })
+
+    it('should build the feed of a page under its id', () => {
+      const value = 'https://alice.wildapricot.org/news'
+      const params = { page: '12345' }
+      const expected = 'https://alice.wildapricot.org/page-12345/RSS'
+      const pageFeeds = wildApricot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page in its feed', () => {
+      const value = 'http://example.org/news'
+      const params = { page: '12345' }
+      const expected = 'http://example.org/page-12345/RSS'
+      const pageFeeds = wildApricot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params)).toBe(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the feed of a page under its id, the root, its path and its widget views', () => {
+      const value = 'https://alice.wildapricot.org/news'
+      const params = {
+        page: '12345',
+        path: 'news',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://alice.wildapricot.org/page-12345/RSS',
+          'https://alice.wildapricot.org/RSS',
+          'https://alice.wildapricot.org/widget/RSS',
+          'https://alice.wildapricot.org/news/RSS',
+          'https://alice.wildapricot.org/widget/news/RSS',
+        ],
+        hint: { key: 'wild-apricot:page' },
+      }
+      const pageFeeds = wildApricot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
+    })
+  })
+})

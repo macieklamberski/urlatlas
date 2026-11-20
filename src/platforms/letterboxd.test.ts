@@ -1,0 +1,119 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { letterboxd } from './letterboxd.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
+  ['http://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
+  ['https://www.letterboxd.com/alice/rss', { key: 'letterboxd:diary' }],
+  ['https://embed.letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
+  ['https://letterboxd.com/journal/rss/', { key: 'letterboxd:journal' }],
+  ['http://www.letterboxd.com/journal/rss', { key: 'letterboxd:journal' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
+  ['http://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
+  ['http://letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
+  ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
+  ['http://www.letterboxd.com/journal/rss/', 'https://letterboxd.com/journal/rss/'],
+]
+
+describe('letterboxd', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(letterboxd.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a member page', () => {
+      const value = 'https://letterboxd.com/alice/'
+
+      expect(letterboxd.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a films page of a member', () => {
+      const value = 'https://letterboxd.com/alice/films/'
+
+      expect(letterboxd.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a member feed on another host', () => {
+      const value = 'https://example.com/alice/rss/'
+
+      expect(letterboxd.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the journal feed', () => {
+      const expected = 'https://letterboxd.com/journal/rss/'
+
+      expect(letterboxd.feeds.getFeedUrl('journal')).toBe(expected)
+    })
+
+    it('should build the diary feed of a member', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://letterboxd.com/alice/rss/'
+
+      expect(letterboxd.feeds.getFeedUrl('diary', value)).toBe(expected)
+    })
+
+    it('should return undefined for the diary feed without a username', () => {
+      const value = {}
+
+      expect(letterboxd.feeds.getFeedUrl('diary', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the diary feed on letterboxd.com and on embed.letterboxd.com', () => {
+      const value = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: ['https://letterboxd.com/alice/rss/', 'https://embed.letterboxd.com/alice/rss/'],
+        hint: { key: 'letterboxd:diary' },
+      }
+
+      expect(letterboxd.feeds.getFeedSpellings('diary', value)).toEqual(expected)
+    })
+
+    it('should return the journal feed in its one spelling', () => {
+      const expected: FeedEntry = {
+        uri: 'https://letterboxd.com/journal/rss/',
+        hint: { key: 'letterboxd:journal' },
+      }
+
+      expect(letterboxd.feeds.getFeedSpellings('journal')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [letterboxd])).toBe(expected)
+    })
+
+    it('should return undefined for a diary feed already on its main URL', () => {
+      const value = 'https://letterboxd.com/alice/rss/'
+
+      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+
+    it('should return undefined for the journal feed already on its main URL', () => {
+      const value = 'https://letterboxd.com/journal/rss/'
+
+      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+
+    it('should return undefined for a diary feed without the trailing slash', () => {
+      const value = 'https://embed.letterboxd.com/alice/rss'
+
+      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+
+    it('should return undefined for a member feed on another host', () => {
+      const value = 'http://example.com/alice/rss/'
+
+      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+  })
+})

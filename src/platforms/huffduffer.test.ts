@@ -1,0 +1,279 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { huffduffer } from './huffduffer.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://huffduffer.com/new/rss', { key: 'huffduffer:new', format: 'rss' }],
+  ['https://huffduffer.com/new/atom', { key: 'huffduffer:new', format: 'atom' }],
+  ['https://huffduffer.com/new/json', { key: 'huffduffer:new', format: 'json' }],
+  ['https://huffduffer.com/popular/rss', { key: 'huffduffer:popular', format: 'rss' }],
+  ['https://huffduffer.com/popular/atom', { key: 'huffduffer:popular', format: 'atom' }],
+  ['https://huffduffer.com/popular/json', { key: 'huffduffer:popular', format: 'json' }],
+  ['http://www.huffduffer.com/popular/atom', { key: 'huffduffer:popular', format: 'atom' }],
+  [
+    'https://huffduffer.com/search/rss?q=example+query',
+    { key: 'huffduffer:search', format: 'rss' },
+  ],
+  ['https://huffduffer.com/search/atom?q=example', { key: 'huffduffer:search', format: 'atom' }],
+  ['https://huffduffer.com/search/json?q=example', { key: 'huffduffer:search', format: 'json' }],
+  ['https://huffduffer.com/alice/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
+  ['https://huffduffer.com/alice/atom', { key: 'huffduffer:huffduffs', format: 'atom' }],
+  ['https://huffduffer.com/alice/json', { key: 'huffduffer:huffduffs', format: 'json' }],
+  ['https://huffduffer.com/AliceSmith/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
+  ['http://www.huffduffer.com/alice/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
+  ['https://huffduffer.com/alice/12345/related/rss', { key: 'huffduffer:related', format: 'rss' }],
+  [
+    'https://huffduffer.com/alice/12345/related/atom',
+    { key: 'huffduffer:related', format: 'atom' },
+  ],
+  [
+    'https://huffduffer.com/alice/12345/related/json',
+    { key: 'huffduffer:related', format: 'json' },
+  ],
+  ['https://huffduffer.com/alice/collective/rss', { key: 'huffduffer:collective', format: 'rss' }],
+  [
+    'https://huffduffer.com/alice/collective/atom',
+    { key: 'huffduffer:collective', format: 'atom' },
+  ],
+  [
+    'https://huffduffer.com/alice/collective/json',
+    { key: 'huffduffer:collective', format: 'json' },
+  ],
+  ['https://huffduffer.com/alice/collective/rss/', { key: 'huffduffer:collective', format: 'rss' }],
+]
+
+const newCases: Array<[FeedFormat, string]> = [
+  ['rss', 'https://huffduffer.com/new/rss'],
+  ['atom', 'https://huffduffer.com/new/atom'],
+  ['json', 'https://huffduffer.com/new/json'],
+]
+
+const popularCases: Array<[FeedFormat, string]> = [
+  ['rss', 'https://huffduffer.com/popular/rss'],
+  ['atom', 'https://huffduffer.com/popular/atom'],
+  ['json', 'https://huffduffer.com/popular/json'],
+]
+
+const searchCases: Array<[FeedFormat, string]> = [
+  ['rss', 'https://huffduffer.com/search/rss?q=example'],
+  ['atom', 'https://huffduffer.com/search/atom?q=example'],
+  ['json', 'https://huffduffer.com/search/json?q=example'],
+]
+
+const huffduffsCases: Array<[FeedFormat, string]> = [
+  ['rss', 'https://huffduffer.com/alice/rss'],
+  ['atom', 'https://huffduffer.com/alice/atom'],
+  ['json', 'https://huffduffer.com/alice/json'],
+]
+
+const relatedCases: Array<[FeedFormat, string]> = [
+  ['rss', 'https://huffduffer.com/alice/12345/related/rss'],
+  ['atom', 'https://huffduffer.com/alice/12345/related/atom'],
+  ['json', 'https://huffduffer.com/alice/12345/related/json'],
+]
+
+const collectiveCases: Array<[FeedFormat, string]> = [
+  ['rss', 'https://huffduffer.com/alice/collective/rss'],
+  ['atom', 'https://huffduffer.com/alice/collective/atom'],
+  ['json', 'https://huffduffer.com/alice/collective/json'],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
+  ['https://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
+  ['http://huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
+  ['http://www.huffduffer.com/popular/atom', 'https://huffduffer.com/popular/atom'],
+]
+
+const leftAloneUrls = [
+  'https://huffduffer.com/new/rss',
+  'https://huffduffer.com/popular/atom',
+  'https://huffduffer.com/search/rss?q=example+query',
+  'https://huffduffer.com/alice/rss',
+  'https://huffduffer.com/AliceSmith/rss',
+  'https://huffduffer.com/alice/12345/related/json',
+  'https://huffduffer.com/alice/collective/atom',
+  'https://huffduffer.com/alice/collective/rss/',
+  'http://www.huffduffer.com/alice',
+  'http://example.com/alice/rss',
+]
+
+describe('huffduffer', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(huffduffer.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://huffduffer.com/alice'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an episode page', () => {
+      const value = 'https://huffduffer.com/alice/12345'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a related page', () => {
+      const value = 'https://huffduffer.com/alice/12345/related'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a collective page', () => {
+      const value = 'https://huffduffer.com/alice/collective'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the home page', () => {
+      const value = 'https://huffduffer.com/'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user path in a format the table does not hold', () => {
+      const value = 'https://huffduffer.com/alice/xml'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below a tag of a user', () => {
+      const value = 'https://huffduffer.com/alice/tags/music/rss'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/alice/rss'
+
+      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it.each(newCases)('should build the %s feed of new huffduffs', (format, expected) => {
+      const value = {}
+
+      expect(huffduffer.feeds.getFeedUrl('new', value, format)).toBe(expected)
+    })
+
+    it.each(popularCases)('should build the %s feed of popular huffduffs', (format, expected) => {
+      const value = {}
+
+      expect(huffduffer.feeds.getFeedUrl('popular', value, format)).toBe(expected)
+    })
+
+    it.each(searchCases)('should build the %s feed of a search', (format, expected) => {
+      const value = { query: 'example' }
+
+      expect(huffduffer.feeds.getFeedUrl('search', value, format)).toBe(expected)
+    })
+
+    it('should encode a space, an ampersand and a plus in a search query', () => {
+      const value = { query: 'rock & roll+jazz' }
+      const expected = 'https://huffduffer.com/search/rss?q=rock%20%26%20roll%2Bjazz'
+
+      expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the search feed without a query', () => {
+      const value = {}
+
+      expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the search feed of an empty query', () => {
+      const value = { query: '' }
+
+      expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBeUndefined()
+    })
+
+    it.each(huffduffsCases)('should build the %s feed of a user', (format, expected) => {
+      const value = { username: 'alice' }
+
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, format)).toBe(expected)
+    })
+
+    it('should keep the letter case of a username', () => {
+      const value = { username: 'AliceSmith' }
+      const expected = 'https://huffduffer.com/AliceSmith/rss'
+
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the feed of a user from the values of a huffduff page', () => {
+      const value = {
+        username: 'alice',
+        id: '12345',
+      }
+      const expected = 'https://huffduffer.com/alice/rss'
+
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the user feed without a username', () => {
+      const value = {}
+
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBeUndefined()
+    })
+
+    it.each(relatedCases)('should build the %s related feed of a huffduff', (format, expected) => {
+      const value = {
+        username: 'alice',
+        id: '12345',
+      }
+
+      expect(huffduffer.feeds.getFeedUrl('related', value, format)).toBe(expected)
+    })
+
+    it('should return undefined for the related feed without an id', () => {
+      const value = { username: 'alice' }
+
+      expect(huffduffer.feeds.getFeedUrl('related', value, 'rss')).toBeUndefined()
+    })
+
+    it.each(collectiveCases)(
+      'should build the %s collective feed of a user',
+      (format, expected) => {
+        const value = { username: 'alice' }
+
+        expect(huffduffer.feeds.getFeedUrl('collective', value, format)).toBe(expected)
+      },
+    )
+
+    it('should return undefined for the collective feed without a username', () => {
+      const value = {}
+
+      expect(huffduffer.feeds.getFeedUrl('collective', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the JSON related feed of a huffduff with its hint', () => {
+      const value = {
+        username: 'alice',
+        id: '12345',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://huffduffer.com/alice/12345/related/json',
+        hint: { key: 'huffduffer:related', format: 'json' },
+      }
+
+      expect(huffduffer.feeds.getFeedEntry('related', value, 'json')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [huffduffer])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [huffduffer])).toBeUndefined()
+    })
+  })
+})

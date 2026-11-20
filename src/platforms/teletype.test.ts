@@ -1,0 +1,120 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { teletype } from './teletype.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://teletype.in/rss/bob', { key: 'teletype:posts', format: 'rss' }],
+  ['https://teletype.in/atom/bob', { key: 'teletype:posts', format: 'atom' }],
+  ['http://teletype.in/rss/bob', { key: 'teletype:posts', format: 'rss' }],
+  ['https://teletype.in/atom/bob/', { key: 'teletype:posts', format: 'atom' }],
+  [
+    'https://teletype.in/rss/%D0%B0%D0%BB%D0%B8%D1%81%D0%B0',
+    { key: 'teletype:posts', format: 'rss' },
+  ],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['http://teletype.in/rss/bob', 'https://teletype.in/rss/bob'],
+  ['http://teletype.in/atom/bob', 'https://teletype.in/atom/bob'],
+]
+
+const leftAloneUrls = [
+  'https://teletype.in/rss/bob',
+  'https://teletype.in/atom/bob',
+  'https://teletype.in/atom/bob/',
+  'https://teletype.in/@bob',
+  'https://example.com/rss/bob',
+]
+
+describe('teletype', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(teletype.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://teletype.in/@bob'
+
+      expect(teletype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path without a username', () => {
+      const value = 'https://teletype.in/rss/'
+
+      expect(teletype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a blog feed', () => {
+      const value = 'https://teletype.in/rss/bob/posts'
+
+      expect(teletype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username outside /rss and /atom', () => {
+      const value = 'https://teletype.in/feed/bob'
+
+      expect(teletype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss/bob'
+
+      expect(teletype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of a blog', () => {
+      const value = { username: 'bob' }
+      const expected = 'https://teletype.in/rss/bob'
+
+      expect(teletype.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a blog', () => {
+      const value = { username: 'bob' }
+      const expected = 'https://teletype.in/atom/bob'
+
+      expect(teletype.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should encode a non-ASCII username', () => {
+      const value = { username: 'алиса' }
+      const expected = 'https://teletype.in/rss/%D0%B0%D0%BB%D0%B8%D1%81%D0%B0'
+
+      expect(teletype.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a username', () => {
+      const value = {}
+
+      expect(teletype.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom posts feed with its format in the hint', () => {
+      const value = { username: 'bob' }
+      const expected: FeedEntry = {
+        uri: 'https://teletype.in/atom/bob',
+        hint: {
+          key: 'teletype:posts',
+          format: 'atom',
+        },
+      }
+
+      expect(teletype.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [teletype])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [teletype])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { pleroma } from './pleroma.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/users/alice/feed.atom',
+  'https://example.com/users/alice/feed.rss',
+]
+
+describe('pleroma', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(pleroma.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the atom feed of a profile under a root', () => {
+      const value = {
+        root: 'https://example.com',
+        username: 'alice',
+      }
+      const expected = 'https://example.com/users/alice/feed.atom'
+
+      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the rss feed of a profile under a root', () => {
+      const value = {
+        root: 'https://example.com',
+        username: 'alice',
+      }
+      const expected = 'https://example.com/users/alice/feed.rss'
+
+      expect(pleroma.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should encode a space in a username', () => {
+      const value = {
+        root: 'https://example.com',
+        username: 'alice example',
+      }
+      const expected = 'https://example.com/users/alice%20example/feed.atom'
+
+      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for a profile feed without a username', () => {
+      const value = { root: 'https://example.com' }
+
+      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for a profile feed without a root', () => {
+      const value = { username: 'alice' }
+
+      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the atom feed with its hint at the origin of a profile subpage', () => {
+      const value = 'https://example.com/users/alice/statuses'
+      const params = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/users/alice/feed.atom',
+        hint: { key: 'pleroma:posts', format: 'atom' },
+      }
+      const pageFeeds = pleroma.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts', params, 'atom')).toEqual(expected)
+    })
+
+    it('should build the rss feed with its hint at the origin of a profile subpage', () => {
+      const value = 'https://example.com/users/alice/statuses'
+      const params = { username: 'alice' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/users/alice/feed.rss',
+        hint: { key: 'pleroma:posts', format: 'rss' },
+      }
+      const pageFeeds = pleroma.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts', params, 'rss')).toEqual(expected)
+    })
+
+    it('should keep the http scheme of the page', () => {
+      const value = 'http://example.com/@alice'
+      const params = { username: 'alice' }
+      const expected = 'http://example.com/users/alice/feed.atom'
+      const pageFeeds = pleroma.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for a profile feed without a username', () => {
+      const value = 'https://example.com/main/all'
+      const pageFeeds = pleroma.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for a value that is no URL', () => {
+      const value = 'not a url'
+
+      expect(pleroma.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a profile feed over http', () => {
+      const value = 'http://example.com/users/alice/feed.atom'
+
+      expect(getMainFeedUrl(value, [pleroma])).toBeUndefined()
+    })
+  })
+})

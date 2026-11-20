@@ -1,0 +1,303 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { blogHu } from './blogHu.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.blog.hu/rss2', { key: 'blog-hu:posts', format: 'rss' }],
+  ['https://example.blog.hu/rss', { key: 'blog-hu:posts', format: 'rss' }],
+  ['https://example.blog.hu/xml/rss2', { key: 'blog-hu:posts', format: 'rss' }],
+  ['http://alice.blog.hu/rss2', { key: 'blog-hu:posts', format: 'rss' }],
+  ['https://example.blog.hu/atom', { key: 'blog-hu:posts', format: 'atom' }],
+  ['https://example.blog.hu/comments/rss2', { key: 'blog-hu:comments', format: 'rss' }],
+  ['https://example.blog.hu/comments/rss', { key: 'blog-hu:comments', format: 'rss' }],
+  ['https://example.blog.hu/comments/comments/rss', { key: 'blog-hu:comments', format: 'rss' }],
+  ['https://example.blog.hu/comments/comments/rss2', { key: 'blog-hu:comments', format: 'rss' }],
+  ['https://example.blog.hu/comments/comments/rss2/', { key: 'blog-hu:comments', format: 'rss' }],
+  ['https://example.blog.hu/comments/atom', { key: 'blog-hu:comments', format: 'atom' }],
+  [
+    'https://example.blog.hu/2013/06/30/example_post/rss2',
+    { key: 'blog-hu:post-comments', format: 'rss' },
+  ],
+  [
+    'https://example.blog.hu/2013/06/30/example_post/atom',
+    { key: 'blog-hu:post-comments', format: 'atom' },
+  ],
+  [
+    'http://example.blog.hu/2013/06/30/example_post/atom',
+    { key: 'blog-hu:post-comments', format: 'atom' },
+  ],
+  ['https://example.blog.hu/rss/tags/example', { key: 'blog-hu:tag', format: 'rss' }],
+  ['https://example.blog.hu/rss/tags/example/', { key: 'blog-hu:tag', format: 'rss' }],
+  ['https://example.blog.hu/rss/tags/example%20tag', { key: 'blog-hu:tag', format: 'rss' }],
+  ['https://example.blog.hu/atom/tags/example', { key: 'blog-hu:tag', format: 'atom' }],
+  ['https://blog.hu/user/12345/rss', { key: 'blog-hu:user' }],
+  ['https://www.blog.hu/user/12345/rss', { key: 'blog-hu:user' }],
+  ['https://blog.hu/user/12345/rss?token=0123456789abcdef', { key: 'blog-hu:user' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://example.blog.hu/rss', 'https://example.blog.hu/rss2'],
+  ['https://example.blog.hu/xml/rss2', 'https://example.blog.hu/rss2'],
+  ['http://example.blog.hu/rss', 'http://example.blog.hu/rss2'],
+  ['https://example.blog.hu/comments/rss', 'https://example.blog.hu/comments/rss2'],
+  ['https://example.blog.hu/comments/comments/rss', 'https://example.blog.hu/comments/rss2'],
+  ['https://example.blog.hu/comments/comments/rss2', 'https://example.blog.hu/comments/rss2'],
+  ['https://www.blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
+  ['http://blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
+]
+
+describe('blogHu', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(blogHu.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the front page of a blog', () => {
+      const value = 'https://example.blog.hu/'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://example.blog.hu/2013/06/30/example_post'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://example.blog.hu/tags/example'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user profile', () => {
+      const value = 'https://blog.hu/user/12345'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed path on a blog', () => {
+      const value = 'https://example.blog.hu/user/12345/rss'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://blog.hu/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.blog.hu/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://a.example.blog.hu/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another host', () => {
+      const value = 'https://example.com/rss2'
+
+      expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of a blog', () => {
+      const value = 'https://example.blog.hu/2013/06/30/example_post'
+      const expected = 'https://example.blog.hu/rss2'
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a blog', () => {
+      const value = 'https://example.blog.hu/2013/06/30/example_post'
+      const expected = 'https://example.blog.hu/atom'
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://example.blog.hu/'
+      const expected = 'http://example.blog.hu/rss2'
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the RSS comments feed of a blog', () => {
+      const value = 'https://example.blog.hu/'
+      const expected = 'https://example.blog.hu/comments/rss2'
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments', {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom comments feed of a blog', () => {
+      const value = 'https://example.blog.hu/'
+      const expected = 'https://example.blog.hu/comments/atom'
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments', {}, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS comments feed of a post', () => {
+      const value = {
+        year: '2013',
+        month: '06',
+        day: '30',
+        slug: 'example_post',
+      }
+      const expected = 'https://example.blog.hu/2013/06/30/example_post/rss2'
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('post-comments', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom comments feed of a post', () => {
+      const value = {
+        year: '2013',
+        month: '06',
+        day: '30',
+        slug: 'example_post',
+      }
+      const expected = 'https://example.blog.hu/2013/06/30/example_post/atom'
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('post-comments', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tag', () => {
+      const value = { tag: 'example' }
+      const expected = 'https://example.blog.hu/rss/tags/example'
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('tag', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a tag', () => {
+      const value = { tag: 'example' }
+      const expected = 'https://example.blog.hu/atom/tags/example'
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('tag', value, 'atom')).toBe(expected)
+    })
+
+    it('should encode a space in a tag', () => {
+      const value = { tag: 'example tag' }
+      const expected = 'https://example.blog.hu/rss/tags/example%20tag'
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('tag', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the feed of a user', () => {
+      const value = { userId: '12345' }
+      const expected = 'https://blog.hu/user/12345/rss'
+
+      expect(blogHu.feeds.getFeedUrl('user', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without the page of a blog', () => {
+      const value = {}
+
+      expect(blogHu.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = {}
+      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+
+      expect(pageFeeds?.getFeedUrl('tag', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the user feed without a user id', () => {
+      const value = {}
+
+      expect(blogHu.feeds.getFeedUrl('user', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the RSS posts feed at /rss2, /rss and /xml/rss2', () => {
+      const value = 'https://example.blog.hu/'
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.blog.hu/rss2',
+          'https://example.blog.hu/rss',
+          'https://example.blog.hu/xml/rss2',
+        ],
+        hint: { key: 'blog-hu:posts', format: 'rss' },
+      }
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
+    })
+
+    it('should return the RSS comments feed at its four paths', () => {
+      const value = 'https://example.blog.hu/'
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.blog.hu/comments/rss2',
+          'https://example.blog.hu/comments/rss',
+          'https://example.blog.hu/comments/comments/rss',
+          'https://example.blog.hu/comments/comments/rss2',
+        ],
+        hint: { key: 'blog-hu:comments', format: 'rss' },
+      }
+      const pageFeeds = blogHu.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('comments', {}, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [blogHu])).toBe(expected)
+    })
+
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'https://example.blog.hu/rss2'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed on its main URL over http', () => {
+      const value = 'http://example.blog.hu/rss2'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+
+    it('should return undefined for an Atom posts feed', () => {
+      const value = 'https://example.blog.hu/atom'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+
+    it('should return undefined for a post comments feed', () => {
+      const value = 'https://example.blog.hu/2013/06/30/example_post/rss2'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+
+    it('should return undefined for a user feed with a token', () => {
+      const value = 'https://blog.hu/user/12345/rss?token=0123456789abcdef'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://blog.hu/rss'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+  })
+})

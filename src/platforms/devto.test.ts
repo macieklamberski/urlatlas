@@ -1,0 +1,189 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { devto } from './devto.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://dev.to/feed', { key: 'devto:community' }],
+  ['https://dev.to/feed/', { key: 'devto:community' }],
+  ['http://dev.to/feed', { key: 'devto:community' }],
+  ['https://www.dev.to/feed', { key: 'devto:community' }],
+  ['https://dev.to/rss', { key: 'devto:community' }],
+  ['https://dev.to/feed/latest', { key: 'devto:latest' }],
+  ['https://dev.to/feed/latest/', { key: 'devto:latest' }],
+  ['https://dev.to/feed/tag/log4j2', { key: 'devto:tag' }],
+  ['https://dev.to/feed/tag/log4j2/', { key: 'devto:tag' }],
+  ['https://dev.to/Feed/Tag/hash', { key: 'devto:tag' }],
+  ['https://dev.to/feed/carol', { key: 'devto:posts' }],
+  ['https://dev.to/feed/dave/', { key: 'devto:posts' }],
+  ['https://www.dev.to/feed/carol', { key: 'devto:posts' }],
+  ['http://dev.to/feed/carol', { key: 'devto:posts' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://dev.to/rss', 'https://dev.to/feed'],
+  ['http://dev.to/feed', 'https://dev.to/feed'],
+  ['https://www.dev.to/feed', 'https://dev.to/feed'],
+  ['https://www.dev.to/feed/carol', 'https://dev.to/feed/carol'],
+  ['http://dev.to/feed/carol', 'https://dev.to/feed/carol'],
+]
+
+describe('devto', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(devto.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://dev.to/carol'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an article page', () => {
+      const value = 'https://dev.to/carol/some-article-1n45'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://dev.to/t/log4j2'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the homepage', () => {
+      const value = 'https://dev.to/'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a user feed', () => {
+      const value = 'https://dev.to/feed/carol/extra'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user path under /rss', () => {
+      const value = 'https://dev.to/rss/carol'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/feed/carol'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the community feed', () => {
+      const expected = 'https://dev.to/feed'
+
+      expect(devto.feeds.getFeedUrl('community')).toBe(expected)
+    })
+
+    it('should build the latest feed', () => {
+      const expected = 'https://dev.to/feed/latest'
+
+      expect(devto.feeds.getFeedUrl('latest')).toBe(expected)
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = { tag: 'log4j2' }
+      const expected = 'https://dev.to/feed/tag/log4j2'
+
+      expect(devto.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should encode a hash in a tag', () => {
+      const value = { tag: 'c#' }
+      const expected = 'https://dev.to/feed/tag/c%23'
+
+      expect(devto.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = {}
+
+      expect(devto.feeds.getFeedUrl('tag', value)).toBeUndefined()
+    })
+
+    it('should build the posts feed of an owner', () => {
+      const value = { owner: 'carol' }
+      const expected = 'https://dev.to/feed/carol'
+
+      expect(devto.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without an owner', () => {
+      const value = {}
+
+      expect(devto.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a tag with its hint', () => {
+      const value = { tag: 'log4j2' }
+      const expected: FeedEntry = {
+        uri: 'https://dev.to/feed/tag/log4j2',
+        hint: { key: 'devto:tag' },
+      }
+
+      expect(devto.feeds.getFeedEntry('tag', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the community feed at /feed and at /rss', () => {
+      const expected: FeedEntry = {
+        uri: ['https://dev.to/feed', 'https://dev.to/rss'],
+        hint: { key: 'devto:community' },
+      }
+
+      expect(devto.feeds.getFeedSpellings('community')).toEqual(expected)
+    })
+
+    it('should return the posts feed of an owner in its one spelling', () => {
+      const value = { owner: 'carol' }
+      const expected: FeedEntry = {
+        uri: 'https://dev.to/feed/carol',
+        hint: { key: 'devto:posts' },
+      }
+
+      expect(devto.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [devto])).toBe(expected)
+    })
+
+    it('should return undefined for the community feed already on its main URL', () => {
+      const value = 'https://dev.to/feed'
+
+      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed already on its main URL', () => {
+      const value = 'https://dev.to/feed/carol'
+
+      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed with a capitalized route', () => {
+      const value = 'https://dev.to/Feed/Tag/hash'
+
+      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://dev.to/carol'
+
+      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+    })
+  })
+})

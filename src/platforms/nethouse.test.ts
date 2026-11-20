@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { nethouse } from './nethouse.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.nethouse.ru/posts/rss', { key: 'nethouse:news' }],
+  ['https://alice.nethouse.me/posts/rss', { key: 'nethouse:news' }],
+  ['http://alice.nethouse.ru/posts/rss/', { key: 'nethouse:news' }],
+  ['https://alice.nethouse.ru/articles/rss', { key: 'nethouse:articles' }],
+  ['https://alice.nethouse.me/articles/rss', { key: 'nethouse:articles' }],
+  ['http://alice.nethouse.ru/articles/rss', { key: 'nethouse:articles' }],
+  ['http://alice.nethouse.me/articles/rss/', { key: 'nethouse:articles' }],
+]
+
+const unchangedValues: Array<string> = [
+  'https://alice.nethouse.ru/posts/rss',
+  'http://alice.nethouse.ru/posts/rss',
+  'https://alice.nethouse.me/articles/rss',
+  'http://alice.nethouse.me/articles/rss/',
+  'http://example.com/posts/rss',
+]
+
+describe('nethouse', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(nethouse.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a page of a site', () => {
+      const value = 'https://alice.nethouse.ru/articles/223023'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a section path without the rss segment', () => {
+      const value = 'https://alice.nethouse.ru/posts'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a section path under another format', () => {
+      const value = 'https://alice.nethouse.ru/posts/atom'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the platform site', () => {
+      const value = 'https://www.nethouse.ru/posts/rss'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://nethouse.ru/posts/rss'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://shop.alice.nethouse.ru/posts/rss'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the news feed of a custom domain', () => {
+      const value = 'https://example.com/posts/rss'
+
+      expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the news feed of a site', () => {
+      const value = 'https://alice.nethouse.ru/articles/223023'
+      const expected = 'https://alice.nethouse.ru/posts/rss'
+      const pageFeeds = nethouse.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the articles feed of a site', () => {
+      const value = 'https://alice.nethouse.ru/articles/223023'
+      const expected = 'https://alice.nethouse.ru/articles/rss'
+      const pageFeeds = nethouse.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('articles')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http site on nethouse.me', () => {
+      const value = 'http://alice.nethouse.me/'
+      const expected = 'http://alice.nethouse.me/posts/rss'
+      const pageFeeds = nethouse.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the articles feed of a site on its own domain', () => {
+      const value = 'http://example.com/articles'
+      const expected = 'http://example.com/articles/rss'
+      const pageFeeds = nethouse.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('articles')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a site', () => {
+      const value = 'news'
+
+      expect(nethouse.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the news feed of a site with its hint', () => {
+      const value = 'https://alice.nethouse.ru/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.nethouse.ru/posts/rss',
+        hint: { key: 'nethouse:news' },
+      }
+      const pageFeeds = nethouse.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('news')).toEqual(expected)
+    })
+
+    it('should return the articles feed of a site with its hint', () => {
+      const value = 'https://alice.nethouse.ru/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.nethouse.ru/articles/rss',
+        hint: { key: 'nethouse:articles' },
+      }
+      const pageFeeds = nethouse.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('articles')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(unchangedValues)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [nethouse])).toBeUndefined()
+    })
+  })
+})

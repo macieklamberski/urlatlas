@@ -1,0 +1,33 @@
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+
+const hosts = { tenants: ['libsyn.com'] }
+
+const feeds = defineFeedUrls(
+  'libsyn',
+  [
+    {
+      key: 'podcast',
+      main: 'https://feeds.libsyn.com/{showId}/rss',
+      aliases: ['https://feeds.libsyn.com/{showId}', '{scheme}://{host}/rss'],
+    },
+    // Where feeds.libsyn.com/{showId}/rss redirects. The destination id is not in the show id.
+    {
+      key: 'podcast',
+      main: 'https://rss.libsyn.com/shows/{showId}/destinations/{destinationId}.xml',
+    },
+    // The sites host's feed, which on show 45546 redirects to an empty category feed, and the feed
+    // cut to its last episodes, as `last100`.
+    { key: 'podcast', main: 'https://sites.libsyn.com/{showId}/rss' },
+    { key: 'podcast', main: 'https://feeds.libsyn.com/{showId}/last{count}' },
+    { key: 'podcast', main: '{scheme}://{host}/rss/last{count}' },
+    { key: 'category', main: '{scheme}://{host}/rss/category/{category}' },
+    { key: 'category', main: 'https://sites.libsyn.com/{showId}/rss/category/{category}' },
+  ],
+  { hosts: { tenants: hosts.tenants } },
+)
+
+export const libsyn = {
+  hosts,
+  feeds,
+} satisfies Platform

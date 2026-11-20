@@ -1,0 +1,115 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { heyWorld } from './heyWorld.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
+  ['http://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
+  ['https://world.hey.com/alice/feed.atom/', { key: 'hey-world:blog' }],
+]
+
+describe('heyWorld', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(heyWorld.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://world.hey.com/alice'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://world.hey.com/alice/hello-world-1a2b3c4d'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path with no username', () => {
+      const value = 'https://world.hey.com/feed.atom'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below a post', () => {
+      const value = 'https://world.hey.com/alice/posts/feed.atom'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under another extension', () => {
+      const value = 'https://world.hey.com/alice/feed.rss'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on hey.com', () => {
+      const value = 'https://hey.com/alice/feed.atom'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another subdomain of hey.com', () => {
+      const value = 'https://app.hey.com/alice/feed.atom'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/alice/feed.atom'
+
+      expect(heyWorld.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the blog feed of a user', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://world.hey.com/alice/feed.atom'
+
+      expect(heyWorld.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII username', () => {
+      const value = { username: 'ålice' }
+      const expected = 'https://world.hey.com/%C3%A5lice/feed.atom'
+
+      expect(heyWorld.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a username', () => {
+      const value = {}
+
+      expect(heyWorld.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write an http blog feed over https', () => {
+      const value = 'http://world.hey.com/alice/feed.atom'
+      const expected = 'https://world.hey.com/alice/feed.atom'
+
+      expect(getMainFeedUrl(value, [heyWorld])).toBe(expected)
+    })
+
+    it('should return undefined for a blog feed already on its main URL', () => {
+      const value = 'https://world.hey.com/alice/feed.atom'
+
+      expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed with a trailing slash', () => {
+      const value = 'http://world.hey.com/alice/feed.atom/'
+
+      expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'http://world.hey.com/alice'
+
+      expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
+    })
+  })
+})

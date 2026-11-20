@@ -1,0 +1,172 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { webtoons } from './webtoons.js'
+
+const claimedValues: Array<string> = [
+  'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265',
+  'https://www.webtoons.com/en/drama/example-series/rss?title_no=1049',
+  'https://www.webtoons.com/ja/challenge/example-series/rss?title_no=97265',
+  'https://www.webtoons.com/id/fantasy/example-series/rss?title_no=722',
+  'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88/rss?title_no=681146',
+  'https://webtoons.com/en/challenge/example-series/rss?title_no=741756',
+  'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=194154',
+  'https://us.webtoons.com/en/romance/example-series/rss?title_no=2921',
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=194154',
+    'https://www.webtoons.com/en/challenge/example-series/rss?title_no=194154',
+  ],
+  [
+    'https://us.webtoons.com/en/romance/example-series/rss?title_no=2921',
+    'https://www.webtoons.com/en/romance/example-series/rss?title_no=2921',
+  ],
+  [
+    'https://webtoons.com/en/challenge/example-series/rss?title_no=741756',
+    'https://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
+  ],
+  [
+    'http://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
+    'https://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
+  ],
+]
+
+describe('webtoons', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedValues)('should return the series hint of %s', (value) => {
+      const expected: FeedHint = { key: 'webtoons:series' }
+
+      expect(webtoons.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a feed under a segment that is no language', () => {
+      const value = 'https://www.webtoons.com/xx/challenge/example-series/rss?title_no=97265'
+
+      expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a series page', () => {
+      const value = 'https://www.webtoons.com/en/challenge/example-series/list?title_no=97265'
+
+      expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path without a title number', () => {
+      const value = 'https://www.webtoons.com/en/challenge/example-series/rss'
+
+      expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/en/challenge/example-series/rss?title_no=97265'
+
+      expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a series', () => {
+      const value = {
+        language: 'en',
+        genre: 'challenge',
+        name: 'example-series',
+        titleNo: '97265',
+      }
+      const expected = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265'
+
+      expect(webtoons.feeds.getFeedUrl('series', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII series name with a space', () => {
+      const value = {
+        language: 'zh-hant',
+        genre: 'challenge',
+        name: '藍月 下',
+        titleNo: '681146',
+      }
+      const expected =
+        'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88%20%E4%B8%8B/rss?title_no=681146'
+
+      expect(webtoons.feeds.getFeedUrl('series', value)).toBe(expected)
+    })
+
+    it('should return undefined for a segment that is no language', () => {
+      const value = {
+        language: 'xx',
+        genre: 'challenge',
+        name: 'example-series',
+        titleNo: '97265',
+      }
+
+      expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
+    })
+
+    it('should return undefined for a series without a title number', () => {
+      const value = {
+        language: 'en',
+        genre: 'challenge',
+        name: 'example-series',
+      }
+
+      expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a series with its hint', () => {
+      const value = {
+        language: 'en',
+        genre: 'drama',
+        name: 'example-series',
+        titleNo: '1049',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://www.webtoons.com/en/drama/example-series/rss?title_no=1049',
+        hint: { key: 'webtoons:series' },
+      }
+
+      expect(webtoons.feeds.getFeedEntry('series', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the feed of a series on every host that serves it', () => {
+      const value = {
+        language: 'en',
+        genre: 'challenge',
+        name: 'example-series',
+        titleNo: '97265',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265',
+          'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=97265',
+          'https://us.webtoons.com/en/challenge/example-series/rss?title_no=97265',
+        ],
+        hint: { key: 'webtoons:series' },
+      }
+
+      expect(webtoons.feeds.getFeedSpellings('series', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should return the main URL of %s', (value, expected) => {
+      expect(getMainFeedUrl(value, [webtoons])).toBe(expected)
+    })
+
+    it('should return undefined for the main feed of a series', () => {
+      const value = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265'
+
+      expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a segment that is no language', () => {
+      const value = 'https://sg.webtoons.com/xx/challenge/example-series/rss?title_no=97265'
+
+      expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
+    })
+  })
+})

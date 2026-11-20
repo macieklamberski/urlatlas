@@ -1,0 +1,433 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { hatenaBookmark } from './hatenaBookmark.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://b.hatena.ne.jp/hotentry.rss', { key: 'hatena-bookmark:hot' }],
+  ['https://b.hatena.ne.jp/hotentry/all.rss', { key: 'hatena-bookmark:hot' }],
+  ['https://b.hatena.ne.jp/hotentry/life.rss', { key: 'hatena-bookmark:hot-category' }],
+  ['http://b.hatena.ne.jp/hotentry/life.rss', { key: 'hatena-bookmark:hot-category' }],
+  ['https://b.hatena.ne.jp/entrylist.rss', { key: 'hatena-bookmark:new' }],
+  ['https://b.hatena.ne.jp/entrylist/all.rss', { key: 'hatena-bookmark:new' }],
+  ['https://b.hatena.ne.jp/entrylist/entertainment.rss', { key: 'hatena-bookmark:new-category' }],
+  ['http://b.hatena.ne.jp/entrylist/entertainment.rss', { key: 'hatena-bookmark:new-category' }],
+  ['https://b.hatena.ne.jp/q/%E8%A1%8C%E6%94%BF?mode=rss', { key: 'hatena-bookmark:search' }],
+  ['https://b.hatena.ne.jp/q/セキュリティ?mode=rss', { key: 'hatena-bookmark:search' }],
+  ['https://b.hatena.ne.jp/q/c++%20web?mode=rss&target=title', { key: 'hatena-bookmark:search' }],
+  [
+    'https://b.hatena.ne.jp/q/rpg?date_range=5y&mode=rss&safe=on&sort=recent&target=tag&users=5',
+    { key: 'hatena-bookmark:search' },
+  ],
+  [
+    'https://b.hatena.ne.jp/q/Android?%3Bdate_range=5y&%3Bsafe=on&%3Bsort=popular&%3Btarget=tag&%3Busers=3&mode=rss',
+    { key: 'hatena-bookmark:search' },
+  ],
+  [
+    'https://b.hatena.ne.jp/q/nodejs/?mode=rss&sort=hot&threshold=3',
+    { key: 'hatena-bookmark:search' },
+  ],
+  ['https://b.hatena.ne.jp/q/rss?mode=rss', { key: 'hatena-bookmark:search' }],
+  ['https://b.hatena.ne.jp/site/example.com?mode=rss', { key: 'hatena-bookmark:site' }],
+  ['https://b.hatena.ne.jp/site/example.com/erin?mode=rss', { key: 'hatena-bookmark:site' }],
+  [
+    'https://b.hatena.ne.jp/site/example.com/?mode=rss&sort=eid&threshold=1',
+    { key: 'hatena-bookmark:site' },
+  ],
+  ['https://b.hatena.ne.jp/site/example.com?mode=rss&sort=eid', { key: 'hatena-bookmark:site' }],
+  ['https://b.hatena.ne.jp/carol/bookmark.rss', { key: 'hatena-bookmark:bookmarks' }],
+  ['https://b.hatena.ne.jp/site/bookmark.rss', { key: 'hatena-bookmark:bookmarks' }],
+  ['https://b.hatena.ne.jp/alice/bookmark.rss?tag=atom', { key: 'hatena-bookmark:user-tag' }],
+  [
+    'https://b.hatena.ne.jp/alice/bookmark.rss?tag=%E4%BD%90%E8%97%A4%E4%BA%9C%E7%B4%80',
+    { key: 'hatena-bookmark:user-tag' },
+  ],
+  ['http://b.hatena.ne.jp/alice/bookmark.rss?tag=example', { key: 'hatena-bookmark:user-tag' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
+  ['http://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
+  ['https://b.hatena.ne.jp/entrylist/all.rss', 'https://b.hatena.ne.jp/entrylist.rss'],
+  ['http://b.hatena.ne.jp/hotentry.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
+  ['http://b.hatena.ne.jp/hotentry/life.rss', 'https://b.hatena.ne.jp/hotentry/life.rss'],
+  [
+    'http://b.hatena.ne.jp/entrylist/entertainment.rss',
+    'https://b.hatena.ne.jp/entrylist/entertainment.rss',
+  ],
+  ['http://b.hatena.ne.jp/q/rpg?mode=rss', 'https://b.hatena.ne.jp/q/rpg?mode=rss'],
+  [
+    'http://b.hatena.ne.jp/site/example.com?mode=rss',
+    'https://b.hatena.ne.jp/site/example.com?mode=rss',
+  ],
+  [
+    'http://b.hatena.ne.jp/alice/bookmark.rss?tag=example',
+    'https://b.hatena.ne.jp/alice/bookmark.rss?tag=example',
+  ],
+]
+
+describe('hatenaBookmark', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the home page', () => {
+      const value = 'https://b.hatena.ne.jp/'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the hot entries page', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a hot entries category page', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry/it'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the new entries page', () => {
+      const value = 'https://b.hatena.ne.jp/entrylist'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a hot entries category', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry/it/2024.rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search page', () => {
+      const value = 'https://b.hatena.ne.jp/q/rss?target=title'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search page without a query string', () => {
+      const value = 'https://b.hatena.ne.jp/q/rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a search in a mode other than rss', () => {
+      const value = 'https://b.hatena.ne.jp/q/rpg?mode=atom'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a site page', () => {
+      const value = 'https://b.hatena.ne.jp/site/example.com/erin?sort=eid'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a site page without a query string', () => {
+      const value = 'https://b.hatena.ne.jp/site/example.com'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a site in a mode other than rss', () => {
+      const value = 'https://b.hatena.ne.jp/site/example.com?mode=atom'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'https://b.hatena.ne.jp/alice/bookmark'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user root page', () => {
+      const value = 'https://b.hatena.ne.jp/alice/'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the hatena.ne.jp apex', () => {
+      const value = 'https://hatena.ne.jp/hotentry.rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a site feed on another host', () => {
+      const value = 'https://example.com/site/example.com?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a hot entries feed on another host', () => {
+      const value = 'https://example.com/hotentry.rss'
+
+      expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the hot entries feed', () => {
+      const expected = 'https://b.hatena.ne.jp/hotentry.rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('hot')).toBe(expected)
+    })
+
+    it('should build the hot entries feed of a category', () => {
+      const value = { category: 'it' }
+      const expected = 'https://b.hatena.ne.jp/hotentry/it.rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', value)).toBe(expected)
+    })
+
+    it('should return undefined for the hot category feed without a category', () => {
+      const value = {}
+
+      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', value)).toBeUndefined()
+    })
+
+    it('should build the new entries feed', () => {
+      const expected = 'https://b.hatena.ne.jp/entrylist.rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('new')).toBe(expected)
+    })
+
+    it('should build the new entries feed of a category', () => {
+      const value = { category: 'game' }
+      const expected = 'https://b.hatena.ne.jp/entrylist/game.rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('new-category', value)).toBe(expected)
+    })
+
+    it('should return undefined for the new category feed without a category', () => {
+      const value = {}
+
+      expect(hatenaBookmark.feeds.getFeedUrl('new-category', value)).toBeUndefined()
+    })
+
+    it('should build the search feed of a query with no filters', () => {
+      const value = {
+        query: 'rpg',
+        filters: '',
+      }
+      const expected = 'https://b.hatena.ne.jp/q/rpg?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should build the search feed with the filters of the page', () => {
+      const value = {
+        query: 'rpg',
+        filters: 'target=tag&sort=recent&users=5',
+      }
+      const expected = 'https://b.hatena.ne.jp/q/rpg?mode=rss&sort=recent&target=tag&users=5'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should encode a space and keep a plus sign in a search query', () => {
+      const value = {
+        query: 'c++ web',
+        filters: 'target=title',
+      }
+      const expected = 'https://b.hatena.ne.jp/q/c++%20web?mode=rss&target=title'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should write a colon in a search query as is', () => {
+      const value = {
+        query: 'Re:Zero',
+        filters: '',
+      }
+      const expected = 'https://b.hatena.ne.jp/q/Re:Zero?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should write an at sign in a search query as is', () => {
+      const value = {
+        query: '@nifty',
+        filters: '',
+      }
+      const expected = 'https://b.hatena.ne.jp/q/@nifty?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII search query', () => {
+      const value = {
+        query: 'セキュリティ',
+        filters: '',
+      }
+      const expected =
+        'https://b.hatena.ne.jp/q/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should return undefined for the search feed without a query', () => {
+      const value = { filters: '' }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBeUndefined()
+    })
+
+    it('should build the bookmarks feed of a user', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://b.hatena.ne.jp/alice/bookmark.rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', value)).toBe(expected)
+    })
+
+    it('should return undefined for the bookmarks feed without a username', () => {
+      const value = {}
+
+      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a tag of a user', () => {
+      const value = {
+        username: 'alice',
+        tag: 'javascript',
+      }
+      const expected = 'https://b.hatena.ne.jp/alice/bookmark.rss?tag=javascript'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII tag', () => {
+      const value = {
+        username: 'alice',
+        tag: '佐藤',
+      }
+      const expected = 'https://b.hatena.ne.jp/alice/bookmark.rss?tag=%E4%BD%90%E8%97%A4'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = { username: 'alice' }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a site', () => {
+      const value = { site: 'example.com' }
+      const expected = 'https://b.hatena.ne.jp/site/example.com?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should build the feed of a site with a sort', () => {
+      const value = {
+        site: 'example.com',
+        sort: 'eid',
+      }
+      const expected = 'https://b.hatena.ne.jp/site/example.com?mode=rss&sort=eid'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should build the feed of a site with a path', () => {
+      const value = { site: 'example.com/news' }
+      const expected = 'https://b.hatena.ne.jp/site/example.com/news?mode=rss'
+
+      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should return undefined for the site feed without a site', () => {
+      const value = { sort: 'eid' }
+
+      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the search feed with its hint', () => {
+      const value = {
+        query: 'rpg',
+        filters: 'target=title',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://b.hatena.ne.jp/q/rpg?mode=rss&target=title',
+        hint: { key: 'hatena-bookmark:search' },
+      }
+
+      expect(hatenaBookmark.feeds.getFeedEntry('search', value)).toEqual(expected)
+    })
+
+    it('should return the hot entries feed under its main URL only', () => {
+      const expected: FeedEntry = {
+        uri: 'https://b.hatena.ne.jp/hotentry.rss',
+        hint: { key: 'hatena-bookmark:hot' },
+      }
+
+      expect(hatenaBookmark.feeds.getFeedEntry('hot')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the hot entries feed under its bare path and under the all category', () => {
+      const expected: FeedEntry = {
+        uri: ['https://b.hatena.ne.jp/hotentry.rss', 'https://b.hatena.ne.jp/hotentry/all.rss'],
+        hint: { key: 'hatena-bookmark:hot' },
+      }
+
+      expect(hatenaBookmark.feeds.getFeedSpellings('hot')).toEqual(expected)
+    })
+
+    it('should return the new entries feed under its bare path and under the all category', () => {
+      const expected: FeedEntry = {
+        uri: ['https://b.hatena.ne.jp/entrylist.rss', 'https://b.hatena.ne.jp/entrylist/all.rss'],
+        hint: { key: 'hatena-bookmark:new' },
+      }
+
+      expect(hatenaBookmark.feeds.getFeedSpellings('new')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBe(expected)
+    })
+
+    it('should return undefined for the hot entries feed already on its main URL', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry.rss'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a category feed, which is no alias of the whole list', () => {
+      const value = 'https://b.hatena.ne.jp/hotentry/life.rss'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a search feed already on its main URL', () => {
+      const value = 'https://b.hatena.ne.jp/q/c++%20web?mode=rss&target=title'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a site feed with a sort already on its main URL', () => {
+      const value = 'https://b.hatena.ne.jp/site/example.com?mode=rss&sort=eid'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a search page', () => {
+      const value = 'https://b.hatena.ne.jp/q/rss?target=title'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+
+    it('should return undefined for a hot entries feed on another host', () => {
+      const value = 'http://example.com/hotentry/all.rss'
+
+      expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
+    })
+  })
+})

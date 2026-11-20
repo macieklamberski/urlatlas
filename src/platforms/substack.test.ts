@@ -1,0 +1,373 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { substack } from './substack.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.substack.com/feed', { key: 'substack:newsletter' }],
+  ['https://example.substack.com/feed.xml', { key: 'substack:newsletter' }],
+  ['https://example.substack.com/feed.rss', { key: 'substack:newsletter' }],
+  ['http://example.substack.com/feed', { key: 'substack:newsletter' }],
+  ['https://EXAMPLE.substack.com/feed', { key: 'substack:newsletter' }],
+  ['https://alice.substack.com/feed?sectionId=12345', { key: 'substack:newsletter-section' }],
+  ['https://api.substack.com/feed/podcast/12345.rss', { key: 'substack:podcast' }],
+  ['http://api.substack.com/feed/podcast/12345.rss', { key: 'substack:podcast' }],
+  ['https://alice.substack.com/feed/podcast/12345.rss', { key: 'substack:podcast' }],
+  ['https://api.substack.com/feed/podcast/12345/s/678.rss', { key: 'substack:podcast-section' }],
+  ['https://alice.substack.com/feed/podcast/12345/s/678.rss', { key: 'substack:podcast-section' }],
+  [
+    'https://api.substack.com/feed/podcast/12345/private/abc-123.rss',
+    { key: 'substack:private-podcast' },
+  ],
+  [
+    'https://alice.substack.com/feed/podcast/12345/private/abc-123.rss',
+    { key: 'substack:private-podcast' },
+  ],
+  [
+    'https://api.substack.com/feed/podcast/spotify/abc-123/12345.rss',
+    { key: 'substack:spotify-podcast' },
+  ],
+  [
+    'https://alice.substack.com/feed/podcast/spotify/abc-123/12345.rss',
+    { key: 'substack:spotify-podcast' },
+  ],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://example.substack.com/feed.xml', 'https://example.substack.com/feed'],
+  ['https://example.substack.com/feed.rss', 'https://example.substack.com/feed'],
+  ['http://example.substack.com/feed.xml', 'http://example.substack.com/feed'],
+  [
+    'https://alice.substack.com/feed/podcast/12345.rss',
+    'https://api.substack.com/feed/podcast/12345.rss',
+  ],
+  [
+    'http://alice.substack.com/feed/podcast/12345.rss',
+    'https://api.substack.com/feed/podcast/12345.rss',
+  ],
+  [
+    'http://api.substack.com/feed/podcast/12345.rss',
+    'https://api.substack.com/feed/podcast/12345.rss',
+  ],
+  [
+    'https://alice.substack.com/feed/podcast/12345/s/678.rss',
+    'https://api.substack.com/feed/podcast/12345/s/678.rss',
+  ],
+]
+
+describe('substack', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(substack.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a newsletter post', () => {
+      const value = 'https://example.substack.com/p/some-article'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a newsletter home page', () => {
+      const value = 'https://example.substack.com/'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path with another extension', () => {
+      const value = 'https://example.substack.com/feed.atom'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast path without a publication', () => {
+      const value = 'https://example.substack.com/feed/podcast'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast path without the .rss extension', () => {
+      const value = 'https://api.substack.com/feed/podcast/12345'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://substack.com/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www.substack.com', () => {
+      const value = 'https://www.substack.com/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.substack.com/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://www.example.com/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed on a custom domain', () => {
+      const value = 'https://example.com/feed/podcast/12345.rss'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the newsletter feed of a publication', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+      }
+      const expected = 'https://example.substack.com/feed'
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should build the newsletter feed of a custom domain', () => {
+      const value = {
+        scheme: 'https',
+        host: 'www.example.com',
+      }
+      const expected = 'https://www.example.com/feed'
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should return undefined for the newsletter feed without a host', () => {
+      const value = { scheme: 'https' }
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a newsletter section', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+        section: '12345',
+      }
+      const expected = 'https://example.substack.com/feed?sectionId=12345'
+
+      expect(substack.feeds.getFeedUrl('newsletter-section', value)).toBe(expected)
+    })
+
+    it('should return undefined for the section feed without a section', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+      }
+
+      expect(substack.feeds.getFeedUrl('newsletter-section', value)).toBeUndefined()
+    })
+
+    it('should build the podcast feed of a publication on the API host', () => {
+      const value = { publication: '12345' }
+      const expected = 'https://api.substack.com/feed/podcast/12345.rss'
+
+      expect(substack.feeds.getFeedUrl('podcast', value)).toBe(expected)
+    })
+
+    it('should return undefined for the podcast feed without a publication', () => {
+      const value = {}
+
+      expect(substack.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a podcast section on the API host', () => {
+      const value = {
+        publication: '12345',
+        section: '678',
+      }
+      const expected = 'https://api.substack.com/feed/podcast/12345/s/678.rss'
+
+      expect(substack.feeds.getFeedUrl('podcast-section', value)).toBe(expected)
+    })
+
+    it('should build the private podcast feed of a listener', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+        publication: '12345',
+        token: 'abc-123',
+      }
+      const expected = 'https://example.substack.com/feed/podcast/12345/private/abc-123.rss'
+
+      expect(substack.feeds.getFeedUrl('private-podcast', value)).toBe(expected)
+    })
+
+    it('should build the Spotify podcast feed of a listener', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+        publication: '12345',
+        token: 'abc-123',
+      }
+      const expected = 'https://example.substack.com/feed/podcast/spotify/abc-123/12345.rss'
+
+      expect(substack.feeds.getFeedUrl('spotify-podcast', value)).toBe(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the newsletter feed under feed, feed.xml and feed.rss', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.substack.com',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.substack.com/feed',
+          'https://example.substack.com/feed.xml',
+          'https://example.substack.com/feed.rss',
+        ],
+        hint: { key: 'substack:newsletter' },
+      }
+
+      expect(substack.feeds.getFeedSpellings('newsletter', value)).toEqual(expected)
+    })
+
+    it('should return the podcast feed on the API host alone without a publication host', () => {
+      const value = { publication: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://api.substack.com/feed/podcast/12345.rss',
+        hint: { key: 'substack:podcast' },
+      }
+
+      expect(substack.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the newsletter feed at the origin of a post', () => {
+      const value = 'https://example.substack.com/p/some-article'
+      const expected = 'https://example.substack.com/feed'
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('newsletter')).toBe(expected)
+    })
+
+    it('should keep the http scheme of a post', () => {
+      const value = 'http://example.substack.com/p/some-article'
+      const expected = 'http://example.substack.com/feed'
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('newsletter')).toBe(expected)
+    })
+
+    it('should build the newsletter feed at the origin of a custom domain', () => {
+      const value = 'https://www.example.com/p/some-article'
+      const expected = 'https://www.example.com/feed'
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('newsletter')).toBe(expected)
+    })
+
+    it('should build the section feed at the origin of a custom domain', () => {
+      const value = 'https://www.example.com/s/essays'
+      const params = { section: '12345' }
+      const expected = 'https://www.example.com/feed?sectionId=12345'
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('newsletter-section', params)).toBe(expected)
+    })
+
+    it('should build the podcast feed on the API host for a publication page', () => {
+      const value = 'https://example.substack.com/podcast'
+      const params = { publication: '12345' }
+      const expected = 'https://api.substack.com/feed/podcast/12345.rss'
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+    })
+
+    it('should return the podcast feed on the API host and on the publication host', () => {
+      const value = 'https://example.substack.com/podcast'
+      const params = { publication: '12345' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://api.substack.com/feed/podcast/12345.rss',
+          'https://example.substack.com/feed/podcast/12345.rss',
+        ],
+        hint: { key: 'substack:podcast' },
+      }
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+    })
+
+    it('should return the podcast section feed on the API host and on the publication host', () => {
+      const value = 'https://example.substack.com/podcast'
+      const params = {
+        publication: '12345',
+        section: '678',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://api.substack.com/feed/podcast/12345/s/678.rss',
+          'https://example.substack.com/feed/podcast/12345/s/678.rss',
+        ],
+        hint: { key: 'substack:podcast-section' },
+      }
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('podcast-section', params)).toEqual(expected)
+    })
+
+    it('should return undefined for a value that is no URL', () => {
+      const value = 'not a url'
+
+      expect(substack.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [substack])).toBe(expected)
+    })
+
+    it('should return undefined for a newsletter feed already on its main URL', () => {
+      const value = 'https://example.substack.com/feed'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a newsletter feed over http', () => {
+      const value = 'http://example.substack.com/feed'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a section feed already on its main URL', () => {
+      const value = 'https://alice.substack.com/feed?sectionId=12345'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed already on the API host', () => {
+      const value = 'https://api.substack.com/feed/podcast/12345.rss'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a private podcast feed on a publication host', () => {
+      const value = 'https://alice.substack.com/feed/podcast/12345/private/abc-123.rss'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed.xml on a custom domain', () => {
+      const value = 'https://www.example.com/feed.xml'
+
+      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,477 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { gitea } from './gitea.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://codeberg.org/alice.atom', { key: 'gitea:activity', format: 'atom' }],
+  ['https://codeberg.org/alice.rss', { key: 'gitea:activity', format: 'rss' }],
+  ['https://gitea.com/alice/blog.atom', { key: 'gitea:activity', format: 'atom' }],
+  ['https://gitea.com/alice/go-sdk.rss', { key: 'gitea:activity', format: 'rss' }],
+  ['https://gitea.com/alice/blog/releases.atom', { key: 'gitea:releases', format: 'atom' }],
+  ['https://codeberg.org/alice/project/releases.rss', { key: 'gitea:releases', format: 'rss' }],
+  ['https://gitea.com/alice/blog/tags.atom', { key: 'gitea:tags', format: 'atom' }],
+  ['https://codeberg.org/alice/project/tags.rss', { key: 'gitea:tags', format: 'rss' }],
+  [
+    'https://gitea.com/carol/tea/atom/branch/print-issue-label',
+    { key: 'gitea:branch-commits', format: 'atom' },
+  ],
+  [
+    'https://codeberg.org/alice/project/rss/branch/main',
+    { key: 'gitea:branch-commits', format: 'rss' },
+  ],
+  [
+    'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go',
+    { key: 'gitea:file-history', format: 'atom' },
+  ],
+  [
+    'https://gitea.com/carol/unidiff-comments/rss/branch/master/types/hunk.go',
+    { key: 'gitea:file-history', format: 'rss' },
+  ],
+  [
+    'https://gitea.com/bob/theme/atom/branch/master/i18n',
+    { key: 'gitea:file-history', format: 'atom' },
+  ],
+  [
+    'https://gitea.com/alice/docs/atom/branch/master/Research.zip%20%28Unzipped%20Files%29/Research',
+    { key: 'gitea:file-history', format: 'atom' },
+  ],
+  [
+    'https://codeberg.org/alice/project/atom/branch/v11.0/stable',
+    { key: 'gitea:file-history', format: 'atom' },
+  ],
+  [
+    'https://www.codeberg.org/alice/project/releases.atom',
+    { key: 'gitea:releases', format: 'atom' },
+  ],
+  ['https://www.gitea.com/alice/project/releases.atom', { key: 'gitea:releases', format: 'atom' }],
+  [
+    'https://gitea.com/carol/tea/Atom/Branch/print-issue-label',
+    { key: 'gitea:branch-commits', format: 'atom' },
+  ],
+  ['https://codeberg.org/alice.atom/', { key: 'gitea:activity', format: 'atom' }],
+  ['https://gitea.com/alice/go-sdk.rss/', { key: 'gitea:activity', format: 'rss' }],
+  ['https://codeberg.org/alice/project/releases.rss/', { key: 'gitea:releases', format: 'rss' }],
+  ['https://gitea.com/alice/blog/tags.atom/', { key: 'gitea:tags', format: 'atom' }],
+  [
+    'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
+    { key: 'gitea:branch-commits', format: 'atom' },
+  ],
+  [
+    'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go/',
+    { key: 'gitea:file-history', format: 'atom' },
+  ],
+]
+
+describe('gitea', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(gitea.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'https://codeberg.org/alice'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a repo page', () => {
+      const value = 'https://gitea.com/alice/blog'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a releases page', () => {
+      const value = 'https://gitea.com/alice/blog/releases'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a branch page', () => {
+      const value = 'https://codeberg.org/alice/project/src/branch/main'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a branch feed route without a branch', () => {
+      const value = 'https://codeberg.org/alice/project/atom/branch'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed route of a tag', () => {
+      const value = 'https://codeberg.org/alice/project/atom/tag/v1'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a file named like a feed under a branch', () => {
+      const value = 'https://codeberg.org/alice/project/src/branch/main/releases.atom'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a repo feed no row names', () => {
+      const value = 'https://codeberg.org/alice/project/issues.atom'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a releases path with an extension no row names', () => {
+      const value = 'https://codeberg.org/alice/project/releases.xml'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below a releases feed', () => {
+      const value = 'https://codeberg.org/alice/project/releases.atom/extra'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another subdomain of codeberg.org', () => {
+      const value = 'https://docs.codeberg.org/alice.atom'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a self-hosted feed', () => {
+      const value = 'https://git.example.org/owner/project/releases.atom'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the Atom activity feed of an owner', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+      }
+      const expected = 'https://codeberg.org/alice.atom'
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS activity feed of an owner', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+      }
+      const expected = 'https://codeberg.org/alice.rss'
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom activity feed of a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://codeberg.org/alice/project.atom'
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS activity feed of a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://codeberg.org/alice/project.rss'
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the activity feed under a root with an install path', () => {
+      const value = {
+        root: 'https://example.org/gitea',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://example.org/gitea/alice/project.atom'
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBe(expected)
+    })
+
+    it('should keep the http scheme of a root', () => {
+      const value = {
+        root: 'http://example.org/gitea/',
+        owner: 'alice',
+      }
+      const expected = 'http://example.org/gitea/alice.rss'
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the activity feed without an owner', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        repo: 'project',
+      }
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for the activity feed without a root', () => {
+      const value = { owner: 'alice' }
+
+      expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBeUndefined()
+    })
+
+    it('should build the Atom releases feed of a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://codeberg.org/alice/project/releases.atom'
+
+      expect(gitea.feeds.getFeedUrl('releases', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS releases feed of a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://codeberg.org/alice/project/releases.rss'
+
+      expect(gitea.feeds.getFeedUrl('releases', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the releases feed without a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+      }
+
+      expect(gitea.feeds.getFeedUrl('releases', value, 'rss')).toBeUndefined()
+    })
+
+    it('should build the Atom tags feed of a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://codeberg.org/alice/project/tags.atom'
+
+      expect(gitea.feeds.getFeedUrl('tags', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS tags feed of a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://codeberg.org/alice/project/tags.rss'
+
+      expect(gitea.feeds.getFeedUrl('tags', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the tags feed without a repo', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+      }
+
+      expect(gitea.feeds.getFeedUrl('tags', value, 'atom')).toBeUndefined()
+    })
+
+    it('should build the Atom commits feed of a branch', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        branch: 'main',
+      }
+      const expected = 'https://codeberg.org/alice/project/atom/branch/main'
+
+      expect(gitea.feeds.getFeedUrl('branch-commits', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS commits feed of a branch', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        branch: 'main',
+      }
+      const expected = 'https://codeberg.org/alice/project/rss/branch/main'
+
+      expect(gitea.feeds.getFeedUrl('branch-commits', value, 'rss')).toBe(expected)
+    })
+
+    it('should encode a space and a hash in a branch name', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        branch: 'fix #12',
+      }
+      const expected = 'https://codeberg.org/alice/project/atom/branch/fix%20%2312'
+
+      expect(gitea.feeds.getFeedUrl('branch-commits', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the branch commits feed without a branch', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+
+      expect(gitea.feeds.getFeedUrl('branch-commits', value, 'atom')).toBeUndefined()
+    })
+
+    it('should build the Atom history feed of a file', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        path: 'main/README.md',
+      }
+      const expected = 'https://codeberg.org/alice/project/atom/branch/main/README.md'
+
+      expect(gitea.feeds.getFeedUrl('file-history', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS history feed of a file', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        path: 'main/README.md',
+      }
+      const expected = 'https://codeberg.org/alice/project/rss/branch/main/README.md'
+
+      expect(gitea.feeds.getFeedUrl('file-history', value, 'rss')).toBe(expected)
+    })
+
+    it('should encode a space in a file path and keep its slashes', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        path: 'main/docs/user guide.md',
+      }
+      const expected = 'https://codeberg.org/alice/project/atom/branch/main/docs/user%20guide.md'
+
+      expect(gitea.feeds.getFeedUrl('file-history', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the file history feed without a path', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+
+      expect(gitea.feeds.getFeedUrl('file-history', value, 'atom')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom releases feed with its hint and format', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://codeberg.org/alice/project/releases.atom',
+        hint: {
+          key: 'gitea:releases',
+          format: 'atom',
+        },
+      }
+
+      expect(gitea.feeds.getFeedEntry('releases', value, 'atom')).toEqual(expected)
+    })
+
+    it('should return the RSS history feed of a file with its hint and format', () => {
+      const value = {
+        root: 'https://codeberg.org',
+        owner: 'alice',
+        repo: 'project',
+        path: 'main/README.md',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://codeberg.org/alice/project/rss/branch/main/README.md',
+        hint: {
+          key: 'gitea:file-history',
+          format: 'rss',
+        },
+      }
+
+      expect(gitea.feeds.getFeedEntry('file-history', value, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the activity feed of an owner at the origin of a page', () => {
+      const value = 'https://codeberg.org/alice/project'
+      const params = { owner: 'alice' }
+      const expected = 'https://codeberg.org/alice.atom'
+      const pageFeeds = gitea.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('activity', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the releases feed at the origin of a self-hosted page', () => {
+      const value = 'https://git.example.org/alice/project'
+      const params = {
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://git.example.org/alice/project/releases.rss'
+      const pageFeeds = gitea.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('releases', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the releases feed under a root passed for a page', () => {
+      const value = 'https://example.org/gitea/alice/project'
+      const params = {
+        root: 'https://example.org/gitea',
+        owner: 'alice',
+        repo: 'project',
+      }
+      const expected = 'https://example.org/gitea/alice/project/releases.rss'
+      const pageFeeds = gitea.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('releases', params, 'rss')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for an activity feed already on its main URL', () => {
+      const value = 'https://codeberg.org/alice.atom'
+
+      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+    })
+
+    it('should return undefined for a releases feed with a trailing slash', () => {
+      const value = 'https://codeberg.org/alice/project/releases.rss/'
+
+      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+    })
+
+    it('should return undefined for an RSS feed, which is no alias of the Atom feed', () => {
+      const value = 'https://codeberg.org/alice/project/releases.rss'
+
+      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+    })
+
+    it('should return undefined for a self-hosted feed', () => {
+      const value = 'http://git.example.org/owner/project/releases.atom'
+
+      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+    })
+  })
+})

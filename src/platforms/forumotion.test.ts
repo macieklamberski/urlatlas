@@ -1,0 +1,282 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { forumotion } from './forumotion.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['http://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  [
+    'https://example.forumactif.org/feed/?type=atom',
+    { key: 'forumotion:latest-topics', format: 'atom' },
+  ],
+  ['https://example.forumeiros.com/feed/?f=12', { key: 'forumotion:forum', format: 'rss' }],
+  [
+    'https://example.ahlamontada.com/feed/?f=12&type=atom',
+    { key: 'forumotion:forum', format: 'atom' },
+  ],
+  [
+    'https://example.forumactif.fr/feed/?type=atom&f=12',
+    { key: 'forumotion:forum', format: 'atom' },
+  ],
+  ['https://example.ahlamontada.net/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.foroactivo.com/feed/?f=12', { key: 'forumotion:forum', format: 'rss' }],
+  ['https://example.foroactivo.com.es/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  [
+    'https://example.forumattivo.it/feed/?type=atom',
+    { key: 'forumotion:latest-topics', format: 'atom' },
+  ],
+  ['https://example.forumgratuit.org/feed/?f=12', { key: 'forumotion:forum', format: 'rss' }],
+  ['https://example.forum2x2.ru/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.forum.co.ee/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.actieforum.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.thai-forum.net/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.forumotion.co.uk/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.forumactif.com/rss', { key: 'forumotion:latest-topics', format: 'rss' }],
+  [
+    'https://example.forumactif.com/rss?type=atom',
+    { key: 'forumotion:latest-topics', format: 'atom' },
+  ],
+  ['https://example.forumeiros.com/rss?tt=1', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.forumotion.com/rss?f=12', { key: 'forumotion:forum', format: 'rss' }],
+  [
+    'https://example.forumotion.com/rss?f=12&type=atom',
+    { key: 'forumotion:forum', format: 'atom' },
+  ],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://example.forumactif.com/rss', 'https://example.forumactif.com/feed/'],
+  ['http://example.forumactif.com/rss', 'http://example.forumactif.com/feed/'],
+  [
+    'https://example.forumactif.com/rss?type=atom',
+    'https://example.forumactif.com/feed/?type=atom',
+  ],
+  ['https://example.forumotion.com/rss?f=12', 'https://example.forumotion.com/feed/?f=12'],
+  [
+    'https://example.forumotion.com/rss?f=12&type=atom',
+    'https://example.forumotion.com/feed/?f=12&type=atom',
+  ],
+]
+
+describe('forumotion', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(forumotion.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a page on a forum subdomain', () => {
+      const value = 'https://example.forumotion.com/f12-general'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed type the table does not hold', () => {
+      const value = 'https://example.forumotion.com/feed/?type=rdf'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/feed/'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an rss path on a custom domain', () => {
+      const value = 'https://example.com/rss'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://forumactif.com/feed/'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on www', () => {
+      const value = 'https://www.forumotion.com/feed/'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://cms.example.forumotion.com/feed/'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a domain outside the brands', () => {
+      const value = 'https://example.1fr1.net/feed/'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the forum brand under another domain', () => {
+      const value = 'https://example.forum.com/feed/'
+
+      expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS feed of a forum', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+        forumId: '12',
+      }
+      const expected = 'https://example.forumotion.com/feed/?f=12'
+
+      expect(forumotion.feeds.getFeedUrl('forum', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a forum', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+        forumId: '12',
+      }
+      const expected = 'https://example.forumotion.com/feed/?f=12&type=atom'
+
+      expect(forumotion.feeds.getFeedUrl('forum', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the forum feed without a forum id', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+      }
+
+      expect(forumotion.feeds.getFeedUrl('forum', value, 'rss')).toBeUndefined()
+    })
+
+    it('should build the RSS latest topics feed', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+      }
+      const expected = 'https://example.forumotion.com/feed/'
+
+      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom latest topics feed', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+      }
+      const expected = 'https://example.forumotion.com/feed/?type=atom'
+
+      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the latest topics feed of a forum on its own domain over http', () => {
+      const value = {
+        scheme: 'http',
+        host: 'forum.example.org',
+      }
+      const expected = 'http://forum.example.org/feed/'
+
+      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the latest topics feed without a host', () => {
+      const value = {}
+
+      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the RSS forum feed at /feed/ and at /rss', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+        forumId: '12',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.forumotion.com/feed/?f=12',
+          'https://example.forumotion.com/rss?f=12',
+        ],
+        hint: {
+          key: 'forumotion:forum',
+          format: 'rss',
+        },
+      }
+
+      expect(forumotion.feeds.getFeedSpellings('forum', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the Atom latest topics feed at /feed/ and at /rss', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.forumotion.com',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.forumotion.com/feed/?type=atom',
+          'https://example.forumotion.com/rss?type=atom',
+        ],
+        hint: {
+          key: 'forumotion:latest-topics',
+          format: 'atom',
+        },
+      }
+
+      expect(forumotion.feeds.getFeedSpellings('latest-topics', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the forum feed on the host of a forum page', () => {
+      const value = 'https://alice.forumotion.com/f12-general'
+      const params = { forumId: '12' }
+      const expected = 'https://alice.forumotion.com/feed/?f=12&type=atom'
+      const pageFeeds = forumotion.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('forum', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the latest topics feed under the scheme of a page on its own domain', () => {
+      const value = 'http://forum.example.org/t5-welcome'
+      const expected = 'http://forum.example.org/feed/'
+      const pageFeeds = forumotion.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('latest-topics', {}, 'rss')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
+    })
+
+    it('should return undefined for a latest topics feed already on its main URL', () => {
+      const value = 'https://example.forumotion.com/feed/'
+
+      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+    })
+
+    it('should return undefined for a latest topics feed over http', () => {
+      const value = 'http://example.forumotion.com/feed/'
+
+      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+    })
+
+    it('should return undefined for a forum feed already on its main URL', () => {
+      const value = 'https://example.forumotion.com/feed/?f=12'
+
+      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+    })
+
+    it('should return undefined for an rss path on a custom domain', () => {
+      const value = 'https://example.com/rss'
+
+      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+    })
+  })
+})

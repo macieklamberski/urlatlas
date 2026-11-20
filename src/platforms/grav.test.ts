@@ -1,0 +1,154 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { grav } from './grav.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/blog.rss',
+  'https://example.com/blog.atom',
+  'https://example.com/.rss',
+  'https://example.com/.atom',
+]
+
+describe('grav', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(grav.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a page', () => {
+      const value = 'https://example.com/blog'
+
+      expect(grav.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS feed of a page', () => {
+      const value = 'https://example.com/blog'
+      const params = { path: 'blog' }
+      const expected = 'https://example.com/blog.rss'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a page', () => {
+      const value = 'https://example.com/blog'
+      const params = { path: 'blog' }
+      const expected = 'https://example.com/blog.atom'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the feed of a page below another page', () => {
+      const value = 'https://example.com/blog/2024'
+      const params = { path: 'blog/2024' }
+      const expected = 'https://example.com/blog/2024.rss'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+    })
+
+    it('should drop the slashes around a path', () => {
+      const value = 'https://example.com/blog/'
+      const params = { path: '/blog/' }
+      const expected = 'https://example.com/blog.rss'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+    })
+
+    it('should encode a space in a path', () => {
+      const value = 'https://example.com/'
+      const params = { path: 'my blog' }
+      const expected = 'https://example.com/my%20blog.atom'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of the site root without a path', () => {
+      const value = 'https://example.com/'
+      const params = {}
+      const expected = 'https://example.com/.rss'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of the site root without a path', () => {
+      const value = 'https://example.com/'
+      const params = {}
+      const expected = 'https://example.com/.atom'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the feed of the site root for a path of only a slash', () => {
+      const value = 'https://example.com/'
+      const params = { path: '/' }
+      const expected = 'https://example.com/.rss'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http site', () => {
+      const value = 'http://example.org/blog'
+      const params = { path: 'blog' }
+      const expected = 'http://example.org/blog.atom'
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the feed of a page under a root with a base path', () => {
+      const value = {
+        root: 'https://example.org/site',
+        path: 'blog',
+      }
+      const expected = 'https://example.org/site/blog.rss'
+
+      expect(grav.feeds.getFeedUrl('page', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the page feed without a page', () => {
+      const value = { path: 'blog' }
+
+      expect(grav.feeds.getFeedUrl('page', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom feed of a page with its hint', () => {
+      const value = 'https://example.com/blog'
+      const params = { path: 'blog' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/blog.atom',
+        hint: { key: 'grav:page', format: 'atom' },
+      }
+      const pageFeeds = grav.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('page', params, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(grav.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a feed on a site', () => {
+      const value = 'http://example.com/blog.rss'
+
+      expect(getMainFeedUrl(value, [grav])).toBeUndefined()
+    })
+  })
+})

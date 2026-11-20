@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { canalblog } from './canalblog.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
+  ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
+  ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
+]
+
+describe('canalblog', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(canalblog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://alice.canalblog.com/archives/2024/05/19/12345678.html'
+
+      expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path below the feed', () => {
+      const value = 'https://alice.canalblog.com/rss/extra'
+
+      expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the www host', () => {
+      const value = 'https://www.canalblog.com/rss'
+
+      expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the apex', () => {
+      const value = 'https://canalblog.com/rss'
+
+      expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on a nested subdomain', () => {
+      const value = 'https://a.alice.canalblog.com/rss'
+
+      expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of a blog', () => {
+      const value = 'https://alice.canalblog.com/archives/2024/05/19/12345678.html'
+      const expected = 'https://alice.canalblog.com/rss'
+      const pageFeeds = canalblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://alice.canalblog.com/'
+      const expected = 'http://alice.canalblog.com/rss'
+      const pageFeeds = canalblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should return undefined without the page of a blog', () => {
+      const value = 'posts'
+
+      expect(canalblog.feeds.getFeedUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the posts feed of a blog with its hint', () => {
+      const value = 'https://alice.canalblog.com/'
+      const expected: FeedEntry = {
+        uri: 'https://alice.canalblog.com/rss',
+        hint: { key: 'canalblog:posts' },
+      }
+      const pageFeeds = canalblog.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a posts feed over https', () => {
+      const value = 'https://alice.canalblog.com/rss'
+
+      expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed over http', () => {
+      const value = 'http://alice.canalblog.com/rss'
+
+      expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
+    })
+
+    it('should return undefined for the feed path on the www host', () => {
+      const value = 'http://www.canalblog.com/rss'
+
+      expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
+    })
+  })
+})

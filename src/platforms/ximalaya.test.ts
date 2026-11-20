@@ -50,6 +50,12 @@ describe('ximalaya', () => {
 
       expect(ximalaya.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an album id that is not digits', () => {
+      const value = 'https://www.ximalaya.com/album/abc.xml'
+
+      expect(ximalaya.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -62,6 +68,12 @@ describe('ximalaya', () => {
 
     it('should return undefined without an album id', () => {
       const value = {}
+
+      expect(ximalaya.feeds.getFeedUrl('album', value)).toBeUndefined()
+    })
+
+    it('should return undefined for an album id that is not digits', () => {
+      const value = { albumId: 'abc' }
 
       expect(ximalaya.feeds.getFeedUrl('album', value)).toBeUndefined()
     })
@@ -80,6 +92,12 @@ describe('ximalaya', () => {
 
     it('should return undefined for an album page', () => {
       const value = 'http://ximalaya.com/album/12345'
+
+      expect(getMainFeedUrl(value, [ximalaya])).toBeUndefined()
+    })
+
+    it('should return undefined for an album id that is not digits', () => {
+      const value = 'http://ximalaya.com/album/abc.xml'
 
       expect(getMainFeedUrl(value, [ximalaya])).toBeUndefined()
     })

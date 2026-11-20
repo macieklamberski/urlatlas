@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { hashnode } from './hashnode.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.hashnode.dev/rss.xml', { key: 'hashnode:blog' }],
+  ['http://example.hashnode.dev/rss.xml', { key: 'hashnode:blog' }],
+  ['https://example.hashnode.dev/rss.xml/', { key: 'hashnode:blog' }],
+  ['https://example.hashnode.com/rss.xml', { key: 'hashnode:blog' }],
+]
+
+const leftAloneUrls = [
+  'https://example.hashnode.dev/rss.xml',
+  'http://example.hashnode.dev/rss.xml',
+  'https://example.hashnode.com/rss.xml',
+  'https://example.hashnode.dev/some-article-slug',
+  'https://example.com/rss.xml',
+]
+
+describe('hashnode', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(hashnode.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a blog page', () => {
+      const value = 'https://example.hashnode.dev/some-article-slug'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed file below a path', () => {
+      const value = 'https://example.hashnode.dev/blog/rss.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another feed file of a blog', () => {
+      const value = 'https://example.hashnode.dev/atom.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.hashnode.dev/rss.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed below a path on the apex', () => {
+      const value = 'https://hashnode.com/blog/rss.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://hashnode.com/rss.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.hashnode.com/rss.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss.xml'
+
+      expect(hashnode.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of the blog a page is on', () => {
+      const value = 'https://example.hashnode.dev/some-article-slug'
+      const expected = 'https://example.hashnode.dev/rss.xml'
+      const pageFeeds = hashnode.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should build the feed of a blog on hashnode.com', () => {
+      const value = 'https://example.hashnode.com/'
+      const expected = 'https://example.hashnode.com/rss.xml'
+      const pageFeeds = hashnode.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://example.hashnode.dev/'
+      const expected = 'http://example.hashnode.dev/rss.xml'
+      const pageFeeds = hashnode.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a page', () => {
+      expect(hashnode.feeds.getFeedUrl('blog')).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [hashnode])).toBeUndefined()
+    })
+  })
+})

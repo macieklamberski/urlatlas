@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { shaarli } from './shaarli.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/feed/rss',
+  'https://example.com/feed/atom',
+  'https://example.com/?do=rss',
+  'https://example.com/links/feed/rss',
+  'https://example.com/links/?do=rss',
+]
+
+describe('shaarli', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(shaarli.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the rss feed under a root', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/feed/rss'
+
+      expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the atom feed under a root', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/feed/atom'
+
+      expect(shaarli.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the rss feed under a root with a base path', () => {
+      const value = { root: 'https://example.com/links' }
+      const expected = 'https://example.com/links/feed/rss'
+
+      expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the rss feed without a root', () => {
+      const value = {}
+
+      expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the atom feed under a root with its hint', () => {
+      const value = { root: 'https://example.com/links' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/links/feed/atom',
+        hint: { key: 'shaarli:posts', format: 'atom' },
+      }
+
+      expect(shaarli.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the rss feed under /feed/rss and under the legacy query', () => {
+      const value = { root: 'https://example.com' }
+      const expected: FeedEntry = {
+        uri: ['https://example.com/feed/rss', 'https://example.com/?do=rss'],
+        hint: { key: 'shaarli:posts', format: 'rss' },
+      }
+
+      expect(shaarli.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return both rss spellings under a root with a base path', () => {
+      const value = { root: 'https://example.com/links' }
+      const expected: FeedEntry = {
+        uri: ['https://example.com/links/feed/rss', 'https://example.com/links/?do=rss'],
+        hint: { key: 'shaarli:posts', format: 'rss' },
+      }
+
+      expect(shaarli.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the atom feed under its one spelling', () => {
+      const value = { root: 'https://example.com/links' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/links/feed/atom',
+        hint: { key: 'shaarli:posts', format: 'atom' },
+      }
+
+      expect(shaarli.feeds.getFeedSpellings('posts', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the atom feed with its hint at the origin of a page', () => {
+      const value = 'https://example.com/?searchtags=web'
+      const expected: FeedEntry = {
+        uri: 'https://example.com/feed/atom',
+        hint: { key: 'shaarli:posts', format: 'atom' },
+      }
+      const pageFeeds = shaarli.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('posts', {}, 'atom')).toEqual(expected)
+    })
+
+    it('should keep the http scheme of the page in both rss spellings', () => {
+      const value = 'http://example.com/?searchtags=web'
+      const expected: FeedEntry = {
+        uri: ['http://example.com/feed/rss', 'http://example.com/?do=rss'],
+        hint: { key: 'shaarli:posts', format: 'rss' },
+      }
+      const pageFeeds = shaarli.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
+    })
+
+    it('should return undefined for a value that is no URL', () => {
+      const value = 'not a url'
+
+      expect(shaarli.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for the legacy rss feed over http', () => {
+      const value = 'http://example.com/?do=rss'
+
+      expect(getMainFeedUrl(value, [shaarli])).toBeUndefined()
+    })
+  })
+})

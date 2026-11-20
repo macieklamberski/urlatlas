@@ -1,0 +1,208 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { note } from './note.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://note.com/rss', { key: 'note:featured' }],
+  ['https://note.com/rss/', { key: 'note:featured' }],
+  ['https://note.mu/rss', { key: 'note:featured' }],
+  ['https://note.com/hashtag/AI/rss', { key: 'note:hashtag' }],
+  ['https://note.com/hashtag/%E6%9D%BE%E5%B1%8B/rss', { key: 'note:hashtag' }],
+  ['https://note.mu/hashtag/AI/rss', { key: 'note:hashtag' }],
+  ['https://note.com/notemag/m/m7244518f06ae/rss', { key: 'note:magazine' }],
+  ['https://note.mu/notemag/m/m7244518f06ae/rss', { key: 'note:magazine' }],
+  ['https://note.com/bob_smith/rss', { key: 'note:blog' }],
+  ['https://note.com/bob_smith/rss/', { key: 'note:blog' }],
+  ['https://note.com/alice%20/rss', { key: 'note:blog' }],
+  ['http://note.com/bob_smith/rss', { key: 'note:blog' }],
+  ['https://www.note.com/bob_smith/rss', { key: 'note:blog' }],
+  ['https://note.mu/alice/rss', { key: 'note:blog' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://note.mu/rss', 'https://note.com/rss'],
+  ['https://note.mu/hashtag/AI/rss', 'https://note.com/hashtag/AI/rss'],
+  ['https://note.mu/notemag/m/m7244518f06ae/rss', 'https://note.com/notemag/m/m7244518f06ae/rss'],
+  ['https://note.mu/alice/rss', 'https://note.com/alice/rss'],
+  ['http://note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
+  ['https://www.note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
+]
+
+describe('note', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(note.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://note.com/bob_smith'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a hashtag page', () => {
+      const value = 'https://note.com/hashtag/AI'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the homepage', () => {
+      const value = 'https://note.com/'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under /tag, where the hashtag page lives', () => {
+      const value = 'https://note.com/tag/AI/rss'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under a note', () => {
+      const value = 'https://note.com/bob_smith/n/n123/rss'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a magazine feed without a magazine', () => {
+      const value = 'https://note.com/bob_smith/m/rss'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/bob_smith/rss'
+
+      expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the featured feed', () => {
+      const expected = 'https://note.com/rss'
+
+      expect(note.feeds.getFeedUrl('featured')).toBe(expected)
+    })
+
+    it('should build the feed of a hashtag', () => {
+      const value = { tag: 'AI' }
+      const expected = 'https://note.com/hashtag/AI/rss'
+
+      expect(note.feeds.getFeedUrl('hashtag', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII hashtag', () => {
+      const value = { tag: '松屋' }
+      const expected = 'https://note.com/hashtag/%E6%9D%BE%E5%B1%8B/rss'
+
+      expect(note.feeds.getFeedUrl('hashtag', value)).toBe(expected)
+    })
+
+    it('should return undefined for the hashtag feed without a tag', () => {
+      const value = {}
+
+      expect(note.feeds.getFeedUrl('hashtag', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a magazine', () => {
+      const value = {
+        username: 'notemag',
+        magazine: 'm7244518f06ae',
+      }
+      const expected = 'https://note.com/notemag/m/m7244518f06ae/rss'
+
+      expect(note.feeds.getFeedUrl('magazine', value)).toBe(expected)
+    })
+
+    it('should return undefined for the magazine feed without a magazine', () => {
+      const value = { username: 'notemag' }
+
+      expect(note.feeds.getFeedUrl('magazine', value)).toBeUndefined()
+    })
+
+    it('should build the blog feed of a user', () => {
+      const value = { username: 'bob_smith' }
+      const expected = 'https://note.com/bob_smith/rss'
+
+      expect(note.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a username', () => {
+      const value = {}
+
+      expect(note.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the featured feed on note.com and on note.mu', () => {
+      const expected: FeedEntry = {
+        uri: ['https://note.com/rss', 'https://note.mu/rss'],
+        hint: { key: 'note:featured' },
+      }
+
+      expect(note.feeds.getFeedSpellings('featured')).toEqual(expected)
+    })
+
+    it('should return the hashtag feed on note.com and on note.mu', () => {
+      const value = { tag: 'AI' }
+      const expected: FeedEntry = {
+        uri: ['https://note.com/hashtag/AI/rss', 'https://note.mu/hashtag/AI/rss'],
+        hint: { key: 'note:hashtag' },
+      }
+
+      expect(note.feeds.getFeedSpellings('hashtag', value)).toEqual(expected)
+    })
+
+    it('should return the magazine feed on note.com and on note.mu', () => {
+      const value = {
+        username: 'notemag',
+        magazine: 'm7244518f06ae',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://note.com/notemag/m/m7244518f06ae/rss',
+          'https://note.mu/notemag/m/m7244518f06ae/rss',
+        ],
+        hint: { key: 'note:magazine' },
+      }
+
+      expect(note.feeds.getFeedSpellings('magazine', value)).toEqual(expected)
+    })
+
+    it('should return the blog feed on note.com and on note.mu', () => {
+      const value = { username: 'bob_smith' }
+      const expected: FeedEntry = {
+        uri: ['https://note.com/bob_smith/rss', 'https://note.mu/bob_smith/rss'],
+        hint: { key: 'note:blog' },
+      }
+
+      expect(note.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [note])).toBe(expected)
+    })
+
+    it('should return undefined for a blog feed already on its main URL', () => {
+      const value = 'https://note.com/bob_smith/rss'
+
+      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+    })
+
+    it('should return undefined for the featured feed already on its main URL', () => {
+      const value = 'https://note.com/rss'
+
+      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+    })
+
+    it('should return undefined for a profile page on note.mu', () => {
+      const value = 'https://note.mu/alice'
+
+      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+    })
+  })
+})

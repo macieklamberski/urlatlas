@@ -1,0 +1,134 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { reformal } from './reformal.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.reformal.ru/proj/rss', { key: 'reformal:feedback' }],
+  ['http://example.reformal.ru/proj/rss', { key: 'reformal:feedback' }],
+  ['https://example.reformal.ru/proj/rss?ia=12345', { key: 'reformal:feedback' }],
+  ['http://example.reformal.ru/proj/rss?ia=12345', { key: 'reformal:feedback' }],
+  ['https://example.idea.informer.com/proj/rss', { key: 'reformal:feedback' }],
+  ['https://example.idea.informer.com/proj/rss?ia=12345', { key: 'reformal:feedback' }],
+]
+
+const leftAloneUrls = [
+  'https://example.reformal.ru/proj/rss',
+  'http://example.reformal.ru/proj/rss',
+  'https://example.reformal.ru/proj/rss?ia=12345',
+  'https://example.idea.informer.com/proj/rss',
+  'https://example.reformal.ru/proj/?ia=12345',
+  'https://example.com/proj/rss',
+]
+
+describe('reformal', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(reformal.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for an idea page', () => {
+      const value = 'https://example.reformal.ru/proj/?ia=12345'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the project home', () => {
+      const value = 'https://example.reformal.ru/'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the rss path outside proj', () => {
+      const value = 'https://example.reformal.ru/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex domain', () => {
+      const value = 'https://reformal.ru/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.reformal.ru/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the idea.informer.com host', () => {
+      const value = 'https://idea.informer.com/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host of idea.informer.com', () => {
+      const value = 'https://www.idea.informer.com/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://ideas.example.reformal.ru/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another informer.com host', () => {
+      const value = 'https://example.informer.com/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/proj/rss'
+
+      expect(reformal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feedback feed of the project an idea page is on', () => {
+      const value = 'https://example.reformal.ru/proj/?ia=123456'
+      const expected = 'https://example.reformal.ru/proj/rss'
+      const pageFeeds = reformal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
+    })
+
+    it('should build the feedback feed of a project on idea.informer.com', () => {
+      const value = 'https://example.idea.informer.com/'
+      const expected = 'https://example.idea.informer.com/proj/rss'
+      const pageFeeds = reformal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http project page', () => {
+      const value = 'http://example.reformal.ru/'
+      const expected = 'http://example.reformal.ru/proj/rss'
+      const pageFeeds = reformal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
+    })
+
+    it('should return undefined for the feedback feed without a page', () => {
+      expect(reformal.feeds.getFeedUrl('feedback')).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(reformal.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [reformal])).toBeUndefined()
+    })
+  })
+})

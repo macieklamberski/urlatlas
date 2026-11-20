@@ -1,0 +1,123 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { pypi } from './pypi.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
+  ['https://pypi.org/rss/project/micropython-uaioftp/releases.xml', { key: 'pypi:releases' }],
+  ['https://pypi.org/rss/project/zope.interface/releases.xml', { key: 'pypi:releases' }],
+  ['https://www.pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
+  ['http://pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
+  ['https://pypi.org/rss/packages.xml', { key: 'pypi:new-packages' }],
+  ['https://pypi.org/rss/updates.xml', { key: 'pypi:updates' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://www.pypi.org/rss/project/md5util/releases.xml',
+    'https://pypi.org/rss/project/md5util/releases.xml',
+  ],
+  [
+    'http://pypi.org/rss/project/md5util/releases.xml',
+    'https://pypi.org/rss/project/md5util/releases.xml',
+  ],
+  ['https://www.pypi.org/rss/packages.xml', 'https://pypi.org/rss/packages.xml'],
+  ['http://pypi.org/rss/updates.xml', 'https://pypi.org/rss/updates.xml'],
+]
+
+const leftAloneUrls = [
+  'https://pypi.org/rss/project/md5util/releases.xml',
+  'https://pypi.org/rss/packages.xml',
+  'https://pypi.org/rss/updates.xml',
+  'https://pypi.org/project/md5util/',
+  'https://example.com/rss/updates.xml',
+]
+
+describe('pypi', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(pypi.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a project page', () => {
+      const value = 'https://pypi.org/project/md5util/'
+
+      expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a project feed path without releases.xml', () => {
+      const value = 'https://pypi.org/rss/project/md5util/'
+
+      expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a releases path without a project', () => {
+      const value = 'https://pypi.org/rss/project/releases.xml'
+
+      expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the feed directory', () => {
+      const value = 'https://pypi.org/rss/'
+
+      expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a releases feed path on another host', () => {
+      const value = 'https://example.com/rss/project/md5util/releases.xml'
+
+      expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the updates feed path on another host', () => {
+      const value = 'https://example.com/rss/updates.xml'
+
+      expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the releases feed of a project', () => {
+      const value = { project: 'md5util' }
+      const expected = 'https://pypi.org/rss/project/md5util/releases.xml'
+
+      expect(pypi.feeds.getFeedUrl('releases', value)).toBe(expected)
+    })
+
+    it('should keep a dot in a project name', () => {
+      const value = { project: 'zope.interface' }
+      const expected = 'https://pypi.org/rss/project/zope.interface/releases.xml'
+
+      expect(pypi.feeds.getFeedUrl('releases', value)).toBe(expected)
+    })
+
+    it('should return undefined for the releases feed without a project', () => {
+      const value = {}
+
+      expect(pypi.feeds.getFeedUrl('releases', value)).toBeUndefined()
+    })
+
+    it('should build the new packages feed', () => {
+      const expected = 'https://pypi.org/rss/packages.xml'
+
+      expect(pypi.feeds.getFeedUrl('new-packages')).toBe(expected)
+    })
+
+    it('should build the updates feed', () => {
+      const expected = 'https://pypi.org/rss/updates.xml'
+
+      expect(pypi.feeds.getFeedUrl('updates')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [pypi])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [pypi])).toBeUndefined()
+    })
+  })
+})

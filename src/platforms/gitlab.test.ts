@@ -1,0 +1,311 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { gitlab } from './gitlab.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://gitlab.com/alice.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/alice.atom/', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/alice/project.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/alice/project.atom/', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/alicegroup/software/alice-sdk.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/dave/dave.net.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/alicegroup/project/tree.atom', { key: 'gitlab:activity' }],
+  ['https://gitlab.com/dashboard/projects.atom', { key: 'gitlab:dashboard' }],
+  ['https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345', { key: 'gitlab:dashboard' }],
+  [
+    'https://gitlab.com/dashboard/issues.atom?feed_token=glft-12345',
+    { key: 'gitlab:dashboard-issues' },
+  ],
+  [
+    'https://gitlab.com/dashboard/merge_requests.atom?feed_token=glft-12345',
+    { key: 'gitlab:dashboard-merge-requests' },
+  ],
+  ['https://gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
+  ['https://gitlab.com/alice/project/-/releases.atom/', { key: 'gitlab:releases' }],
+  ['https://www.gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
+  ['https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom', { key: 'gitlab:releases' }],
+  ['https://gitlab.com/alice/project/-/tags?format=atom', { key: 'gitlab:tags' }],
+  ['https://gitlab.com/alice/project/-/tags/?format=atom', { key: 'gitlab:tags' }],
+  ['https://gitlab.com/alice/project/-/tags?format=Atom', { key: 'gitlab:tags' }],
+  ['https://gitlab.com/alice/project/-/issues.atom', { key: 'gitlab:issues' }],
+  ['https://gitlab.com/alice/project/-/Issues.atom', { key: 'gitlab:issues' }],
+  ['https://gitlab.com/alice/project/-/merge_requests.atom', { key: 'gitlab:merge-requests' }],
+  [
+    'https://gitlab.com/alice/project/-/commits/master?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/master/?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  ['https://gitlab.com/alice/project/-/commits/master.atom', { key: 'gitlab:branch-commits' }],
+  [
+    'https://gitlab.com/alice/project/-/commits/0d0335898d117bec60f5a31a207ecceb53beeef6?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/master/LICENSE?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/master/docs/guide/index.md?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+  [
+    'https://gitlab.com/alice/project/-/commits/feature/x?format=atom',
+    { key: 'gitlab:branch-commits' },
+  ],
+]
+
+describe('gitlab', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(gitlab.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a namespace page', () => {
+      const value = 'https://gitlab.com/alice'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a project page', () => {
+      const value = 'https://gitlab.com/alice/project'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tags page', () => {
+      const value = 'https://gitlab.com/alice/project/-/tags'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tags page in a format that is not atom', () => {
+      const value = 'https://gitlab.com/alice/project/-/tags?format=rss'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an issues page', () => {
+      const value = 'https://gitlab.com/alice/project/-/issues'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a branch commits page', () => {
+      const value = 'https://gitlab.com/alice/project/-/commits/master'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a subdomain of gitlab.com', () => {
+      const value = 'https://about.gitlab.com/alice.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a self-hosted instance', () => {
+      const value = 'https://gitlab.example.com/team/project/-/releases.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the activity feed of a namespace', () => {
+      const value = 'https://gitlab.com/alice'
+      const params = { path: 'alice' }
+      const expected = 'https://gitlab.com/alice.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+    })
+
+    it('should build the activity feed of a project in a subgroup', () => {
+      const value = 'https://gitlab.com/alicegroup/software/alice-sdk'
+      const params = { path: 'alicegroup/software/alice-sdk' }
+      const expected = 'https://gitlab.com/alicegroup/software/alice-sdk.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+    })
+
+    it('should return undefined for the activity feed without a path', () => {
+      const value = 'https://gitlab.com/alice'
+      const params = {}
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('activity', params)).toBeUndefined()
+    })
+
+    it('should build the releases feed of a project', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = { project: 'alice/project' }
+      const expected = 'https://gitlab.com/alice/project/-/releases.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
+    })
+
+    it('should build the releases feed of a project in a subgroup', () => {
+      const value = 'https://gitlab.com/alicegroup/software/alice-sdk'
+      const params = { project: 'alicegroup/software/alice-sdk' }
+      const expected = 'https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
+    })
+
+    it('should build the tags feed of a project', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = { project: 'alice/project' }
+      const expected = 'https://gitlab.com/alice/project/-/tags?format=atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tags', params)).toBe(expected)
+    })
+
+    it('should build the issues feed of a project', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = { project: 'alice/project' }
+      const expected = 'https://gitlab.com/alice/project/-/issues.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('issues', params)).toBe(expected)
+    })
+
+    it('should build the merge requests feed of a project', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = { project: 'alice/project' }
+      const expected = 'https://gitlab.com/alice/project/-/merge_requests.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('merge-requests', params)).toBe(expected)
+    })
+
+    it('should build the commits feed of a branch', () => {
+      const value = 'https://gitlab.com/alice/project/-/tree/main'
+      const params = {
+        project: 'alice/project',
+        branch: 'main',
+      }
+      const expected = 'https://gitlab.com/alice/project/-/commits/main?format=atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBe(expected)
+    })
+
+    it('should encode a # in a branch', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = {
+        project: 'alice/project',
+        branch: 'release#1',
+      }
+      const expected = 'https://gitlab.com/alice/project/-/commits/release%231?format=atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBe(expected)
+    })
+
+    it('should return undefined for the commits feed without a branch', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = { project: 'alice/project' }
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBeUndefined()
+    })
+
+    it('should build a feed on the host of a self-hosted page', () => {
+      const value = 'https://gitlab.example.com/team/project'
+      const params = { project: 'team/project' }
+      const expected = 'https://gitlab.example.com/team/project/-/releases.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
+    })
+
+    it('should keep the scheme and the port of a self-hosted page served over http', () => {
+      const value = 'http://gitlab.example.com:8080/team'
+      const params = { path: 'team' }
+      const expected = 'http://gitlab.example.com:8080/team.atom'
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+    })
+
+    it('should return undefined for a feed without the page of an instance', () => {
+      const value = { project: 'alice/project' }
+
+      expect(gitlab.feeds.getFeedUrl('releases', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the commits feed of a branch as a format query and as a suffix', () => {
+      const value = 'https://gitlab.com/alice/project'
+      const params = {
+        project: 'alice/project',
+        branch: 'main',
+      }
+      const expected: FeedEntry = {
+        uri: [
+          'https://gitlab.com/alice/project/-/commits/main?format=atom',
+          'https://gitlab.com/alice/project/-/commits/main.atom',
+        ],
+        hint: { key: 'gitlab:branch-commits' },
+      }
+      const pageFeeds = gitlab.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('branch-commits', params)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a page that is no URL', () => {
+      const value = 'not-a-url'
+
+      expect(gitlab.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should write a branch commits feed with an atom suffix as its main URL', () => {
+      const value = 'https://gitlab.com/alice/project/-/commits/master.atom'
+      const expected = 'https://gitlab.com/alice/project/-/commits/master?format=atom'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBe(expected)
+    })
+
+    it('should return undefined for a branch commits feed already on its main URL', () => {
+      const value = 'https://gitlab.com/alice/project/-/commits/master?format=atom'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+
+    it('should return undefined for a releases feed already on its main URL', () => {
+      const value = 'https://gitlab.com/alice/project/-/releases.atom'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+
+    it('should return undefined for a dashboard feed with a token', () => {
+      const value = 'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+
+    it('should return undefined for a branch commits page', () => {
+      const value = 'https://gitlab.com/alice/project/-/commits/master'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+
+    it('should return undefined for a branch commits feed on a self-hosted instance', () => {
+      const value = 'https://gitlab.example.com/team/project/-/commits/master.atom'
+
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+  })
+})

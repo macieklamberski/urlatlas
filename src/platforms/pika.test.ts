@@ -1,0 +1,218 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { pika } from './pika.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://alice.pika.page/posts_feed', { key: 'pika:posts', format: 'atom' }],
+  ['http://alice.pika.page/posts_feed', { key: 'pika:posts', format: 'atom' }],
+  ['https://alice.pika.page/posts_feed.atom', { key: 'pika:posts', format: 'atom' }],
+  ['https://alice.pika.page/feed', { key: 'pika:posts', format: 'atom' }],
+  ['https://alice.pika.page/posts_feed.rss', { key: 'pika:posts', format: 'rss' }],
+  ['https://alice.pika.page/tag/tech/feed', { key: 'pika:tag', format: 'atom' }],
+  ['https://alice.pika.page/tag/tech/feed/', { key: 'pika:tag', format: 'atom' }],
+  ['https://alice.pika.page/tag/tech/feed.atom', { key: 'pika:tag', format: 'atom' }],
+  ['https://alice.pika.page/tag/tech/feed.rss', { key: 'pika:tag', format: 'rss' }],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice.pika.page/posts_feed.atom', 'https://alice.pika.page/posts_feed'],
+  ['https://alice.pika.page/feed', 'https://alice.pika.page/posts_feed'],
+  ['http://alice.pika.page/feed', 'http://alice.pika.page/posts_feed'],
+  ['https://alice.pika.page/tag/tech/feed.atom', 'https://alice.pika.page/tag/tech/feed'],
+  ['http://alice.pika.page/tag/tech/feed.atom', 'http://alice.pika.page/tag/tech/feed'],
+]
+
+const leftAloneUrls = [
+  'https://alice.pika.page/posts_feed',
+  'http://alice.pika.page/posts_feed',
+  'https://alice.pika.page/posts_feed.rss',
+  'https://alice.pika.page/tag/tech/feed',
+  'https://alice.pika.page/tag/tech/feed/',
+  'https://alice.pika.page/tag/tech/feed.rss',
+  'https://alice.pika.page/tag/tech',
+  'https://example.com/posts_feed',
+]
+
+describe('pika', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(pika.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://alice.pika.page/tag/tech'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog post', () => {
+      const value = 'https://alice.pika.page/posts/hello'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'https://alice.pika.page/'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the /feed path with an RSS extension', () => {
+      const value = 'https://alice.pika.page/feed.rss'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://pika.page/posts_feed'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.pika.page/posts_feed'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://blog.alice.pika.page/posts_feed'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/posts_feed'
+
+      expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the Atom posts feed of the blog a post page is on', () => {
+      const value = 'https://alice.pika.page/posts/hello'
+      const params = {}
+      const expected = 'https://alice.pika.page/posts_feed'
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS posts feed of a blog', () => {
+      const value = 'https://alice.pika.page/'
+      const params = {}
+      const expected = 'https://alice.pika.page/posts_feed.rss'
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a tag', () => {
+      const value = 'https://alice.pika.page/tag/tech'
+      const params = { tag: 'tech' }
+      const expected = 'https://alice.pika.page/tag/tech/feed'
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tag', () => {
+      const value = 'https://alice.pika.page/tag/tech'
+      const params = { tag: 'tech' }
+      const expected = 'https://alice.pika.page/tag/tech/feed.rss'
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
+    })
+
+    it('should encode a space in a tag', () => {
+      const value = 'https://alice.pika.page/'
+      const params = { tag: 'web dev' }
+      const expected = 'https://alice.pika.page/tag/web%20dev/feed'
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://alice.pika.page/'
+      const params = {}
+      const expected = 'http://alice.pika.page/posts_feed'
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = 'https://alice.pika.page/'
+      const params = {}
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(pika.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RSS feed of a tag with its hint', () => {
+      const value = 'https://alice.pika.page/tag/tech'
+      const params = { tag: 'tech' }
+      const expected: FeedEntry = {
+        uri: 'https://alice.pika.page/tag/tech/feed.rss',
+        hint: { key: 'pika:tag', format: 'rss' },
+      }
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('tag', params, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the Atom posts feed under its three paths', () => {
+      const value = 'https://alice.pika.page/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: [
+          'https://alice.pika.page/posts_feed',
+          'https://alice.pika.page/posts_feed.atom',
+          'https://alice.pika.page/feed',
+        ],
+        hint: { key: 'pika:posts', format: 'atom' },
+      }
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+    })
+
+    it('should return the Atom tag feed with and without its extension', () => {
+      const value = 'https://alice.pika.page/'
+      const params = { tag: 'tech' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://alice.pika.page/tag/tech/feed',
+          'https://alice.pika.page/tag/tech/feed.atom',
+        ],
+        hint: { key: 'pika:tag', format: 'atom' },
+      }
+      const pageFeeds = pika.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('tag', params, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [pika])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [pika])).toBeUndefined()
+    })
+  })
+})

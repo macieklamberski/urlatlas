@@ -1,0 +1,872 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedFormat, FeedHint, UrlParams } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { flickr } from './flickr.js'
+
+type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://www.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
+  ['https://api.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
+  ['https://flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
+  ['http://www.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?lang=en-us',
+    { key: 'flickr:forum', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=atom',
+    { key: 'flickr:forum', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=atom_1',
+    { key: 'flickr:forum', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=atom_03',
+    { key: 'flickr:forum', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=ATOM',
+    { key: 'flickr:forum', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss_200',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/forums.gne?format=rss_200',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss2',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss_091',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss_092',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=RSS2',
+    { key: 'flickr:forum', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne',
+    { key: 'flickr:recent', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/photos_public.gne?format=atom_1',
+    { key: 'flickr:recent', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?format=rss_200',
+    { key: 'flickr:recent', format: 'rss' },
+  ],
+  [
+    'http://api.flickr.com/services/feeds/photos_public.gne?format=rss_200',
+    { key: 'flickr:recent', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss2',
+    { key: 'flickr:recent', format: 'rss' },
+  ],
+  ['https://www.flickr.com/services/feeds/geo', { key: 'flickr:recent-geo', format: 'atom' }],
+  ['https://www.flickr.com/services/feeds/geo/', { key: 'flickr:recent-geo', format: 'atom' }],
+  [
+    'https://api.flickr.com/services/feeds/geo?format=atom',
+    { key: 'flickr:recent-geo', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?format=rss_200',
+    { key: 'flickr:recent-geo', format: 'rss' },
+  ],
+  [
+    'https://flickr.com/services/feeds/geo?format=rss_091',
+    { key: 'flickr:recent-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats',
+    { key: 'flickr:tag', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=&tags=cats',
+    { key: 'flickr:tag', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?tags=cats&format=atom_03',
+    { key: 'flickr:tag', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&format=rss_200',
+    { key: 'flickr:tag', format: 'rss' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?format=rss_200&lang=en-us&tags=cats',
+    { key: 'flickr:tag', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&format=rss',
+    { key: 'flickr:tag', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07',
+    { key: 'flickr:photos', format: 'atom' },
+  ],
+  [
+    'http://api.flickr.com/services/feeds/photos_public.gne?id=87654321@N07',
+    { key: 'flickr:photos', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/Services/Feeds/Photos_Public.gne?id=87654321@N07',
+    { key: 'flickr:photos', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?format=atom&id=87654321%40N07&lang=en-us',
+    { key: 'flickr:photos', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss_200',
+    { key: 'flickr:photos', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss2',
+    { key: 'flickr:photos', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07',
+    { key: 'flickr:faves', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&tags=cats',
+    { key: 'flickr:faves', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07',
+    { key: 'flickr:faves', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&format=atom',
+    { key: 'flickr:faves', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=atom_1',
+    { key: 'flickr:faves', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&format=rss_200',
+    { key: 'flickr:faves', format: 'rss' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_faves.gne?format=rss_200&lang=en-us&nsid=87654321%40N07',
+    { key: 'flickr:faves', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&format=rss_092',
+    { key: 'flickr:faves', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=rss',
+    { key: 'flickr:faves', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_pool.gne?id=42097308@N00',
+    { key: 'flickr:group-pool', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_pool.gne?id=42097308@N00&tags=cats',
+    { key: 'flickr:group-pool', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/groups_pool.gne?format=atom&id=42097308@N00&lang=en-us',
+    { key: 'flickr:group-pool', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_pool.gne?format=rss_200&id=42097308@N00',
+    { key: 'flickr:group-pool', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_pool.gne?id=42097308@N00&format=rss2',
+    { key: 'flickr:group-pool', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00',
+    { key: 'flickr:group-discuss', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&tags=cats',
+    { key: 'flickr:group-discuss', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&format=atom_1',
+    { key: 'flickr:group-discuss', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/groups_discuss.gne?format=rss_200&id=42097308%40N00&lang=en-us',
+    { key: 'flickr:group-discuss', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&format=rss_092',
+    { key: 'flickr:group-discuss', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00',
+    { key: 'flickr:group-photos', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/photos_public.gne?g=42097308@N00&format=atom',
+    { key: 'flickr:group-photos', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?format=rss_200&g=42097308%40N00',
+    { key: 'flickr:group-photos', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&format=rss',
+    { key: 'flickr:group-photos', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00',
+    { key: 'flickr:group-geo', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&lang=en-us',
+    { key: 'flickr:group-geo', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo/?g=42097308@N00&format=atom_03',
+    { key: 'flickr:group-geo', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&format=rss_200',
+    { key: 'flickr:group-geo', format: 'rss' },
+  ],
+  [
+    'https://flickr.com/services/feeds/geo/?g=42097308@N00&format=rss2',
+    { key: 'flickr:group-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&tags=cats',
+    { key: 'flickr:photos-tag', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&tags=cats&format=atom',
+    { key: 'flickr:photos-tag', format: 'atom' },
+  ],
+  [
+    'http://api.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321%40N07&tags=cats',
+    { key: 'flickr:photos-tag', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&tags=cats&format=rss_091',
+    { key: 'flickr:photos-tag', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photoset.gne?nsid=87654321@N07&set=72157600000000000',
+    { key: 'flickr:photoset', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photoset.gne?set=72157600000000000&nsid=87654321@N07&lang=en-us',
+    { key: 'flickr:photoset', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/photoset.gne?nsid=87654321@N07&set=72157600000000000&format=atom_1',
+    { key: 'flickr:photoset', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photoset.gne?set=72157600000000000&nsid=87654321@N07&format=rss_200',
+    { key: 'flickr:photoset', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photoset.gne?nsid=87654321@N07&set=72157600000000000&format=rss2',
+    { key: 'flickr:photoset', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07',
+    { key: 'flickr:contacts', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07&format=atom',
+    { key: 'flickr:contacts', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07&friends=0&display_all=1&format=rss_200',
+    { key: 'flickr:contacts', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07&format=rss',
+    { key: 'flickr:contacts', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07',
+    { key: 'flickr:photos-geo', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/geo?id=87654321@N07&format=atom_03',
+    { key: 'flickr:photos-geo', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo?format=rss_200&id=87654321%40N07&lang=en-us',
+    { key: 'flickr:photos-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07&format=rss_092',
+    { key: 'flickr:photos-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?tags=cats',
+    { key: 'flickr:tag-geo', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo/?tags=cats',
+    { key: 'flickr:tag-geo', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?id=&tags=cats',
+    { key: 'flickr:tag-geo', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/geo?tags=cats&format=atom',
+    { key: 'flickr:tag-geo', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?tags=cats&format=rss_200',
+    { key: 'flickr:tag-geo', format: 'rss' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo?tags=cats&format=rss2',
+    { key: 'flickr:tag-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&tags=cats',
+    { key: 'flickr:group-photos-tag', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&g=42097308@N00',
+    { key: 'flickr:group-photos-tag', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&tags=cats&format=atom_1',
+    { key: 'flickr:group-photos-tag', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&tags=cats&format=rss_200',
+    { key: 'flickr:group-photos-tag', format: 'rss' },
+  ],
+  [
+    'https://flickr.com/services/feeds/photos_public.gne?g=42097308@N00&tags=cats&format=rss',
+    { key: 'flickr:group-photos-tag', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07&tags=cats',
+    { key: 'flickr:photos-tag-geo', format: 'atom' },
+  ],
+  [
+    'https://flickr.com/services/feeds/geo?id=87654321@N07&tags=cats&format=atom',
+    { key: 'flickr:photos-tag-geo', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo?format=rss_200&id=87654321%40N07&tags=cats',
+    { key: 'flickr:photos-tag-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07&tags=cats&format=rss_091',
+    { key: 'flickr:photos-tag-geo', format: 'rss' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats',
+    { key: 'flickr:group-tag-geo', format: 'atom' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats&format=atom_03',
+    { key: 'flickr:group-tag-geo', format: 'atom' },
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats&format=rss_200',
+    { key: 'flickr:group-tag-geo', format: 'rss' },
+  ],
+  [
+    'https://flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats&format=rss2',
+    { key: 'flickr:group-tag-geo', format: 'rss' },
+  ],
+]
+
+const buildCases: Array<[FlickrKey, FeedFormat, UrlParams, string]> = [
+  ['forum', 'atom', {}, 'https://www.flickr.com/services/feeds/forums.gne'],
+  ['forum', 'rss', {}, 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200'],
+  ['recent', 'atom', {}, 'https://www.flickr.com/services/feeds/photos_public.gne'],
+  ['recent', 'rss', {}, 'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200'],
+  ['recent-geo', 'atom', {}, 'https://www.flickr.com/services/feeds/geo'],
+  ['recent-geo', 'rss', {}, 'https://www.flickr.com/services/feeds/geo?format=rss_200'],
+  [
+    'tag',
+    'atom',
+    { tags: 'cats' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats',
+  ],
+  [
+    'tag',
+    'rss',
+    { tags: 'cats' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&tags=cats',
+  ],
+  [
+    'photos',
+    'atom',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07',
+  ],
+  [
+    'photos',
+    'rss',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07',
+  ],
+  [
+    'faves',
+    'atom',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07',
+  ],
+  [
+    'faves',
+    'rss',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/photos_faves.gne?format=rss_200&id=87654321@N07',
+  ],
+  [
+    'group-pool',
+    'atom',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/groups_pool.gne?id=42097308@N00',
+  ],
+  [
+    'group-pool',
+    'rss',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/groups_pool.gne?format=rss_200&id=42097308@N00',
+  ],
+  [
+    'group-discuss',
+    'atom',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00',
+  ],
+  [
+    'group-discuss',
+    'rss',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?format=rss_200&id=42097308@N00',
+  ],
+  [
+    'group-photos',
+    'atom',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00',
+  ],
+  [
+    'group-photos',
+    'rss',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&g=42097308@N00',
+  ],
+  [
+    'group-geo',
+    'atom',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00',
+  ],
+  [
+    'group-geo',
+    'rss',
+    { id: '42097308@N00' },
+    'https://www.flickr.com/services/feeds/geo/?format=rss_200&g=42097308@N00',
+  ],
+  [
+    'photos-tag',
+    'atom',
+    { id: '87654321@N07', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&tags=cats',
+  ],
+  [
+    'photos-tag',
+    'rss',
+    { id: '87654321@N07', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07&tags=cats',
+  ],
+  [
+    'photoset',
+    'atom',
+    { id: '87654321@N07', set: '72157600000000000' },
+    'https://www.flickr.com/services/feeds/photoset.gne?nsid=87654321@N07&set=72157600000000000',
+  ],
+  [
+    'photoset',
+    'rss',
+    { id: '87654321@N07', set: '72157600000000000' },
+    'https://www.flickr.com/services/feeds/photoset.gne?format=rss_200&nsid=87654321@N07&set=72157600000000000',
+  ],
+  [
+    'contacts',
+    'atom',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07',
+  ],
+  [
+    'contacts',
+    'rss',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/photos_friends.gne?format=rss_200&user_id=87654321@N07',
+  ],
+  [
+    'photos-geo',
+    'atom',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07',
+  ],
+  [
+    'photos-geo',
+    'rss',
+    { id: '87654321@N07' },
+    'https://www.flickr.com/services/feeds/geo?format=rss_200&id=87654321@N07',
+  ],
+  ['tag-geo', 'atom', { tags: 'cats' }, 'https://www.flickr.com/services/feeds/geo?tags=cats'],
+  [
+    'tag-geo',
+    'rss',
+    { tags: 'cats' },
+    'https://www.flickr.com/services/feeds/geo?format=rss_200&tags=cats',
+  ],
+  [
+    'group-photos-tag',
+    'atom',
+    { id: '42097308@N00', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&tags=cats',
+  ],
+  [
+    'group-photos-tag',
+    'rss',
+    { id: '42097308@N00', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&g=42097308@N00&tags=cats',
+  ],
+  [
+    'photos-tag-geo',
+    'atom',
+    { id: '87654321@N07', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07&tags=cats',
+  ],
+  [
+    'photos-tag-geo',
+    'rss',
+    { id: '87654321@N07', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/geo?format=rss_200&id=87654321@N07&tags=cats',
+  ],
+  [
+    'group-tag-geo',
+    'atom',
+    { id: '42097308@N00', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats',
+  ],
+  [
+    'group-tag-geo',
+    'rss',
+    { id: '42097308@N00', tags: 'cats' },
+    'https://www.flickr.com/services/feeds/geo/?format=rss_200&g=42097308@N00&tags=cats',
+  ],
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://api.flickr.com/services/feeds/forums.gne',
+    'https://www.flickr.com/services/feeds/forums.gne',
+  ],
+  [
+    'http://flickr.com/services/feeds/forums.gne',
+    'https://www.flickr.com/services/feeds/forums.gne',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=atom',
+    'https://www.flickr.com/services/feeds/forums.gne',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=atom_03',
+    'https://www.flickr.com/services/feeds/forums.gne',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss',
+    'https://www.flickr.com/services/feeds/forums.gne?format=rss_200',
+  ],
+  [
+    'https://api.flickr.com/services/feeds/forums.gne?lang=en-us',
+    'https://www.flickr.com/services/feeds/forums.gne?lang=en-us',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss2',
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/geo?format=rss',
+    'https://www.flickr.com/services/feeds/geo?format=rss_200',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&format=rss',
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&tags=cats',
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07',
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_public.gne?format=atom&id=87654321%40N07&lang=en-us',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321%40N07&lang=en-us',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss2',
+    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=atom',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=rss_200',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?format=rss_200&id=87654321@N07',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=rss',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?format=rss_200&id=87654321@N07',
+  ],
+  [
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&format=rss_092',
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?format=rss_200&id=42097308@N00',
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photoset.gne?set=72157600000000000&nsid=87654321@N07',
+    'https://www.flickr.com/services/feeds/photoset.gne?nsid=87654321@N07&set=72157600000000000',
+  ],
+  [
+    'https://api.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07',
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo/?g=42097308@N00',
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00',
+  ],
+]
+
+describe('flickr', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(flickr.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a format value Flickr does not know', () => {
+      const value =
+        'https://api.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=feed-rss_200'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the JSON format of the forum feed', () => {
+      const value = 'https://www.flickr.com/services/feeds/forums.gne?format=json'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a favorites feed without a member', () => {
+      const value = 'https://www.flickr.com/services/feeds/photos_faves.gne'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group pool feed without a group', () => {
+      const value = 'https://www.flickr.com/services/feeds/groups_pool.gne'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an album feed without a set', () => {
+      const value = 'https://www.flickr.com/services/feeds/photoset.gne?nsid=87654321@N07'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an album feed without a member', () => {
+      const value = 'https://www.flickr.com/services/feeds/photoset.gne?set=72157600000000000'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a contacts feed naming the member by id', () => {
+      const value = 'https://www.flickr.com/services/feeds/photos_friends.gne?id=87654321@N07'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path no row holds', () => {
+      const value = 'https://www.flickr.com/services/feeds/activity.gne'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a photostream page', () => {
+      const value = 'https://www.flickr.com/photos/87654321@N07/'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the forum feed on another flickr.com subdomain', () => {
+      const value = 'https://m.flickr.com/services/feeds/forums.gne'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a photostream feed path on another host', () => {
+      const value = 'https://example.com/services/feeds/photos_public.gne?id=87654321@N07'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not a url'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it.each(buildCases)('should build the %s feed as %s', (key, format, value, expected) => {
+      expect(flickr.feeds.getFeedUrl(key, value, format)).toBe(expected)
+    })
+
+    it('should build the Atom feed where no format is asked for', () => {
+      const expected = 'https://www.flickr.com/services/feeds/forums.gne'
+
+      expect(flickr.feeds.getFeedUrl('forum')).toBe(expected)
+    })
+
+    it('should encode a space and an & in a tag', () => {
+      const value = { tags: 'black cats&dogs' }
+      const expected =
+        'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&tags=black%20cats%26dogs'
+
+      expect(flickr.feeds.getFeedUrl('tag', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = {}
+
+      expect(flickr.feeds.getFeedUrl('tag', value, 'atom')).toBeUndefined()
+    })
+
+    it('should return undefined for the album feed without a set', () => {
+      const value = { id: '87654321@N07' }
+
+      expect(flickr.feeds.getFeedUrl('photoset', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the RSS photostream feed with its hint', () => {
+      const value = { id: '87654321@N07' }
+      const expected: FeedEntry = {
+        uri: 'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07',
+        hint: { key: 'flickr:photos', format: 'rss' },
+      }
+
+      expect(flickr.feeds.getFeedEntry('photos', value, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the forum feed on the www host alone', () => {
+      const expected: FeedEntry = {
+        uri: 'https://www.flickr.com/services/feeds/forums.gne',
+        hint: { key: 'flickr:forum', format: 'atom' },
+      }
+
+      expect(flickr.feeds.getFeedSpellings('forum', {}, 'atom')).toEqual(expected)
+    })
+
+    it('should add the spelling on the host and scheme of a bare-host page over http', () => {
+      const value = 'http://flickr.com/photos/87654321@N07/'
+      const expected: FeedEntry = {
+        uri: [
+          'https://www.flickr.com/services/feeds/forums.gne',
+          'http://flickr.com/services/feeds/forums.gne',
+        ],
+        hint: { key: 'flickr:forum', format: 'atom' },
+      }
+      const spellings = flickr.feeds.forUrl(value)?.getFeedSpellings('forum', {}, 'atom')
+
+      expect(spellings).toEqual(expected)
+    })
+
+    it('should add the spelling on the API host of a feed there', () => {
+      const value = 'https://api.flickr.com/services/feeds/forums.gne'
+      const expected: FeedEntry = {
+        uri: [
+          'https://www.flickr.com/services/feeds/forums.gne?format=rss_200',
+          'https://api.flickr.com/services/feeds/forums.gne?format=rss_200',
+        ],
+        hint: { key: 'flickr:forum', format: 'rss' },
+      }
+      const spellings = flickr.feeds.forUrl(value)?.getFeedSpellings('forum', {}, 'rss')
+
+      expect(spellings).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [flickr])).toBe(expected)
+    })
+
+    it('should return undefined for the forum feed already on its main URL', () => {
+      const value = 'https://www.flickr.com/services/feeds/forums.gne'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+
+    it('should return undefined for the RSS forum feed already on its main URL', () => {
+      const value = 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+
+    it('should return undefined for a photostream feed already on its main URL', () => {
+      const value = 'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+
+    it('should return undefined for a format value Flickr does not know', () => {
+      const value = 'https://www.flickr.com/services/feeds/forums.gne?format=json'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+
+    it('should return undefined for a photostream page', () => {
+      const value = 'https://www.flickr.com/photos/87654321@N07/'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+
+    it('should return undefined for a photostream feed path on another host', () => {
+      const value = 'https://example.com/services/feeds/photos_public.gne?id=87654321@N07'
+
+      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+  })
+})

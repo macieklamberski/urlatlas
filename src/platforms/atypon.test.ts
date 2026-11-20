@@ -1,0 +1,371 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { atypon } from './atypon.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  [
+    'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
+    { key: 'atypon:journal', format: 'rdf' },
+  ],
+  [
+    'https://www.tandfonline.com/action/showFeed?ai=2a7&feed=rss&jc=example&mi=3dg6fv&type=etoc&ui=0',
+    { key: 'atypon:journal', format: 'rdf' },
+  ],
+  [
+    'http://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
+    { key: 'atypon:journal', format: 'rdf' },
+  ],
+  [
+    'https://www.science.org/action/showFeed/feed?jc=example&type=etoc',
+    { key: 'atypon:journal', format: 'rdf' },
+  ],
+  ['https://www.tandfonline.com/feed/rss/example', { key: 'atypon:journal', format: 'rdf' }],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
+    { key: 'atypon:journal', format: 'rss' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?jc=12345678&type=etoc',
+    { key: 'atypon:journal', format: 'rss' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
+    { key: 'atypon:journal', format: 'rss' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/feed/12345678/most-cited',
+    { key: 'atypon:most-cited', format: 'rss' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',
+    { key: 'atypon:most-cited', format: 'rss' },
+  ],
+  [
+    'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+    { key: 'atypon:ahead-of-print', format: 'rdf' },
+  ],
+  [
+    'http://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+    { key: 'atypon:ahead-of-print', format: 'rdf' },
+  ],
+  [
+    'https://www.science.org/action/showFeed/feed?jc=example&type=axatoc',
+    { key: 'atypon:ahead-of-print', format: 'rdf' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=axatoc',
+    { key: 'atypon:ahead-of-print', format: 'rdf' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed?feed=rss&mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
+    { key: 'atypon:search', format: 'rdf' },
+  ],
+  [
+    'https://dl.acm.org/action/showFeed/feed?mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
+    { key: 'atypon:search', format: 'rdf' },
+  ],
+  [
+    'https://epubs.siam.org/action/showFeed?tagCode=topic-example&taxonomyCode=topics&type=searchTopic',
+    { key: 'atypon:topic' },
+  ],
+]
+
+const hostCases = [
+  'https://ascelibrary.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://epubs.siam.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://journals.sagepub.com/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://pubsonline.informs.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://www.healthaffairs.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://www.journals.uchicago.edu/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://www.liebertpub.com/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://www.nejm.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=example',
+  'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  [
+    'https://www.science.org/action/showFeed/feed?jc=example&type=etoc',
+    'https://www.science.org/action/showFeed?feed=rss&jc=example&type=etoc',
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?jc=12345678&type=etoc',
+    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+  ],
+  [
+    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
+    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+  ],
+  [
+    'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+  ],
+  [
+    'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',
+    'https://onlinelibrary.wiley.com/feed/12345678/most-cited',
+  ],
+  [
+    'https://www.science.org/action/showFeed/feed?jc=example&type=axatoc',
+    'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+  ],
+  [
+    'https://dl.acm.org/action/showFeed/feed?mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
+    'https://dl.acm.org/action/showFeed?feed=rss&mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
+  ],
+  [
+    'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
+    'https://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc',
+  ],
+]
+
+describe('atypon', () => {
+  describe('hosts', () => {
+    it('should list the journal hosts', () => {
+      const expected = {
+        exact: [
+          'ascelibrary.org',
+          'dl.acm.org',
+          'epubs.siam.org',
+          'journals.sagepub.com',
+          'onlinelibrary.wiley.com',
+          'pubsonline.informs.org',
+          'www.healthaffairs.org',
+          'www.journals.uchicago.edu',
+          'www.liebertpub.com',
+          'www.nejm.org',
+          'www.science.org',
+          'www.tandfonline.com',
+        ],
+      }
+
+      expect(atypon.hosts).toEqual(expected)
+    })
+  })
+
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it.each(hostCases)('should return the RSS 1.0 journal hint of %s', (value) => {
+      const expected: FeedHint = { key: 'atypon:journal', format: 'rdf' }
+
+      expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a journal page', () => {
+      const value = 'https://www.tandfonline.com/toc/example/current'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a most cited feed outside Wiley', () => {
+      const value = 'https://www.tandfonline.com/feed/example/most-cited'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a most recent feed outside Wiley', () => {
+      const value = 'https://www.tandfonline.com/feed/example/most-recent'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the short journal feed outside Taylor & Francis', () => {
+      const value = 'https://www.science.org/feed/rss/example'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a journal feed without its feed parameter', () => {
+      const value = 'https://www.tandfonline.com/action/showFeed?type=etoc&jc=example'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed of a type no row has', () => {
+      const value = 'https://www.tandfonline.com/action/showFeed?type=other&feed=rss&jc=example'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a journal feed on another host', () => {
+      const value = 'https://example.com/action/showFeed?type=etoc&feed=rss&jc=example'
+
+      expect(atypon.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS journal feed on Wiley', () => {
+      const value = { code: '12345678' }
+      const expected =
+        'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc'
+
+      expect(atypon.feeds.getFeedUrl('journal', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the most cited feed on Wiley', () => {
+      const value = { code: '12345678' }
+      const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
+
+      expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the most cited feed without a journal code', () => {
+      const value = {}
+
+      expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the Wiley journal feed under each of its spellings', () => {
+      const value = { code: '12345678' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+          'https://onlinelibrary.wiley.com/action/showFeed/feed?jc=12345678&type=etoc',
+          'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
+        ],
+        hint: { key: 'atypon:journal', format: 'rss' },
+      }
+
+      expect(atypon.feeds.getFeedSpellings('journal', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the most cited feed under each of its spellings', () => {
+      const value = { code: '12345678' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://onlinelibrary.wiley.com/feed/12345678/most-cited',
+          'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',
+        ],
+        hint: { key: 'atypon:most-cited', format: 'rss' },
+      }
+
+      expect(atypon.feeds.getFeedSpellings('most-cited', value, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the RSS 1.0 journal feed on the host of a page', () => {
+      const value = 'https://www.tandfonline.com/toc/example/current'
+      const params = { code: 'example' }
+      const expected = 'https://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc'
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('journal', params, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should keep the http scheme of a page in the RSS 1.0 journal feed', () => {
+      const value = 'http://www.tandfonline.com/toc/example/current'
+      const params = { code: 'example' }
+      const expected = 'http://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc'
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('journal', params, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the RSS journal feed over https for an http Wiley page', () => {
+      const value = 'http://onlinelibrary.wiley.com/journal/12345678'
+      const params = { code: '12345678' }
+      const expected =
+        'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc'
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('journal', params, 'rss')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the ahead of print feed on the host of a page', () => {
+      const value = 'https://www.science.org/toc/example/current'
+      const params = { code: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+        hint: { key: 'atypon:ahead-of-print', format: 'rdf' },
+      }
+      const aheadOfPrint = atypon.feeds.forUrl(value)?.getFeedEntry('ahead-of-print', params, 'rdf')
+
+      expect(aheadOfPrint).toEqual(expected)
+    })
+
+    it('should keep the http scheme of a Wiley page in the ahead of print feed', () => {
+      const value = 'http://onlinelibrary.wiley.com/journal/12345678'
+      const params = { code: '12345678' }
+      const expected =
+        'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=axatoc'
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('ahead-of-print', params, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the feed of a search with its query encoded', () => {
+      const value = 'https://dl.acm.org/journal/example'
+      const params = { query: '&AllField=example search' }
+      const expected =
+        'https://dl.acm.org/action/showFeed?feed=rss&query=%26AllField=example%20search&type=search'
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('search', params, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the feed of a topic', () => {
+      const value = 'https://epubs.siam.org/journal/example'
+      const params = {
+        taxonomy: 'topics',
+        tag: 'topic-example',
+      }
+      const expected =
+        'https://epubs.siam.org/action/showFeed?tagCode=topic-example&taxonomyCode=topics&type=searchTopic'
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('topic', params)
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return undefined for the topic feed without a tag', () => {
+      const value = 'https://epubs.siam.org/journal/example'
+      const params = { taxonomy: 'topics' }
+      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('topic', params)
+
+      expect(feedUrl).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not a url'
+
+      expect(atypon.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [atypon])).toBe(expected)
+    })
+
+    it('should return undefined for a journal feed already on its main URL', () => {
+      const value = 'https://www.science.org/action/showFeed?feed=rss&jc=example&type=etoc'
+
+      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+    })
+
+    it('should return undefined for a most cited feed already on its main URL', () => {
+      const value = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
+
+      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+    })
+
+    it('should return undefined for an ahead of print feed over http', () => {
+      const value = 'http://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc'
+
+      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+    })
+
+    it('should return undefined for a most cited feed outside Wiley', () => {
+      const value = 'https://www.tandfonline.com/feed/example/most-cited'
+
+      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+    })
+  })
+})

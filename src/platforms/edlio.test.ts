@@ -1,0 +1,159 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { edlio } from './edlio.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
+  ['http://example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
+  ['https://example.edlio.com/apps/news/rss?categoryid=12345', { key: 'edlio:news-category' }],
+  ['http://example.edlio.com/apps/news/rss?categoryid=12345', { key: 'edlio:news-category' }],
+  [
+    'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
+    { key: 'edlio:assignments' },
+  ],
+]
+
+const leftAloneUrls = [
+  'https://example.edlio.com/apps/news/rss',
+  'http://example.edlio.com/apps/news/rss',
+  'https://example.edlio.com/apps/news/rss?categoryid=12345',
+  'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
+  'https://example.edlio.com/apps/news/',
+  'https://example.com/apps/news/rss',
+]
+
+describe('edlio', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(edlio.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a news page', () => {
+      const value = 'https://example.edlio.com/apps/news/'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a class page', () => {
+      const value = 'https://example.edlio.com/apps/classes/67890/'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an assignments feed without a class id', () => {
+      const value = 'https://example.edlio.com/apps/classes/assignment_rss.jsp'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.edlio.com/apps/news/rss'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex', () => {
+      const value = 'https://edlio.com/apps/news/rss'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www subdomain of a school', () => {
+      const value = 'https://www.example.edlio.com/apps/news/rss'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://news.example.edlio.com/apps/news/rss'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a custom domain', () => {
+      const value = 'https://example.com/apps/news/rss'
+
+      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the news feed of the school a page is on', () => {
+      const value = 'https://example.edlio.com/apps/news/'
+      const expected = 'https://example.edlio.com/apps/news/rss'
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the news feed of a category', () => {
+      const value = 'https://example.edlio.com/apps/news/'
+      const params = { categoryId: '12345' }
+      const expected = 'https://example.edlio.com/apps/news/rss?categoryid=12345'
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news-category', params)).toBe(expected)
+    })
+
+    it('should build the assignments feed of a class', () => {
+      const value = 'https://example.edlio.com/apps/classes/67890/'
+      const params = { classId: '67890' }
+      const expected = 'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890'
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('assignments', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http school', () => {
+      const value = 'http://example.edlio.com/'
+      const expected = 'http://example.edlio.com/apps/news/rss'
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the news feed of a school on its own domain', () => {
+      const value = 'https://www.example.org/apps/pages/about'
+      const expected = 'https://www.example.org/apps/news/rss'
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
+    })
+
+    it('should build the assignments feed of a class on a school on its own domain', () => {
+      const value = 'https://www.example.org/apps/classes/67890/'
+      const params = { classId: '67890' }
+      const expected = 'https://www.example.org/apps/classes/assignment_rss.jsp?classREC_ID=67890'
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('assignments', params)).toBe(expected)
+    })
+
+    it('should return undefined for the category feed without a category id', () => {
+      const value = 'https://example.edlio.com/apps/news/'
+      const params = {}
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('news-category', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the assignments feed without a class id', () => {
+      const value = 'https://example.edlio.com/apps/news/'
+      const params = {}
+      const pageFeeds = edlio.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('assignments', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the news feed without a page', () => {
+      expect(edlio.feeds.getFeedUrl('news')).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [edlio])).toBeUndefined()
+    })
+  })
+})

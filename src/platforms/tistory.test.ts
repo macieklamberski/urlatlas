@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { tistory } from './tistory.js'
+
+const claimedUrls = [
+  'https://alice.tistory.com/rss',
+  'https://alice.tistory.com/rss/',
+  'http://alice.tistory.com/rss',
+  'https://alice.tistory.com/feed',
+  'https://alice.tistory.com/index.xml',
+]
+
+const mainUrlCases: Array<[string, string]> = [
+  ['https://alice.tistory.com/feed', 'https://alice.tistory.com/rss'],
+  ['http://alice.tistory.com/feed', 'http://alice.tistory.com/rss'],
+  ['https://alice.tistory.com/index.xml', 'https://alice.tistory.com/rss'],
+]
+
+const leftAloneUrls = [
+  'https://alice.tistory.com/rss',
+  'http://alice.tistory.com/rss',
+  'https://alice.tistory.com/rss/',
+  'https://alice.tistory.com/123',
+  'https://tistory.com/feed',
+  'https://example.com/feed',
+]
+
+describe('tistory', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedUrls)('should return the blog hint of %s', (value) => {
+      const expected = { key: 'tistory:blog' }
+
+      expect(tistory.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://alice.tistory.com/123'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the blog home', () => {
+      const value = 'https://alice.tistory.com/'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path below a category', () => {
+      const value = 'https://alice.tistory.com/category/rss'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://tistory.com/rss'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host', () => {
+      const value = 'https://www.tistory.com/rss'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://blog.alice.tistory.com/rss'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/rss'
+
+      expect(tistory.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of the blog a post page is on', () => {
+      const value = 'https://alice.tistory.com/123'
+      const expected = 'https://alice.tistory.com/rss'
+      const pageFeeds = tistory.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http blog', () => {
+      const value = 'http://alice.tistory.com/123'
+      const expected = 'http://alice.tistory.com/rss'
+      const pageFeeds = tistory.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed without a page', () => {
+      expect(tistory.feeds.getFeedUrl('blog')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the blog feed at /rss, /feed and /index.xml', () => {
+      const value = 'https://alice.tistory.com/123'
+      const expected: FeedEntry = {
+        uri: [
+          'https://alice.tistory.com/rss',
+          'https://alice.tistory.com/feed',
+          'https://alice.tistory.com/index.xml',
+        ],
+        hint: { key: 'tistory:blog' },
+      }
+      const pageFeeds = tistory.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('blog')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [tistory])).toBe(expected)
+    })
+
+    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [tistory])).toBeUndefined()
+    })
+  })
+})

@@ -1,0 +1,151 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, FeedHint } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { colorMeShop } from './colorMeShop.js'
+
+const claimedCases: Array<[string, FeedHint]> = [
+  ['https://example.shop-pro.jp/?mode=rss', { key: 'color-me-shop:products', format: 'rdf' }],
+  ['https://example.shop-pro.jp/?mode=atom', { key: 'color-me-shop:products', format: 'atom' }],
+  ['http://example.shop-pro.jp/?mode=rss', { key: 'color-me-shop:products', format: 'rdf' }],
+  ['http://example.shop-pro.jp/?mode=atom', { key: 'color-me-shop:products', format: 'atom' }],
+]
+
+describe('colorMeShop', () => {
+  describe('getFeedHint', () => {
+    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+      expect(colorMeShop.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a product page', () => {
+      const value = 'https://example.shop-pro.jp/?pid=12345'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the home page of a shop', () => {
+      const value = 'https://example.shop-pro.jp/'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a mode that names no feed', () => {
+      const value = 'https://example.shop-pro.jp/?mode=cate'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed mode on a path below the root', () => {
+      const value = 'https://example.shop-pro.jp/feed?mode=rss'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed of a blog on a nested subdomain', () => {
+      const value = 'http://blog.example.shop-pro.jp/?mode=atom'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the apex domain', () => {
+      const value = 'https://shop-pro.jp/?mode=rss'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the www host', () => {
+      const value = 'https://www.shop-pro.jp/?mode=rss'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a shop domain', () => {
+      const value = 'https://www.example.com/?mode=rss'
+
+      expect(colorMeShop.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should return undefined for the products feed without a page', () => {
+      const value = {}
+
+      expect(colorMeShop.feeds.getFeedUrl('products', value, 'rdf')).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the rdf feed of the shop a product page is on', () => {
+      const value = 'https://example.shop-pro.jp/?pid=12345'
+      const expected = 'https://example.shop-pro.jp/?mode=rss'
+      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the atom feed of the shop a product page is on', () => {
+      const value = 'https://example.shop-pro.jp/?pid=12345'
+      const expected = 'https://example.shop-pro.jp/?mode=atom'
+      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'atom')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should keep the http scheme of the page', () => {
+      const value = 'http://example.shop-pro.jp/'
+      const expected = 'http://example.shop-pro.jp/?mode=rss'
+      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should build the feed of a shop on its own domain', () => {
+      const value = 'https://www.example.com/'
+      const expected = 'https://www.example.com/?mode=rss'
+      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+
+      expect(feedUrl).toBe(expected)
+    })
+
+    it('should return the rdf feed with its format in the hint', () => {
+      const value = 'https://example.shop-pro.jp/'
+      const expected: FeedEntry = {
+        uri: 'https://example.shop-pro.jp/?mode=rss',
+        hint: { key: 'color-me-shop:products', format: 'rdf' },
+      }
+      const feed = colorMeShop.feeds.forUrl(value)?.getFeedEntry('products', {}, 'rdf')
+
+      expect(feed).toEqual(expected)
+    })
+
+    it('should return the atom feed with its format in the hint', () => {
+      const value = 'https://example.shop-pro.jp/'
+      const expected: FeedEntry = {
+        uri: 'https://example.shop-pro.jp/?mode=atom',
+        hint: { key: 'color-me-shop:products', format: 'atom' },
+      }
+      const feed = colorMeShop.feeds.forUrl(value)?.getFeedEntry('products', {}, 'atom')
+
+      expect(feed).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a feed over https', () => {
+      const value = 'https://example.shop-pro.jp/?mode=rss'
+
+      expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed over http', () => {
+      const value = 'http://example.shop-pro.jp/?mode=atom'
+
+      expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a shop domain', () => {
+      const value = 'http://www.example.com/?mode=rss'
+
+      expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
+    })
+  })
+})
