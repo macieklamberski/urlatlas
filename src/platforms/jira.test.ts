@@ -47,6 +47,13 @@ describe('jira', () => {
       expect(jira.feeds.getFeedHint(value)).toEqual(expected)
     })
 
+    it('should return the site hint for an empty key', () => {
+      const value = 'https://acme.atlassian.net/activity?key='
+      const expected: FeedHint = { key: 'jira:site' }
+
+      expect(jira.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
     it('should return undefined for an issue page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
 
@@ -152,6 +159,15 @@ describe('jira', () => {
 
     it('should return undefined for a project feed without a root', () => {
       const value = jira.feeds.getFeedUrl('project', { key: 'ABC' })
+
+      expect(value).toBeUndefined()
+    })
+
+    it('should return undefined for a project feed with an empty key', () => {
+      const value = jira.feeds.getFeedUrl('project', {
+        root: 'https://jira.example.org',
+        key: '',
+      })
 
       expect(value).toBeUndefined()
     })

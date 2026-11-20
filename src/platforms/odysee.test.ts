@@ -58,6 +58,31 @@ describe('odysee', () => {
 
       expect(odysee.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return the hint of a claim ID in uppercase hex', () => {
+      const value = 'https://odysee.com/$/rss/@alice:3F'
+      const expected: FeedHint = { key: 'odysee:videos' }
+
+      expect(odysee.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a claim ID that is not hex', () => {
+      const value = 'https://odysee.com/$/rss/@alice:3g'
+
+      expect(odysee.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a claim ID that is not hex in its own path segment', () => {
+      const value = 'https://odysee.com/$/rss/@alice/3g'
+
+      expect(odysee.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a second colon after the channel name', () => {
+      const value = 'https://odysee.com/$/rss/@alice:5:6'
+
+      expect(odysee.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -73,6 +98,18 @@ describe('odysee', () => {
 
     it('should return undefined for a channel page', () => {
       const value = 'https://www.odysee.com/@alice.example:5'
+
+      expect(getMainFeedUrl(value, [odysee])).toBeUndefined()
+    })
+
+    it('should return undefined for a claim ID that is not hex', () => {
+      const value = 'https://www.odysee.com/$/rss/@alice/3g'
+
+      expect(getMainFeedUrl(value, [odysee])).toBeUndefined()
+    })
+
+    it('should return undefined for a second colon after the channel name', () => {
+      const value = 'https://www.odysee.com/$/rss/@alice:5:6'
 
       expect(getMainFeedUrl(value, [odysee])).toBeUndefined()
     })
@@ -102,6 +139,18 @@ describe('odysee', () => {
 
     it('should return undefined for a videos feed without a claim ID', () => {
       const value = odysee.feeds.getFeedUrl('videos', { name: 'alice' })
+
+      expect(value).toBeUndefined()
+    })
+
+    it('should return undefined for a claim ID that is not hex', () => {
+      const value = odysee.feeds.getFeedUrl('videos', { name: 'alice', claimId: '3g' })
+
+      expect(value).toBeUndefined()
+    })
+
+    it('should return undefined for a colon in a channel name', () => {
+      const value = odysee.feeds.getFeedUrl('videos', { name: 'alice:5', claimId: '6' })
 
       expect(value).toBeUndefined()
     })
