@@ -6,8 +6,9 @@ import feeds from './feeds.jsonc'
 const checkList: Record<string, Record<string, unknown>> = feeds
 const entries = Object.values(checkList).flatMap((kinds) => Object.entries(kinds))
 
+// A kind with no public sample holds `false`, with its reason in a comment beside it.
 const isSkip = (entry: unknown): boolean => {
-  return typeof entry === 'object' && entry !== null && 'skip' in entry && isString(entry.skip)
+  return entry === false
 }
 
 const isSample = (entry: unknown): boolean => {
@@ -27,7 +28,7 @@ describe('feeds check list', () => {
     expect(value).toEqual(expected)
   })
 
-  it('should hold only sample URLs and skips with a reason', () => {
+  it('should hold only sample URLs and skips', () => {
     const value = entries
       .filter(([, entry]) => !isSkip(entry) && !isSample(entry))
       .map(([key]) => key)
