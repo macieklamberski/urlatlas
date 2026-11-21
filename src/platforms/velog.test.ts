@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { velog } from './velog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -23,6 +23,27 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://api.velog.io/rss', 'https://v2.velog.io/rss'],
   ['http://v2.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
   ['http://v2.velog.io/rss', 'https://v2.velog.io/rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://velog.io/@alice', 'user', { username: 'alice' }],
+  ['https://velog.io/@alice/posts', 'user', { username: 'alice', tail: 'posts' }],
+  ['https://velog.io/@alice/series', 'user', { username: 'alice', tail: 'series' }],
+  ['https://velog.io/@alice/about', 'user', { username: 'alice', tail: 'about' }],
+  ['https://velog.io/@alice/some-post-slug', 'user', { username: 'alice', tail: 'some-post-slug' }],
+  ['https://www.velog.io/@alice', 'user', { username: 'alice' }],
+  ['https://velog.io/@%EA%B9%80', 'user', { username: '김' }],
+  ['https://velog.io/@%E0%A4%A', 'user', { username: '%25E0%25A4%25A' }],
+  ['https://velog.io/tags/react', 'home', { tail: 'tags/react' }],
+  ['https://velog.io/', 'home', {}],
+  ['https://velog.io', 'home', {}],
+  ['https://velog.io/trending', 'home', { tail: 'trending' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/@alice',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('velog', () => {
@@ -138,6 +159,19 @@ describe('velog', () => {
       const value = 'https://velog.io/rss/alice_dev'
 
       expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = velog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(velog.pages.read(value)).toBeUndefined()
     })
   })
 })

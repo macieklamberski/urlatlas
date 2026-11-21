@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { odysee } from './odysee.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -28,6 +28,38 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.odysee.com/$/rss/@alice/3f', 'https://odysee.com/$/rss/@alice:3f'],
   ['https://www.odysee.com/$/rss/@alice.example:5', 'https://odysee.com/$/rss/@alice.example:5'],
   ['http://odysee.com/$/rss/@alice.example:5', 'https://odysee.com/$/rss/@alice.example:5'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://odysee.com/@alice:f', 'channel', { name: 'alice', claimId: 'f' }],
+  ['https://odysee.com/@alice', 'channel', { name: 'alice' }],
+  [
+    'https://odysee.com/@lbry:3f/some-video:abc',
+    'channel',
+    { name: 'lbry', claimId: '3f', tail: 'some-video:abc' },
+  ],
+  ['https://www.odysee.com/@lbry:3f', 'channel', { name: 'lbry', claimId: '3f' }],
+  ['https://odysee.com/@Alice:F', 'channel', { name: 'Alice', claimId: 'F' }],
+  ['https://odysee.com/@%C3%A9lise', 'channel', { name: 'élise' }],
+  ['https://odysee.com/@%C3%A9lise:3f', 'channel', { name: 'élise', claimId: '3f' }],
+  ['https://odysee.com/@news%23daily:3f', 'channel', { name: 'news#daily', claimId: '3f' }],
+  ['https://odysee.com/%40bob%3A0', 'channel', { name: 'bob', claimId: '0' }],
+  ['https://odysee.com/@%E0%A4%A', 'channel', { name: '%25E0%25A4%25A' }],
+  [
+    'https://odysee.com/@lbry:3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
+    'channel',
+    { name: 'lbry', claimId: '3fda836a92faaceedfe398225fb9b2ee2ed1f01a' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://odysee.com/@lbry:3g',
+  'https://odysee.com/$/discover',
+  'https://odysee.com/hello-world:a',
+  'https://odysee.com/',
+  'https://example.com/@alice:f',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('odysee', () => {
@@ -166,6 +198,19 @@ describe('odysee', () => {
       }
 
       expect(value).toEqual(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = odysee.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(odysee.pages.read(value)).toBeUndefined()
     })
   })
 })
