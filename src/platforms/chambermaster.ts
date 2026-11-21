@@ -1,7 +1,7 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A chamber's feeds on its chambermaster.com or memberzone.com subdomain redirect to the sign-in
 // page over http and https alike, so the table only claims them there.
@@ -39,5 +39,5 @@ const pages = pageRows([])
 export const chambermaster = {
   hosts,
   feeds: defineFeedUrls('chambermaster', feeds, options),
-  pages: defineUrls(pages, options),
+  pages: definePageUrls(pages, options),
 } satisfies Platform

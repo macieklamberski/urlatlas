@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A site of any domain is known only by its headers, so its feeds are built here but not claimed.
 // The root holds the sub-path the site is installed under.
@@ -17,5 +17,5 @@ const pages = pageRows([])
 
 export const spip = {
   feeds: defineFeedUrls('spip', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

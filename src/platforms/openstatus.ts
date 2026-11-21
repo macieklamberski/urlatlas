@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // stpg.dev is OpenStatus's short domain, and serves every status page under the same slug.
 const hosts = { tenants: ['openstatus.dev', 'stpg.dev'] }
@@ -18,5 +18,5 @@ const pages = pageRows([])
 export const openstatus = {
   hosts,
   feeds: defineFeedUrls('openstatus', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

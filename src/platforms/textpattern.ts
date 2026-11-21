@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A site on any host is known only by its generator tag, which a feed URL does not carry, so the
 // feeds are built under the site root and never claimed.
@@ -18,5 +18,5 @@ const pages = pageRows([])
 
 export const textpattern = {
   feeds: defineFeedUrls('textpattern', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

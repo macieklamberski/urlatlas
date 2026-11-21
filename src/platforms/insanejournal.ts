@@ -1,8 +1,8 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The hosts that name a journal by the first path segment, so a feed there sits under that name.
@@ -113,5 +113,5 @@ const pages = pageRows([])
 export const insanejournal = {
   hosts,
   feeds: defineFeedUrls('insanejournal', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['postype.com', 'www.postype.com'], tenants: ['postype.com'] }
 
@@ -23,5 +23,5 @@ const pages = pageRows([
 export const postype = {
   hosts,
   feeds: defineFeedUrls('postype', feeds, { hosts: { tenants: hosts.tenants } }),
-  pages: defineUrls(pages, { isFallThrough: true }),
+  pages: definePageUrls(pages),
 } satisfies Platform

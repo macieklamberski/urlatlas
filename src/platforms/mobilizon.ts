@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // Mobilizon is self-hosted and known only by its page marker, so nothing in a feed URL names it
 // and the table only builds.
@@ -14,5 +14,5 @@ const pages = pageRows([])
 
 export const mobilizon = {
   feeds: defineFeedUrls('mobilizon', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

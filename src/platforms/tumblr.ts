@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenants: ['tumblr.com'] }
 
@@ -23,5 +23,5 @@ const pages = pageRows([])
 export const tumblr = {
   hosts,
   feeds: defineFeedUrls('tumblr', feeds, { hosts: { tenants: hosts.tenants } }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants } }),
+  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants } }),
 } satisfies Platform

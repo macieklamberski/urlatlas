@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['dreamwidth.org'] }
@@ -37,5 +37,5 @@ const pages = pageRows([
 export const dreamwidth = {
   hosts,
   feeds: defineFeedUrls('dreamwidth', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

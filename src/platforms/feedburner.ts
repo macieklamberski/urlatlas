@@ -1,8 +1,8 @@
 import { startsWithAnyOf } from 'trousse'
 import type { FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['feeds.feedburner.com', 'feeds2.feedburner.com', 'feedproxy.google.com'] }
 
@@ -39,5 +39,5 @@ const getFeedHint = (url: string): FeedHint | undefined => {
 export const feedburner = {
   hosts,
   feeds: { ...table, getFeedHint },
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

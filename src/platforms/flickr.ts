@@ -1,8 +1,8 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
 // The API host serves every feed the www host serves. Every feed is Atom by default and RSS 2.0
@@ -368,5 +368,5 @@ const pages = pageRows([])
 export const flickr = {
   hosts,
   feeds: defineFeedUrls('flickr', feeds, { hosts: { exact: feedHosts }, checks }),
-  pages: defineUrls(pages, { hosts: { exact: feedHosts }, checks }),
+  pages: definePageUrls(pages, { hosts: { exact: feedHosts }, checks }),
 } satisfies Platform

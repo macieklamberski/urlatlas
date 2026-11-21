@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['pika.page'] }
 
@@ -30,5 +30,5 @@ const pages = pageRows([
 export const pika = {
   hosts,
   feeds: defineFeedUrls('pika', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

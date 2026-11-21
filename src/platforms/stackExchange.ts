@@ -1,7 +1,7 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Standalone domains from SE API: https://api.stackexchange.com/2.3/sites
@@ -64,5 +64,5 @@ const pages = pageRows([])
 export const stackExchange = {
   hosts,
   feeds: defineFeedUrls('stackexchange', feeds, options),
-  pages: defineUrls(pages, options),
+  pages: definePageUrls(pages, options),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // An install runs on its own domain and is known only by its marker, so its feeds are built here
 // but not claimed. A feed is the blog's feed link with another skin.
@@ -24,5 +24,5 @@ const pages = pageRows([])
 
 export const b2evolution = {
   feeds: defineFeedUrls('b2evolution', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform
