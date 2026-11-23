@@ -9,8 +9,8 @@ const hosts = { tenants: ['fc2.net'] }
 // A blog on fc2.com is one label under blog.fc2.com or a numbered blog{n}.fc2.com.
 const blogDomainRegex = /^blog\d*\.fc2\.com$/i
 
-// A category is named by its number, as in /blog-category-12.html.
-const checks = { category: digitsRegex }
+// A category is named by its number, as in /blog-category-12.html, and so is a later page of it.
+const checks = { category: digitsRegex, pageNumber: digitsRegex }
 
 const options: UrlTableOptions = { hosts: { tenants: [...hosts.tenants, blogDomainRegex] }, checks }
 
@@ -23,10 +23,20 @@ const feeds = [
   { key: 'tag', main: '{scheme}://{host}/?xml&utag={tag}' },
 ] as const
 
-const pages = [] as const
+// A category page and its later pages, /blog-category-{n}.html and /blog-category-{n}-{page}.html.
+// A tag page names its tag in `tag`, on any path.
+const pages = [
+  {
+    key: 'category',
+    main: '{scheme}://{host}/blog-category-{category}.html',
+    aliases: ['{scheme}://{host}/blog-category-{category}-{pageNumber}.html'],
+  },
+  { key: 'tag', main: '{scheme}://{host}/{*}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const fc2 = {
   hosts,
   feeds: defineFeedUrls('fc2', feeds, options),
-  pages: defineUrls(pages, options),
+  pages: defineUrls(pages, { ...options, isFallThrough: true }),
 } satisfies Platform

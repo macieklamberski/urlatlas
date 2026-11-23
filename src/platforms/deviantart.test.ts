@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { deviantart } from './deviantart.js'
 
@@ -95,6 +95,59 @@ const mainUrlCases: Array<[string, string]> = [
     'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice',
     'https://backend.deviantart.com/rss.xml?q=by:alice&type=journal',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://deviantart.com/alice', 'profile', { username: 'alice' }],
+  ['https://www.deviantart.com/alice', 'profile', { username: 'alice' }],
+  ['https://www.deviantart.com/alice/', 'profile', { username: 'alice' }],
+  ['https://www.deviantart.com/ArtistName', 'profile', { username: 'ArtistName' }],
+  ['https://deviantart.com/some_user-name', 'profile', { username: 'some_user-name' }],
+  ['https://www.deviantart.com/x', 'profile', { username: 'x' }],
+  ['https://www.deviantart.com/alice/gallery', 'profile', { username: 'alice', tail: 'gallery' }],
+  [
+    'https://deviantart.com/alice/gallery/all',
+    'profile',
+    { username: 'alice', tail: 'gallery/all' },
+  ],
+  [
+    'https://www.deviantart.com/alice/art/some-art-123',
+    'profile',
+    { username: 'alice', tail: 'art/some-art-123' },
+  ],
+  [
+    'https://deviantart.com/alice/gallery/123456/folder-name',
+    'folder',
+    { username: 'alice', folderId: '123456', tail: 'folder-name' },
+  ],
+  [
+    'https://deviantart.com/alice/Gallery/123456/folder-name',
+    'folder',
+    { username: 'alice', folderId: '123456', tail: 'folder-name' },
+  ],
+  ['https://deviantart.com/alice/favourites', 'favourites', { username: 'alice' }],
+  ['https://deviantart.com/alice/Favourites', 'favourites', { username: 'alice' }],
+  ['https://deviantart.com/alice/journal', 'journal', { username: 'alice' }],
+  ['https://deviantart.com/alice/Journal', 'journal', { username: 'alice' }],
+  [
+    'https://deviantart.com/alice/journal/some-post-slug',
+    'journal',
+    { username: 'alice', tail: 'some-post-slug' },
+  ],
+  ['https://deviantart.com/tag/photography', 'tag', { tag: 'photography' }],
+  ['https://deviantart.com/Tag/photography', 'tag', { tag: 'photography' }],
+  ['https://deviantart.com/tag/caf%C3%A9', 'tag', { tag: 'café' }],
+  ['https://www.deviantart.com/Daily-Deviations/', 'dailyDeviations', {}],
+  ['https://deviantart.com/daily-deviations', 'dailyDeviations', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.deviantart.com/a.b',
+  'https://www.deviantart.com',
+  'https://www.deviantart.com/',
+  'https://example.com/alice',
+  'https://www.artstation.com/alice',
+  'not-a-url',
 ]
 
 describe('deviantart', () => {
@@ -355,6 +408,19 @@ describe('deviantart', () => {
       const value = 'https://backend.deviantart.com/rss.xml?q=journal:alice'
 
       expect(getMainFeedUrl(value, [deviantart])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = deviantart.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(deviantart.pages.read(value)).toBeUndefined()
     })
   })
 })

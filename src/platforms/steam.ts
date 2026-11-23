@@ -48,10 +48,36 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// Both hosts serve an app's page. An age-gated store page redirects to /agecheck/app/{id}, and the
+// store front links /newshub, which redirects to /news.
+const pages = [
+  {
+    key: 'app',
+    main: '{scheme}://{host}/app/{appId}/{*}',
+    aliases: [
+      '{scheme}://{host}/agecheck/app/{appId}/{*}',
+      '{scheme}://{host}/news/app/{appId}/{*}',
+      '{scheme}://{host}/newshub/app/{appId}/{*}',
+    ],
+  },
+  { key: 'group', main: 'https://steamcommunity.com/groups/{group}/{*}' },
+  { key: 'groupNews', main: 'https://store.steampowered.com/news/group/{clanId}/{*}' },
+  {
+    key: 'collection',
+    main: 'https://store.steampowered.com/news/collection/{collection}/{*}',
+  },
+  {
+    key: 'news',
+    main: 'https://store.steampowered.com',
+    aliases: [
+      'https://store.steampowered.com/news/{*}',
+      'https://store.steampowered.com/newshub/{*}',
+    ],
+  },
+] as const
 
 export const steam = {
   hosts,
   feeds: defineFeedUrls('steam', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

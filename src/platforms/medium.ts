@@ -4,6 +4,9 @@ import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['medium.com', 'www.medium.com'], tenants: ['medium.com'] }
 
+// A publication is named in two or more characters and never opens with `@`, which names a user.
+const publicationRegex = /^[^@].+$/
+
 // The `@` row comes before the publication row, which would read `@{username}` as a publication.
 // A user feed names `/@{username}/feed` as its own URL and is also served at `/feed/@{username}`.
 // A user subdomain serves its feeds on its own host, since medium.com/feed/{subdomain} answers 404.
@@ -20,10 +23,30 @@ const feeds = [
   { key: 'publication', main: '{scheme}://{host}/feed' },
 ] as const
 
-const pages = [] as const
+// A subdomain is a user's or a publication's own host. A tagged page narrows a publication or a
+// subdomain to one tag.
+const pages = [
+  { key: 'user', main: 'https://medium.com/@{username}/{*}' },
+  { key: 'tag', main: 'https://medium.com/tag/{tag}/{*}' },
+  {
+    key: 'publication',
+    main: 'https://medium.com/{publication}/tagged/{tag}/{*}',
+    checks: { publication: publicationRegex },
+  },
+  {
+    key: 'publication',
+    main: 'https://medium.com/{publication}/{*}',
+    checks: { publication: publicationRegex },
+  },
+  { key: 'subdomain', main: '{scheme}://{host}/tagged/{tag}/{*}' },
+  { key: 'subdomain', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const medium = {
   hosts,
   feeds: defineFeedUrls('medium', feeds, { hosts: { tenants: hosts.tenants } }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants } }),
+  pages: defineUrls(pages, {
+    hosts: { tenants: hosts.tenants },
+    isFallThrough: true,
+  }),
 } satisfies Platform

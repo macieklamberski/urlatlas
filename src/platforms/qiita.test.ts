@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { qiita } from './qiita.js'
 
@@ -27,6 +27,36 @@ const mainUrlCases: Array<[string, string]> = [
     'http://www.qiita.com/official-columns/feed/atom/',
     'https://qiita.com/official-columns/feed/atom/',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://qiita.com/tags/python', 'tag', { tag: 'python' }],
+  ['https://qiita.com/organizations/example', 'organization', { organization: 'example' }],
+  ['https://qiita.com/popular-items', 'popularItems', {}],
+  ['https://qiita.com/official-columns', 'officialColumns', {}],
+  ['https://qiita.com/Qiita', 'user', { username: 'Qiita' }],
+  ['https://www.qiita.com/user', 'user', { username: 'user' }],
+  [
+    'https://qiita.com/Qiita/items/some-article',
+    'user',
+    { username: 'Qiita', tail: 'items/some-article' },
+  ],
+  ['https://qiita.com/tags/javascript', 'tag', { tag: 'javascript' }],
+  ['https://qiita.com/tags/feed', 'tag', { tag: 'feed' }],
+  ['https://qiita.com/Tags/javascript', 'tag', { tag: 'javascript' }],
+  ['https://qiita.com/organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
+  ['https://qiita.com/Organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
+  ['https://qiita.com/Popular-Items', 'popularItems', {}],
+  ['https://qiita.com/Official-Columns', 'officialColumns', {}],
+  ['https://qiita.com/official-columns/some-article', 'officialColumns', { tail: 'some-article' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://qiita.com/',
+  'https://example.com/Qiita',
+  'https://qiita.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('qiita', () => {
@@ -241,6 +271,19 @@ describe('qiita', () => {
       const value = 'https://qiita.com/tags/feed.atom'
 
       expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = qiita.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(qiita.pages.read(value)).toBeUndefined()
     })
   })
 })

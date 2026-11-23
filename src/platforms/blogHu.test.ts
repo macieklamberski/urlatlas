@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogHu } from './blogHu.js'
 
@@ -45,6 +45,58 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://example.blog.hu/comments/comments/rss2', 'https://example.blog.hu/comments/rss2'],
   ['https://www.blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
   ['http://blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://bob.blog.hu/', 'blog', { host: 'bob.blog.hu', scheme: 'https' }],
+  [
+    'https://carol.blog.hu/2026/09/30/blog_vs_imdb',
+    'blog',
+    {
+      host: 'carol.blog.hu',
+      year: '2026',
+      month: '09',
+      day: '30',
+      slug: 'blog_vs_imdb',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.blog.hu/tags/example%20tag',
+    'blog',
+    { host: 'example.blog.hu', tag: 'example tag', scheme: 'https' },
+  ],
+  ['https://blog.hu/user/654321', 'user', { userId: '654321' }],
+  ['https://www.blog.hu/User/654321/', 'user', { userId: '654321' }],
+  [
+    'https://example.blog.hu/2013/06/30/example_post',
+    'blog',
+    {
+      host: 'example.blog.hu',
+      year: '2013',
+      month: '06',
+      day: '30',
+      slug: 'example_post',
+      scheme: 'https',
+    },
+  ],
+  [
+    'http://example.blog.hu/tags/example%20tag',
+    'blog',
+    { host: 'example.blog.hu', tag: 'example tag', scheme: 'http' },
+  ],
+  ['http://bob.blog.hu/', 'blog', { host: 'bob.blog.hu', scheme: 'http' }],
+  ['http://www.blog.hu/user/654321', 'user', { userId: '654321' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.hu/user/alice',
+  'https://blog.hu/',
+  'https://www.blog.hu/',
+  'https://a.bob.blog.hu/',
+  'https://example.com/user/654321',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('blogHu', () => {
@@ -376,6 +428,19 @@ describe('blogHu', () => {
       const value = 'http://blog.hu/user/alice/rss'
 
       expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = blogHu.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(blogHu.pages.read(value)).toBeUndefined()
     })
   })
 })

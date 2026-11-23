@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { steam } from './steam.js'
 
@@ -88,6 +88,71 @@ const mainUrlCases: Array<[string, string]> = [
     'http://steamcommunity.com/groups/examplegroup/rss',
     'https://steamcommunity.com/groups/examplegroup/rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://store.steampowered.com/app/730/Counter_Strike_2/',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', tail: 'Counter_Strike_2', scheme: 'https' },
+  ],
+  [
+    'https://store.steampowered.com/app/730',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
+  ],
+  [
+    'https://store.steampowered.com/agecheck/app/730/',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
+  ],
+  [
+    'https://store.steampowered.com/news/app/730',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
+  ],
+  [
+    'https://store.steampowered.com/newshub/app/730',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
+  ],
+  [
+    'https://store.steampowered.com/news/App/730',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
+  ],
+  [
+    'https://steamcommunity.com/app/730',
+    'app',
+    { host: 'steamcommunity.com', appId: '730', scheme: 'https' },
+  ],
+  [
+    'https://Store.SteamPowered.com/app/730',
+    'app',
+    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
+  ],
+  ['https://steamcommunity.com/groups/Valve/', 'group', { group: 'Valve' }],
+  ['https://steamcommunity.com/Groups/Valve/', 'group', { group: 'Valve' }],
+  ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
+  ['https://store.steampowered.com/news/group/12345', 'groupNews', { clanId: '12345' }],
+  ['https://store.steampowered.com/news/collection/steam/', 'collection', { collection: 'steam' }],
+  ['https://store.steampowered.com/news/group/example', 'news', { tail: 'group/example' }],
+  ['https://store.steampowered.com/', 'news', {}],
+  ['https://store.steampowered.com/newshub/', 'news', {}],
+  ['https://store.steampowered.com/news/', 'news', {}],
+  ['https://store.steampowered.com/News/', 'news', {}],
+  ['https://store.steampowered.com/news/group/12345/', 'groupNews', { clanId: '12345' }],
+  ['https://store.steampowered.com/news/collection/steam', 'collection', { collection: 'steam' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://store.steampowered.com/groups/Valve',
+  'https://store.steampowered.com/app/portal',
+  'https://store.steampowered.com/app/620x',
+  'https://steamcommunity.com/',
+  'https://example.com/app/730',
+  'https://store.steampowered.com/about/',
+  'not-a-url',
 ]
 
 describe('steam', () => {
@@ -323,6 +388,19 @@ describe('steam', () => {
       const value = 'https://store.steampowered.com/feeds/newshub/app/example'
 
       expect(getMainFeedUrl(value, [steam])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = steam.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(steam.pages.read(value)).toBeUndefined()
     })
   })
 })

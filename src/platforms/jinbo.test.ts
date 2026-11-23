@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { jinbo } from './jinbo.js'
 
@@ -163,6 +163,98 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://blog.jinbo.net/alice/rss/comment', 'https://blog.jinbo.net/alice/rss/comment'],
   ['http://blog.jinbo.net/alice/rss/line', 'https://blog.jinbo.net/alice/rss/line'],
   ['http://blog.jinbo.net/alice/atom/line', 'https://blog.jinbo.net/alice/atom/line'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://blog.jinbo.net/alice',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/123',
+    'post',
+    { host: 'blog.jinbo.net', username: 'alice', postId: '123', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/AliceBlog',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'AliceBlog', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/category/9',
+    'category',
+    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/Category/9',
+    'category',
+    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/category/',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', tail: 'category', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/tag/여행 일기',
+    'tag',
+    { host: 'blog.jinbo.net', username: 'alice', tag: '여행 일기', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/tag/12345',
+    'tag',
+    { host: 'blog.jinbo.net', username: 'alice', tag: '12345', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/category/%EC%9B%B9',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', tail: 'category/웹', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/tag',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', tail: 'tag', scheme: 'https' },
+  ],
+  [
+    'http://blog.jinbo.net/alice',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', scheme: 'http' },
+  ],
+  [
+    'http://blog.jinbo.net/alice/123',
+    'post',
+    { host: 'blog.jinbo.net', username: 'alice', postId: '123', scheme: 'http' },
+  ],
+  [
+    'https://blog.jinbo.net/aliceblog',
+    'blog',
+    { host: 'blog.jinbo.net', username: 'aliceblog', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/tag/%EC%97%AC%ED%96%89',
+    'tag',
+    { host: 'blog.jinbo.net', username: 'alice', tag: '여행', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/tag/nosuchtag',
+    'tag',
+    { host: 'blog.jinbo.net', username: 'alice', tag: 'nosuchtag', scheme: 'https' },
+  ],
+  [
+    'https://blog.jinbo.net/alice/category/999',
+    'category',
+    { host: 'blog.jinbo.net', username: 'alice', categoryId: '999', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.jinbo.net/',
+  'https://blog.jinbo.net/favicon.ico',
+  'https://www.blog.jinbo.net/alice',
+  'https://www.jinbo.net/alice',
+  'https://example.com/alice',
+  'not-a-url',
 ]
 
 describe('jinbo', () => {
@@ -385,6 +477,19 @@ describe('jinbo', () => {
       const value = 'http://blog.jinbo.net/alice/rss/tag/32745'
 
       expect(getMainFeedUrl(value, [jinbo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = jinbo.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(jinbo.pages.read(value)).toBeUndefined()
     })
   })
 })

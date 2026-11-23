@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['bubblelife.com'] }
 
-// A library id is digits, so a word in its place is no feed of the platform.
-const checks = { id: digitsRegex }
+// A library id is digits, so a word in its place is no feed of the platform. A community is named
+// in letters, digits and underscores.
+const checks = { id: digitsRegex, community: wordRegex }
 
 // A community's posts feed is its first library's feed, so a feed URL reads back as a library. A
 // topic feed narrows a library to one topic. The news alert row goes before the library rows,
@@ -18,10 +19,19 @@ const feeds = [
   { key: 'posts', main: '{scheme}://{host}/rss?c={id}' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'library', main: '{scheme}://{host}/community/{community}/library/{id}/{*}' },
+  { key: 'community', main: '{scheme}://{host}/community/{community}/{*}' },
+] as const
 
 export const bubblelife = {
   hosts,
   feeds: defineFeedUrls('bubblelife', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, {
+    hosts,
+    checks,
+    isWwwTenant: true,
+    isWwwTenantPrefix: true,
+    isFallThrough: true,
+  }),
 } satisfies Platform

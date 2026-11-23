@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { sermonNet } from './sermonNet.js'
 
@@ -24,6 +24,75 @@ const leftAloneUrls = [
   'http://example.sermon.net/rss',
   'https://example.sermon.net/main/sermons',
   'https://example.com/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://gracehillchurch.sermon.net/',
+    'church',
+    { host: 'gracehillchurch.sermon.net', scheme: 'https' },
+  ],
+  [
+    'https://gracehillchurch.sermon.net/main/main/21538657',
+    'channel',
+    {
+      host: 'gracehillchurch.sermon.net',
+      mediaCentre: 'main',
+      channel: 'main',
+      tail: '21538657',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://oakchapel.sermon.net/main/bob',
+    'channel',
+    { host: 'oakchapel.sermon.net', mediaCentre: 'main', channel: 'bob', scheme: 'https' },
+  ],
+  [
+    'https://alicechurch.sermon.net/Sermon_Player',
+    'church',
+    { host: 'alicechurch.sermon.net', tail: 'Sermon_Player', scheme: 'https' },
+  ],
+  [
+    'https://gracehillchurch.sermon.net/main/gracehill',
+    'channel',
+    {
+      host: 'gracehillchurch.sermon.net',
+      mediaCentre: 'main',
+      channel: 'gracehill',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://gracehillchurch.sermon.net/main/shared',
+    'channel',
+    { host: 'gracehillchurch.sermon.net', mediaCentre: 'main', channel: 'shared', scheme: 'https' },
+  ],
+  ['https://bobchurch.sermon.net/', 'church', { host: 'bobchurch.sermon.net', scheme: 'https' }],
+  [
+    'https://riverchurch.sermon.net/',
+    'church',
+    { host: 'riverchurch.sermon.net', scheme: 'https' },
+  ],
+  [
+    'http://example.sermon.net/main/sermons',
+    'channel',
+    { host: 'example.sermon.net', mediaCentre: 'main', channel: 'sermons', scheme: 'http' },
+  ],
+  [
+    'https://example.sermon.net/main/bob',
+    'channel',
+    { host: 'example.sermon.net', mediaCentre: 'main', channel: 'bob', scheme: 'https' },
+  ],
+  ['http://example.sermon.net/', 'church', { host: 'example.sermon.net', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.sermon.net/',
+  'https://sermon.net/',
+  'https://www.example.sermon.net/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('sermonNet', () => {
@@ -166,6 +235,19 @@ describe('sermonNet', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sermonNet])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sermonNet.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sermonNet.pages.read(value)).toBeUndefined()
     })
   })
 })

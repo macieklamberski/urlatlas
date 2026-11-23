@@ -1,8 +1,16 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.jinbo.net'] }
+
+// A page is read on the host as listed, never with `www` in front of it.
+const isListedHost = (value: string): boolean => {
+  return hosts.exact.includes(value)
+}
+
+const checks = { host: isListedHost }
 
 const feeds = [
   {
@@ -51,10 +59,30 @@ const feeds = [
   { key: 'lines', main: 'https://blog.jinbo.net/{username}/atom/line', format: 'atom' },
 ] as const
 
-const pages = [] as const
+// A dotted first segment, as favicon.ico, is a file at the root. A post page is
+// /{username}/{postId}. A category named by text answers an empty feed under another category's
+// title, so only a numbered one is a category page.
+const pages = [
+  {
+    key: 'category',
+    main: '{scheme}://{host}/{username}/category/{categoryId}/{*}',
+    checks: { username: dotlessRegex, categoryId: digitsRegex },
+  },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}/{username}/tag/{tag}/{*}',
+    checks: { username: dotlessRegex },
+  },
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{username}/{postId}/{*}',
+    checks: { username: dotlessRegex, postId: digitsRegex },
+  },
+  { key: 'blog', main: '{scheme}://{host}/{username}/{*}', checks: { username: dotlessRegex } },
+] as const
 
 export const jinbo = {
   hosts,
-  feeds: defineFeedUrls('jinbo', feeds),
-  pages: defineUrls(pages),
+  feeds: defineFeedUrls('jinbo', feeds, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

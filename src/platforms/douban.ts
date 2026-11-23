@@ -39,10 +39,14 @@ const feeds = [
   { key: 'popular-reviews', main: 'https://www.douban.com/feed/review/best' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'user', main: '{scheme}://{host}/people/{username}/{*}' },
+  { key: 'subject', main: '{scheme}://{host}/subject/{subjectId}/{*}' },
+  { key: 'home', main: '{scheme}://{host}' },
+] as const
 
 export const douban = {
   hosts,
   feeds: defineFeedUrls('douban', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

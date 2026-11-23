@@ -28,10 +28,21 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A hashtag page redirects to /tag/{tag}. A note sits under its author, as /{username}/n/{note}.
+const pages = [
+  {
+    key: 'hashtag',
+    main: '{scheme}://{host}/hashtag/{tag}/{*}',
+    aliases: ['{scheme}://{host}/tag/{tag}/{*}'],
+  },
+  { key: 'magazine', main: '{scheme}://{host}/{username}/m/{magazine}/{*}' },
+  { key: 'note', main: '{scheme}://{host}/{username}/n/{note}/{*}' },
+  { key: 'home', main: '{scheme}://{host}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/{*}' },
+] as const
 
 export const note = {
   hosts,
   feeds: defineFeedUrls('note', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform
