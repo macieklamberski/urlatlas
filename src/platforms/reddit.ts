@@ -125,8 +125,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://www.reddit.com/.rss' },
 ])
 
-// A page path is read in written order, and a user page is under `/user/` or `/u/`. A subreddit,
-// a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
+// A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
 const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}' },
   {
