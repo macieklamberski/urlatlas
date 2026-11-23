@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { webnode } from './webnode.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -21,6 +21,48 @@ const feedMainUrlCases = [
   'http://example.webnode.page/rss/all.xml',
   'https://example.webnode.sk/rss/aktualne.xml',
   'https://example.com/rss/all.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://d11bh4d8fhuq47.cloudfront.net/_system/client/js/compressed/frontend.package.js',
+    'client',
+    {},
+  ],
+]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://dave.webnode.es/quienes-somos-/',
+    'section',
+    { section: 'quienes-somos-', root: 'https://dave.webnode.es' },
+  ],
+  [
+    'https://grace-concierge.webnode.vn/our-team/associate/',
+    'section',
+    { parent: ['our-team'], section: 'associate', root: 'https://grace-concierge.webnode.vn' },
+  ],
+  ['https://bob.webnode.page/%e0%ae%95%e0%ae%9f/', 'site', { root: 'https://bob.webnode.page' }],
+  ['https://erin.webnode.cz/sitemap/', 'site', { root: 'https://erin.webnode.cz' }],
+  [
+    'https://erin.webnode.cz/about/sitemap/',
+    'section',
+    { parent: ['about'], section: 'sitemap', root: 'https://erin.webnode.cz' },
+  ],
+  ['https://prisovice.knihovna.cz/', 'site', { root: 'https://prisovice.knihovna.cz' }],
+  ['https://frank.webnode.sk/news/hasic/', 'site', { root: 'https://frank.webnode.sk' }],
+  ['https://frank.webnode.sk/News/hasic/', 'site', { root: 'https://frank.webnode.sk' }],
+  ['https://www.edumax.cz/products/petra/', 'site', { root: 'https://www.edumax.cz' }],
+  [
+    'https://alice-smith.webnode.cz/archive/news/',
+    'site',
+    { root: 'https://alice-smith.webnode.cz' },
+  ],
+  [
+    'https://alice-smith.webnode.cz/about',
+    'section',
+    { section: 'about', root: 'https://alice-smith.webnode.cz' },
+  ],
 ]
 
 describe('webnode', () => {
@@ -162,5 +204,25 @@ describe('webnode', () => {
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [webnode])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

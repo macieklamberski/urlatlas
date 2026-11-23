@@ -27,12 +27,32 @@ const rootPageCases: Array<PageCase> = [
     'board',
     { board: '11', root: 'https://example.com/forum/index.php' },
   ],
+  [
+    'https://example.com/forum/index.php?topic=5.0',
+    'script',
+    { root: 'https://example.com/forum/index.php' },
+  ],
+  [
+    'https://example.com/forum/index.php?board=general.0',
+    'script',
+    { root: 'https://example.com/forum/index.php' },
+  ],
 ]
 
-const refusedRootPageValues: Array<string> = [
-  'https://example.com/forum/index.php?topic=5.0',
-  'https://example.com/forum/index.php?board=general.0',
-  'https://example.org/forum/index.php?board=11.0',
+const refusedRootPageValues: Array<string> = ['https://example.org/forum/index.php?board=11.0']
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/forum/index.php',
+    'script',
+    { root: 'https://example.com/forum/index.php' },
+  ],
+  [
+    'https://example.com/forum/index.php?PHPSESSID=abc123',
+    'script',
+    { root: 'https://example.com/forum/index.php' },
+  ],
+  ['https://example.com/forum/', 'script', { root: 'https://example.com/forum' }],
 ]
 
 describe('smf', () => {
@@ -185,5 +205,17 @@ describe('smf', () => {
     it.each(refusedRootPageValues)('should return undefined for %s', (value) => {
       expect(smf.pages.read(value, options)).toBeUndefined()
     })
+
+    it.each(anyHostPageCases)(
+      'should read the script url %s as the %s page',
+      (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.read(value, {
+          isAnyHost: true,
+        })
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

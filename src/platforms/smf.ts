@@ -13,7 +13,8 @@ const feeds = feedRows([
   { key: 'posts', main: '{root}?action=.xml;type=atom', format: 'atom' },
 ])
 
-// A board page names its board and the first topic it lists, as `?board=11.0`.
+// A board page names its board and the first topic it lists, as `?board=11.0`. The forum's script
+// url is its root, and a guest without cookies gets it with a `PHPSESSID` query appended.
 const pages = pageRows([
   {
     key: 'board',
@@ -21,6 +22,7 @@ const pages = pageRows([
     aliases: ['{root}?board={board}'],
     checks: { board: digitsRegex },
   },
+  { key: 'script', main: '{root}' },
 ])
 
 export const smf = {
