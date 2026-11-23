@@ -27,6 +27,6 @@ const pages = pageRows([
 
 export const applePodcasts = {
   hosts,
-  feeds: defineFeedUrls('apple-podcasts', feeds, { checks }),
+  feeds: defineFeedUrls('apple-podcasts', feeds),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform
