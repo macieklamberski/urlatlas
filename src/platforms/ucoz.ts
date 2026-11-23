@@ -33,5 +33,5 @@ const pages = [] as const
 export const ucoz = {
   hosts,
   feeds: defineFeedUrls('ucoz', feeds, { hosts, isWwwTenantPrefix: true, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
 } satisfies Platform
