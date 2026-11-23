@@ -11,7 +11,7 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/feed.json', format: 'json' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const weblogLol = {
   hosts,

@@ -11,10 +11,14 @@ const checks = { showUuid: uuidRegex }
 
 const feeds = feedRows([{ key: 'show', main: 'https://feeds.redcircle.com/{showUuid}' }])
 
-const pages = pageRows([])
+// A show page under its slug names the show uuid in its `og:url` alone.
+const pages = pageRows([
+  { key: 'show', main: '{scheme}://{host}/shows/{showUuid}/{*}' },
+  { key: 'slug', main: '{scheme}://{host}/shows/{slug}/{*}' },
+])
 
 export const redcircle = {
   hosts,
   feeds: defineFeedUrls('redcircle', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

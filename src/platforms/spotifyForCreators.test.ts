@@ -37,6 +37,8 @@ const pageCases: Array<PageCase> = [
     { show: 'example' },
   ],
   ['https://creators.spotify.com/POD/Profile/example', 'show', { show: 'example' }],
+  ['https://anchor.fm/s/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
+  ['https://anchor.fm/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -44,7 +46,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/pod/show/example',
   'https://creators.spotify.com/pod/profile/',
   'https://creators.spotify.com/pod/dashboard',
-  'https://anchor.fm/s/133d445c/podcast/rss',
   'https://example.com/pod/profile/example',
   'https://example.com/',
   'not-a-url',

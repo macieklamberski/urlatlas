@@ -13,7 +13,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const tistory = {
   hosts,

@@ -93,46 +93,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
-  [
-    'https://store.steampowered.com/app/730/Counter_Strike_2/',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
-  [
-    'https://store.steampowered.com/app/730',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
-  [
-    'https://store.steampowered.com/agecheck/app/730/',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
-  [
-    'https://store.steampowered.com/news/app/730',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
-  [
-    'https://store.steampowered.com/newshub/app/730',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
-  [
-    'https://store.steampowered.com/news/App/730',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
+  ['https://store.steampowered.com/app/730/Counter_Strike_2/', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/app/730', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/newshub/app/730', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
   [
     'https://steamcommunity.com/app/730',
     'app',
     { host: 'steamcommunity.com', appId: '730', scheme: 'https' },
   ],
-  [
-    'https://Store.SteamPowered.com/app/730',
-    'app',
-    { host: 'store.steampowered.com', appId: '730', scheme: 'https' },
-  ],
+  ['https://Store.SteamPowered.com/app/730', 'storeApp', { appId: '730' }],
   ['https://steamcommunity.com/groups/Valve/', 'group', { group: 'Valve' }],
   ['https://steamcommunity.com/Groups/Valve/', 'group', { group: 'Valve' }],
   ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
@@ -154,6 +126,9 @@ const refusedPageValues: Array<string> = [
   'https://steamcommunity.com/',
   'https://example.com/app/730',
   'https://store.steampowered.com/about/',
+  'https://store.steampowered.com/feeds/newshub/app/12345',
+  'https://store.steampowered.com/feeds/newshub/app/12345?cc=FR&l=french',
+  'https://store.steampowered.com/feeds/news/app/example/',
   'not-a-url',
 ]
 

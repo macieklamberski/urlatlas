@@ -3,7 +3,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['substack.com'] }
 
@@ -56,7 +56,16 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A profile on the apex names its user, and a section page its section by slug.
+const pages = pageRows([
+  {
+    key: 'profile',
+    main: 'https://substack.com/@{username}/{*}',
+    checks: { username: wordOrHyphenRegex },
+  },
+  { key: 'section', main: '{scheme}://{host}/s/{slug}/{*}', checks: newsletterChecks },
+  { key: 'newsletter', main: '{scheme}://{host}/{*}', checks: newsletterChecks },
+])
 
 export const substack = {
   hosts,

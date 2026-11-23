@@ -1,6 +1,22 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { pukiwiki } from './pukiwiki.js'
+
+const anyHostPageCases: Array<PageCase> = [
+  ['http://example.com/wiki/FrontPage/', 'page', { root: 'http://example.com' }],
+  ['http://example.com/wiki/', 'page', { root: 'http://example.com' }],
+  ['http://example.com/wiki/FrontPage', 'page', { root: 'http://example.com' }],
+  ['http://example.com/wiki/dtm.php?FrontPage', 'script', { root: 'http://example.com' }],
+  ['http://example.com/wiki/dtm.php', 'script', { root: 'http://example.com' }],
+  ['https://example.com/', 'script', { root: 'https://example.com' }],
+  ['http://example.com/index.php', 'script', { root: 'http://example.com' }],
+  ['http://example.org/', 'script', { root: 'http://example.org' }],
+  ['http://example.com/examplewiki/index.php?FrontPage', 'script', { root: 'http://example.com' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('pukiwiki', () => {
   describe('getFeedHint', () => {
@@ -80,6 +96,22 @@ describe('pukiwiki', () => {
       const value = 'http://example.com/examplewiki/index.php?cmd=rss'
 
       expect(getMainFeedUrl(value, [pukiwiki])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = pukiwiki.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(pukiwiki.pages.read(value, options)).toBeUndefined()
     })
   })
 })

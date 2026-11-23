@@ -7,7 +7,13 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // claimed. The root holds the sub-path the instance is mounted under.
 const feeds = feedRows([{ key: 'posts', main: '{root}/{user}.rss' }])
 
-const pages = pageRows([])
+// An instance is mounted under any path. A user page is the last segment, a post sits under it at
+// `/p/{id}` and a month of history at `/h/{month}.html`.
+const pages = pageRows([
+  { key: 'post', main: '{root}/{user}/p/{postId}' },
+  { key: 'history', main: '{root}/{user}/h/{month}' },
+  { key: 'user', main: '{root}/{user}' },
+])
 
 export const snac = {
   feeds: defineFeedUrls('snac', feeds),
