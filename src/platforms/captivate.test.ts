@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
@@ -24,6 +24,28 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
   ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://myshow.captivate.fm/', 'show', { slug: 'myshow' }],
+  ['https://alice-podcast.captivate.fm', 'show', { slug: 'alice-podcast' }],
+  ['http://alice-podcast.captivate.fm/', 'show', { slug: 'alice-podcast' }],
+  ['https://alice-podcast.captivate.fm/listen', 'show', { slug: 'alice-podcast', tail: 'listen' }],
+  [
+    'https://alice-podcast.captivate.fm/episodes',
+    'show',
+    { slug: 'alice-podcast', tail: 'episodes' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://captivate.fm/',
+  'https://captivate.fm',
+  'https://www.captivate.fm/',
+  'https://www.alice-podcast.captivate.fm/',
+  'https://a.b.captivate.fm/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('captivate', () => {
@@ -198,6 +220,19 @@ describe('captivate', () => {
       const value = 'https://bobcast.captivate.fm/'
 
       expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = captivate.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(captivate.pages.read(value)).toBeUndefined()
     })
   })
 })
