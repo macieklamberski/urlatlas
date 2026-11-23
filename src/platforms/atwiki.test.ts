@@ -28,9 +28,9 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://w.atwiki.jp/mywiki/pages/1.html', 'wiki', { wiki: 'mywiki', tail: 'pages/1.html' }],
+  ['https://w.atwiki.jp/mywiki/pages/1.html', 'wiki', { wiki: 'mywiki' }],
   ['https://w.atwiki.jp/example/', 'wiki', { wiki: 'example' }],
-  ['https://w.atwiki.jp/example/pages/1.html', 'wiki', { wiki: 'example', tail: 'pages/1.html' }],
+  ['https://w.atwiki.jp/example/pages/1.html', 'wiki', { wiki: 'example' }],
   ['https://w.atwiki.jp/example/?page=Menu', 'wiki', { wiki: 'example' }],
 ]
 

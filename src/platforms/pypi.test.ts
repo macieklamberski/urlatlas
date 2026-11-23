@@ -38,12 +38,8 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://pypi.org/project/example-package/', 'project', { project: 'example-package' }],
   ['https://pypi.org/', 'home', {}],
-  ['https://pypi.org/help/', 'home', { tail: 'help' }],
-  [
-    'https://pypi.org/project/example-package/1.0.0/',
-    'project',
-    { project: 'example-package', tail: '1.0.0' },
-  ],
+  ['https://pypi.org/help/', 'home', {}],
+  ['https://pypi.org/project/example-package/1.0.0/', 'project', { project: 'example-package' }],
   [
     'https://www.pypi.org/Project/Example_Package.Core',
     'project',

@@ -35,12 +35,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://anything.posthaven.com/post',
     'blog',
-    { host: 'anything.posthaven.com', tail: 'post', scheme: 'https' },
+    { host: 'anything.posthaven.com', scheme: 'https' },
   ],
   [
     'https://alice.posthaven.com/some-post-slug',
     'blog',
-    { host: 'alice.posthaven.com', tail: 'some-post-slug', scheme: 'https' },
+    { host: 'alice.posthaven.com', scheme: 'https' },
   ],
   ['http://alice.posthaven.com', 'blog', { host: 'alice.posthaven.com', scheme: 'http' }],
   [

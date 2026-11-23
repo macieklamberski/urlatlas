@@ -25,11 +25,7 @@ const pageCases: Array<PageCase> = [
   ['https://listed.to/@writer', 'blog', { username: 'writer' }],
   ['https://listed.to/@Listed', 'blog', { username: 'Listed' }],
   ['https://www.listed.to/@user', 'blog', { username: 'user' }],
-  [
-    'https://listed.to/@Listed/some-post-slug',
-    'blog',
-    { username: 'Listed', tail: 'some-post-slug' },
-  ],
+  ['https://listed.to/@Listed/some-post-slug', 'blog', { username: 'Listed' }],
 ]
 
 const refusedPageValues: Array<string> = [

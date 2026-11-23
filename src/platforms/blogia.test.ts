@@ -16,12 +16,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.blogia.com/2020/042201-el-techo-.php',
     'blog',
-    { blog: 'alice', domain: 'blogia.com', tail: '2020/042201-el-techo-.php', scheme: 'https' },
+    { blog: 'alice', domain: 'blogia.com', scheme: 'https' },
   ],
   [
     'http://alice.blogia.com/temas/reflexiones/',
     'blog',
-    { blog: 'alice', domain: 'blogia.com', tail: 'temas/reflexiones', scheme: 'http' },
+    { blog: 'alice', domain: 'blogia.com', scheme: 'http' },
   ],
 ]
 

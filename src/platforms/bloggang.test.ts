@@ -40,7 +40,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.bloggang.com/x',
     'blog',
-    { username: 'alice', domain: 'bloggang.com', tail: 'x', scheme: 'http' },
+    { username: 'alice', domain: 'bloggang.com', scheme: 'http' },
   ],
 ]
 

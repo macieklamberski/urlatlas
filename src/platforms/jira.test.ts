@@ -46,7 +46,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.atlassian.net/browse/ABC-1',
     'cloud',
-    { tenant: 'example', domain: 'atlassian.net', tail: 'browse/ABC-1', scheme: 'https' },
+    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC',
@@ -54,24 +54,23 @@ const pageCases: Array<PageCase> = [
     {
       tenant: 'example',
       domain: 'atlassian.net',
-      tail: 'jira/software/projects/ABC',
       scheme: 'https',
     },
   ],
   [
     'https://example.atlassian.net/wiki/spaces/DOCS',
     'cloud',
-    { tenant: 'example', domain: 'atlassian.net', tail: 'wiki/spaces/DOCS', scheme: 'https' },
+    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
     'cloud',
-    { tenant: 'example', domain: 'atlassian.net', tail: 'Wiki/spaces/DOCS', scheme: 'https' },
+    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
   ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
     'cloud',
-    { tenant: 'example', domain: 'atlassian.net', tail: 'Browse/ABC-1', scheme: 'https' },
+    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -79,7 +78,6 @@ const pageCases: Array<PageCase> = [
     {
       tenant: 'example',
       domain: 'atlassian.net',
-      tail: 'jira/software/projects/ABC/boards/1',
       scheme: 'https',
     },
   ],
@@ -91,7 +89,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://example.atlassian.net/browse/ABC-1',
     'cloud',
-    { tenant: 'example', domain: 'atlassian.net', tail: 'browse/ABC-1', scheme: 'http' },
+    { tenant: 'example', domain: 'atlassian.net', scheme: 'http' },
   ],
   [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
@@ -99,7 +97,6 @@ const pageCases: Array<PageCase> = [
     {
       tenant: 'carolsoft',
       domain: 'atlassian.net',
-      tail: 'plugins/servlet/streams',
       scheme: 'https',
     },
   ],
@@ -144,12 +141,12 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.atlassian.net/wiki/spaces/DOCS',
     'confluence',
-    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+    { root: 'https://example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
     'confluence',
-    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+    { root: 'https://example.atlassian.net' },
   ],
   [
     'https://jira.example.org/browse/ABC-1',
@@ -171,18 +168,10 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
-    { key: 'ABC', tail: 'app', root: 'https://code.example.org' },
+    { key: 'ABC', root: 'https://code.example.org' },
   ],
-  [
-    'https://wiki.example.org/display/DOCS',
-    'site',
-    { tail: 'display/DOCS', root: 'https://wiki.example.org' },
-  ],
-  [
-    'https://jira.example.org/secure/Dashboard.jspa',
-    'app',
-    { tail: 'Dashboard.jspa', root: 'https://jira.example.org' },
-  ],
+  ['https://wiki.example.org/display/DOCS', 'site', { root: 'https://wiki.example.org' }],
+  ['https://jira.example.org/secure/Dashboard.jspa', 'app', { root: 'https://jira.example.org' }],
   [
     'https://example.atlassian.net/Browse/ABC-1',
     'issue',
@@ -195,7 +184,6 @@ const anyHostPageCases: Array<PageCase> = [
       a: 'jira',
       b: 'software',
       key: 'ABC',
-      tail: 'boards/1',
       root: 'https://example.atlassian.net',
     },
   ],
@@ -213,7 +201,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
     'site',
-    { tail: 'plugins/servlet/streams', root: 'https://carolsoft.atlassian.net' },
+    { root: 'https://carolsoft.atlassian.net' },
   ],
 ]
 
@@ -241,12 +229,12 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.atlassian.net/wiki/spaces/DOCS',
     'confluence',
-    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+    { root: 'https://example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
     'confluence',
-    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+    { root: 'https://example.atlassian.net' },
   ],
   [
     'https://jira.example.org/browse/ABC-1',
@@ -268,18 +256,10 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
-    { key: 'ABC', tail: 'app', root: 'https://code.example.org' },
+    { key: 'ABC', root: 'https://code.example.org' },
   ],
-  [
-    'https://wiki.example.org/display/DOCS',
-    'site',
-    { tail: 'display/DOCS', root: 'https://wiki.example.org' },
-  ],
-  [
-    'https://jira.example.org/secure/Dashboard.jspa',
-    'app',
-    { tail: 'Dashboard.jspa', root: 'https://jira.example.org' },
-  ],
+  ['https://wiki.example.org/display/DOCS', 'site', { root: 'https://wiki.example.org' }],
+  ['https://jira.example.org/secure/Dashboard.jspa', 'app', { root: 'https://jira.example.org' }],
   [
     'https://example.atlassian.net/Browse/ABC-1',
     'issue',
@@ -292,7 +272,6 @@ const rootPageCases: Array<PageCase> = [
       a: 'jira',
       b: 'software',
       key: 'ABC',
-      tail: 'boards/1',
       root: 'https://example.atlassian.net',
     },
   ],
@@ -310,7 +289,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
     'site',
-    { tail: 'plugins/servlet/streams', root: 'https://carolsoft.atlassian.net' },
+    { root: 'https://carolsoft.atlassian.net' },
   ],
 ]
 

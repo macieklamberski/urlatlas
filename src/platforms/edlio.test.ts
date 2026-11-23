@@ -28,7 +28,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/apps/classes/67890/assignments/',
     'class',
-    { classId: '67890', tail: 'assignments', root: 'https://example.com' },
+    { classId: '67890', root: 'https://example.com' },
   ],
   [
     'https://example.com/apps/classes/67890',

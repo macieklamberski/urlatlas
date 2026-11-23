@@ -25,7 +25,10 @@ const pageCases: Array<PageCase> = [
   [
     'https://acme.newswire.com/news/acme-opens-a-new-office-12345678',
     'newsroom',
-    { host: 'acme.newswire.com', tail: 'news/acme-opens-a-new-office-12345678', scheme: 'https' },
+    {
+      host: 'acme.newswire.com',
+      scheme: 'https',
+    },
   ],
   [
     'https://acme.newswire.com/browse/beat/business-marketing',
@@ -40,7 +43,10 @@ const pageCases: Array<PageCase> = [
   [
     'https://acme.newswire.com/browse/beat/business-marketing/extra',
     'newsroom',
-    { host: 'acme.newswire.com', tail: 'browse/beat/business-marketing/extra', scheme: 'https' },
+    {
+      host: 'acme.newswire.com',
+      scheme: 'https',
+    },
   ],
   [
     'https://acme.newswire.com/browse/pr',
@@ -65,17 +71,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://acme.newswire.com/browse/social/twitter',
     'newsroom',
-    { host: 'acme.newswire.com', tail: 'browse/social/twitter', scheme: 'https' },
+    { host: 'acme.newswire.com', scheme: 'https' },
   ],
   [
     'https://acme.newswire.com/browse/podcasts',
     'newsroom',
-    { host: 'acme.newswire.com', tail: 'browse/podcasts', scheme: 'https' },
+    { host: 'acme.newswire.com', scheme: 'https' },
   ],
   [
     'https://acme.newswire.com/browse/tag/marketing',
     'newsroom',
-    { host: 'acme.newswire.com', tail: 'browse/tag/marketing', scheme: 'https' },
+    { host: 'acme.newswire.com', scheme: 'https' },
   ],
   [
     'https://mediaroom.newswire.com/',

@@ -6,16 +6,12 @@ import { homeland } from './homeland.js'
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.com/topics/node12', 'node', { node: '12', root: 'https://example.com' }],
-  ['https://example.com/topics', 'topics', { tail: 'topics', root: 'https://example.com' }],
-  ['https://example.org/topics', 'topics', { tail: 'topics', root: 'https://example.org' }],
+  ['https://example.com/topics', 'topics', { root: 'https://example.com' }],
+  ['https://example.org/topics', 'topics', { root: 'https://example.org' }],
   ['https://example.org/topics/node41', 'node', { node: '41', root: 'https://example.org' }],
   ['https://example.org/topics/Node41', 'node', { node: '41', root: 'https://example.org' }],
   ['https://example.org/Topics/node41', 'node', { node: '41', root: 'https://example.org' }],
-  [
-    'https://example.org/topics/node41x',
-    'topics',
-    { tail: 'topics/node41x', root: 'https://example.org' },
-  ],
+  ['https://example.org/topics/node41x', 'topics', { root: 'https://example.org' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

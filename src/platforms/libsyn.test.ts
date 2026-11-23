@@ -34,11 +34,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://feeds.libsyn.com/12345', 'feed', { showId: '12345' }],
-  [
-    'https://sites.libsyn.com/12345/example-episode',
-    'site',
-    { showId: '12345', tail: 'example-episode' },
-  ],
+  ['https://sites.libsyn.com/12345/example-episode', 'site', { showId: '12345' }],
   [
     'https://myshow.libsyn.com/',
     'podcast',
@@ -48,19 +44,19 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.libsyn.com/website',
     'podcast',
-    { slug: 'alice', domain: 'libsyn.com', tail: 'website', scheme: 'https' },
+    { slug: 'alice', domain: 'libsyn.com', scheme: 'https' },
   ],
-  ['https://feeds.libsyn.com/113039/rss', 'feed', { showId: '113039', tail: 'rss' }],
+  ['https://feeds.libsyn.com/113039/rss', 'feed', { showId: '113039' }],
   ['https://feeds.libsyn.com/113039', 'feed', { showId: '113039' }],
   [
     'http://alice.libsyn.com/website',
     'podcast',
-    { slug: 'alice', domain: 'libsyn.com', tail: 'website', scheme: 'http' },
+    { slug: 'alice', domain: 'libsyn.com', scheme: 'http' },
   ],
   [
     'https://alice.libsyn.com/rss',
     'podcast',
-    { slug: 'alice', domain: 'libsyn.com', tail: 'rss', scheme: 'https' },
+    { slug: 'alice', domain: 'libsyn.com', scheme: 'https' },
   ],
 ]
 

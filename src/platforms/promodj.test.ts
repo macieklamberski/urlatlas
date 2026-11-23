@@ -28,7 +28,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://promodj.com/someartist/mixes/1234567/Summer_Mix',
     'profile',
-    { username: 'someartist', tail: 'mixes/1234567/Summer_Mix' },
+    { username: 'someartist' },
   ],
   ['https://promodj.com/dj.someartist', 'profile', { username: 'dj.someartist' }],
   ['https://www.promodj.com/someartist', 'profile', { username: 'someartist' }],

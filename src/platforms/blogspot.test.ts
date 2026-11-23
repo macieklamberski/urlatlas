@@ -240,7 +240,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.blogspot.com.br/search/label/News',
     'blog',
-    { blog: 'example', domain: 'blogspot.com.br', tail: 'search/label/News', scheme: 'https' },
+    { blog: 'example', domain: 'blogspot.com.br', scheme: 'https' },
   ],
   [
     'https://www.example.blogspot.com/',
@@ -277,13 +277,9 @@ const anyHostPageCases: Array<PageCase> = [
     'post',
     { year: '2024', month: '01', slug: 'hello', root: 'https://example.com' },
   ],
-  [
-    'https://example.com/2024/01/hello.htm',
-    'blog',
-    { tail: '2024/01/hello.htm', root: 'https://example.com' },
-  ],
+  ['https://example.com/2024/01/hello.htm', 'blog', { root: 'https://example.com' }],
   ['https://example.blogspot.co.uk/', 'blog', { root: 'https://example.blogspot.co.uk' }],
-  ['https://example.com/about', 'blog', { tail: 'about', root: 'https://example.com' }],
+  ['https://example.com/about', 'blog', { root: 'https://example.com' }],
 ]
 
 const refusedAnyHostPageValues: Array<string> = ['not-a-url']

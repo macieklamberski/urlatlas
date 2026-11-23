@@ -97,7 +97,7 @@ const feedPageUrls: Array<string> = [
 
 const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob', 'user', { username: 'bob' }],
-  ['https://medium.com/@bob/some-article', 'user', { username: 'bob', tail: 'some-article' }],
+  ['https://medium.com/@bob/some-article', 'user', { username: 'bob' }],
   ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
   ['https://medium.com/Tag/javascript', 'tag', { tag: 'javascript' }],
@@ -125,7 +125,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.medium.com/some-article',
     'subdomain',
-    { host: 'alice.medium.com', tail: 'some-article', scheme: 'https' },
+    { host: 'alice.medium.com', scheme: 'https' },
   ],
   ['https://alice.medium.com', 'subdomain', { host: 'alice.medium.com', scheme: 'https' }],
   [
@@ -141,7 +141,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.medium.com/some-article',
     'subdomain',
-    { host: 'alice.medium.com', tail: 'some-article', scheme: 'http' },
+    { host: 'alice.medium.com', scheme: 'http' },
   ],
 ]
 

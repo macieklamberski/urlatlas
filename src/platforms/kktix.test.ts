@@ -30,7 +30,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.kktix.cc/events/a1b2c3d4',
     'organizer',
-    { organizer: 'example', domain: 'kktix.cc', tail: 'events/a1b2c3d4', scheme: 'https' },
+    { organizer: 'example', domain: 'kktix.cc', scheme: 'https' },
   ],
   [
     'https://EXAMPLE.kktix.cc/',
@@ -45,12 +45,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.kktix.cc/events.atom?locale=ja',
     'organizer',
-    { organizer: 'example', domain: 'kktix.cc', tail: 'events.atom', scheme: 'https' },
+    { organizer: 'example', domain: 'kktix.cc', scheme: 'https' },
   ],
   [
     'https://example.kktix.cc/events.atom',
     'organizer',
-    { organizer: 'example', domain: 'kktix.cc', tail: 'events.atom', scheme: 'https' },
+    { organizer: 'example', domain: 'kktix.cc', scheme: 'https' },
   ],
 ]
 

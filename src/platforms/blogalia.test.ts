@@ -18,7 +18,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.blogalia.com/historias/12345',
     'blog',
-    { host: 'example.blogalia.com', tail: 'historias/12345', scheme: 'https' },
+    { host: 'example.blogalia.com', scheme: 'https' },
   ],
   ['https://www.blogalia.com/', 'blog', { host: 'www.blogalia.com', scheme: 'https' }],
   ['http://example.blogalia.com/', 'blog', { host: 'example.blogalia.com', scheme: 'http' }],

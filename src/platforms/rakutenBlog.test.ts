@@ -25,14 +25,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://plaza.rakuten.co.jp/example/', 'blog', { username: 'example' }],
-  [
-    'https://plaza.rakuten.co.jp/example/diary/201107010000/',
-    'blog',
-    { username: 'example', tail: 'diary/201107010000' },
-  ],
+  ['https://plaza.rakuten.co.jp/example/diary/201107010000/', 'blog', { username: 'example' }],
   ['https://plaza.rakuten.co.jp/Example/', 'blog', { username: 'Example' }],
   ['https://plaza.rakuten.co.jp/another/', 'blog', { username: 'another' }],
-  ['https://plaza.rakuten.co.jp/another/diary/', 'blog', { username: 'another', tail: 'diary' }],
+  ['https://plaza.rakuten.co.jp/another/diary/', 'blog', { username: 'another' }],
 ]
 
 const refusedPageValues: Array<string> = [

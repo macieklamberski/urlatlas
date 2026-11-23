@@ -33,21 +33,13 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://www.are.na/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://are.na/alice-smith', 'profile', { username: 'alice-smith' }],
-  [
-    'https://www.are.na/bob-jones/followers',
-    'profile',
-    { username: 'bob-jones', tail: 'followers' },
-  ],
-  [
-    'https://www.are.na/bob-jones/Following',
-    'profile',
-    { username: 'bob-jones', tail: 'Following' },
-  ],
-  ['https://www.are.na/bob-jones/channels', 'profile', { username: 'bob-jones', tail: 'channels' }],
-  ['https://www.are.na/bob-jones/blocks', 'profile', { username: 'bob-jones', tail: 'blocks' }],
-  ['https://www.are.na/bob-jones/table', 'profile', { username: 'bob-jones', tail: 'table' }],
-  ['https://www.are.na/bob-jones/feed/rss', 'profile', { username: 'bob-jones', tail: 'feed/rss' }],
-  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones', tail: 'Feed/rss' }],
+  ['https://www.are.na/bob-jones/followers', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/Following', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/channels', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/blocks', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/table', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/feed/rss', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones' }],
   [
     'https://www.are.na/bob-jones/good-sign-offs',
     'channel',
@@ -56,10 +48,10 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.are.na/bob-jones/good-sign-offs/table',
     'channel',
-    { username: 'bob-jones', channel: 'good-sign-offs', tail: 'table' },
+    { username: 'bob-jones', channel: 'good-sign-offs' },
   ],
   ['https://www.are.na/editorial', 'editorial', {}],
-  ['https://www.are.na/Editorial/learning-to-float', 'editorial', { tail: 'learning-to-float' }],
+  ['https://www.are.na/Editorial/learning-to-float', 'editorial', {}],
 ]
 
 const refusedPageValues: Array<string> = [
