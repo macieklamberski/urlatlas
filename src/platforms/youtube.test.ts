@@ -233,8 +233,15 @@ describe('youtube', () => {
       expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a playlist feed of a mix', () => {
+    it('should return the playlist hint for a mix of a video', () => {
       const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=RDaBcDeFgHiJk'
+      const expected: FeedHint = { key: 'youtube:playlist' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it("should return undefined for a playlist feed of the viewer's own mix", () => {
+      const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=RDMM'
 
       expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
     })
