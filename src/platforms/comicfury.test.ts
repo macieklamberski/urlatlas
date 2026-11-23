@@ -200,6 +200,24 @@ describe('comicfury', () => {
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
 
+    it('should build the comic feed on thecomicseries.com from the comic name of a profile page', () => {
+      const value = 'https://comicfury.com/comicprofile.php?url=alice'
+      const params = { comic: 'alice' }
+      const expected = 'https://alice.thecomicseries.com/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http profile page with the comic name', () => {
+      const value = 'http://comicfury.com/comicprofile.php?url=alice'
+      const params = { comic: 'alice' }
+      const expected = 'http://alice.thecomicseries.com/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+    })
+
     it('should return undefined for the comic feed without the page of a comic', () => {
       const value = 'comic'
 

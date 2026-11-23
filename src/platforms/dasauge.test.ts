@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { dasauge } from './dasauge.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,6 +15,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dasauge.de/-alice?rss', { key: 'dasauge:profile' }],
   ['https://dasauge.co.uk/-alice/?rss=', { key: 'dasauge:profile' }],
   ['https://dasauge.co.uk/-alice?rss', { key: 'dasauge:profile' }],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://dasauge.de/', 'home', { host: 'dasauge.de', scheme: 'https' }],
+  ['https://dasauge.co.uk/jobs/', 'home', { host: 'dasauge.co.uk', scheme: 'https' }],
+  ['https://www.dasauge.de/-alice/', 'home', { host: 'www.dasauge.de', scheme: 'https' }],
+  ['http://dasauge.de', 'home', { host: 'dasauge.de', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://shop.dasauge.de/-alice/',
+  'https://example.com/-alice/',
 ]
 
 describe('dasauge', () => {
@@ -149,6 +162,19 @@ describe('dasauge', () => {
       const value = 'https://example.com/jobs/feed'
 
       expect(getMainFeedUrl(value, [dasauge])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = dasauge.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(dasauge.pages.read(value)).toBeUndefined()
     })
   })
 })
