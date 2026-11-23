@@ -21,6 +21,7 @@ import {
 } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
 import type {
+  UrlKeyMatch,
   UrlLenient,
   UrlMatch,
   UrlParams,
@@ -1216,12 +1217,11 @@ const compileTemplate = (
 // One table of URLs, keyed by what each row is. `build` writes a row's URL from the values a page
 // gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
 // `getMainUrl` writes a URL in its row's main spelling.
-export const defineUrls = <const Key extends string, Extra extends object = object>(
-  // Extra is never read off the rows, so a field no row type names fails the typecheck.
-  givenRows: Array<UrlRow<Key> & NoInfer<Extra>>,
+export const defineUrls = <const Row extends UrlRow>(
+  givenRows: Array<Row>,
   options: UrlTableOptions = {},
-): UrlTable<Key, UrlRow<Key> & NoInfer<Extra>> => {
-  type Row = UrlRow<Key> & Extra
+): UrlTable<Row['key'], Row> => {
+  type Key = Row['key']
   type Select = (row: Row) => boolean
 
   // The given rows are copied and never written to.
@@ -1537,7 +1537,14 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     return { ...found, params: found.params }
   }
 
-  type RootRow = Row & { rootRowIndex: number }
+  // The values of a read are typed from the key it read, which a read here holds as any key.
+  const toMatch = (
+    match: UrlKeyMatch<string, UrlRow> & { key: Key; row: Row },
+  ): UrlMatch<Key, Row> => {
+    return match as UrlMatch<Key, Row>
+  }
+
+  type RootRow = UrlRow<Key> & { rootRowIndex: number }
   type RootTable = UrlTable<Key, RootRow>
   type RootTables = { all: RootTable; fixed: RootTable }
 
@@ -1552,11 +1559,11 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
         .map((template) => template.replace(rootPlaceholder, standInOrigin))
 
       if (main !== undefined) {
-        rootRows.push({ ...row, main, aliases, rootRowIndex })
+        rootRows.push({ ...row, key: row.key, main, aliases, rootRowIndex })
       }
     }
 
-    return defineUrls<Key, Extra & { rootRowIndex: number }>(rootRows, {
+    return defineUrls(rootRows, {
       ...options,
       hosts: undefined,
     })
@@ -1606,13 +1613,13 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
       const row = rows[match.row.rootRowIndex]
 
-      return {
+      return toMatch({
         key: row.key,
         params: { ...match.params, root },
         row: copyRow(row),
         isAlias: match.isAlias || !row.main.startsWith(rootPlaceholder),
         isExact: false,
-      }
+      })
     }
 
     if (readOptions.root !== undefined) {
@@ -1680,13 +1687,13 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
 
     delete params[openTailName]
 
-    return {
+    return toMatch({
       key: row.key,
       params,
       row: copyRow(row),
       isAlias: found.template.isAlias,
       isExact: readRawParams(found) !== undefined,
-    }
+    })
   }
 
   // The URL a template read, written as its row's main URL, or undefined where it cannot be.

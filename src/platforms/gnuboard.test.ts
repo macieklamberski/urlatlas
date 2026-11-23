@@ -152,7 +152,7 @@ describe('gnuboard', () => {
     it('should read a short URL under the install root given', () => {
       const value = 'https://example.com/g5/reviews/111'
       const options = { root: 'https://example.com/g5' }
-      const expected: Record<string, string> = {
+      const expected = {
         root: 'https://example.com/g5',
       }
 

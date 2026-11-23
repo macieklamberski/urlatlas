@@ -196,7 +196,7 @@ describe('gancio', () => {
     it('should read the custom stylesheet as the root of its install', () => {
       const value = 'https://example.com/events/custom_css'
       const options = { isAnyHost: true }
-      const expected: Record<string, string> = { root: 'https://example.com/events' }
+      const expected = { root: 'https://example.com/events' }
       const page = gancio.pages.read(value, options)
 
       expect(page?.key).toBe('stylesheet')
@@ -206,7 +206,7 @@ describe('gancio', () => {
     it('should read a place page under the root given', () => {
       const value = 'https://example.com/events/place/12/town-hall'
       const options = { root: 'https://example.com/events' }
-      const expected: Record<string, string> = {
+      const expected = {
         place: '12',
         root: 'https://example.com/events',
       }
