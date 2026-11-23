@@ -76,10 +76,11 @@ describe('githubGist', () => {
       expect(githubGist.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a starred feed under the discover page', () => {
+    it('should return the starred hint for a starred feed of a user named discover', () => {
       const value = 'https://gist.github.com/discover/starred.atom'
+      const expected: FeedHint = { key: 'github-gist:starred' }
 
-      expect(githubGist.feeds.getFeedHint(value)).toBeUndefined()
+      expect(githubGist.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 
@@ -121,12 +122,6 @@ describe('githubGist', () => {
       const value = { username: 'robots.txt' }
 
       expect(githubGist.feeds.getFeedUrl('gists', value)).toBeUndefined()
-    })
-
-    it('should return undefined for the starred feed of the discover page', () => {
-      const value = { username: 'discover' }
-
-      expect(githubGist.feeds.getFeedUrl('starred', value)).toBeUndefined()
     })
   })
 

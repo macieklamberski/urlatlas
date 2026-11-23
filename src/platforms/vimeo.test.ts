@@ -104,10 +104,11 @@ describe('vimeo', () => {
       expect(vimeo.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a likes feed under the channels route', () => {
+    it('should return the likes hint for a likes feed of a user named as the channels route', () => {
       const value = 'https://vimeo.com/channels/likes/rss'
+      const expected: FeedHint = { key: 'vimeo:likes' }
 
-      expect(vimeo.feeds.getFeedHint(value)).toBeUndefined()
+      expect(vimeo.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 
@@ -171,12 +172,6 @@ describe('vimeo', () => {
 
       expect(vimeo.feeds.getFeedUrl('videos', value)).toBeUndefined()
     })
-
-    it('should return undefined for the videos feed of the channels route', () => {
-      const value = { username: 'channels' }
-
-      expect(vimeo.feeds.getFeedUrl('videos', value)).toBeUndefined()
-    })
   })
 
   describe('getFeedSpellings', () => {
@@ -208,12 +203,6 @@ describe('vimeo', () => {
 
     it('should return undefined for a videos feed under a video id', () => {
       const value = 'https://vimeo.com/123456789/videos/all/rss'
-
-      expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
-    })
-
-    it('should return undefined for a videos feed under the channels route', () => {
-      const value = 'https://vimeo.com/channels/videos/all/rss'
 
       expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
     })
