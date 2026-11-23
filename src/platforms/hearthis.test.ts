@@ -58,11 +58,7 @@ const pageCases: Array<PageCase> = [
   ['https://hearthis.at/djname/', 'profile', { username: 'djname' }],
   ['https://hearthis.at/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://www.hearthis.at/user', 'profile', { username: 'user' }],
-  [
-    'https://hearthis.at/alice-smith/some-track',
-    'profile',
-    { username: 'alice-smith', tail: 'some-track' },
-  ],
+  ['https://hearthis.at/alice-smith/some-track', 'profile', { username: 'alice-smith' }],
 ]
 
 const refusedPageValues: Array<string> = [

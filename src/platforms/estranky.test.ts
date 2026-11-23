@@ -64,12 +64,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.estranky.cz/clanky/fkd-a/zapas.html',
     'site',
-    { site: 'example', domain: 'estranky.cz', tail: 'clanky/fkd-a/zapas.html', scheme: 'https' },
+    { site: 'example', domain: 'estranky.cz', scheme: 'https' },
   ],
   [
     'http://www.example.estranky.cz/clanky/',
     'site',
-    { site: 'example', domain: 'estranky.cz', tail: 'clanky', scheme: 'http' },
+    { site: 'example', domain: 'estranky.cz', scheme: 'http' },
   ],
   [
     'https://example.estranky.sk/',

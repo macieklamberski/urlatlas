@@ -42,7 +42,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.weebly.com/1/feed',
     'blog',
-    { host: 'example.weebly.com', page: '1', tail: 'feed', scheme: 'https' },
+    { host: 'example.weebly.com', page: '1', scheme: 'https' },
   ],
   ['https://example.weebly.com/Blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['http://alice.weebly.com/5', 'blog', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],

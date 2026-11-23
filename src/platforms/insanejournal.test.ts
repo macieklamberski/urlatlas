@@ -108,7 +108,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://anything.insanejournal.com/post',
     'journal',
-    { host: 'anything.insanejournal.com', tail: 'post', scheme: 'https' },
+    { host: 'anything.insanejournal.com', scheme: 'https' },
   ],
   ['https://www.insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
@@ -122,7 +122,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.insanejournal.com/123456.html',
     'journal',
-    { host: 'alice.insanejournal.com', tail: '123456.html', scheme: 'https' },
+    { host: 'alice.insanejournal.com', scheme: 'https' },
   ],
   [
     'https://alice.insanejournal.com/tag/photography',
@@ -151,20 +151,16 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.insanejournal.com/data/rss',
     'journal',
-    { host: 'alice.insanejournal.com', tail: 'data/rss', scheme: 'https' },
+    { host: 'alice.insanejournal.com', scheme: 'https' },
   ],
   [
     'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
     'usersJournal',
-    { journal: '_alice_', tail: 'data/atom' },
+    { journal: '_alice_' },
   ],
-  ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data', tail: 'rss' }],
-  ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data', tail: 'rss' }],
-  [
-    'https://asylums.insanejournal.com/07example/data/userpics',
-    'asylum',
-    { journal: '07example', tail: 'data/userpics' },
-  ],
+  ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data' }],
+  ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data' }],
+  ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { journal: '07example' }],
 ]
 
 const refusedPageValues: Array<string> = [

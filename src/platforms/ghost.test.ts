@@ -41,11 +41,7 @@ const pageCases: Array<PageCase> = [
     'author',
     { host: 'blog.ghost.io', author: 'jane', scheme: 'https' },
   ],
-  [
-    'https://blog.ghost.io/some-post/',
-    'blog',
-    { host: 'blog.ghost.io', tail: 'some-post', scheme: 'https' },
-  ],
+  ['https://blog.ghost.io/some-post/', 'blog', { host: 'blog.ghost.io', scheme: 'https' }],
   ['https://alice.ghost.io', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
   [
     'https://alice.ghost.io/tag/getting-started',
@@ -72,11 +68,7 @@ const pageCases: Array<PageCase> = [
     'tag',
     { host: 'alice.ghost.io', tag: 'news', scheme: 'http' },
   ],
-  [
-    'https://alice.ghost.io/some-article-slug',
-    'blog',
-    { host: 'alice.ghost.io', tail: 'some-article-slug', scheme: 'https' },
-  ],
+  ['https://alice.ghost.io/some-article-slug', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

@@ -32,17 +32,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://gist.github.com/alice/1234567890abcdef',
     'user',
-    { host: 'gist.github.com', username: 'alice', tail: '1234567890abcdef', scheme: 'https' },
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://gist.github.com/alice/public',
     'user',
-    { host: 'gist.github.com', username: 'alice', tail: 'public', scheme: 'https' },
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://gist.github.com/alice/secret',
     'user',
-    { host: 'gist.github.com', username: 'alice', tail: 'secret', scheme: 'https' },
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://gist.github.com/alice.atom',

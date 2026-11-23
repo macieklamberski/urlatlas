@@ -50,7 +50,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.fireside.fm/episodes/some-episode',
     'podcast',
-    { slug: 'alice', domain: 'fireside.fm', tail: 'episodes/some-episode', scheme: 'https' },
+    { slug: 'alice', domain: 'fireside.fm', scheme: 'https' },
   ],
 ]
 

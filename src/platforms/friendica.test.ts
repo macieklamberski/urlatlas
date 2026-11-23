@@ -37,7 +37,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/profile/admin/photos',
     'profile',
-    { username: 'admin', tail: 'photos', root: 'https://example.com' },
+    { username: 'admin', root: 'https://example.com' },
   ],
 ]
 

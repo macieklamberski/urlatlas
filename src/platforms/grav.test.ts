@@ -13,20 +13,24 @@ const feedValues: Array<string> = [
 
 const rootPageCases: Array<PageCase> = [
   ['https://example.com/', 'home', { root: 'https://example.com' }],
-  ['https://example.com/blog/', 'page', { path: 'blog', root: 'https://example.com' }],
-  ['https://example.com/blog/post', 'page', { path: 'blog/post', root: 'https://example.com' }],
+  ['https://example.com/blog/', 'page', { path: ['blog'], root: 'https://example.com' }],
+  [
+    'https://example.com/blog/post',
+    'page',
+    { path: ['blog', 'post'], root: 'https://example.com' },
+  ],
   [
     'https://example.com/docs/page.html?x=1',
     'page',
-    { path: 'docs/page', root: 'https://example.com' },
+    { path: ['docs', 'page'], root: 'https://example.com' },
   ],
   [
     'https://example.com/blog/page:2',
     'page',
-    { path: 'blog', n: '2', root: 'https://example.com' },
+    { path: ['blog'], n: '2', root: 'https://example.com' },
   ],
   ['https://example.com/page:2', 'home', { n: '2', root: 'https://example.com' }],
-  ['https://example.com/blog', 'page', { path: 'blog', root: 'https://example.com' }],
+  ['https://example.com/blog', 'page', { path: ['blog'], root: 'https://example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
