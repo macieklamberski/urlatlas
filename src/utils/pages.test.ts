@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlValue } from '../types.js'
 import { definePageUrls } from './pages.js'
 
 const pages = definePageUrls(
@@ -21,7 +22,7 @@ describe('definePageUrls', () => {
 
   it('should pass a URL a row check refuses to a looser row', () => {
     const value = 'https://example.com/issues/open'
-    const expected: Record<string, string> = { username: 'issues', tail: 'open' }
+    const expected: Record<string, UrlValue> = { username: 'issues', tail: ['open'] }
     const match = pages.read(value)
 
     expect(match?.key).toBe('user')

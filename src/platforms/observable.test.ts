@@ -31,7 +31,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://observablehq.com/@alice/some-notebook',
     'user',
-    { owner: 'alice', tail: 'some-notebook' },
+    { owner: 'alice', tail: ['some-notebook'] },
   ],
   ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
   [

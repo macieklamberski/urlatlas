@@ -26,7 +26,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.ximalaya.com/album/203355/track/12345',
     'album',
-    { albumId: '203355', tail: 'track/12345' },
+    { albumId: '203355', tail: ['track', '12345'] },
   ],
   [
     'https://www.ximalaya.com/61425525/album/6912905',

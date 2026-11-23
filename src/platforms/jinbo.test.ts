@@ -195,7 +195,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://blog.jinbo.net/alice/category/',
     'blog',
-    { host: 'blog.jinbo.net', username: 'alice', tail: 'category', scheme: 'https' },
+    { host: 'blog.jinbo.net', username: 'alice', tail: ['category'], scheme: 'https' },
   ],
   [
     'https://blog.jinbo.net/alice/tag/여행 일기',
@@ -210,12 +210,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://blog.jinbo.net/alice/category/%EC%9B%B9',
     'blog',
-    { host: 'blog.jinbo.net', username: 'alice', tail: 'category/웹', scheme: 'https' },
+    { host: 'blog.jinbo.net', username: 'alice', tail: ['category', '웹'], scheme: 'https' },
   ],
   [
     'https://blog.jinbo.net/alice/tag',
     'blog',
-    { host: 'blog.jinbo.net', username: 'alice', tail: 'tag', scheme: 'https' },
+    { host: 'blog.jinbo.net', username: 'alice', tail: ['tag'], scheme: 'https' },
   ],
   [
     'http://blog.jinbo.net/alice',

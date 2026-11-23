@@ -26,7 +26,7 @@ const pageCases: Array<PageCase> = [
     'blog',
     {
       username: 'alice',
-      tail: 'cestovanie/nove-zazitky-mestskeho-chlapca-z-rakuskeho-gazdovstva-4-4',
+      tail: ['cestovanie', 'nove-zazitky-mestskeho-chlapca-z-rakuskeho-gazdovstva-4-4'],
     },
   ],
   ['https://blog.sme.sk/', 'home', {}],

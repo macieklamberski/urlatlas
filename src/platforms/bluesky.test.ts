@@ -64,12 +64,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://bsky.app/profile/user.bsky.social/post/123',
     'profile',
-    { host: 'bsky.app', handle: 'user.bsky.social', tail: 'post/123', scheme: 'https' },
+    { host: 'bsky.app', handle: 'user.bsky.social', tail: ['post', '123'], scheme: 'https' },
   ],
   [
     'https://bsky.app/profile/user.bsky.social/followers',
     'profile',
-    { host: 'bsky.app', handle: 'user.bsky.social', tail: 'followers', scheme: 'https' },
+    { host: 'bsky.app', handle: 'user.bsky.social', tail: ['followers'], scheme: 'https' },
   ],
   [
     'https://deer.social/profile/user.bsky.social',

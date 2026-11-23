@@ -21,11 +21,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
-  ['https://acomics.ru/~carolcomic/819', 'comic', { comic: 'carolcomic', tail: '819' }],
+  ['https://acomics.ru/~carolcomic/819', 'comic', { comic: 'carolcomic', tail: ['819'] }],
   ['https://acomics.ru/-Alicecomic', 'user', { username: 'Alicecomic' }],
-  ['https://acomics.ru/-Alicecomic/list2', 'user', { username: 'Alicecomic', tail: 'list2' }],
+  ['https://acomics.ru/-Alicecomic/list2', 'user', { username: 'Alicecomic', tail: ['list2'] }],
   ['https://www.acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
-  ['https://www.acomics.ru/~DaveComic/1', 'comic', { comic: 'DaveComic', tail: '1' }],
+  ['https://www.acomics.ru/~DaveComic/1', 'comic', { comic: 'DaveComic', tail: ['1'] }],
 ]
 
 const refusedPageValues: Array<string> = [

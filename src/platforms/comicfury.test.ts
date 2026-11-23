@@ -28,13 +28,13 @@ const pageCases: Array<PageCase> = [
   [
     'https://comicfury.com/read/alicecomic/comics/1',
     'reader',
-    { comic: 'alicecomic', tail: 'comics/1' },
+    { comic: 'alicecomic', tail: ['comics', '1'] },
   ],
   ['https://www.comicfury.com/read/alicecomic', 'reader', { comic: 'alicecomic' }],
   [
     'https://comicfury.com/read/alicecomic/archive',
     'reader',
-    { comic: 'alicecomic', tail: 'archive' },
+    { comic: 'alicecomic', tail: ['archive'] },
   ],
 ]
 

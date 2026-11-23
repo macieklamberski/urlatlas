@@ -22,7 +22,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://www.cppblog.com/alice/archive/2013/06/13/34178.html',
     'blog',
-    { username: 'alice', tail: 'archive/2013/06/13/34178.html' },
+    { username: 'alice', tail: ['archive', '2013', '06', '13', '34178.html'] },
   ],
   ['http://cppblog.com/alice/', 'blog', { username: 'alice' }],
   ['http://www.cppblog.com/AliceCode/', 'blog', { username: 'AliceCode' }],
@@ -44,7 +44,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://www.cppblog.com/alice/archive/2013/06.html',
     'blog',
-    { username: 'alice', tail: 'archive/2013/06.html' },
+    { username: 'alice', tail: ['archive', '2013', '06.html'] },
   ],
   ['https://cppblog.com/alice/', 'blog', { username: 'alice' }],
   [

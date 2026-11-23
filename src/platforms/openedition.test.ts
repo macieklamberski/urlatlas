@@ -158,7 +158,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://journals.openedition.org/example/1234',
     'journal',
-    { host: 'journals.openedition.org', journal: 'example', tail: '1234', scheme: 'https' },
+    { host: 'journals.openedition.org', journal: 'example', tail: ['1234'], scheme: 'https' },
   ],
   [
     'https://journals.openedition.org/example/?page=backend',

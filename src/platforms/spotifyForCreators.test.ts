@@ -34,7 +34,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://creators.spotify.com/pod/profile/example/episodes/Episode-e2abcde',
     'show',
-    { show: 'example', tail: 'episodes/Episode-e2abcde' },
+    { show: 'example', tail: ['episodes', 'Episode-e2abcde'] },
   ],
   ['https://creators.spotify.com/POD/Profile/example', 'show', { show: 'example' }],
 ]

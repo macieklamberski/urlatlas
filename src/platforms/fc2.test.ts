@@ -62,7 +62,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.blog.fc2.com/blog-entry-1.html',
     'blog',
-    { host: 'example.blog.fc2.com', tail: 'blog-entry-1.html', scheme: 'https' },
+    { host: 'example.blog.fc2.com', tail: ['blog-entry-1.html'], scheme: 'https' },
   ],
   [
     'http://example.blog26.fc2.com/blog-category-12.html',

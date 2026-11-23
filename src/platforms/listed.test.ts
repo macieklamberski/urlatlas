@@ -28,7 +28,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://listed.to/@Listed/some-post-slug',
     'blog',
-    { username: 'Listed', tail: 'some-post-slug' },
+    { username: 'Listed', tail: ['some-post-slug'] },
   ],
 ]
 

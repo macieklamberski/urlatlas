@@ -33,12 +33,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://embed.acast.com/$/e6282aaf-1856-5081-9647-61ca6e74ad82/reimagining-urban-planning',
     'show',
-    { slug: 'e6282aaf-1856-5081-9647-61ca6e74ad82', tail: 'reimagining-urban-planning' },
+    { slug: 'e6282aaf-1856-5081-9647-61ca6e74ad82', tail: ['reimagining-urban-planning'] },
   ],
   [
     'https://player.acast.com/5cd07163ad694b18367aeb03/episodes/homebrew-6',
     'show',
-    { slug: '5cd07163ad694b18367aeb03', tail: 'episodes/homebrew-6' },
+    { slug: '5cd07163ad694b18367aeb03', tail: ['episodes', 'homebrew-6'] },
   ],
   ['https://shows.acast.com/my-dad-wrote-a-porno', 'show', { slug: 'my-dad-wrote-a-porno' }],
   ['https://play.acast.com/s/my-dad-wrote-a-porno', 'show', { slug: 'my-dad-wrote-a-porno' }],
@@ -46,7 +46,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://shows.acast.com/my-dad-wrote-a-porno/some-episode',
     'show',
-    { slug: 'my-dad-wrote-a-porno', tail: 'some-episode' },
+    { slug: 'my-dad-wrote-a-porno', tail: ['some-episode'] },
   ],
 ]
 

@@ -27,17 +27,21 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://velog.io/@alice', 'user', { username: 'alice' }],
-  ['https://velog.io/@alice/posts', 'user', { username: 'alice', tail: 'posts' }],
-  ['https://velog.io/@alice/series', 'user', { username: 'alice', tail: 'series' }],
-  ['https://velog.io/@alice/about', 'user', { username: 'alice', tail: 'about' }],
-  ['https://velog.io/@alice/some-post-slug', 'user', { username: 'alice', tail: 'some-post-slug' }],
+  ['https://velog.io/@alice/posts', 'user', { username: 'alice', tail: ['posts'] }],
+  ['https://velog.io/@alice/series', 'user', { username: 'alice', tail: ['series'] }],
+  ['https://velog.io/@alice/about', 'user', { username: 'alice', tail: ['about'] }],
+  [
+    'https://velog.io/@alice/some-post-slug',
+    'user',
+    { username: 'alice', tail: ['some-post-slug'] },
+  ],
   ['https://www.velog.io/@alice', 'user', { username: 'alice' }],
   ['https://velog.io/@%EA%B9%80', 'user', { username: '김' }],
-  ['https://velog.io/@%E0%A4%A', 'user', { username: '%25E0%25A4%25A' }],
-  ['https://velog.io/tags/react', 'home', { tail: 'tags/react' }],
+  ['https://velog.io/@%E0%A4%A', 'user', { username: '%E0%A4%A' }],
+  ['https://velog.io/tags/react', 'home', { tail: ['tags', 'react'] }],
   ['https://velog.io/', 'home', {}],
   ['https://velog.io', 'home', {}],
-  ['https://velog.io/trending', 'home', { tail: 'trending' }],
+  ['https://velog.io/trending', 'home', { tail: ['trending'] }],
 ]
 
 const refusedPageValues: Array<string> = [

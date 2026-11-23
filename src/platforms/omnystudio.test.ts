@@ -54,13 +54,13 @@ const pageCases: Array<PageCase> = [
   [
     'https://omny.fm/shows/example-show/playlists',
     'show',
-    { show: 'example-show', tail: 'playlists' },
+    { show: 'example-show', tail: ['playlists'] },
   ],
   ['https://omny.fm/Shows/example-show', 'show', { show: 'example-show' }],
   [
     'https://omny.fm/shows/example-show/an-episode',
     'show',
-    { show: 'example-show', tail: 'an-episode' },
+    { show: 'example-show', tail: ['an-episode'] },
   ],
   ['http://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
   ['https://www.omny.fm/shows/example-show', 'show', { show: 'example-show' }],

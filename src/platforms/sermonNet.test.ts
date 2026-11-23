@@ -40,7 +40,7 @@ const pageCases: Array<PageCase> = [
       host: 'gracehillchurch.sermon.net',
       mediaCentre: 'main',
       channel: 'main',
-      tail: '21538657',
+      tail: ['21538657'],
       scheme: 'https',
     },
   ],
@@ -52,7 +52,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alicechurch.sermon.net/Sermon_Player',
     'church',
-    { host: 'alicechurch.sermon.net', tail: 'Sermon_Player', scheme: 'https' },
+    { host: 'alicechurch.sermon.net', tail: ['Sermon_Player'], scheme: 'https' },
   ],
   [
     'https://gracehillchurch.sermon.net/main/gracehill',

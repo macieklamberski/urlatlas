@@ -30,7 +30,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://art19.com/shows/example-show/episodes/abc123',
     'show',
-    { slug: 'example-show', tail: 'episodes/abc123' },
+    { slug: 'example-show', tail: ['episodes', 'abc123'] },
   ],
 ]
 

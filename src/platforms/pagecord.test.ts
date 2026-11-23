@@ -55,7 +55,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.pagecord.com/some-post-slug',
     'blog',
-    { host: 'alice.pagecord.com', tail: 'some-post-slug', scheme: 'https' },
+    { host: 'alice.pagecord.com', tail: ['some-post-slug'], scheme: 'https' },
   ],
   [
     'https://alice.pagecord.com/?tag=photography',
@@ -65,7 +65,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.pagecord.com/some-post-slug',
     'blog',
-    { host: 'alice.pagecord.com', tail: 'some-post-slug', scheme: 'http' },
+    { host: 'alice.pagecord.com', tail: ['some-post-slug'], scheme: 'http' },
   ],
 ]
 

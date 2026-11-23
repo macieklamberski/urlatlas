@@ -44,7 +44,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.pika.page/posts/hello',
     'blog',
-    { host: 'example.pika.page', tail: 'posts/hello', scheme: 'https' },
+    { host: 'example.pika.page', tail: ['posts', 'hello'], scheme: 'https' },
   ],
   ['https://bob.pika.page', 'blog', { host: 'bob.pika.page', scheme: 'https' }],
   [
@@ -60,7 +60,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://bob.pika.page/some-article-slug',
     'blog',
-    { host: 'bob.pika.page', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'bob.pika.page', tail: ['some-article-slug'], scheme: 'https' },
   ],
   [
     'http://alice.pika.page/tag/tech',

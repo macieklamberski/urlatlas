@@ -22,7 +22,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.theduckwebcomics.com/Alice_Tales/1234567/',
     'comic',
-    { host: 'www.theduckwebcomics.com', comic: 'Alice_Tales', tail: '1234567', scheme: 'https' },
+    { host: 'www.theduckwebcomics.com', comic: 'Alice_Tales', tail: ['1234567'], scheme: 'https' },
   ],
   [
     'https://theduckwebcomics.com/Alice_Tales',
@@ -37,7 +37,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://theduckwebcomics.com/Alice_Tales/1234567/',
     'comic',
-    { host: 'theduckwebcomics.com', comic: 'Alice_Tales', tail: '1234567', scheme: 'https' },
+    { host: 'theduckwebcomics.com', comic: 'Alice_Tales', tail: ['1234567'], scheme: 'https' },
   ],
   [
     'http://www.theduckwebcomics.com/Alice_Tales/',

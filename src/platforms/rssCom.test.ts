@@ -22,7 +22,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://rss.com/podcasts/podcasting101/episodes/some-episode',
     'podcast',
-    { show: 'podcasting101', tail: 'episodes/some-episode' },
+    { show: 'podcasting101', tail: ['episodes', 'some-episode'] },
   ],
   ['https://rss.com/it/podcasts/podcasting101', 'podcast', { locale: 'it', show: 'podcasting101' }],
 ]

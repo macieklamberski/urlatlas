@@ -25,7 +25,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.postype.com/@example/post/23216701',
     'post',
-    { channel: 'example', tail: 'post/23216701' },
+    { channel: 'example', tail: ['post', '23216701'] },
   ],
 ]
 

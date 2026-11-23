@@ -44,7 +44,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://blog.ghost.io/some-post/',
     'blog',
-    { host: 'blog.ghost.io', tail: 'some-post', scheme: 'https' },
+    { host: 'blog.ghost.io', tail: ['some-post'], scheme: 'https' },
   ],
   ['https://alice.ghost.io', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
   [
@@ -75,7 +75,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.ghost.io/some-article-slug',
     'blog',
-    { host: 'alice.ghost.io', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'alice.ghost.io', tail: ['some-article-slug'], scheme: 'https' },
   ],
 ]
 

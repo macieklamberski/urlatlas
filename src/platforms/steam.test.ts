@@ -96,7 +96,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://store.steampowered.com/app/730/Counter_Strike_2/',
     'app',
-    { host: 'store.steampowered.com', appId: '730', tail: 'Counter_Strike_2', scheme: 'https' },
+    { host: 'store.steampowered.com', appId: '730', tail: ['Counter_Strike_2'], scheme: 'https' },
   ],
   [
     'https://store.steampowered.com/app/730',
@@ -138,7 +138,7 @@ const pageCases: Array<PageCase> = [
   ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   ['https://store.steampowered.com/news/group/12345', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam/', 'collection', { collection: 'steam' }],
-  ['https://store.steampowered.com/news/group/example', 'news', { tail: 'group/example' }],
+  ['https://store.steampowered.com/news/group/example', 'news', { tail: ['group', 'example'] }],
   ['https://store.steampowered.com/', 'news', {}],
   ['https://store.steampowered.com/newshub/', 'news', {}],
   ['https://store.steampowered.com/news/', 'news', {}],

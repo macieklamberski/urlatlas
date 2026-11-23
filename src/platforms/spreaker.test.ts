@@ -51,14 +51,14 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.spreaker.com/podcast/spreaker-live-show--1433865/episodes/456',
     'show',
-    { slug: 'spreaker-live-show', showId: '1433865', tail: 'episodes/456' },
+    { slug: 'spreaker-live-show', showId: '1433865', tail: ['episodes', '456'] },
   ],
   ['https://www.spreaker.com/show/1433865', 'show', { showId: '1433865' }],
   ['https://www.spreaker.com/Show/1433865', 'show', { showId: '1433865' }],
   [
     'https://www.spreaker.com/show/1433865/episodes',
     'show',
-    { showId: '1433865', tail: 'episodes' },
+    { showId: '1433865', tail: ['episodes'] },
   ],
 ]
 

@@ -42,7 +42,7 @@ const pageCases: Array<PageCase> = [
   ['https://togetter.com/Id/example', 'user', { username: 'example' }],
   ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
   ['https://togetter.com/recent', 'recent', {}],
-  ['https://togetter.com/li/123456', 'home', { tail: 'li/123456' }],
+  ['https://togetter.com/li/123456', 'home', { tail: ['li', '123456'] }],
   ['https://togetter.com/', 'home', {}],
 ]
 

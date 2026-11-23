@@ -37,21 +37,21 @@ const pageCases: Array<PageCase> = [
   [
     'https://sites.libsyn.com/12345/example-episode',
     'site',
-    { showId: '12345', tail: 'example-episode' },
+    { showId: '12345', tail: ['example-episode'] },
   ],
   ['https://myshow.libsyn.com/', 'podcast', { host: 'myshow.libsyn.com', scheme: 'https' }],
   ['https://alice.libsyn.com', 'podcast', { host: 'alice.libsyn.com', scheme: 'https' }],
   [
     'https://alice.libsyn.com/website',
     'podcast',
-    { host: 'alice.libsyn.com', tail: 'website', scheme: 'https' },
+    { host: 'alice.libsyn.com', tail: ['website'], scheme: 'https' },
   ],
-  ['https://feeds.libsyn.com/113039/rss', 'feed', { showId: '113039', tail: 'rss' }],
+  ['https://feeds.libsyn.com/113039/rss', 'feed', { showId: '113039', tail: ['rss'] }],
   ['https://feeds.libsyn.com/113039', 'feed', { showId: '113039' }],
   [
     'http://alice.libsyn.com/website',
     'podcast',
-    { host: 'alice.libsyn.com', tail: 'website', scheme: 'http' },
+    { host: 'alice.libsyn.com', tail: ['website'], scheme: 'http' },
   ],
 ]
 

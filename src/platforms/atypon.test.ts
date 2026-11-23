@@ -125,7 +125,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.tandfonline.com/toc/rjhr20/current',
     'journal',
-    { host: 'www.tandfonline.com', code: 'rjhr20', tail: 'current', scheme: 'https' },
+    { host: 'www.tandfonline.com', code: 'rjhr20', tail: ['current'], scheme: 'https' },
   ],
   [
     'https://onlinelibrary.wiley.com/journal/15214095',
@@ -135,7 +135,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://dl.acm.org/toc/tog/current',
     'journal',
-    { host: 'dl.acm.org', code: 'tog', tail: 'current', scheme: 'https' },
+    { host: 'dl.acm.org', code: 'tog', tail: ['current'], scheme: 'https' },
   ],
   [
     'https://www.science.org/journal/science',
@@ -150,12 +150,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://onlinelibrary.wiley.com/toc/15406261/2025/80/1',
     'journal',
-    { host: 'onlinelibrary.wiley.com', code: '15406261', tail: '2025/80/1', scheme: 'https' },
+    {
+      host: 'onlinelibrary.wiley.com',
+      code: '15406261',
+      tail: ['2025', '80', '1'],
+      scheme: 'https',
+    },
   ],
   [
     'https://www.nejm.org/TOC/evid/current',
     'journal',
-    { host: 'www.nejm.org', code: 'evid', tail: 'current', scheme: 'https' },
+    { host: 'www.nejm.org', code: 'evid', tail: ['current'], scheme: 'https' },
   ],
   [
     'https://www.tandfonline.com/journals/tprs20',
@@ -170,7 +175,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.tandfonline.com/toc/tprs20/current',
     'journal',
-    { host: 'www.tandfonline.com', code: 'tprs20', tail: 'current', scheme: 'https' },
+    { host: 'www.tandfonline.com', code: 'tprs20', tail: ['current'], scheme: 'https' },
   ],
   [
     'https://onlinelibrary.wiley.com/journal/15406261',
@@ -185,7 +190,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://www.tandfonline.com/toc/tprs20/current',
     'journal',
-    { host: 'www.tandfonline.com', code: 'tprs20', tail: 'current', scheme: 'http' },
+    { host: 'www.tandfonline.com', code: 'tprs20', tail: ['current'], scheme: 'http' },
   ],
 ]
 

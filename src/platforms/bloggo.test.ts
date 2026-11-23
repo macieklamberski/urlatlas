@@ -38,17 +38,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.bloggo.nu/category/resa/',
     'blog',
-    { host: 'alice.bloggo.nu', tail: 'category/resa', scheme: 'https' },
+    { host: 'alice.bloggo.nu', tail: ['category', 'resa'], scheme: 'https' },
   ],
   [
     'https://alice.bloggo.nu/2024/01/',
     'blog',
-    { host: 'alice.bloggo.nu', tail: '2024/01', scheme: 'https' },
+    { host: 'alice.bloggo.nu', tail: ['2024', '01'], scheme: 'https' },
   ],
   [
     'https://alice.bloggo.nu/about/',
     'blog',
-    { host: 'alice.bloggo.nu', tail: 'about', scheme: 'https' },
+    { host: 'alice.bloggo.nu', tail: ['about'], scheme: 'https' },
   ],
   ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
 ]

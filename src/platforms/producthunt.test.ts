@@ -39,27 +39,27 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.producthunt.com/products/notion/reviews',
     'product',
-    { slug: 'notion', tail: 'reviews' },
+    { slug: 'notion', tail: ['reviews'] },
   ],
   ['https://www.producthunt.com/topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/', 'home', {}],
-  ['https://www.producthunt.com/topics', 'home', { tail: 'topics' }],
+  ['https://www.producthunt.com/topics', 'home', { tail: ['topics'] }],
   [
     'https://www.producthunt.com/topics/productivity/launches',
     'home',
-    { tail: 'topics/productivity/launches' },
+    { tail: ['topics', 'productivity', 'launches'] },
   ],
-  ['https://www.producthunt.com/categories/tech', 'home', { tail: 'categories/tech' }],
-  ['https://www.producthunt.com/@alice', 'home', { tail: '@alice' }],
+  ['https://www.producthunt.com/categories/tech', 'home', { tail: ['categories', 'tech'] }],
+  ['https://www.producthunt.com/@alice', 'home', { tail: ['@alice'] }],
   ['https://producthunt.com/', 'home', {}],
   [
     'https://www.producthunt.com/topics/artificial-intelligence',
     'topic',
     { topic: 'artificial-intelligence' },
   ],
-  ['https://www.producthunt.com/posts/some-product', 'home', { tail: 'posts/some-product' }],
+  ['https://www.producthunt.com/posts/some-product', 'home', { tail: ['posts', 'some-product'] }],
 ]
 
 const refusedPageValues: Array<string> = [

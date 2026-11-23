@@ -42,7 +42,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.fireside.fm/episodes/some-episode',
     'podcast',
-    { host: 'alice.fireside.fm', tail: 'episodes/some-episode', scheme: 'https' },
+    { host: 'alice.fireside.fm', tail: ['episodes', 'some-episode'], scheme: 'https' },
   ],
 ]
 

@@ -16,7 +16,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://world.hey.com/alice/some-post-title',
     'blog',
-    { username: 'alice', tail: 'some-post-title' },
+    { username: 'alice', tail: ['some-post-title'] },
   ],
 ]
 

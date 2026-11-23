@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { endsWithAnyOf, isAnyOf, isLocale } from 'trousse'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValue } from '../types.js'
 import { defineUrls } from './tables.js'
 
 type PlayerRow = UrlRow & { ratio?: string }
@@ -1101,7 +1101,7 @@ describe('defineUrls', () => {
       const value = 'https://www.example.com/pt-BR/docs/api/v2'
       const expected = {
         locale: 'pt-BR',
-        path: 'api/v2',
+        path: ['api', 'v2'],
       }
       const match = players.read(value)
 
@@ -3503,6 +3503,103 @@ describe('defineUrls', () => {
     })
   })
 
+  describe('with an escaped percent sign or slash in a value', () => {
+    const tags = defineUrls([
+      { key: 'tag', main: 'https://example.com/tag/{tag}' },
+      { key: 'tag-feed', main: 'https://example.com/data/rss?tag={tag}' },
+      { key: 'docs', main: 'https://example.com/docs/{path*}' },
+    ])
+
+    it('should read an escaped percent sign in a path value decoded', () => {
+      const value = 'https://example.com/tag/100%25'
+      const expected: Record<string, string> = { tag: '100%' }
+      const match = tags.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read an escaped slash in a path value decoded', () => {
+      const value = 'https://example.com/tag/a%2Fb'
+      const expected: Record<string, string> = { tag: 'a/b' }
+      const match = tags.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should write a path value with a percent sign read from a path into a query once', () => {
+      const value = 'https://example.com/tag/100%25'
+      const expected = 'https://example.com/data/rss?tag=100%25'
+      const match = tags.read(value)
+
+      expect(tags.build('tag-feed', match?.params)).toBe(expected)
+    })
+
+    it('should write a path value with a slash read from a path into a query once', () => {
+      const value = 'https://example.com/tag/a%2Fb'
+      const expected = 'https://example.com/data/rss?tag=a/b'
+      const match = tags.read(value)
+
+      expect(tags.build('tag-feed', match?.params)).toBe(expected)
+    })
+
+    it('should write back a path value with a percent sign it read', () => {
+      const value = 'https://example.com/tag/100%25'
+      const match = tags.read(value)
+
+      expect(tags.build('tag', match?.params)).toBe(value)
+    })
+
+    it('should write back a path value with a slash it read', () => {
+      const value = 'https://example.com/tag/a%2Fb'
+      const match = tags.read(value)
+
+      expect(tags.build('tag', match?.params)).toBe(value)
+    })
+
+    it('should read an escaped slash inside one segment of a multi-segment value decoded', () => {
+      const value = 'https://example.com/docs/guides/a%2Fb'
+      const expected: Record<string, UrlValue> = { path: ['guides', 'a/b'] }
+      const match = tags.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should write each segment of a multi-segment value once', () => {
+      const value = { path: ['guides', 'a/b', '100%'] }
+      const expected = 'https://example.com/docs/guides/a%2Fb/100%25'
+
+      expect(tags.build('docs', value)).toBe(expected)
+    })
+
+    it('should write a multi-segment value given as text at its slashes', () => {
+      const value = { path: 'guides/a' }
+      const expected = 'https://example.com/docs/guides/a'
+
+      expect(tags.build('docs', value)).toBe(expected)
+    })
+
+    it('should write no value of one segment given as a list', () => {
+      const value = { tag: ['a', 'b'] }
+
+      expect(tags.build('tag', value)).toBeUndefined()
+    })
+
+    it('should read a query value with a percent sign and an ampersand decoded', () => {
+      const value = 'https://example.com/data/rss?tag=R%26D%20100%25'
+      const expected: Record<string, string> = { tag: 'R&D 100%' }
+      const match = tags.read(value)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should write a query value with a percent sign and an ampersand once', () => {
+      const value = { tag: 'R&D 100%' }
+      const expected = 'https://example.com/data/rss?tag=R%26D%20100%25'
+
+      expect(tags.build('tag-feed', value)).toBe(expected)
+    })
+  })
+
   describe('with an open tail', () => {
     it('should read a URL with no segment behind the path without a tail', () => {
       const value = 'https://example.com/acme/app'
@@ -3528,10 +3625,10 @@ describe('defineUrls', () => {
 
     it('should read one segment behind the path as the tail', () => {
       const value = 'https://example.com/acme/app/issues'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues',
+        tail: ['issues'],
       }
       const match = openPages.read(value)
 
@@ -3540,10 +3637,10 @@ describe('defineUrls', () => {
 
     it('should read a tail of one segment without its trailing slash', () => {
       const value = 'https://example.com/acme/app/issues/'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues',
+        tail: ['issues'],
       }
       const match = openPages.read(value)
 
@@ -3552,10 +3649,10 @@ describe('defineUrls', () => {
 
     it('should read several segments behind the path as one tail', () => {
       const value = 'https://example.com/acme/app/issues/12'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues/12',
+        tail: ['issues', '12'],
       }
       const match = openPages.read(value)
 
@@ -3564,10 +3661,10 @@ describe('defineUrls', () => {
 
     it('should read a tail of several segments without its trailing slash', () => {
       const value = 'https://example.com/acme/app/issues/12/'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues/12',
+        tail: ['issues', '12'],
       }
       const match = openPages.read(value)
 
@@ -3576,10 +3673,10 @@ describe('defineUrls', () => {
 
     it('should read a URL with a query no row names', () => {
       const value = 'https://example.com/acme/app/issues/12?page=2'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues/12',
+        tail: ['issues', '12'],
       }
       const match = openPages.read(value)
 
@@ -3588,10 +3685,10 @@ describe('defineUrls', () => {
 
     it('should read an encoded segment of the tail decoded', () => {
       const value = 'https://example.com/acme/app/caf%C3%A9/menu'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'café/menu',
+        tail: ['café', 'menu'],
       }
       const match = openPages.read(value)
 
@@ -3600,10 +3697,10 @@ describe('defineUrls', () => {
 
     it('should keep an encoded slash in the tail apart from a slash', () => {
       const value = 'https://example.com/acme/app/a%2Fb/c'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'a%2Fb/c',
+        tail: ['a/b', 'c'],
       }
       const match = openPages.read(value)
 
@@ -3612,10 +3709,10 @@ describe('defineUrls', () => {
 
     it('should drop the empty segments of a tail', () => {
       const value = 'https://example.com/acme/app//issues//12'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues/12',
+        tail: ['issues', '12'],
       }
       const match = openPages.read(value)
 
@@ -3662,9 +3759,9 @@ describe('defineUrls', () => {
 
     it('should read a value its check takes in front of a tail', () => {
       const value = 'https://example.com/issues/12/comments'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         id: '12',
-        tail: 'comments',
+        tail: ['comments'],
       }
       const match = checkedOpenPages.read(value)
 
@@ -3691,7 +3788,7 @@ describe('defineUrls', () => {
       const value = {
         owner: 'acme',
         repo: 'app',
-        tail: 'issues/12',
+        tail: ['issues', '12'],
       }
       const expected = 'https://example.com/acme/app'
 
@@ -3858,8 +3955,8 @@ describe('defineUrls', () => {
     it('should read an open tail under a root', () => {
       const value = 'https://example.org/community/tag/news/2024'
       const options = { root: 'https://example.org/community' }
-      const expected: Record<string, string> = {
-        tail: 'news/2024',
+      const expected: Record<string, UrlValue> = {
+        tail: ['news', '2024'],
         root: 'https://example.org/community',
       }
       const match = boards.read(value, options)
@@ -4135,8 +4232,8 @@ describe('defineUrls', () => {
     it('should take the shortest root a row reads the URL under', () => {
       const value = 'https://example.org/tag/tag/news'
       const options = { isAnyHost: true }
-      const expected: Record<string, string> = {
-        tail: 'tag/news',
+      const expected: Record<string, UrlValue> = {
+        tail: ['tag', 'news'],
         root: 'https://example.org',
       }
       const match = boards.read(value, options)
@@ -4147,8 +4244,8 @@ describe('defineUrls', () => {
     it('should read an open tail under the root it finds', () => {
       const value = 'https://example.org/community/tag/news/2024'
       const options = { isAnyHost: true }
-      const expected: Record<string, string> = {
-        tail: 'news/2024',
+      const expected: Record<string, UrlValue> = {
+        tail: ['news', '2024'],
         root: 'https://example.org/community',
       }
       const match = boards.read(value, options)
@@ -4190,8 +4287,8 @@ describe('defineUrls', () => {
     it('should read a row of an open tail alone at the origin', () => {
       const value = 'https://example.org/community/about'
       const options = { isAnyHost: true }
-      const expected: Record<string, string> = {
-        tail: 'community/about',
+      const expected: Record<string, UrlValue> = {
+        tail: ['community', 'about'],
         root: 'https://example.org',
       }
       const match = openBoards.read(value, options)
@@ -4534,10 +4631,10 @@ describe('defineUrls', () => {
 
       it('should read a year as the next row on the domain the check refuses it on', () => {
         const value = 'https://alice.example.org/2024/feed'
-        const expected: Record<string, string> = {
+        const expected: Record<string, UrlValue> = {
           scheme: 'https',
           host: 'alice.example.org',
-          post: '2024',
+          post: ['2024'],
         }
         const match = archives.read(value)
 
@@ -4648,7 +4745,7 @@ describe('defineUrls', () => {
         key: 'profile',
         params: {
           username: 'alice',
-          tail: 'followers',
+          tail: ['followers'],
         },
         row: {
           key: 'profile',
@@ -4667,7 +4764,7 @@ describe('defineUrls', () => {
         key: 'profile',
         params: {
           username: 'alice',
-          tail: 'followers/x',
+          tail: ['followers', 'x'],
         },
         row: {
           key: 'profile',
@@ -4685,7 +4782,7 @@ describe('defineUrls', () => {
       const expected: UrlMatch<string, UrlRow> = {
         key: 'editorial',
         params: {
-          tail: 'some-article',
+          tail: ['some-article'],
         },
         row: {
           key: 'editorial',
@@ -4700,9 +4797,9 @@ describe('defineUrls', () => {
 
     it('should pass a value the check of a row refuses to a row of another shape', () => {
       const value = 'https://example.com/alice/followers'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         username: 'alice',
-        view: 'followers',
+        view: ['followers'],
       }
       const match = fallThroughRowChecked.read(value)
 
@@ -4711,9 +4808,9 @@ describe('defineUrls', () => {
 
     it('should read a URL two open rows take as the one written first', () => {
       const value = 'https://example.com/alice/my-channel/about'
-      const expected: Record<string, string> = {
+      const expected: Record<string, UrlValue> = {
         username: 'alice',
-        tail: 'my-channel/about',
+        tail: ['my-channel', 'about'],
       }
       const match = fallThroughBlocks.read(value)
 
@@ -4948,7 +5045,7 @@ describe('defineUrls', () => {
           key: 'profile',
           params: {
             username: 'alice',
-            tail: 'followers/x',
+            tail: ['followers', 'x'],
             root: 'https://example.org',
           },
           row: {
@@ -4965,9 +5062,9 @@ describe('defineUrls', () => {
       it('should pass a refused URL to the next row under the root given', () => {
         const value = 'https://example.org/forum/alice/followers'
         const options = { root: 'https://example.org/forum' }
-        const expected: Record<string, string> = {
+        const expected: Record<string, UrlValue> = {
           username: 'alice',
-          tail: 'followers',
+          tail: ['followers'],
           root: 'https://example.org/forum',
         }
         const match = fallThroughRootProfiles.read(value, options)

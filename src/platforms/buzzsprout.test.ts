@@ -25,7 +25,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.buzzsprout.com/1765577/episodes/some-episode',
     'podcast',
-    { podcastId: '1765577', tail: 'episodes/some-episode' },
+    { podcastId: '1765577', tail: ['episodes', 'some-episode'] },
   ],
 ]
 

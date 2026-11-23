@@ -15,7 +15,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://pressroom.prlog.org/Example_Co/latest.xml',
     'pressroom',
-    { pressroomId: 'Example_Co', tail: 'latest.xml' },
+    { pressroomId: 'Example_Co', tail: ['latest.xml'] },
   ],
   ['https://pressroom.prlog.org/example_co/', 'pressroom', { pressroomId: 'example_co' }],
   ['http://pressroom.prlog.org/Example_Co/', 'pressroom', { pressroomId: 'Example_Co' }],

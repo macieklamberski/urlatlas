@@ -39,12 +39,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://dev.to/alice/some-article-1n45',
     'profile',
-    { owner: 'alice', tail: 'some-article-1n45' },
+    { owner: 'alice', tail: ['some-article-1n45'] },
   ],
   [
     'https://dev.to/gde/production-rag-5g3',
     'profile',
-    { owner: 'gde', tail: 'production-rag-5g3' },
+    { owner: 'gde', tail: ['production-rag-5g3'] },
   ],
   ['https://dev.to/bob-codes', 'profile', { owner: 'bob-codes' }],
   ['https://dev.to/', 'home', {}],

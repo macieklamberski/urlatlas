@@ -86,7 +86,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://bob.bearblog.dev/blog/?q=python',
     'blog',
-    { host: 'bob.bearblog.dev', tail: 'blog', tag: 'python', scheme: 'https' },
+    { host: 'bob.bearblog.dev', tail: ['blog'], tag: 'python', scheme: 'https' },
   ],
   ['https://alice.bearblog.dev', 'blog', { host: 'alice.bearblog.dev', scheme: 'https' }],
   ['https://bearblog.dev', 'discover', {}],
@@ -95,12 +95,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.bearblog.dev/some-article-slug',
     'blog',
-    { host: 'alice.bearblog.dev', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'alice.bearblog.dev', tail: ['some-article-slug'], scheme: 'https' },
   ],
   [
     'https://alice.bearblog.dev/blog/?q=tips',
     'blog',
-    { host: 'alice.bearblog.dev', tail: 'blog', tag: 'tips', scheme: 'https' },
+    { host: 'alice.bearblog.dev', tail: ['blog'], tag: 'tips', scheme: 'https' },
   ],
 ]
 

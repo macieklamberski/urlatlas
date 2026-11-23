@@ -61,7 +61,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://hearthis.at/alice-smith/some-track',
     'profile',
-    { username: 'alice-smith', tail: 'some-track' },
+    { username: 'alice-smith', tail: ['some-track'] },
   ],
 ]
 

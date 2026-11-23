@@ -61,17 +61,25 @@ const pageCases: Array<PageCase> = [
   [
     'https://grace.hatenablog.com/entry/category/css/collapse-list',
     'blog',
-    { host: 'grace.hatenablog.com', tail: 'entry/category/css/collapse-list', scheme: 'https' },
+    {
+      host: 'grace.hatenablog.com',
+      tail: ['entry', 'category', 'css', 'collapse-list'],
+      scheme: 'https',
+    },
   ],
   [
     'https://heidi.hatenablog.jp/entry/archive/category/list',
     'blog',
-    { host: 'heidi.hatenablog.jp', tail: 'entry/archive/category/list', scheme: 'https' },
+    {
+      host: 'heidi.hatenablog.jp',
+      tail: ['entry', 'archive', 'category', 'list'],
+      scheme: 'https',
+    },
   ],
   [
     'https://example.hatenablog.com/entry/2024/01/01',
     'blog',
-    { host: 'example.hatenablog.com', tail: 'entry/2024/01/01', scheme: 'https' },
+    { host: 'example.hatenablog.com', tail: ['entry', '2024', '01', '01'], scheme: 'https' },
   ],
   ['https://example.hatenablog.com', 'blog', { host: 'example.hatenablog.com', scheme: 'https' }],
   ['https://example.hatenablog.jp', 'blog', { host: 'example.hatenablog.jp', scheme: 'https' }],
@@ -88,7 +96,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.hatenablog.jp/entry/2024/01/01',
     'blog',
-    { host: 'example.hatenablog.jp', tail: 'entry/2024/01/01', scheme: 'https' },
+    { host: 'example.hatenablog.jp', tail: ['entry', '2024', '01', '01'], scheme: 'https' },
   ],
   [
     'https://example.hatenablog.com/archive/category/programming',

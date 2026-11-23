@@ -57,37 +57,37 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.pinterest.com/nasa/pins',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: 'pins', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['pins'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/boards',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: 'boards', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['boards'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/_saved',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: '_saved', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['_saved'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/_created',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: '_created', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['_created'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/followers',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: 'followers', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['followers'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/following',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: 'following', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['following'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/Pins',
     'tab',
-    { host: 'www.pinterest.com', username: 'nasa', tail: 'Pins', scheme: 'https' },
+    { host: 'www.pinterest.com', username: 'nasa', tail: ['Pins'], scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/mars',
@@ -102,7 +102,13 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.pinterest.com/nasa/mars/rovers',
     'board',
-    { host: 'www.pinterest.com', username: 'nasa', board: 'mars', tail: 'rovers', scheme: 'https' },
+    {
+      host: 'www.pinterest.com',
+      username: 'nasa',
+      board: 'mars',
+      tail: ['rovers'],
+      scheme: 'https',
+    },
   ],
   [
     'http://www.pinterest.com/nasa',

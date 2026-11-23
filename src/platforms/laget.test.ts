@@ -31,7 +31,7 @@ const pageCases: Array<PageCase> = [
     {
       host: 'www.laget.se',
       team: 'ExempelIF-P14',
-      tail: 'News/1234567/Valkomna-till-traningen',
+      tail: ['News', '1234567', 'Valkomna-till-traningen'],
       scheme: 'https',
     },
   ],
@@ -47,7 +47,7 @@ const pageCases: Array<PageCase> = [
     {
       host: 'laget.se',
       team: 'ExempelIF-P14',
-      tail: 'News/1234567/Valkomna-till-traningen',
+      tail: ['News', '1234567', 'Valkomna-till-traningen'],
       scheme: 'https',
     },
   ],

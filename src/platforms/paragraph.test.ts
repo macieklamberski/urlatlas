@@ -34,7 +34,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://paragraph.com/@optimism/some-post-slug',
     'blog',
-    { username: 'optimism', tail: 'some-post-slug' },
+    { username: 'optimism', tail: ['some-post-slug'] },
   ],
 ]
 

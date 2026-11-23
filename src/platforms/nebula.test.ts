@@ -48,7 +48,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://nebula.tv/alicescience/videos/some-video',
     'channel',
-    { slug: 'alicescience', tail: 'videos/some-video' },
+    { slug: 'alicescience', tail: ['videos', 'some-video'] },
   ],
   ['https://www.nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
   ['https://nebula.tv/', 'explore', {}],
@@ -56,19 +56,19 @@ const pageCases: Array<PageCase> = [
   [
     'https://nebula.tv/videos/alicescience-why-ships-float',
     'explore',
-    { tail: 'alicescience-why-ships-float' },
+    { tail: ['alicescience-why-ships-float'] },
   ],
   ['https://nebula.tv/explore?category=Science', 'explore', { category: 'Science' }],
   ['https://nebula.tv/Explore', 'explore', {}],
   ['https://nebula.tv', 'explore', {}],
   ['https://nebula.tv/Videos', 'explore', {}],
   ['https://nebula.tv/explore', 'explore', {}],
-  ['https://nebula.tv/explore/podcasts', 'explore', { tail: 'podcasts' }],
+  ['https://nebula.tv/explore/podcasts', 'explore', { tail: ['podcasts'] }],
   ['https://nebula.tv/videos?category=technology', 'explore', { category: 'technology' }],
   [
     'https://nebula.tv/explore/videos?category=science%2Ftech',
     'explore',
-    { tail: 'videos', category: 'science/tech' },
+    { tail: ['videos'], category: 'science/tech' },
   ],
 ]
 

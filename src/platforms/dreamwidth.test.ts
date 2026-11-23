@@ -65,7 +65,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.dreamwidth.org/123456.html',
     'journal',
-    { host: 'alice.dreamwidth.org', tail: '123456.html', scheme: 'https' },
+    { host: 'alice.dreamwidth.org', tail: ['123456.html'], scheme: 'https' },
   ],
   [
     'https://bob.dreamwidth.org/tag/ghc09',

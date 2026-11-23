@@ -44,14 +44,14 @@ const pageCases: Array<PageCase> = [
     'blog',
     {
       host: 'alice.hautetfort.com',
-      tail: 'archive/2016/06/15/erin-smith-5815631.html',
+      tail: ['archive', '2016', '06', '15', 'erin-smith-5815631.html'],
       scheme: 'http',
     },
   ],
   [
     'http://alice.hautetfort.com/about.html',
     'blog',
-    { host: 'alice.hautetfort.com', tail: 'about.html', scheme: 'http' },
+    { host: 'alice.hautetfort.com', tail: ['about.html'], scheme: 'http' },
   ],
   [
     'http://alice.hautetfort.com/histoire/',
@@ -66,7 +66,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.hautetfort.com/archives/category/histoire/index-2.html',
     'category',
-    { host: 'alice.hautetfort.com', category: 'histoire', tail: 'index-2.html', scheme: 'http' },
+    { host: 'alice.hautetfort.com', category: 'histoire', tail: ['index-2.html'], scheme: 'http' },
   ],
   ['https://carol.blogspirit.com/', 'blog', { host: 'carol.blogspirit.com', scheme: 'https' }],
 ]

@@ -24,14 +24,14 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.cnblogs.com/someuser/p/123.html',
     'blog',
-    { username: 'someuser', tail: 'p/123.html' },
+    { username: 'someuser', tail: ['p', '123.html'] },
   ],
   ['https://www.cnblogs.com/example/', 'blog', { username: 'example' }],
   ['https://cnblogs.com/example', 'blog', { username: 'example' }],
   [
     'https://www.cnblogs.com/example/p/123456.html',
     'blog',
-    { username: 'example', tail: 'p/123456.html' },
+    { username: 'example', tail: ['p', '123456.html'] },
   ],
   ['http://cnblogs.com/example', 'blog', { username: 'example' }],
 ]

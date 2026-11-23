@@ -45,12 +45,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://ch.nicovideo.jp/ExampleChannel/video',
     'channel',
-    { channel: 'ExampleChannel', tail: 'video' },
+    { channel: 'ExampleChannel', tail: ['video'] },
   ],
   [
     'https://ch.nicovideo.jp/examplechannel/Blomaga/ar1234567',
     'blomaga',
-    { channel: 'examplechannel', tail: 'ar1234567' },
+    { channel: 'examplechannel', tail: ['ar1234567'] },
   ],
 ]
 

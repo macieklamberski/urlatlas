@@ -66,7 +66,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://rubygems.org/gems/example_gem/versions/1.0.0',
     'gem',
-    { gem: 'example_gem', tail: 'versions/1.0.0' },
+    { gem: 'example_gem', tail: ['versions', '1.0.0'] },
   ],
   ['https://rubygems.org/Gems/ExampleGem', 'gem', { gem: 'ExampleGem' }],
 ]

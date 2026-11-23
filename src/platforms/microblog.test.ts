@@ -37,7 +37,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.micro.blog/2026/09/24/hello.html',
     'blog',
-    { host: 'example.micro.blog', tail: '2026/09/24/hello.html', scheme: 'https' },
+    { host: 'example.micro.blog', tail: ['2026', '09', '24', 'hello.html'], scheme: 'https' },
   ],
   [
     'https://example.micro.blog/categories/Tech/',
@@ -53,7 +53,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.micro.blog/replies/',
     'blog',
-    { host: 'example.micro.blog', tail: 'replies', scheme: 'https' },
+    { host: 'example.micro.blog', tail: ['replies'], scheme: 'https' },
   ],
   ['https://alice.micro.blog/', 'blog', { host: 'alice.micro.blog', scheme: 'https' }],
   [
@@ -79,12 +79,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.micro.blog/archive_months.css',
     'blog',
-    { host: 'example.micro.blog', tail: 'archive_months.css', scheme: 'https' },
+    { host: 'example.micro.blog', tail: ['archive_months.css'], scheme: 'https' },
   ],
   [
     'https://example.micro.blog/replies',
     'blog',
-    { host: 'example.micro.blog', tail: 'replies', scheme: 'https' },
+    { host: 'example.micro.blog', tail: ['replies'], scheme: 'https' },
   ],
   [
     'https://example.micro.blog/Archive',
@@ -95,7 +95,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.micro.blog/2024/01/01/some-post',
     'blog',
-    { host: 'example.micro.blog', tail: '2024/01/01/some-post', scheme: 'https' },
+    { host: 'example.micro.blog', tail: ['2024', '01', '01', 'some-post'], scheme: 'https' },
   ],
   ['http://alice.micro.blog/', 'blog', { host: 'alice.micro.blog', scheme: 'http' }],
 ]

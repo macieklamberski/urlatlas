@@ -61,7 +61,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.prose.sh/some-article-slug',
     'blog',
-    { host: 'alice.prose.sh', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'alice.prose.sh', tail: ['some-article-slug'], scheme: 'https' },
   ],
   [
     'https://alice.prose.sh/?tag=announcement',
@@ -73,7 +73,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.prose.sh/some-article-slug',
     'blog',
-    { host: 'www.prose.sh', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'www.prose.sh', tail: ['some-article-slug'], scheme: 'https' },
   ],
 ]
 

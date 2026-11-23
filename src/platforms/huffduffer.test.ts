@@ -103,10 +103,10 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://huffduffer.com/alice', 'profile', { username: 'alice' }],
   ['https://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
-  ['https://huffduffer.com/alice/rss', 'profile', { username: 'alice', tail: 'rss' }],
+  ['https://huffduffer.com/alice/rss', 'profile', { username: 'alice', tail: ['rss'] }],
   ['https://huffduffer.com/alice/12345', 'huffduff', { username: 'alice', id: '12345' }],
   ['https://huffduffer.com/alice/12345/related', 'related', { username: 'alice', id: '12345' }],
-  ['https://huffduffer.com/alice/12345abc', 'profile', { username: 'alice', tail: '12345abc' }],
+  ['https://huffduffer.com/alice/12345abc', 'profile', { username: 'alice', tail: ['12345abc'] }],
   ['https://huffduffer.com/alice/collective', 'collective', { username: 'alice' }],
   ['https://huffduffer.com/popular', 'popular', {}],
   ['https://huffduffer.com/search?q=example+query', 'search', { query: 'example query' }],
