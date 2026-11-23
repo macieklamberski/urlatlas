@@ -22,11 +22,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://www.buzzsprout.com/1765577', 'podcast', { podcastId: '1765577' }],
   ['https://buzzsprout.com/1765577', 'podcast', { podcastId: '1765577' }],
-  [
-    'https://www.buzzsprout.com/1765577/episodes/some-episode',
-    'podcast',
-    { podcastId: '1765577', tail: ['episodes', 'some-episode'] },
-  ],
+  ['https://www.buzzsprout.com/1765577/episodes/some-episode', 'podcast', { podcastId: '1765577' }],
 ]
 
 const refusedPageValues: Array<string> = [

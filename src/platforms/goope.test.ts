@@ -43,13 +43,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://r.goope.jp/example/info/1234567', 'site', { site: 'example', tail: 'info/1234567' }],
-  ['https://r.goope.jp/example/t_123456/menu', 'site', { site: 'example', tail: 't_123456/menu' }],
-  [
-    'https://r.goope.jp/example/shokokai/member/info/',
-    'members',
-    { site: 'example', tail: 'info' },
-  ],
+  ['https://r.goope.jp/example/info/1234567', 'site', { site: 'example' }],
+  ['https://r.goope.jp/example/t_123456/menu', 'site', { site: 'example' }],
+  ['https://r.goope.jp/example/shokokai/member/info/', 'members', { site: 'example' }],
   ['https://r.goope.jp/', 'platform', { label: 'r', domain: 'goope.jp', scheme: 'https' }],
   ['https://admin.goope.jp/', 'platform', { label: 'admin', domain: 'goope.jp', scheme: 'https' }],
   ['https://r.goope.jp/example', 'site', { site: 'example' }],
@@ -64,12 +60,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://r.goope.jp/example/t_123456/shokokai/member/feed.rss',
     'members',
-    { site: 'example', templateId: '123456', tail: 'feed.rss' },
+    { site: 'example', templateId: '123456' },
   ],
   [
     'https://r.goope.jp/example/t_123456/shokokai/feed.rss',
     'association',
-    { site: 'example', templateId: '123456', tail: 'feed.rss' },
+    { site: 'example', templateId: '123456' },
   ],
 ]
 
@@ -86,57 +82,29 @@ const refusedPageValues: Array<string> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  [
-    'https://r.goope.jp/example/info/1234567',
-    'site',
-    { tail: 'example/info/1234567', root: 'https://r.goope.jp' },
-  ],
-  [
-    'https://r.goope.jp/example/t_123456/menu',
-    'site',
-    { tail: 'example/t_123456/menu', root: 'https://r.goope.jp' },
-  ],
-  [
-    'https://r.goope.jp/example/shokokai/member/info/',
-    'site',
-    { tail: 'example/shokokai/member/info', root: 'https://r.goope.jp' },
-  ],
+  ['https://r.goope.jp/example/info/1234567', 'site', { root: 'https://r.goope.jp' }],
+  ['https://r.goope.jp/example/t_123456/menu', 'site', { root: 'https://r.goope.jp' }],
+  ['https://r.goope.jp/example/shokokai/member/info/', 'site', { root: 'https://r.goope.jp' }],
   ['https://r.goope.jp/', 'site', { root: 'https://r.goope.jp' }],
   ['https://admin.goope.jp/', 'site', { root: 'https://admin.goope.jp' }],
-  ['https://r.goope.jp/example', 'site', { tail: 'example', root: 'https://r.goope.jp' }],
+  ['https://r.goope.jp/example', 'site', { root: 'https://r.goope.jp' }],
   ['https://goope.jp/', 'site', { root: 'https://goope.jp' }],
-  [
-    'https://r.goope.jp/example/shokokai/',
-    'site',
-    { tail: 'example/shokokai', root: 'https://r.goope.jp' },
-  ],
-  [
-    'https://r.goope.jp/example/t_123456/shokokai/',
-    'site',
-    { tail: 'example/t_123456/shokokai', root: 'https://r.goope.jp' },
-  ],
-  ['http://r.goope.jp/example/', 'site', { tail: 'example', root: 'http://r.goope.jp' }],
+  ['https://r.goope.jp/example/shokokai/', 'site', { root: 'https://r.goope.jp' }],
+  ['https://r.goope.jp/example/t_123456/shokokai/', 'site', { root: 'https://r.goope.jp' }],
+  ['http://r.goope.jp/example/', 'site', { root: 'http://r.goope.jp' }],
   [
     'https://r.goope.jp/example/t_123456/shokokai/member/feed.rss',
     'site',
-    { tail: 'example/t_123456/shokokai/member/feed.rss', root: 'https://r.goope.jp' },
+    { root: 'https://r.goope.jp' },
   ],
-  [
-    'https://r.goope.jp/example/t_123456/shokokai/feed.rss',
-    'site',
-    { tail: 'example/t_123456/shokokai/feed.rss', root: 'https://r.goope.jp' },
-  ],
-  [
-    'https://example.com/info/1234567',
-    'site',
-    { tail: 'info/1234567', root: 'https://example.com' },
-  ],
-  ['https://example.com/t_123456', 'site', { tail: 't_123456', root: 'https://example.com' }],
-  ['https://example.com/shokokai/member/2/', 'members', { tail: '2', root: 'https://example.com' }],
+  ['https://r.goope.jp/example/t_123456/shokokai/feed.rss', 'site', { root: 'https://r.goope.jp' }],
+  ['https://example.com/info/1234567', 'site', { root: 'https://example.com' }],
+  ['https://example.com/t_123456', 'site', { root: 'https://example.com' }],
+  ['https://example.com/shokokai/member/2/', 'members', { root: 'https://example.com' }],
   ['https://example.com/shokokai/', 'association', { root: 'https://example.com' }],
   ['https://example.com/', 'site', { root: 'https://example.com' }],
-  ['http://example.com/info/1234567', 'site', { tail: 'info/1234567', root: 'http://example.com' }],
-  ['https://example.com/t_123456/', 'site', { tail: 't_123456', root: 'https://example.com' }],
+  ['http://example.com/info/1234567', 'site', { root: 'http://example.com' }],
+  ['https://example.com/t_123456/', 'site', { root: 'https://example.com' }],
   [
     'https://example.com/t_123456/shokokai/member/',
     'members',

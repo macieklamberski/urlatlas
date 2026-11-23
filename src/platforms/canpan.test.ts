@@ -24,11 +24,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://blog.canpan.info/alice/', 'blog', { blog: 'alice' }],
-  [
-    'https://blog.canpan.info/alice/archive/573',
-    'blog',
-    { blog: 'alice', tail: ['archive', '573'] },
-  ],
+  ['https://blog.canpan.info/alice/archive/573', 'blog', { blog: 'alice' }],
   ['https://blog.canpan.info/Alice_Blog/', 'blog', { blog: 'Alice_Blog' }],
   ['http://blog.canpan.info/alice/', 'blog', { blog: 'alice' }],
   ['https://blog.canpan.info/Alice/', 'blog', { blog: 'Alice' }],

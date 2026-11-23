@@ -24,34 +24,26 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
     'team',
-    { team: 'ExempelIF-P14', tail: 'News/1234567/Valkomna-till-traningen', scheme: 'https' },
+    { team: 'ExempelIF-P14', scheme: 'https' },
   ],
   ['https://laget.se/exempelif', 'team', { team: 'exempelif', scheme: 'https' }],
   ['https://www.laget.se/EXEMPELIF_F12/', 'team', { team: 'EXEMPELIF_F12', scheme: 'https' }],
   [
     'https://laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
     'team',
-    { team: 'ExempelIF-P14', tail: 'News/1234567/Valkomna-till-traningen', scheme: 'https' },
+    { team: 'ExempelIF-P14', scheme: 'https' },
   ],
-  ['https://www.laget.se/Price.html', 'platform', { tail: 'Price.html', scheme: 'https' }],
-  ['https://www.laget.se/Search.html', 'platform', { tail: 'Search.html', scheme: 'https' }],
+  ['https://www.laget.se/Price.html', 'platform', { scheme: 'https' }],
+  ['https://www.laget.se/Search.html', 'platform', { scheme: 'https' }],
   ['https://www.laget.se/', 'platform', { scheme: 'https' }],
   [
     'https://bloggen.laget.se/exempelif',
     'platform',
-    { label: 'bloggen', domain: 'laget.se', tail: 'exempelif', scheme: 'https' },
+    { label: 'bloggen', domain: 'laget.se', scheme: 'https' },
   ],
   ['https://api.laget.se/', 'platform', { label: 'api', domain: 'laget.se', scheme: 'https' }],
-  [
-    'http://laget.se/ExempelIF-P14/Home/NewsRss',
-    'team',
-    { team: 'ExempelIF-P14', tail: 'Home/NewsRss', scheme: 'http' },
-  ],
-  [
-    'http://laget.se/ExempelIF/Home/NewsRss',
-    'team',
-    { team: 'ExempelIF', tail: 'Home/NewsRss', scheme: 'http' },
-  ],
+  ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'team', { team: 'ExempelIF-P14', scheme: 'http' }],
+  ['http://laget.se/ExempelIF/Home/NewsRss', 'team', { team: 'ExempelIF', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [

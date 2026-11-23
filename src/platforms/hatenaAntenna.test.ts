@@ -15,22 +15,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const pageCases: Array<PageCase> = [
   ['https://a.hatena.ne.jp/alice/', 'antenna', { username: 'alice' }],
   ['https://a.hatena.ne.jp/Alice-Smith/', 'antenna', { username: 'Alice-Smith' }],
-  ['https://a.hatena.ne.jp/alice/simple', 'antenna', { username: 'alice', tail: ['simple'] }],
+  ['https://a.hatena.ne.jp/alice/simple', 'antenna', { username: 'alice' }],
   ['https://a.hatena.ne.jp/alice/?of=20', 'antenna', { username: 'alice' }],
-  ['http://a.hatena.ne.jp/alice/rss', 'antenna', { username: 'alice', tail: ['rss'] }],
+  ['http://a.hatena.ne.jp/alice/rss', 'antenna', { username: 'alice' }],
   ['https://a.hatena.ne.jp/alice/?gid=', 'antenna', { username: 'alice' }],
   ['https://a.hatena.ne.jp/alice/?gid=390986', 'group', { username: 'alice', groupId: '390986' }],
   ['https://a.hatena.ne.jp/alice/?gid=null', 'group', { username: 'alice', groupId: 'null' }],
   [
     'https://a.hatena.ne.jp/alice/simple?gid=390986',
     'group',
-    { username: 'alice', tail: ['simple'], groupId: '390986' },
+    { username: 'alice', groupId: '390986' },
   ],
-  [
-    'http://a.hatena.ne.jp/alice/rss?gid=390986',
-    'group',
-    { username: 'alice', tail: ['rss'], groupId: '390986' },
-  ],
+  ['http://a.hatena.ne.jp/alice/rss?gid=390986', 'group', { username: 'alice', groupId: '390986' }],
   ['https://a.hatena.ne.jp/alice/?gid=441421', 'group', { username: 'alice', groupId: '441421' }],
   ['https://a.hatena.ne.jp/alice/?gid=441420', 'group', { username: 'alice', groupId: '441420' }],
   [

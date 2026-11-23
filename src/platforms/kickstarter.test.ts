@@ -47,13 +47,13 @@ const pageCases: Array<PageCase> = [
     { creator: 'creator', project: 'project' },
   ],
   ['https://www.kickstarter.com/pages/example', 'page', { name: 'example' }],
-  ['https://www.kickstarter.com/discover', 'home', { tail: ['discover'] }],
+  ['https://www.kickstarter.com/discover', 'home', {}],
   [
     'https://kickstarter.com/projects/creator/project',
     'project',
     { creator: 'creator', project: 'project' },
   ],
-  ['https://kickstarter.com/discover', 'home', { tail: ['discover'] }],
+  ['https://kickstarter.com/discover', 'home', {}],
   ['https://kickstarter.com', 'home', {}],
   [
     'https://www.kickstarter.com/projects/alicesplace/alices-place',
@@ -68,10 +68,10 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.kickstarter.com/projects/alicesplace/alices-place/description',
     'project',
-    { creator: 'alicesplace', project: 'alices-place', tail: ['description'] },
+    { creator: 'alicesplace', project: 'alices-place' },
   ],
   ['https://www.kickstarter.com/', 'home', {}],
-  ['https://www.kickstarter.com/help', 'home', { tail: ['help'] }],
+  ['https://www.kickstarter.com/help', 'home', {}],
   [
     'https://www.kickstarter.com/projects/creator/project?ref=discovery',
     'project',

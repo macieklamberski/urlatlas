@@ -622,6 +622,14 @@ const checkedOpenPages = defineUrls(
   { checks: { id: digitsRegex } },
 )
 
+const tailCheckedPages = defineUrls([
+  {
+    key: 'issue',
+    main: 'https://example.com/issues/{id}/{*}',
+    checks: { tail: /^(?:comments\/5|café)$/ },
+  },
+])
+
 const boards = defineUrls(
   [
     { key: 'topic', main: '{root}/viewtopic.php?t={topicId}', aliases: ['{root}/topic/{topicId}'] },
@@ -3623,52 +3631,37 @@ describe('defineUrls', () => {
       expect(match?.params).toEqual(expected)
     })
 
-    it('should read one segment behind the path as the tail', () => {
-      const value = 'https://example.com/acme/app/issues'
-      const expected: Record<string, UrlValue> = {
-        owner: 'acme',
-        repo: 'app',
-        tail: ['issues'],
-      }
-      const match = openPages.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read a tail of one segment without its trailing slash', () => {
-      const value = 'https://example.com/acme/app/issues/'
-      const expected: Record<string, UrlValue> = {
-        owner: 'acme',
-        repo: 'app',
-        tail: ['issues'],
-      }
-      const match = openPages.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read several segments behind the path as one tail', () => {
+    it('should leave the tail out of the values read', () => {
       const value = 'https://example.com/acme/app/issues/12'
       const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: ['issues', '12'],
       }
       const match = openPages.read(value)
 
       expect(match?.params).toEqual(expected)
     })
 
-    it('should read a tail of several segments without its trailing slash', () => {
-      const value = 'https://example.com/acme/app/issues/12/'
-      const expected: Record<string, UrlValue> = {
-        owner: 'acme',
-        repo: 'app',
-        tail: ['issues', '12'],
-      }
-      const match = openPages.read(value)
+    it('should check a tail as its segments joined by a slash, without the empty ones', () => {
+      const value = 'https://example.com/issues/12//comments//5/'
+      const expected = 'issue'
+      const match = tailCheckedPages.read(value)
 
-      expect(match?.params).toEqual(expected)
+      expect(match?.key).toBe(expected)
+    })
+
+    it('should return undefined for a tail its check refuses', () => {
+      const value = 'https://example.com/issues/12/history'
+
+      expect(tailCheckedPages.read(value)).toBeUndefined()
+    })
+
+    it('should check a tail with its segments decoded', () => {
+      const value = 'https://example.com/issues/12/caf%C3%A9'
+      const expected = 'issue'
+      const match = tailCheckedPages.read(value)
+
+      expect(match?.key).toBe(expected)
     })
 
     it('should read a URL with a query no row names', () => {
@@ -3676,43 +3669,6 @@ describe('defineUrls', () => {
       const expected: Record<string, UrlValue> = {
         owner: 'acme',
         repo: 'app',
-        tail: ['issues', '12'],
-      }
-      const match = openPages.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should read an encoded segment of the tail decoded', () => {
-      const value = 'https://example.com/acme/app/caf%C3%A9/menu'
-      const expected: Record<string, UrlValue> = {
-        owner: 'acme',
-        repo: 'app',
-        tail: ['café', 'menu'],
-      }
-      const match = openPages.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should keep an encoded slash in the tail apart from a slash', () => {
-      const value = 'https://example.com/acme/app/a%2Fb/c'
-      const expected: Record<string, UrlValue> = {
-        owner: 'acme',
-        repo: 'app',
-        tail: ['a/b', 'c'],
-      }
-      const match = openPages.read(value)
-
-      expect(match?.params).toEqual(expected)
-    })
-
-    it('should drop the empty segments of a tail', () => {
-      const value = 'https://example.com/acme/app//issues//12'
-      const expected: Record<string, UrlValue> = {
-        owner: 'acme',
-        repo: 'app',
-        tail: ['issues', '12'],
       }
       const match = openPages.read(value)
 
@@ -3761,7 +3717,6 @@ describe('defineUrls', () => {
       const value = 'https://example.com/issues/12/comments'
       const expected: Record<string, UrlValue> = {
         id: '12',
-        tail: ['comments'],
       }
       const match = checkedOpenPages.read(value)
 
@@ -3956,7 +3911,6 @@ describe('defineUrls', () => {
       const value = 'https://example.org/community/tag/news/2024'
       const options = { root: 'https://example.org/community' }
       const expected: Record<string, UrlValue> = {
-        tail: ['news', '2024'],
         root: 'https://example.org/community',
       }
       const match = boards.read(value, options)
@@ -4233,7 +4187,6 @@ describe('defineUrls', () => {
       const value = 'https://example.org/tag/tag/news'
       const options = { isAnyHost: true }
       const expected: Record<string, UrlValue> = {
-        tail: ['tag', 'news'],
         root: 'https://example.org',
       }
       const match = boards.read(value, options)
@@ -4245,7 +4198,6 @@ describe('defineUrls', () => {
       const value = 'https://example.org/community/tag/news/2024'
       const options = { isAnyHost: true }
       const expected: Record<string, UrlValue> = {
-        tail: ['news', '2024'],
         root: 'https://example.org/community',
       }
       const match = boards.read(value, options)
@@ -4288,7 +4240,6 @@ describe('defineUrls', () => {
       const value = 'https://example.org/community/about'
       const options = { isAnyHost: true }
       const expected: Record<string, UrlValue> = {
-        tail: ['community', 'about'],
         root: 'https://example.org',
       }
       const match = openBoards.read(value, options)
@@ -4745,7 +4696,6 @@ describe('defineUrls', () => {
         key: 'profile',
         params: {
           username: 'alice',
-          tail: ['followers'],
         },
         row: {
           key: 'profile',
@@ -4758,13 +4708,12 @@ describe('defineUrls', () => {
       expect(fallThroughProfiles.read(value)).toEqual(expected)
     })
 
-    it('should read every segment behind the row that takes the URL as its tail', () => {
+    it('should read a URL with segments behind an open row as that row', () => {
       const value = 'https://example.com/alice/followers/x'
       const expected: UrlMatch<string, UrlRow> = {
         key: 'profile',
         params: {
           username: 'alice',
-          tail: ['followers', 'x'],
         },
         row: {
           key: 'profile',
@@ -4781,9 +4730,7 @@ describe('defineUrls', () => {
       const value = 'https://example.com/editorial/some-article'
       const expected: UrlMatch<string, UrlRow> = {
         key: 'editorial',
-        params: {
-          tail: ['some-article'],
-        },
+        params: {},
         row: {
           key: 'editorial',
           main: 'https://example.com/editorial/{*}',
@@ -4810,7 +4757,6 @@ describe('defineUrls', () => {
       const value = 'https://example.com/alice/my-channel/about'
       const expected: Record<string, UrlValue> = {
         username: 'alice',
-        tail: ['my-channel', 'about'],
       }
       const match = fallThroughBlocks.read(value)
 
@@ -5061,7 +5007,6 @@ describe('defineUrls', () => {
           key: 'profile',
           params: {
             username: 'alice',
-            tail: ['followers', 'x'],
             root: 'https://example.org',
           },
           row: {
@@ -5080,7 +5025,6 @@ describe('defineUrls', () => {
         const options = { root: 'https://example.org/forum' }
         const expected: Record<string, UrlValue> = {
           username: 'alice',
-          tail: ['followers'],
           root: 'https://example.org/forum',
         }
         const match = fallThroughRootProfiles.read(value, options)

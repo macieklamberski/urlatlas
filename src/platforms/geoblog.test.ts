@@ -20,7 +20,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.geoblog.pl/podroz/12345/majorka-2024',
     'trip',
-    { host: 'alice.geoblog.pl', tripId: '12345', tail: ['majorka-2024'], scheme: 'http' },
+    { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'http' },
   ],
   [
     'http://alice.geoblog.pl/podroz/12345',
@@ -30,12 +30,12 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.geoblog.pl/wpis/67890/na-plazy',
     'entry',
-    { host: 'alice.geoblog.pl', entryId: '67890', tail: ['na-plazy'], scheme: 'http' },
+    { host: 'alice.geoblog.pl', entryId: '67890', scheme: 'http' },
   ],
   [
     'https://alice.geoblog.pl/podroz/12345/majorka-2024',
     'trip',
-    { host: 'alice.geoblog.pl', tripId: '12345', tail: ['majorka-2024'], scheme: 'https' },
+    { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'https' },
   ],
 ]
 

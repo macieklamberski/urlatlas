@@ -44,7 +44,6 @@ const pageCases: Array<PageCase> = [
     'podcast',
     {
       podcastId: '0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
-      tail: ['episodes', '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d'],
     },
   ],
   [

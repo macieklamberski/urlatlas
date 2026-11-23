@@ -37,11 +37,7 @@ const pageCases: Array<PageCase> = [
   ['https://qiita.com/official-columns', 'officialColumns', {}],
   ['https://qiita.com/Qiita', 'user', { username: 'Qiita' }],
   ['https://www.qiita.com/user', 'user', { username: 'user' }],
-  [
-    'https://qiita.com/Qiita/items/some-article',
-    'user',
-    { username: 'Qiita', tail: ['items', 'some-article'] },
-  ],
+  ['https://qiita.com/Qiita/items/some-article', 'user', { username: 'Qiita' }],
   ['https://qiita.com/tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/tags/feed', 'tag', { tag: 'feed' }],
   ['https://qiita.com/Tags/javascript', 'tag', { tag: 'javascript' }],
@@ -49,11 +45,7 @@ const pageCases: Array<PageCase> = [
   ['https://qiita.com/Organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
   ['https://qiita.com/Popular-Items', 'popularItems', {}],
   ['https://qiita.com/Official-Columns', 'officialColumns', {}],
-  [
-    'https://qiita.com/official-columns/some-article',
-    'officialColumns',
-    { tail: ['some-article'] },
-  ],
+  ['https://qiita.com/official-columns/some-article', 'officialColumns', {}],
 ]
 
 const refusedPageValues: Array<string> = [

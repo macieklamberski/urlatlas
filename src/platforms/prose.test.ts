@@ -58,11 +58,7 @@ const pageCases: Array<PageCase> = [
   ['https://alice.prose.sh', 'blog', { host: 'alice.prose.sh', scheme: 'https' }],
   ['https://prose.sh', 'home', {}],
   ['https://www.prose.sh', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
-  [
-    'https://alice.prose.sh/some-article-slug',
-    'blog',
-    { host: 'alice.prose.sh', tail: ['some-article-slug'], scheme: 'https' },
-  ],
+  ['https://alice.prose.sh/some-article-slug', 'blog', { host: 'alice.prose.sh', scheme: 'https' }],
   [
     'https://alice.prose.sh/?tag=announcement',
     'tag',
@@ -70,11 +66,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['http://alice.prose.sh/', 'blog', { host: 'alice.prose.sh', scheme: 'http' }],
   ['https://www.prose.sh/', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
-  [
-    'https://www.prose.sh/some-article-slug',
-    'blog',
-    { host: 'www.prose.sh', tail: ['some-article-slug'], scheme: 'https' },
-  ],
+  ['https://www.prose.sh/some-article-slug', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

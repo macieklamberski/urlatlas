@@ -25,16 +25,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://bgm.tv/user/sai/timeline',
     'user',
-    { host: 'bgm.tv', username: 'sai', tail: ['timeline'], scheme: 'https' },
+    { host: 'bgm.tv', username: 'sai', scheme: 'https' },
   ],
   ['https://bgm.tv/user/Sai', 'user', { host: 'bgm.tv', username: 'Sai', scheme: 'https' }],
   ['https://bgm.tv/User/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
-  [
-    'https://bgm.tv/subject/253',
-    'home',
-    { host: 'bgm.tv', tail: ['subject', '253'], scheme: 'https' },
-  ],
-  ['https://bgm.tv/user/', 'home', { host: 'bgm.tv', tail: ['user'], scheme: 'https' }],
+  ['https://bgm.tv/subject/253', 'home', { host: 'bgm.tv', scheme: 'https' }],
+  ['https://bgm.tv/user/', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://chii.in/user/sai', 'user', { host: 'chii.in', username: 'sai', scheme: 'https' }],
   ['https://bangumi.tv/', 'home', { host: 'bangumi.tv', scheme: 'https' }],
 ]

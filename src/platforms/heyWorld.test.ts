@@ -13,11 +13,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const pageCases: Array<PageCase> = [
   ['https://world.hey.com/bob', 'blog', { username: 'bob' }],
   ['https://world.hey.com/alice', 'blog', { username: 'alice' }],
-  [
-    'https://world.hey.com/alice/some-post-title',
-    'blog',
-    { username: 'alice', tail: ['some-post-title'] },
-  ],
+  ['https://world.hey.com/alice/some-post-title', 'blog', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [

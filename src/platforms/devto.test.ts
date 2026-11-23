@@ -36,16 +36,8 @@ const pageCases: Array<PageCase> = [
   ['https://dev.to/Alice', 'profile', { owner: 'Alice' }],
   ['https://dev.to/t/javascript', 'tag', { tag: 'javascript' }],
   ['https://dev.to/T/javascript', 'tag', { tag: 'javascript' }],
-  [
-    'https://dev.to/alice/some-article-1n45',
-    'profile',
-    { owner: 'alice', tail: ['some-article-1n45'] },
-  ],
-  [
-    'https://dev.to/gde/production-rag-5g3',
-    'profile',
-    { owner: 'gde', tail: ['production-rag-5g3'] },
-  ],
+  ['https://dev.to/alice/some-article-1n45', 'profile', { owner: 'alice' }],
+  ['https://dev.to/gde/production-rag-5g3', 'profile', { owner: 'gde' }],
   ['https://dev.to/bob-codes', 'profile', { owner: 'bob-codes' }],
   ['https://dev.to/', 'home', {}],
   ['https://dev.to/Latest/', 'latest', {}],

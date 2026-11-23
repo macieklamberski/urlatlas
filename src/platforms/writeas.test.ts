@@ -30,11 +30,7 @@ const pageCases: Array<PageCase> = [
   ['https://write.as/alice/tag:writing', 'tag', { username: 'alice', tag: 'writing' }],
   ['https://write.as/alice', 'blog', { username: 'alice' }],
   ['https://www.write.as/user', 'blog', { username: 'user' }],
-  [
-    'https://write.as/alice/some-post-slug',
-    'blog',
-    { username: 'alice', tail: ['some-post-slug'] },
-  ],
+  ['https://write.as/alice/some-post-slug', 'blog', { username: 'alice' }],
   ['https://write.as/alice/tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
   ['https://write.as/alice/Tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
 ]

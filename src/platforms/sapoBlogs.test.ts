@@ -57,7 +57,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.blogs.sapo.pt/2024/05/',
     'blog',
-    { host: 'alice.blogs.sapo.pt', tail: ['2024', '05'], scheme: 'https' },
+    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/a-new-address-1234567',

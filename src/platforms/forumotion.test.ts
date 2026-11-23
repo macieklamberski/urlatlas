@@ -106,19 +106,19 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.forumotion.com/c6-frontdesk',
     'board',
-    { host: 'alice.forumotion.com', tail: 'c6-frontdesk', scheme: 'https' },
+    { host: 'alice.forumotion.com', scheme: 'https' },
   ],
   ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
   ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'board',
-    { host: 'example.forumotion.com', tail: 'rss', scheme: 'https' },
+    { host: 'example.forumotion.com', scheme: 'https' },
   ],
   [
     'https://example.forumactif.fr/rss?f=12&type=atom',
     'board',
-    { host: 'example.forumactif.fr', tail: 'rss', scheme: 'https' },
+    { host: 'example.forumactif.fr', scheme: 'https' },
   ],
 ]
 

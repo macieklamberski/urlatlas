@@ -27,11 +27,7 @@ const pageCases: Array<PageCase> = [
   ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://art19.com/Shows/example-show', 'show', { slug: 'example-show' }],
-  [
-    'https://art19.com/shows/example-show/episodes/abc123',
-    'show',
-    { slug: 'example-show', tail: ['episodes', 'abc123'] },
-  ],
+  ['https://art19.com/shows/example-show/episodes/abc123', 'show', { slug: 'example-show' }],
 ]
 
 const refusedPageValues: Array<string> = [

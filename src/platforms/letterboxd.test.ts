@@ -23,27 +23,19 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://letterboxd.com/dave', 'member', { username: 'dave' }],
-  ['https://letterboxd.com/dave/films/', 'member', { username: 'dave', tail: ['films'] }],
-  [
-    'https://letterboxd.com/dave/films/diary/',
-    'member',
-    { username: 'dave', tail: ['films', 'diary'] },
-  ],
+  ['https://letterboxd.com/dave/films/', 'member', { username: 'dave' }],
+  ['https://letterboxd.com/dave/films/diary/', 'member', { username: 'dave' }],
   [
     'https://letterboxd.com/dave/list/official-top-250-narrative-feature-films/',
     'member',
-    { username: 'dave', tail: ['list', 'official-top-250-narrative-feature-films'] },
+    { username: 'dave' },
   ],
   ['https://www.letterboxd.com/dave', 'member', { username: 'dave' }],
   ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
   ['https://letterboxd.com/journal/', 'journal', {}],
   ['https://letterboxd.com/journal', 'journal', {}],
   ['https://letterboxd.com/Journal', 'journal', {}],
-  [
-    'https://letterboxd.com/journal/the-best-films-of-the-year',
-    'journal',
-    { tail: ['the-best-films-of-the-year'] },
-  ],
+  ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
 ]
 
 const refusedPageValues: Array<string> = [

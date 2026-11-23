@@ -13,16 +13,12 @@ const feedValues: Array<string> = [
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/', 'site', { root: 'https://example.org' }],
-  [
-    'https://example.org/event/book-fair',
-    'site',
-    { tail: 'event/book-fair', root: 'https://example.org' },
-  ],
+  ['https://example.org/event/book-fair', 'site', { root: 'https://example.org' }],
   ['https://example.org/tag/book%20fair', 'tag', { tag: 'book fair', root: 'https://example.org' }],
   [
     'https://example.org/place/27/Town%20Hall',
     'place',
-    { place: '27', tail: 'Town Hall', root: 'https://example.org' },
+    { place: '27', root: 'https://example.org' },
   ],
   [
     'https://example.org/collection/Music',
@@ -212,7 +208,6 @@ describe('gancio', () => {
       const options = { root: 'https://example.com/events' }
       const expected: Record<string, string> = {
         place: '12',
-        tail: 'town-hall',
         root: 'https://example.com/events',
       }
 

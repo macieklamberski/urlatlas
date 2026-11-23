@@ -44,7 +44,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.blog.jp/archives/12345678.html',
     'blog',
-    { host: 'example.blog.jp', tail: ['archives', '12345678.html'], scheme: 'https' },
+    { host: 'example.blog.jp', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/cat_184845.html',
@@ -59,7 +59,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.blog.jp/archives/cat_184845x.html',
     'blog',
-    { host: 'example.blog.jp', tail: ['archives', 'cat_184845x.html'], scheme: 'https' },
+    { host: 'example.blog.jp', scheme: 'https' },
   ],
   ['http://example.ldblog.jp/', 'blog', { host: 'example.ldblog.jp', scheme: 'http' }],
 ]

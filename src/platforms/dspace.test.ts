@@ -18,18 +18,14 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.org/communities/0a1b2c3d-4e5f-6789-abcd-ef0123456789/search',
     'community',
-    { uuid: '0a1b2c3d-4e5f-6789-abcd-ef0123456789', tail: 'search', root: 'https://example.org' },
+    { uuid: '0a1b2c3d-4e5f-6789-abcd-ef0123456789', root: 'https://example.org' },
   ],
   [
     'https://example.org/repo/collections/0a1b2c3d-4e5f-6789-abcd-ef0123456789',
     'collection',
     { uuid: '0a1b2c3d-4e5f-6789-abcd-ef0123456789', root: 'https://example.org/repo' },
   ],
-  [
-    'https://example.org/collections/not_hex',
-    'home',
-    { tail: 'collections/not_hex', root: 'https://example.org' },
-  ],
+  ['https://example.org/collections/not_hex', 'home', { root: 'https://example.org' }],
   ['https://example.org/', 'home', { root: 'https://example.org' }],
 ]
 

@@ -27,7 +27,6 @@ const pageCases: Array<PageCase> = [
     {
       slug: 'alice-podcast',
       domain: 'castos.com',
-      tail: 'episodes/first-episode',
       scheme: 'https',
     },
   ],

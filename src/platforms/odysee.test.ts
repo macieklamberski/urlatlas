@@ -33,11 +33,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://odysee.com/@alice:f', 'channel', { name: 'alice', claimId: 'f' }],
   ['https://odysee.com/@alice', 'channel', { name: 'alice' }],
-  [
-    'https://odysee.com/@lbry:3f/some-video:abc',
-    'channel',
-    { name: 'lbry', claimId: '3f', tail: ['some-video:abc'] },
-  ],
+  ['https://odysee.com/@lbry:3f/some-video:abc', 'channel', { name: 'lbry', claimId: '3f' }],
   ['https://www.odysee.com/@lbry:3f', 'channel', { name: 'lbry', claimId: '3f' }],
   ['https://odysee.com/@Alice:F', 'channel', { name: 'Alice', claimId: 'F' }],
   ['https://odysee.com/@%C3%A9lise', 'channel', { name: 'élise' }],

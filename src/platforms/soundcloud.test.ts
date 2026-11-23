@@ -72,27 +72,27 @@ const pageCases: Array<PageCase> = [
   [
     'https://soundcloud.com/alice/tracks',
     'user',
-    { host: 'soundcloud.com', username: 'alice', tail: ['tracks'], scheme: 'https' },
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://soundcloud.com/alice/likes',
     'user',
-    { host: 'soundcloud.com', username: 'alice', tail: ['likes'], scheme: 'https' },
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://soundcloud.com/alice/first-song',
     'user',
-    { host: 'soundcloud.com', username: 'alice', tail: ['first-song'], scheme: 'https' },
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://soundcloud.com/alice/sets/summer',
     'user',
-    { host: 'soundcloud.com', username: 'alice', tail: ['sets', 'summer'], scheme: 'https' },
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://soundcloud.com/alice/sets/example',
     'user',
-    { host: 'soundcloud.com', username: 'alice', tail: ['sets', 'example'], scheme: 'https' },
+    { host: 'soundcloud.com', username: 'alice', scheme: 'https' },
   ],
 ]
 

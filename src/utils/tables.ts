@@ -196,7 +196,7 @@ const schemePlaceholder = '{scheme}'
 const captureGroupPrefix = 'p'
 const ownGroupRegex = /^p\d+$/
 const multiSegmentCapture = '[^/]+(?:/[^/]+)*'
-// The open tail: `{*}` behind the last slash of a path, read as the value `tail`.
+// The open tail: `{*}` behind the last slash of a path, which the checks see as the value `tail`.
 const openTailMark = '{*}'
 const openTailSuffix = `/${openTailMark}`
 const openTailName = 'tail'
@@ -1675,10 +1675,14 @@ export const defineUrls = <const Key extends string, Extra extends object = obje
     }
 
     const row = rows[found.template.rowIndex]
+    // The tail is read for the checks alone: no feed is built from it.
+    const params = { ...found.params }
+
+    delete params[openTailName]
 
     return {
       key: row.key,
-      params: found.params,
+      params,
       row: copyRow(row),
       isAlias: found.template.isAlias,
       isExact: readRawParams(found) !== undefined,

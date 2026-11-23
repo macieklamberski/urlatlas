@@ -53,8 +53,8 @@ export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
   format?: FeedFormat
 }
 
-// A value of one path segment, host label or query value is a string. A `{name*}` value and the
-// open tail span several path segments, so each is a list of segments, as `['a/b', 'c']`.
+// A value of one path segment, host label or query value is a string. A `{name*}` value spans
+// several path segments, so it is a list of segments, as `['a/b', 'c']`.
 export type UrlValue = string | Array<string>
 
 // A value left undefined is no value, so the URL it would fill is skipped.
@@ -116,8 +116,8 @@ export type UrlReadOptions = {
 
 export type UrlMatch<Key extends string, Row> = {
   key: Key
-  // The values read, decoded. The segments a row's `/{*}` took are the list `tail`, which a URL
-  // with none lacks. A URL with a tail is not exact and has no main URL, and `build` writes none.
+  // The values read, decoded. The segments a row's `/{*}` took are no value: only the checks see
+  // them, as `tail`. A URL with a tail is not exact and has no main URL.
   params: Record<string, UrlValue>
   row: Row
   isAlias: boolean

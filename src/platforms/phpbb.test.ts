@@ -75,7 +75,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/app.php/help/faq',
     'board',
-    { root: 'https://example.com/community', script: 'app.php', tail: ['help', 'faq'] },
+    { root: 'https://example.com/community', script: 'app.php' },
   ],
 ]
 

@@ -63,7 +63,6 @@ const pageCases: Array<PageCase> = [
     'blog',
     {
       host: 'grace.hatenablog.com',
-      tail: ['entry', 'category', 'css', 'collapse-list'],
       scheme: 'https',
     },
   ],
@@ -72,14 +71,13 @@ const pageCases: Array<PageCase> = [
     'blog',
     {
       host: 'heidi.hatenablog.jp',
-      tail: ['entry', 'archive', 'category', 'list'],
       scheme: 'https',
     },
   ],
   [
     'https://example.hatenablog.com/entry/2024/01/01',
     'blog',
-    { host: 'example.hatenablog.com', tail: ['entry', '2024', '01', '01'], scheme: 'https' },
+    { host: 'example.hatenablog.com', scheme: 'https' },
   ],
   ['https://example.hatenablog.com', 'blog', { host: 'example.hatenablog.com', scheme: 'https' }],
   ['https://example.hatenablog.jp', 'blog', { host: 'example.hatenablog.jp', scheme: 'https' }],
@@ -96,7 +94,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.hatenablog.jp/entry/2024/01/01',
     'blog',
-    { host: 'example.hatenablog.jp', tail: ['entry', '2024', '01', '01'], scheme: 'https' },
+    { host: 'example.hatenablog.jp', scheme: 'https' },
   ],
   [
     'https://example.hatenablog.com/archive/category/programming',

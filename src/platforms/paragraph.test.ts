@@ -31,11 +31,7 @@ const pageCases: Array<PageCase> = [
   ['https://paragraph.com/@example', 'blog', { username: 'example' }],
   ['https://paragraph.com/@blog', 'blog', { username: 'blog' }],
   ['https://www.paragraph.com/@user', 'blog', { username: 'user' }],
-  [
-    'https://paragraph.com/@optimism/some-post-slug',
-    'blog',
-    { username: 'optimism', tail: ['some-post-slug'] },
-  ],
+  ['https://paragraph.com/@optimism/some-post-slug', 'blog', { username: 'optimism' }],
 ]
 
 const refusedPageValues: Array<string> = [

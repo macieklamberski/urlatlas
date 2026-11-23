@@ -26,7 +26,7 @@ const anyHostPageCases: Array<PageCase> = [
     { board: 'column', root: 'http://example.org/G4' },
   ],
   ['https://example.com/bbs/board.php', 'boardScript', { root: 'https://example.com' }],
-  ['https://example.com/blog/535', 'page', { tail: 'blog/535', root: 'https://example.com' }],
+  ['https://example.com/blog/535', 'page', { root: 'https://example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -153,7 +153,6 @@ describe('gnuboard', () => {
       const value = 'https://example.com/g5/reviews/111'
       const options = { root: 'https://example.com/g5' }
       const expected: Record<string, string> = {
-        tail: 'reviews/111',
         root: 'https://example.com/g5',
       }
 

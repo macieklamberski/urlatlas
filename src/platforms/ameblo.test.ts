@@ -42,7 +42,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://ameblo.jp/shibuya/entry-12345678901.html',
     'blog',
-    { host: 'ameblo.jp', username: 'shibuya', tail: ['entry-12345678901.html'], scheme: 'https' },
+    { host: 'ameblo.jp', username: 'shibuya', scheme: 'https' },
   ],
   [
     'https://ameblo.jp/s/embed/reblog-card/alice/entry-12345678901.html',

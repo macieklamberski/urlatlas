@@ -32,7 +32,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'mypaper.pchome.com.tw',
       username: 'alice',
-      tail: ['post', '1312381664'],
       scheme: 'https',
     },
   ],
@@ -67,14 +66,13 @@ const pageCases: Array<PageCase> = [
     {
       host: 'mypaper.pchome.com.tw',
       username: 'alice',
-      tail: ['category', 'new'],
       scheme: 'https',
     },
   ],
   [
     'https://mypaper.pchome.com.tw/alice/category',
     'paper',
-    { host: 'mypaper.pchome.com.tw', username: 'alice', tail: ['category'], scheme: 'https' },
+    { host: 'mypaper.pchome.com.tw', username: 'alice', scheme: 'https' },
   ],
 ]
 

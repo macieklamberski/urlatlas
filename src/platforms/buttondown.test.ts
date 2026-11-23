@@ -29,7 +29,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.buttondown.com/user', 'newsletter', { username: 'user' }],
   ['https://buttondown.email/alice', 'newsletter', { username: 'alice' }],
   ['https://www.buttondown.email/alice', 'newsletter', { username: 'alice' }],
-  ['https://buttondown.com/alice/archive', 'newsletter', { username: 'alice', tail: ['archive'] }],
+  ['https://buttondown.com/alice/archive', 'newsletter', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [

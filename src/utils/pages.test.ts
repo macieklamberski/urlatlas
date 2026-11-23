@@ -22,7 +22,7 @@ describe('definePageUrls', () => {
 
   it('should pass a URL a row check refuses to a looser row', () => {
     const value = 'https://example.com/issues/open'
-    const expected: Record<string, UrlValue> = { username: 'issues', tail: ['open'] }
+    const expected: Record<string, UrlValue> = { username: 'issues' }
     const match = pages.read(value)
 
     expect(match?.key).toBe('user')

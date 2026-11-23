@@ -28,11 +28,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://observablehq.com/@alice', 'user', { owner: 'alice' }],
-  [
-    'https://observablehq.com/@alice/some-notebook',
-    'user',
-    { owner: 'alice', tail: ['some-notebook'] },
-  ],
+  ['https://observablehq.com/@alice/some-notebook', 'user', { owner: 'alice' }],
   ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
   [
     'https://observablehq.com/@observablehq/collection/visualization',

@@ -28,10 +28,10 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://news.ycombinator.com/show', 'show', {}],
-  ['https://news.ycombinator.com/item?id=1', 'home', { tail: ['item'] }],
+  ['https://news.ycombinator.com/item?id=1', 'home', {}],
   ['https://news.ycombinator.com', 'home', {}],
-  ['https://news.ycombinator.com/news', 'home', { tail: ['news'] }],
-  ['https://news.ycombinator.com/item?id=12345', 'home', { tail: ['item'] }],
+  ['https://news.ycombinator.com/news', 'home', {}],
+  ['https://news.ycombinator.com/item?id=12345', 'home', {}],
   ['https://news.ycombinator.com/show/', 'show', {}],
   ['https://news.ycombinator.com/shownew', 'show', {}],
   ['https://news.ycombinator.com/shownew/', 'show', {}],

@@ -30,7 +30,7 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://teletype.in/@alice', 'blog', { username: 'alice' }],
-  ['https://teletype.in/@alice/BJiAh0PhG', 'blog', { username: 'alice', tail: ['BJiAh0PhG'] }],
+  ['https://teletype.in/@alice/BJiAh0PhG', 'blog', { username: 'alice' }],
   ['https://teletype.in/@%D0%B0%D0%BB%D0%B8%D1%81%D0%B0', 'blog', { username: 'алиса' }],
   ['https://teletype.in/@%E0%A4%A', 'blog', { username: '%E0%A4%A' }],
 ]
