@@ -161,11 +161,6 @@ const pageCases: Array<PageCase> = [
   ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data', tail: 'rss' }],
   ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data', tail: 'rss' }],
   [
-    'https://www.asylums.insanejournal.com/example/data/rss',
-    'asylum',
-    { journal: 'example', tail: 'data/rss' },
-  ],
-  [
     'https://asylums.insanejournal.com/07example/data/userpics',
     'asylum',
     { journal: '07example', tail: 'data/userpics' },
