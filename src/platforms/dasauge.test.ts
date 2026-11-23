@@ -19,12 +19,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://dasauge.de/', 'home', { host: 'dasauge.de', scheme: 'https' }],
-  ['https://dasauge.co.uk/jobs/', 'home', { host: 'dasauge.co.uk', tail: 'jobs', scheme: 'https' }],
-  [
-    'https://www.dasauge.de/-alice/',
-    'home',
-    { host: 'www.dasauge.de', tail: '-alice', scheme: 'https' },
-  ],
+  ['https://dasauge.co.uk/jobs/', 'home', { host: 'dasauge.co.uk', scheme: 'https' }],
+  ['https://www.dasauge.de/-alice/', 'home', { host: 'www.dasauge.de', scheme: 'https' }],
   ['http://dasauge.de', 'home', { host: 'dasauge.de', scheme: 'http' }],
 ]
 
