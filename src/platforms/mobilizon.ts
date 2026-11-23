@@ -10,7 +10,11 @@ const feeds = feedRows([
   { key: 'instance', main: '{root}/feed/instance/atom' },
 ])
 
-const pages = pageRows([])
+// Every page outside a group is the instance's.
+const pages = pageRows([
+  { key: 'group', main: '{root}/@{group}/{*}' },
+  { key: 'instance', main: '{root}/{*}' },
+])
 
 export const mobilizon = {
   feeds: defineFeedUrls('mobilizon', feeds),

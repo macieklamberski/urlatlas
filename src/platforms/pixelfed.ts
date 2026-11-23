@@ -7,7 +7,11 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // on no host.
 const feeds = feedRows([{ key: 'posts', main: '{root}/users/{username}.atom' }])
 
-const pages = pageRows([])
+// A profile sits at `/{username}` and at `/users/{username}`.
+const pages = pageRows([
+  { key: 'user', main: '{root}/users/{username}' },
+  { key: 'user', main: '{root}/{username}' },
+])
 
 export const pixelfed = {
   feeds: defineFeedUrls('pixelfed', feeds),

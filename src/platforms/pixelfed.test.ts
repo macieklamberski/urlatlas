@@ -1,6 +1,24 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { pixelfed } from './pixelfed.js'
+
+const pageCases: Array<PageCase> = [
+  ['https://example.com/alice', 'user', { username: 'alice', root: 'https://example.com' }],
+  ['https://example.com/alice/', 'user', { username: 'alice', root: 'https://example.com' }],
+  ['https://example.com/users/alice', 'user', { username: 'alice', root: 'https://example.com' }],
+  ['https://example.com/Users/alice', 'user', { username: 'alice', root: 'https://example.com' }],
+  ['https://example.com/alice-x', 'user', { username: 'alice-x', root: 'https://example.com' }],
+  ['https://example.com/bob.photo', 'user', { username: 'bob.photo', root: 'https://example.com' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/p/12345',
+  'https://example.com/p/alice/123',
+  'https://example.com/',
+  'not-a-url',
+]
 
 describe('pixelfed', () => {
   describe('getFeedHint', () => {
@@ -82,6 +100,22 @@ describe('pixelfed', () => {
       const value = 'http://example.com/users/alice.atom'
 
       expect(getMainFeedUrl(value, [pixelfed])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = pixelfed.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(pixelfed.pages.read(value, options)).toBeUndefined()
     })
   })
 })

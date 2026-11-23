@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { overblog } from './overblog.js'
 
 const feedClaimCases = [
@@ -20,6 +21,26 @@ const feedMainUrlCases = [
   'http://alice.over-blog.fr/rss',
   'https://alice.over.blog/rss',
   'https://example.com/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.over-blog.com/', 'blog', { host: 'alice.over-blog.com', scheme: 'https' }],
+  [
+    'https://alice.overblog.com/2024/01/post',
+    'blog',
+    { host: 'alice.overblog.com', scheme: 'https' },
+  ],
+  ['https://alice.over.blog/', 'blog', { host: 'alice.over.blog', scheme: 'https' }],
+  ['http://alice.over-blog.fr/', 'blog', { host: 'alice.over-blog.fr', scheme: 'http' }],
+  ['https://alice.over-blog.co.uk/', 'blog', { host: 'alice.over-blog.co.uk', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://over-blog.com/',
+  'https://www.over-blog.com/',
+  'https://a.b.over-blog.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('overblog', () => {
@@ -125,6 +146,19 @@ describe('overblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [overblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = overblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(overblog.pages.read(value)).toBeUndefined()
     })
   })
 })

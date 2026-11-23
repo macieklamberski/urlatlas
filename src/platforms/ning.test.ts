@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlParams } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ning } from './ning.js'
 
 type NingKey = Parameters<typeof ning.feeds.getFeedUrl>[0]
@@ -490,6 +490,35 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.ning.com/forum/topics/tour-and-travel',
+    'topic',
+    { topic: 'tour-and-travel', root: 'https://example.ning.com' },
+  ],
+  [
+    'https://example.ning.com/group/hikers/forum/topics/best-trails',
+    'topic',
+    { group: 'hikers', topic: 'best-trails', root: 'https://example.ning.com' },
+  ],
+  [
+    'https://example.ning.com/group/hikers',
+    'group',
+    { group: 'hikers', root: 'https://example.ning.com' },
+  ],
+  [
+    'https://example.ning.com/group/hikers/page/about',
+    'group',
+    { group: 'hikers', root: 'https://example.ning.com' },
+  ],
+  ['https://example.ning.com/', 'home', { root: 'https://example.ning.com' }],
+  ['https://example.com/profiles/blogs/a-post', 'home', { root: 'https://example.com' }],
+  ['https://example.com/forum/topics/', 'home', { root: 'https://example.com' }],
+  ['https://example.com/forum/topics/a/b', 'home', { root: 'https://example.com' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
+
 describe('ning', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -775,6 +804,22 @@ describe('ning', () => {
       const value = 'https://example.ning.com/forum/topics/tour-and-travel'
 
       expect(getMainFeedUrl(value, [ning])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = ning.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(ning.pages.read(value, options)).toBeUndefined()
     })
   })
 })

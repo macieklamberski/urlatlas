@@ -13,7 +13,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'site', main: '{scheme}://{subdomain}.{domain}/{*}' }])
 
 export const postachio = {
   hosts,

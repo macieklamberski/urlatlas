@@ -18,6 +18,16 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://example-show.podomatic.com/',
+    'podcast',
+    { show: 'example-show', domain: 'podomatic.com', scheme: 'https' },
+  ],
+  [
+    'http://example-show.podomatic.com/',
+    'podcast',
+    { show: 'example-show', domain: 'podomatic.com', scheme: 'http' },
+  ],
   ['https://www.podomatic.com/podcasts/example-show', 'podcast', { show: 'example-show' }],
   ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
   [
@@ -29,11 +39,9 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://example-show.podomatic.com/',
   'https://www.podomatic.com/podcasts',
   'https://www.example.podomatic.com/',
   'https://example.com/podcasts/example-show',
-  'http://example-show.podomatic.com/',
   'not-a-url',
 ]
 

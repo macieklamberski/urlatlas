@@ -7,7 +7,7 @@ const hosts = { tenants: ['mataroa.blog'] }
 
 const feeds = feedRows([{ key: 'blog', main: '{scheme}://{host}/rss/' }])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const mataroa = {
   hosts,

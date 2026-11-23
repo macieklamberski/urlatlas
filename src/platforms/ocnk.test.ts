@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { ocnk } from './ocnk.js'
 
 const feedClaimValues: Array<string> = [
@@ -13,6 +14,21 @@ const feedUnchangedValues: Array<string> = [
   'http://example.ocnk.net/rss/rss.php',
   'http://www.example.com/rss/rss.php',
 ]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.ocnk.net/', 'shop', { shop: 'alice', domain: 'ocnk.net', scheme: 'https' }],
+  [
+    'https://alice.ocnk.net/product/12',
+    'shop',
+    { shop: 'alice', domain: 'ocnk.net', scheme: 'https' },
+  ],
+  ['http://alice.ocnk.net/', 'shop', { shop: 'alice', domain: 'ocnk.net', scheme: 'http' }],
+  ['https://ocnk.net/', 'platform', { host: 'ocnk.net', scheme: 'https' }],
+  ['https://www.ocnk.net/', 'platform', { host: 'www.ocnk.net', scheme: 'https' }],
+  ['https://www.alice.ocnk.net/', 'platform', { host: 'www.alice.ocnk.net', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = ['https://example.com/', 'not-a-url']
 
 describe('ocnk', () => {
   describe('getFeedHint', () => {
@@ -110,6 +126,19 @@ describe('ocnk', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ocnk])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ocnk.pages.read(value)).toBeUndefined()
     })
   })
 })

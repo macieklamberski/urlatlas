@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { mataroa } from './mataroa.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,6 +17,25 @@ const feedLeftAloneUrls = [
   'http://alice.mataroa.blog/rss/',
   'https://alice.mataroa.blog/blog/hello-world/',
   'https://example.com/rss/',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.mataroa.blog/', 'blog', { host: 'alice.mataroa.blog', scheme: 'https' }],
+  [
+    'https://alice.mataroa.blog/2024/01/post',
+    'blog',
+    { host: 'alice.mataroa.blog', scheme: 'https' },
+  ],
+  ['http://alice.mataroa.blog/', 'blog', { host: 'alice.mataroa.blog', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://mataroa.blog/',
+  'https://www.mataroa.blog/',
+  'https://a.b.mataroa.blog/',
+  'https://www.alice.mataroa.blog/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('mataroa', () => {
@@ -100,6 +120,19 @@ describe('mataroa', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [mataroa])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = mataroa.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(mataroa.pages.read(value)).toBeUndefined()
     })
   })
 })

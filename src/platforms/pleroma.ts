@@ -10,7 +10,12 @@ const feeds = feedRows([
   { key: 'posts', main: '{root}/users/{username}/feed.rss', format: 'rss' },
 ])
 
-const pages = pageRows([])
+// The frontend serves the same profile at `/users/{username}`, `/@{username}` and `/{username}`.
+const pages = pageRows([
+  { key: 'profile', main: '{root}/users/{username}/{*}' },
+  { key: 'profile', main: '{root}/@{username}' },
+  { key: 'profile', main: '{root}/{username}' },
+])
 
 export const pleroma = {
   feeds: defineFeedUrls('pleroma', feeds),

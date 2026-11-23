@@ -11,7 +11,16 @@ const feeds = feedRows([
   { key: 'posts', main: '{root}/@{username}.json', format: 'json' },
 ])
 
-const pages = pageRows([])
+// A feed URL, as `/@alice.atom`, names its profile too. A remote handle, `@user@host.tld`, holds
+// dots, so only the feed suffixes are cut.
+const pages = pageRows([
+  {
+    key: 'profile',
+    main: '{root}/@{username}.atom/{*}',
+    aliases: ['{root}/@{username}.rss/{*}', '{root}/@{username}.json/{*}'],
+  },
+  { key: 'profile', main: '{root}/@{username}/{*}' },
+])
 
 export const misskey = {
   feeds: defineFeedUrls('misskey', feeds),

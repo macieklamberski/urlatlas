@@ -13,7 +13,56 @@ const feeds = feedRows([
   { key: 'tag', main: '{root}/tags/{tag}.rss' },
 ])
 
-const pages = pageRows([])
+// Mastodon serves a page's feed at the page path plus `.rss`, the legacy `.atom` or the ActivityPub
+// `.json`, so each spelling reads as the page. A remote handle, `@user@host.tld`, holds dots, so
+// only these suffixes are cut. `/users/{username}` serves the profile too.
+const pages = pageRows([
+  {
+    key: 'tag',
+    main: '{root}/tags/{tag}.rss/{*}',
+    aliases: ['{root}/tags/{tag}.atom/{*}', '{root}/tags/{tag}.json/{*}'],
+  },
+  { key: 'tag', main: '{root}/tags/{tag}/{*}' },
+  {
+    key: 'profile',
+    main: '{root}/users/{username}.rss/{*}',
+    aliases: ['{root}/users/{username}.atom/{*}', '{root}/users/{username}.json/{*}'],
+  },
+  { key: 'profile', main: '{root}/users/{username}/{*}' },
+  {
+    key: 'replies',
+    main: '{root}/@{username}/with_replies/{*}',
+    aliases: [
+      '{root}/@{username}/with_replies.rss/{*}',
+      '{root}/@{username}/with_replies.atom/{*}',
+      '{root}/@{username}/with_replies.json/{*}',
+    ],
+  },
+  {
+    key: 'media',
+    main: '{root}/@{username}/media/{*}',
+    aliases: [
+      '{root}/@{username}/media.rss/{*}',
+      '{root}/@{username}/media.atom/{*}',
+      '{root}/@{username}/media.json/{*}',
+    ],
+  },
+  {
+    key: 'tagged',
+    main: '{root}/@{username}/tagged/{tag}.rss/{*}',
+    aliases: [
+      '{root}/@{username}/tagged/{tag}.atom/{*}',
+      '{root}/@{username}/tagged/{tag}.json/{*}',
+    ],
+  },
+  { key: 'tagged', main: '{root}/@{username}/tagged/{tag}/{*}' },
+  {
+    key: 'profile',
+    main: '{root}/@{username}.rss/{*}',
+    aliases: ['{root}/@{username}.atom/{*}', '{root}/@{username}.json/{*}'],
+  },
+  { key: 'profile', main: '{root}/@{username}/{*}' },
+])
 
 export const mastodon = {
   feeds: defineFeedUrls('mastodon', feeds),
