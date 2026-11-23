@@ -128,6 +128,42 @@ describe('dspace', () => {
 
       expect(dspace.feeds.getFeedUrl('community', value, 'rss')).toBeUndefined()
     })
+
+    it('should build the site feed under the default REST API path of a site root', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/server/opensearch/search?format=atom&query=*'
+
+      expect(dspace.feeds.getFeedUrl('site', value, 'atom', 'server')).toBe(expected)
+    })
+
+    it('should build the collection feed under the default REST API path of a site root', () => {
+      const value = {
+        root: 'https://example.com',
+        uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
+      }
+      const expected =
+        'https://example.com/server/opensearch/search?format=rss&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b'
+
+      expect(dspace.feeds.getFeedUrl('collection', value, 'rss', 'server')).toBe(expected)
+    })
+
+    it('should build the DSpace 6 RSS 1.0 feed of a site', () => {
+      const value = { root: 'https://example.com/jspui' }
+      const expected = 'https://example.com/jspui/feed/rss_1.0/site'
+
+      expect(dspace.feeds.getFeedUrl('site', value, 'rdf', 'legacy')).toBe(expected)
+    })
+
+    it('should build the DSpace 6 Atom feed of a community by its handle', () => {
+      const value = {
+        root: 'https://example.com/xmlui',
+        prefix: '123456789',
+        suffix: '12',
+      }
+      const expected = 'https://example.com/xmlui/feed/atom_1.0/123456789/12'
+
+      expect(dspace.feeds.getFeedUrl('community', value, 'atom', 'legacy')).toBe(expected)
+    })
   })
 
   describe('getFeedEntry', () => {
@@ -169,6 +205,26 @@ describe('dspace', () => {
       const pageFeeds = dspace.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('site', params, 'rss')).toBe(expected)
+    })
+  })
+
+  describe('read', () => {
+    it('should read a DSpace 6 RSS 2.0 site feed under the root of its page', () => {
+      const value = 'https://example.com/jspui/feed/rss_2.0/site'
+      const options = { root: 'https://example.com/jspui' }
+      const match = dspace.feeds.read(value, options)
+
+      expect(match?.key).toBe('site')
+      expect(match?.row.format).toBe('rss')
+    })
+
+    it('should read a site feed under the default REST API path as under its REST API root', () => {
+      const value = 'https://example.com/server/opensearch/search?format=atom&query=*'
+      const options = { isAnyHost: true }
+      const expected = { root: 'https://example.com/server' }
+      const match = dspace.feeds.read(value, options)
+
+      expect(match?.params).toEqual(expected)
     })
   })
 
