@@ -23,8 +23,12 @@ const pages = pageRows([
     main: '{scheme}://{host}/blog/{*}',
     aliases: ['{scheme}://{host}/blog.{extension}/{*}'],
   },
-  { key: 'page', main: '{scheme}://{host}/{page}.html' },
-  { key: 'page', main: '{scheme}://{host}/{page}', checks: { page: dotlessRegex } },
+  {
+    key: 'page',
+    main: '{scheme}://{host}/{page}',
+    aliases: ['{scheme}://{host}/{page}.html'],
+    checks: { page: dotlessRegex },
+  },
   { key: 'blog', main: '{scheme}://{host}/{page}.{extension}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{page}/{*}' },
 ])
