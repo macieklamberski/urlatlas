@@ -31,7 +31,11 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://{host}/{blog}/comments.xml', format: 'rss' },
 ])
 
-const pages = pageRows([])
+// A first segment names one of the account's blogs, and the home page names none.
+const pages = pageRows([
+  { key: 'blog', main: '{scheme}://{host}/{blog}/{*}' },
+  { key: 'home', main: '{scheme}://{host}/{*}' },
+])
 
 export const cocolog = {
   hosts,

@@ -49,12 +49,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://bob.blog.hu/', 'blog', { host: 'bob.blog.hu', scheme: 'https' }],
+  ['https://bob.blog.hu/', 'blog', { blog: 'bob', domain: 'blog.hu', scheme: 'https' }],
   [
     'https://carol.blog.hu/2026/09/30/blog_vs_imdb',
     'blog',
     {
-      host: 'carol.blog.hu',
+      blog: 'carol',
+      domain: 'blog.hu',
       year: '2026',
       month: '09',
       day: '30',
@@ -65,7 +66,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.blog.hu/tags/example%20tag',
     'blog',
-    { host: 'example.blog.hu', tag: 'example tag', scheme: 'https' },
+    { blog: 'example', domain: 'blog.hu', tag: 'example tag', scheme: 'https' },
   ],
   ['https://blog.hu/user/654321', 'user', { userId: '654321' }],
   ['https://www.blog.hu/User/654321/', 'user', { userId: '654321' }],
@@ -73,7 +74,8 @@ const pageCases: Array<PageCase> = [
     'https://example.blog.hu/2013/06/30/example_post',
     'blog',
     {
-      host: 'example.blog.hu',
+      blog: 'example',
+      domain: 'blog.hu',
       year: '2013',
       month: '06',
       day: '30',
@@ -84,9 +86,9 @@ const pageCases: Array<PageCase> = [
   [
     'http://example.blog.hu/tags/example%20tag',
     'blog',
-    { host: 'example.blog.hu', tag: 'example tag', scheme: 'http' },
+    { blog: 'example', domain: 'blog.hu', tag: 'example tag', scheme: 'http' },
   ],
-  ['http://bob.blog.hu/', 'blog', { host: 'bob.blog.hu', scheme: 'http' }],
+  ['http://bob.blog.hu/', 'blog', { blog: 'bob', domain: 'blog.hu', scheme: 'http' }],
   ['http://www.blog.hu/user/654321', 'user', { userId: '654321' }],
 ]
 

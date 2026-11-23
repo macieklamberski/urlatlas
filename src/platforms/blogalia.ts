@@ -11,7 +11,7 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/rss20.xml', format: 'rss' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const blogalia = {
   hosts,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { cocolog } from './cocolog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -39,6 +39,57 @@ const feedLeftAloneUrls = [
   'https://example.cocolog-nifty.com/blog/comments.xml',
   'https://example.cocolog-nifty.com/blog/',
   'https://example.com/blog/atom.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.cocolog-nifty.com/blog/',
+    'blog',
+    { host: 'example.cocolog-nifty.com', blog: 'blog', scheme: 'https' },
+  ],
+  [
+    'https://example.cocolog-nifty.com/blog/2024/01/post-1a2b.html',
+    'blog',
+    {
+      host: 'example.cocolog-nifty.com',
+      blog: 'blog',
+      tail: '2024/01/post-1a2b.html',
+      scheme: 'https',
+    },
+  ],
+  [
+    'http://example.air-nifty.com/consulting/cat12345/index.html',
+    'blog',
+    {
+      host: 'example.air-nifty.com',
+      blog: 'consulting',
+      tail: 'cat12345/index.html',
+      scheme: 'http',
+    },
+  ],
+  [
+    'https://example.cocolog-nifty.com/',
+    'home',
+    { host: 'example.cocolog-nifty.com', scheme: 'https' },
+  ],
+  [
+    'https://example.cocolog-nifty.com/.shared/js/ax.js',
+    'home',
+    { host: 'example.cocolog-nifty.com', tail: '.shared/js/ax.js', scheme: 'https' },
+  ],
+  [
+    'https://example.cocolog-nifty.com/about.html',
+    'home',
+    { host: 'example.cocolog-nifty.com', tail: 'about.html', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.cocolog-nifty.com/blog/',
+  'https://app.f.cocolog-nifty.com/t/rsd/335263',
+  'https://cocolog-nifty.com/blog/',
+  'https://example.com/blog/',
+  'not-a-url',
 ]
 
 describe('cocolog', () => {
@@ -221,6 +272,19 @@ describe('cocolog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [cocolog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = cocolog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(cocolog.pages.read(value)).toBeUndefined()
     })
   })
 })

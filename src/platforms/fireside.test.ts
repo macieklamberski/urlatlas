@@ -31,18 +31,26 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://myshow.fireside.fm/', 'podcast', { host: 'myshow.fireside.fm', scheme: 'https' }],
+  [
+    'https://myshow.fireside.fm/',
+    'podcast',
+    { slug: 'myshow', domain: 'fireside.fm', scheme: 'https' },
+  ],
   [
     'https://alice.fireside.fm/tags/example%20tag',
     'podcast',
-    { host: 'alice.fireside.fm', tag: 'example tag', scheme: 'https' },
+    { slug: 'alice', domain: 'fireside.fm', tag: 'example tag', scheme: 'https' },
   ],
-  ['https://alice.fireside.fm', 'podcast', { host: 'alice.fireside.fm', scheme: 'https' }],
-  ['http://alice.fireside.fm', 'podcast', { host: 'alice.fireside.fm', scheme: 'http' }],
+  [
+    'https://alice.fireside.fm',
+    'podcast',
+    { slug: 'alice', domain: 'fireside.fm', scheme: 'https' },
+  ],
+  ['http://alice.fireside.fm', 'podcast', { slug: 'alice', domain: 'fireside.fm', scheme: 'http' }],
   [
     'https://alice.fireside.fm/episodes/some-episode',
     'podcast',
-    { host: 'alice.fireside.fm', tail: 'episodes/some-episode', scheme: 'https' },
+    { slug: 'alice', domain: 'fireside.fm', tail: 'episodes/some-episode', scheme: 'https' },
   ],
 ]
 

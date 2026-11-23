@@ -53,9 +53,9 @@ const feeds = feedRows([
 // and a tag page lists the posts with one tag.
 const pages = pageRows([
   { key: 'user', main: 'https://blog.hu/user/{userId}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{year}/{month}/{day}/{slug}' },
-  { key: 'blog', main: '{scheme}://{host}/tags/{tag}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{year}/{month}/{day}/{slug}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/tags/{tag}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
 ])
 
 export const blogHu = {

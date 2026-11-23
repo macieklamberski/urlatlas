@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { edlio } from './edlio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -21,6 +22,25 @@ const feedLeftAloneUrls = [
   'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
   'https://example.edlio.com/apps/news/',
   'https://example.com/apps/news/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/apps/classes/67890/assignments/',
+    'class',
+    { classId: '67890', tail: 'assignments', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/apps/classes/67890',
+    'class',
+    { classId: '67890', root: 'https://example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/apps/classes/abc/',
+  'https://example.com/apps/news/',
+  'not-a-url',
 ]
 
 describe('edlio', () => {
@@ -182,6 +202,22 @@ describe('edlio', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [edlio])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = edlio.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(edlio.pages.read(value, options)).toBeUndefined()
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, UrlParams } from '../types.js'
+import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigcommerce } from './bigcommerce.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 type BigcommerceKey = Parameters<typeof bigcommerce.feeds.getFeedUrl>[0]
 
@@ -202,6 +202,26 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=rss',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://www.example.com/search.php?search_query=hat',
+    'search',
+    { query: 'hat', root: 'https://www.example.com' },
+  ],
+  [
+    'https://www.example.com/search.php?search_query=red%20hat',
+    'search',
+    { query: 'red hat', root: 'https://www.example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.example.com/hats/?search_query=hat',
+  'https://www.example.com/search.php',
+  'https://www.example.com/',
+  'not-a-url',
 ]
 
 describe('bigcommerce', () => {
@@ -407,6 +427,22 @@ describe('bigcommerce', () => {
       const value = 'https://alice.mybigcommerce.com/rss.php?categoryid=shoes'
 
       expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = bigcommerce.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(bigcommerce.pages.read(value, options)).toBeUndefined()
     })
   })
 })

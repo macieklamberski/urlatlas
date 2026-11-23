@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { firstory } from './firstory.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -24,6 +24,40 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://open.firstory.fm/rss/user/ckabcdefgh0123456789klmno',
     'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://open.firstory.me/user/example',
+    'show',
+    { host: 'open.firstory.me', tail: 'user/example', scheme: 'https' },
+  ],
+  [
+    'https://open.firstory.fm/story/cmabcdefgh0123456789klmno',
+    'show',
+    { host: 'open.firstory.fm', tail: 'story/cmabcdefgh0123456789klmno', scheme: 'https' },
+  ],
+  [
+    'https://open.firstory.fm/browse',
+    'show',
+    { host: 'open.firstory.fm', tail: 'browse', scheme: 'https' },
+  ],
+  ['https://example.firstory.cc/', 'show', { host: 'example.firstory.cc', scheme: 'https' }],
+  [
+    'https://example.firstory.cc/episodes/cmabcdefgh0123456789klmno',
+    'show',
+    { host: 'example.firstory.cc', tail: 'episodes/cmabcdefgh0123456789klmno', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://firstory.cc/',
+  'https://www.firstory.cc/',
+  'https://a.example.firstory.cc/',
+  'https://firstory.me/',
+  'https://www.open.firstory.me/user/example',
+  'https://example.com/user/example',
+  'not-a-url',
 ]
 
 describe('firstory', () => {
@@ -127,6 +161,19 @@ describe('firstory', () => {
       const value = 'https://open.firstory.me/user/example'
 
       expect(getMainFeedUrl(value, [firstory])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = firstory.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(firstory.pages.read(value)).toBeUndefined()
     })
   })
 })

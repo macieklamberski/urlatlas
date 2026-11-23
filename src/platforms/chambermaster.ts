@@ -1,3 +1,4 @@
+import { isSubdomainOf } from 'trousse'
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -11,6 +12,13 @@ const hosts = { tenants: ['chambermaster.com', 'memberzone.com'] }
 const previewDomains = ['gochambermaster.com', 'preview.gochambermaster.com']
 
 const options: UrlTableOptions = { hosts: { tenants: [...hosts.tenants, ...previewDomains] } }
+
+// A page on a platform subdomain gets no feeds, so it goes on to the other methods.
+const isChamberRoot = (root: string): boolean => {
+  return !isSubdomainOf(root, hosts.tenants)
+}
+
+const checks = { root: isChamberRoot }
 
 // A custom domain is known only by its marker, so its feeds are built here but not claimed.
 const feeds = feedRows([
@@ -34,10 +42,26 @@ const feeds = feedRows([
   { key: 'new-products', main: '{scheme}://{host}/store/newproducts/rss' },
 ])
 
-const pages = pageRows([])
+// A chamber's site runs on its own domain, and its first segment names a section.
+const pages = pageRows([
+  { key: 'events', main: '{root}/events/{*}' },
+  { key: 'directory', main: '{root}/list/{*}' },
+  { key: 'jobs', main: '{root}/jobs/{*}' },
+  { key: 'hotDeals', main: '{root}/hotdeals/{*}' },
+  {
+    key: 'marketSpace',
+    main: '{root}/marketspace/{*}',
+    aliases: [
+      // The market items feed links its items here, and the page renders the same listing.
+      '{root}/marketplace/{*}',
+    ],
+  },
+  { key: 'news', main: '{root}/news/{*}' },
+  { key: 'memberToMember', main: '{root}/membertomember/{*}' },
+])
 
 export const chambermaster = {
   hosts,
   feeds: defineFeedUrls('chambermaster', feeds, options),
-  pages: definePageUrls(pages, options),
+  pages: definePageUrls(pages, { ...options, checks }),
 } satisfies Platform

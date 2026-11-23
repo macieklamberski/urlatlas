@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { colorMeShop } from './colorMeShop.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -9,6 +9,27 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.shop-pro.jp/?mode=atom', { key: 'color-me-shop:products', format: 'atom' }],
   ['http://example.shop-pro.jp/?mode=rss', { key: 'color-me-shop:products', format: 'rdf' }],
   ['http://example.shop-pro.jp/?mode=atom', { key: 'color-me-shop:products', format: 'atom' }],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.shop-pro.jp/', 'shop', { host: 'example.shop-pro.jp', scheme: 'https' }],
+  [
+    'https://example.shop-pro.jp/?pid=193633107',
+    'shop',
+    { host: 'example.shop-pro.jp', scheme: 'https' },
+  ],
+  ['https://myimg2.shop-pro.jp/', 'shop', { host: 'myimg2.shop-pro.jp', scheme: 'https' }],
+  ['https://img2shop.shop-pro.jp/', 'shop', { host: 'img2shop.shop-pro.jp', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://blog.example.shop-pro.jp/',
+  'https://www.shop-pro.jp/',
+  'https://img15.shop-pro.jp/',
+  'https://acclog001.shop-pro.jp/',
+  'https://shop-pro.jp/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('colorMeShop', () => {
@@ -159,6 +180,19 @@ describe('colorMeShop', () => {
       const value = 'http://www.example.com/?mode=rss'
 
       expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = colorMeShop.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(colorMeShop.pages.read(value)).toBeUndefined()
     })
   })
 })
