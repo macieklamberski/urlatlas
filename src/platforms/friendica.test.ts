@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { friendica } from './friendica.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,38 @@ const feedValues: Array<string> = [
   'https://example.com/feed/admin/replies',
   'https://example.com/feed/admin/activity',
 ]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.com/profile/alice',
+    'profile',
+    { username: 'alice', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/Profile/alice',
+    'profile',
+    { username: 'alice', root: 'https://example.com' },
+  ],
+  ['https://example.com/u/alice', 'profile', { username: 'alice', root: 'https://example.com' }],
+  ['https://example.com/~alice', 'profile', { username: 'alice', root: 'https://example.com' }],
+  [
+    'https://example.com/profile/admin',
+    'profile',
+    { username: 'admin', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/Profile/admin',
+    'profile',
+    { username: 'admin', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/profile/admin/photos',
+    'profile',
+    { username: 'admin', tail: 'photos', root: 'https://example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['https://example.com/about', 'not-a-url']
 
 describe('friendica', () => {
   describe('getFeedHint', () => {
@@ -140,6 +173,25 @@ describe('friendica', () => {
       const value = 'http://example.com/feed/admin'
 
       expect(getMainFeedUrl(value, [friendica])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = friendica.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(friendica.pages.read(value, options)).toBeUndefined()
     })
   })
 })

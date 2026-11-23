@@ -11,7 +11,12 @@ const feeds = feedRows([
   { key: 'activity', main: '{root}/feed/{username}/activity' },
 ])
 
-const pages = pageRows([])
+// A profile sits under `/profile/`, `/u/` or `/~` at the site's root.
+const pages = pageRows([
+  { key: 'profile', main: '{root}/profile/{username}/{*}' },
+  { key: 'profile', main: '{root}/u/{username}/{*}' },
+  { key: 'profile', main: '{root}/~{username}/{*}' },
+])
 
 export const friendica = {
   feeds: defineFeedUrls('friendica', feeds),

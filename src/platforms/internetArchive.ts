@@ -39,10 +39,21 @@ const feeds = feedRows([
   { key: 'bookmarks', main: 'https://archive.org/bookmarks/{user}?output=rss' },
 ])
 
-const pages = pageRows([])
+// An account is `/details/@{user}` and a collection `/details/{collection}`, with nothing behind
+// it. A `sin` search runs over full text, captions or captures, which the search feed does not.
+const pages = pageRows([
+  { key: 'account', main: 'https://archive.org/details/@{user}/{*}' },
+  {
+    key: 'collection',
+    main: 'https://archive.org/details/{collection}',
+    checks: { collection: /^[^@].*$/ },
+  },
+  { key: 'textSearch', main: 'https://archive.org/search?query={query}&sin={sin}' },
+  { key: 'search', main: 'https://archive.org/search?query={query}' },
+])
 
 export const internetArchive = {
   hosts,
   feeds: defineFeedUrls('internet-archive', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

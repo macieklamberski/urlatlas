@@ -11,7 +11,14 @@ const feeds = feedRows([
   { key: 'posts', main: '{root}/extern.php?action=feed&type=atom', format: 'atom' },
 ])
 
-const pages = pageRows([])
+// A board sits in a directory, which a page names with or without a script in it.
+const pages = pageRows([
+  { key: 'forum', main: '{root}/viewforum.php?id={forumId}' },
+  { key: 'topic', main: '{root}/viewtopic.php?id={topicId}' },
+  { key: 'board', main: '{root}' },
+  { key: 'board', main: '{root}/{script}/{*}', checks: { script: /^.*\.php$/i } },
+  { key: 'board', main: '{root}/{page}', checks: { page: /^.*\.html?$/i } },
+])
 
 export const fluxbb = {
   feeds: defineFeedUrls('fluxbb', feeds),

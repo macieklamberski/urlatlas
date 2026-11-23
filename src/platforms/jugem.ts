@@ -31,10 +31,11 @@ const feeds = feedRows([
 ])
 
 // A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
-// host under the domains is a blog's.
+// host under the domains is a blog's, and the apex and `www` are the portal's.
 const pages = pageRows([
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'portal', main: '{scheme}://jugem.jp/{*}', aliases: ['{scheme}://jugem.cc/{*}'] },
 ])
 
 export const jugem = {
