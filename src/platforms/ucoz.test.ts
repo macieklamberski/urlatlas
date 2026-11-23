@@ -60,11 +60,6 @@ const pageCases: Array<PageCase> = [
     { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
   ],
   [
-    'https://forum.example.ucoz.ru/',
-    'platform',
-    { label: 'forum', site: 'example', domain: 'ucoz.ru', scheme: 'https' },
-  ],
-  [
     'https://example.ucoz.ru/news/',
     'site',
     { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
@@ -89,6 +84,7 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://forum.example.ucoz.ru/',
   'https://example.com/',
   'https://www.example.com/',
   'https://example.org/',
