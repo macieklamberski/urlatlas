@@ -18,6 +18,12 @@ const feeds = feedRows([
     key: 'assignments',
     main: '{scheme}://{host}/apps/classes/assignment_rss.jsp?classREC_ID={classId}',
   },
+  // A school's pages link these feeds on its own domain, so they are read under its root.
+  { key: 'news-category', main: '{root}/apps/news/rss?categoryid={categoryId}' },
+  {
+    key: 'assignments',
+    main: '{root}/apps/classes/assignment_rss.jsp?classREC_ID={classId}',
+  },
 ])
 
 // A school runs on its own domain, and a class page names the class.

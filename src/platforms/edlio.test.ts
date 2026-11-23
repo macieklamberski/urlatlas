@@ -199,6 +199,40 @@ describe('edlio', () => {
     })
   })
 
+  describe('read', () => {
+    it('should read a news category feed under the root of a school domain', () => {
+      const value = 'https://example.com/apps/news/rss?categoryid=12345'
+      const options = { root: 'https://example.com' }
+      const expected = {
+        categoryId: '12345',
+        root: 'https://example.com',
+      }
+      const feed = edlio.feeds.read(value, options)
+
+      expect(feed?.key).toBe('news-category')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should read an assignments feed under the root of a school domain', () => {
+      const value = 'https://example.com/apps/classes/assignment_rss.jsp?classREC_ID=67890'
+      const options = { root: 'https://example.com' }
+      const expected = {
+        classId: '67890',
+        root: 'https://example.com',
+      }
+      const feed = edlio.feeds.read(value, options)
+
+      expect(feed?.key).toBe('assignments')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should return undefined for a news category feed on a school domain without a root', () => {
+      const value = 'https://example.com/apps/news/rss?categoryid=12345'
+
+      expect(edlio.feeds.read(value)).toBeUndefined()
+    })
+  })
+
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [edlio])).toBeUndefined()

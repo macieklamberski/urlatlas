@@ -406,6 +406,45 @@ describe('legistar', () => {
     })
   })
 
+  describe('read', () => {
+    it('should read a legislation feed under the root of a custom domain', () => {
+      const value =
+        'https://example.com/Feed.ashx?M=LD&ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217'
+      const options = { root: 'https://example.com' }
+      const expected = {
+        id: '1065902',
+        guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+        root: 'https://example.com',
+      }
+      const feed = legistar.feeds.read(value, options)
+
+      expect(feed?.key).toBe('legislation')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should read a meeting feed with a title under the root of a custom domain', () => {
+      const value =
+        'https://example.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&Title=Meeting'
+      const options = { root: 'https://example.com' }
+      const expected = {
+        id: '1234567',
+        guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
+        root: 'https://example.com',
+      }
+      const feed = legistar.feeds.read(value, options)
+
+      expect(feed?.key).toBe('meeting')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should return undefined for a meeting feed on a custom domain without a root', () => {
+      const value =
+        'https://example.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
+
+      expect(legistar.feeds.read(value)).toBeUndefined()
+    })
+  })
+
   describe('getMainFeedUrl', () => {
     it('should write a feed with ampersand entities with plain ampersands', () => {
       const value =

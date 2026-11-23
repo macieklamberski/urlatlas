@@ -388,6 +388,73 @@ describe('bigcommerce', () => {
     })
   })
 
+  describe('read', () => {
+    it('should read a category new products RSS feed on a store domain', () => {
+      const value = 'https://www.example.com/rss.php?categoryid=153033&type=rss'
+      const options = { isAnyHost: true }
+      const expected = {
+        categoryId: '153033',
+        root: 'https://www.example.com',
+      }
+      const feed = bigcommerce.feeds.read(value, options)
+
+      expect(feed?.key).toBe('category-new-products')
+      expect(feed?.row.format).toBe('rss')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should read a category new products Atom feed on a store domain', () => {
+      const value = 'https://www.example.com/rss.php?categoryid=153033&type=atom'
+      const options = { isAnyHost: true }
+      const expected = {
+        categoryId: '153033',
+        root: 'https://www.example.com',
+      }
+      const feed = bigcommerce.feeds.read(value, options)
+
+      expect(feed?.key).toBe('category-new-products')
+      expect(feed?.row.format).toBe('atom')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should read a category popular products RSS feed on a store domain', () => {
+      const value =
+        'https://www.example.com/rss.php?action=popularproducts&categoryid=153033&type=rss'
+      const options = { isAnyHost: true }
+      const expected = {
+        categoryId: '153033',
+        root: 'https://www.example.com',
+      }
+      const feed = bigcommerce.feeds.read(value, options)
+
+      expect(feed?.key).toBe('category-popular-products')
+      expect(feed?.row.format).toBe('rss')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should read a category popular products Atom feed on a store domain', () => {
+      const value =
+        'https://www.example.com/rss.php?action=popularproducts&categoryid=153033&type=atom'
+      const options = { isAnyHost: true }
+      const expected = {
+        categoryId: '153033',
+        root: 'https://www.example.com',
+      }
+      const feed = bigcommerce.feeds.read(value, options)
+
+      expect(feed?.key).toBe('category-popular-products')
+      expect(feed?.row.format).toBe('atom')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should return undefined for category 0 on a store domain', () => {
+      const value = 'https://www.example.com/rss.php?categoryid=0&type=rss'
+      const options = { isAnyHost: true }
+
+      expect(bigcommerce.feeds.read(value, options)).toBeUndefined()
+    })
+  })
+
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
