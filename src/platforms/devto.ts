@@ -18,10 +18,16 @@ const feeds = [
   { key: 'posts', main: 'https://dev.to/feed/{owner}' },
 ] as const
 
-const pages = [] as const
+// An article sits under its author, a user or an organization, so any deeper page is the owner's.
+const pages = [
+  { key: 'home', main: 'https://dev.to' },
+  { key: 'latest', main: 'https://dev.to/latest' },
+  { key: 'tag', main: 'https://dev.to/t/{tag}/{*}' },
+  { key: 'profile', main: 'https://dev.to/{owner}/{*}' },
+] as const
 
 export const devto = {
   hosts,
   feeds: defineFeedUrls('devto', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

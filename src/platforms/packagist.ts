@@ -1,8 +1,16 @@
+import { endsWithAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['packagist.org'] }
+
+// The JSON API sits under the paths of the pages, as /packages/list.json.
+const isPage = (value: string): boolean => {
+  return !endsWithAnyOf(value, '.json')
+}
+
+const checks = { tail: isPage }
 
 const feeds = [
   {
@@ -67,10 +75,24 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// Every page other than a package's, a vendor's and the extensions advertises the site-wide feeds.
+const pages = [
+  {
+    key: 'package',
+    main: 'https://packagist.org/packages/{vendor}/{name}/{*}',
+    checks: { name: isPage },
+  },
+  {
+    key: 'vendor',
+    main: 'https://packagist.org/packages/{vendor}',
+    checks: { vendor: isPage },
+  },
+  { key: 'extensions', main: 'https://packagist.org/extensions/{*}' },
+  { key: 'home', main: 'https://packagist.org/{*}' },
+] as const
 
 export const packagist = {
   hosts,
-  feeds: defineFeedUrls('packagist', feeds),
-  pages: defineUrls(pages),
+  feeds: defineFeedUrls('packagist', feeds, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

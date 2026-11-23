@@ -23,10 +23,16 @@ const feeds = [
   { key: 'comments', main: 'http://www.cppblog.com/{username}/CommentsRSS.aspx' },
 ] as const
 
-const pages = [] as const
+// A category or favorites list page names its list before `.html`. Any other page under a blog
+// is the blog's.
+const pages = [
+  { key: 'category', main: 'http://www.cppblog.com/{username}/category/{categoryId}.html/{*}' },
+  { key: 'favorite', main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html/{*}' },
+  { key: 'blog', main: 'http://www.cppblog.com/{username}/{*}' },
+] as const
 
 export const cppblog = {
   hosts,
   feeds: defineFeedUrls('cppblog', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

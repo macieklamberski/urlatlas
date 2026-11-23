@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { douban } from './douban.js'
 
@@ -52,6 +52,67 @@ const unchangedValues: Array<string> = [
   'https://www.douban.com/feed/review/book',
   'https://book.douban.com/feed/review/book',
   'https://movie.douban.com/subject/1092183/',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.douban.com/people/alice/',
+    'user',
+    { host: 'www.douban.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://movie.douban.com/subject/1292052/',
+    'subject',
+    { host: 'movie.douban.com', subjectId: '1292052', scheme: 'https' },
+  ],
+  [
+    'https://book.douban.com/subject/1/',
+    'subject',
+    { host: 'book.douban.com', subjectId: '1', scheme: 'https' },
+  ],
+  ['https://www.douban.com/', 'home', { host: 'www.douban.com', scheme: 'https' }],
+  ['https://douban.com/', 'home', { host: 'douban.com', scheme: 'https' }],
+  ['https://book.douban.com/', 'home', { host: 'book.douban.com', scheme: 'https' }],
+  ['https://movie.douban.com/', 'home', { host: 'movie.douban.com', scheme: 'https' }],
+  ['https://music.douban.com/', 'home', { host: 'music.douban.com', scheme: 'https' }],
+  [
+    'https://www.douban.com/People/alice/',
+    'user',
+    { host: 'www.douban.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://book.douban.com/subject/1084336/',
+    'subject',
+    { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
+  ],
+  [
+    'https://book.douban.com/Subject/1084336/',
+    'subject',
+    { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
+  ],
+  [
+    'https://movie.douban.com/people/alice/',
+    'user',
+    { host: 'movie.douban.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://movie.douban.com/subject/36873464/',
+    'subject',
+    { host: 'movie.douban.com', subjectId: '36873464', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://book.douban.com/subject/1084336abc/',
+  'https://www.douban.com/group/',
+  'https://example.com/people/alice/',
+  'https://accounts.douban.com/',
+  'https://api.douban.com/people/alice/',
+  'https://a.movie.douban.com/subject/1292052/',
+  'https://example.com',
+  'https://example.com/',
+  'https://www.douban.com/group/explore',
+  'not-a-url',
 ]
 
 describe('douban', () => {
@@ -270,6 +331,19 @@ describe('douban', () => {
       const value = 'https://book.douban.com/feed/subject/the-hobbit/reviews'
 
       expect(getMainFeedUrl(value, [douban])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = douban.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(douban.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { weebly } from './weebly.js'
 
@@ -16,6 +17,43 @@ const leftAloneUrls = [
   'https://dave.weebly.com/blog/feed',
   'https://example.weebly.com/wish-you-were-here',
   'https://example.com/1/feed',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://mysite.weebly.com/about.html',
+    'blog',
+    { host: 'mysite.weebly.com', page: 'about', extension: 'html', scheme: 'https' },
+  ],
+  [
+    'https://mysite.weebly.com/about.php',
+    'blog',
+    { host: 'mysite.weebly.com', page: 'about', extension: 'php', scheme: 'https' },
+  ],
+  [
+    'https://example.weebly.com/articles',
+    'blog',
+    { host: 'example.weebly.com', page: 'articles', scheme: 'https' },
+  ],
+  ['https://example.weebly.com/blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
+  ['https://example.weebly.com/', 'home', { host: 'example.weebly.com', scheme: 'https' }],
+  ['https://example.weebly.com', 'home', { host: 'example.weebly.com', scheme: 'https' }],
+  [
+    'https://example.weebly.com/1/feed',
+    'blog',
+    { host: 'example.weebly.com', page: '1', tail: 'feed', scheme: 'https' },
+  ],
+  ['https://example.weebly.com/Blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
+  ['http://alice.weebly.com/5', 'blog', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://blog.example.weebly.com',
+  'https://weebly.com',
+  'https://www.weebly.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('weebly', () => {
@@ -121,6 +159,19 @@ describe('weebly', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weebly])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = weebly.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(weebly.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { medium } from './medium.js'
 
@@ -92,6 +92,66 @@ const pageUrls: Array<string> = [
   'https://medium.com/example-weekly/tagged/machine-learning',
   'http://example-press.medium.com/some-article',
   'https://example-press.medium.com/tagged/poetry',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://medium.com/@bob', 'user', { username: 'bob' }],
+  ['https://medium.com/@bob/some-article', 'user', { username: 'bob', tail: 'some-article' }],
+  ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
+  ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://medium.com/Tag/javascript', 'tag', { tag: 'javascript' }],
+  [
+    'https://medium.com/towards-data-science',
+    'publication',
+    { publication: 'towards-data-science' },
+  ],
+  [
+    'https://www.medium.com/towards-data-science',
+    'publication',
+    { publication: 'towards-data-science' },
+  ],
+  ['https://medium.com/12345', 'publication', { publication: '12345' }],
+  [
+    'https://medium.com/towards-data-science/tagged/machine-learning',
+    'publication',
+    { publication: 'towards-data-science', tag: 'machine-learning' },
+  ],
+  [
+    'https://medium.com/towards-data-science/Tagged/machine-learning',
+    'publication',
+    { publication: 'towards-data-science', tag: 'machine-learning' },
+  ],
+  [
+    'https://alice.medium.com/some-article',
+    'subdomain',
+    { host: 'alice.medium.com', tail: 'some-article', scheme: 'https' },
+  ],
+  ['https://alice.medium.com', 'subdomain', { host: 'alice.medium.com', scheme: 'https' }],
+  [
+    'https://alice.medium.com/tagged/engineering',
+    'subdomain',
+    { host: 'alice.medium.com', tag: 'engineering', scheme: 'https' },
+  ],
+  [
+    'https://alice.medium.com/Tagged/engineering',
+    'subdomain',
+    { host: 'alice.medium.com', tag: 'engineering', scheme: 'https' },
+  ],
+  [
+    'http://alice.medium.com/some-article',
+    'subdomain',
+    { host: 'alice.medium.com', tail: 'some-article', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://a.b.medium.com',
+  'https://medium.com/m/signin',
+  'https://medium.com/p/3f6a1b2c4d5e',
+  'https://medium.com',
+  'https://medium.com/',
+  'https://example.com/@bob',
+  'not-a-url',
 ]
 
 describe('medium', () => {
@@ -354,6 +414,19 @@ describe('medium', () => {
       const value = 'https://medium.com/@carol/Feed'
 
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = medium.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(medium.pages.read(value)).toBeUndefined()
     })
   })
 })

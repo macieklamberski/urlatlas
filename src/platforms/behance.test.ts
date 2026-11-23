@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { behance } from './behance.js'
 
@@ -27,6 +27,36 @@ const mainUrlCases: Array<[string, string]> = [
   ],
   ['https://behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
   ['http://www.behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/Appreciated', 'profile', { username: 'johndoe' }],
+  ['https://behance.net/johndoe', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/JohnDoe', 'profile', { username: 'JohnDoe' }],
+  ['https://www.behance.net/johndoe/projects', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/Moodboards/', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/unknown', 'home', { tail: 'johndoe/unknown' }],
+  ['https://www.behance.net/search/projects?search=logo', 'home', { section: 'projects' }],
+  [
+    'https://www.behance.net/gallery/123456/Brand-Identity',
+    'home',
+    { tail: 'gallery/123456/Brand-Identity' },
+  ],
+  ['https://www.behance.net/', 'home', {}],
+  ['https://www.behance.net/Galleries/', 'home', {}],
+  ['https://www.behance.net/feeds', 'profile', { username: 'feeds' }],
+  ['https://www.behance.net/galleries', 'home', {}],
+  ['https://www.behance.net/Galleries', 'home', {}],
+  ['https://www.behance.net/galleries/', 'home', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/johndoe',
+  'https://example.com/behance',
+  'not-a-url',
 ]
 
 describe('behance', () => {
@@ -142,6 +172,19 @@ describe('behance', () => {
       const value = 'https://behance.net/alice'
 
       expect(getMainFeedUrl(value, [behance])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = behance.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(behance.pages.read(value)).toBeUndefined()
     })
   })
 })

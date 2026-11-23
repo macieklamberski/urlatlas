@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['behance.net', 'www.behance.net'] }
 
@@ -9,10 +10,36 @@ const feeds = [
   { key: 'projects', main: 'https://www.behance.net/feeds/projects' },
 ] as const
 
-const pages = [] as const
+// A site route reads as the home page before a user of its name does: a search page shares the tab
+// names, as /search/projects. A profile tab names its user, and every other page reads as the
+// home page.
+const pages = [
+  {
+    key: 'home',
+    main: 'https://www.behance.net/galleries',
+    aliases: ['https://www.behance.net/search', 'https://www.behance.net/search/{section}'],
+  },
+  {
+    key: 'profile',
+    main: 'https://www.behance.net/{username}',
+    aliases: [
+      'https://www.behance.net/{username}/analytics',
+      'https://www.behance.net/{username}/appreciated',
+      'https://www.behance.net/{username}/followers',
+      'https://www.behance.net/{username}/following',
+      'https://www.behance.net/{username}/info',
+      'https://www.behance.net/{username}/moodboards',
+      'https://www.behance.net/{username}/projects',
+      'https://www.behance.net/{username}/resume',
+      'https://www.behance.net/{username}/services',
+    ],
+    checks: { username: wordOrHyphenRegex },
+  },
+  { key: 'home', main: 'https://www.behance.net/{*}' },
+] as const
 
 export const behance = {
   hosts,
   feeds: defineFeedUrls('behance', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

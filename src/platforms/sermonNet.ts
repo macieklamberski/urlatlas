@@ -13,10 +13,14 @@ const feeds = [
   { key: 'church', main: '{scheme}://{host}/rss' },
 ] as const
 
-const pages = [] as const
+// A channel page and its postings sit at /{mediaCentre}/{channel}.
+const pages = [
+  { key: 'channel', main: '{scheme}://{host}/{mediaCentre}/{channel}/{*}' },
+  { key: 'church', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const sermonNet = {
   hosts,
   feeds: defineFeedUrls('sermon-net', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

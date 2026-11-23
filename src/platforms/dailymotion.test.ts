@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { dailymotion } from './dailymotion.js'
 
@@ -16,6 +16,44 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.dailymotion.com/rss/user/CarolNews', 'https://www.dailymotion.com/rss/CarolNews'],
   ['https://dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
   ['http://www.dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.dailymotion.com/user/france24', 'user', { username: 'france24' }],
+  ['https://www.dailymotion.com/bfmtv', 'user', { username: 'bfmtv' }],
+  ['https://dailymotion.com/nasa', 'user', { username: 'nasa' }],
+  ['https://www.dailymotion.com/BFMTV', 'user', { username: 'BFMTV' }],
+  ['https://www.dailymotion.com/playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
+  ['https://www.dailymotion.com/Playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
+  [
+    'https://www.dailymotion.com/playlist/X7VJJM_BFM-Story_bfm-story',
+    'playlist',
+    { id: 'X7VJJM_BFM-Story_bfm-story' },
+  ],
+  ['https://www.dailymotion.com/playlist/x', 'playlist', { id: 'x' }],
+  ['https://www.dailymotion.com/channel/news', 'channel', { channel: 'news' }],
+  ['https://www.dailymotion.com/Channel/news', 'channel', { channel: 'news' }],
+  ['https://www.dailymotion.com/channel/a', 'channel', { channel: 'a' }],
+  ['https://www.dailymotion.com/search/cats', 'search', { query: 'cats' }],
+  ['https://www.dailymotion.com/Search/cats', 'search', { query: 'cats' }],
+  ['https://www.dailymotion.com/bfmtv/', 'user', { username: 'bfmtv' }],
+  ['https://www.dailymotion.com/', 'trending', {}],
+  ['https://www.dailymotion.com/Trending/', 'trending', {}],
+  ['https://www.dailymotion.com/trending', 'trending', {}],
+  ['https://www.dailymotion.com/Trending', 'trending', {}],
+  ['https://www.dailymotion.com/trending/', 'trending', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.dailymotion.com/us',
+  'https://www.dailymotion.com/FR',
+  'https://www.dailymotion.com/us/',
+  'https://www.dailymotion.com/playlist/xdf7sa.old',
+  'https://www.dailymotion.com/channel/news.tv',
+  'https://www.dailymotion.com/video/x8abc12',
+  'https://example.com/bfmtv',
+  'https://example.com/dailymotion',
+  'not-a-url',
 ]
 
 describe('dailymotion', () => {
@@ -361,6 +399,19 @@ describe('dailymotion', () => {
       const value = 'https://dailymotion.com/rss/channel/news.tv'
 
       expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = dailymotion.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(dailymotion.pages.read(value)).toBeUndefined()
     })
   })
 })

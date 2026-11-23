@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { jugem } from './jugem.js'
 
@@ -29,6 +29,30 @@ const leftAloneUrls = [
   'http://jugem.jp/theme/c12/3456/rss',
   'https://alice.jugem.jp/?eid=123',
   'http://blog.example.com/index.rdf',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://myblog.jugem.jp/', 'blog', { host: 'myblog.jugem.jp', scheme: 'https' }],
+  ['https://myblog.jugem.cc/', 'blog', { host: 'myblog.jugem.cc', scheme: 'https' }],
+  ['http://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
+  ['https://alice.jugem.jp', 'blog', { host: 'alice.jugem.jp', scheme: 'https' }],
+  ['https://alice.jugem.jp/?eid=123', 'blog', { host: 'alice.jugem.jp', scheme: 'https' }],
+  ['https://alice.jugem.cc', 'blog', { host: 'alice.jugem.cc', scheme: 'https' }],
+  ['https://alice.jugem.jp/?cid=3', 'blog', { host: 'alice.jugem.jp', scheme: 'https' }],
+  ['https://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://blog.example.com/',
+  'https://www.jugem.jp/',
+  'https://jugem.jp/',
+  'http://jugem.jp/theme/12/3456/',
+  'https://www.jugem.jp',
+  'https://blog.alice.jugem.jp',
+  'https://jugem.jp',
+  'https://example.com',
+  'http://blog.example.com/?eid=1029',
+  'not-a-url',
 ]
 
 describe('jugem', () => {
@@ -247,6 +271,19 @@ describe('jugem', () => {
       const value = 'https://jugem.jp/theme/hobby/3456/rss'
 
       expect(getMainFeedUrl(value, [jugem])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(jugem.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { myanimelist } from './myanimelist.js'
 
@@ -32,6 +32,42 @@ const mainUrlCases: Array<[string, string]> = [
     'https://myanimelist.net/rss.php?u=AliceFox&type=rw',
     'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://myanimelist.net/profile/Bob', 'profile', { username: 'Bob' }],
+  ['https://myanimelist.net/profile/Bob/', 'profile', { username: 'Bob' }],
+  ['https://myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
+  ['https://myanimelist.net/mangalist/Bob', 'user', { username: 'Bob' }],
+  ['https://myanimelist.net/history/Bob', 'user', { username: 'Bob' }],
+  ['https://myanimelist.net/profile/Bob/reviews', 'user', { username: 'Bob', tail: 'reviews' }],
+  ['https://www.myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
+  ['https://myanimelist.net/Profile/Bob', 'profile', { username: 'Bob' }],
+  ['https://myanimelist.net/news', 'news', { tail: 'news' }],
+  ['https://myanimelist.net/featured/', 'featured', {}],
+  ['https://myanimelist.net/anime/1/Cowboy_Bebop', 'news', { tail: 'anime/1/Cowboy_Bebop' }],
+  ['https://myanimelist.net/', 'news', {}],
+  ['https://myanimelist.net/profile/alice&type=rm', 'profile', { username: 'alice&type=rm' }],
+  ['https://myanimelist.net/profile/a%2Bb', 'profile', { username: 'a+b' }],
+  ['https://myanimelist.net/News', 'news', { tail: 'News' }],
+  [
+    'https://myanimelist.net/news/12345-some-anime-news',
+    'news',
+    { tail: 'news/12345-some-anime-news' },
+  ],
+  ['https://myanimelist.net/featured', 'featured', {}],
+  ['https://myanimelist.net/Featured', 'featured', {}],
+  [
+    'https://myanimelist.net/featured/12345-some-feature',
+    'featured',
+    { tail: '12345-some-feature' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/profile/Bob',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('myanimelist', () => {
@@ -179,6 +215,19 @@ describe('myanimelist', () => {
       const value = 'http://example.com/rss/news.xml'
 
       expect(getMainFeedUrl(value, [myanimelist])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = myanimelist.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(myanimelist.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { githubGist } from './githubGist.js'
 
@@ -20,6 +20,82 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://gist.github.com/alice/forks.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/alice.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/discover.atom', 'https://gist.github.com/discover.atom'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://gist.github.com/alice',
+    'user',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/1234567890abcdef',
+    'user',
+    { host: 'gist.github.com', username: 'alice', tail: '1234567890abcdef', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/public',
+    'user',
+    { host: 'gist.github.com', username: 'alice', tail: 'public', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/secret',
+    'user',
+    { host: 'gist.github.com', username: 'alice', tail: 'secret', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice.atom',
+    'user',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/discover.atom',
+    'discover',
+    { host: 'gist.github.com', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/starred',
+    'starred',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/Starred',
+    'starred',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/forks',
+    'forks',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/forked',
+    'forks',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/forks/',
+    'forks',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gist.github.com/alice/Forks',
+    'forks',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  ['https://gist.github.com/Discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+  ['https://gist.github.com/discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+  ['https://gist.github.com/Discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+  ['https://gist.github.com/discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://gist.github.com/robots.txt',
+  'https://gist.github.com/',
+  'https://www.gist.github.com/octocat',
+  'https://github.com/alice',
+  'https://example.com/gist',
+  'not-a-url',
 ]
 
 describe('githubGist', () => {
@@ -186,6 +262,19 @@ describe('githubGist', () => {
       const value = 'https://gist.github.com/alice.example/forks.atom'
 
       expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = githubGist.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(githubGist.pages.read(value)).toBeUndefined()
     })
   })
 })

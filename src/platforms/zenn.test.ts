@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { zenn } from './zenn.js'
 
@@ -33,6 +33,29 @@ const leftAloneUrls = [
   'https://zenn.dev/p/team_zenn/feed',
   'http://zenn.dev/alice99',
   'https://example.com/alice99/feed',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://zenn.dev/alice99', 'user', { username: 'alice99' }],
+  [
+    'https://zenn.dev/alice99/articles/some-article',
+    'post',
+    { username: 'alice99', tail: 'articles/some-article' },
+  ],
+  ['https://www.zenn.dev/alice99', 'user', { username: 'alice99' }],
+  ['https://zenn.dev/topics/react', 'topic', { topic: 'react' }],
+  ['https://zenn.dev/Topics/react', 'topic', { topic: 'react' }],
+  ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react', tail: 'feed' }],
+  ['https://zenn.dev/p/team_zenn', 'publication', { publication: 'team_zenn' }],
+  ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
+  ['https://zenn.dev/', 'home', {}],
+  ['https://zenn.dev', 'home', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/alice99',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('zenn', () => {
@@ -213,6 +236,19 @@ describe('zenn', () => {
       const value = 'https://www.zenn.dev/topics/feed'
 
       expect(getMainFeedUrl(value, [zenn])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = zenn.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(zenn.pages.read(value)).toBeUndefined()
     })
   })
 })

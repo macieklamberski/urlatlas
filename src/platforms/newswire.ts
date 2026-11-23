@@ -1,8 +1,14 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['newswire.com'] }
+
+// The content types a newsroom lists its items under, each the last segment of its feed.
+const contentTypeRegex = /^(?:news|pr|social|image|video|audio|event)$/i
+
+const checks = { contentType: contentTypeRegex }
 
 const feeds = [
   { key: 'beat', main: '{scheme}://{host}/browse/rss/beat/{beat}' },
@@ -18,10 +24,20 @@ const feeds = [
   { key: 'newsroom', main: '{scheme}://{host}/browse/rss' },
 ] as const
 
-const pages = [] as const
+// A newsroom lists its items by beat, named in letters, digits and hyphens, and by content type.
+// Any other page is the newsroom's.
+const pages = [
+  {
+    key: 'beat',
+    main: '{scheme}://{host}/browse/beat/{beat}',
+    checks: { beat: alphanumericOrHyphenRegex },
+  },
+  { key: 'contentType', main: '{scheme}://{host}/browse/{contentType}' },
+  { key: 'newsroom', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const newswire = {
   hosts,
-  feeds: defineFeedUrls('newswire', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  feeds: defineFeedUrls('newswire', feeds, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { devto } from './devto.js'
 
@@ -26,6 +26,38 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.dev.to/feed', 'https://dev.to/feed'],
   ['https://www.dev.to/feed/carol', 'https://dev.to/feed/carol'],
   ['http://dev.to/feed/carol', 'https://dev.to/feed/carol'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://dev.to/some_user', 'profile', { owner: 'some_user' }],
+  ['https://dev.to/alice/', 'profile', { owner: 'alice' }],
+  ['https://www.dev.to/alice', 'profile', { owner: 'alice' }],
+  ['https://dev.to/Alice', 'profile', { owner: 'Alice' }],
+  ['https://dev.to/t/javascript', 'tag', { tag: 'javascript' }],
+  ['https://dev.to/T/javascript', 'tag', { tag: 'javascript' }],
+  [
+    'https://dev.to/alice/some-article-1n45',
+    'profile',
+    { owner: 'alice', tail: 'some-article-1n45' },
+  ],
+  [
+    'https://dev.to/gde/production-rag-5g3',
+    'profile',
+    { owner: 'gde', tail: 'production-rag-5g3' },
+  ],
+  ['https://dev.to/bob-codes', 'profile', { owner: 'bob-codes' }],
+  ['https://dev.to/', 'home', {}],
+  ['https://dev.to/Latest/', 'latest', {}],
+  ['https://dev.to/thepracticaldev', 'profile', { owner: 'thepracticaldev' }],
+  ['https://dev.to/latest', 'latest', {}],
+  ['https://dev.to/Latest', 'latest', {}],
+  ['https://dev.to/latest/', 'latest', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/alice',
+  'https://example.com/thepracticaldev',
+  'not-a-url',
 ]
 
 describe('devto', () => {
@@ -202,6 +234,19 @@ describe('devto', () => {
       const value = 'https://www.dev.to/feed/robots.txt'
 
       expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = devto.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(devto.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { cppblog } from './cppblog.js'
 
@@ -14,6 +14,54 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://cppblog.com/alice/category/5356.html/rss', { key: 'cppblog:category' }],
   ['http://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
   ['https://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['http://www.cppblog.com/alice/', 'blog', { username: 'alice' }],
+  [
+    'http://www.cppblog.com/alice/archive/2013/06/13/34178.html',
+    'blog',
+    { username: 'alice', tail: 'archive/2013/06/13/34178.html' },
+  ],
+  ['http://cppblog.com/alice/', 'blog', { username: 'alice' }],
+  ['http://www.cppblog.com/AliceCode/', 'blog', { username: 'AliceCode' }],
+  [
+    'http://www.cppblog.com/alice/category/5356.html',
+    'category',
+    { username: 'alice', categoryId: '5356' },
+  ],
+  [
+    'http://www.cppblog.com/alice/Category/5356.html',
+    'category',
+    { username: 'alice', categoryId: '5356' },
+  ],
+  [
+    'http://www.cppblog.com/alice/favorite/1914.html',
+    'favorite',
+    { username: 'alice', favoriteId: '1914' },
+  ],
+  [
+    'http://www.cppblog.com/alice/archive/2013/06.html',
+    'blog',
+    { username: 'alice', tail: 'archive/2013/06.html' },
+  ],
+  ['https://cppblog.com/alice/', 'blog', { username: 'alice' }],
+  [
+    'http://www.cppblog.com/alicecode/category/5356.html',
+    'category',
+    { username: 'alicecode', categoryId: '5356' },
+  ],
+  ['http://www.cppblog.com/aliasname/', 'blog', { username: 'aliasname' }],
+  ['http://www.cppblog.com/alice', 'blog', { username: 'alice' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://www.cppblog.com/login.aspx?ReturnURL=',
+  'http://www.cppblog.com/',
+  'http://m.cppblog.com/alice/',
+  'https://example.com/alice/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('cppblog', () => {
@@ -192,6 +240,19 @@ describe('cppblog', () => {
       const value = 'http://www.cppblog.com/alice/category/5356.html'
 
       expect(getMainFeedUrl(value, [cppblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = cppblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(cppblog.pages.read(value)).toBeUndefined()
     })
   })
 })

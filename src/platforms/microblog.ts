@@ -31,10 +31,15 @@ const feeds = [
   { key: 'podcast', main: '{scheme}://{host}/podcast.json', format: 'json' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'category', main: '{scheme}://{host}/categories/{category}/{*}' },
+  { key: 'archive', main: '{scheme}://{host}/archive/{*}' },
+  { key: 'photos', main: '{scheme}://{host}/photos/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const microblog = {
   hosts,
   feeds: defineFeedUrls('microblog', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform
