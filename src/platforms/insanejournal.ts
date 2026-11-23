@@ -1,9 +1,8 @@
-import type { FeedUrlRow, Platform } from '../types.js'
+import { isAnyOf } from 'trousse'
+import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
-
-type JournalFeedKey = 'posts' | 'posts-tag' | 'userpics'
 
 // The hosts that name a journal by the first path segment, so a feed there sits under that name.
 const hosts = {
@@ -11,21 +10,22 @@ const hosts = {
   tenants: ['insanejournal.com'],
 }
 
-// A `{host}` row claims on every subdomain, so a feed under a journal's path is claimed by a row
-// of its own host alone.
-const pathRows = hosts.exact.flatMap((host): Array<FeedUrlRow<JournalFeedKey>> => {
-  return [
-    { key: 'posts-tag', main: `{scheme}://${host}/{journal}/data/rss?tag={tag}`, format: 'rss' },
-    { key: 'posts-tag', main: `{scheme}://${host}/{journal}/data/atom?tag={tag}`, format: 'atom' },
-    { key: 'posts', main: `{scheme}://${host}/{journal}/data/rss`, format: 'rss' },
-    { key: 'posts', main: `{scheme}://${host}/{journal}/data/atom`, format: 'atom' },
-    { key: 'userpics', main: `{scheme}://${host}/{journal}/data/userpics`, format: 'atom' },
-  ]
-})
+const isPathHost = (host: string): boolean => {
+  return isAnyOf(host, hosts.exact)
+}
+
+const isJournalHost = (host: string): boolean => {
+  return !isPathHost(host)
+}
 
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
 // site.
 const checks = { journal: dotlessRegex }
+// A feed under a journal's path is a feed on a path host alone, and `www` in front of one is no
+// path host.
+const pathChecks = { host: isPathHost }
+// A path host names the journal in the first path segment, so `/data/rss` at its root is no feed.
+const rootChecks = { host: isJournalHost }
 
 // A feed under a journal's path is built on the host of its page, so the build rows come first:
 // a page fills the `{host}` of a subdomain row too.
@@ -60,12 +60,51 @@ const feeds = [
     format: 'atom',
     isBuildOnly: true,
   },
-  ...pathRows,
-  { key: 'posts-tag', main: '{scheme}://{host}/data/rss?tag={tag}', format: 'rss' },
-  { key: 'posts-tag', main: '{scheme}://{host}/data/atom?tag={tag}', format: 'atom' },
-  { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss' },
-  { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom' },
-  { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom' },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{host}/{journal}/data/rss?tag={tag}',
+    format: 'rss',
+    checks: pathChecks,
+  },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{host}/{journal}/data/atom?tag={tag}',
+    format: 'atom',
+    checks: pathChecks,
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/{journal}/data/rss',
+    format: 'rss',
+    checks: pathChecks,
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}/{journal}/data/atom',
+    format: 'atom',
+    checks: pathChecks,
+  },
+  {
+    key: 'userpics',
+    main: '{scheme}://{host}/{journal}/data/userpics',
+    format: 'atom',
+    checks: pathChecks,
+  },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{host}/data/rss?tag={tag}',
+    format: 'rss',
+    checks: rootChecks,
+  },
+  {
+    key: 'posts-tag',
+    main: '{scheme}://{host}/data/atom?tag={tag}',
+    format: 'atom',
+    checks: rootChecks,
+  },
+  { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss', checks: rootChecks },
+  { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom', checks: rootChecks },
+  { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom', checks: rootChecks },
 ] as const
 
 const pages = [] as const

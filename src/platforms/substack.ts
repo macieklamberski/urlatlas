@@ -1,3 +1,4 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
@@ -5,8 +6,17 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['substack.com'] }
 
+// The app host names a publication in the path and the API host serves podcast feeds, so neither
+// is a publication and `/feed` answers 404 on both.
+const appHosts = ['open.substack.com', 'api.substack.com']
+
+const isPublicationHost = (host: string): boolean => {
+  return !isAnyOf(host, appHosts)
+}
+
 // A publication id or section id is digits.
 const checks = { publication: digitsRegex, section: digitsRegex }
+const newsletterChecks = { host: isPublicationHost }
 
 // A custom domain is read only from a profile page, so its feed is built here but not claimed.
 // The same feed answers at feed.xml and feed.rss.
@@ -15,9 +25,14 @@ const feeds = [
     key: 'newsletter',
     main: '{scheme}://{host}/feed',
     aliases: ['{scheme}://{host}/feed.xml', '{scheme}://{host}/feed.rss'],
+    checks: newsletterChecks,
   },
   // One section of the newsletter, which holds only that section's posts.
-  { key: 'newsletter-section', main: '{scheme}://{host}/feed?sectionId={section}' },
+  {
+    key: 'newsletter-section',
+    main: '{scheme}://{host}/feed?sectionId={section}',
+    checks: newsletterChecks,
+  },
   // A publication's podcast, mostly linked on api.substack.com, and one section of it, under ids
   // no page URL gives. A private or Spotify feed adds a listener token.
   {

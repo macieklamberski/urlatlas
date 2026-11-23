@@ -109,6 +109,36 @@ describe('substack', () => {
       expect(substack.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a newsletter feed on the API host', () => {
+      const value = 'https://api.substack.com/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a newsletter feed on the app host', () => {
+      const value = 'https://open.substack.com/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed.xml on the API host', () => {
+      const value = 'https://api.substack.com/feed.xml'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a section feed on the API host', () => {
+      const value = 'https://api.substack.com/feed?sectionId=12345'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a newsletter feed on the API host with a port', () => {
+      const value = 'https://api.substack.com:8443/feed'
+
+      expect(substack.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for a feed on a custom domain', () => {
       const value = 'https://www.example.com/feed'
 
@@ -177,6 +207,25 @@ describe('substack', () => {
       const expected = 'https://www.example.com/feed'
 
       expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should return undefined for the newsletter feed of the API host', () => {
+      const value = {
+        scheme: 'https',
+        host: 'api.substack.com',
+      }
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the section feed of the app host', () => {
+      const value = {
+        scheme: 'https',
+        host: 'open.substack.com',
+        section: '12345',
+      }
+
+      expect(substack.feeds.getFeedUrl('newsletter-section', value)).toBeUndefined()
     })
 
     it('should return undefined for the newsletter feed without a host', () => {
