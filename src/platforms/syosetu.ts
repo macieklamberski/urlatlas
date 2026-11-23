@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['mypage.syosetu.com'] }
@@ -20,5 +20,5 @@ const pages = pageRows([{ key: 'writer', main: 'https://mypage.syosetu.com/{writ
 export const syosetu = {
   hosts,
   feeds: defineFeedUrls('syosetu', feeds, { checks }),
-  pages: defineUrls(pages, { checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

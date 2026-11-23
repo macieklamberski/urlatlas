@@ -1,7 +1,7 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A blog is one label under fc2.net.
@@ -39,5 +39,5 @@ const pages = pageRows([
 export const fc2 = {
   hosts,
   feeds: defineFeedUrls('fc2', feeds, options),
-  pages: defineUrls(pages, { ...options, isFallThrough: true }),
+  pages: definePageUrls(pages, options),
 } satisfies Platform

@@ -1,8 +1,8 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['b.hatena.ne.jp'] }
 
@@ -60,5 +60,5 @@ const pages = pageRows([])
 export const hatenaBookmark = {
   hosts,
   feeds: defineFeedUrls('hatena-bookmark', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

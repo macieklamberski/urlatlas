@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // An instance on any host is known only by its markup, which a feed URL does not carry, so the
 // feeds are built under the instance root and never claimed. A single-user instance serves its
@@ -18,5 +18,5 @@ const pages = pageRows([])
 
 export const writefreely = {
   feeds: defineFeedUrls('writefreely', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

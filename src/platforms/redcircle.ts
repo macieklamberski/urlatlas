@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { uuidRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['redcircle.com', 'www.redcircle.com'] }
@@ -16,5 +16,5 @@ const pages = pageRows([])
 export const redcircle = {
   hosts,
   feeds: defineFeedUrls('redcircle', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

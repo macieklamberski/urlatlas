@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['cnblogs.com', 'www.cnblogs.com'] }
@@ -25,5 +25,5 @@ const pages = pageRows([{ key: 'blog', main: 'https://www.cnblogs.com/{username}
 export const cnblogs = {
   hosts,
   feeds: defineFeedUrls('cnblogs', feeds, { checks }),
-  pages: defineUrls(pages, { checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

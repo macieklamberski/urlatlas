@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -21,5 +21,5 @@ const pages = pageRows([])
 export const seesaa = {
   hosts,
   feeds: defineFeedUrls('seesaa', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
@@ -41,5 +41,5 @@ const pages = pageRows([
 export const soundcloud = {
   hosts,
   feeds: defineFeedUrls('soundcloud', feeds, { checks }),
-  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

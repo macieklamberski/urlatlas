@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['player.soundon.fm'] }
@@ -23,5 +23,5 @@ const pages = pageRows([
 export const soundon = {
   hosts,
   feeds: defineFeedUrls('soundon', feeds),
-  pages: defineUrls(pages, { isFallThrough: true }),
+  pages: definePageUrls(pages),
 } satisfies Platform

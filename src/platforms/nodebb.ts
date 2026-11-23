@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // NodeBB is self-hosted and known only by its headers, so nothing in a feed URL names it and the
 // table only builds, under the install root the page config names.
@@ -16,5 +16,5 @@ const pages = pageRows([])
 
 export const nodebb = {
   feeds: defineFeedUrls('nodebb', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenants: ['blog.hu'] }
@@ -61,9 +61,8 @@ const pages = pageRows([
 export const blogHu = {
   hosts,
   feeds: defineFeedUrls('blog-hu', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: defineUrls(pages, {
+  pages: definePageUrls(pages, {
     hosts: { tenants: hosts.tenants },
     checks,
-    isFallThrough: true,
   }),
 } satisfies Platform

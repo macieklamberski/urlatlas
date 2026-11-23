@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Planio hosts an install on a site subdomain of either domain. An install on its own domain is
@@ -44,5 +44,5 @@ const pages = pageRows([])
 export const redmine = {
   hosts,
   feeds: defineFeedUrls('redmine', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

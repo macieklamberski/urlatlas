@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
 // The brands Forumotion lists on forumotion.com/languages, each under any of its domains. Other
@@ -97,5 +97,5 @@ const pages = pageRows([])
 export const forumotion = {
   hosts,
   feeds: defineFeedUrls('forumotion', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

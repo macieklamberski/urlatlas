@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['lobste.rs'] }
@@ -65,5 +65,5 @@ const pages = pageRows([
 export const lobsters = {
   hosts,
   feeds: defineFeedUrls('lobsters', feeds, { checks }),
-  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

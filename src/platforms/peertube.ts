@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // An instance is known only by its headers, so its feeds are built on the page's origin and
 // claimed on no host.
@@ -19,5 +19,5 @@ const pages = pageRows([])
 
 export const peertube = {
   feeds: defineFeedUrls('peertube', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

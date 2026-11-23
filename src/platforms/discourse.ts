@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['discourse.group', 'trydiscourse.com'] }
@@ -32,5 +32,5 @@ const pages = pageRows([])
 export const discourse = {
   hosts,
   feeds: defineFeedUrls('discourse', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

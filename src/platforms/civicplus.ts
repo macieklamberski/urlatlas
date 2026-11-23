@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. The Pages feed of new and updated pages is site-wide, for the home page and content
@@ -23,5 +23,5 @@ const pages = pageRows([])
 
 export const civicplus = {
   feeds: defineFeedUrls('civicplus', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

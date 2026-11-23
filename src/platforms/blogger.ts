@@ -1,6 +1,7 @@
 import { decodePercent, isAnyOf, parseUrl } from 'trousse'
 import type { FeedFormat, FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { cutHref, parseQuery, type QueryPair, writeHref } from '../utils/queries.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
@@ -169,5 +170,5 @@ export const blogger = {
     feedHostRegex,
   ),
   sites: defineUrls(sites),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

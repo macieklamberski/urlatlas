@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // An instance of any domain is known only by its marker, so its feeds are built here but not
 // claimed. Installs older than 0.12 answer 404 on `/feed/*` and serve `/?do=rss` instead, and
@@ -15,5 +15,5 @@ const pages = pageRows([])
 
 export const shaarli = {
   feeds: defineFeedUrls('shaarli', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

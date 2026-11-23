@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['pinboard.in', 'www.pinboard.in'] }
 
@@ -45,5 +45,5 @@ const pages = pageRows([])
 export const pinboard = {
   hosts,
   feeds: defineFeedUrls('pinboard', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

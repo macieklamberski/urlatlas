@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['theduckwebcomics.com', 'www.theduckwebcomics.com'] }
@@ -16,5 +16,5 @@ const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/{*}' }]
 export const duckWebcomics = {
   hosts,
   feeds: defineFeedUrls('duck-webcomics', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

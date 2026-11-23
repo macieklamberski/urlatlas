@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // Unverified: cn.bing.com redirects to www.bing.com outside China, so its feed was never read.
 const hosts = { exact: ['bing.com', 'cn.bing.com', 'www.bing.com'] }
@@ -22,5 +22,5 @@ const pages = pageRows([
 export const bing = {
   hosts,
   feeds: defineFeedUrls('bing', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform
