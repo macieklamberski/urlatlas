@@ -43,7 +43,11 @@ const rootPageCases: Array<PageCase> = [
     { parent: ['our-team'], section: 'associate', root: 'https://grace-concierge.webnode.vn' },
   ],
   ['https://bob.webnode.page/%e0%ae%95%e0%ae%9f/', 'site', { root: 'https://bob.webnode.page' }],
-  ['https://erin.webnode.cz/sitemap/', 'site', { root: 'https://erin.webnode.cz' }],
+  [
+    'https://erin.webnode.cz/sitemap/',
+    'section',
+    { section: 'sitemap', root: 'https://erin.webnode.cz' },
+  ],
   [
     'https://erin.webnode.cz/about/sitemap/',
     'section',

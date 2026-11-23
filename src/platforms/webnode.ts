@@ -28,8 +28,6 @@ const pages = pageRows([
   { key: 'site', main: '{root}/archive/{*}' },
   { key: 'site', main: '{root}/news/{*}' },
   { key: 'site', main: '{root}/products/{*}' },
-  // `/rss/sitemap.xml` of the built-in `/sitemap/` page is the XML sitemap.
-  { key: 'site', main: '{root}/sitemap/' },
   // A section feed is named after the page's last segment at any depth.
   { key: 'section', main: '{root}/{parent*}/{section}/' },
   { key: 'section', main: '{root}/{section}/' },
