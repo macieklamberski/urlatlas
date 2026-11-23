@@ -140,6 +140,24 @@ describe('bloggang', () => {
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
 
+    it('should build the posts feed from the blog name for a page on www', () => {
+      const value = 'https://www.bloggang.com/mainblog.php?id=alice'
+      const params = { username: 'alice' }
+      const expected = 'https://alice.bloggang.com/rss'
+      const pageFeeds = bloggang.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page on www with the blog name', () => {
+      const value = 'http://www.bloggang.com/viewblog.php?id=alice'
+      const params = { username: 'alice' }
+      const expected = 'http://alice.bloggang.com/rss'
+      const pageFeeds = bloggang.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
     it('should keep the scheme of an http page on www', () => {
       const value = 'http://www.bloggang.com/mainblog.php?id=alice'
       const params = { host: 'alice.bloggang.com' }
