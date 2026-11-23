@@ -78,18 +78,15 @@ const pageCases: Array<PageCase> = [
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
   [
     'https://github.com/acme/app/Wiki/Home',
-    'repo',
-    { owner: 'acme', repo: 'app', section: 'Wiki', tail: 'Home' },
+    'repo-wiki',
+    { owner: 'acme', repo: 'app', tail: 'Home' },
   ],
-  [
-    'https://github.com/acme/app/discussions',
-    'repo',
-    { owner: 'acme', repo: 'app', section: 'discussions' },
-  ],
+  ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
   [
     'https://github.com/acme/app/discussions/categories/q-a',
-    'repo',
-    { owner: 'acme', repo: 'app', section: 'discussions', category: 'q-a' },
+    'repo-discussions',
+    { owner: 'acme', repo: 'app', category: 'q-a' },
   ],
   ['https://github.com/acme/app/tree/dev', 'repo', { owner: 'acme', repo: 'app', branch: 'dev' }],
   [

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { librivox } from './librivox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -15,6 +16,28 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://librivox.org/rss/12345', 'https://librivox.org/rss/12345'],
   ['http://librivox.org/rss/latest_releases', 'https://librivox.org/rss/latest_releases'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://librivox.org/pride-and-prejudice-by-jane-austen/',
+    'audiobook',
+    { slug: 'pride-and-prejudice-by-jane-austen' },
+  ],
+  [
+    'https://librivox.org/pride-and-prejudice-by-jane-austen',
+    'audiobook',
+    { slug: 'pride-and-prejudice-by-jane-austen' },
+  ],
+  ['https://librivox.org/author/85', 'site', { tail: 'author/85' }],
+  ['https://librivox.org/pages/librivox-feeds/', 'site', { tail: 'pages/librivox-feeds' }],
+  ['https://librivox.org/', 'site', {}],
+  ['https://librivox.org/rss/12345', 'site', { tail: 'rss/12345' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/pride-and-prejudice-by-jane-austen/',
+  'not-a-url',
 ]
 
 describe('librivox', () => {
@@ -120,6 +143,19 @@ describe('librivox', () => {
       const value = 'http://example.com/rss/12345'
 
       expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = librivox.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(librivox.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -11,7 +11,15 @@ const feeds = feedRows([
   { key: 'site', main: '{root}/feed/rss' },
 ])
 
-const pages = pageRows([])
+// The default layout prints the `custom_css` stylesheet at the install's root, so its URL gives the
+// root every page of the install is read under. A place page is `/place/{id}/{name}`.
+const pages = pageRows([
+  { key: 'stylesheet', main: '{root}/custom_css' },
+  { key: 'tag', main: '{root}/tag/{tag}/{*}' },
+  { key: 'place', main: '{root}/place/{place}/{*}' },
+  { key: 'collection', main: '{root}/collection/{collection}/{*}' },
+  { key: 'site', main: '{root}/{*}' },
+])
 
 export const gancio = {
   feeds: defineFeedUrls('gancio', feeds),

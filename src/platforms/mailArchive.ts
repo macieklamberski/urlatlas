@@ -15,7 +15,7 @@ const feeds = feedRows([
   { key: 'list', main: '{scheme}://{host}/{list}/maillist.rdf', format: 'rdf' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'list', main: '{scheme}://{host}/{list}/{*}' }])
 
 export const mailArchive = {
   hosts,

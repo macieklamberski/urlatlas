@@ -94,7 +94,8 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A store runs on its own domain, and its search page names the query.
+const pages = pageRows([{ key: 'search', main: '{root}/search.php?search_query={query}' }])
 
 export const bigcommerce = {
   hosts,

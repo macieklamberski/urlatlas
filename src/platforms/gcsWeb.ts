@@ -28,7 +28,11 @@ const feeds = feedRows([
   { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
 ])
 
-const pages = pageRows([])
+// The apex and `www` are the vendor's own site.
+const pages = pageRows([
+  { key: 'site', main: '{scheme}://{host}/{*}' },
+  { key: 'platform', main: '{scheme}://gcs-web.com/{*}' },
+])
 
 export const gcsWeb = {
   hosts,

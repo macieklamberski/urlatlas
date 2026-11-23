@@ -22,7 +22,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: 'http://{blog}.{domain}/{*}' }])
 
 export const parsiblog = {
   hosts,

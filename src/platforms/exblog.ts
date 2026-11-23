@@ -17,8 +17,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{host}/i{category}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'category', main: '{scheme}://{blog}.{domain}/i{category}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
 ])
 
 export const exblog = {

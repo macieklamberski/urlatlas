@@ -3,6 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex } from '../utils/urls.js'
 import { feedParams, withDefaultAltDropped } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
@@ -17,6 +18,9 @@ const options: UrlTableOptions = {
   isWwwTenantPrefix: true,
   keptParams: feedParams,
 }
+
+// A post path names its year and month in digits.
+const checks = { year: digitsRegex, month: digitsRegex }
 
 // A blog serves every feed on blogspot.com over https, and the certificate does not cover `www`
 // in front of its name. Blogger serves the posts feed at /feeds/posts/full, /atom.xml and
@@ -210,11 +214,22 @@ const sites = pageRows([
   { key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] },
 ])
 
-const pages = pageRows([])
+// A blog's host names it in its label. A blog on its own domain serves the same label and post
+// paths, so those read under any root.
+const pages = pageRows([
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'label', main: '{root}/search/label/{label}/{*}' },
+  { key: 'post', main: '{root}/{year}/{month}/{slug}.html' },
+  { key: 'blog', main: '{root}/{*}' },
+])
 
 export const blogspot = {
   hosts,
   feeds: withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
   sites: defineUrls(sites, { hosts, isWwwTenantPrefix: true }),
-  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
+  pages: definePageUrls(pages, {
+    hosts,
+    isWwwTenantPrefix: true,
+    checks,
+  }),
 } satisfies Platform

@@ -114,23 +114,21 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://denver.bubblelife.com/community/denver_ireporter/library/35828711/type/rssinfo',
-    'library',
+    'library-rssinfo',
     {
       host: 'denver.bubblelife.com',
       community: 'denver_ireporter',
       id: '35828711',
-      tail: 'type/rssinfo',
       scheme: 'https',
     },
   ],
   [
     'https://maplegrove.bubblelife.com/community/maplegrove_news/library/35660940/type/rssinfo',
-    'library',
+    'library-rssinfo',
     {
       host: 'maplegrove.bubblelife.com',
       community: 'maplegrove_news',
       id: '35660940',
-      tail: 'type/rssinfo',
       scheme: 'https',
     },
   ],

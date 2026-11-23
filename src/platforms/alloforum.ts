@@ -6,8 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['alloforum.com'] }
 
-// A subcategory id is digits.
-const checks = { subcategoryId: digitsRegex }
+// A category id and a subcategory id are digits.
+const checks = { categoryId: digitsRegex, subcategoryId: digitsRegex }
 
 // The subcategory row comes first, since a subcategory feed also fits the category template.
 const feeds = feedRows([

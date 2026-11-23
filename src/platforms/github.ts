@@ -51,16 +51,12 @@ const pages = pageRows([
   { key: 'user', main: 'https://github.com/{owner}.gpg' },
   { key: 'user', main: 'https://github.com/{owner}.keys' },
   { key: 'user', main: 'https://github.com/{owner}.png' },
+  { key: 'repo-wiki', main: 'https://github.com/{owner}/{repo}/wiki/{*}' },
   {
-    key: 'repo',
-    main: 'https://github.com/{owner}/{repo}/{section}/categories/{category}/{*}',
-    checks: { section: /^discussions$/i },
+    key: 'repo-discussions',
+    main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}/{*}',
   },
-  {
-    key: 'repo',
-    main: 'https://github.com/{owner}/{repo}/{section}/{*}',
-    checks: { section: /^(?:wiki|discussions)$/i },
-  },
+  { key: 'repo-discussions', main: 'https://github.com/{owner}/{repo}/discussions/{*}' },
   {
     key: 'repo',
     main: 'https://github.com/{owner}/{repo}/tree/{branch}',

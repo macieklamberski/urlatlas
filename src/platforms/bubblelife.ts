@@ -20,7 +20,12 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/rss?c={id}' },
 ])
 
+// A library page links its RSS info page in the footer only when the library exists.
 const pages = pageRows([
+  {
+    key: 'library-rssinfo',
+    main: '{scheme}://{host}/community/{community}/library/{id}/type/rssinfo',
+  },
   { key: 'library', main: '{scheme}://{host}/community/{community}/library/{id}/{*}' },
   { key: 'community', main: '{scheme}://{host}/community/{community}/{*}' },
 ])

@@ -7,7 +7,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // feed is built here but not claimed.
 const feeds = feedRows([{ key: 'site', main: '{root}/rss.xml' }])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'site', main: '{root}/{*}' }])
 
 export const drupal = {
   feeds: defineFeedUrls('drupal', feeds),
