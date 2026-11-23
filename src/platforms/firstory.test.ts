@@ -27,26 +27,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://open.firstory.me/user/example',
-    'show',
-    { host: 'open.firstory.me', tail: 'user/example', scheme: 'https' },
-  ],
+  ['https://open.firstory.me/user/example', 'show', { host: 'open.firstory.me', scheme: 'https' }],
   [
     'https://open.firstory.fm/story/cmabcdefgh0123456789klmno',
     'show',
-    { host: 'open.firstory.fm', tail: 'story/cmabcdefgh0123456789klmno', scheme: 'https' },
+    { host: 'open.firstory.fm', scheme: 'https' },
   ],
-  [
-    'https://open.firstory.fm/browse',
-    'show',
-    { host: 'open.firstory.fm', tail: 'browse', scheme: 'https' },
-  ],
+  ['https://open.firstory.fm/browse', 'show', { host: 'open.firstory.fm', scheme: 'https' }],
   ['https://example.firstory.cc/', 'show', { host: 'example.firstory.cc', scheme: 'https' }],
   [
     'https://example.firstory.cc/episodes/cmabcdefgh0123456789klmno',
     'show',
-    { host: 'example.firstory.cc', tail: 'episodes/cmabcdefgh0123456789klmno', scheme: 'https' },
+    { host: 'example.firstory.cc', scheme: 'https' },
   ],
 ]
 

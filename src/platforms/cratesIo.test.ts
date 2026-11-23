@@ -24,11 +24,7 @@ const pageCases: Array<PageCase> = [
   ['https://crates.io/', 'home', {}],
   ['https://crates.io/crates/example-crate', 'crate', { crate: 'example-crate' }],
   ['https://crates.io/crates/example_crate', 'crate', { crate: 'example_crate' }],
-  [
-    'https://crates.io/crates/example-crate/1.0.0',
-    'crate',
-    { crate: 'example-crate', tail: '1.0.0' },
-  ],
+  ['https://crates.io/crates/example-crate/1.0.0', 'crate', { crate: 'example-crate' }],
   ['https://crates.io/Crates/Example', 'crate', { crate: 'Example' }],
 ]
 

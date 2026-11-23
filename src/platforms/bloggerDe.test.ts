@@ -35,7 +35,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.blogger.de/stories/2918480/',
     'blog',
-    { host: 'alice.blogger.de', tail: 'stories/2918480', scheme: 'https' },
+    { host: 'alice.blogger.de', scheme: 'https' },
   ],
   [
     'https://alice.blogger.de/topics/Ex Libris',
@@ -50,7 +50,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.blogger.de/stories/2918480/',
     'blog',
-    { host: 'alice.blogger.de', tail: 'stories/2918480', scheme: 'http' },
+    { host: 'alice.blogger.de', scheme: 'http' },
   ],
 ]
 

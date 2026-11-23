@@ -86,7 +86,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://bob.bearblog.dev/blog/?q=python',
     'blog',
-    { blog: 'bob', domain: 'bearblog.dev', tail: 'blog', tag: 'python', scheme: 'https' },
+    { blog: 'bob', domain: 'bearblog.dev', tag: 'python', scheme: 'https' },
   ],
   [
     'https://alice.bearblog.dev',
@@ -99,12 +99,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.bearblog.dev/some-article-slug',
     'blog',
-    { blog: 'alice', domain: 'bearblog.dev', tail: 'some-article-slug', scheme: 'https' },
+    { blog: 'alice', domain: 'bearblog.dev', scheme: 'https' },
   ],
   [
     'https://alice.bearblog.dev/blog/?q=tips',
     'blog',
-    { blog: 'alice', domain: 'bearblog.dev', tail: 'blog', tag: 'tips', scheme: 'https' },
+    { blog: 'alice', domain: 'bearblog.dev', tag: 'tips', scheme: 'https' },
   ],
 ]
 

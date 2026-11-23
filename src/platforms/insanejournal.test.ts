@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { insanejournal } from './insanejournal.js'
+
+type InsanejournalKey = Parameters<typeof insanejournal.feeds.getFeedUrl>[0]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
@@ -108,7 +110,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://anything.insanejournal.com/post',
     'journal',
-    { host: 'anything.insanejournal.com', tail: 'post', scheme: 'https' },
+    { host: 'anything.insanejournal.com', scheme: 'https' },
   ],
   ['https://www.insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
@@ -122,7 +124,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.insanejournal.com/123456.html',
     'journal',
-    { host: 'alice.insanejournal.com', tail: '123456.html', scheme: 'https' },
+    { host: 'alice.insanejournal.com', scheme: 'https' },
   ],
   [
     'https://alice.insanejournal.com/tag/photography',
@@ -151,20 +153,16 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.insanejournal.com/data/rss',
     'journal',
-    { host: 'alice.insanejournal.com', tail: 'data/rss', scheme: 'https' },
+    { host: 'alice.insanejournal.com', scheme: 'https' },
   ],
   [
     'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
     'usersJournal',
-    { journal: '_alice_', tail: 'data/atom' },
+    { journal: '_alice_' },
   ],
-  ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data', tail: 'rss' }],
-  ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data', tail: 'rss' }],
-  [
-    'https://asylums.insanejournal.com/07example/data/userpics',
-    'asylum',
-    { journal: '07example', tail: 'data/userpics' },
-  ],
+  ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data' }],
+  ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data' }],
+  ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { journal: '07example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -187,6 +185,45 @@ const refusedPageValues: Array<string> = [
   'https://asylums.insanejournal.com/',
   'https://feeds.insanejournal.com/',
   'not-a-url',
+]
+
+// A page on www names an asylum or a journal, whose feeds live on their own hosts.
+const feedBuildCases: Array<[InsanejournalKey, FeedFormat, UrlParams, string]> = [
+  [
+    'posts-tag',
+    'rss',
+    { asylum: 'example', tag: 'news' },
+    'https://asylums.insanejournal.com/example/data/rss?tag=news',
+  ],
+  [
+    'posts-tag',
+    'atom',
+    { asylum: 'example', tag: 'news' },
+    'https://asylums.insanejournal.com/example/data/atom?tag=news',
+  ],
+  ['posts', 'rss', { asylum: 'example' }, 'https://asylums.insanejournal.com/example/data/rss'],
+  ['posts', 'atom', { asylum: 'example' }, 'https://asylums.insanejournal.com/example/data/atom'],
+  [
+    'userpics',
+    'atom',
+    { asylum: 'example' },
+    'https://asylums.insanejournal.com/example/data/userpics',
+  ],
+  [
+    'posts-tag',
+    'rss',
+    { journal: 'alice', tag: 'photography' },
+    'https://alice.insanejournal.com/data/rss?tag=photography',
+  ],
+  [
+    'posts-tag',
+    'atom',
+    { journal: 'alice', tag: 'photography' },
+    'https://alice.insanejournal.com/data/atom?tag=photography',
+  ],
+  ['posts', 'rss', { journal: 'alice' }, 'https://alice.insanejournal.com/data/rss'],
+  ['posts', 'atom', { journal: 'alice' }, 'https://alice.insanejournal.com/data/atom'],
+  ['userpics', 'atom', { journal: 'alice' }, 'https://alice.insanejournal.com/data/userpics'],
 ]
 
 describe('insanejournal', () => {
@@ -348,6 +385,22 @@ describe('insanejournal', () => {
   })
 
   describe('getFeedUrl', () => {
+    it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
+      expect(insanejournal.feeds.getFeedUrl(key, value, format)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed of a journal name that is no host label', () => {
+      const value = { journal: 'a b' }
+
+      expect(insanejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed of a dotted journal name', () => {
+      const value = { journal: 'robots.txt' }
+
+      expect(insanejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
     it('should build the RSS posts feed of the journal a tag page is on', () => {
       const value = 'https://alice.insanejournal.com/tag/photography'
       const params = {}

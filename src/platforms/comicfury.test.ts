@@ -25,17 +25,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://comicfury.com/comicprofile.php?url=bobcomic', 'profile', { comic: 'bobcomic' }],
-  [
-    'https://comicfury.com/read/alicecomic/comics/1',
-    'reader',
-    { comic: 'alicecomic', tail: 'comics/1' },
-  ],
+  ['https://comicfury.com/read/alicecomic/comics/1', 'reader', { comic: 'alicecomic' }],
   ['https://www.comicfury.com/read/alicecomic', 'reader', { comic: 'alicecomic' }],
-  [
-    'https://comicfury.com/read/alicecomic/archive',
-    'reader',
-    { comic: 'alicecomic', tail: 'archive' },
-  ],
+  ['https://comicfury.com/read/alicecomic/archive', 'reader', { comic: 'alicecomic' }],
   [
     'https://carolcomic.thecomicseries.com/',
     'comic',
@@ -49,12 +41,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://carolcomic.the-comic.org/comics/1',
     'comic',
-    { comic: 'carolcomic', domain: 'the-comic.org', tail: 'comics/1', scheme: 'https' },
+    { comic: 'carolcomic', domain: 'the-comic.org', scheme: 'https' },
   ],
   [
     'https://carolcomic.webcomic.ws/archive',
     'comic',
-    { comic: 'carolcomic', domain: 'webcomic.ws', tail: 'archive', scheme: 'https' },
+    { comic: 'carolcomic', domain: 'webcomic.ws', scheme: 'https' },
   ],
   [
     'https://carolcomic.cfw.me/',
@@ -64,12 +56,12 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.thecomicseries.com/comics/1',
     'comic',
-    { comic: 'alice', domain: 'thecomicseries.com', tail: 'comics/1', scheme: 'http' },
+    { comic: 'alice', domain: 'thecomicseries.com', scheme: 'http' },
   ],
   [
     'https://carolcomic.thecomicstrip.org/comics/1',
     'comic',
-    { comic: 'carolcomic', domain: 'thecomicstrip.org', tail: 'comics/1', scheme: 'https' },
+    { comic: 'carolcomic', domain: 'thecomicstrip.org', scheme: 'https' },
   ],
 ]
 
@@ -203,6 +195,24 @@ describe('comicfury', () => {
       const value = 'https://comicfury.com/comicprofile.php?url=alice'
       const params = { host: 'alice.thecomicseries.com' }
       const expected = 'https://alice.thecomicseries.com/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+    })
+
+    it('should build the comic feed on thecomicseries.com from the comic name of a profile page', () => {
+      const value = 'https://comicfury.com/comicprofile.php?url=alice'
+      const params = { comic: 'alice' }
+      const expected = 'https://alice.thecomicseries.com/rss'
+      const pageFeeds = comicfury.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http profile page with the comic name', () => {
+      const value = 'http://comicfury.com/comicprofile.php?url=alice'
+      const params = { comic: 'alice' }
+      const expected = 'http://alice.thecomicseries.com/rss'
       const pageFeeds = comicfury.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)

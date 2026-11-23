@@ -28,7 +28,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/apps/classes/67890/assignments/',
     'class',
-    { classId: '67890', tail: 'assignments', root: 'https://example.com' },
+    { classId: '67890', root: 'https://example.com' },
   ],
   [
     'https://example.com/apps/classes/67890',
@@ -196,6 +196,40 @@ describe('edlio', () => {
 
     it('should return undefined for the news feed without a page', () => {
       expect(edlio.feeds.getFeedUrl('news')).toBeUndefined()
+    })
+  })
+
+  describe('read', () => {
+    it('should read a news category feed under the root of a school domain', () => {
+      const value = 'https://example.com/apps/news/rss?categoryid=12345'
+      const options = { root: 'https://example.com' }
+      const expected = {
+        categoryId: '12345',
+        root: 'https://example.com',
+      }
+      const feed = edlio.feeds.read(value, options)
+
+      expect(feed?.key).toBe('news-category')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should read an assignments feed under the root of a school domain', () => {
+      const value = 'https://example.com/apps/classes/assignment_rss.jsp?classREC_ID=67890'
+      const options = { root: 'https://example.com' }
+      const expected = {
+        classId: '67890',
+        root: 'https://example.com',
+      }
+      const feed = edlio.feeds.read(value, options)
+
+      expect(feed?.key).toBe('assignments')
+      expect(feed?.params).toEqual(expected)
+    })
+
+    it('should return undefined for a news category feed on a school domain without a root', () => {
+      const value = 'https://example.com/apps/news/rss?categoryid=12345'
+
+      expect(edlio.feeds.read(value)).toBeUndefined()
     })
   })
 

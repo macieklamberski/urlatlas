@@ -131,7 +131,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
   ['https://archive.org/Details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
   ['https://archive.org/details/@alice', 'account', { user: 'alice' }],
-  ['https://archive.org/details/@alice/uploads', 'account', { user: 'alice', tail: 'uploads' }],
+  ['https://archive.org/details/@alice/uploads', 'account', { user: 'alice' }],
   ['https://archive.org/search?query=apollo', 'search', { query: 'apollo' }],
   ['https://archive.org/Search?query=apollo', 'search', { query: 'apollo' }],
   [

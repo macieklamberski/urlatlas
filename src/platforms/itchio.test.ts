@@ -47,7 +47,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://itch.io/games/tag-horror/tag-pixel-art',
     'listing',
-    { filters: 'tag-horror/tag-pixel-art' },
+    { filters: ['tag-horror', 'tag-pixel-art'] },
   ],
   ['https://itch.io/games/newest/tag-horror', 'tag', { sort: 'newest', tag: 'horror' }],
   [
@@ -68,15 +68,15 @@ const pageCases: Array<PageCase> = [
   ['https://itch.io/games/newest', 'games', { sort: 'newest' }],
   ['https://itch.io/games', 'games', {}],
   ['https://itch.io/devlogs', 'devlogs', {}],
-  ['https://itch.io/blog', 'home', { tail: 'blog' }],
+  ['https://itch.io/blog', 'home', {}],
   ['https://itch.io/tools', 'section', { section: 'tools' }],
   ['https://itch.io/', 'home', {}],
   ['https://itch.io/games/newest/tag-foo.bar', 'tag', { sort: 'newest', tag: 'foo.bar' }],
   ['https://itch.io/games/platform-foo.bar', 'platform', { platform: 'foo.bar' }],
   ['https://itch.io/games/genre-foo.bar', 'genre', { genre: 'foo.bar' }],
   ['https://itch.io/games/made-with-foo.bar', 'madeWith', { engine: 'foo.bar' }],
-  ['https://itch.io/games/newest.html', 'home', { tail: 'games/newest.html' }],
-  ['https://itch.io/tools.html', 'home', { tail: 'tools.html' }],
+  ['https://itch.io/games/newest.html', 'home', {}],
+  ['https://itch.io/tools.html', 'home', {}],
   [
     'https://creator.itch.io/my.game',
     'game',
@@ -98,7 +98,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.itch.io/x-moon/devlog',
     'game',
-    { creator: 'alice', domain: 'itch.io', game: 'x-moon', tail: 'devlog', scheme: 'https' },
+    { creator: 'alice', domain: 'itch.io', game: 'x-moon', scheme: 'https' },
   ],
   [
     'http://alice.itch.io/x-moon',
@@ -117,7 +117,7 @@ const pageCases: Array<PageCase> = [
   ['https://itch.io/Games/made-with-unity', 'madeWith', { engine: 'unity' }],
   ['https://itch.io/games/released', 'games', { sort: 'released' }],
   ['https://itch.io/games/in-development', 'games', { sort: 'in-development' }],
-  ['https://itch.io/Blog', 'home', { tail: 'Blog' }],
+  ['https://itch.io/Blog', 'home', {}],
   ['https://itch.io/Games/newest', 'games', { sort: 'newest' }],
   ['https://itch.io/games/top-rated', 'games', { sort: 'top-rated' }],
   ['https://itch.io/games/Top-Rated', 'games', { sort: 'Top-Rated' }],

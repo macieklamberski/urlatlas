@@ -32,11 +32,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['http://alice.parsiblog.com/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
   ['http://alice.parsiblog.ir/', 'blog', { blog: 'alice', domain: 'parsiblog.ir' }],
-  [
-    'https://Alice.ParsiBlog.com/Posts/12/',
-    'blog',
-    { blog: 'alice', domain: 'parsiblog.com', tail: 'Posts/12' },
-  ],
+  ['https://Alice.ParsiBlog.com/Posts/12/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
   ['http://www.alice.parsiblog.com/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
   ['http://www.alice.parsiblog.ir/', 'blog', { blog: 'alice', domain: 'parsiblog.ir' }],
 ]

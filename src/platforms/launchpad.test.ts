@@ -85,7 +85,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://bugs.launchpad.net/example/+source/package/+bug/123/comments/4',
     'bug',
-    { a: 'example', b: '+source', c: 'package', bugId: '123', tail: 'comments/4' },
+    { a: 'example', b: '+source', c: 'package', bugId: '123' },
   ],
   [
     'https://bugs.launchpad.net/example/+source/package',

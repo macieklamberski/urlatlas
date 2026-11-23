@@ -14,12 +14,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.org/@podcast/episodes/first-episode',
     'podcast',
-    { handle: 'podcast', tail: 'episodes/first-episode', root: 'https://example.org' },
+    { handle: 'podcast', root: 'https://example.org' },
   ],
   [
     'https://example.org/podcasts/@podcast/feed.xml',
     'podcast',
-    { handle: 'podcast', tail: 'feed.xml', root: 'https://example.org/podcasts' },
+    { handle: 'podcast', root: 'https://example.org/podcasts' },
   ],
   ['https://example.org/themes/colors', 'colors', { root: 'https://example.org' }],
   [
