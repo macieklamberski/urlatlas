@@ -108,7 +108,64 @@ const feeds = feedRows([
   { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom', checks: rootChecks },
 ])
 
-const pages = pageRows([])
+// The www host names a journal under `/users/` or `/~` and an asylum under `/asylum/` or
+// `/community/`. The asylums, feeds and users hosts name the asylum, the syndicated feed or the
+// journal by the first segment, and any other subdomain is a journal's own host. A tag page names
+// its tag after the journal.
+const pages = pageRows([
+  {
+    key: 'pathJournal',
+    main: 'https://www.insanejournal.com/users/{journal}/tag/{tag}/{*}',
+    aliases: [
+      'https://www.insanejournal.com/~{journal}/tag/{tag}/{*}',
+      'https://insanejournal.com/users/{journal}/tag/{tag}/{*}',
+      'https://insanejournal.com/~{journal}/tag/{tag}/{*}',
+    ],
+  },
+  {
+    key: 'pathJournal',
+    main: 'https://www.insanejournal.com/users/{journal}/{*}',
+    aliases: [
+      'https://www.insanejournal.com/~{journal}/{*}',
+      'https://insanejournal.com/users/{journal}/{*}',
+      'https://insanejournal.com/~{journal}/{*}',
+    ],
+  },
+  {
+    key: 'asylum',
+    main: 'https://www.insanejournal.com/asylum/{journal}/tag/{tag}/{*}',
+    aliases: [
+      'https://www.insanejournal.com/community/{journal}/tag/{tag}/{*}',
+      'https://insanejournal.com/asylum/{journal}/tag/{tag}/{*}',
+      'https://insanejournal.com/community/{journal}/tag/{tag}/{*}',
+      'https://asylums.insanejournal.com/{journal}/tag/{tag}/{*}',
+    ],
+  },
+  {
+    key: 'asylum',
+    main: 'https://www.insanejournal.com/asylum/{journal}/{*}',
+    aliases: [
+      'https://www.insanejournal.com/community/{journal}/{*}',
+      'https://insanejournal.com/asylum/{journal}/{*}',
+      'https://insanejournal.com/community/{journal}/{*}',
+      'https://asylums.insanejournal.com/{journal}/{*}',
+    ],
+  },
+  { key: 'syndicated', main: 'https://feeds.insanejournal.com/{journal}/tag/{tag}/{*}' },
+  { key: 'syndicated', main: 'https://feeds.insanejournal.com/{journal}/{*}' },
+  { key: 'usersJournal', main: 'https://users.insanejournal.com/{journal}/tag/{tag}/{*}' },
+  { key: 'usersJournal', main: 'https://users.insanejournal.com/{journal}/{*}' },
+  {
+    key: 'journal',
+    main: '{scheme}://{host}/tag/{tag}/{*}',
+    checks: rootChecks,
+  },
+  {
+    key: 'journal',
+    main: '{scheme}://{host}/{*}',
+    checks: rootChecks,
+  },
+])
 
 export const insanejournal = {
   hosts,

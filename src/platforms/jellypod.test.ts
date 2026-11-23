@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { jellypod } from './jellypod.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -9,6 +9,41 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice-podcast.jellypod.com/',
+    'show',
+    { host: 'alice-podcast.jellypod.com', scheme: 'https' },
+  ],
+  [
+    'https://alice-podcast.jellypod.com/episodes/0b6f2c1e-4d3a-4f5b-9c8d-7e6f5a4b3c2d',
+    'show',
+    {
+      host: 'alice-podcast.jellypod.com',
+      tail: 'episodes/0b6f2c1e-4d3a-4f5b-9c8d-7e6f5a4b3c2d',
+      scheme: 'https',
+    },
+  ],
+  [
+    'http://alice-podcast.jellypod.com/',
+    'show',
+    { host: 'alice-podcast.jellypod.com', scheme: 'http' },
+  ],
+  [
+    'https://alice-podcast.jellypod.com/rss',
+    'show',
+    { host: 'alice-podcast.jellypod.com', tail: 'rss', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://jellypod.com/',
+  'https://www.jellypod.com/',
+  'https://www.alice-podcast.jellypod.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('jellypod', () => {
@@ -122,6 +157,19 @@ describe('jellypod', () => {
       const value = 'http://jellypod.com/rss'
 
       expect(getMainFeedUrl(value, [jellypod])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = jellypod.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(jellypod.pages.read(value)).toBeUndefined()
     })
   })
 })

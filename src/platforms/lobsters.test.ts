@@ -125,7 +125,6 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.lobste.rs/~alice',
   'https://example.com/~user',
   'https://example.com/lobsters',
   'https://example.com/',

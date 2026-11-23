@@ -32,43 +32,63 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['http://bob.hautetfort.com/', 'blog', { host: 'bob.hautetfort.com', scheme: 'http' }],
-  ['http://carol.blogspirit.com/', 'blog', { host: 'carol.blogspirit.com', scheme: 'http' }],
+  ['http://bob.hautetfort.com/', 'blog', { blog: 'bob', domain: 'hautetfort.com', scheme: 'http' }],
+  [
+    'http://carol.blogspirit.com/',
+    'blog',
+    { blog: 'carol', domain: 'blogspirit.com', scheme: 'http' },
+  ],
   [
     'http://dave.blog.blogspirit-business.com/',
     'blog',
-    { host: 'dave.blog.blogspirit-business.com', scheme: 'http' },
+    { blog: 'dave', domain: 'blog.blogspirit-business.com', scheme: 'http' },
   ],
   [
     'http://alice.hautetfort.com/archive/2016/06/15/erin-smith-5815631.html',
     'blog',
     {
-      host: 'alice.hautetfort.com',
-      tail: ['archive', '2016', '06', '15', 'erin-smith-5815631.html'],
+      blog: 'alice',
+      domain: 'hautetfort.com',
+      tail: 'archive/2016/06/15/erin-smith-5815631.html',
       scheme: 'http',
     },
   ],
   [
     'http://alice.hautetfort.com/about.html',
     'blog',
-    { host: 'alice.hautetfort.com', tail: ['about.html'], scheme: 'http' },
+    { blog: 'alice', domain: 'hautetfort.com', tail: 'about.html', scheme: 'http' },
   ],
   [
     'http://alice.hautetfort.com/histoire/',
     'category',
-    { host: 'alice.hautetfort.com', category: 'histoire', scheme: 'http' },
+    { blog: 'alice', domain: 'hautetfort.com', category: 'histoire', scheme: 'http' },
   ],
   [
     'http://alice.hautetfort.com/a_contre-temps',
     'category',
-    { host: 'alice.hautetfort.com', category: 'a_contre-temps', scheme: 'http' },
+    { blog: 'alice', domain: 'hautetfort.com', category: 'a_contre-temps', scheme: 'http' },
   ],
   [
     'http://alice.hautetfort.com/archives/category/histoire/index-2.html',
     'category',
-    { host: 'alice.hautetfort.com', category: 'histoire', tail: ['index-2.html'], scheme: 'http' },
+    {
+      blog: 'alice',
+      domain: 'hautetfort.com',
+      category: 'histoire',
+      tail: 'index-2.html',
+      scheme: 'http',
+    },
   ],
-  ['https://carol.blogspirit.com/', 'blog', { host: 'carol.blogspirit.com', scheme: 'https' }],
+  [
+    'https://carol.blogspirit.com/',
+    'blog',
+    { blog: 'carol', domain: 'blogspirit.com', scheme: 'https' },
+  ],
+  [
+    'http://carol.blogspirit.com/atom.xml',
+    'blog',
+    { blog: 'carol', domain: 'blogspirit.com', tail: 'atom.xml', scheme: 'http' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

@@ -21,7 +21,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}/{*}' }])
 
 export const castos = {
   hosts,

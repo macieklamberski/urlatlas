@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { castos } from './castos.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,6 +17,33 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12?uuid=12345', 'https://feeds.castos.com/abc12?uuid=12345'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://myshow.castos.com/', 'show', { slug: 'myshow', domain: 'castos.com', scheme: 'https' }],
+  [
+    'https://alice-podcast.castos.com/episodes/first-episode',
+    'show',
+    {
+      slug: 'alice-podcast',
+      domain: 'castos.com',
+      tail: 'episodes/first-episode',
+      scheme: 'https',
+    },
+  ],
+  [
+    'http://alice-podcast.castos.com/',
+    'show',
+    { slug: 'alice-podcast', domain: 'castos.com', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://castos.com/',
+  'https://www.castos.com',
+  'https://blog.example.castos.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('castos', () => {
@@ -186,6 +213,19 @@ describe('castos', () => {
       const value = 'http://feeds.castos.com/abc-12'
 
       expect(getMainFeedUrl(value, [castos])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = castos.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(castos.pages.read(value)).toBeUndefined()
     })
   })
 })

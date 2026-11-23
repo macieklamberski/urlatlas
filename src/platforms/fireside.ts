@@ -22,8 +22,8 @@ const feeds = feedRows([
 
 // A tag page has a feed of the episodes with that tag.
 const pages = pageRows([
-  { key: 'podcast', main: '{scheme}://{host}/tags/{tag}' },
-  { key: 'podcast', main: '{scheme}://{host}/{*}' },
+  { key: 'podcast', main: '{scheme}://{slug}.{domain}/tags/{tag}' },
+  { key: 'podcast', main: '{scheme}://{slug}.{domain}/{*}' },
 ])
 
 export const fireside = {

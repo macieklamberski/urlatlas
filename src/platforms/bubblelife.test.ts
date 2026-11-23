@@ -22,7 +22,7 @@ const pageCases: Array<PageCase> = [
     {
       host: 'sandysprings.bubblelife.com',
       community: 'superplotter',
-      tail: ['type', 'rssinfo'],
+      tail: 'type/rssinfo',
       scheme: 'https',
     },
   ],
@@ -48,11 +48,7 @@ const pageCases: Array<PageCase> = [
       host: 'denver.bubblelife.com',
       community: 'denver_ireporter',
       id: '35828711',
-      tail: [
-        'key',
-        '350370744',
-        'Colorados_Small_Business_Boom_Trends_and_Talent_Strategies_for_the_Future',
-      ],
+      tail: 'key/350370744/Colorados_Small_Business_Boom_Trends_and_Talent_Strategies_for_the_Future',
       scheme: 'https',
     },
   ],
@@ -62,7 +58,7 @@ const pageCases: Array<PageCase> = [
     {
       host: 'plano.bubblelife.com',
       community: 'plano_news',
-      tail: ['type', 'rssinfo'],
+      tail: 'type/rssinfo',
       scheme: 'https',
     },
   ],
@@ -72,7 +68,7 @@ const pageCases: Array<PageCase> = [
     {
       host: 'maplegrove.bubblelife.com',
       community: 'maplegrove_news',
-      tail: ['type', 'rssinfo'],
+      tail: 'type/rssinfo',
       scheme: 'https',
     },
   ],
@@ -118,23 +114,21 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://denver.bubblelife.com/community/denver_ireporter/library/35828711/type/rssinfo',
-    'library',
+    'library-rssinfo',
     {
       host: 'denver.bubblelife.com',
       community: 'denver_ireporter',
       id: '35828711',
-      tail: ['type', 'rssinfo'],
       scheme: 'https',
     },
   ],
   [
     'https://maplegrove.bubblelife.com/community/maplegrove_news/library/35660940/type/rssinfo',
-    'library',
+    'library-rssinfo',
     {
       host: 'maplegrove.bubblelife.com',
       community: 'maplegrove_news',
       id: '35660940',
-      tail: ['type', 'rssinfo'],
       scheme: 'https',
     },
   ],

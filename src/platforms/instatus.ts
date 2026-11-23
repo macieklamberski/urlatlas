@@ -25,7 +25,11 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// The apex and `www` are Instatus's own site.
+const pages = pageRows([
+  { key: 'status', main: '{scheme}://{host}/{*}' },
+  { key: 'platform', main: '{scheme}://instatus.com/{*}' },
+])
 
 export const instatus = {
   hosts,

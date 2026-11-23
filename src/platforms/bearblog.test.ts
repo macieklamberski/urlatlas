@@ -82,25 +82,29 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://bearblog.dev/', 'discover', {}],
-  ['https://bob.bearblog.dev/', 'blog', { host: 'bob.bearblog.dev', scheme: 'https' }],
+  ['https://bob.bearblog.dev/', 'blog', { blog: 'bob', domain: 'bearblog.dev', scheme: 'https' }],
   [
     'https://bob.bearblog.dev/blog/?q=python',
     'blog',
-    { host: 'bob.bearblog.dev', tail: ['blog'], tag: 'python', scheme: 'https' },
+    { blog: 'bob', domain: 'bearblog.dev', tail: 'blog', tag: 'python', scheme: 'https' },
   ],
-  ['https://alice.bearblog.dev', 'blog', { host: 'alice.bearblog.dev', scheme: 'https' }],
+  [
+    'https://alice.bearblog.dev',
+    'blog',
+    { blog: 'alice', domain: 'bearblog.dev', scheme: 'https' },
+  ],
   ['https://bearblog.dev', 'discover', {}],
   ['https://www.bearblog.dev', 'discover', {}],
-  ['http://alice.bearblog.dev/', 'blog', { host: 'alice.bearblog.dev', scheme: 'http' }],
+  ['http://alice.bearblog.dev/', 'blog', { blog: 'alice', domain: 'bearblog.dev', scheme: 'http' }],
   [
     'https://alice.bearblog.dev/some-article-slug',
     'blog',
-    { host: 'alice.bearblog.dev', tail: ['some-article-slug'], scheme: 'https' },
+    { blog: 'alice', domain: 'bearblog.dev', tail: 'some-article-slug', scheme: 'https' },
   ],
   [
     'https://alice.bearblog.dev/blog/?q=tips',
     'blog',
-    { host: 'alice.bearblog.dev', tail: ['blog'], tag: 'tips', scheme: 'https' },
+    { blog: 'alice', domain: 'bearblog.dev', tail: 'blog', tag: 'tips', scheme: 'https' },
   ],
 ]
 

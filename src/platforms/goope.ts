@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['r.goope.jp'] }
+const hosts = { exact: ['r.goope.jp'], tenants: ['goope.jp'] }
 
 // A template id is digits.
 const checks = { templateId: digitsRegex }
@@ -56,10 +56,38 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A free site sits under its name on r.goope.jp, and any other goope.jp host is the platform's
+// own. A site on its own domain is read under its origin. A `t_{id}` segment serves the site in
+// another template, and a chamber of commerce site keeps its pages under /shokokai.
+const pages = pageRows([
+  {
+    key: 'members',
+    main: 'https://r.goope.jp/{site}/shokokai/member/{*}',
+    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/member/{*}'],
+  },
+  {
+    key: 'association',
+    main: 'https://r.goope.jp/{site}/shokokai/{*}',
+    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/{*}'],
+  },
+  { key: 'site', main: 'https://r.goope.jp/{site}/{*}' },
+  { key: 'platform', main: '{scheme}://goope.jp/{*}' },
+  { key: 'platform', main: '{scheme}://{label}.{domain}/{*}' },
+  {
+    key: 'members',
+    main: '{root}/shokokai/member/{*}',
+    aliases: ['{root}/t_{templateId}/shokokai/member/{*}'],
+  },
+  {
+    key: 'association',
+    main: '{root}/shokokai/{*}',
+    aliases: ['{root}/t_{templateId}/shokokai/{*}'],
+  },
+  { key: 'site', main: '{root}/{*}' },
+])
 
 export const goope = {
   hosts,
-  feeds: defineFeedUrls('goope', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('goope', feeds, { hosts: { exact: hosts.exact }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
 } satisfies Platform

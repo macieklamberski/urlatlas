@@ -20,49 +20,45 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://www.laget.se/ExempelIF',
-    'team',
-    { host: 'www.laget.se', team: 'ExempelIF', scheme: 'https' },
-  ],
+  ['https://www.laget.se/ExempelIF', 'team', { team: 'ExempelIF', scheme: 'https' }],
   [
     'https://www.laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
     'team',
-    {
-      host: 'www.laget.se',
-      team: 'ExempelIF-P14',
-      tail: ['News', '1234567', 'Valkomna-till-traningen'],
-      scheme: 'https',
-    },
+    { team: 'ExempelIF-P14', tail: 'News/1234567/Valkomna-till-traningen', scheme: 'https' },
   ],
-  ['https://laget.se/exempelif', 'team', { host: 'laget.se', team: 'exempelif', scheme: 'https' }],
-  [
-    'https://www.laget.se/EXEMPELIF_F12/',
-    'team',
-    { host: 'www.laget.se', team: 'EXEMPELIF_F12', scheme: 'https' },
-  ],
+  ['https://laget.se/exempelif', 'team', { team: 'exempelif', scheme: 'https' }],
+  ['https://www.laget.se/EXEMPELIF_F12/', 'team', { team: 'EXEMPELIF_F12', scheme: 'https' }],
   [
     'https://laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
     'team',
-    {
-      host: 'laget.se',
-      team: 'ExempelIF-P14',
-      tail: ['News', '1234567', 'Valkomna-till-traningen'],
-      scheme: 'https',
-    },
+    { team: 'ExempelIF-P14', tail: 'News/1234567/Valkomna-till-traningen', scheme: 'https' },
+  ],
+  ['https://www.laget.se/Price.html', 'platform', { tail: 'Price.html', scheme: 'https' }],
+  ['https://www.laget.se/Search.html', 'platform', { tail: 'Search.html', scheme: 'https' }],
+  ['https://www.laget.se/', 'platform', { scheme: 'https' }],
+  [
+    'https://bloggen.laget.se/exempelif',
+    'platform',
+    { label: 'bloggen', domain: 'laget.se', tail: 'exempelif', scheme: 'https' },
+  ],
+  ['https://api.laget.se/', 'platform', { label: 'api', domain: 'laget.se', scheme: 'https' }],
+  [
+    'http://laget.se/ExempelIF-P14/Home/NewsRss',
+    'team',
+    { team: 'ExempelIF-P14', tail: 'Home/NewsRss', scheme: 'http' },
+  ],
+  [
+    'http://laget.se/ExempelIF/Home/NewsRss',
+    'team',
+    { team: 'ExempelIF', tail: 'Home/NewsRss', scheme: 'http' },
   ],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.laget.se/Price.html',
-  'https://www.laget.se/Search.html',
-  'https://www.laget.se/',
-  'https://bloggen.laget.se/exempelif',
   'https://www.exempelif.laget.se/exempelif',
   'https://example.com/exempelif',
   'https://example.com/ExempelIF',
   'https://example.com/',
-  'https://api.laget.se/',
   'https://www.example.com/News/1234567/Valkomna-till-traningen',
   'http://example.com/News/1234567/Valkomna-till-traningen',
   'not-a-url',

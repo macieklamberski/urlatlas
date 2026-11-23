@@ -17,10 +17,11 @@ const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/blog-feed.xml', isBuildOnly: true },
 ])
 
-const pages = pageRows([])
+// A free site lives under a path on its account host, whose root answers 404.
+const pages = pageRows([{ key: 'freeSite', main: '{scheme}://{host}/{site}/{*}' }])
 
 export const wix = {
   hosts,
   feeds: defineFeedUrls('wix', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform

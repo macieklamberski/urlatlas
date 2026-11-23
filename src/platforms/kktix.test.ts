@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedMainUrlCase } from './cases.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { kktix } from './kktix.js'
 
 const feedClaimValues: Array<string> = [
@@ -19,6 +19,47 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.kktix.cc/events.atom?locale=zh-TW',
   ],
   ['http://example.kktix.cc/events.atom', 'http://example.kktix.cc/events.atom?locale=zh-TW'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.kktix.cc/',
+    'organizer',
+    { organizer: 'example', domain: 'kktix.cc', scheme: 'https' },
+  ],
+  [
+    'https://example.kktix.cc/events/a1b2c3d4',
+    'organizer',
+    { organizer: 'example', domain: 'kktix.cc', tail: 'events/a1b2c3d4', scheme: 'https' },
+  ],
+  [
+    'https://EXAMPLE.kktix.cc/',
+    'organizer',
+    { organizer: 'example', domain: 'kktix.cc', scheme: 'https' },
+  ],
+  [
+    'http://example.kktix.cc/',
+    'organizer',
+    { organizer: 'example', domain: 'kktix.cc', scheme: 'http' },
+  ],
+  [
+    'https://example.kktix.cc/events.atom?locale=ja',
+    'organizer',
+    { organizer: 'example', domain: 'kktix.cc', tail: 'events.atom', scheme: 'https' },
+  ],
+  [
+    'https://example.kktix.cc/events.atom',
+    'organizer',
+    { organizer: 'example', domain: 'kktix.cc', tail: 'events.atom', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.kktix.cc/',
+  'https://kktix.cc/',
+  'https://a.example.kktix.cc/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('kktix', () => {
@@ -178,6 +219,19 @@ describe('kktix', () => {
       const value = 'https://example.kktix.cc/events.atom?locale=1'
 
       expect(getMainFeedUrl(value, [kktix])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = kktix.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(kktix.pages.read(value)).toBeUndefined()
     })
   })
 })

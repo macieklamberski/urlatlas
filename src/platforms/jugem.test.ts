@@ -33,24 +33,33 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://myblog.jugem.jp/', 'blog', { host: 'myblog.jugem.jp', scheme: 'https' }],
-  ['https://myblog.jugem.cc/', 'blog', { host: 'myblog.jugem.cc', scheme: 'https' }],
+  ['https://myblog.jugem.jp/', 'blog', { blog: 'myblog', domain: 'jugem.jp', scheme: 'https' }],
+  ['https://myblog.jugem.cc/', 'blog', { blog: 'myblog', domain: 'jugem.cc', scheme: 'https' }],
   ['http://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
-  ['https://alice.jugem.jp', 'blog', { host: 'alice.jugem.jp', scheme: 'https' }],
-  ['https://alice.jugem.jp/?eid=123', 'blog', { host: 'alice.jugem.jp', scheme: 'https' }],
-  ['https://alice.jugem.cc', 'blog', { host: 'alice.jugem.cc', scheme: 'https' }],
-  ['https://alice.jugem.jp/?cid=3', 'blog', { host: 'alice.jugem.jp', scheme: 'https' }],
+  ['https://alice.jugem.jp', 'blog', { blog: 'alice', domain: 'jugem.jp', scheme: 'https' }],
+  [
+    'https://alice.jugem.jp/?eid=123',
+    'blog',
+    { blog: 'alice', domain: 'jugem.jp', scheme: 'https' },
+  ],
+  ['https://alice.jugem.cc', 'blog', { blog: 'alice', domain: 'jugem.cc', scheme: 'https' }],
+  ['https://alice.jugem.jp/?cid=3', 'blog', { blog: 'alice', domain: 'jugem.jp', scheme: 'https' }],
   ['https://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
+  ['https://www.jugem.jp/', 'portal', { scheme: 'https' }],
+  ['https://jugem.jp/', 'portal', { scheme: 'https' }],
+  ['http://jugem.jp/theme/12/3456/', 'portal', { tail: 'theme/12/3456', scheme: 'http' }],
+  ['https://www.jugem.jp', 'portal', { scheme: 'https' }],
+  ['https://jugem.jp', 'portal', { scheme: 'https' }],
+  [
+    'https://alice.jugem.jp/index.rdf',
+    'blog',
+    { blog: 'alice', domain: 'jugem.jp', tail: 'index.rdf', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'http://blog.example.com/',
-  'https://www.jugem.jp/',
-  'https://jugem.jp/',
-  'http://jugem.jp/theme/12/3456/',
-  'https://www.jugem.jp',
   'https://blog.alice.jugem.jp',
-  'https://jugem.jp',
   'https://example.com',
   'http://blog.example.com/?eid=1029',
   'not-a-url',

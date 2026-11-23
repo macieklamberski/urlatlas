@@ -6,6 +6,12 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['estranky.cz', 'estranky.sk'] }
 
+// The apex and `www` run Estranky itself.
+const pageHosts = {
+  exact: ['estranky.cz', 'estranky.sk', 'www.estranky.cz', 'www.estranky.sk'],
+  tenants: hosts.tenants,
+}
+
 const checks = { language: isLocale }
 
 // A site keeps the scheme it picked. A site in another language serves its feeds under the language
@@ -61,10 +67,17 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([
+  { key: 'site', main: '{scheme}://{site}.{domain}/{*}' },
+  { key: 'platform', main: '{scheme}://{host}/{*}' },
+])
 
 export const estranky = {
   hosts,
   feeds: defineFeedUrls('estranky', feeds, { hosts, isWwwTenantPrefix: true, checks }),
-  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
+  pages: definePageUrls(pages, {
+    hosts: pageHosts,
+    isWwwTenantPrefix: true,
+    checks,
+  }),
 } satisfies Platform

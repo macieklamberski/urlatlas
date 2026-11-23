@@ -1,12 +1,21 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { drupal } from './drupal.js'
 
 const feedValues: Array<string> = [
   'https://example.com/rss.xml',
   'https://example.com/site/rss.xml',
 ]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.com/', 'site', { root: 'https://example.com' }],
+  ['https://example.com/site/node/1', 'site', { tail: 'site/node/1', root: 'https://example.com' }],
+  ['http://example.com:8080/node/1', 'site', { tail: 'node/1', root: 'http://example.com:8080' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('drupal', () => {
   describe('getFeedHint', () => {
@@ -95,6 +104,22 @@ describe('drupal', () => {
       const value = 'http://example.com/rss.xml'
 
       expect(getMainFeedUrl(value, [drupal])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = drupal.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(drupal.pages.read(value, options)).toBeUndefined()
     })
   })
 })

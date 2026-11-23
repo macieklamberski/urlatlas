@@ -1,6 +1,24 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { homeland } from './homeland.js'
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.com/topics/node12', 'node', { node: '12', root: 'https://example.com' }],
+  ['https://example.com/topics', 'topics', { tail: 'topics', root: 'https://example.com' }],
+  ['https://example.org/topics', 'topics', { tail: 'topics', root: 'https://example.org' }],
+  ['https://example.org/topics/node41', 'node', { node: '41', root: 'https://example.org' }],
+  ['https://example.org/topics/Node41', 'node', { node: '41', root: 'https://example.org' }],
+  ['https://example.org/Topics/node41', 'node', { node: '41', root: 'https://example.org' }],
+  [
+    'https://example.org/topics/node41x',
+    'topics',
+    { tail: 'topics/node41x', root: 'https://example.org' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('homeland', () => {
   describe('getFeedHint', () => {
@@ -75,6 +93,22 @@ describe('homeland', () => {
       const value = 'http://example.org/topics/feed'
 
       expect(getMainFeedUrl(value, [homeland])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = homeland.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(homeland.pages.read(value, options)).toBeUndefined()
     })
   })
 })

@@ -2,7 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { getBrandDomainRegex } from '../utils/urls.js'
+import { digitsRegex, getBrandDomainRegex } from '../utils/urls.js'
 
 // The brands Forumotion lists on forumotion.com/languages, each under any of its domains. Other
 // domains Forumotion serves forums on, such as 1fr1.net or forumpro.fr, are left to the marker.
@@ -92,7 +92,25 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A forum page is `/f{id}-{slug}` and a topic page `/t{id}-{slug}`, either with a `p{n}` page
+// number before the slug. A breadcrumb names them under the site's root. Any other page of a tenant
+// is the board's, and the apex and `www` are Forumotion's own site.
+const pages = pageRows([
+  {
+    key: 'forum',
+    main: '{root}/f{forumId}p{page}-{slug}/{*}',
+    checks: { forumId: digitsRegex, page: digitsRegex },
+  },
+  { key: 'forum', main: '{root}/f{forumId}-{slug}/{*}', checks: { forumId: digitsRegex } },
+  {
+    key: 'topic',
+    main: '{root}/t{topicId}p{page}-{slug}/{*}',
+    checks: { topicId: digitsRegex, page: digitsRegex },
+  },
+  { key: 'topic', main: '{root}/t{topicId}-{slug}/{*}', checks: { topicId: digitsRegex } },
+  { key: 'board', main: '{scheme}://{host}/{*}' },
+  { key: 'platform', main: '{scheme}://{domain}/{*}' },
+])
 
 export const forumotion = {
   hosts,

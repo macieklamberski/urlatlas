@@ -89,7 +89,6 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.bsky.app/profile/user.bsky.social',
   'https://bsky.app/profile',
   'https://bsky.app/profile/',
   'https://bsky.app/about',

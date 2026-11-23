@@ -27,33 +27,33 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.exblog.jp', 'blog', { host: 'example.exblog.jp', scheme: 'https' }],
+  ['https://example.exblog.jp', 'blog', { blog: 'example', domain: 'exblog.jp', scheme: 'https' }],
   [
     'https://example.exblog.jp/30123456/',
     'blog',
-    { host: 'example.exblog.jp', tail: ['30123456'], scheme: 'https' },
+    { blog: 'example', domain: 'exblog.jp', tail: '30123456', scheme: 'https' },
   ],
   [
     'https://example.exblog.jp/i2',
     'category',
-    { host: 'example.exblog.jp', category: '2', scheme: 'https' },
+    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
   ],
   [
     'https://example.exblog.jp/I2',
     'category',
-    { host: 'example.exblog.jp', category: '2', scheme: 'https' },
+    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
   ],
   [
     'https://example.exblog.jp/i2/',
     'category',
-    { host: 'example.exblog.jp', category: '2', scheme: 'https' },
+    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
   ],
   [
     'https://example.exblog.jp/i2x/',
     'blog',
-    { host: 'example.exblog.jp', tail: ['i2x'], scheme: 'https' },
+    { blog: 'example', domain: 'exblog.jp', tail: 'i2x', scheme: 'https' },
   ],
-  ['http://example.exblog.jp/', 'blog', { host: 'example.exblog.jp', scheme: 'http' }],
+  ['http://example.exblog.jp/', 'blog', { blog: 'example', domain: 'exblog.jp', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [

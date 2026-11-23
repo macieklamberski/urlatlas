@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { parsiblog } from './parsiblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,6 +27,29 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.parsiblog.com/Mag/RSS.aspx', 'http://alice.parsiblog.com/rss/'],
   ['http://alice.parsiblog.com/ATOM.aspx', 'http://alice.parsiblog.com/atom/'],
   ['http://alice.parsiblog.ir/ATOM.aspx', 'http://alice.parsiblog.ir/atom/'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['http://alice.parsiblog.com/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
+  ['http://alice.parsiblog.ir/', 'blog', { blog: 'alice', domain: 'parsiblog.ir' }],
+  [
+    'https://Alice.ParsiBlog.com/Posts/12/',
+    'blog',
+    { blog: 'alice', domain: 'parsiblog.com', tail: 'Posts/12' },
+  ],
+  ['http://www.alice.parsiblog.com/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
+  ['http://www.alice.parsiblog.ir/', 'blog', { blog: 'alice', domain: 'parsiblog.ir' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://parsiblog.com/',
+  'http://www.ParsiBlog.com/',
+  'http://www.parsiblog.ir/',
+  'http://x.alice.parsiblog.com/',
+  'http://x.alice.parsiblog.ir/',
+  'http://www.x.alice.parsiblog.com/',
+  'http://example.com/',
+  'not-a-url',
 ]
 
 describe('parsiblog', () => {
@@ -200,6 +223,19 @@ describe('parsiblog', () => {
       const value = 'http://www.parsiblog.com/RSS.aspx'
 
       expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = parsiblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(parsiblog.pages.read(value)).toBeUndefined()
     })
   })
 })

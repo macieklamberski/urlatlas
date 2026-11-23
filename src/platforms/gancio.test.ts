@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { gancio } from './gancio.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,33 @@ const feedValues: Array<string> = [
   'https://example.com/events/feed/rss/place/12',
   'https://example.com/feed/rss/collection/Concerts',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.org/', 'site', { root: 'https://example.org' }],
+  [
+    'https://example.org/event/book-fair',
+    'site',
+    { tail: 'event/book-fair', root: 'https://example.org' },
+  ],
+  ['https://example.org/tag/book%20fair', 'tag', { tag: 'book fair', root: 'https://example.org' }],
+  [
+    'https://example.org/place/27/Town%20Hall',
+    'place',
+    { place: '27', tail: 'Town Hall', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/collection/Music',
+    'collection',
+    { collection: 'Music', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/events/tag/music',
+    'tag',
+    { tag: 'music', root: 'https://example.org/events' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('gancio', () => {
   describe('getFeedHint', () => {
@@ -157,6 +185,53 @@ describe('gancio', () => {
       const value = 'http://example.com/feed/rss'
 
       expect(getMainFeedUrl(value, [gancio])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = gancio.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it('should read the custom stylesheet as the root of its install', () => {
+      const value = 'https://example.com/events/custom_css'
+      const options = { isAnyHost: true }
+      const expected: Record<string, string> = { root: 'https://example.com/events' }
+      const page = gancio.pages.read(value, options)
+
+      expect(page?.key).toBe('stylesheet')
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should read a place page under the root given', () => {
+      const value = 'https://example.com/events/place/12/town-hall'
+      const options = { root: 'https://example.com/events' }
+      const expected: Record<string, string> = {
+        place: '12',
+        tail: 'town-hall',
+        root: 'https://example.com/events',
+      }
+
+      const page = gancio.pages.read(value, options)
+
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should return undefined for a page outside the root given', () => {
+      const value = 'https://example.com/other'
+      const options = { root: 'https://example.com/events' }
+
+      expect(gancio.pages.read(value, options)).toBeUndefined()
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(gancio.pages.read(value, options)).toBeUndefined()
     })
   })
 })

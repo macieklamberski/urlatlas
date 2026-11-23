@@ -5,16 +5,22 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['eklablog.com'] }
 
+// The apex, `www` and a nested host such as connect.eklablog.com run Eklablog itself.
+const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*eklablog\.com$/], tenants: hosts.tenants }
+
 // A blog off the domains is known only by its marker, so its feeds are built here but not claimed.
 const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/rss' },
   { key: 'comments', main: '{scheme}://{host}/rss/comments' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'platform', main: '{scheme}://{host}/{*}' },
+])
 
 export const eklablog = {
   hosts,
   feeds: defineFeedUrls('eklablog', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts: pageHosts }),
 } satisfies Platform
