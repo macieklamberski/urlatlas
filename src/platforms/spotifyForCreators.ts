@@ -11,10 +11,17 @@ const checks = { stationId: stationIdRegex }
 
 const feeds = [{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }] as const
 
-const pages = [] as const
+// A show's page and its episodes sit under the show's slug, on either path.
+const pages = [
+  {
+    key: 'show',
+    main: 'https://creators.spotify.com/pod/show/{show}/{*}',
+    aliases: ['https://creators.spotify.com/pod/profile/{show}/{*}'],
+  },
+] as const
 
 export const spotifyForCreators = {
   hosts,
   feeds: defineFeedUrls('spotify-for-creators', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

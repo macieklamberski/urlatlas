@@ -14,10 +14,15 @@ const feeds = [
   { key: 'news', main: '{scheme}://{host}/Home/NewsRss', isBuildOnly: true },
 ] as const
 
-const pages = [] as const
+// A team's pages sit under its name on the main host.
+const pages = [{ key: 'team', main: '{scheme}://{host}/{team}/{*}' }] as const
 
 export const laget = {
   hosts,
   feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
-  pages: defineUrls(pages, { hosts: { exact: hosts.exact }, checks }),
+  pages: defineUrls(pages, {
+    hosts: { exact: hosts.exact },
+    checks,
+    isFallThrough: true,
+  }),
 } satisfies Platform
