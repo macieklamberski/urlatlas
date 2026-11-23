@@ -1,4 +1,3 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
@@ -7,12 +6,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['gist.github.com'] }
 
 // A GitHub name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-// /discover is the site's page, so /discover/starred.atom names no user.
-const isUsername = (value: string): boolean => {
-  return dotlessRegex.test(value) && !isAnyOf(value, 'discover')
-}
-
-const checks = { username: isUsername }
+const checks = { username: dotlessRegex }
 
 // GitHub serves `/{username}/forks.atom` as the user's own gists, and the forked gists only at
 // `/{username}/forked.atom`.

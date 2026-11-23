@@ -6,11 +6,6 @@ import { defineUrls } from '../utils/tables.js'
 // from curl with 403, while its feeds still answer.
 const hosts = { exact: ['lore.kernel.org'] }
 
-// A file at the root, such as the list of inboxes, is no inbox.
-const fileRegex = /\.(?:html?|txt|json|xml|ico)$/i
-
-const checks = { inbox: (value: string) => !fileRegex.test(value) }
-
 const feeds = [
   { key: 'messages', main: 'https://lore.kernel.org/{inbox}/new.atom' },
   { key: 'thread', main: 'https://lore.kernel.org/{inbox}/{messageId}/t.atom' },
@@ -25,6 +20,6 @@ const pages = [] as const
 
 export const publicInbox = {
   hosts,
-  feeds: defineFeedUrls('public-inbox', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  feeds: defineFeedUrls('public-inbox', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

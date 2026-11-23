@@ -1,18 +1,8 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['nebula.tv', 'www.nebula.tv'] }
-
-// The landing pages of the site, which name no channel.
-const globalPaths = ['videos', 'explore']
-
-const isChannelSlug = (value: string): boolean => {
-  return !isAnyOf(value, globalPaths)
-}
-
-const checks = { slug: isChannelSlug }
 
 // Originals is also a category, so its row comes before the category row that would read it.
 const feeds = [
@@ -33,6 +23,6 @@ const pages = [] as const
 
 export const nebula = {
   hosts,
-  feeds: defineFeedUrls('nebula', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  feeds: defineFeedUrls('nebula', feeds),
+  pages: defineUrls(pages),
 } satisfies Platform

@@ -6,11 +6,9 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['huffduffer.com', 'www.huffduffer.com'] }
 
-// The first path segments that are pages of the site, so `/search/rss` is no user's feed.
-const reservedUsernames = ['popular', 'search']
-
+// `/search/rss` answers the search feed with no query, so it is no user's feed.
 const isUsername = (value: string): boolean => {
-  return !isAnyOf(value, reservedUsernames)
+  return !isAnyOf(value, 'search')
 }
 
 const checks = { username: isUsername, id: digitsRegex }
