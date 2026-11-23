@@ -14,8 +14,8 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://{host}/rss/comments' },
 ])
 
-// Every blog page loads its login ping script from connect.eklablog.com, on a custom domain too.
 const pages = pageRows([
+  // Every blog page loads its login ping script from connect.eklablog.com, on a custom domain too.
   { key: 'connect', main: '{scheme}://connect.eklablog.com/{*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
   { key: 'platform', main: '{scheme}://{host}/{*}' },
