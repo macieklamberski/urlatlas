@@ -4,9 +4,8 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
-// A repository runs on its own domain and is known only by its marker, so its search feeds are
-// built here, under the REST API root, but not claimed. DSpace 6 and older feeds are the links the
-// page prints.
+// A repository runs on its own domain and is known only by its marker, so its feeds are built
+// here but not claimed.
 const feeds = feedRows([
   {
     key: 'collection',
@@ -30,6 +29,91 @@ const feeds = feedRows([
   },
   { key: 'site', main: '{root}/opensearch/search?format=atom&query=*', format: 'atom' },
   { key: 'site', main: '{root}/opensearch/search?format=rss&query=*', format: 'rss' },
+  // A page that names no REST API root has it at the default `/server` under the site root. The
+  // rows above read these URLs, under the REST API root.
+  {
+    key: 'collection',
+    main: '{root}/server/opensearch/search?format=atom&scope={uuid}&query=*',
+    format: 'atom',
+    variant: 'server',
+    isBuildOnly: true,
+  },
+  {
+    key: 'collection',
+    main: '{root}/server/opensearch/search?format=rss&scope={uuid}&query=*',
+    format: 'rss',
+    variant: 'server',
+    isBuildOnly: true,
+  },
+  {
+    key: 'community',
+    main: '{root}/server/opensearch/search?format=atom&scope={uuid}&query=*',
+    format: 'atom',
+    variant: 'server',
+    isBuildOnly: true,
+  },
+  {
+    key: 'community',
+    main: '{root}/server/opensearch/search?format=rss&scope={uuid}&query=*',
+    format: 'rss',
+    variant: 'server',
+    isBuildOnly: true,
+  },
+  {
+    key: 'site',
+    main: '{root}/server/opensearch/search?format=atom&query=*',
+    format: 'atom',
+    variant: 'server',
+    isBuildOnly: true,
+  },
+  {
+    key: 'site',
+    main: '{root}/server/opensearch/search?format=rss&query=*',
+    format: 'rss',
+    variant: 'server',
+    isBuildOnly: true,
+  },
+  // DSpace 6 and older names a collection or community by the prefix and suffix of its handle,
+  // and the URL does not tell the two apart.
+  {
+    key: 'collection',
+    main: '{root}/feed/atom_1.0/{prefix}/{suffix}',
+    format: 'atom',
+    variant: 'legacy',
+  },
+  {
+    key: 'collection',
+    main: '{root}/feed/rss_2.0/{prefix}/{suffix}',
+    format: 'rss',
+    variant: 'legacy',
+  },
+  {
+    key: 'collection',
+    main: '{root}/feed/rss_1.0/{prefix}/{suffix}',
+    format: 'rdf',
+    variant: 'legacy',
+  },
+  {
+    key: 'community',
+    main: '{root}/feed/atom_1.0/{prefix}/{suffix}',
+    format: 'atom',
+    variant: 'legacy',
+  },
+  {
+    key: 'community',
+    main: '{root}/feed/rss_2.0/{prefix}/{suffix}',
+    format: 'rss',
+    variant: 'legacy',
+  },
+  {
+    key: 'community',
+    main: '{root}/feed/rss_1.0/{prefix}/{suffix}',
+    format: 'rdf',
+    variant: 'legacy',
+  },
+  { key: 'site', main: '{root}/feed/atom_1.0/site', format: 'atom', variant: 'legacy' },
+  { key: 'site', main: '{root}/feed/rss_2.0/site', format: 'rss', variant: 'legacy' },
+  { key: 'site', main: '{root}/feed/rss_1.0/site', format: 'rdf', variant: 'legacy' },
 ])
 
 // The Angular UI names a collection or community by its id, which is hex digits and hyphens.
