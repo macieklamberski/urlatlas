@@ -13,10 +13,10 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'blog', main: 'https://listed.to/@{username}/{*}' }] as const
 
 export const listed = {
   hosts,
   feeds: defineFeedUrls('listed', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

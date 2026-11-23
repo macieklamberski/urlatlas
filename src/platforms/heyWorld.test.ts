@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { heyWorld } from './heyWorld.js'
 
@@ -7,6 +7,25 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
   ['http://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
   ['https://world.hey.com/alice/feed.atom/', { key: 'hey-world:blog' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://world.hey.com/bob', 'blog', { username: 'bob' }],
+  ['https://world.hey.com/alice', 'blog', { username: 'alice' }],
+  [
+    'https://world.hey.com/alice/some-post-title',
+    'blog',
+    { username: 'alice', tail: 'some-post-title' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://world.hey.com/',
+  'https://example.com/',
+  'https://world.hey.com',
+  'https://hey.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('heyWorld', () => {
@@ -110,6 +129,19 @@ describe('heyWorld', () => {
       const value = 'http://world.hey.com/alice'
 
       expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = heyWorld.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(heyWorld.pages.read(value)).toBeUndefined()
     })
   })
 })

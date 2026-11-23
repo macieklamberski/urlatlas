@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { openedition } from './openedition.js'
 
@@ -141,6 +141,54 @@ const leftAloneUrls = [
   'https://journals.openedition.org/example/backend?format=rssdocuments&type=review',
   'https://journals.openedition.org/example/',
   'https://books.openedition.org/example/backend/?format=rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://journals.openedition.org/example/',
+    'journal',
+    { host: 'journals.openedition.org', journal: 'example', scheme: 'https' },
+  ],
+  [
+    'https://journals.openedition.org/example',
+    'journal',
+    { host: 'journals.openedition.org', journal: 'example', scheme: 'https' },
+  ],
+  [
+    'https://journals.openedition.org/example/1234',
+    'journal',
+    { host: 'journals.openedition.org', journal: 'example', tail: '1234', scheme: 'https' },
+  ],
+  [
+    'https://journals.openedition.org/example/?page=backend',
+    'journal',
+    { host: 'journals.openedition.org', journal: 'example', scheme: 'https' },
+  ],
+  [
+    'https://journals.openedition.org/example-journal/',
+    'journal',
+    { host: 'journals.openedition.org', journal: 'example-journal', scheme: 'https' },
+  ],
+  [
+    'https://journals.openedition.org/1234/',
+    'journal',
+    { host: 'journals.openedition.org', journal: '1234', scheme: 'https' },
+  ],
+  [
+    'http://journals.openedition.org/example/',
+    'journal',
+    { host: 'journals.openedition.org', journal: 'example', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://journals.openedition.org/',
+  'https://journals.openedition.org/?page=backend&format=rssarticles',
+  'https://journals.openedition.org/feed.php',
+  'https://www.journals.openedition.org/example/',
+  'https://books.openedition.org/example/',
+  'https://example.com/example/',
+  'not-a-url',
 ]
 
 describe('openedition', () => {
@@ -305,6 +353,19 @@ describe('openedition', () => {
       const value = 'https://journals.openedition.org/feed.php/backend.html?format=rssdocuments'
 
       expect(getMainFeedUrl(value, [openedition])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = openedition.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(openedition.pages.read(value)).toBeUndefined()
     })
   })
 })

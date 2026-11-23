@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { listed } from './listed.js'
 
@@ -18,6 +18,26 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://listed.to/@alice/feed', 'https://listed.to/@alice/feed.rss'],
   ['http://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
   ['https://www.listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://listed.to/@writer', 'blog', { username: 'writer' }],
+  ['https://listed.to/@Listed', 'blog', { username: 'Listed' }],
+  ['https://www.listed.to/@user', 'blog', { username: 'user' }],
+  [
+    'https://listed.to/@Listed/some-post-slug',
+    'blog',
+    { username: 'Listed', tail: 'some-post-slug' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://listed.to/',
+  'https://example.com/',
+  'https://listed.to',
+  'https://example.com',
+  'https://listed.to/about',
+  'not-a-url',
 ]
 
 describe('listed', () => {
@@ -147,6 +167,19 @@ describe('listed', () => {
       const value = 'https://example.com/@alice/feed'
 
       expect(getMainFeedUrl(value, [listed])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = listed.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(listed.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -23,10 +23,13 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A chapter URL sits under its fiction, so it carries the fiction id too.
+const pages = [
+  { key: 'fiction', main: 'https://www.royalroad.com/fiction/{fictionId}/{*}' },
+] as const
 
 export const royalroad = {
   hosts,
   feeds: defineFeedUrls('royalroad', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

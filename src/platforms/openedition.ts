@@ -55,10 +55,17 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A journal page is read on the host as written, never with `www` in front of it.
+const pages = [
+  {
+    key: 'journal',
+    main: '{scheme}://{host}/{journal}/{*}',
+    checks: { host: /^journals\.openedition\.org$/ },
+  },
+] as const
 
 export const openedition = {
   hosts,
   feeds: defineFeedUrls('openedition', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

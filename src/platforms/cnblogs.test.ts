@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { cnblogs } from './cnblogs.js'
 
@@ -17,6 +17,31 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
   ['https://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
   ['http://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.cnblogs.com/someuser/p/123.html',
+    'blog',
+    { username: 'someuser', tail: 'p/123.html' },
+  ],
+  ['https://www.cnblogs.com/example/', 'blog', { username: 'example' }],
+  ['https://cnblogs.com/example', 'blog', { username: 'example' }],
+  [
+    'https://www.cnblogs.com/example/p/123456.html',
+    'blog',
+    { username: 'example', tail: 'p/123456.html' },
+  ],
+  ['http://cnblogs.com/example', 'blog', { username: 'example' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.cnblogs.com/',
+  'https://www.cnblogs.com/skins.aspx',
+  'https://example.com/someuser',
+  'https://example.com/user',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('cnblogs', () => {
@@ -158,6 +183,19 @@ describe('cnblogs', () => {
       const value = 'http://cnblogs.com/skins.aspx/rss'
 
       expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = cnblogs.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(cnblogs.pages.read(value)).toBeUndefined()
     })
   })
 })

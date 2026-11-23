@@ -6,10 +6,10 @@ const hosts = { exact: ['world.hey.com'] }
 
 const feeds = [{ key: 'blog', main: 'https://world.hey.com/{username}/feed.atom' }] as const
 
-const pages = [] as const
+const pages = [{ key: 'blog', main: 'https://world.hey.com/{username}/{*}' }] as const
 
 export const heyWorld = {
   hosts,
   feeds: defineFeedUrls('hey-world', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

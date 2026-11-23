@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { rakutenBlog } from './rakutenBlog.js'
 
@@ -20,6 +20,28 @@ const mainUrlCases: Array<[string, string]> = [
     'http://api.plaza.rakuten.ne.jp/alicestaff/rss/',
     'https://api.plaza.rakuten.ne.jp/alicestaff/rss/',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://plaza.rakuten.co.jp/example/', 'blog', { username: 'example' }],
+  [
+    'https://plaza.rakuten.co.jp/example/diary/201107010000/',
+    'blog',
+    { username: 'example', tail: 'diary/201107010000' },
+  ],
+  ['https://plaza.rakuten.co.jp/Example/', 'blog', { username: 'Example' }],
+  ['https://plaza.rakuten.co.jp/another/', 'blog', { username: 'another' }],
+  ['https://plaza.rakuten.co.jp/another/diary/', 'blog', { username: 'another', tail: 'diary' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://plaza.rakuten.co.jp/',
+  'https://api.plaza.rakuten.ne.jp/example/rss/',
+  'https://plaza.rakuten.co.jp/robots.txt',
+  'https://example.com/example/',
+  'https://example.com/another/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('rakutenBlog', () => {
@@ -159,6 +181,19 @@ describe('rakutenBlog', () => {
       const value = 'http://api.plaza.rakuten.ne.jp/alicestaff/diary/'
 
       expect(getMainFeedUrl(value, [rakutenBlog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = rakutenBlog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(rakutenBlog.pages.read(value)).toBeUndefined()
     })
   })
 })

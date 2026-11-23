@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['spreaker.com', 'www.spreaker.com'] }
 
@@ -18,10 +18,18 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// `/show/{showId}` answers 301 to the show's page, which ends its slug with the show id.
+const pages = [
+  { key: 'show', main: 'https://www.spreaker.com/show/{showId}/{*}' },
+  {
+    key: 'show',
+    main: 'https://www.spreaker.com/podcast/{slug}--{showId}/{*}',
+    checks: { slug: wordOrHyphenRegex },
+  },
+] as const
 
 export const spreaker = {
   hosts,
   feeds: defineFeedUrls('spreaker', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

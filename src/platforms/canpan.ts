@@ -9,10 +9,10 @@ const feeds = [
   { key: 'posts', main: 'https://blog.canpan.info/{blog}/index1_0.rdf', format: 'rdf' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'blog', main: 'https://blog.canpan.info/{blog}/{*}' }] as const
 
 export const canpan = {
   hosts,
   feeds: defineFeedUrls('canpan', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

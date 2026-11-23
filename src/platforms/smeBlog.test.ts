@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { smeBlog } from './smeBlog.js'
 
@@ -15,6 +15,29 @@ const claimedCases: Array<[string, FeedHint]> = [
 const mainUrlCases: Array<[string, string]> = [
   ['http://blog.sme.sk/rss', 'https://blog.sme.sk/rss'],
   ['http://blog.sme.sk/alice/rss', 'https://blog.sme.sk/alice/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://blog.sme.sk/alice', 'blog', { username: 'alice' }],
+  ['https://blog.sme.sk/bob/', 'blog', { username: 'bob' }],
+  [
+    'https://blog.sme.sk/alice/cestovanie/nove-zazitky-mestskeho-chlapca-z-rakuskeho-gazdovstva-4-4',
+    'blog',
+    {
+      username: 'alice',
+      tail: 'cestovanie/nove-zazitky-mestskeho-chlapca-z-rakuskeho-gazdovstva-4-4',
+    },
+  ],
+  ['https://blog.sme.sk/', 'home', {}],
+  ['http://blog.sme.sk/', 'home', {}],
+  ['http://blog.sme.sk/alice', 'blog', { username: 'alice' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.sme.sk/',
+  'https://example.com/alice',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('smeBlog', () => {
@@ -121,6 +144,19 @@ describe('smeBlog', () => {
       const value = 'http://blog.sme.sk/alice'
 
       expect(getMainFeedUrl(value, [smeBlog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = smeBlog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(smeBlog.pages.read(value)).toBeUndefined()
     })
   })
 })
