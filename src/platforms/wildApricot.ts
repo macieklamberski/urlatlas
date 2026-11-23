@@ -5,13 +5,16 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['wildapricot.org'] }
 
-// A site on a custom domain is known only by its load balancer header, so its feeds are built in
-// resolve and claimed only on Wild Apricot's own domain. A module's feed also answers under the
-// module's id, which names the blog or the events. A page's own `/RSS` can be either, so it is
+// A site on a custom domain is known only by its load balancer header, so its feeds are built
+// under its root and claimed only on Wild Apricot's own domain. A module's feed also answers under
+// the module's id, which names the blog or the events. A page's own `/RSS` can be either, so it is
 // claimed under a key that names neither.
 const feeds = feedRows([
   { key: 'blog', main: '{root}/page-{page}/BlogPost/{id}/RSS' },
   { key: 'events', main: '{root}/page-{page}/EventModule/{id}/RSS' },
+  // A module's feed is its path with `/RSS` after it, which the page row below claims.
+  { key: 'blog', main: '{root}/{path*}/RSS', isBuildOnly: true },
+  { key: 'events', main: '{root}/{path*}/RSS', isBuildOnly: true },
   {
     key: 'page',
     main: '{scheme}://{host}/page-{page}/RSS',

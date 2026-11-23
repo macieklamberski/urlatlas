@@ -124,6 +124,45 @@ describe('wildApricot', () => {
       expect(wildApricot.feeds.getFeedUrl('events', value)).toBe(expected)
     })
 
+    it('should build the feed of a blog module under its path', () => {
+      const value = {
+        root: 'https://example.com',
+        path: ['news'],
+      }
+      const expected = 'https://example.com/news/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should build the feed of an events module under its path', () => {
+      const value = {
+        root: 'https://example.com',
+        path: ['Events'],
+      }
+      const expected = 'https://example.com/Events/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('events', value)).toBe(expected)
+    })
+
+    it('should build the feed of a module under a path of several segments', () => {
+      const value = {
+        root: 'https://example.com',
+        path: ['about', 'news'],
+      }
+      const expected = 'https://example.com/about/news/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+    })
+
+    it('should return undefined for the blog feed of an empty path', () => {
+      const value = {
+        root: 'https://example.com',
+        path: [],
+      }
+
+      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+    })
+
     it('should drop the trailing slash of a root', () => {
       const value = {
         root: 'https://alice.wildapricot.org/',
