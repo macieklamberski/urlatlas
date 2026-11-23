@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bangumi } from './bangumi.js'
 
@@ -11,6 +11,32 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://bgm.tv/feed/blog/all', { key: 'bangumi:blog' }],
   ['http://bgm.tv/feed/blog/all', { key: 'bangumi:blog' }],
   ['https://bangumi.tv/feed/blog/all', { key: 'bangumi:blog' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://bgm.tv/user/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
+  [
+    'https://bangumi.tv/user/animeing',
+    'user',
+    { host: 'bangumi.tv', username: 'animeing', scheme: 'https' },
+  ],
+  [
+    'https://bgm.tv/user/sai/timeline',
+    'user',
+    { host: 'bgm.tv', username: 'sai', tail: 'timeline', scheme: 'https' },
+  ],
+  ['https://bgm.tv/user/Sai', 'user', { host: 'bgm.tv', username: 'Sai', scheme: 'https' }],
+  ['https://bgm.tv/User/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
+  ['https://bgm.tv/subject/253', 'home', { host: 'bgm.tv', tail: 'subject/253', scheme: 'https' }],
+  ['https://bgm.tv/user/', 'home', { host: 'bgm.tv', tail: 'user', scheme: 'https' }],
+  ['https://chii.in/user/sai', 'user', { host: 'chii.in', username: 'sai', scheme: 'https' }],
+  ['https://bangumi.tv/', 'home', { host: 'bangumi.tv', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/user/sai',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('bangumi', () => {
@@ -148,6 +174,19 @@ describe('bangumi', () => {
       const value = 'https://bgm.tv/user/alice'
 
       expect(getMainFeedUrl(value, [bangumi])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bangumi.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bangumi.pages.read(value)).toBeUndefined()
     })
   })
 })

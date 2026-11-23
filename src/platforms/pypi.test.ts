@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { pypi } from './pypi.js'
 
@@ -32,6 +32,27 @@ const leftAloneUrls = [
   'https://pypi.org/rss/updates.xml',
   'https://pypi.org/project/md5util/',
   'https://example.com/rss/updates.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://pypi.org/project/example-package/', 'project', { project: 'example-package' }],
+  ['https://pypi.org/', 'home', {}],
+  ['https://pypi.org/help/', 'home', { tail: 'help' }],
+  [
+    'https://pypi.org/project/example-package/1.0.0/',
+    'project',
+    { project: 'example-package', tail: '1.0.0' },
+  ],
+  [
+    'https://www.pypi.org/Project/Example_Package.Core',
+    'project',
+    { project: 'Example_Package.Core' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/project/example-package/',
+  'not-a-url',
 ]
 
 describe('pypi', () => {
@@ -118,6 +139,19 @@ describe('pypi', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pypi])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = pypi.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(pypi.pages.read(value)).toBeUndefined()
     })
   })
 })

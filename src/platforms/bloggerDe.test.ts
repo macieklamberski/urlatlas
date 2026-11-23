@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggerDe } from './bloggerDe.js'
 
@@ -26,6 +26,40 @@ const leftAloneUrls = [
   'https://alice.blogger.de/rss?topic=cooking',
   'https://alice.blogger.de/topics/cooking/',
   'https://example.com/topics/cooking/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://alice.blogger.de/', 'blog', { host: 'alice.blogger.de', scheme: 'https' }],
+  ['https://Alice.blogger.de/', 'blog', { host: 'alice.blogger.de', scheme: 'https' }],
+  [
+    'https://alice.blogger.de/stories/2918480/',
+    'blog',
+    { host: 'alice.blogger.de', tail: 'stories/2918480', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogger.de/topics/Ex Libris',
+    'topic',
+    { host: 'alice.blogger.de', topic: 'Ex Libris', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogger.de/topics/Best+of+2006/',
+    'topic',
+    { host: 'alice.blogger.de', topic: 'Best+of+2006', scheme: 'https' },
+  ],
+  [
+    'http://alice.blogger.de/stories/2918480/',
+    'blog',
+    { host: 'alice.blogger.de', tail: 'stories/2918480', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blogger.de/',
+  'https://www.blogger.de/members/login',
+  'https://www.alice.blogger.de/',
+  'https://example.com/rss',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('bloggerDe', () => {
@@ -155,6 +189,19 @@ describe('bloggerDe', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggerDe])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bloggerDe.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bloggerDe.pages.read(value)).toBeUndefined()
     })
   })
 })

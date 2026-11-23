@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { cratesIo } from './cratesIo.js'
 
@@ -16,6 +16,28 @@ const mainUrlCases: Array<[string, string]> = [
   ],
   ['http://static.crates.io/rss/crates.xml', 'https://static.crates.io/rss/crates.xml'],
   ['http://static.crates.io/rss/updates.xml', 'https://static.crates.io/rss/updates.xml'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://crates.io/crates/serde', 'crate', { crate: 'serde' }],
+  ['https://crates.io/', 'home', {}],
+  ['https://crates.io/crates/example-crate', 'crate', { crate: 'example-crate' }],
+  ['https://crates.io/crates/example_crate', 'crate', { crate: 'example_crate' }],
+  [
+    'https://crates.io/crates/example-crate/1.0.0',
+    'crate',
+    { crate: 'example-crate', tail: '1.0.0' },
+  ],
+  ['https://crates.io/Crates/Example', 'crate', { crate: 'Example' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://crates.io/search?q=serde',
+  'https://example.com/crates/serde',
+  'https://example.com/crates/example-crate',
+  'https://example.com/',
+  'https://crates.io/crates',
+  'not-a-url',
 ]
 
 describe('cratesIo', () => {
@@ -158,6 +180,19 @@ describe('cratesIo', () => {
       const value = 'https://crates.io/rss/crates/example.xml'
 
       expect(getMainFeedUrl(value, [cratesIo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = cratesIo.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(cratesIo.pages.read(value)).toBeUndefined()
     })
   })
 })

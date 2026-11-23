@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { pchome } from './pchome.js'
 
@@ -17,6 +17,62 @@ const mainUrlCases: Array<[string, string]> = [
     'http://mypaper.pchome.com.tw/carol123/rss?cid=31',
     'https://mypaper.pchome.com.tw/carol123/rss?cid=31',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://mypaper.pchome.com.tw/alice',
+    'paper',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.pchome.com.tw/alice/post/1312381664',
+    'paper',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', tail: 'post/1312381664', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.m.pchome.com.tw/alice',
+    'paper',
+    { host: 'mypaper.m.pchome.com.tw', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.pchome.com.tw/alice/category/14',
+    'category',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', category: '14', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.m.pchome.com.tw/alice/category/14',
+    'category',
+    { host: 'mypaper.m.pchome.com.tw', username: 'alice', category: '14', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.pchome.com.tw/alice/Category/14',
+    'category',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', category: '14', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.pchome.com.tw/Alice_01',
+    'paper',
+    { host: 'mypaper.pchome.com.tw', username: 'Alice_01', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.pchome.com.tw/alice/category/new',
+    'paper',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', tail: 'category/new', scheme: 'https' },
+  ],
+  [
+    'https://mypaper.pchome.com.tw/alice/category',
+    'paper',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', tail: 'category', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://mypaper.pchome.com.tw/',
+  'https://mypaper.pchome.com.tw/oops.htm',
+  'https://www.pchome.com.tw/alice',
+  'https://example.com/alice',
+  'not-a-url',
 ]
 
 describe('pchome', () => {
@@ -169,6 +225,19 @@ describe('pchome', () => {
       const value = 'http://mypaper.pchome.com.tw/carol123/rss?cid=travel'
 
       expect(getMainFeedUrl(value, [pchome])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = pchome.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(pchome.pages.read(value)).toBeUndefined()
     })
   })
 })

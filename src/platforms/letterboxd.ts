@@ -17,10 +17,13 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'journal', main: 'https://letterboxd.com/journal/{*}' },
+  { key: 'member', main: 'https://letterboxd.com/{username}/{*}' },
+] as const
 
 export const letterboxd = {
   hosts,
   feeds: defineFeedUrls('letterboxd', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

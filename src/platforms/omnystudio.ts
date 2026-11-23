@@ -18,10 +18,15 @@ const feeds = [
   { key: 'playlist', main: 'https://omny.fm/shows/{show}/playlists/{playlist}.rss' },
 ] as const
 
-const pages = [] as const
+// A show's own playlist is named podcast, and its feed is the show feed.
+const pages = [
+  { key: 'show', main: 'https://omny.fm/shows/{show}/playlists/podcast/{*}' },
+  { key: 'playlist', main: 'https://omny.fm/shows/{show}/playlists/{playlist}/{*}' },
+  { key: 'show', main: 'https://omny.fm/shows/{show}/{*}' },
+] as const
 
 export const omnystudio = {
   hosts,
   feeds: defineFeedUrls('omnystudio', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

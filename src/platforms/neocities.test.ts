@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { neocities } from './neocities.js'
 
@@ -13,6 +13,23 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
   ['https://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
   ['http://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://neocities.org/site/example-site', 'site', { username: 'example-site' }],
+  ['https://neocities.org/Site/example-site', 'site', { username: 'example-site' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example-site.neocities.org/',
+  'https://static.neocities.org/',
+  'https://neocities.org/browse',
+  'https://www.neocities.org/',
+  'https://blog.example-site.neocities.org/',
+  'https://example.com/site/example-site',
+  'https://neocities.org/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('neocities', () => {
@@ -89,6 +106,19 @@ describe('neocities', () => {
       const value = neocities.feeds.getFeedUrl('updates')
 
       expect(value).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = neocities.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(neocities.pages.read(value)).toBeUndefined()
     })
   })
 })

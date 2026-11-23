@@ -73,10 +73,21 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  {
+    key: 'journal',
+    main: '{scheme}://{host}/toc/{code}/{*}',
+    aliases: [
+      '{scheme}://{host}/journal/{code}/{*}',
+      '{scheme}://{host}/journals/{code}/{*}',
+      '{scheme}://{host}/loi/{code}/{*}',
+      '{scheme}://{host}/home/{code}/{*}',
+    ],
+  },
+] as const
 
 export const atypon = {
   hosts,
   feeds: defineFeedUrls('atypon', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

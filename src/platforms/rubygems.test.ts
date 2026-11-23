@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { rubygems } from './rubygems.js'
 
@@ -55,6 +55,25 @@ const unchangedValues: Array<string> = [
   'https://bundler.rubygems.org/gems.atom',
   'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef',
   'https://rubygems.org/gems/example',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://rubygems.org/gems/RedCloth', 'gem', { gem: 'RedCloth' }],
+  ['https://rubygems.org/', 'home', {}],
+  ['https://rubygems.org/gems/example', 'gem', { gem: 'example' }],
+  ['https://rubygems.org/gems/example-gem', 'gem', { gem: 'example-gem' }],
+  [
+    'https://rubygems.org/gems/example_gem/versions/1.0.0',
+    'gem',
+    { gem: 'example_gem', tail: 'versions/1.0.0' },
+  ],
+  ['https://rubygems.org/Gems/ExampleGem', 'gem', { gem: 'ExampleGem' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/gems/example',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('rubygems', () => {
@@ -167,6 +186,19 @@ describe('rubygems', () => {
 
     it.each(unchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [rubygems])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = rubygems.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(rubygems.pages.read(value)).toBeUndefined()
     })
   })
 })

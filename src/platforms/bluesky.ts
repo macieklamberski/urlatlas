@@ -15,10 +15,21 @@ const feeds = [
   { key: 'posts', main: 'https://main.bsky.dev/profile/{handle}/rss' },
 ] as const
 
-const pages = [] as const
+// A profile is read on a host as listed, never with `www` in front of it.
+const isListedHost = (value: string): boolean => {
+  return hosts.exact.includes(value)
+}
+
+const pages = [
+  {
+    key: 'profile',
+    main: '{scheme}://{host}/profile/{handle}/{*}',
+    checks: { host: isListedHost },
+  },
+] as const
 
 export const bluesky = {
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

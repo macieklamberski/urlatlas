@@ -13,10 +13,13 @@ const feeds = [
   { key: 'blog', main: 'https://write.as/{username}/feed/' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'tag', main: 'https://write.as/{username}/tag:{tag}/{*}' },
+  { key: 'blog', main: 'https://write.as/{username}/{*}' },
+] as const
 
 export const writeas = {
   hosts,
   feeds: defineFeedUrls('writeas', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

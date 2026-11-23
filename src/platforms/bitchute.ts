@@ -16,10 +16,10 @@ const feeds = [
   { key: 'channel', main: 'https://old.bitchute.com/feeds/rss/channel/{channel}/' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'channel', main: '{scheme}://{host}/channel/{channel}/{*}' }] as const
 
 export const bitchute = {
   hosts,
   feeds: defineFeedUrls('bitchute', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

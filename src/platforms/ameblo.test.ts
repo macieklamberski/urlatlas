@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ameblo } from './ameblo.js'
 
@@ -30,6 +30,53 @@ const leftAloneUrls = [
   'https://rssblog.ameba.jp/bob6262/rss.html',
   'https://ameblo.jp/bob6262/entry-12345678901.html',
   'https://example.com/bob6262/rss.html',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://ameblo.jp/shibuya',
+    'blog',
+    { host: 'ameblo.jp', username: 'shibuya', scheme: 'https' },
+  ],
+  [
+    'https://ameblo.jp/shibuya/entry-12345678901.html',
+    'blog',
+    { host: 'ameblo.jp', username: 'shibuya', tail: 'entry-12345678901.html', scheme: 'https' },
+  ],
+  [
+    'https://ameblo.jp/s/embed/reblog-card/alice/entry-12345678901.html',
+    'blog',
+    { host: 'ameblo.jp', username: 'alice', entry: '12345678901', scheme: 'https' },
+  ],
+  [
+    'https://ameblo.jp/p/embed/alice/image-12345678901-12345678901.html',
+    'blog',
+    { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
+  ],
+  [
+    'https://ameblo.jp/P/Embed/alice/Image-12345678901-12345678901.html',
+    'blog',
+    { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
+  ],
+  [
+    'https://www.ameblo.jp/shibuya',
+    'blog',
+    { host: 'www.ameblo.jp', username: 'shibuya', scheme: 'https' },
+  ],
+  [
+    'https://ameblo.jp/Shibuya',
+    'blog',
+    { host: 'ameblo.jp', username: 'Shibuya', scheme: 'https' },
+  ],
+  ['http://ameblo.jp/shibuya', 'blog', { host: 'ameblo.jp', username: 'shibuya', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://ameblo.jp',
+  'https://ameblo.jp/',
+  'https://example.com/shibuya/',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('ameblo', () => {
@@ -155,6 +202,19 @@ describe('ameblo', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ameblo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ameblo.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ameblo.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acomics } from './acomics.js'
 
@@ -16,6 +16,24 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://acomics.ru/~DaveComic/rss', 'https://acomics.ru/~DaveComic/rss'],
   ['http://www.acomics.ru/~Example/rss', 'https://acomics.ru/~Example/rss'],
   ['https://www.acomics.ru/-Alicecomic/rss', 'https://acomics.ru/-Alicecomic/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
+  ['https://acomics.ru/~carolcomic/819', 'comic', { comic: 'carolcomic', tail: '819' }],
+  ['https://acomics.ru/-Alicecomic', 'user', { username: 'Alicecomic' }],
+  ['https://acomics.ru/-Alicecomic/list2', 'user', { username: 'Alicecomic', tail: 'list2' }],
+  ['https://www.acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
+  ['https://www.acomics.ru/~DaveComic/1', 'comic', { comic: 'DaveComic', tail: '1' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://acomics.ru/~',
+  'https://acomics.ru/comics',
+  'https://acomics.ru/',
+  'https://example.com/~DaveComic',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('acomics', () => {
@@ -135,6 +153,19 @@ describe('acomics', () => {
       const value = 'http://www.acomics.ru/~DaveComic'
 
       expect(getMainFeedUrl(value, [acomics])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = acomics.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(acomics.pages.read(value)).toBeUndefined()
     })
   })
 })

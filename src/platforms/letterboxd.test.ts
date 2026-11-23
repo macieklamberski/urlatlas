@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { letterboxd } from './letterboxd.js'
 
@@ -18,6 +18,36 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://www.letterboxd.com/journal/rss/', 'https://letterboxd.com/journal/rss/'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://letterboxd.com/dave', 'member', { username: 'dave' }],
+  ['https://letterboxd.com/dave/films/', 'member', { username: 'dave', tail: 'films' }],
+  ['https://letterboxd.com/dave/films/diary/', 'member', { username: 'dave', tail: 'films/diary' }],
+  [
+    'https://letterboxd.com/dave/list/official-top-250-narrative-feature-films/',
+    'member',
+    { username: 'dave', tail: 'list/official-top-250-narrative-feature-films' },
+  ],
+  ['https://www.letterboxd.com/dave', 'member', { username: 'dave' }],
+  ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
+  ['https://letterboxd.com/journal/', 'journal', {}],
+  ['https://letterboxd.com/journal', 'journal', {}],
+  ['https://letterboxd.com/Journal', 'journal', {}],
+  [
+    'https://letterboxd.com/journal/the-best-films-of-the-year',
+    'journal',
+    { tail: 'the-best-films-of-the-year' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://letterboxd.com',
+  'https://letterboxd.com/robots.txt',
+  'https://example.com/letterboxd',
+  'https://example.org/letterboxd',
+  'https://letterboxd.com/',
+  'not-a-url',
 ]
 
 describe('letterboxd', () => {
@@ -132,6 +162,19 @@ describe('letterboxd', () => {
       const value = 'https://www.letterboxd.com/robots.txt/rss/'
 
       expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = letterboxd.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(letterboxd.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bitchute } from './bitchute.js'
 
@@ -33,6 +33,42 @@ const mainUrlCases: Array<[string, string]> = [
     'http://old.bitchute.com/feeds/rss/channel/alicechannel/',
     'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.bitchute.com/channel/example/',
+    'channel',
+    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://bitchute.com/channel/example',
+    'channel',
+    { host: 'bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://old.bitchute.com/channel/example/',
+    'channel',
+    { host: 'old.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+  [
+    'https://www.bitchute.com/channel/example/videos/',
+    'channel',
+    { host: 'www.bitchute.com', channel: 'example', tail: 'videos', scheme: 'https' },
+  ],
+  [
+    'https://www.bitchute.com/Channel/example/',
+    'channel',
+    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.bitchute.com/channel/',
+  'https://www.bitchute.com/video/abc123/',
+  'https://www.bitchute.com/',
+  'https://example.com/channel/example',
+  'not-a-url',
 ]
 
 describe('bitchute', () => {
@@ -119,6 +155,19 @@ describe('bitchute', () => {
       const value = 'https://old.bitchute.com/feeds/rss/channel/alicechannel/'
 
       expect(getMainFeedUrl(value, [bitchute])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bitchute.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bitchute.pages.read(value)).toBeUndefined()
     })
   })
 })
