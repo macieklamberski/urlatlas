@@ -214,5 +214,5 @@ export const blogspot = {
   hosts,
   feeds: withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
   sites: defineUrls(sites, { hosts, isWwwTenantPrefix: true }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform

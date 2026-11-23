@@ -15,5 +15,5 @@ const pages = [] as const
 export const blogalia = {
   hosts,
   feeds: defineFeedUrls('blogalia', feeds, { hosts, isWwwTenant: true }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isWwwTenant: true }),
 } satisfies Platform

@@ -24,5 +24,5 @@ const pages = [] as const
 export const sakuraBlog = {
   hosts,
   feeds: defineFeedUrls('sakura-blog', feeds, { hosts, isWwwTenantPrefix: true }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform
