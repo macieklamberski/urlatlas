@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { gitea } from './gitea.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -61,6 +61,372 @@ const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go/',
     { key: 'gitea:file-history', format: 'atom' },
+  ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://codeberg.org/forgejo',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo',
+    'repo',
+    { host: 'codeberg.org', owner: 'forgejo', repo: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/issues',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      tail: 'issues',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/main',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'main',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/forgejo/docs/README.md',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo/docs/README.md',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/commits/branch/forgejo',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/commits/branch/forgejo/README.md',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo/README.md',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/v11.0/forgejo',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'v11.0/forgejo',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'main',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      tail: 'src/tag/v11.0.0',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo.rss',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.atom',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.keys',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.gpg',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.png',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.RSS',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/a.smith',
+    'user',
+    { host: 'codeberg.org', owner: 'a.smith', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/a.smith/notes',
+    'repo',
+    { host: 'codeberg.org', owner: 'a.smith', repo: 'notes', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://www.codeberg.org/forgejo',
+    'user',
+    { host: 'www.codeberg.org', owner: 'forgejo', root: 'https://www.codeberg.org' },
+  ],
+  [
+    'https://gitea.com/gitea',
+    'user',
+    { host: 'gitea.com', owner: 'gitea', root: 'https://gitea.com' },
+  ],
+  [
+    'https://www.gitea.com/gitea',
+    'user',
+    { host: 'www.gitea.com', owner: 'gitea', root: 'https://www.gitea.com' },
+  ],
+  [
+    'https://gitea.com/gitea/go-sdk',
+    'repo',
+    { host: 'gitea.com', owner: 'gitea', repo: 'go-sdk', root: 'https://gitea.com' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/forgejo',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/forgejo/README.md',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo/README.md',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://www.codeberg.org/forgejo/forgejo/releases.atom',
+    'repo',
+    {
+      host: 'www.codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      tail: 'releases.atom',
+      root: 'https://www.codeberg.org',
+    },
+  ],
+  [
+    'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
+    'repo',
+    {
+      host: 'gitea.com',
+      owner: 'carol',
+      repo: 'tea',
+      tail: 'atom/branch/print-issue-label',
+      root: 'https://gitea.com',
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://git.example.org/owner/project',
+  'https://codeberg.org/.rss',
+  'https://codeberg.org/',
+  'https://codeberg.org',
+  'https://example.org/gitea/owner/project',
+  'https://example.org/gitea',
+  'https://example.org/gitea/owner',
+  'https://example.org/gitea/',
+  'https://example.org/gitea2/owner',
+  'https://example.org/user/repo',
+  'https://example.com/owner',
+  'not-a-url',
+]
+
+const rootPageCases: Array<PageCase> = [
+  ['https://codeberg.org/forgejo', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  [
+    'https://codeberg.org/forgejo/forgejo',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/issues',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', tail: 'issues', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/main',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', branchPath: 'main', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/forgejo/docs/README.md',
+    'repo',
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo/docs/README.md',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/commits/branch/forgejo',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', branchPath: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/commits/branch/forgejo/README.md',
+    'repo',
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo/README.md',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/v11.0/forgejo',
+    'repo',
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'v11.0/forgejo',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', branchPath: 'main', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', tail: 'src/tag/v11.0.0', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://git.example.org/owner/project',
+    'repo',
+    { owner: 'owner', repo: 'project', root: 'https://git.example.org' },
+  ],
+  ['https://codeberg.org/forgejo.rss', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  ['https://codeberg.org/forgejo.atom', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  ['https://codeberg.org/forgejo.keys', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  ['https://codeberg.org/forgejo.gpg', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  ['https://codeberg.org/forgejo.png', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  ['https://codeberg.org/forgejo.RSS', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  ['https://codeberg.org/a.smith', 'user', { owner: 'a.smith', root: 'https://codeberg.org' }],
+  [
+    'https://codeberg.org/a.smith/notes',
+    'repo',
+    { owner: 'a.smith', repo: 'notes', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://example.org/gitea/owner/project',
+    'repo',
+    { owner: 'gitea', repo: 'owner', tail: 'project', root: 'https://example.org' },
+  ],
+  ['https://example.org/gitea', 'user', { owner: 'gitea', root: 'https://example.org' }],
+  [
+    'https://example.org/gitea/owner',
+    'repo',
+    { owner: 'gitea', repo: 'owner', root: 'https://example.org' },
+  ],
+  ['https://example.org/gitea/', 'user', { owner: 'gitea', root: 'https://example.org' }],
+  [
+    'https://example.org/gitea2/owner',
+    'repo',
+    { owner: 'gitea2', repo: 'owner', root: 'https://example.org' },
+  ],
+  [
+    'https://www.codeberg.org/forgejo',
+    'user',
+    { owner: 'forgejo', root: 'https://www.codeberg.org' },
+  ],
+  ['https://gitea.com/gitea', 'user', { owner: 'gitea', root: 'https://gitea.com' }],
+  ['https://www.gitea.com/gitea', 'user', { owner: 'gitea', root: 'https://www.gitea.com' }],
+  [
+    'https://example.org/user/repo',
+    'repo',
+    { owner: 'user', repo: 'repo', root: 'https://example.org' },
+  ],
+  ['https://example.com/owner', 'user', { owner: 'owner', root: 'https://example.com' }],
+  [
+    'https://gitea.com/gitea/go-sdk',
+    'repo',
+    { owner: 'gitea', repo: 'go-sdk', root: 'https://gitea.com' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/forgejo',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', branchPath: 'forgejo', root: 'https://codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo/forgejo/src/branch/forgejo/README.md',
+    'repo',
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: 'forgejo/README.md',
+      root: 'https://codeberg.org',
+    },
+  ],
+  [
+    'https://www.codeberg.org/forgejo/forgejo/releases.atom',
+    'repo',
+    { owner: 'forgejo', repo: 'forgejo', tail: 'releases.atom', root: 'https://www.codeberg.org' },
+  ],
+  [
+    'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
+    'repo',
+    {
+      owner: 'carol',
+      repo: 'tea',
+      tail: 'atom/branch/print-issue-label',
+      root: 'https://gitea.com',
+    },
   ],
 ]
 
@@ -474,5 +840,29 @@ describe('gitea', () => {
 
       expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(gitea.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

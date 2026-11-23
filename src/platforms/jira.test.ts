@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jira } from './jira.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -40,6 +40,278 @@ const feedMainValues: Array<string> = [
   'https://acme.atlassian.net/activity?key=ABC',
   'https://acme.atlassian.net/activity',
   'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC-12/ABC-12.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.atlassian.net/browse/ABC-1',
+    'cloud',
+    { tenant: 'example', domain: 'atlassian.net', tail: 'browse/ABC-1', scheme: 'https' },
+  ],
+  [
+    'https://example.atlassian.net/jira/software/projects/ABC',
+    'cloud',
+    {
+      tenant: 'example',
+      domain: 'atlassian.net',
+      tail: 'jira/software/projects/ABC',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.atlassian.net/wiki/spaces/DOCS',
+    'cloud',
+    { tenant: 'example', domain: 'atlassian.net', tail: 'wiki/spaces/DOCS', scheme: 'https' },
+  ],
+  [
+    'https://example.atlassian.net/Wiki/spaces/DOCS',
+    'cloud',
+    { tenant: 'example', domain: 'atlassian.net', tail: 'Wiki/spaces/DOCS', scheme: 'https' },
+  ],
+  [
+    'https://example.atlassian.net/Browse/ABC-1',
+    'cloud',
+    { tenant: 'example', domain: 'atlassian.net', tail: 'Browse/ABC-1', scheme: 'https' },
+  ],
+  [
+    'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
+    'cloud',
+    {
+      tenant: 'example',
+      domain: 'atlassian.net',
+      tail: 'jira/software/projects/ABC/boards/1',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.atlassian.net/',
+    'cloud',
+    { tenant: 'example', domain: 'atlassian.net', scheme: 'https' },
+  ],
+  [
+    'http://example.atlassian.net/browse/ABC-1',
+    'cloud',
+    { tenant: 'example', domain: 'atlassian.net', tail: 'browse/ABC-1', scheme: 'http' },
+  ],
+  [
+    'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
+    'cloud',
+    {
+      tenant: 'carolsoft',
+      domain: 'atlassian.net',
+      tail: 'plugins/servlet/streams',
+      scheme: 'https',
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.atlassian.net/browse/ABC-1',
+  'https://a.b.atlassian.net/browse/ABC-1',
+  'https://jira.example.org/browse/ABC-1',
+  'https://jira.example.org/projects/ABC',
+  'https://jira.example.org/Projects/ABC',
+  'https://example.org/jira',
+  'https://example.org/Jira',
+  'https://code.example.org/projects/ABC/repos/app',
+  'https://wiki.example.org/display/DOCS',
+  'https://jira.example.org/secure/Dashboard.jspa',
+  'https://example.org/jira/browse/ABC-1',
+  'not-a-url',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/jira/software/projects/ABC',
+    'project',
+    { a: 'jira', b: 'software', key: 'ABC', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://www.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://www.atlassian.net' },
+  ],
+  [
+    'https://a.b.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://a.b.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/wiki/spaces/DOCS',
+    'confluence',
+    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/Wiki/spaces/DOCS',
+    'confluence',
+    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://jira.example.org/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://jira.example.org' },
+  ],
+  [
+    'https://jira.example.org/projects/ABC',
+    'project',
+    { key: 'ABC', root: 'https://jira.example.org' },
+  ],
+  [
+    'https://jira.example.org/Projects/ABC',
+    'project',
+    { key: 'ABC', root: 'https://jira.example.org' },
+  ],
+  ['https://example.org/jira', 'app', { root: 'https://example.org' }],
+  ['https://example.org/Jira', 'app', { root: 'https://example.org' }],
+  [
+    'https://code.example.org/projects/ABC/repos/app',
+    'repos',
+    { key: 'ABC', tail: 'app', root: 'https://code.example.org' },
+  ],
+  [
+    'https://wiki.example.org/display/DOCS',
+    'site',
+    { tail: 'display/DOCS', root: 'https://wiki.example.org' },
+  ],
+  [
+    'https://jira.example.org/secure/Dashboard.jspa',
+    'app',
+    { tail: 'Dashboard.jspa', root: 'https://jira.example.org' },
+  ],
+  [
+    'https://example.atlassian.net/Browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
+    'project',
+    {
+      a: 'jira',
+      b: 'software',
+      key: 'ABC',
+      tail: 'boards/1',
+      root: 'https://example.atlassian.net',
+    },
+  ],
+  [
+    'https://example.org/jira/browse/ABC-1',
+    'issue',
+    { a: 'jira', key: 'ABC', number: '1', root: 'https://example.org' },
+  ],
+  ['https://example.atlassian.net/', 'site', { root: 'https://example.atlassian.net' }],
+  [
+    'http://example.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'http://example.atlassian.net' },
+  ],
+  [
+    'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
+    'site',
+    { tail: 'plugins/servlet/streams', root: 'https://carolsoft.atlassian.net' },
+  ],
+]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/jira/software/projects/ABC',
+    'project',
+    { a: 'jira', b: 'software', key: 'ABC', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://www.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://www.atlassian.net' },
+  ],
+  [
+    'https://a.b.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://a.b.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/wiki/spaces/DOCS',
+    'confluence',
+    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/Wiki/spaces/DOCS',
+    'confluence',
+    { tail: 'spaces/DOCS', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://jira.example.org/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://jira.example.org' },
+  ],
+  [
+    'https://jira.example.org/projects/ABC',
+    'project',
+    { key: 'ABC', root: 'https://jira.example.org' },
+  ],
+  [
+    'https://jira.example.org/Projects/ABC',
+    'project',
+    { key: 'ABC', root: 'https://jira.example.org' },
+  ],
+  ['https://example.org/jira', 'app', { root: 'https://example.org' }],
+  ['https://example.org/Jira', 'app', { root: 'https://example.org' }],
+  [
+    'https://code.example.org/projects/ABC/repos/app',
+    'repos',
+    { key: 'ABC', tail: 'app', root: 'https://code.example.org' },
+  ],
+  [
+    'https://wiki.example.org/display/DOCS',
+    'site',
+    { tail: 'display/DOCS', root: 'https://wiki.example.org' },
+  ],
+  [
+    'https://jira.example.org/secure/Dashboard.jspa',
+    'app',
+    { tail: 'Dashboard.jspa', root: 'https://jira.example.org' },
+  ],
+  [
+    'https://example.atlassian.net/Browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+  ],
+  [
+    'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
+    'project',
+    {
+      a: 'jira',
+      b: 'software',
+      key: 'ABC',
+      tail: 'boards/1',
+      root: 'https://example.atlassian.net',
+    },
+  ],
+  [
+    'https://example.org/jira/browse/ABC-1',
+    'issue',
+    { a: 'jira', key: 'ABC', number: '1', root: 'https://example.org' },
+  ],
+  ['https://example.atlassian.net/', 'site', { root: 'https://example.atlassian.net' }],
+  [
+    'http://example.atlassian.net/browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', root: 'http://example.atlassian.net' },
+  ],
+  [
+    'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
+    'site',
+    { tail: 'plugins/servlet/streams', root: 'https://carolsoft.atlassian.net' },
+  ],
 ]
 
 describe('jira', () => {
@@ -300,5 +572,37 @@ describe('jira', () => {
 
       expect(feedUrl).toBe(expected)
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(jira.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

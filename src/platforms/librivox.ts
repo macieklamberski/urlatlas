@@ -16,7 +16,11 @@ const feeds = feedRows([
   { key: 'audiobook', main: 'https://librivox.org/rss/{audiobookId}' },
 ])
 
-const pages = pageRows([])
+// An audiobook page is one segment, its slug. Every other page is the site's.
+const pages = pageRows([
+  { key: 'audiobook', main: 'https://librivox.org/{slug}' },
+  { key: 'site', main: 'https://librivox.org/{*}' },
+])
 
 export const librivox = {
   hosts,

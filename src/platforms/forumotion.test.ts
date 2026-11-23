@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { forumotion } from './forumotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -58,6 +58,92 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'https://example.forumotion.com/feed/?f=12&type=atom',
+  ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.forumotion.com/f104-the-nexus',
+    'forum',
+    {
+      host: 'alice.forumotion.com',
+      forumId: '104',
+      slug: 'the-nexus',
+      root: 'https://alice.forumotion.com',
+    },
+  ],
+  [
+    'https://alice.forumotion.com/f104p20-the-nexus',
+    'forum',
+    {
+      host: 'alice.forumotion.com',
+      forumId: '104',
+      page: '20',
+      slug: 'the-nexus',
+      root: 'https://alice.forumotion.com',
+    },
+  ],
+  [
+    'https://alice.forumotion.com/t550-i-have-returned',
+    'topic',
+    {
+      host: 'alice.forumotion.com',
+      topicId: '550',
+      slug: 'i-have-returned',
+      root: 'https://alice.forumotion.com',
+    },
+  ],
+  [
+    'https://alice.forumotion.com/f99999-zzqq',
+    'forum',
+    {
+      host: 'alice.forumotion.com',
+      forumId: '99999',
+      slug: 'zzqq',
+      root: 'https://alice.forumotion.com',
+    },
+  ],
+  [
+    'https://alice.forumotion.com/c6-frontdesk',
+    'board',
+    { host: 'alice.forumotion.com', tail: 'c6-frontdesk', scheme: 'https' },
+  ],
+  ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
+  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
+  [
+    'https://example.forumotion.com/rss?f=12&type=atom',
+    'board',
+    { host: 'example.forumotion.com', tail: 'rss', scheme: 'https' },
+  ],
+  [
+    'https://example.forumactif.fr/rss?f=12&type=atom',
+    'board',
+    { host: 'example.forumactif.fr', tail: 'rss', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['https://www.example.com/', 'not-a-url']
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://alice.forumotion.com/f104-the-nexus',
+    'forum',
+    { forumId: '104', slug: 'the-nexus', root: 'https://alice.forumotion.com' },
+  ],
+  [
+    'https://alice.forumotion.com/f104p20-the-nexus',
+    'forum',
+    { forumId: '104', page: '20', slug: 'the-nexus', root: 'https://alice.forumotion.com' },
+  ],
+  [
+    'https://alice.forumotion.com/t550-i-have-returned',
+    'topic',
+    { topicId: '550', slug: 'i-have-returned', root: 'https://alice.forumotion.com' },
+  ],
+  [
+    'https://alice.forumotion.com/f99999-zzqq',
+    'forum',
+    { forumId: '99999', slug: 'zzqq', root: 'https://alice.forumotion.com' },
   ],
 ]
 
@@ -279,5 +365,29 @@ describe('forumotion', () => {
 
       expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(forumotion.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

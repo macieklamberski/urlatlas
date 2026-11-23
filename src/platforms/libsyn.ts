@@ -14,6 +14,10 @@ const isShowHost = (host: string): boolean => {
   return !isAnyOf(host, showIdHosts)
 }
 
+const isShowLabel = (slug: string, params: Record<string, string>): boolean => {
+  return isShowHost(`${slug}.${params.domain}`)
+}
+
 // A show id is digits.
 const checks = { showId: digitsRegex, host: isShowHost }
 
@@ -43,7 +47,7 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'feed', main: 'https://feeds.libsyn.com/{showId}/{*}' },
   { key: 'site', main: 'https://sites.libsyn.com/{showId}/{*}' },
-  { key: 'podcast', main: '{scheme}://{host}/{*}' },
+  { key: 'podcast', main: '{scheme}://{slug}.{domain}/{*}', checks: { slug: isShowLabel } },
 ])
 
 export const libsyn = {

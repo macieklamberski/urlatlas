@@ -15,14 +15,23 @@ const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/Home/NewsRss', isBuildOnly: true },
 ])
 
-// A team's pages sit under its name on the main host.
-const pages = pageRows([{ key: 'team', main: '{scheme}://{host}/{team}/{*}' }])
+// A team's pages sit under its name on the main host. Every other page on the domain is the
+// platform's own.
+const pages = pageRows([
+  {
+    key: 'team',
+    main: '{scheme}://www.laget.se/{team}/{*}',
+    aliases: ['{scheme}://laget.se/{team}/{*}'],
+  },
+  { key: 'platform', main: '{scheme}://laget.se/{*}' },
+  { key: 'platform', main: '{scheme}://{label}.{domain}/{*}' },
+])
 
 export const laget = {
   hosts,
   feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
   pages: definePageUrls(pages, {
-    hosts: { exact: hosts.exact },
+    hosts: { tenants: hosts.tenants },
     checks,
   }),
 } satisfies Platform

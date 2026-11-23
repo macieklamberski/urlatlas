@@ -7,7 +7,7 @@ const hosts = { tenants: ['hashnode.dev', 'hashnode.com'] }
 
 const feeds = feedRows([{ key: 'blog', main: '{scheme}://{host}/rss.xml' }])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const hashnode = {
   hosts,
