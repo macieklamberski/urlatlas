@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { teletype } from './teletype.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -26,6 +26,23 @@ const feedLeftAloneUrls = [
   'https://teletype.in/atom/bob/',
   'https://teletype.in/@bob',
   'https://example.com/rss/bob',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://teletype.in/@alice', 'blog', { username: 'alice' }],
+  ['https://teletype.in/@alice/BJiAh0PhG', 'blog', { username: 'alice', tail: 'BJiAh0PhG' }],
+  ['https://teletype.in/@%D0%B0%D0%BB%D0%B8%D1%81%D0%B0', 'blog', { username: 'алиса' }],
+  ['https://teletype.in/@%E0%A4%A', 'blog', { username: '%25E0%25A4%25A' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://teletype.in/',
+  'https://teletype.in/about',
+  'https://teletype.in/rss/alice',
+  'https://teletype.in/@',
+  'https://journal.teletype.in/',
+  'https://example.com/@alice',
+  'not-a-url',
 ]
 
 describe('teletype', () => {
@@ -116,6 +133,19 @@ describe('teletype', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [teletype])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = teletype.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(teletype.pages.read(value)).toBeUndefined()
     })
   })
 })
