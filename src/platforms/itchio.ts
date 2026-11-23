@@ -98,8 +98,8 @@ const pages = pageRows([
   { key: 'devlogs', main: 'https://itch.io/devlogs' },
   { key: 'section', main: 'https://itch.io/{section}/{*}' },
   { key: 'home', main: 'https://itch.io/{*}' },
-  { key: 'game', main: '{scheme}://{host}/{game}/{*}' },
-  { key: 'creator', main: '{scheme}://{host}' },
+  { key: 'game', main: '{scheme}://{creator}.{domain}/{game}/{*}' },
+  { key: 'creator', main: '{scheme}://{creator}.{domain}' },
 ])
 
 export const itchio = {

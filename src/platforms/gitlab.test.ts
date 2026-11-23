@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { gitlab } from './gitlab.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -56,6 +56,350 @@ const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://gitlab.com/alice/project/-/commits/feature/x?format=atom',
     { key: 'gitlab:branch-commits' },
+  ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/gitlab-org',
+    'namespace',
+    { host: 'gitlab.com', namespace: 'gitlab-org', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/groups/somegroup',
+    'group',
+    { host: 'gitlab.com', group: 'somegroup', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/groups/somegroup/subgroup',
+    'group',
+    { host: 'gitlab.com', group: 'somegroup/subgroup', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/groups/somegroup/subgroup/-/issues',
+    'group',
+    {
+      host: 'gitlab.com',
+      group: 'somegroup/subgroup',
+      feature: 'issues',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/users/someone',
+    'user',
+    { host: 'gitlab.com', user: 'someone', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/john.doe',
+    'namespace',
+    { host: 'gitlab.com', namespace: 'john.doe', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/alice.atom',
+    'namespace',
+    { host: 'gitlab.com', namespace: 'alice', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/alice.ATOM',
+    'namespace',
+    { host: 'gitlab.com', namespace: 'alice', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/john.doe.atom',
+    'namespace',
+    { host: 'gitlab.com', namespace: 'john.doe', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab',
+    'project',
+    { host: 'gitlab.com', project: 'gitlab-org/gitlab', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/issues',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/gitlab',
+      feature: 'issues',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/issues',
+    'project',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      feature: 'issues',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/commits/master',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/gitlab',
+      branch: 'master',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/tree/main',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/gitlab',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/gitlab',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/tree/main',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/group/tree',
+    'project',
+    { host: 'gitlab.com', project: 'group/tree', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://about.gitlab.com/blog/2024/05/01/some-post/',
+    'platform',
+    { label: 'about', domain: 'gitlab.com', tail: 'blog/2024/05/01/some-post', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/0xa.atom',
+    'namespace',
+    { host: 'gitlab.com', namespace: '0xa', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
+    'project',
+    { host: 'gitlab.com', project: 'bobgroup/bobapp', feature: 'tags', root: 'https://gitlab.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://gitlab.com',
+  'https://gitlab.example.com/team',
+  'https://gitlab.com/-/profile',
+  'https://gitlab.com/',
+  'https://gitlabtips.example.org/guides/ci-cache',
+  'https://gitlab.example.com/user/repo',
+  'https://gitlab.example.com/user/repo/-/issues',
+  'https://gitlab.example.com/group',
+  'https://example.com/group',
+  'https://example.com/group/project',
+  'http://gitlab.example.com:8080/team',
+  'not-a-url',
+]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/gitlab-org',
+    'namespace',
+    { namespace: 'gitlab-org', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/groups/somegroup',
+    'group',
+    { group: 'somegroup', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/groups/somegroup/subgroup',
+    'group',
+    { group: 'somegroup/subgroup', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/groups/somegroup/subgroup/-/issues',
+    'group',
+    { group: 'somegroup/subgroup', feature: 'issues', root: 'https://gitlab.com' },
+  ],
+  ['https://gitlab.com/users/someone', 'user', { user: 'someone', root: 'https://gitlab.com' }],
+  [
+    'https://gitlab.com/john.doe',
+    'namespace',
+    { namespace: 'john.doe', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/alice.atom',
+    'namespace',
+    { namespace: 'alice', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/alice.ATOM',
+    'namespace',
+    { namespace: 'alice', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/john.doe.atom',
+    'namespace',
+    { namespace: 'john.doe', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab',
+    'project',
+    { project: 'gitlab-org/gitlab', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/issues',
+    'project',
+    { project: 'gitlab-org/gitlab', feature: 'issues', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep',
+    'project',
+    { project: 'gitlab-org/security-products/analyzers/semgrep', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/issues',
+    'project',
+    {
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      feature: 'issues',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/commits/master',
+    'branch',
+    { project: 'gitlab-org/gitlab', branch: 'master', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/tree/main',
+    'branch',
+    { project: 'gitlab-org/gitlab', branch: 'main', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
+    'branch',
+    { project: 'gitlab-org/gitlab', branch: 'main', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
+    'branch',
+    {
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/tree/main',
+    'branch',
+    {
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
+    'branch',
+    {
+      project: 'gitlab-org/security-products/analyzers/semgrep',
+      branch: 'main',
+      root: 'https://gitlab.com',
+    },
+  ],
+  [
+    'https://gitlab.com/group/tree',
+    'project',
+    { project: 'group/tree', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://about.gitlab.com/blog/2024/05/01/some-post/',
+    'project',
+    { project: 'blog/2024/05/01/some-post', root: 'https://about.gitlab.com' },
+  ],
+  ['https://gitlab.com/0xa.atom', 'namespace', { namespace: '0xa', root: 'https://gitlab.com' }],
+  [
+    'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
+    'project',
+    { project: 'bobgroup/bobapp', feature: 'tags', root: 'https://gitlab.com' },
+  ],
+  [
+    'https://gitlab.example.com/team',
+    'namespace',
+    { namespace: 'team', root: 'https://gitlab.example.com' },
+  ],
+  [
+    'https://gitlabtips.example.org/guides/ci-cache',
+    'project',
+    { project: 'guides/ci-cache', root: 'https://gitlabtips.example.org' },
+  ],
+  [
+    'https://gitlab.example.com/user/repo',
+    'project',
+    { project: 'user/repo', root: 'https://gitlab.example.com' },
+  ],
+  [
+    'https://gitlab.example.com/user/repo/-/issues',
+    'project',
+    { project: 'user/repo', feature: 'issues', root: 'https://gitlab.example.com' },
+  ],
+  [
+    'https://gitlab.example.com/group',
+    'namespace',
+    { namespace: 'group', root: 'https://gitlab.example.com' },
+  ],
+  ['https://example.com/group', 'namespace', { namespace: 'group', root: 'https://example.com' }],
+  [
+    'https://example.com/group/project',
+    'project',
+    { project: 'group/project', root: 'https://example.com' },
+  ],
+  [
+    'http://gitlab.example.com:8080/team',
+    'namespace',
+    { namespace: 'team', root: 'http://gitlab.example.com:8080' },
   ],
 ]
 
@@ -379,5 +723,29 @@ describe('gitlab', () => {
 
       expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(gitlab.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

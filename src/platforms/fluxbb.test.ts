@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { fluxbb } from './fluxbb.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,69 @@ const feedValues: Array<string> = [
   'https://example.com/forum/extern.php?action=feed&fid=3&type=atom',
   'https://example.com/extern.php?action=feed&tid=7&type=atom',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/forums/viewforum.php?id=3',
+    'forum',
+    { forumId: '3', root: 'https://example.com/forums' },
+  ],
+  [
+    'https://example.com/viewtopic.php?id=42',
+    'topic',
+    { topicId: '42', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/forums/viewforum.php',
+    'board',
+    { script: 'viewforum.php', root: 'https://example.com/forums' },
+  ],
+  [
+    'https://example.com/forums/index.php',
+    'board',
+    { script: 'index.php', root: 'https://example.com/forums' },
+  ],
+  ['https://example.org/', 'board', { root: 'https://example.org' }],
+  [
+    'https://example.com/viewforum.php?id=1%26type%3DRSS',
+    'forum',
+    { forumId: '1&type=RSS', root: 'https://example.com' },
+  ],
+  [
+    'https://example.org/Viewforum.php?id=3',
+    'forum',
+    { forumId: '3', root: 'https://example.org' },
+  ],
+  ['https://example.org/index.php', 'board', { script: 'index.php', root: 'https://example.org' }],
+  [
+    'https://example.org/viewforum.php?id=3',
+    'forum',
+    { forumId: '3', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/viewtopic.php?id=7520',
+    'topic',
+    { topicId: '7520', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/Viewtopic.php?id=7520',
+    'topic',
+    { topicId: '7520', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/forums/index.php',
+    'board',
+    { script: 'index.php', root: 'https://example.org/forums' },
+  ],
+  [
+    'https://example.org/forums/index.PHP',
+    'board',
+    { script: 'index.PHP', root: 'https://example.org/forums' },
+  ],
+  ['https://example.org/forums', 'board', { root: 'https://example.org/forums' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('fluxbb', () => {
   describe('getFeedHint', () => {
@@ -155,6 +219,22 @@ describe('fluxbb', () => {
       const value = 'http://example.com/extern.php?action=feed&type=atom'
 
       expect(getMainFeedUrl(value, [fluxbb])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = fluxbb.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(fluxbb.pages.read(value, options)).toBeUndefined()
     })
   })
 })

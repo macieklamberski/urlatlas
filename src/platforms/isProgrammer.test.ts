@@ -26,32 +26,50 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['http://alice.is-programmer.com/', 'blog', { host: 'alice.is-programmer.com', scheme: 'http' }],
+  [
+    'http://alice.is-programmer.com/',
+    'blog',
+    { blog: 'alice', domain: 'is-programmer.com', scheme: 'http' },
+  ],
   [
     'http://alice.is-programmer.com/categories/1234/posts',
     'blog',
-    { host: 'alice.is-programmer.com', tail: 'categories/1234/posts', scheme: 'http' },
+    { blog: 'alice', domain: 'is-programmer.com', tail: 'categories/1234/posts', scheme: 'http' },
   ],
-  ['http://Alice.is-programmer.com/', 'blog', { host: 'alice.is-programmer.com', scheme: 'http' }],
+  [
+    'http://Alice.is-programmer.com/',
+    'blog',
+    { blog: 'alice', domain: 'is-programmer.com', scheme: 'http' },
+  ],
   [
     'http://alice.is-programmer.com/posts/12345.html',
     'post',
-    { host: 'alice.is-programmer.com', postId: '12345', scheme: 'http' },
+    { blog: 'alice', domain: 'is-programmer.com', postId: '12345', scheme: 'http' },
   ],
   [
     'http://alice.is-programmer.com/posts/12345',
     'post',
-    { host: 'alice.is-programmer.com', postId: '12345', scheme: 'http' },
+    { blog: 'alice', domain: 'is-programmer.com', postId: '12345', scheme: 'http' },
   ],
   [
     'http://alice.is-programmer.com/posts/latest',
     'blog',
-    { host: 'alice.is-programmer.com', tail: 'posts/latest', scheme: 'http' },
+    { blog: 'alice', domain: 'is-programmer.com', tail: 'posts/latest', scheme: 'http' },
   ],
   [
     'https://alice.is-programmer.com/',
     'blog',
-    { host: 'alice.is-programmer.com', scheme: 'https' },
+    { blog: 'alice', domain: 'is-programmer.com', scheme: 'https' },
+  ],
+  [
+    'http://dave.is-programmer.com/?format=rss',
+    'blog',
+    { blog: 'dave', domain: 'is-programmer.com', scheme: 'http' },
+  ],
+  [
+    'http://joe.is-programmer.com/posts/17753.rss',
+    'blog',
+    { blog: 'joe', domain: 'is-programmer.com', tail: 'posts/17753.rss', scheme: 'http' },
   ],
 ]
 

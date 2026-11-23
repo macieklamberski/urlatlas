@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { instatus } from './instatus.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -19,6 +19,30 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.instatus.com/en-us/history.rss', 'https://example.instatus.com/history.rss'],
   ['https://example.instatus.com/de/history.atom', 'https://example.instatus.com/history.atom'],
   ['https://example.instatus.com/zh-hant/history.rss', 'https://example.instatus.com/history.rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.instatus.com/', 'status', { host: 'alice.instatus.com', scheme: 'https' }],
+  ['https://instatus.com/', 'platform', { scheme: 'https' }],
+  [
+    'https://example.instatus.com/en-us/history.rss',
+    'status',
+    { host: 'example.instatus.com', tail: 'en-us/history.rss', scheme: 'https' },
+  ],
+  [
+    'https://example.instatus.com/en-us/history.atom',
+    'status',
+    { host: 'example.instatus.com', tail: 'en-us/history.atom', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://status.example.com/zh-tw',
+  'https://status.example.com/',
+  'https://status.example.com/history',
+  'https://status.example.com/default/cmsg8106700fq1aoau4cl0ddt',
+  'https://status.example.com/zh-tw/history/1',
+  'not-a-url',
 ]
 
 describe('instatus', () => {
@@ -198,6 +222,19 @@ describe('instatus', () => {
       const value = 'https://status.example.com/de/history.rss'
 
       expect(getMainFeedUrl(value, [instatus])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = instatus.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(instatus.pages.read(value)).toBeUndefined()
     })
   })
 })

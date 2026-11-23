@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { hashnode } from './hashnode.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,6 +17,39 @@ const feedLeftAloneUrls = [
   'https://example.hashnode.com/rss.xml',
   'https://example.hashnode.dev/some-article-slug',
   'https://example.com/rss.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://jane.hashnode.dev/', 'blog', { host: 'jane.hashnode.dev', scheme: 'https' }],
+  ['https://example.hashnode.dev', 'blog', { host: 'example.hashnode.dev', scheme: 'https' }],
+  ['https://example.hashnode.com', 'blog', { host: 'example.hashnode.com', scheme: 'https' }],
+  ['https://api.hashnode.dev', 'blog', { host: 'api.hashnode.dev', scheme: 'https' }],
+  [
+    'https://example.hashnode.dev/some-article-slug',
+    'blog',
+    { host: 'example.hashnode.dev', tail: 'some-article-slug', scheme: 'https' },
+  ],
+  [
+    'http://example.hashnode.dev/some-article-slug',
+    'blog',
+    { host: 'example.hashnode.dev', tail: 'some-article-slug', scheme: 'http' },
+  ],
+  [
+    'https://example.hashnode.com/rss.xml',
+    'blog',
+    { host: 'example.hashnode.com', tail: 'rss.xml', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://blog.example.hashnode.dev',
+  'https://hashnode.dev',
+  'https://www.hashnode.dev',
+  'https://hashnode.com',
+  'https://www.hashnode.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('hashnode', () => {
@@ -106,6 +140,19 @@ describe('hashnode', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hashnode])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hashnode.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hashnode.pages.read(value)).toBeUndefined()
     })
   })
 })
