@@ -120,6 +120,25 @@ describe('podomatic', () => {
       expect(pageFeeds?.getFeedUrl('show', params)).toBe(expected)
     })
 
+    it('should build the show feed on the subdomain of a show label', () => {
+      const value = {
+        scheme: 'https',
+        show: 'example-show',
+      }
+      const expected = 'https://example-show.podomatic.com/rss2.xml'
+
+      expect(podomatic.feeds.getFeedUrl('show', value)).toBe(expected)
+    })
+
+    it('should return undefined for a show label that holds a URL delimiter', () => {
+      const value = {
+        scheme: 'https',
+        show: 'alice@example.org',
+      }
+
+      expect(podomatic.feeds.getFeedUrl('show', value)).toBeUndefined()
+    })
+
     it('should return undefined for the show feed without a page', () => {
       expect(podomatic.feeds.getFeedUrl('show')).toBeUndefined()
     })

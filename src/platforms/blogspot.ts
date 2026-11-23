@@ -183,6 +183,17 @@ const feeds = feedRows([
     format: 'rss',
     isBuildOnly: true,
   },
+  // A post page on a blog's own domain links its comments feed, read under the page's root.
+  {
+    key: 'post-comments',
+    main: '{root}/feeds/{postId}/comments/default',
+    format: 'atom',
+  },
+  {
+    key: 'post-comments',
+    main: '{root}/feeds/{postId}/comments/default?alt=rss',
+    format: 'rss',
+  },
   {
     key: 'label',
     main: '{scheme}://{host}/feeds/posts/default/-/{labels*}',

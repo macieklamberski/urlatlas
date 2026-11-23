@@ -1,5 +1,5 @@
 import { decodePercent, isAnyOf, parseUrl } from 'trousse'
-import type { FeedFormat, FeedHint, Platform } from '../types.js'
+import type { FeedFormat, FeedHint, Platform, UrlReadOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { cutHref, parseQuery, type QueryPair, writeHref } from '../utils/queries.js'
@@ -67,7 +67,7 @@ type AltMatch = {
 type AltTable<Match extends AltMatch> = {
   getFeedHint: (url: string) => FeedHint | undefined
   getMainFeedUrl: (url: string) => string | undefined
-  read: (url: string) => Match | undefined
+  read: (url: string, options?: UrlReadOptions) => Match | undefined
 }
 
 type CleanedUrl<Match extends AltMatch> = {
@@ -82,17 +82,22 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
   table: Table,
   hostRegex: RegExp,
 ): Table => {
-  const readCleaned = (url: string): CleanedUrl<Match> | undefined => {
+  const readCleaned = (url: string, options?: UrlReadOptions): CleanedUrl<Match> | undefined => {
     // The table parses the URL, so a name is read here as the parser leaves it, as `%61lt`.
     const cleanedUrl = parseUrl(url)
 
-    // A URL on another host is none of the table's, so its query is never parsed.
-    if (!cleanedUrl || !hostRegex.test(cleanedUrl.hostname)) {
+    if (!cleanedUrl) {
+      return
+    }
+
+    // A URL on another host is none of the table's, so its query is never parsed. A read under a
+    // root reads any host.
+    if (!options && !hostRegex.test(cleanedUrl.hostname)) {
       return
     }
 
     const cleanedHref = dropDefaultAlt(cleanedUrl)
-    const match = table.read(cleanedHref)
+    const match = table.read(cleanedHref, options)
 
     if (!match) {
       return
@@ -103,7 +108,7 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
 
   return {
     ...table,
-    read: (url: string) => readCleaned(url)?.match,
+    read: (url: string, options?: UrlReadOptions) => readCleaned(url, options)?.match,
     getFeedHint: (url: string) => {
       const cleaned = readCleaned(url)
 

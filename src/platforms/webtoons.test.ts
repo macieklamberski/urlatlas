@@ -62,12 +62,25 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://www.webtoons.com/es/canvas/example-series/list?title_no=803012',
-    'series',
+    'canvas',
     {
       host: 'www.webtoons.com',
       language: 'es',
       genre: 'canvas',
       name: 'example-series',
+      titleNo: '803012',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.webtoons.com/en/canvas/example-series/episode-1/viewer?title_no=803012&episode_no=1',
+    'canvas',
+    {
+      host: 'www.webtoons.com',
+      language: 'en',
+      genre: 'canvas',
+      name: 'example-series',
+      episode: 'episode-1',
       titleNo: '803012',
       scheme: 'https',
     },
@@ -110,7 +123,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://www.webtoons.com/en/canvas/example-series/list?title_no=803012',
-    'series',
+    'canvas',
     {
       host: 'www.webtoons.com',
       language: 'en',
@@ -195,6 +208,18 @@ describe('webtoons', () => {
         'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88%20%E4%B8%8B/rss?title_no=681146'
 
       expect(webtoons.feeds.getFeedUrl('series', value)).toBe(expected)
+    })
+
+    it('should build the challenge feed of a Canvas series', () => {
+      const value = {
+        language: 'en',
+        genre: 'canvas',
+        name: 'example-series',
+        titleNo: '803012',
+      }
+      const expected = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=803012'
+
+      expect(webtoons.feeds.getFeedUrl('series', value, undefined, 'canvas')).toBe(expected)
     })
 
     it('should return undefined for a segment that is no language', () => {

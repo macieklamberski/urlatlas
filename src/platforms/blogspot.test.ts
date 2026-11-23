@@ -382,6 +382,43 @@ describe('blogspot', () => {
     })
   })
 
+  describe('read', () => {
+    it('should read the post comments feed of a custom domain on any host', () => {
+      const value = 'https://www.example.com/feeds/1234567/comments/default'
+      const options = { isAnyHost: true }
+      const expected = {
+        key: 'post-comments',
+        params: { postId: '1234567', root: 'https://www.example.com' },
+      }
+
+      expect(blogspot.feeds.read(value, options)).toMatchObject(expected)
+    })
+
+    it('should read the RSS post comments feed of a custom domain on any host', () => {
+      const value = 'https://www.example.com/feeds/1234567/comments/default?alt=rss'
+      const options = { isAnyHost: true }
+      const expected: FeedFormat = 'rss'
+      const feed = blogspot.feeds.read(value, options)
+
+      expect(feed?.row.format).toBe(expected)
+    })
+
+    it('should read the post comments feed of a custom domain with its default alt dropped', () => {
+      const value = 'https://www.example.com/feeds/1234567/comments/default?alt=atom'
+      const options = { root: 'https://www.example.com' }
+      const expected: FeedFormat = 'atom'
+      const feed = blogspot.feeds.read(value, options)
+
+      expect(feed?.row.format).toBe(expected)
+    })
+
+    it('should return undefined for the post comments feed of a custom domain without options', () => {
+      const value = 'https://www.example.com/feeds/1234567/comments/default'
+
+      expect(blogspot.feeds.read(value)).toBeUndefined()
+    })
+  })
+
   describe('getMainFeedUrl', () => {
     it('should return undefined for a feed on a custom domain', () => {
       const value = 'http://www.example.org/feeds/posts/default'
