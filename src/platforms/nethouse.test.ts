@@ -31,7 +31,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.nethouse.ru/articles',
     'site',
-    { site: 'alice', domain: 'nethouse.ru', tail: 'articles', scheme: 'https' },
+    { site: 'alice', domain: 'nethouse.ru', scheme: 'https' },
   ],
   ['https://bob.nethouse.me/', 'site', { site: 'bob', domain: 'nethouse.me', scheme: 'https' }],
   ['http://alice.nethouse.ru/', 'site', { site: 'alice', domain: 'nethouse.ru', scheme: 'http' }],

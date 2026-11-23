@@ -50,13 +50,9 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.twoday.net/stories/1022710479/',
     'blog',
-    { host: 'alice.twoday.net', tail: 'stories/1022710479', scheme: 'https' },
+    { host: 'alice.twoday.net', scheme: 'https' },
   ],
-  [
-    'https://alice.twoday.net/topics/',
-    'blog',
-    { host: 'alice.twoday.net', tail: 'topics', scheme: 'https' },
-  ],
+  ['https://alice.twoday.net/topics/', 'blog', { host: 'alice.twoday.net', scheme: 'https' }],
   [
     'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
     'topic',
@@ -85,7 +81,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.twoday.net/stories/1022710479/',
     'blog',
-    { host: 'alice.twoday.net', tail: 'stories/1022710479', scheme: 'http' },
+    { host: 'alice.twoday.net', scheme: 'http' },
   ],
   [
     'http://alice.twoday.net/topics/Wo+der+Hase+hinlief/',

@@ -13,9 +13,9 @@ const pageCases: Array<PageCase> = [
   [
     'https://mobilizon.fr/@framasoft/events',
     'group',
-    { group: 'framasoft', tail: 'events', root: 'https://mobilizon.fr' },
+    { group: 'framasoft', root: 'https://mobilizon.fr' },
   ],
-  ['https://mobilizon.fr/search', 'instance', { tail: 'search', root: 'https://mobilizon.fr' }],
+  ['https://mobilizon.fr/search', 'instance', { root: 'https://mobilizon.fr' }],
   ['https://mobilizon.fr/', 'instance', { root: 'https://mobilizon.fr' }],
   ['http://mobilizon.fr/@framasoft', 'group', { group: 'framasoft', root: 'http://mobilizon.fr' }],
 ]

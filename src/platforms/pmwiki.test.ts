@@ -10,26 +10,22 @@ const feedValues: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://example.com/Main/HomePage',
-    'page',
-    { group: 'Main', tail: 'HomePage', root: 'https://example.com' },
-  ],
+  ['https://example.com/Main/HomePage', 'page', { group: 'Main', root: 'https://example.com' }],
   ['https://example.com/Projects', 'page', { group: 'Projects', root: 'https://example.com' }],
   [
     'https://example.com/wiki/Cookbook/WebFeeds',
     'page',
-    { group: 'Cookbook', tail: 'WebFeeds', root: 'https://example.com/wiki' },
+    { group: 'Cookbook', root: 'https://example.com/wiki' },
   ],
   [
     'https://example.com/index.php/Main/RecentChanges',
     'page',
-    { group: 'Main', tail: 'RecentChanges', root: 'https://example.com/index.php' },
+    { group: 'Main', root: 'https://example.com/index.php' },
   ],
   [
     'https://example.com/Projects/Router-Tools',
     'page',
-    { group: 'Projects', tail: 'Router-Tools', root: 'https://example.com' },
+    { group: 'Projects', root: 'https://example.com' },
   ],
   [
     'https://example.com/pmwiki.php?n=Main.HomePage',

@@ -23,7 +23,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://pleroma.example/users/alice/feed.atom',
     'profile',
-    { username: 'alice', tail: 'feed.atom', root: 'https://pleroma.example' },
+    { username: 'alice', root: 'https://pleroma.example' },
   ],
   [
     'https://pleroma.example/@alice',

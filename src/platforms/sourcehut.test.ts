@@ -55,11 +55,7 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
-  [
-    'https://git.sr.ht/~example/project/log/main',
-    'repo',
-    { owner: 'example', repo: 'project', tail: 'log/main' },
-  ],
+  ['https://git.sr.ht/~example/project/log/main', 'repo', { owner: 'example', repo: 'project' }],
   ['https://sr.ht/~example/', 'user', { owner: 'example' }],
   ['https://git.sr.ht/~example', 'user', { owner: 'example' }],
   ['https://todo.sr.ht/~example/', 'user', { owner: 'example' }],

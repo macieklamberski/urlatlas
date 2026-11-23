@@ -28,7 +28,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.overblog.com/2024/01/post',
     'blog',
-    { host: 'alice.overblog.com', tail: '2024/01/post', scheme: 'https' },
+    { host: 'alice.overblog.com', scheme: 'https' },
   ],
   ['https://alice.over.blog/', 'blog', { host: 'alice.over.blog', scheme: 'https' }],
   ['http://alice.over-blog.fr/', 'blog', { host: 'alice.over-blog.fr', scheme: 'http' }],

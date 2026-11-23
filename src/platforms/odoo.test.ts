@@ -18,12 +18,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/blog/news-1/ubuntu-touch-q-a-199-4013',
     'blog',
-    { blog: 'news-1', tail: 'ubuntu-touch-q-a-199-4013', root: 'https://example.com' },
+    { blog: 'news-1', root: 'https://example.com' },
   ],
   [
     'https://example.com/blog/news-1/post/a-post-12',
     'blog',
-    { blog: 'news-1', tail: 'post/a-post-12', root: 'https://example.com' },
+    { blog: 'news-1', root: 'https://example.com' },
   ],
   [
     'https://example.com/fr_FR/blog/actualites-5',

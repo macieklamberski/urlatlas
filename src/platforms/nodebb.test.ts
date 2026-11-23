@@ -20,18 +20,18 @@ const pageCases: Array<PageCase> = [
   [
     'https://forum.example/topic/42/some-title',
     'topic',
-    { topicId: '42', tail: 'some-title', root: 'https://forum.example' },
+    { topicId: '42', root: 'https://forum.example' },
   ],
   [
     'https://forum.example/category/3/general',
     'category',
-    { categoryId: '3', tail: 'general', root: 'https://forum.example' },
+    { categoryId: '3', root: 'https://forum.example' },
   ],
   ['https://forum.example/topic/1', 'topic', { topicId: '1', root: 'https://forum.example' }],
   [
     'https://forum.example/topic/180abc/who-is-using-nodebb',
     'forum',
-    { tail: 'topic/180abc/who-is-using-nodebb', root: 'https://forum.example' },
+    { root: 'https://forum.example' },
   ],
   [
     'https://forum.example/category/1',
@@ -41,13 +41,13 @@ const pageCases: Array<PageCase> = [
   [
     'https://forum.example/category/2abc/general-discussion',
     'forum',
-    { tail: 'category/2abc/general-discussion', root: 'https://forum.example' },
+    { root: 'https://forum.example' },
   ],
-  ['https://forum.example/recent', 'forum', { tail: 'recent', root: 'https://forum.example' }],
+  ['https://forum.example/recent', 'forum', { root: 'https://forum.example' }],
   [
     'https://forum.example/forum/topic/42/x',
     'topic',
-    { topicId: '42', tail: 'x', root: 'https://forum.example/forum' },
+    { topicId: '42', root: 'https://forum.example/forum' },
   ],
   ['https://forum.example/', 'forum', { root: 'https://forum.example' }],
 ]

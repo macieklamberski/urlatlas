@@ -21,7 +21,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.bigcartel.com/product/a-print',
     'store',
-    { store: 'alice', domain: 'bigcartel.com', tail: 'product/a-print', scheme: 'https' },
+    { store: 'alice', domain: 'bigcartel.com', scheme: 'https' },
   ],
   [
     'http://alice.bigcartel.com/',

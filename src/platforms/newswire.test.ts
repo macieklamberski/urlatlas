@@ -32,7 +32,6 @@ const pageCases: Array<PageCase> = [
     {
       newsroom: 'acme',
       domain: 'newswire.com',
-      tail: 'news/acme-opens-a-new-office-12345678',
       scheme: 'https',
     },
   ],
@@ -52,7 +51,6 @@ const pageCases: Array<PageCase> = [
     {
       newsroom: 'acme',
       domain: 'newswire.com',
-      tail: 'browse/beat/business-marketing/extra',
       scheme: 'https',
     },
   ],
@@ -79,17 +77,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://acme.newswire.com/browse/social/twitter',
     'newsroom',
-    { newsroom: 'acme', domain: 'newswire.com', tail: 'browse/social/twitter', scheme: 'https' },
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [
     'https://acme.newswire.com/browse/podcasts',
     'newsroom',
-    { newsroom: 'acme', domain: 'newswire.com', tail: 'browse/podcasts', scheme: 'https' },
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [
     'https://acme.newswire.com/browse/tag/marketing',
     'newsroom',
-    { newsroom: 'acme', domain: 'newswire.com', tail: 'browse/tag/marketing', scheme: 'https' },
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [
     'https://mediaroom.newswire.com/',

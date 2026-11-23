@@ -13,11 +13,7 @@ const feedValues: Array<string> = [
 
 const pageCases: Array<PageCase> = [
   ['https://example.org/c/news', 'channel', { name: 'news', root: 'https://example.org' }],
-  [
-    'https://example.org/c/news/videos',
-    'channel',
-    { name: 'news', tail: 'videos', root: 'https://example.org' },
-  ],
+  ['https://example.org/c/news/videos', 'channel', { name: 'news', root: 'https://example.org' }],
   [
     'https://example.org/c/news@example.com',
     'channel',
@@ -34,11 +30,11 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.org/a/alice/video-channels',
     'account',
-    { name: 'alice', tail: 'video-channels', root: 'https://example.org' },
+    { name: 'alice', root: 'https://example.org' },
   ],
   ['https://example.org/C/news', 'channel', { name: 'news', root: 'https://example.org' }],
   ['https://example.org/c/caf%C3%A9', 'channel', { name: 'café', root: 'https://example.org' }],
-  ['https://example.org/w/abc123', 'instance', { tail: 'w/abc123', root: 'https://example.org' }],
+  ['https://example.org/w/abc123', 'instance', { root: 'https://example.org' }],
   ['https://example.org/', 'instance', { root: 'https://example.org' }],
 ]
 

@@ -509,24 +509,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.ning.com/group/hikers/page/about',
     'group',
-    { group: 'hikers', tail: 'page/about', root: 'https://example.ning.com' },
+    { group: 'hikers', root: 'https://example.ning.com' },
   ],
   ['https://example.ning.com/', 'home', { root: 'https://example.ning.com' }],
-  [
-    'https://example.com/profiles/blogs/a-post',
-    'home',
-    { tail: 'profiles/blogs/a-post', root: 'https://example.com' },
-  ],
-  [
-    'https://example.com/forum/topics/',
-    'home',
-    { tail: 'forum/topics', root: 'https://example.com' },
-  ],
-  [
-    'https://example.com/forum/topics/a/b',
-    'home',
-    { tail: 'forum/topics/a/b', root: 'https://example.com' },
-  ],
+  ['https://example.com/profiles/blogs/a-post', 'home', { root: 'https://example.com' }],
+  ['https://example.com/forum/topics/', 'home', { root: 'https://example.com' }],
+  ['https://example.com/forum/topics/a/b', 'home', { root: 'https://example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

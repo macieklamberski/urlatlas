@@ -22,7 +22,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.lepodcast.fr/2024/01/post',
     'show',
-    { host: 'alice.lepodcast.fr', tail: '2024/01/post', scheme: 'https' },
+    { host: 'alice.lepodcast.fr', scheme: 'https' },
   ],
   ['http://alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'http' }],
 ]

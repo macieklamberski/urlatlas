@@ -32,11 +32,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.postype.com/@example', 'channel', { channel: 'example' }],
   ['https://postype.com/@example', 'channel', { channel: 'example' }],
-  [
-    'https://www.postype.com/@example/post/23216701',
-    'post',
-    { channel: 'example', tail: 'post/23216701' },
-  ],
+  ['https://www.postype.com/@example/post/23216701', 'post', { channel: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [

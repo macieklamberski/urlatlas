@@ -22,7 +22,6 @@ const pageCases: Array<PageCase> = [
     'show',
     {
       host: 'alice-podcast.jellypod.com',
-      tail: 'episodes/0b6f2c1e-4d3a-4f5b-9c8d-7e6f5a4b3c2d',
       scheme: 'https',
     },
   ],
@@ -34,7 +33,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice-podcast.jellypod.com/rss',
     'show',
-    { host: 'alice-podcast.jellypod.com', tail: 'rss', scheme: 'https' },
+    { host: 'alice-podcast.jellypod.com', scheme: 'https' },
   ],
 ]
 

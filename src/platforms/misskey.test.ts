@@ -12,11 +12,7 @@ const feedValues: Array<string> = [
 
 const pageCases: Array<PageCase> = [
   ['https://misskey.io/@alice', 'profile', { username: 'alice', root: 'https://misskey.io' }],
-  [
-    'https://misskey.io/@alice/notes',
-    'profile',
-    { username: 'alice', tail: 'notes', root: 'https://misskey.io' },
-  ],
+  ['https://misskey.io/@alice/notes', 'profile', { username: 'alice', root: 'https://misskey.io' }],
   [
     'https://misskey.io/@alice@mastodon.social',
     'profile',

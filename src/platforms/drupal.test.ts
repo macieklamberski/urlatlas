@@ -11,8 +11,8 @@ const feedValues: Array<string> = [
 
 const pageCases: Array<PageCase> = [
   ['https://example.com/', 'site', { root: 'https://example.com' }],
-  ['https://example.com/site/node/1', 'site', { tail: 'site/node/1', root: 'https://example.com' }],
-  ['http://example.com:8080/node/1', 'site', { tail: 'node/1', root: 'http://example.com:8080' }],
+  ['https://example.com/site/node/1', 'site', { root: 'https://example.com' }],
+  ['http://example.com:8080/node/1', 'site', { root: 'http://example.com:8080' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

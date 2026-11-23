@@ -35,27 +35,27 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.wixsite.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite', tail: 'blog' },
+    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite' },
   ],
   [
     'https://alice.wixstudio.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixstudio.com', site: 'mysite', tail: 'blog' },
+    { scheme: 'https', host: 'alice.wixstudio.com', site: 'mysite' },
   ],
   [
     'http://account.wixsite.com/mysite/post/hello',
     'freeSite',
-    { scheme: 'http', host: 'account.wixsite.com', site: 'mysite', tail: 'post/hello' },
+    { scheme: 'http', host: 'account.wixsite.com', site: 'mysite' },
   ],
   [
     'https://www.alice.wixsite.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'www.alice.wixsite.com', site: 'mysite', tail: 'blog' },
+    { scheme: 'https', host: 'www.alice.wixsite.com', site: 'mysite' },
   ],
   [
     'https://www.alice.wixstudio.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'www.alice.wixstudio.com', site: 'mysite', tail: 'blog' },
+    { scheme: 'https', host: 'www.alice.wixstudio.com', site: 'mysite' },
   ],
 ]
 

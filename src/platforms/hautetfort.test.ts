@@ -49,14 +49,13 @@ const pageCases: Array<PageCase> = [
     {
       blog: 'alice',
       domain: 'hautetfort.com',
-      tail: 'archive/2016/06/15/erin-smith-5815631.html',
       scheme: 'http',
     },
   ],
   [
     'http://alice.hautetfort.com/about.html',
     'blog',
-    { blog: 'alice', domain: 'hautetfort.com', tail: 'about.html', scheme: 'http' },
+    { blog: 'alice', domain: 'hautetfort.com', scheme: 'http' },
   ],
   [
     'http://alice.hautetfort.com/histoire/',
@@ -75,7 +74,6 @@ const pageCases: Array<PageCase> = [
       blog: 'alice',
       domain: 'hautetfort.com',
       category: 'histoire',
-      tail: 'index-2.html',
       scheme: 'http',
     },
   ],
@@ -87,7 +85,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://carol.blogspirit.com/atom.xml',
     'blog',
-    { blog: 'carol', domain: 'blogspirit.com', tail: 'atom.xml', scheme: 'http' },
+    { blog: 'carol', domain: 'blogspirit.com', scheme: 'http' },
   ],
 ]
 

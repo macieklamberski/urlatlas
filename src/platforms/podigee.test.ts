@@ -33,7 +33,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.podigee.io/2024/01/post',
     'podcast',
-    { host: 'alice.podigee.io', tail: '2024/01/post', scheme: 'https' },
+    { host: 'alice.podigee.io', scheme: 'https' },
   ],
   ['http://alice.podigee.io/', 'podcast', { host: 'alice.podigee.io', scheme: 'http' }],
 ]

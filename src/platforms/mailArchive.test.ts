@@ -54,7 +54,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'www.mail-archive.com',
       list: 'alice@example.org',
-      tail: 'msg43000.html',
       scheme: 'https',
     },
   ],
@@ -64,7 +63,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'mail-archive.com',
       list: 'alice@lists.example.org',
-      tail: 'info.html',
       scheme: 'https',
     },
   ],
@@ -76,17 +74,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.mail-archive.com/a%20b@example.org/msg1.html',
     'list',
-    { host: 'www.mail-archive.com', list: 'a b@example.org', tail: 'msg1.html', scheme: 'https' },
+    { host: 'www.mail-archive.com', list: 'a b@example.org', scheme: 'https' },
   ],
   [
     'https://www.mail-archive.com/dev%2Fnull@example.org/',
     'list',
-    { host: 'www.mail-archive.com', list: 'dev%2Fnull@example.org', scheme: 'https' },
+    { host: 'www.mail-archive.com', list: 'dev/null@example.org', scheme: 'https' },
   ],
   [
     'http://www.mail-archive.com/alice@example.org/msg1.html',
     'list',
-    { host: 'www.mail-archive.com', list: 'alice@example.org', tail: 'msg1.html', scheme: 'http' },
+    { host: 'www.mail-archive.com', list: 'alice@example.org', scheme: 'http' },
   ],
 ]
 

@@ -27,9 +27,9 @@ const table = defineFeedUrls('feedburner', feeds, { keptParams: [] })
 // A path that starts with `~` is a click-through link to a post, as `/~r/{feed}/~3/{id}`. It is
 // no feed, and it still moves to the main host as every FeedBurner URL does.
 const getFeedHint = (url: string): FeedHint | undefined => {
-  const path = table.read(url)?.params.path
+  const [segment] = table.read(url)?.params.path ?? []
 
-  if (!path || startsWithAnyOf(path, '~')) {
+  if (!segment || startsWithAnyOf(segment, '~')) {
     return
   }
 

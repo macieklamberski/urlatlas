@@ -20,7 +20,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.ocnk.net/product/12',
     'shop',
-    { shop: 'alice', domain: 'ocnk.net', tail: 'product/12', scheme: 'https' },
+    { shop: 'alice', domain: 'ocnk.net', scheme: 'https' },
   ],
   ['http://alice.ocnk.net/', 'shop', { shop: 'alice', domain: 'ocnk.net', scheme: 'http' }],
   ['https://ocnk.net/', 'platform', { host: 'ocnk.net', scheme: 'https' }],

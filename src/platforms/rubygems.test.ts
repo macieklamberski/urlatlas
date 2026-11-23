@@ -63,11 +63,7 @@ const pageCases: Array<PageCase> = [
   ['https://rubygems.org/', 'home', {}],
   ['https://rubygems.org/gems/example', 'gem', { gem: 'example' }],
   ['https://rubygems.org/gems/example-gem', 'gem', { gem: 'example-gem' }],
-  [
-    'https://rubygems.org/gems/example_gem/versions/1.0.0',
-    'gem',
-    { gem: 'example_gem', tail: 'versions/1.0.0' },
-  ],
+  ['https://rubygems.org/gems/example_gem/versions/1.0.0', 'gem', { gem: 'example_gem' }],
   ['https://rubygems.org/Gems/ExampleGem', 'gem', { gem: 'ExampleGem' }],
 ]
 

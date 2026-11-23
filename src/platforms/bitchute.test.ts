@@ -55,7 +55,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.bitchute.com/channel/example/videos/',
     'channel',
-    { host: 'www.bitchute.com', channel: 'example', tail: 'videos', scheme: 'https' },
+    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
   ],
   [
     'https://www.bitchute.com/Channel/example/',

@@ -76,19 +76,18 @@ const pageCases: Array<PageCase> = [
     {
       newspage: 'example',
       domain: 'noticeable.news',
-      tail: 'publications/a-post',
       scheme: 'https',
     },
   ],
   [
     'https://example.noticeable.news/labels/api,bug-fix',
     'newspage',
-    { newspage: 'example', domain: 'noticeable.news', tail: 'labels/api,bug-fix', scheme: 'https' },
+    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
   ],
   [
     'https://example.noticeable.news/labels/',
     'newspage',
-    { newspage: 'example', domain: 'noticeable.news', tail: 'labels', scheme: 'https' },
+    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
   ],
   ['https://noticeable.news/', 'platform', { host: 'noticeable.news', scheme: 'https' }],
   ['https://www.noticeable.news/', 'platform', { host: 'www.noticeable.news', scheme: 'https' }],
@@ -109,7 +108,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://changelog.example.com/labels/api,bug-fix',
     'newspage',
-    { tail: 'labels/api,bug-fix', root: 'https://changelog.example.com' },
+    { root: 'https://changelog.example.com' },
   ],
 ]
 

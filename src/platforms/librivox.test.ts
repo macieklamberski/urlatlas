@@ -29,10 +29,10 @@ const pageCases: Array<PageCase> = [
     'audiobook',
     { slug: 'pride-and-prejudice-by-jane-austen' },
   ],
-  ['https://librivox.org/author/85', 'site', { tail: 'author/85' }],
-  ['https://librivox.org/pages/librivox-feeds/', 'site', { tail: 'pages/librivox-feeds' }],
+  ['https://librivox.org/author/85', 'site', {}],
+  ['https://librivox.org/pages/librivox-feeds/', 'site', {}],
   ['https://librivox.org/', 'site', {}],
-  ['https://librivox.org/rss/12345', 'site', { tail: 'rss/12345' }],
+  ['https://librivox.org/rss/12345', 'site', {}],
 ]
 
 const refusedPageValues: Array<string> = [

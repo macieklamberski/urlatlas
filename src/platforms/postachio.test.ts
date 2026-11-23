@@ -25,7 +25,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.postach.io/2024/01/post',
     'site',
-    { subdomain: 'alice', domain: 'postach.io', tail: '2024/01/post', scheme: 'https' },
+    { subdomain: 'alice', domain: 'postach.io', scheme: 'https' },
   ],
   [
     'http://alice.postach.io/',

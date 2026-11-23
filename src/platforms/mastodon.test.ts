@@ -19,7 +19,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/users/Bob/statuses/1',
     'profile',
-    { username: 'Bob', tail: 'statuses/1', root: 'https://example.com' },
+    { username: 'Bob', root: 'https://example.com' },
   ],
   ['https://example.com/@user/', 'profile', { username: 'user', root: 'https://example.com' }],
   ['https://example.com/@user.rss', 'profile', { username: 'user', root: 'https://example.com' }],
@@ -43,7 +43,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/@user/117299324947033108',
     'profile',
-    { username: 'user', tail: '117299324947033108', root: 'https://example.com' },
+    { username: 'user', root: 'https://example.com' },
   ],
   [
     'https://example.com/@user/with_replies',
@@ -70,7 +70,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/@user/tagged',
     'profile',
-    { username: 'user', tail: 'tagged', root: 'https://example.com' },
+    { username: 'user', root: 'https://example.com' },
   ],
   [
     'https://example.com/tags/javascript/',

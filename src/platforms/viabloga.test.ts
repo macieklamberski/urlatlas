@@ -39,7 +39,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.viabloga.com/news/canal-du-midi',
     'blog',
-    { host: 'alice.viabloga.com', tail: 'news/canal-du-midi', scheme: 'http' },
+    { host: 'alice.viabloga.com', scheme: 'http' },
   ],
   [
     'http://alice.viabloga.com/cinema.shtml',

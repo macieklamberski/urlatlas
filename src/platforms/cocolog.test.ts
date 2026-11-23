@@ -53,7 +53,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'example.cocolog-nifty.com',
       blog: 'blog',
-      tail: '2024/01/post-1a2b.html',
       scheme: 'https',
     },
   ],
@@ -63,7 +62,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'example.air-nifty.com',
       blog: 'consulting',
-      tail: 'cat12345/index.html',
       scheme: 'http',
     },
   ],
@@ -75,12 +73,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.cocolog-nifty.com/.shared/js/ax.js',
     'home',
-    { host: 'example.cocolog-nifty.com', tail: '.shared/js/ax.js', scheme: 'https' },
+    { host: 'example.cocolog-nifty.com', scheme: 'https' },
   ],
   [
     'https://example.cocolog-nifty.com/about.html',
     'home',
-    { host: 'example.cocolog-nifty.com', tail: 'about.html', scheme: 'https' },
+    { host: 'example.cocolog-nifty.com', scheme: 'https' },
   ],
 ]
 

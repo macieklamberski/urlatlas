@@ -50,7 +50,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.gcs-web.com/news-releases',
     'site',
-    { host: 'example.gcs-web.com', tail: 'news-releases', scheme: 'https' },
+    { host: 'example.gcs-web.com', scheme: 'https' },
   ],
   ['https://gcs-web.com/', 'platform', { scheme: 'https' }],
   ['https://www.gcs-web.com/', 'platform', { scheme: 'https' }],
@@ -58,27 +58,27 @@ const pageCases: Array<PageCase> = [
   [
     'http://example.gcs-web.com/news-releases',
     'site',
-    { host: 'example.gcs-web.com', tail: 'news-releases', scheme: 'http' },
+    { host: 'example.gcs-web.com', scheme: 'http' },
   ],
   [
     'https://example.gcs-web.com/rss/news-releases.xml',
     'site',
-    { host: 'example.gcs-web.com', tail: 'rss/news-releases.xml', scheme: 'https' },
+    { host: 'example.gcs-web.com', scheme: 'https' },
   ],
   [
     'https://example.gcs-web.com/rss/sec-filings.xml?items=15&sub_group=4',
     'site',
-    { host: 'example.gcs-web.com', tail: 'rss/sec-filings.xml', scheme: 'https' },
+    { host: 'example.gcs-web.com', scheme: 'https' },
   ],
   [
     'https://example.gcs-web.com/rss/news-releases.xml?category=Corporate%2FFinancial',
     'site',
-    { host: 'example.gcs-web.com', tail: 'rss/news-releases.xml', scheme: 'https' },
+    { host: 'example.gcs-web.com', scheme: 'https' },
   ],
   [
     'https://example.gcs-web.com/rss/news-releases.xml?items=15',
     'site',
-    { host: 'example.gcs-web.com', tail: 'rss/news-releases.xml', scheme: 'https' },
+    { host: 'example.gcs-web.com', scheme: 'https' },
   ],
 ]
 
