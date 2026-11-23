@@ -127,11 +127,7 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'www.tandfonline.com', code: 'rjhr20', tail: 'current', scheme: 'https' },
   ],
-  [
-    'https://onlinelibrary.wiley.com/journal/15214095',
-    'journal',
-    { host: 'onlinelibrary.wiley.com', code: '15214095', scheme: 'https' },
-  ],
+  ['https://onlinelibrary.wiley.com/journal/15214095', 'wiley-journal', { code: '15214095' }],
   [
     'https://dl.acm.org/toc/tog/current',
     'journal',
@@ -149,8 +145,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://onlinelibrary.wiley.com/toc/15406261/2025/80/1',
-    'journal',
-    { host: 'onlinelibrary.wiley.com', code: '15406261', tail: '2025/80/1', scheme: 'https' },
+    'wiley-journal',
+    { code: '15406261', tail: '2025/80/1' },
   ],
   [
     'https://www.nejm.org/TOC/evid/current',
@@ -172,16 +168,8 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'www.tandfonline.com', code: 'tprs20', tail: 'current', scheme: 'https' },
   ],
-  [
-    'https://onlinelibrary.wiley.com/journal/15406261',
-    'journal',
-    { host: 'onlinelibrary.wiley.com', code: '15406261', scheme: 'https' },
-  ],
-  [
-    'http://onlinelibrary.wiley.com/journal/15406261',
-    'journal',
-    { host: 'onlinelibrary.wiley.com', code: '15406261', scheme: 'http' },
-  ],
+  ['https://onlinelibrary.wiley.com/journal/15406261', 'wiley-journal', { code: '15406261' }],
+  ['http://onlinelibrary.wiley.com/journal/15406261', 'wiley-journal', { code: '15406261' }],
   [
     'http://www.tandfonline.com/toc/tprs20/current',
     'journal',

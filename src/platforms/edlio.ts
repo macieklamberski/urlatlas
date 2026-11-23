@@ -20,7 +20,8 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A school runs on its own domain, and a class page names the class.
+const pages = pageRows([{ key: 'class', main: '{root}/apps/classes/{classId}/{*}' }])
 
 export const edlio = {
   hosts,

@@ -1,6 +1,54 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { diaspora } from './diaspora.js'
+
+const pageCases: Array<PageCase> = [
+  ['https://example.org/u/alice', 'user', { username: 'alice', root: 'https://example.org' }],
+  ['https://example.org/U/alice', 'user', { username: 'alice', root: 'https://example.org' }],
+  [
+    'https://example.org/u/alice.atom',
+    'user',
+    { username: 'alice.atom', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice',
+    'public',
+    { username: 'alice', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice.atom',
+    'public',
+    { username: 'alice', format: 'atom', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice.atom.atom',
+    'public',
+    { username: 'alice.atom', format: 'atom', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice.123',
+    'public',
+    { username: 'alice', format: '123', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/people/a6d160218ed02ee7',
+    'people',
+    { username: 'a6d160218ed02ee7', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/People/a6d160218ed02ee7',
+    'people',
+    { username: 'a6d160218ed02ee7', root: 'https://example.org' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.org/stream',
+  'https://example.org/',
+  'not-a-url',
+]
 
 describe('diaspora', () => {
   describe('getFeedHint', () => {
@@ -82,6 +130,22 @@ describe('diaspora', () => {
       const value = 'http://example.org/public/alice.atom'
 
       expect(getMainFeedUrl(value, [diaspora])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = diaspora.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(diaspora.pages.read(value, options)).toBeUndefined()
     })
   })
 })
