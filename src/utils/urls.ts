@@ -15,6 +15,10 @@ export const wordDotOrHyphenRegex = /^[\w.-]+$/
 export const alphanumericOrHyphenRegex = /^[a-z0-9-]+$/i
 // Hex digits and hyphens.
 export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
+// A file name ending in `.php`.
+export const phpFileRegex = /^.*\.php$/i
+// A file name ending in `.htm` or `.html`.
+export const htmlFileRegex = /^.*\.html?$/i
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // A brand's domain under any top-level domain of two or more letters, or under a `co.` or `com.`

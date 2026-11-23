@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { phpFileRegex } from '../utils/urls.js'
 
 // A wiki of any domain is known only by its marker, so its feed is built here but not claimed. A
 // wiki served from its directory names no script in its URLs.
@@ -10,7 +11,13 @@ const feeds = feedRows([
   { key: 'recent-changes', main: '{root}/?cmd=rss' },
 ])
 
-const pages = pageRows([])
+// A wiki's script ends in `.php`, and its default stylesheet sits in a `skin/` directory under the
+// wiki's root.
+const pages = pageRows([
+  { key: 'skin', main: '{root}/skin/{*}' },
+  { key: 'script', main: '{root}/{*}', checks: { tail: phpFileRegex } },
+  { key: 'page', main: '{root}/{*}' },
+])
 
 export const pukiwiki = {
   feeds: defineFeedUrls('pukiwiki', feeds),

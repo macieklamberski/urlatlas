@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedMainUrlCase } from './cases.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { tistory } from './tistory.js'
 
 const feedClaimUrls = [
@@ -25,6 +25,24 @@ const feedLeftAloneUrls = [
   'https://alice.tistory.com/123',
   'https://tistory.com/feed',
   'https://example.com/feed',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.tistory.com/', 'blog', { host: 'example.tistory.com', scheme: 'https' }],
+  ['https://alice.tistory.com', 'blog', { host: 'alice.tistory.com', scheme: 'https' }],
+  ['https://alice.tistory.com/123', 'blog', { host: 'alice.tistory.com', scheme: 'https' }],
+  ['http://alice.tistory.com/123', 'blog', { host: 'alice.tistory.com', scheme: 'http' }],
+  ['https://alice.tistory.com/feed', 'blog', { host: 'alice.tistory.com', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://tistory.com/',
+  'https://example.com/',
+  'https://blog.example.tistory.com',
+  'https://tistory.com',
+  'https://www.tistory.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('tistory', () => {
@@ -124,6 +142,19 @@ describe('tistory', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [tistory])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = tistory.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(tistory.pages.read(value)).toBeUndefined()
     })
   })
 })
