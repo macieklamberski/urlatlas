@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { laget } from './laget.js'
 
@@ -16,6 +16,55 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
   ['http://www.laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'https://www.laget.se/ExempelIF-P14/Home/NewsRss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.laget.se/ExempelIF',
+    'team',
+    { host: 'www.laget.se', team: 'ExempelIF', scheme: 'https' },
+  ],
+  [
+    'https://www.laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
+    'team',
+    {
+      host: 'www.laget.se',
+      team: 'ExempelIF-P14',
+      tail: 'News/1234567/Valkomna-till-traningen',
+      scheme: 'https',
+    },
+  ],
+  ['https://laget.se/exempelif', 'team', { host: 'laget.se', team: 'exempelif', scheme: 'https' }],
+  [
+    'https://www.laget.se/EXEMPELIF_F12/',
+    'team',
+    { host: 'www.laget.se', team: 'EXEMPELIF_F12', scheme: 'https' },
+  ],
+  [
+    'https://laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
+    'team',
+    {
+      host: 'laget.se',
+      team: 'ExempelIF-P14',
+      tail: 'News/1234567/Valkomna-till-traningen',
+      scheme: 'https',
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.laget.se/Price.html',
+  'https://www.laget.se/Search.html',
+  'https://www.laget.se/',
+  'https://bloggen.laget.se/exempelif',
+  'https://www.exempelif.laget.se/exempelif',
+  'https://example.com/exempelif',
+  'https://example.com/ExempelIF',
+  'https://example.com/',
+  'https://api.laget.se/',
+  'https://www.example.com/News/1234567/Valkomna-till-traningen',
+  'http://example.com/News/1234567/Valkomna-till-traningen',
+  'not-a-url',
 ]
 
 describe('laget', () => {
@@ -145,6 +194,19 @@ describe('laget', () => {
       const feedUrl = laget.feeds.forUrl(value)?.getFeedUrl('news', { team: 'ExempelIF' })
 
       expect(feedUrl).toBe(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = laget.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(laget.pages.read(value)).toBeUndefined()
     })
   })
 })

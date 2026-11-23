@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ausha } from './ausha.js'
 
@@ -7,6 +7,48 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://feed.ausha.co/abc123', { key: 'ausha:podcast' }],
   ['http://feed.ausha.co/abc123', { key: 'ausha:podcast' }],
   ['https://feed.ausha.co/abc123/', { key: 'ausha:podcast' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://podcast.ausha.co/my-show',
+    'show',
+    { host: 'podcast.ausha.co', show: 'my-show', scheme: 'https' },
+  ],
+  [
+    'https://smartlink.ausha.co/my-show',
+    'show',
+    { host: 'smartlink.ausha.co', show: 'my-show', scheme: 'https' },
+  ],
+  [
+    'https://podcast.ausha.co/example-show',
+    'show',
+    { host: 'podcast.ausha.co', show: 'example-show', scheme: 'https' },
+  ],
+  [
+    'https://podcast.ausha.co/example-show/example-episode',
+    'show',
+    { host: 'podcast.ausha.co', show: 'example-show', tail: 'example-episode', scheme: 'https' },
+  ],
+  [
+    'https://smartlink.ausha.co/example-show',
+    'show',
+    { host: 'smartlink.ausha.co', show: 'example-show', scheme: 'https' },
+  ],
+  [
+    'https://smartlink.ausha.co/example-show/example-episode',
+    'show',
+    { host: 'smartlink.ausha.co', show: 'example-show', tail: 'example-episode', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://podcast.ausha.co/',
+  'https://example.com/my-show',
+  'https://www.ausha.co/example-show',
+  'https://example.com/example-show',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('ausha', () => {
@@ -79,6 +121,19 @@ describe('ausha', () => {
       const value = 'https://podcast.ausha.co/example-show'
 
       expect(getMainFeedUrl(value, [ausha])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ausha.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ausha.pages.read(value)).toBeUndefined()
     })
   })
 })

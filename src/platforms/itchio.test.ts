@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { itchio } from './itchio.js'
 
@@ -40,6 +40,99 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice.xml'],
   ['https://www.itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror.xml'],
   ['http://www.itch.io/games/free/tag-anime.xml', 'https://itch.io/games/free/tag-anime.xml'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://itch.io/games/tag-horror/tag-pixel-art',
+    'listing',
+    { filters: 'tag-horror/tag-pixel-art' },
+  ],
+  ['https://itch.io/games/newest/tag-horror', 'tag', { sort: 'newest', tag: 'horror' }],
+  [
+    'https://creator.itch.io/mygame',
+    'game',
+    { host: 'creator.itch.io', game: 'mygame', scheme: 'https' },
+  ],
+  ['https://creator.itch.io/', 'creator', { host: 'creator.itch.io', scheme: 'https' }],
+  ['https://itch.io/games/by-creator', 'creator', { creator: 'creator' }],
+  ['https://itch.io/games/tag-horror', 'tag', { tag: 'horror' }],
+  ['https://itch.io/games/platform-linux', 'platform', { platform: 'linux' }],
+  ['https://itch.io/games/genre-action', 'genre', { genre: 'action' }],
+  ['https://itch.io/games/made-with-godot', 'madeWith', { engine: 'godot' }],
+  ['https://itch.io/games/newest', 'games', { sort: 'newest' }],
+  ['https://itch.io/games', 'games', {}],
+  ['https://itch.io/devlogs', 'devlogs', {}],
+  ['https://itch.io/blog', 'home', { tail: 'blog' }],
+  ['https://itch.io/tools', 'section', { section: 'tools' }],
+  ['https://itch.io/', 'home', {}],
+  ['https://itch.io/games/newest/tag-foo.bar', 'tag', { sort: 'newest', tag: 'foo.bar' }],
+  ['https://itch.io/games/platform-foo.bar', 'platform', { platform: 'foo.bar' }],
+  ['https://itch.io/games/genre-foo.bar', 'genre', { genre: 'foo.bar' }],
+  ['https://itch.io/games/made-with-foo.bar', 'madeWith', { engine: 'foo.bar' }],
+  ['https://itch.io/games/newest.html', 'home', { tail: 'games/newest.html' }],
+  ['https://itch.io/tools.html', 'home', { tail: 'tools.html' }],
+  [
+    'https://creator.itch.io/my.game',
+    'game',
+    { host: 'creator.itch.io', game: 'my.game', scheme: 'https' },
+  ],
+  ['https://www.itch.io/games', 'games', {}],
+  ['https://alice.itch.io', 'creator', { host: 'alice.itch.io', scheme: 'https' }],
+  [
+    'https://alice.itch.io/x-moon',
+    'game',
+    { host: 'alice.itch.io', game: 'x-moon', scheme: 'https' },
+  ],
+  ['https://itch.io/games/newest/by-alice', 'creator', { sort: 'newest', creator: 'alice' }],
+  [
+    'https://bob.itch.io/a-tavern-for-tea',
+    'game',
+    { host: 'bob.itch.io', game: 'a-tavern-for-tea', scheme: 'https' },
+  ],
+  [
+    'https://alice.itch.io/x-moon/devlog',
+    'game',
+    { host: 'alice.itch.io', game: 'x-moon', tail: 'devlog', scheme: 'https' },
+  ],
+  [
+    'http://alice.itch.io/x-moon',
+    'game',
+    { host: 'alice.itch.io', game: 'x-moon', scheme: 'http' },
+  ],
+  ['https://alice.itch.io/', 'creator', { host: 'alice.itch.io', scheme: 'https' }],
+  ['https://itch.io/games/by-alice', 'creator', { creator: 'alice' }],
+  ['https://itch.io/Games/by-alice', 'creator', { creator: 'alice' }],
+  ['https://itch.io/Games/tag-horror', 'tag', { tag: 'horror' }],
+  ['https://itch.io/games/platform-web', 'platform', { platform: 'web' }],
+  ['https://itch.io/Games/platform-web', 'platform', { platform: 'web' }],
+  ['https://itch.io/games/genre-puzzle', 'genre', { genre: 'puzzle' }],
+  ['https://itch.io/Games/genre-puzzle', 'genre', { genre: 'puzzle' }],
+  ['https://itch.io/games/made-with-unity', 'madeWith', { engine: 'unity' }],
+  ['https://itch.io/Games/made-with-unity', 'madeWith', { engine: 'unity' }],
+  ['https://itch.io/games/released', 'games', { sort: 'released' }],
+  ['https://itch.io/games/in-development', 'games', { sort: 'in-development' }],
+  ['https://itch.io/Blog', 'home', { tail: 'Blog' }],
+  ['https://itch.io/Games/newest', 'games', { sort: 'newest' }],
+  ['https://itch.io/games/top-rated', 'games', { sort: 'top-rated' }],
+  ['https://itch.io/games/Top-Rated', 'games', { sort: 'Top-Rated' }],
+  ['https://itch.io/games/free', 'games', { sort: 'free' }],
+  ['https://itch.io/Games', 'games', {}],
+  ['https://itch.io/games/', 'games', {}],
+  ['https://itch.io/Devlogs', 'devlogs', {}],
+  ['https://itch.io/devlogs/', 'devlogs', {}],
+  ['https://itch.io/Tools', 'section', { section: 'Tools' }],
+  ['https://itch.io/game-assets', 'section', { section: 'game-assets' }],
+  ['https://itch.io/soundtracks', 'section', { section: 'soundtracks' }],
+  ['https://www.itch.io/', 'home', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://a.b.itch.io/',
+  'https://example.com/',
+  'https://example.com',
+  'https://notitch.io',
+  'not-a-url',
 ]
 
 describe('itchio', () => {
@@ -379,6 +472,19 @@ describe('itchio', () => {
       const expected = 'https://itch.io/games/genre-puzzle/tag-anime.xml'
 
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = itchio.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(itchio.pages.read(value)).toBeUndefined()
     })
   })
 })
