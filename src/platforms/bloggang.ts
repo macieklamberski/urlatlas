@@ -2,6 +2,7 @@ import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['bloggang.com', 'www.bloggang.com'], tenants: ['bloggang.com'] }
 // The mobile site is no blog: m.bloggang.com/rss redirects to www.bloggang.com/rss/.
@@ -11,14 +12,20 @@ const isBlogHost = (host: string): boolean => {
   return !isAnyOf(host, mobileHosts)
 }
 
-const checks = { host: isBlogHost }
+// A blog name is letters, digits, underscores and hyphens.
+const checks = { host: isBlogHost, username: wordOrHyphenRegex }
 
 const feeds = [{ key: 'posts', main: '{scheme}://{host}/rss' }] as const
 
-const pages = [] as const
+// On www a script names the blog in its `id` query: the blog itself, one post or one diary entry.
+const pages = [
+  { key: 'blog', main: 'https://www.bloggang.com/mainblog.php?id={username}' },
+  { key: 'post', main: 'https://www.bloggang.com/viewblog.php?id={username}' },
+  { key: 'diary', main: 'https://www.bloggang.com/viewdiary.php?id={username}' },
+] as const
 
 export const bloggang = {
   hosts,
   feeds: defineFeedUrls('bloggang', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

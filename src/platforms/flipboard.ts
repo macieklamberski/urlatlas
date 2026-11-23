@@ -18,10 +18,19 @@ const feeds = [
   { key: 'topic', main: 'https://flipboard.com/topic/{topic}.rss' },
 ] as const
 
-const pages = [] as const
+// A third segment is an article flipped into a magazine, which has no feed and no row.
+const pages = [
+  { key: 'topic', main: 'https://flipboard.com/topic/{topic}' },
+  {
+    key: 'profile',
+    main: 'https://flipboard.com/@{username}',
+    aliases: profileSubpaths.map((subpath) => `https://flipboard.com/@{username}/${subpath}`),
+  },
+  { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}' },
+] as const
 
 export const flipboard = {
   hosts,
   feeds: defineFeedUrls('flipboard', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

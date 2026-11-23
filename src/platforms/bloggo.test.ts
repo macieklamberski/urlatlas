@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggo } from './bloggo.js'
 
@@ -20,6 +20,45 @@ const leftAloneUrls = [
   'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/',
   'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/',
   'https://example.com/feed/',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
+  [
+    'https://alice.bloggo.nu/Min-forsta-resa/',
+    'post',
+    { host: 'alice.bloggo.nu', slug: 'Min-forsta-resa', scheme: 'https' },
+  ],
+  [
+    'https://alice.bloggo.nu/Min-forsta-resa',
+    'post',
+    { host: 'alice.bloggo.nu', slug: 'Min-forsta-resa', scheme: 'https' },
+  ],
+  [
+    'https://alice.bloggo.nu/category/resa/',
+    'blog',
+    { host: 'alice.bloggo.nu', tail: 'category/resa', scheme: 'https' },
+  ],
+  [
+    'https://alice.bloggo.nu/2024/01/',
+    'blog',
+    { host: 'alice.bloggo.nu', tail: '2024/01', scheme: 'https' },
+  ],
+  [
+    'https://alice.bloggo.nu/about/',
+    'blog',
+    { host: 'alice.bloggo.nu', tail: 'about', scheme: 'https' },
+  ],
+  ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.bloggo.nu/',
+  'https://blog.alice.bloggo.nu/',
+  'https://bloggo.nu/',
+  'https://example.com/Min-forsta-resa/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('bloggo', () => {
@@ -142,6 +181,19 @@ describe('bloggo', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bloggo.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bloggo.pages.read(value)).toBeUndefined()
     })
   })
 })

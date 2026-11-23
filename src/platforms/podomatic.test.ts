@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { podomatic } from './podomatic.js'
 
@@ -14,6 +14,26 @@ const leftAloneUrls = [
   'http://example-show.podomatic.com/rss2.xml',
   'https://www.podomatic.com/rss2.xml',
   'https://example.com/rss2.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.podomatic.com/podcasts/example-show', 'podcast', { show: 'example-show' }],
+  ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
+  [
+    'https://www.podomatic.com/podcasts/alice@example.org',
+    'podcast',
+    { show: 'alice@example.org' },
+  ],
+  ['https://www.podomatic.com/podcasts/Example-Show', 'podcast', { show: 'Example-Show' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example-show.podomatic.com/',
+  'https://www.podomatic.com/podcasts',
+  'https://www.example.podomatic.com/',
+  'https://example.com/podcasts/example-show',
+  'http://example-show.podomatic.com/',
+  'not-a-url',
 ]
 
 describe('podomatic', () => {
@@ -130,6 +150,19 @@ describe('podomatic', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podomatic])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = podomatic.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(podomatic.pages.read(value)).toBeUndefined()
     })
   })
 })

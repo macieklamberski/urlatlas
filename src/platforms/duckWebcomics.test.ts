@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { duckWebcomics } from './duckWebcomics.js'
 
@@ -10,6 +10,51 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://theduckwebcomics.com/hats/rss', { key: 'duck-webcomics:comic' }],
   ['http://theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
   ['http://www.theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.theduckwebcomics.com/Alice_Tales/',
+    'comic',
+    { host: 'www.theduckwebcomics.com', comic: 'Alice_Tales', scheme: 'https' },
+  ],
+  [
+    'https://www.theduckwebcomics.com/Alice_Tales/1234567/',
+    'comic',
+    { host: 'www.theduckwebcomics.com', comic: 'Alice_Tales', tail: '1234567', scheme: 'https' },
+  ],
+  [
+    'https://theduckwebcomics.com/Alice_Tales',
+    'comic',
+    { host: 'theduckwebcomics.com', comic: 'Alice_Tales', scheme: 'https' },
+  ],
+  [
+    'https://www.theduckwebcomics.com/AlIcE/',
+    'comic',
+    { host: 'www.theduckwebcomics.com', comic: 'AlIcE', scheme: 'https' },
+  ],
+  [
+    'https://theduckwebcomics.com/Alice_Tales/1234567/',
+    'comic',
+    { host: 'theduckwebcomics.com', comic: 'Alice_Tales', tail: '1234567', scheme: 'https' },
+  ],
+  [
+    'http://www.theduckwebcomics.com/Alice_Tales/',
+    'comic',
+    { host: 'www.theduckwebcomics.com', comic: 'Alice_Tales', scheme: 'http' },
+  ],
+  [
+    'https://www.theduckwebcomics.com/alice_tales/',
+    'comic',
+    { host: 'www.theduckwebcomics.com', comic: 'alice_tales', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.theduckwebcomics.com/favicon.ico',
+  'https://www.theduckwebcomics.com/',
+  'https://example.com/Alice_Tales/',
+  'not-a-url',
 ]
 
 describe('duckWebcomics', () => {
@@ -142,6 +187,19 @@ describe('duckWebcomics', () => {
       const value = 'http://www.theduckwebcomics.com/hats/rss'
 
       expect(getMainFeedUrl(value, [duckWebcomics])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = duckWebcomics.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(duckWebcomics.pages.read(value)).toBeUndefined()
     })
   })
 })

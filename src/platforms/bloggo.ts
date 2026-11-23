@@ -15,10 +15,14 @@ const feeds = [
   { key: 'post-comments', main: '{scheme}://{host}/{slug}/feed/' },
 ] as const
 
-const pages = [] as const
+// A post sits one segment deep.
+const pages = [
+  { key: 'post', main: '{scheme}://{host}/{slug}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const bloggo = {
   hosts,
   feeds: defineFeedUrls('bloggo', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

@@ -29,10 +29,13 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'category', main: '{scheme}://{host}/{category}.shtml' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const viabloga = {
   hosts,
   feeds: defineFeedUrls('viabloga', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

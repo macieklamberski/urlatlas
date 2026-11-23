@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { prose } from './prose.js'
 
@@ -44,6 +44,44 @@ const leftAloneUrls = [
   'https://prose.sh/rss',
   'https://alice.prose.sh/some-article-slug',
   'https://alice.example.com/atom',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://prose.sh/', 'home', {}],
+  [
+    'https://example.prose.sh/?tag=go',
+    'tag',
+    { host: 'example.prose.sh', tag: 'go', scheme: 'https' },
+  ],
+  ['https://example.prose.sh/', 'blog', { host: 'example.prose.sh', scheme: 'https' }],
+  ['https://alice.prose.sh', 'blog', { host: 'alice.prose.sh', scheme: 'https' }],
+  ['https://prose.sh', 'home', {}],
+  ['https://www.prose.sh', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
+  [
+    'https://alice.prose.sh/some-article-slug',
+    'blog',
+    { host: 'alice.prose.sh', tail: 'some-article-slug', scheme: 'https' },
+  ],
+  [
+    'https://alice.prose.sh/?tag=announcement',
+    'tag',
+    { host: 'alice.prose.sh', tag: 'announcement', scheme: 'https' },
+  ],
+  ['http://alice.prose.sh/', 'blog', { host: 'alice.prose.sh', scheme: 'http' }],
+  ['https://www.prose.sh/', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
+  [
+    'https://www.prose.sh/some-article-slug',
+    'blog',
+    { host: 'www.prose.sh', tail: 'some-article-slug', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.example.prose.sh/',
+  'https://example.com/',
+  'https://blog.example.prose.sh',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('prose', () => {
@@ -225,6 +263,19 @@ describe('prose', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [prose])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = prose.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(prose.pages.read(value)).toBeUndefined()
     })
   })
 })

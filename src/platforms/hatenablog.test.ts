@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { hatenablog } from './hatenablog.js'
 
@@ -44,6 +44,78 @@ const leftAloneUrls = [
   'https://dave.hatenablog.com/rss/author/dave',
   'https://grace.hatenablog.com/entry/category/css/collapse-list',
   'https://example.com/rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://example.hatenablog.com/archive/category/tech',
+    'category',
+    { host: 'example.hatenablog.com', category: 'tech', scheme: 'https' },
+  ],
+  [
+    'https://example.hatenablog.com/archive/author/jane',
+    'author',
+    { host: 'example.hatenablog.com', author: 'jane', scheme: 'https' },
+  ],
+  [
+    'https://grace.hatenablog.com/entry/category/css/collapse-list',
+    'blog',
+    { host: 'grace.hatenablog.com', tail: 'entry/category/css/collapse-list', scheme: 'https' },
+  ],
+  [
+    'https://heidi.hatenablog.jp/entry/archive/category/list',
+    'blog',
+    { host: 'heidi.hatenablog.jp', tail: 'entry/archive/category/list', scheme: 'https' },
+  ],
+  [
+    'https://example.hatenablog.com/entry/2024/01/01',
+    'blog',
+    { host: 'example.hatenablog.com', tail: 'entry/2024/01/01', scheme: 'https' },
+  ],
+  ['https://example.hatenablog.com', 'blog', { host: 'example.hatenablog.com', scheme: 'https' }],
+  ['https://example.hatenablog.jp', 'blog', { host: 'example.hatenablog.jp', scheme: 'https' }],
+  ['https://example.hateblo.jp', 'blog', { host: 'example.hateblo.jp', scheme: 'https' }],
+  ['https://example.hatenadiary.com', 'blog', { host: 'example.hatenadiary.com', scheme: 'https' }],
+  ['https://example.hatenadiary.jp', 'blog', { host: 'example.hatenadiary.jp', scheme: 'https' }],
+  ['https://example.hatenadiary.org', 'blog', { host: 'example.hatenadiary.org', scheme: 'https' }],
+  ['http://example.hatenablog.com/', 'blog', { host: 'example.hatenablog.com', scheme: 'http' }],
+  [
+    'https://example.hatenablog.com/Archive/category/programming',
+    'category',
+    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://example.hatenablog.jp/entry/2024/01/01',
+    'blog',
+    { host: 'example.hatenablog.jp', tail: 'entry/2024/01/01', scheme: 'https' },
+  ],
+  [
+    'https://example.hatenablog.com/archive/category/programming',
+    'category',
+    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://example.hatenablog.com/archive/author/tanaka',
+    'author',
+    { host: 'example.hatenablog.com', author: 'tanaka', scheme: 'https' },
+  ],
+  [
+    'https://example.hatenablog.com/Archive/author/tanaka',
+    'author',
+    { host: 'example.hatenablog.com', author: 'tanaka', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://blog.example.hatenablog.com',
+  'https://hatenablog.com',
+  'https://www.hatenablog.com',
+  'https://hatenablog.jp',
+  'https://hateblo.jp',
+  'https://hatenadiary.com',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('hatenablog', () => {
@@ -237,6 +309,19 @@ describe('hatenablog', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hatenablog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hatenablog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hatenablog.pages.read(value)).toBeUndefined()
     })
   })
 })

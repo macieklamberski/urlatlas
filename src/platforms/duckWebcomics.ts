@@ -10,10 +10,10 @@ const checks = { comic: wordRegex }
 
 const feeds = [{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }] as const
 
-const pages = [] as const
+const pages = [{ key: 'comic', main: '{scheme}://{host}/{comic}/{*}' }] as const
 
 export const duckWebcomics = {
   hosts,
   feeds: defineFeedUrls('duck-webcomics', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

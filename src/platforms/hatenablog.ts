@@ -30,10 +30,14 @@ const feeds = [
   { key: 'author', main: '{scheme}://{host}/feed/author/{author}', format: 'atom' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'category', main: '{scheme}://{host}/archive/category/{category}/{*}' },
+  { key: 'author', main: '{scheme}://{host}/archive/author/{author}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const hatenablog = {
   hosts,
   feeds: defineFeedUrls('hatenablog', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

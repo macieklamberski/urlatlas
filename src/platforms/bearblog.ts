@@ -49,10 +49,15 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// The apex shows the trending posts of every blog. A blog narrows its posts to a tag by `q`.
+const pages = [
+  { key: 'discover', main: 'https://bearblog.dev/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}?q={tag}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const bearblog = {
   hosts,
   feeds: defineFeedUrls('bearblog', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

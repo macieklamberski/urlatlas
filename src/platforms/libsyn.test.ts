@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { libsyn } from './libsyn.js'
 
@@ -29,6 +29,41 @@ const mainUrlCases: Array<[string, string]> = [
     'http://rss.libsyn.com/shows/12345/destinations/67890.xml',
     'https://rss.libsyn.com/shows/12345/destinations/67890.xml',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://feeds.libsyn.com/12345', 'feed', { showId: '12345' }],
+  [
+    'https://sites.libsyn.com/12345/example-episode',
+    'site',
+    { showId: '12345', tail: 'example-episode' },
+  ],
+  ['https://myshow.libsyn.com/', 'podcast', { host: 'myshow.libsyn.com', scheme: 'https' }],
+  ['https://alice.libsyn.com', 'podcast', { host: 'alice.libsyn.com', scheme: 'https' }],
+  [
+    'https://alice.libsyn.com/website',
+    'podcast',
+    { host: 'alice.libsyn.com', tail: 'website', scheme: 'https' },
+  ],
+  ['https://feeds.libsyn.com/113039/rss', 'feed', { showId: '113039', tail: 'rss' }],
+  ['https://feeds.libsyn.com/113039', 'feed', { showId: '113039' }],
+  [
+    'http://alice.libsyn.com/website',
+    'podcast',
+    { host: 'alice.libsyn.com', tail: 'website', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://feeds.libsyn.com/about',
+  'https://sites.libsyn.com/about',
+  'https://example.com/',
+  'https://blog.example.libsyn.com',
+  'https://libsyn.com',
+  'https://www.libsyn.com',
+  'https://example.com',
+  'https://feeds.libsyn.com/something-non-numeric',
+  'not-a-url',
 ]
 
 describe('libsyn', () => {
@@ -283,6 +318,19 @@ describe('libsyn', () => {
       const value = 'https://feeds.libsyn.com/my-show'
 
       expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = libsyn.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(libsyn.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -38,10 +38,15 @@ const feeds = [
   { key: 'category', main: 'https://sites.libsyn.com/{showId}/rss/category/{category}' },
 ] as const
 
-const pages = [] as const
+// The feeds and sites hosts name a show by its id in the first segment. Any other host is a show's.
+const pages = [
+  { key: 'feed', main: 'https://feeds.libsyn.com/{showId}/{*}' },
+  { key: 'site', main: 'https://sites.libsyn.com/{showId}/{*}' },
+  { key: 'podcast', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const libsyn = {
   hosts,
   feeds: defineFeedUrls('libsyn', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

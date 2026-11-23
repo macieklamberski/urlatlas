@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { niconico } from './niconico.js'
 
@@ -33,6 +33,33 @@ const leftAloneUrls = [
   'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed',
   'http://ch.nicovideo.jp/examplechannel/video',
   'http://ch.nicovideo.jp/examplechannel/video?rss=atom',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://ch.nicovideo.jp/examplechannel', 'channel', { channel: 'examplechannel' }],
+  ['https://ch.nicovideo.jp/examplechannel/live', 'live', { channel: 'examplechannel' }],
+  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'blomaga', { channel: 'examplechannel' }],
+  ['https://ch.nicovideo.jp/examplechannel/blomaga', 'blomaga', { channel: 'examplechannel' }],
+  ['https://ch.nicovideo.jp/live', 'channel', { channel: 'live' }],
+  [
+    'https://ch.nicovideo.jp/ExampleChannel/video',
+    'channel',
+    { channel: 'ExampleChannel', tail: 'video' },
+  ],
+  [
+    'https://ch.nicovideo.jp/examplechannel/Blomaga/ar1234567',
+    'blomaga',
+    { channel: 'examplechannel', tail: 'ar1234567' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/examplechannel',
+  'https://ch.nicovideo.jp/favicon.ico',
+  'https://ch.nicovideo.jp/',
+  'https://www.nicovideo.jp/user/12345',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('niconico', () => {
@@ -144,6 +171,19 @@ describe('niconico', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [niconico])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = niconico.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(niconico.pages.read(value)).toBeUndefined()
     })
   })
 })

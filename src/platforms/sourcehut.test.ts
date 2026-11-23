@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { sourcehut } from './sourcehut.js'
 
@@ -50,6 +50,30 @@ const leftAloneUrls = [
   'https://sr.ht/~alice/project/feed.rss',
   'http://git.sr.ht/~alice/project',
   'http://example.com/~alice/project/log/rss.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
+  [
+    'https://git.sr.ht/~example/project/log/main',
+    'repo',
+    { owner: 'example', repo: 'project', tail: 'log/main' },
+  ],
+  ['https://sr.ht/~example/', 'user', { owner: 'example' }],
+  ['https://git.sr.ht/~example', 'user', { owner: 'example' }],
+  ['https://todo.sr.ht/~example/', 'user', { owner: 'example' }],
+  ['https://sr.ht/~example/project/', 'project', { owner: 'example', project: 'project' }],
+  ['http://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://todo.sr.ht/~example/project',
+  'https://git.sr.ht/example/project',
+  'https://sr.ht/~/',
+  'https://sr.ht/',
+  'https://lists.sr.ht/~example',
+  'https://example.com/~example',
+  'not-a-url',
 ]
 
 describe('sourcehut', () => {
@@ -235,6 +259,19 @@ describe('sourcehut', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sourcehut])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sourcehut.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sourcehut.pages.read(value)).toBeUndefined()
     })
   })
 })

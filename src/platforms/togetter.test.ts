@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { togetter } from './togetter.js'
 
@@ -34,6 +34,21 @@ const leftAloneUrls = [
   'https://togetter.com/rss/recent',
   'https://togetter.com/id/alice_blue',
   'https://example.com/rss/id/alice_blue',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://togetter.com/id/example', 'user', { username: 'example' }],
+  ['https://togetter.com/Id/example', 'user', { username: 'example' }],
+  ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
+  ['https://togetter.com/recent', 'recent', {}],
+  ['https://togetter.com/li/123456', 'home', { tail: 'li/123456' }],
+  ['https://togetter.com/', 'home', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/id/example',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('togetter', () => {
@@ -150,6 +165,19 @@ describe('togetter', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [togetter])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = togetter.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(togetter.pages.read(value)).toBeUndefined()
     })
   })
 })
