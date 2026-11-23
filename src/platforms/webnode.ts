@@ -19,16 +19,18 @@ const feeds = feedRows([
   { key: 'section', main: '{scheme}://{host}/rss/{section}.xml' },
 ])
 
-// The classic editor loads its client script from Webnode's CDN. A section feed is named after
-// the page's last segment at any depth. Articles, e-shop products and article archives belong to
-// the site, and their slugs can repeat a section's slug. `/rss/sitemap.xml` of the built-in
-// `/sitemap/` page is the XML sitemap. A site on its own domain is read under its origin.
+// A site on its own domain is read under its origin.
 const pages = pageRows([
+  // The classic editor loads its client script from Webnode's CDN.
   { key: 'client', main: 'https://d11bh4d8fhuq47.cloudfront.net/_system/client/{*}' },
+  // Articles, e-shop products and article archives belong to the site, and their slugs can repeat
+  // a section's slug.
   { key: 'site', main: '{root}/archive/{*}' },
   { key: 'site', main: '{root}/news/{*}' },
   { key: 'site', main: '{root}/products/{*}' },
+  // `/rss/sitemap.xml` of the built-in `/sitemap/` page is the XML sitemap.
   { key: 'site', main: '{root}/sitemap/' },
+  // A section feed is named after the page's last segment at any depth.
   { key: 'section', main: '{root}/{parent*}/{section}/' },
   { key: 'section', main: '{root}/{section}/' },
   { key: 'site', main: '{root}/{*}' },
