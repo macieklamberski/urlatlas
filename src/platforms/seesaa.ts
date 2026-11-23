@@ -2,10 +2,10 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { getBrandDomainRegex } from '../utils/urls.js'
+import { getBrandDomainCheck } from '../utils/urls.js'
 
 const hosts = {
-  tenants: [getBrandDomainRegex('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
+  tenants: [getBrandDomainCheck('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
 }
 
 const feeds = feedRows([

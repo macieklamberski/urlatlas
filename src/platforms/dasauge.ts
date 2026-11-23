@@ -2,9 +2,9 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { getBrandDomainRegex } from '../utils/urls.js'
+import { getBrandDomainCheck } from '../utils/urls.js'
 
-const hosts = { exact: [getBrandDomainRegex('dasauge')] }
+const hosts = { exact: [getBrandDomainCheck('dasauge')] }
 
 // The 2026-10-26 relaunch removed the profile feed: `/-{username}?rss` serves the profile page.
 // Its row stays so a stored profile feed is still claimed.

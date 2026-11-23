@@ -2,7 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { digitsRegex, getBrandDomainRegex } from '../utils/urls.js'
+import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 
 // The brands Forumotion lists on forumotion.com/languages, each under any of its domains. Other
 // domains Forumotion serves forums on, such as 1fr1.net or forumpro.fr, are left to the marker.
@@ -60,7 +60,7 @@ const brands = [
 ]
 
 // The `forum` brand is too generic to match under any domain, so it keeps its one domain.
-const hosts = { tenants: ['forum.co.ee', ...brands.map(getBrandDomainRegex)] }
+const hosts = { tenants: ['forum.co.ee', getBrandDomainCheck(brands)] }
 
 // A forum on its own domain is known only by its marker, so its feeds are built here but not
 // claimed.
