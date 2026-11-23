@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { wikidot } from './wikidot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -41,6 +42,58 @@ const feedUnchangedCases = [
   'http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag',
   'https://example.com/feed/site-changes.xml',
 ]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.com/forum/t-12345/a-title',
+    'thread',
+    { threadId: '12345', tail: 'a-title', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/forum/c-678/general',
+    'category',
+    { categoryId: '678', tail: 'general', root: 'https://example.com' },
+  ],
+  ['https://example.com/forum:start', 'site', { tail: 'forum:start', root: 'https://example.com' }],
+  [
+    'https://example.wikidot.com/page',
+    'site',
+    { tail: 'page', root: 'https://example.wikidot.com' },
+  ],
+  ['https://example.com/page', 'site', { tail: 'page', root: 'https://example.com' }],
+  ['https://alice.wikidot.com/page', 'site', { tail: 'page', root: 'https://alice.wikidot.com' }],
+  ['http://alice.wikidot.com/page', 'site', { tail: 'page', root: 'http://alice.wikidot.com' }],
+  [
+    'https://alice.wikidot.com/forum/t-12345/a-title',
+    'thread',
+    { threadId: '12345', tail: 'a-title', root: 'https://alice.wikidot.com' },
+  ],
+  [
+    'https://alice.wikidot.com/feed/site-changes.xml',
+    'site',
+    { tail: 'feed/site-changes.xml', root: 'https://alice.wikidot.com' },
+  ],
+  [
+    'https://alice.wikidot.com/feed/page/comments-1234567.xml',
+    'site',
+    { tail: 'feed/page/comments-1234567.xml', root: 'https://alice.wikidot.com' },
+  ],
+  [
+    'https://alice.wikidot.com/feed/front/en:start/news.xml',
+    'site',
+    { tail: 'feed/front/en:start/news.xml', root: 'https://alice.wikidot.com' },
+  ],
+  [
+    'https://alice.wikidot.com/feed/pages/pagename/blog:_start/category/blog/limit/10/t/My+Blog',
+    'site',
+    {
+      tail: 'feed/pages/pagename/blog:_start/category/blog/limit/10/t/My+Blog',
+      root: 'https://alice.wikidot.com',
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('wikidot', () => {
   describe('getFeedHint', () => {
@@ -181,6 +234,25 @@ describe('wikidot', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wikidot])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = wikidot.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(wikidot.pages.read(value, options)).toBeUndefined()
     })
   })
 })

@@ -36,7 +36,18 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A page links its group's or league's results feed, which names the group or the league.
+const pages = pageRows([
+  {
+    key: 'group',
+    main: '{scheme}://{host}/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID={group}',
+  },
+  {
+    key: 'league',
+    main: '{scheme}://{host}/Export/Tischtennis/RSS.aspx?Typ=Wett&ID={league}',
+  },
+  { key: 'association', main: '{scheme}://{host}/{*}' },
+])
 
 export const tischtennislive = {
   hosts,

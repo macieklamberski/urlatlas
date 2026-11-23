@@ -52,28 +52,37 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.prose.sh/?tag=go',
     'tag',
-    { host: 'example.prose.sh', tag: 'go', scheme: 'https' },
+    { username: 'example', domain: 'prose.sh', tag: 'go', scheme: 'https' },
   ],
-  ['https://example.prose.sh/', 'blog', { host: 'example.prose.sh', scheme: 'https' }],
-  ['https://alice.prose.sh', 'blog', { host: 'alice.prose.sh', scheme: 'https' }],
+  [
+    'https://example.prose.sh/',
+    'blog',
+    { username: 'example', domain: 'prose.sh', scheme: 'https' },
+  ],
+  ['https://alice.prose.sh', 'blog', { username: 'alice', domain: 'prose.sh', scheme: 'https' }],
   ['https://prose.sh', 'home', {}],
-  ['https://www.prose.sh', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
+  ['https://www.prose.sh', 'blog', { username: 'www', domain: 'prose.sh', scheme: 'https' }],
   [
     'https://alice.prose.sh/some-article-slug',
     'blog',
-    { host: 'alice.prose.sh', tail: 'some-article-slug', scheme: 'https' },
+    { username: 'alice', domain: 'prose.sh', tail: 'some-article-slug', scheme: 'https' },
   ],
   [
     'https://alice.prose.sh/?tag=announcement',
     'tag',
-    { host: 'alice.prose.sh', tag: 'announcement', scheme: 'https' },
+    { username: 'alice', domain: 'prose.sh', tag: 'announcement', scheme: 'https' },
   ],
-  ['http://alice.prose.sh/', 'blog', { host: 'alice.prose.sh', scheme: 'http' }],
-  ['https://www.prose.sh/', 'blog', { host: 'www.prose.sh', scheme: 'https' }],
+  ['http://alice.prose.sh/', 'blog', { username: 'alice', domain: 'prose.sh', scheme: 'http' }],
+  ['https://www.prose.sh/', 'blog', { username: 'www', domain: 'prose.sh', scheme: 'https' }],
   [
     'https://www.prose.sh/some-article-slug',
     'blog',
-    { host: 'www.prose.sh', tail: 'some-article-slug', scheme: 'https' },
+    { username: 'www', domain: 'prose.sh', tail: 'some-article-slug', scheme: 'https' },
+  ],
+  [
+    'https://alice.prose.sh/atom',
+    'blog',
+    { username: 'alice', domain: 'prose.sh', tail: 'atom', scheme: 'https' },
   ],
 ]
 

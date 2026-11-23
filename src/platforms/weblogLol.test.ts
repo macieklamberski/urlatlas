@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { weblogLol } from './weblogLol.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,6 +17,31 @@ const feedLeftAloneUrls = [
   'https://alice.weblog.lol/feed.json',
   'https://alice.weblog.lol/some-article-slug',
   'https://example.com/rss.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.weblog.lol/', 'blog', { host: 'example.weblog.lol', scheme: 'https' }],
+  ['https://alice.weblog.lol', 'blog', { host: 'alice.weblog.lol', scheme: 'https' }],
+  [
+    'https://alice.weblog.lol/some-article-slug',
+    'blog',
+    { host: 'alice.weblog.lol', tail: 'some-article-slug', scheme: 'https' },
+  ],
+  ['http://alice.weblog.lol/', 'blog', { host: 'alice.weblog.lol', scheme: 'http' }],
+  [
+    'https://alice.weblog.lol/rss.xml',
+    'blog',
+    { host: 'alice.weblog.lol', tail: 'rss.xml', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://blog.example.weblog.lol',
+  'https://weblog.lol',
+  'https://www.weblog.lol',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('weblogLol', () => {
@@ -117,6 +143,19 @@ describe('weblogLol', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weblogLol])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = weblogLol.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(weblogLol.pages.read(value)).toBeUndefined()
     })
   })
 })

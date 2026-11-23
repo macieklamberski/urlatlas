@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { travellerspoint } from './travellerspoint.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,6 +27,44 @@ const feedLeftAloneUrls = [
   'http://alicetravels.travellerspoint.com/atom.xml',
   'https://alicetravels.travellerspoint.com/426/',
   'https://www.travellerspoint.com/rss.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alicetravels.travellerspoint.com/',
+    'blog',
+    { blog: 'alicetravels', domain: 'travellerspoint.com', scheme: 'https' },
+  ],
+  [
+    'https://alicetravels.travellerspoint.com/426/',
+    'blog',
+    { blog: 'alicetravels', domain: 'travellerspoint.com', tail: '426', scheme: 'https' },
+  ],
+  [
+    'https://alicetravels.travellerspoint.com/co/4/',
+    'blog',
+    { blog: 'alicetravels', domain: 'travellerspoint.com', tail: 'co/4', scheme: 'https' },
+  ],
+  [
+    'http://alicetravels.travellerspoint.com/',
+    'blog',
+    { blog: 'alicetravels', domain: 'travellerspoint.com', scheme: 'http' },
+  ],
+  [
+    'https://alicetravels.travellerspoint.com/rss.xml',
+    'blog',
+    { blog: 'alicetravels', domain: 'travellerspoint.com', tail: 'rss.xml', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.travellerspoint.com/blog.cfm',
+  'https://www.example.travellerspoint.com/',
+  'https://travellerspoint.com/',
+  'https://alicetravels.example.com/',
+  'https://www.travellerspoint.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('travellerspoint', () => {
@@ -123,6 +161,19 @@ describe('travellerspoint', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [travellerspoint])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = travellerspoint.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(travellerspoint.pages.read(value)).toBeUndefined()
     })
   })
 })

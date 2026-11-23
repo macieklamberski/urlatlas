@@ -36,8 +36,8 @@ const feeds = feedRows([
 // The apex lists the posts of every blog. A blog narrows its posts to a tag by the `tag` query.
 const pages = pageRows([
   { key: 'home', main: 'https://prose.sh/{*}' },
-  { key: 'tag', main: '{scheme}://{host}/{*}?tag={tag}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'tag', main: '{scheme}://{username}.{domain}/{*}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{username}.{domain}/{*}' },
 ])
 
 export const prose = {

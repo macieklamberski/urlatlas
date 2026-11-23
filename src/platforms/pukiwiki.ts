@@ -10,7 +10,13 @@ const feeds = feedRows([
   { key: 'recent-changes', main: '{root}/?cmd=rss' },
 ])
 
-const pages = pageRows([])
+// A wiki's script ends in `.php`, and its default stylesheet sits in a `skin/` directory under the
+// wiki's root.
+const pages = pageRows([
+  { key: 'skin', main: '{root}/skin/{*}' },
+  { key: 'script', main: '{root}/{*}', checks: { tail: /^.*\.php$/i } },
+  { key: 'page', main: '{root}/{*}' },
+])
 
 export const pukiwiki = {
   feeds: defineFeedUrls('pukiwiki', feeds),

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { purot } from './purot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -64,6 +64,44 @@ const feedLeftAloneUrls = [
   'https://example.purot.net/changes/profile/alice?mode=rss',
   'https://example.purot.net/changes/examplewiki',
   'https://example.com/changes/all?mode=rss&messages=0',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.purot.net/examplewiki',
+    'wiki',
+    { wiki: 'example', domain: 'purot.net', tail: 'examplewiki', scheme: 'https' },
+  ],
+  ['https://example.purot.net/', 'wiki', { wiki: 'example', domain: 'purot.net', scheme: 'https' }],
+  [
+    'https://example.purot.net/Examplewiki',
+    'wiki',
+    { wiki: 'example', domain: 'purot.net', tail: 'Examplewiki', scheme: 'https' },
+  ],
+  [
+    'https://example.purot.net/profile/alice',
+    'wiki',
+    { wiki: 'example', domain: 'purot.net', tail: 'profile/alice', scheme: 'https' },
+  ],
+  [
+    'http://example.purot.net/profile/alice',
+    'wiki',
+    { wiki: 'example', domain: 'purot.net', tail: 'profile/alice', scheme: 'http' },
+  ],
+  [
+    'https://example.purot.net/changes/all?mode=rss',
+    'wiki',
+    { wiki: 'example', domain: 'purot.net', tail: 'changes/all', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://purot.net/',
+  'https://www.purot.net/',
+  'https://www.example.purot.net/',
+  'https://example.com/',
+  'https://example.com/examplewiki',
+  'not-a-url',
 ]
 
 describe('purot', () => {
@@ -274,6 +312,19 @@ describe('purot', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [purot])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = purot.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(purot.pages.read(value)).toBeUndefined()
     })
   })
 })

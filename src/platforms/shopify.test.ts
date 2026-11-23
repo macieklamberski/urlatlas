@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { shopify } from './shopify.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -25,6 +26,60 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.myshopify.com/collections/collections/blue.atom',
     { key: 'shopify:collection-tag' },
   ],
+]
+
+const rootPageCases: Array<PageCase> = [
+  ['https://example.com/blogs/news', 'blog', { handle: 'news', root: 'https://example.com' }],
+  ['https://example.com/Blogs/news', 'blog', { handle: 'news', root: 'https://example.com' }],
+  [
+    'https://example.com/blogs/news/a-post',
+    'blog',
+    { handle: 'news', tail: 'a-post', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/en-us/blogs/news/a-post',
+    'blog',
+    { locale: 'en-us', handle: 'news', tail: 'a-post', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/zh-hant-hk/blogs/videos/a-post',
+    'blog',
+    { locale: 'zh-hant-hk', handle: 'videos', tail: 'a-post', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/blogs/journal/a-post',
+    'blog',
+    { handle: 'journal', tail: 'a-post', root: 'https://example.com' },
+  ],
+  ['https://example.com/blogs/news.atom', 'blog', { handle: 'news', root: 'https://example.com' }],
+  [
+    'https://example.com/en-us/blogs/news.atom',
+    'blog',
+    { locale: 'en-us', handle: 'news', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/blogs/news/tagged/travel',
+    'blog-tag',
+    { handle: 'news', tag: 'travel', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/blogs/news/tagged/travel.atom',
+    'blog-tag',
+    { handle: 'news', tag: 'travel', root: 'https://example.com' },
+  ],
+  [
+    'http://example.myshopify.com/fr/blogs/news.atom',
+    'blog',
+    { locale: 'fr', handle: 'news', root: 'http://example.myshopify.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://example.com/products/shoes',
+  'https://example.com/collections/shoes.atom',
+  'https://example.myshopify.com/en-us/collections/all/blue.atom',
+  'not-a-url',
 ]
 
 describe('shopify', () => {
@@ -208,6 +263,25 @@ describe('shopify', () => {
       const value = 'https://example.com/blogs/news.atom'
 
       expect(getMainFeedUrl(value, [shopify])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = shopify.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(shopify.pages.read(value, options)).toBeUndefined()
     })
   })
 })

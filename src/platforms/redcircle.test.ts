@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { redcircle } from './redcircle.js'
 
 const feedClaimValues: Array<string> = [
@@ -8,6 +9,41 @@ const feedClaimValues: Array<string> = [
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/',
   'http://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000?_gl=1*696p1f*_gcl_au*OTYz.',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://redcircle.com/shows/japanese-with-alice',
+    'slug',
+    { host: 'redcircle.com', slug: 'japanese-with-alice', scheme: 'https' },
+  ],
+  [
+    'https://redcircle.com/shows/japanese-with-alice/ep/0af0d3c2',
+    'slug',
+    { host: 'redcircle.com', slug: 'japanese-with-alice', tail: 'ep/0af0d3c2', scheme: 'https' },
+  ],
+  [
+    'https://redcircle.com/shows/7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
+    'show',
+    { host: 'redcircle.com', showUuid: '7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b', scheme: 'https' },
+  ],
+  [
+    'https://www.redcircle.com/shows/7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b/ep/0af0d3c2',
+    'show',
+    {
+      host: 'www.redcircle.com',
+      showUuid: '7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
+      tail: 'ep/0af0d3c2',
+      scheme: 'https',
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/shows/7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
+  'https://redcircle.com/showsx/japanese-with-alice',
+  'https://redcircle.com/',
+  'not-a-url',
 ]
 
 describe('redcircle', () => {
@@ -118,6 +154,19 @@ describe('redcircle', () => {
       const value = 'http://feeds.redcircle.com/alice-show'
 
       expect(getMainFeedUrl(value, [redcircle])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = redcircle.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(redcircle.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -50,9 +50,19 @@ const feeds = feedRows([
   },
 ])
 
-// Both hosts serve an app's page. An age-gated store page redirects to /agecheck/app/{id}, and the
-// store front links /newshub, which redirects to /news.
+// Both hosts serve an app's page, and the store's own listings belong to a store page alone. An
+// age-gated store page redirects to /agecheck/app/{id}, and the store front links /newshub, which
+// redirects to /news.
 const pages = pageRows([
+  {
+    key: 'storeApp',
+    main: 'https://store.steampowered.com/app/{appId}/{*}',
+    aliases: [
+      'https://store.steampowered.com/agecheck/app/{appId}/{*}',
+      'https://store.steampowered.com/news/app/{appId}/{*}',
+      'https://store.steampowered.com/newshub/app/{appId}/{*}',
+    ],
+  },
   {
     key: 'app',
     main: '{scheme}://{host}/app/{appId}/{*}',

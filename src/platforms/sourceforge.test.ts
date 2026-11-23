@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sourceforge } from './sourceforge.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -200,6 +200,138 @@ const feedUnchangedValues: Array<string> = [
   'https://sourceforge.net/p/example/wiki/feed.rss',
   'https://sourceforge.net/u/alice/feed',
   'https://sourceforge.net/projects/example',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://sourceforge.net/projects/SevenZip/',
+    'project',
+    { host: 'sourceforge.net', project: 'SevenZip', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/filezilla',
+    'project',
+    { host: 'sourceforge.net', project: 'filezilla', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/P/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/nmap/reviews',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', tail: 'reviews', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/nmap/bugs/123',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'nmap', tool: 'bugs', page: '123', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/code/HEAD/tree/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'code',
+      tail: 'HEAD/tree',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/',
+    'forum',
+    { host: 'sourceforge.net', project: 'example', forum: '12345', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/Win%2064/Release/',
+    'files',
+    { host: 'sourceforge.net', project: 'example', path: 'Win 64/Release', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/',
+    'project',
+    { host: 'sourceforge.net', project: 'example', tail: 'files', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/',
+    'thread',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: '12345',
+      thread: 'abc123',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/my-cool-project',
+    'project',
+    { host: 'sourceforge.net', project: 'my-cool-project', scheme: 'https' },
+  ],
+  [
+    'https://www.sourceforge.net/projects/nmap',
+    'project',
+    { host: 'www.sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://SourceForge.net/projects/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/Win%2064/',
+    'files',
+    { host: 'sourceforge.net', project: 'example', path: 'Win 64', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'wiki', page: 'Home', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/2500/',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: '2500', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/news/',
+    'tool',
+    { host: 'sourceforge.net', project: 'example', tool: 'news', scheme: 'https' },
+  ],
+  [
+    'http://sourceforge.net/projects/example',
+    'project',
+    { host: 'sourceforge.net', project: 'example', scheme: 'http' },
+  ],
+  [
+    'https://www.sourceforge.net/p/example',
+    'project',
+    { host: 'www.sourceforge.net', project: 'example', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: 'feed', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://sourceforge.net/projects/',
+  'https://sourceforge.net/p',
+  'https://sourceforge.net/directory',
+  'https://sourceforge.net/',
+  'https://example.com/projects/nmap',
+  'https://sourceforge.net',
+  'https://example.com',
+  'https://sourceforge.net/mirror/example/activity/feed.atom',
+  'not-a-url',
 ]
 
 describe('sourceforge', () => {
@@ -619,6 +751,19 @@ describe('sourceforge', () => {
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sourceforge])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sourceforge.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sourceforge.pages.read(value)).toBeUndefined()
     })
   })
 })

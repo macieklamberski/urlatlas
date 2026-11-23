@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { reformal } from './reformal.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -19,6 +20,41 @@ const feedLeftAloneUrls = [
   'https://example.idea.informer.com/proj/rss',
   'https://example.reformal.ru/proj/?ia=12345',
   'https://example.com/proj/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.reformal.ru/', 'project', { host: 'example.reformal.ru', scheme: 'https' }],
+  [
+    'https://example.idea.informer.com/',
+    'project',
+    { host: 'example.idea.informer.com', scheme: 'https' },
+  ],
+  [
+    'https://example.reformal.ru/proj/?ia=123456',
+    'project',
+    { host: 'example.reformal.ru', tail: 'proj', scheme: 'https' },
+  ],
+  ['http://example.reformal.ru/', 'project', { host: 'example.reformal.ru', scheme: 'http' }],
+  [
+    'https://example.idea.informer.com/proj/rss',
+    'project',
+    { host: 'example.idea.informer.com', tail: 'proj/rss', scheme: 'https' },
+  ],
+  [
+    'http://example.reformal.ru/proj/rss?ia=12345',
+    'project',
+    { host: 'example.reformal.ru', tail: 'proj/rss', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://reformal.ru/',
+  'https://idea.informer.com/',
+  'https://www.idea.informer.com/',
+  'https://ideas.example.reformal.ru/',
+  'https://example.com/',
+  'https://www.reformal.ru/',
+  'not-a-url',
 ]
 
 describe('reformal', () => {
@@ -129,6 +165,19 @@ describe('reformal', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [reformal])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = reformal.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(reformal.pages.read(value)).toBeUndefined()
     })
   })
 })

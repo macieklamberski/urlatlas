@@ -1,7 +1,32 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { snac } from './snac.js'
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.com/snac/alice/', 'user', { user: 'alice', root: 'https://example.com/snac' }],
+  ['https://example.org/alice', 'user', { user: 'alice', root: 'https://example.org' }],
+  ['https://example.org/snac/alice', 'user', { user: 'alice', root: 'https://example.org/snac' }],
+  ['https://example.org/snac/alice/', 'user', { user: 'alice', root: 'https://example.org/snac' }],
+  [
+    'https://example.org/social/alice/p/1790085034.546035',
+    'post',
+    { user: 'alice', postId: '1790085034.546035', root: 'https://example.org/social' },
+  ],
+  [
+    'https://example.org/social/alice/P/1790085034.546035',
+    'post',
+    { user: 'alice', postId: '1790085034.546035', root: 'https://example.org/social' },
+  ],
+  [
+    'https://example.org/alice/h/2026-05.html',
+    'history',
+    { user: 'alice', month: '2026-05.html', root: 'https://example.org' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
 
 describe('snac', () => {
   describe('getFeedHint', () => {
@@ -123,6 +148,22 @@ describe('snac', () => {
       const value = 'http://example.org/alice.rss'
 
       expect(getMainFeedUrl(value, [snac])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = snac.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(snac.pages.read(value, options)).toBeUndefined()
     })
   })
 })

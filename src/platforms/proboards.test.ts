@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { proboards } from './proboards.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,6 +18,71 @@ const feedLeftAloneUrls = [
   'https://example.boards.net/rss/public/',
   'https://example.proboards.com/thread/71771/introductions',
   'https://forum.example.com/rss/public',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.proboards.com/',
+    'forum',
+    { forum: 'example', domain: 'proboards.com', scheme: 'https' },
+  ],
+  [
+    'https://example.proboards.com/board/15/general-board',
+    'forum',
+    { forum: 'example', domain: 'proboards.com', tail: 'board/15/general-board', scheme: 'https' },
+  ],
+  [
+    'https://example.proboards.com/thread/71771/introductions',
+    'forum',
+    {
+      forum: 'example',
+      domain: 'proboards.com',
+      tail: 'thread/71771/introductions',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.freeforums.net/',
+    'forum',
+    { forum: 'example', domain: 'freeforums.net', scheme: 'https' },
+  ],
+  [
+    'https://example.boards.net/',
+    'forum',
+    { forum: 'example', domain: 'boards.net', scheme: 'https' },
+  ],
+  ['https://www.proboards.com/', 'platform', { host: 'www.proboards.com', scheme: 'https' }],
+  ['https://www.freeforums.net/', 'platform', { host: 'www.freeforums.net', scheme: 'https' }],
+  ['https://www.boards.net/', 'platform', { host: 'www.boards.net', scheme: 'https' }],
+  [
+    'https://forum.example.proboards.com/',
+    'platform',
+    { host: 'forum.example.proboards.com', scheme: 'https' },
+  ],
+  ['https://proboards.com/', 'platform', { host: 'proboards.com', scheme: 'https' }],
+  [
+    'http://example.freeforums.net/',
+    'forum',
+    { forum: 'example', domain: 'freeforums.net', scheme: 'http' },
+  ],
+  [
+    'https://example.freeforums.net/rss/public',
+    'forum',
+    { forum: 'example', domain: 'freeforums.net', tail: 'rss/public', scheme: 'https' },
+  ],
+  [
+    'https://example.boards.net/rss/public/',
+    'forum',
+    { forum: 'example', domain: 'boards.net', tail: 'rss/public', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://forum.example.com/',
+  'https://example.com/',
+  'https://forum.example.com/thread/71771/introductions',
+  'http://forum.example.com/',
+  'not-a-url',
 ]
 
 describe('proboards', () => {
@@ -123,6 +189,19 @@ describe('proboards', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [proboards])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = proboards.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(proboards.pages.read(value)).toBeUndefined()
     })
   })
 })

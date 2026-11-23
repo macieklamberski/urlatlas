@@ -11,7 +11,13 @@ const feeds = feedRows([
   { key: 'posts', main: '{root}/feed/atom', format: 'atom' },
 ])
 
-const pages = pageRows([])
+// Shaarli 0.12 and later print the mount path in the page. An older install routes every page
+// through one `index.php`, so the directory of a script is the mount path.
+const pages = pageRows([
+  { key: 'site', main: '{root}' },
+  { key: 'site', main: '{root}/{script}/{*}', checks: { script: /^.*\.php$/i } },
+  { key: 'site', main: '{root}/{page}', checks: { page: /^.*\.html?$/i } },
+])
 
 export const shaarli = {
   feeds: defineFeedUrls('shaarli', feeds),

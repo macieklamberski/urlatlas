@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { zenfolio } from './zenfolio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -23,6 +23,42 @@ const feedUnchangedValues: Array<string> = [
   'https://bobphotography.zenfolio.com/blog.atom',
   'http://www.alicephoto.example/recent.rss',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://bobphotography.zenfolio.com/',
+    'site',
+    { site: 'bobphotography', domain: 'zenfolio.com', scheme: 'https' },
+  ],
+  [
+    'https://zenfolio.com/blog/',
+    'platform',
+    { host: 'zenfolio.com', tail: 'blog', scheme: 'https' },
+  ],
+  ['https://www.zenfolio.com/', 'platform', { host: 'www.zenfolio.com', scheme: 'https' }],
+  [
+    'https://photos.example.zenfolio.com/',
+    'platform',
+    { host: 'photos.example.zenfolio.com', scheme: 'https' },
+  ],
+  [
+    'http://bobphotography.zenfolio.com/',
+    'site',
+    { site: 'bobphotography', domain: 'zenfolio.com', scheme: 'http' },
+  ],
+  [
+    'http://bobphotography.zenfolio.com/recent.rss',
+    'site',
+    { site: 'bobphotography', domain: 'zenfolio.com', tail: 'recent.rss', scheme: 'http' },
+  ],
+  [
+    'https://bobphotography.zenfolio.com/blog.atom',
+    'site',
+    { site: 'bobphotography', domain: 'zenfolio.com', tail: 'blog.atom', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('zenfolio', () => {
   describe('getFeedHint', () => {
@@ -183,6 +219,19 @@ describe('zenfolio', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [zenfolio])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = zenfolio.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(zenfolio.pages.read(value)).toBeUndefined()
     })
   })
 })

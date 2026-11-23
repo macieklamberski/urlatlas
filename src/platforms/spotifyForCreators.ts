@@ -19,6 +19,13 @@ const pages = pageRows([
     main: 'https://creators.spotify.com/pod/show/{show}/{*}',
     aliases: ['https://creators.spotify.com/pod/profile/{show}/{*}'],
   },
+  // A show page links its feed, and its alternate link names the station without `/s/`, which
+  // answers with HTML.
+  {
+    key: 'station',
+    main: 'https://anchor.fm/s/{stationId}/podcast/rss',
+    aliases: ['https://anchor.fm/{stationId}/podcast/rss'],
+  },
 ])
 
 export const spotifyForCreators = {

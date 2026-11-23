@@ -1,7 +1,33 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { skycms } from './skycms.js'
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.com/2503/miasto-i-gmina.html',
+    'page',
+    { pageId: '2503', slug: 'miasto-i-gmina', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/2571/ogloszenia.html?page=2',
+    'page',
+    { pageId: '2571', slug: 'ogloszenia', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/13206/strefa-przedsiebiorcy.html',
+    'page',
+    { pageId: '13206', slug: 'strefa-przedsiebiorcy', root: 'https://example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://example.com/xml/2503/miasto-i-gmina.html',
+  'https://example.com/rss/2503/miasto-i-gmina.html',
+  'not-a-url',
+]
 
 describe('skycms', () => {
   describe('getFeedHint', () => {
@@ -95,6 +121,25 @@ describe('skycms', () => {
       const value = 'http://example.com/rss/2503/miasto-i-gmina.html'
 
       expect(getMainFeedUrl(value, [skycms])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = skycms.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(skycms.pages.read(value, options)).toBeUndefined()
     })
   })
 })

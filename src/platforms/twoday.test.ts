@@ -46,51 +46,72 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://alice.twoday.net/', 'blog', { host: 'alice.twoday.net', scheme: 'https' }],
+  ['https://alice.twoday.net/', 'blog', { blog: 'alice', domain: 'twoday.net', scheme: 'https' }],
   [
     'https://alice.twoday.net/stories/1022710479/',
     'blog',
-    { host: 'alice.twoday.net', tail: 'stories/1022710479', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', tail: 'stories/1022710479', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/',
     'blog',
-    { host: 'alice.twoday.net', tail: 'topics', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', tail: 'topics', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
     'topic',
-    { host: 'alice.twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/',
     'topic',
-    { host: 'alice.twoday.net', topic: 'Fuer+eilige+Leser', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', topic: 'Fuer+eilige+Leser', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/kreative+einsatzm%C3%B6glichkeiten',
     'topic',
-    { host: 'alice.twoday.net', topic: 'kreative+einsatzmöglichkeiten', scheme: 'https' },
+    {
+      blog: 'alice',
+      domain: 'twoday.net',
+      topic: 'kreative+einsatzmöglichkeiten',
+      scheme: 'https',
+    },
   ],
   [
     'https://alice.twoday.net/topics/.Der+Rest/?start=10',
     'topic',
-    { host: 'alice.twoday.net', topic: '.Der+Rest', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', topic: '.Der+Rest', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/TOPICS/Wo+der+Hase+hinlief/',
     'topic',
-    { host: 'alice.twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
   ],
   [
     'http://alice.twoday.net/stories/1022710479/',
     'blog',
-    { host: 'alice.twoday.net', tail: 'stories/1022710479', scheme: 'http' },
+    { blog: 'alice', domain: 'twoday.net', tail: 'stories/1022710479', scheme: 'http' },
   ],
   [
     'http://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
     'topic',
-    { host: 'alice.twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'http' },
+    { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'http' },
+  ],
+  [
+    'https://alice.twoday.net/index.rdf',
+    'blog',
+    { blog: 'alice', domain: 'twoday.net', tail: 'index.rdf', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss',
+    'topic',
+    {
+      blog: 'alice',
+      domain: 'twoday.net',
+      topic: 'Wo+der+Hase+hinlief',
+      tail: 'rss',
+      scheme: 'https',
+    },
   ],
 ]
 
