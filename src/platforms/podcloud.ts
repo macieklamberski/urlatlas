@@ -9,7 +9,7 @@ const feeds = feedRows([
   { key: 'podcast', main: '{scheme}://{host}/rss', aliases: ['{scheme}://{host}/feed'] },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'show', main: '{scheme}://{host}/{*}' }])
 
 export const podcloud = {
   hosts,

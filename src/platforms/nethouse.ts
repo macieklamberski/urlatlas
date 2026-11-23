@@ -5,15 +5,24 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['nethouse.ru', 'nethouse.me'] }
 
+// `www` and a nested host of a platform domain are the platform's own, never a site.
+const pageHosts = {
+  exact: [/^(?:[a-z0-9-]+\.)+nethouse\.ru$/, /^(?:[a-z0-9-]+\.)+nethouse\.me$/],
+  tenants: hosts.tenants,
+}
+
 const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/posts/rss' },
   { key: 'articles', main: '{scheme}://{host}/articles/rss' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([
+  { key: 'site', main: '{scheme}://{site}.{domain}/{*}' },
+  { key: 'platform', main: '{scheme}://{host}/{*}' },
+])
 
 export const nethouse = {
   hosts,
   feeds: defineFeedUrls('nethouse', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts: pageHosts }),
 } satisfies Platform

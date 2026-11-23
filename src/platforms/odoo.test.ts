@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { odoo } from './odoo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -11,6 +11,49 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.odoo.com/fr_FR/blog/actualites-5/feed', { key: 'odoo:blog', format: 'atom' }],
   ['http://acme.odoo.com/en_GB/blog/news-2/feed', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/es_419/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.com/blog/news-1', 'blog', { blog: 'news-1', root: 'https://example.com' }],
+  [
+    'https://example.com/blog/news-1/ubuntu-touch-q-a-199-4013',
+    'blog',
+    { blog: 'news-1', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/blog/news-1/post/a-post-12',
+    'blog',
+    { blog: 'news-1', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/fr_FR/blog/actualites-5',
+    'blog',
+    { language: 'fr_FR', blog: 'actualites-5', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/fr/blog/actualites-5',
+    'blog',
+    { language: 'fr', blog: 'actualites-5', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/es_419/blog/noticias-5',
+    'blog',
+    { language: 'es_419', blog: 'noticias-5', root: 'https://example.com' },
+  ],
+  [
+    'https://example.odoo.com/Blog/news-1',
+    'blog',
+    { blog: 'news-1', root: 'https://example.odoo.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/abcd/blog/news-1',
+  'https://example.com/blog',
+  'https://example.com/blog/tag/audiocast-1',
+  'https://example.com/blog/news',
+  'https://example.com/a/b/blog/news-1',
+  'not-a-url',
 ]
 
 describe('odoo', () => {
@@ -163,6 +206,22 @@ describe('odoo', () => {
       const value = 'https://example.com/blog/news-1/feed'
 
       expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = odoo.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(odoo.pages.read(value, options)).toBeUndefined()
     })
   })
 })

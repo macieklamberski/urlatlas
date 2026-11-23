@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { plone } from './plone.js'
 
 const feedValues: Array<string> = [
@@ -13,6 +14,21 @@ const feedValues: Array<string> = [
   'https://example.org/agency/search_rss?SearchableText=privacy',
   'https://example.org/agency/search_rss',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/plone/search?SearchableText=news',
+    'search',
+    { root: 'https://example.com/plone' },
+  ],
+  ['https://example.com/plone/@@search', 'search', { root: 'https://example.com/plone' }],
+  ['https://example.com/@@search/', 'search', { root: 'https://example.com' }],
+  ['https://example.com/Search', 'search', { root: 'https://example.com' }],
+  ['https://example.com/plone', 'site', { root: 'https://example.com/plone' }],
+  ['https://example.com/', 'site', { root: 'https://example.com' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('plone', () => {
   describe('getFeedHint', () => {
@@ -181,6 +197,22 @@ describe('plone', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [plone])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = plone.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(plone.pages.read(value, options)).toBeUndefined()
     })
   })
 })
