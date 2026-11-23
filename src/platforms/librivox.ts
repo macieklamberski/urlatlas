@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -8,14 +9,14 @@ const hosts = { exact: ['librivox.org'] }
 // An audiobook id is digits, so a file such as rss/robots.txt is not one.
 const checks = { audiobookId: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   // The site's new releases. It needs no value from the page, so `resolve` builds it on every
   // LibriVox page. It goes before the audiobook row, whose placeholder its path also fills.
   { key: 'latest', main: 'https://librivox.org/rss/latest_releases' },
   { key: 'audiobook', main: 'https://librivox.org/rss/{audiobookId}' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const librivox = {
   hosts,

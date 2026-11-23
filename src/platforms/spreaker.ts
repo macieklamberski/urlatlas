@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { exact: ['spreaker.com', 'www.spreaker.com'] }
 // A show id is digits, and a word in its place answers 404.
 const checks = { showId: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'podcast', main: 'https://www.spreaker.com/show/{showId}/episodes/feed' },
   // Removal candidate: a feed of one setting the reader picks.
   // The same feed cut to its newest episodes, as `items/3`.
@@ -16,17 +17,17 @@ const feeds = [
     key: 'podcast',
     main: 'https://www.spreaker.com/show/{showId}/episodes/feed/items/{count}',
   },
-] as const
+])
 
 // `/show/{showId}` answers 301 to the show's page, which ends its slug with the show id.
-const pages = [
+const pages = pageRows([
   { key: 'show', main: 'https://www.spreaker.com/show/{showId}/{*}' },
   {
     key: 'show',
     main: 'https://www.spreaker.com/podcast/{slug}--{showId}/{*}',
     checks: { slug: wordOrHyphenRegex },
   },
-] as const
+])
 
 export const spreaker = {
   hosts,

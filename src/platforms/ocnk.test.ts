@@ -3,12 +3,12 @@ import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ocnk } from './ocnk.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://example.ocnk.net/rss/rss.php',
   'http://example.ocnk.net/rss/rss.php',
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://example.ocnk.net/rss/rss.php',
   'http://example.ocnk.net/rss/rss.php',
   'http://www.example.com/rss/rss.php',
@@ -16,7 +16,7 @@ const unchangedValues: Array<string> = [
 
 describe('ocnk', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the products hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the products hint of %s', (value) => {
       const expected: FeedHint = {
         key: 'ocnk:products',
         format: 'rdf',
@@ -108,7 +108,7 @@ describe('ocnk', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ocnk])).toBeUndefined()
     })
   })

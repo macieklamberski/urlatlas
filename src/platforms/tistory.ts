@@ -1,18 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['tistory.com'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'blog',
     main: '{scheme}://{host}/rss',
     aliases: ['{scheme}://{host}/feed', '{scheme}://{host}/index.xml'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const tistory = {
   hosts,

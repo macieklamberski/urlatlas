@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['odysee.com', 'www.odysee.com'] }
@@ -11,7 +12,7 @@ const hexRegex = /^[0-9a-f]+$/i
 
 const checks = { name: nameRegex, claimId: hexRegex }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'videos',
     main: 'https://odysee.com/$/rss/@{name}:{claimId}',
@@ -20,9 +21,9 @@ const feeds = [
       'https://odysee.com/$/rss/@{name}/{claimId}',
     ],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const odysee = {
   hosts,

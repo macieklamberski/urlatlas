@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sapoBlogs } from './sapoBlogs.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bob.blogs.sapo.pt/data/rss', { key: 'sapo-blogs:posts', format: 'rss' }],
   ['https://bob.blogs.sapo.pt/data/atom', { key: 'sapo-blogs:posts', format: 'atom' }],
   ['http://bob.blogs.sapo.pt/data/rss', { key: 'sapo-blogs:posts', format: 'rss' }],
@@ -24,7 +25,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://blogs.sapo.pt/commentsrss.bml?blog=carol',
     'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
@@ -39,7 +40,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://bob.blogs.sapo.pt/data/rss',
   'http://bob.blogs.sapo.pt/data/rss',
   'https://bob.blogs.sapo.pt/data/atom',
@@ -51,7 +52,7 @@ const leftAloneUrls = [
   'https://example.com/data/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
   [
     'https://alice.blogs.sapo.pt/2024/05/',
@@ -122,7 +123,7 @@ const refusedPageValues: Array<string> = [
 
 describe('sapoBlogs', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sapoBlogs.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -329,11 +330,11 @@ describe('sapoBlogs', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sapoBlogs])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sapoBlogs])).toBeUndefined()
     })
   })

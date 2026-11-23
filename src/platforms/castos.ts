@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['castos.com'] }
@@ -9,7 +10,7 @@ const feedIdRegex = /^[a-z0-9]+$/i
 
 const checks = { feedId: feedIdRegex }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feeds.castos.com/{feedId}',
@@ -18,9 +19,9 @@ const feeds = [
       '{scheme}://{host}/feed',
     ],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const castos = {
   hosts,

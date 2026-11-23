@@ -1,5 +1,6 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { feedParams, withDefaultAltDropped } from './blogger.js'
 
@@ -19,7 +20,7 @@ const options: UrlTableOptions = {
 // A blog serves every feed on blogspot.com over https, and the certificate does not cover `www`
 // in front of its name. Blogger serves the posts feed at /feeds/posts/full, /atom.xml and
 // /rss.xml too, and the comments feed at /feeds/comments/full.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: 'https://{blog}.blogspot.com/feeds/posts/default',
@@ -201,14 +202,14 @@ const feeds = [
     format: 'rss',
     isBuildOnly: true,
   },
-] as const
+])
 
 // What holds for a feed's host holds for every page of the blog.
-const sites = [
+const sites = pageRows([
   { key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const blogspot = {
   hosts,

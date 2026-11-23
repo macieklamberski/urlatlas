@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { douban } from './douban.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.douban.com/feed/people/alicebean/interests', { key: 'douban:interests' }],
   ['https://www.douban.com/feed/people/12345678/reviews', { key: 'douban:reviews' }],
   ['https://www.douban.com/feed/people/alicebean/notes', { key: 'douban:notes' }],
@@ -21,7 +22,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.douban.com/feed/review/best', { key: 'douban:popular-reviews' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://book.douban.com/feed/subject/1084336/reviews',
     'https://www.douban.com/feed/subject/1084336/reviews',
@@ -46,7 +47,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.douban.com/feed/review/best', 'https://www.douban.com/feed/review/best'],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://www.douban.com/feed/people/alicebean/interests',
   'https://www.douban.com/feed/subject/1092183/reviews',
   'https://www.douban.com/feed/review/book',
@@ -54,7 +55,7 @@ const unchangedValues: Array<string> = [
   'https://movie.douban.com/subject/1092183/',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.douban.com/people/alice/',
     'user',
@@ -117,7 +118,7 @@ const refusedPageValues: Array<string> = [
 
 describe('douban', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(douban.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -319,11 +320,11 @@ describe('douban', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [douban])).toBe(expected)
     })
 
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [douban])).toBeUndefined()
     })
 

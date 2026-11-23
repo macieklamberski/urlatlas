@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { csdn } from './csdn.js'
 
-const claimedUrls = [
+const feedClaimUrls = [
   'https://rss.csdn.net/alice_dev/rss/map',
   'https://rss.csdn.net/bob_0918/rss/map',
   'https://blog.csdn.net/alice_dev/rss/map',
@@ -11,14 +12,14 @@ const claimedUrls = [
   'http://rss.csdn.net/alice_dev/rss/map',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://blog.csdn.net/alice_dev/rss/map', 'https://rss.csdn.net/alice_dev/rss/map'],
   ['https://blog.csdn.net/alice_dev/rss/list', 'https://rss.csdn.net/alice_dev/rss/map'],
   ['http://blog.csdn.net/alice_dev/rss/list', 'https://rss.csdn.net/alice_dev/rss/map'],
   ['http://rss.csdn.net/alice_dev/rss/map', 'https://rss.csdn.net/alice_dev/rss/map'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://blog.csdn.net/someuser/article/details/1',
     'blog',
@@ -44,7 +45,7 @@ const refusedPageValues: Array<string> = [
 
 describe('csdn', () => {
   describe('getFeedHint', () => {
-    it.each(claimedUrls)('should return the blog hint for %s', (value) => {
+    it.each(feedClaimUrls)('should return the blog hint for %s', (value) => {
       const expected: FeedHint = { key: 'csdn:blog' }
 
       expect(csdn.feeds.getFeedHint(value)).toEqual(expected)
@@ -131,7 +132,7 @@ describe('csdn', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [csdn])).toBe(expected)
     })
 

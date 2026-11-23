@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { launchpad } from './launchpad.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://feeds.launchpad.net/announcements.atom', { key: 'launchpad:announcements' }],
   ['https://feeds.launchpad.net/announcements.atom', { key: 'launchpad:announcements' }],
   [
@@ -42,7 +43,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://feeds.launchpad.net/~example/revisions.atom', { key: 'launchpad:person-revisions' }],
 ]
 
-const mainUrlCases = [
+const feedMainUrlCases = [
   'http://feeds.launchpad.net/announcements.atom',
   'https://feeds.launchpad.net/announcements.atom',
   'https://feeds.launchpad.net/example/announcements.atom',
@@ -60,7 +61,7 @@ describe('launchpad', () => {
   })
 
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(launchpad.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -237,7 +238,7 @@ describe('launchpad', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should return undefined for %s', (value) => {
+    it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [launchpad])).toBeUndefined()
     })
 

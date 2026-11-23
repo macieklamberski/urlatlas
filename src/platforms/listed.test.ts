@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { listed } from './listed.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['http://listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['https://www.listed.to/@alice/feed.rss', { key: 'listed:blog' }],
@@ -14,13 +15,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.listed.to/authors/12345/feed', { key: 'listed:blog' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://listed.to/@alice/feed', 'https://listed.to/@alice/feed.rss'],
   ['http://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
   ['https://www.listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://listed.to/@writer', 'blog', { username: 'writer' }],
   ['https://listed.to/@Listed', 'blog', { username: 'Listed' }],
   ['https://www.listed.to/@user', 'blog', { username: 'user' }],
@@ -42,7 +43,7 @@ const refusedPageValues: Array<string> = [
 
 describe('listed', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(listed.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -141,7 +142,7 @@ describe('listed', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [listed])).toBe(expected)
     })
 

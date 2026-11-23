@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { promodj } from './promodj.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://promodj.com/dj.someartist/podcast.xml', { key: 'promodj:podcast' }],
   ['https://promodj.com/dj.someartist/podcast_alt.xml', { key: 'promodj:podcast' }],
   ['https://promodj.com/SomeArtist/podcast.xml', { key: 'promodj:podcast' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://promodj.com/dj.someartist/avisha.xml', { key: 'promodj:events' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://promodj.com/dj.someartist/podcast_alt.xml',
     'https://promodj.com/dj.someartist/podcast.xml',
@@ -22,7 +23,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.promodj.com/SomeArtist/podcast.xml', 'https://promodj.com/SomeArtist/podcast.xml'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://promodj.com/someartist', 'profile', { username: 'someartist' }],
   [
     'https://promodj.com/someartist/mixes/1234567/Summer_Mix',
@@ -43,7 +44,7 @@ const refusedPageValues: Array<string> = [
 
 describe('promodj', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(promodj.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -160,7 +161,7 @@ describe('promodj', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [promodj])).toBe(expected)
     })
 

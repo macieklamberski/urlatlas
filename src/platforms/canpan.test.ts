@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canpan } from './canpan.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.canpan.info/alice/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
   ['https://blog.canpan.info/alice/index1_0.rdf', { key: 'canpan:posts', format: 'rdf' }],
   ['http://blog.canpan.info/alice_example/index2_0.xml', { key: 'canpan:posts', format: 'rss' }],
   ['http://blog.canpan.info/alice-example/index1_0.rdf', { key: 'canpan:posts', format: 'rdf' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://blog.canpan.info/alice_example/index2_0.xml',
     'https://blog.canpan.info/alice_example/index2_0.xml',
@@ -21,7 +22,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://blog.canpan.info/alice/', 'blog', { blog: 'alice' }],
   ['https://blog.canpan.info/alice/archive/573', 'blog', { blog: 'alice', tail: 'archive/573' }],
   ['https://blog.canpan.info/Alice_Blog/', 'blog', { blog: 'Alice_Blog' }],
@@ -38,7 +39,7 @@ const refusedPageValues: Array<string> = [
 
 describe('canpan', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(canpan.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -137,7 +138,7 @@ describe('canpan', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [canpan])).toBe(expected)
     })
 

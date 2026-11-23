@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['goodreads.com', 'www.goodreads.com'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'shelf',
     main: 'https://www.goodreads.com/review/list_rss/{userId}?shelf={shelf}',
@@ -25,9 +26,9 @@ const feeds = [
     key: 'private-updates',
     main: 'https://www.goodreads.com/user/updates_rss/{userId}?key={key}',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const goodreads = {
   hosts,

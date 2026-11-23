@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -13,7 +14,7 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
-const feeds = [
+const feeds = feedRows([
   { key: 'trending', main: 'https://www.dailymotion.com/rss/trending' },
   { key: 'playlist', main: 'https://www.dailymotion.com/rss/playlist/{id}' },
   // Removal candidate: a feed of the reader's own search.
@@ -35,11 +36,11 @@ const feeds = [
   },
   // A group feed, which no page links since groups left the site.
   { key: 'group', main: 'https://www.dailymotion.com/rss/group/{id}/{page}' },
-] as const
+])
 
 // The older /user/{name} address still serves the user's page. A share URL appends a title slug
 // to a playlist id, and the feed answers with it as well.
-const pages = [
+const pages = pageRows([
   {
     key: 'trending',
     main: 'https://www.dailymotion.com',
@@ -57,7 +58,7 @@ const pages = [
     main: 'https://www.dailymotion.com/{username}',
     aliases: ['https://www.dailymotion.com/user/{username}'],
   },
-] as const
+])
 
 export const dailymotion = {
   hosts,

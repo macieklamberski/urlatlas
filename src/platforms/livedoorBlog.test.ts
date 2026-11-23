@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { livedoorBlog } from './livedoorBlog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://alice.blog.jp/archives/cat_601340.xml',
     { key: 'livedoor-blog:category', format: 'rdf' },
@@ -25,7 +26,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.blog.jp/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.blog.jp/archives/cat_601340.xml',
   'http://example.doorblog.jp/archives/cat_184845.xml',
   'https://example.ldblog.jp/index.rdf',
@@ -35,7 +36,7 @@ const leftAloneUrls = [
   'https://example.com/index.rdf',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://example.blog.jp/', 'blog', { host: 'example.blog.jp', scheme: 'https' }],
   ['https://example.doorblog.jp/', 'blog', { host: 'example.doorblog.jp', scheme: 'https' }],
   ['https://example.ldblog.jp/', 'blog', { host: 'example.ldblog.jp', scheme: 'https' }],
@@ -75,7 +76,7 @@ const refusedPageValues: Array<string> = [
 
 describe('livedoorBlog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(livedoorBlog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -201,7 +202,7 @@ describe('livedoorBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livedoorBlog])).toBeUndefined()
     })
   })

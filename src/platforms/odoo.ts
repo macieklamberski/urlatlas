@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 // Odoo's own site runs on www.odoo.com, and a database on its own domain is known only by its
@@ -9,12 +10,12 @@ const hosts = { tenants: ['odoo.com'] }
 
 const checks = { language: (value: string) => isLocale(value, { underscore: true }) }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/blog/{blog}/feed', format: 'atom' },
   { key: 'blog', main: '{scheme}://{host}/{language}/blog/{blog}/feed', format: 'atom' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const odoo = {
   hosts,

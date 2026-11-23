@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['prose.sh'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'discovery',
     main: 'https://prose.sh/rss',
@@ -30,14 +31,14 @@ const feeds = [
       '{scheme}://{host}/atom.xml',
     ],
   },
-] as const
+])
 
 // The apex lists the posts of every blog. A blog narrows its posts to a tag by the `tag` query.
-const pages = [
+const pages = pageRows([
   { key: 'home', main: 'https://prose.sh/{*}' },
   { key: 'tag', main: '{scheme}://{host}/{*}?tag={tag}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const prose = {
   hosts,

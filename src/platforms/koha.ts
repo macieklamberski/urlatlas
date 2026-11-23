@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -11,7 +12,7 @@ const checks = { shelfNumber: digitsRegex }
 // A search feed takes its query from the page, which no template holds, so a caller builds it by
 // hand. The list and comments feeds build through `{root}`, the install root with its base path.
 // A feed is claimed only on kohacatalog.com: an install elsewhere is known by its page markup.
-const feeds = [
+const feeds = feedRows([
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'search',
@@ -24,9 +25,9 @@ const feeds = [
   },
   { key: 'comments', main: '{root}/cgi-bin/koha/opac-showreviews.pl?format=rss' },
   { key: 'news', main: '{root}/cgi-bin/koha/opac-news-rss.pl' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const koha = {
   hosts,

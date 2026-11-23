@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { pinboard } from './pinboard.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
   ['https://feeds.pinboard.in/rss/u:alice', { key: 'pinboard:bookmarks' }],
   ['http://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
@@ -47,7 +47,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred/', { key: 'pinboard:starred' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.pinboard.in/rss/u:alice/', 'https://feeds.pinboard.in/rss/u:alice/'],
   [
     'http://feeds.pinboard.in/rss/u:alice/t:programming/',
@@ -57,7 +57,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('pinboard', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -221,7 +221,7 @@ describe('pinboard', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pinboard])).toBe(expected)
     })
 

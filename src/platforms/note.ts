@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -9,7 +10,7 @@ const hosts = { exact: ['note.com', 'note.mu'] }
 const checks = { username: dotlessRegex }
 
 // note.mu, the old domain, redirects every feed to the same path on note.com.
-const feeds = [
+const feeds = feedRows([
   { key: 'featured', main: 'https://note.com/rss', aliases: ['https://note.mu/rss'] },
   {
     key: 'hashtag',
@@ -26,10 +27,10 @@ const feeds = [
     main: 'https://note.com/{username}/rss',
     aliases: ['https://note.mu/{username}/rss'],
   },
-] as const
+])
 
 // A hashtag page redirects to /tag/{tag}. A note sits under its author, as /{username}/n/{note}.
-const pages = [
+const pages = pageRows([
   {
     key: 'hashtag',
     main: '{scheme}://{host}/hashtag/{tag}/{*}',
@@ -39,7 +40,7 @@ const pages = [
   { key: 'note', main: '{scheme}://{host}/{username}/n/{note}/{*}' },
   { key: 'home', main: '{scheme}://{host}' },
   { key: 'user', main: '{scheme}://{host}/{username}/{*}' },
-] as const
+])
 
 export const note = {
   hosts,

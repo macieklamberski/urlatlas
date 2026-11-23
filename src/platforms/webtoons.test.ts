@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { webtoons } from './webtoons.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265',
   'https://www.webtoons.com/en/drama/example-series/rss?title_no=1049',
   'https://www.webtoons.com/ja/challenge/example-series/rss?title_no=97265',
@@ -14,7 +15,7 @@ const claimedValues: Array<string> = [
   'https://us.webtoons.com/en/romance/example-series/rss?title_no=2921',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=194154',
     'https://www.webtoons.com/en/challenge/example-series/rss?title_no=194154',
@@ -33,7 +34,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.webtoons.com/en/fantasy/example-series/list?title_no=95',
     'series',
@@ -133,7 +134,7 @@ const refusedPageValues: Array<string> = [
 
 describe('webtoons', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the series hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the series hint of %s', (value) => {
       const expected: FeedHint = { key: 'webtoons:series' }
 
       expect(webtoons.feeds.getFeedHint(value)).toEqual(expected)
@@ -268,7 +269,7 @@ describe('webtoons', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should return the main URL of %s', (value, expected) => {
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
       expect(getMainFeedUrl(value, [webtoons])).toBe(expected)
     })
 

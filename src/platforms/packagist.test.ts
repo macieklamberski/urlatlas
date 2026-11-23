@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { packagist } from './packagist.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://packagist.org/feeds/package.alice/example-package.rss',
     { key: 'packagist:releases', format: 'rss' },
@@ -50,7 +51,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://packagist.org/feeds/packages.rss', 'https://packagist.org/feeds/packages.rss'],
   [
     'http://packagist.org/feeds/package.alice/example-package.atom',
@@ -59,7 +60,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://packagist.org/feeds/vendor.alice.rss', 'https://packagist.org/feeds/vendor.alice.rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://packagist.org/feeds/package.alice/example-package.rss',
   'https://packagist.org/feeds/package.alice/example-package.atom',
   'https://packagist.org/feeds/vendor.alice.rss',
@@ -76,7 +77,7 @@ const leftAloneUrls = [
   'http://example.com/feeds/packages.rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://packagist.org/packages/acme/logger', 'package', { vendor: 'acme', name: 'logger' }],
   ['https://packagist.org/packages/acme', 'vendor', { vendor: 'acme' }],
   ['https://packagist.org/extensions', 'extensions', {}],
@@ -99,7 +100,7 @@ const refusedPageValues: Array<string> = [
 
 describe('packagist', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(packagist.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -291,11 +292,11 @@ describe('packagist', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [packagist])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [packagist])).toBeUndefined()
     })
   })

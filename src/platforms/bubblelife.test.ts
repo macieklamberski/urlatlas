@@ -2,14 +2,15 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bubblelife } from './bubblelife.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bubblelife.com/rss?c=12345', { key: 'bubblelife:library' }],
   ['https://example.bubblelife.com/rss?c=12345,nofriends', { key: 'bubblelife:news-alerts' }],
   ['https://example.bubblelife.com/rss?c=12345&t=67890', { key: 'bubblelife:topic' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://sandysprings.bubblelife.com/community/superplotter',
     'community',
@@ -145,7 +146,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bubblelife', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 

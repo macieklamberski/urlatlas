@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { sverigesRadio } from './sverigesRadio.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.sr.se/api/rss/program/12345', { key: 'sveriges-radio:program' }],
   ['http://api.sr.se/api/rss/program/12345/', { key: 'sveriges-radio:program' }],
   ['https://api.sr.se/api/rss/program/12345?format=145', { key: 'sveriges-radio:program-format' }],
@@ -18,7 +18,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://api.sr.se/api/rss/traffic/12345', { key: 'sveriges-radio:traffic' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://api.sr.se/api/rss/program/12345', 'https://api.sr.se/api/rss/program/12345'],
   ['http://api.sr.se/api/rss/pod/itunes/12345', 'https://api.sr.se/api/rss/pod/itunes/12345'],
   ['http://api.sr.se/api/rss/traffic/12345', 'https://api.sr.se/api/rss/traffic/12345'],
@@ -26,7 +26,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('sverigesRadio', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sverigesRadio.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -212,7 +212,7 @@ describe('sverigesRadio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sverigesRadio])).toBe(expected)
     })
 

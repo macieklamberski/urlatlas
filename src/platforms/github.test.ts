@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { github } from './github.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://github.com/alice.atom', { key: 'github:activity' }],
   ['https://github.com/alice.private.atom?token=ABC12345', { key: 'github:private-activity' }],
   ['https://github.com/alice.private.atom', { key: 'github:private-activity' }],
@@ -35,7 +36,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://github.com/Orgs/acme/Discussions.atom', { key: 'github:discussions' }],
 ]
 
-const refusedValues: Array<string> = [
+const feedRefusedValues: Array<string> = [
   'https://github.com/alice',
   'https://github.com/acme/app',
   'https://github.com/acme/app/wiki',
@@ -48,7 +49,7 @@ const refusedValues: Array<string> = [
   'https://example.com/acme/app/commits/main/LICENSE.atom',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://github.com/alice.atom', 'https://github.com/alice.atom'],
   ['http://www.github.com/alice.atom', 'https://github.com/alice.atom'],
   ['https://www.github.com/acme/app/wiki.atom', 'https://github.com/acme/app/wiki.atom'],
@@ -58,7 +59,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://github.com/microsoft', 'user', { owner: 'microsoft' }],
   ['https://github.com/my-org', 'user', { owner: 'my-org' }],
   ['https://github.com/Octocat', 'user', { owner: 'Octocat' }],
@@ -126,11 +127,11 @@ const refusedPageValues: Array<string> = [
 
 describe('github', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(github.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(refusedValues)('should return undefined for %s', (value) => {
+    it.each(feedRefusedValues)('should return undefined for %s', (value) => {
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })
 
@@ -154,7 +155,7 @@ describe('github', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [github])).toBe(expected)
     })
 

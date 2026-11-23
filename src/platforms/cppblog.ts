@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
@@ -10,7 +11,7 @@ const hosts = { exact: ['cppblog.com', 'www.cppblog.com'] }
 const checks = { username: dotlessRegex, categoryId: digitsRegex, favoriteId: digitsRegex }
 
 // The https certificate has expired, and every page links its feeds at this origin, the apex too.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'category',
     main: 'http://www.cppblog.com/{username}/category/{categoryId}.html/rss',
@@ -21,15 +22,15 @@ const feeds = [
   },
   { key: 'posts', main: 'http://www.cppblog.com/{username}/rss.aspx' },
   { key: 'comments', main: 'http://www.cppblog.com/{username}/CommentsRSS.aspx' },
-] as const
+])
 
 // A category or favorites list page names its list before `.html`. Any other page under a blog
 // is the blog's.
-const pages = [
+const pages = pageRows([
   { key: 'category', main: 'http://www.cppblog.com/{username}/category/{categoryId}.html/{*}' },
   { key: 'favorite', main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html/{*}' },
   { key: 'blog', main: 'http://www.cppblog.com/{username}/{*}' },
-] as const
+])
 
 export const cppblog = {
   hosts,

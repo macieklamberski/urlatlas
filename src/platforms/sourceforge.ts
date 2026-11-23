@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['sourceforge.net', 'www.sourceforge.net'] }
 
 // SourceForge serves each feed at `feed`, `feed.rss` and `feed.atom`. The rows `resolve` never
 // builds claim the other two spellings of each feed it emits.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'activity',
     main: 'https://sourceforge.net/p/{project}/activity/feed',
@@ -147,9 +148,9 @@ const feeds = [
     main: 'https://sourceforge.net/u/{user}/{tool}/feed.atom',
     format: 'atom',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const sourceforge = {
   hosts,

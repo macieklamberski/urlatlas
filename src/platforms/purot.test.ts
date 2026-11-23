@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { purot } from './purot.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.purot.net/changes/all?mode=rss', { key: 'purot:recent-changes' }],
   ['http://example.purot.net/changes/all?mode=rss', { key: 'purot:recent-changes' }],
   [
@@ -35,7 +36,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.purot.net/changes/profile/alice?mode=rss', { key: 'purot:user-activity' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.purot.net/changes/all?mode=rss&messages=0',
     'https://example.purot.net/changes/all?messages=0&mode=rss',
@@ -50,7 +51,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.purot.net/changes/all?mode=rss',
   'http://example.purot.net/changes/all?mode=rss',
   'https://example.purot.net/changes/all?messages=0&mode=rss',
@@ -67,7 +68,7 @@ const leftAloneUrls = [
 
 describe('purot', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(purot.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -267,11 +268,11 @@ describe('purot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [purot])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [purot])).toBeUndefined()
     })
   })

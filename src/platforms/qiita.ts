@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['qiita.com', 'www.qiita.com'] }
@@ -16,7 +17,7 @@ const checks = { username: isUsername }
 
 // Qiita serves the user, tag and popular feeds at `/feed.atom` too. The literal rows read before
 // `/{username}/feed`, so a user named popular-items or official-columns reads as the site feed.
-const feeds = [
+const feeds = feedRows([
   { key: 'zine', main: 'https://qiita.com/official-columns/feed/', format: 'rss' },
   { key: 'zine', main: 'https://qiita.com/official-columns/feed/atom/', format: 'atom' },
   {
@@ -38,16 +39,16 @@ const feeds = [
     main: 'https://qiita.com/{username}/feed',
     aliases: ['https://qiita.com/{username}/feed.atom'],
   },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'tag', main: 'https://qiita.com/tags/{tag}/{*}' },
   { key: 'organization', main: 'https://qiita.com/organizations/{organization}/{*}' },
   { key: 'popularItems', main: 'https://qiita.com/popular-items/{*}' },
   // Qiita Zine.
   { key: 'officialColumns', main: 'https://qiita.com/official-columns/{*}' },
   { key: 'user', main: 'https://qiita.com/{username}/{*}' },
-] as const
+])
 
 export const qiita = {
   hosts,

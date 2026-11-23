@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { exact: ['deviantart.com', 'www.deviantart.com'] }
 // A user's deviations serve the same items with or without the sort and meta terms, under
 // `type=gallery`, without a type and as `gallery:{username}`. `q=journal:{username}` serves the
 // site-wide Popular feed, as the tag and daily deviations feeds do, so those are claimed only.
-const feeds = [
+const feeds = feedRows([
   // A folder feed serves the same items without a type. Its rows come first, since the
   // `gallery:{username}` row below takes a folder path too.
   {
@@ -44,11 +45,11 @@ const feeds = [
     // Returns the same deviations as the main URL, in another order.
     aliases: ['https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd'],
   },
-] as const
+])
 
 // A user is named in letters, digits, underscores and hyphens, so a dotted segment is a file of
 // the site. The tag row reads /tag/favourites before the favourites row reads it as a user's.
-const pages = [
+const pages = pageRows([
   { key: 'dailyDeviations', main: 'https://www.deviantart.com/daily-deviations' },
   {
     key: 'tag',
@@ -75,7 +76,7 @@ const pages = [
     main: 'https://www.deviantart.com/{username}/{*}',
     checks: { username: wordOrHyphenRegex },
   },
-] as const
+])
 
 export const deviantart = {
   hosts,

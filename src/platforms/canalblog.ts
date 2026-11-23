@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['canalblog.com'] }
 
-const feeds = [{ key: 'posts', main: '{scheme}://{host}/rss' }] as const
+const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const canalblog = {
   hosts,

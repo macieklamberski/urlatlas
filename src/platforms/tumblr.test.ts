@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { tumblr } from './tumblr.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.tumblr.com/tagged/updates/rss', { key: 'tumblr:tag' }],
   ['https://example.tumblr.com/tagged/updates/rss/', { key: 'tumblr:tag' }],
   ['https://example.tumblr.com/tagged/caf%C3%A9/rss', { key: 'tumblr:tag' }],
@@ -17,7 +18,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('tumblr', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(tumblr.feeds.getFeedHint(value)).toEqual(expected)
     })
 

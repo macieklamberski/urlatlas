@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogia } from './blogia.js'
+import type { FeedClaimCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.blogia.com/feed.xml', { key: 'blogia:posts' }],
   ['http://alice.blogia.com/feed.xml', { key: 'blogia:posts' }],
   ['https://alice.blogia.com/comentarios.xml', { key: 'blogia:comments' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('blogia', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(blogia.feeds.getFeedHint(value)).toEqual(expected)
     })
 

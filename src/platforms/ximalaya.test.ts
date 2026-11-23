@@ -1,21 +1,22 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ximalaya } from './ximalaya.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
   ['https://ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
   ['http://www.ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
   ['http://www.ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
   ['http://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://www.ximalaya.com/album/12345', 'album', { albumId: '12345' }],
   ['https://www.ximalaya.com/123/album/12345', 'album', { userId: '123', albumId: '12345' }],
   ['https://www.ximalaya.com/album/1', 'album', { albumId: '1' }],
@@ -47,7 +48,7 @@ const refusedPageValues: Array<string> = [
 
 describe('ximalaya', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ximalaya.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -110,7 +111,7 @@ describe('ximalaya', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [ximalaya])).toBe(expected)
     })
 

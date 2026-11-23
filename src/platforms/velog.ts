@@ -1,21 +1,22 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['velog.io', 'www.velog.io'] }
 
 // v2.velog.io serves the same feed at `/rss/@{username}`, which the `{username}` row reads too.
 // api.velog.io serves the same bytes as v2.velog.io, so its rows only claim.
-const feeds = [
+const feeds = feedRows([
   { key: 'trending', main: 'https://v2.velog.io/rss', aliases: ['https://api.velog.io/rss'] },
   {
     key: 'posts',
     main: 'https://v2.velog.io/rss/{username}',
     aliases: ['https://api.velog.io/rss/{username}'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const velog = {
   hosts,

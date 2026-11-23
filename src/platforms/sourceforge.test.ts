@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { sourceforge } from './sourceforge.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://sourceforge.net/p/example/activity/feed',
     { key: 'sourceforge:activity', format: 'rss' },
@@ -130,7 +131,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://sourceforge.net/p/example/activity/feed.rss',
     'https://sourceforge.net/p/example/activity/feed',
@@ -188,7 +189,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://sourceforge.net/p/example/activity/feed',
   'https://sourceforge.net/p/example/activity/feed.atom',
   'https://sourceforge.net/p/example/feed.atom',
@@ -203,7 +204,7 @@ const unchangedValues: Array<string> = [
 
 describe('sourceforge', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sourceforge.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -612,11 +613,11 @@ describe('sourceforge', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sourceforge])).toBe(expected)
     })
 
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sourceforge])).toBeUndefined()
     })
   })

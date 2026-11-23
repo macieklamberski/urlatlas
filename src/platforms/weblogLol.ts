@@ -1,16 +1,17 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['weblog.lol'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/rss.xml', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
   { key: 'posts', main: '{scheme}://{host}/feed.json', format: 'json' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const weblogLol = {
   hosts,

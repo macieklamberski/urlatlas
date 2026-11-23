@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/carol-podcast/', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
@@ -20,14 +21,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://private.captivate.fm/abc123/def456', { key: 'captivate:private' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
   ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
 ]
 
 describe('captivate', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -177,7 +178,7 @@ describe('captivate', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [captivate])).toBe(expected)
     })
 

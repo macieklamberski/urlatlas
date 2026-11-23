@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { positiveIntegerRegex } from '../utils/urls.js'
 
@@ -10,7 +11,7 @@ const checks = { categoryId: positiveIntegerRegex }
 
 // A store on a custom domain is known only by its session cookie, so its feeds are built here but
 // claimed only on BigCommerce's own domain.
-const feeds = [
+const feeds = feedRows([
   // Without `type`, each feed answers its RSS twin.
   {
     key: 'category-new-products',
@@ -91,9 +92,9 @@ const feeds = [
     main: '{scheme}://{host}/rss.php?action=newblogs&type=atom',
     format: 'atom',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const bigcommerce = {
   hosts,

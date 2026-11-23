@@ -1,23 +1,24 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { postachio } from './postachio.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.postach.io/feed.xml', { key: 'postachio:posts' }],
   ['http://alice.postach.io/feed.xml', { key: 'postachio:posts' }],
   ['https://alice.postach.io/feed', { key: 'postachio:posts' }],
   ['http://alice.postach.io/feed', { key: 'postachio:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.postach.io/feed', 'https://alice.postach.io/feed.xml'],
   ['http://alice.postach.io/feed', 'http://alice.postach.io/feed.xml'],
 ]
 
 describe('postachio', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(postachio.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -115,7 +116,7 @@ describe('postachio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [postachio])).toBe(expected)
     })
 

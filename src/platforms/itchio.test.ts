@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { itchio } from './itchio.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.itch.io/x-moon/devlog.rss', { key: 'itchio:devlog' }],
   ['http://alice.itch.io/x-moon/devlog.rss', { key: 'itchio:devlog' }],
   ['https://itch.io/games/by-alice.xml', { key: 'itchio:creator' }],
@@ -36,13 +37,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://itch.io/tools.xml/', { key: 'itchio:section' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice.xml'],
   ['https://www.itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror.xml'],
   ['http://www.itch.io/games/free/tag-anime.xml', 'https://itch.io/games/free/tag-anime.xml'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://itch.io/games/tag-horror/tag-pixel-art',
     'listing',
@@ -137,7 +138,7 @@ const refusedPageValues: Array<string> = [
 
 describe('itchio', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -426,7 +427,7 @@ describe('itchio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })
 

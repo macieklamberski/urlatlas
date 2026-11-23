@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { rubygems } from './rubygems.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['http://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://www.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
@@ -20,7 +21,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef', { key: 'rubygems:dashboard' }],
 ]
 
-const pageValues: Array<string> = [
+const feedPageValues: Array<string> = [
   'https://rubygems.org/',
   'https://rubygems.org/gems',
   'https://rubygems.org/gems/example',
@@ -29,7 +30,7 @@ const pageValues: Array<string> = [
   'https://index.rubygems.org/gems/example',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://rubygems.org/gems/example/versions.atom',
     'https://rubygems.org/gems/example/versions.atom',
@@ -46,7 +47,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.rubygems.org/gems.atom', 'https://rubygems.org/gems.atom'],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://rubygems.org/gems/example/versions.atom',
   'https://index.rubygems.org/gems/example/versions.atom',
   'https://bundler.rubygems.org/gems/example/versions.atom',
@@ -57,7 +58,7 @@ const unchangedValues: Array<string> = [
   'https://rubygems.org/gems/example',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://rubygems.org/gems/RedCloth', 'gem', { gem: 'RedCloth' }],
   ['https://rubygems.org/', 'home', {}],
   ['https://rubygems.org/gems/example', 'gem', { gem: 'example' }],
@@ -78,11 +79,11 @@ const refusedPageValues: Array<string> = [
 
 describe('rubygems', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(rubygems.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(pageValues)('should return undefined for the page %s', (value) => {
+    it.each(feedPageValues)('should return undefined for the page %s', (value) => {
       expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
     })
 
@@ -180,11 +181,11 @@ describe('rubygems', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [rubygems])).toBe(expected)
     })
 
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [rubygems])).toBeUndefined()
     })
   })

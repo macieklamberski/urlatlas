@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { tenants: ['blog.jp', 'doorblog.jp', 'ldblog.jp', 'livedoor.biz']
 // A category id is digits.
 const checks = { category: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'category',
     main: '{scheme}://{host}/archives/cat_{category}.xml',
@@ -16,12 +17,12 @@ const feeds = [
   },
   { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
   { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'category', main: '{scheme}://{host}/archives/cat_{category}.html' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const livedoorBlog = {
   hosts,

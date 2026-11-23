@@ -1,18 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['blog.sme.sk'] }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'site', main: 'https://blog.sme.sk/rss' },
   { key: 'posts', main: 'https://blog.sme.sk/{username}/rss' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'home', main: 'https://blog.sme.sk' },
   { key: 'blog', main: 'https://blog.sme.sk/{username}/{*}' },
-] as const
+])
 
 export const smeBlog = {
   hosts,

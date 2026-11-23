@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { shopify } from './shopify.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.myshopify.com/blogs/news.atom', { key: 'shopify:blog' }],
   ['https://example.myshopify.com/en-us/blogs/news.atom', { key: 'shopify:blog' }],
   ['http://example.myshopify.com/fr/blogs/news.atom', { key: 'shopify:blog' }],
@@ -29,7 +29,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('shopify', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(shopify.feeds.getFeedHint(value)).toEqual(expected)
     })
 

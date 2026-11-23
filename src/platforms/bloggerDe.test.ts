@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggerDe } from './bloggerDe.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.blogger.de/rss', { key: 'blogger-de:posts' }],
   ['http://alice.blogger.de/rss', { key: 'blogger-de:posts' }],
   ['https://alice.blogger.de/topics/cooking/rss', { key: 'blogger-de:posts' }],
@@ -14,12 +15,12 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.blogger.de/rss?topic=Ex%20Libris', { key: 'blogger-de:topic' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.blogger.de/topics/cooking/rss', 'https://alice.blogger.de/rss'],
   ['https://alice.blogger.de/topics/Best+of+2006/rss', 'https://alice.blogger.de/rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.blogger.de/rss',
   'http://alice.blogger.de/rss',
   'https://alice.blogger.de/rss?show=all',
@@ -28,7 +29,7 @@ const leftAloneUrls = [
   'https://example.com/topics/cooking/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://alice.blogger.de/', 'blog', { host: 'alice.blogger.de', scheme: 'https' }],
   ['https://Alice.blogger.de/', 'blog', { host: 'alice.blogger.de', scheme: 'https' }],
   [
@@ -64,7 +65,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bloggerDe', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bloggerDe.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -183,11 +184,11 @@ describe('bloggerDe', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bloggerDe])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggerDe])).toBeUndefined()
     })
   })

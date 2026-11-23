@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { reformal } from './reformal.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.reformal.ru/proj/rss', { key: 'reformal:feedback' }],
   ['http://example.reformal.ru/proj/rss', { key: 'reformal:feedback' }],
   ['https://example.reformal.ru/proj/rss?ia=12345', { key: 'reformal:feedback' }],
@@ -12,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.idea.informer.com/proj/rss?ia=12345', { key: 'reformal:feedback' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.reformal.ru/proj/rss',
   'http://example.reformal.ru/proj/rss',
   'https://example.reformal.ru/proj/rss?ia=12345',
@@ -23,7 +23,7 @@ const leftAloneUrls = [
 
 describe('reformal', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(reformal.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -127,7 +127,7 @@ describe('reformal', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [reformal])).toBeUndefined()
     })
   })

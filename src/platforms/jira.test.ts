@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { jira } from './jira.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.atlassian.net/activity?key=ABC', { key: 'jira:project' }],
   ['https://acme.atlassian.net/plugins/servlet/streams?key=ABC', { key: 'jira:project' }],
   ['https://acme.atlassian.net/plugins/servlet/streams/?key=ABC', { key: 'jira:project' }],
@@ -23,7 +24,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://acme.atlassian.net/plugins/servlet/streams?key=ABC',
     'https://acme.atlassian.net/activity?key=ABC',
@@ -35,7 +36,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://acme.atlassian.net/plugins/servlet/streams', 'https://acme.atlassian.net/activity'],
 ]
 
-const mainValues: Array<string> = [
+const feedMainValues: Array<string> = [
   'https://acme.atlassian.net/activity?key=ABC',
   'https://acme.atlassian.net/activity',
   'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC-12/ABC-12.xml',
@@ -43,7 +44,7 @@ const mainValues: Array<string> = [
 
 describe('jira', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(jira.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -117,11 +118,11 @@ describe('jira', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [jira])).toBe(expected)
     })
 
-    it.each(mainValues)('should return undefined for the main URL %s', (value) => {
+    it.each(feedMainValues)('should return undefined for the main URL %s', (value) => {
       expect(getMainFeedUrl(value, [jira])).toBeUndefined()
     })
 

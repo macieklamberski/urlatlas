@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
@@ -8,7 +9,7 @@ const hosts = {
 
 // feeds.acast.com serves a show by slug or by id. It stays out of `hosts`, where the first path
 // segment would read as the slug.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feeds.acast.com/public/shows/{slug}',
@@ -17,11 +18,11 @@ const feeds = [
       'https://rss.acast.com/{slug}',
     ],
   },
-] as const
+])
 
 // play.acast.com answers 302 to shows.acast.com and keeps the slug behind /s/. player.acast.com
 // answers 302 to embed.acast.com, whose embed code writes `/$/{slug}/{episode}`, so `$` is no slug.
-const pages = [
+const pages = pageRows([
   {
     key: 'show',
     main: 'https://play.acast.com/s/{slug}/{*}',
@@ -38,7 +39,7 @@ const pages = [
     aliases: ['https://embed.acast.com/{slug}/{*}', 'https://player.acast.com/{slug}/{*}'],
     checks: { slug: /^[^$].*$/ },
   },
-] as const
+])
 
 export const acast = {
   hosts,

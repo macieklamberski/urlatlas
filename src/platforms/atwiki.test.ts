@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atwiki } from './atwiki.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://w.atwiki.jp/example/rss10.xml', { key: 'atwiki:updated-pages', format: 'rdf' }],
   ['https://w.atwiki.jp/example/rss', { key: 'atwiki:updated-pages', format: 'rdf' }],
   ['http://w.atwiki.jp/example/rss10.xml', { key: 'atwiki:updated-pages', format: 'rdf' }],
@@ -11,14 +12,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://w.atwiki.jp/example/rss10_new.xml', { key: 'atwiki:new-pages', format: 'rdf' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://w.atwiki.jp/example/rss', 'https://w.atwiki.jp/example/rss10.xml'],
   ['http://w.atwiki.jp/example/rss', 'https://w.atwiki.jp/example/rss10.xml'],
   ['http://w.atwiki.jp/example/rss10.xml', 'https://w.atwiki.jp/example/rss10.xml'],
   ['http://w.atwiki.jp/example/feed.atom', 'https://w.atwiki.jp/example/feed.atom'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://w.atwiki.jp/example/rss10.xml',
   'https://w.atwiki.jp/example/feed.atom',
   'https://w.atwiki.jp/example/rss10_new.xml',
@@ -26,7 +27,7 @@ const leftAloneUrls = [
   'https://example.com/example/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://w.atwiki.jp/mywiki/pages/1.html', 'wiki', { wiki: 'mywiki', tail: 'pages/1.html' }],
   ['https://w.atwiki.jp/example/', 'wiki', { wiki: 'example' }],
   ['https://w.atwiki.jp/example/pages/1.html', 'wiki', { wiki: 'example', tail: 'pages/1.html' }],
@@ -44,7 +45,7 @@ const refusedPageValues: Array<string> = [
 
 describe('atwiki', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(atwiki.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -143,11 +144,11 @@ describe('atwiki', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [atwiki])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [atwiki])).toBeUndefined()
     })
   })

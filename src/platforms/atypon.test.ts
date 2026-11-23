@@ -2,8 +2,9 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atypon } from './atypon.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
     { key: 'atypon:journal', format: 'rdf' },
@@ -71,7 +72,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const hostCases = [
+const feedHostCases = [
   'https://ascelibrary.org/action/showFeed?type=etoc&feed=rss&jc=example',
   'https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=example',
   'https://epubs.siam.org/action/showFeed?type=etoc&feed=rss&jc=example',
@@ -85,7 +86,7 @@ const hostCases = [
   'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.science.org/action/showFeed/feed?jc=example&type=etoc',
     'https://www.science.org/action/showFeed?feed=rss&jc=example&type=etoc',
@@ -120,7 +121,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.tandfonline.com/toc/rjhr20/current',
     'journal',
@@ -226,11 +227,11 @@ describe('atypon', () => {
   })
 
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(hostCases)('should return the RSS 1.0 journal hint of %s', (value) => {
+    it.each(feedHostCases)('should return the RSS 1.0 journal hint of %s', (value) => {
       const expected: FeedHint = { key: 'atypon:journal', format: 'rdf' }
 
       expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
@@ -446,7 +447,7 @@ describe('atypon', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [atypon])).toBe(expected)
     })
 

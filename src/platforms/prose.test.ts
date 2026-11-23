@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { prose } from './prose.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.prose.sh/rss', { key: 'prose:blog' }],
   ['http://alice.prose.sh/rss', { key: 'prose:blog' }],
   ['https://alice.prose.sh/atom', { key: 'prose:blog' }],
@@ -21,7 +22,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://prose.sh/rss.atom', { key: 'prose:discovery' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.prose.sh/atom', 'https://alice.prose.sh/rss'],
   ['https://alice.prose.sh/rss.xml', 'https://alice.prose.sh/rss'],
   ['https://alice.prose.sh/feed.xml', 'https://alice.prose.sh/rss'],
@@ -37,7 +38,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.prose.sh/rss',
   'http://alice.prose.sh/rss',
   'https://alice.prose.sh/rss?tag=go',
@@ -46,7 +47,7 @@ const leftAloneUrls = [
   'https://alice.example.com/atom',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://prose.sh/', 'home', {}],
   [
     'https://example.prose.sh/?tag=go',
@@ -86,7 +87,7 @@ const refusedPageValues: Array<string> = [
 
 describe('prose', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(prose.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -257,11 +258,11 @@ describe('prose', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [prose])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [prose])).toBeUndefined()
     })
   })

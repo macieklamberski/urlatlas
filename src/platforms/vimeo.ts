@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -13,7 +14,7 @@ const isUsername = (value: string): boolean => {
 const checks = { albumId: digitsRegex, username: isUsername }
 
 // An album id is digits.
-const feeds = [
+const feeds = feedRows([
   { key: 'channel', main: 'https://vimeo.com/channels/{channel}/videos/rss' },
   { key: 'group', main: 'https://vimeo.com/groups/{group}/videos/rss' },
   { key: 'album', main: 'https://vimeo.com/album/{albumId}/rss' },
@@ -23,9 +24,9 @@ const feeds = [
     main: 'https://vimeo.com/{username}/videos/rss',
     aliases: ['https://vimeo.com/{username}/videos/all/rss'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const vimeo = {
   hosts,

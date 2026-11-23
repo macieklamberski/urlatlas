@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { devto } from './devto.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dev.to/feed', { key: 'devto:community' }],
   ['https://dev.to/feed/', { key: 'devto:community' }],
   ['http://dev.to/feed', { key: 'devto:community' }],
@@ -20,7 +21,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://dev.to/feed/carol', { key: 'devto:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dev.to/rss', 'https://dev.to/feed'],
   ['http://dev.to/feed', 'https://dev.to/feed'],
   ['https://www.dev.to/feed', 'https://dev.to/feed'],
@@ -28,7 +29,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://dev.to/feed/carol', 'https://dev.to/feed/carol'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://dev.to/some_user', 'profile', { owner: 'some_user' }],
   ['https://dev.to/alice/', 'profile', { owner: 'alice' }],
   ['https://www.dev.to/alice', 'profile', { owner: 'alice' }],
@@ -62,7 +63,7 @@ const refusedPageValues: Array<string> = [
 
 describe('devto', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(devto.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -202,7 +203,7 @@ describe('devto', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [devto])).toBe(expected)
     })
 

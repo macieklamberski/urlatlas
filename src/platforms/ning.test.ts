@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlParams } from '../types.js'
+import type { FeedEntry, UrlParams } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { ning } from './ning.js'
 
 type NingKey = Parameters<typeof ning.feeds.getFeedUrl>[0]
 
 const networkUrl = 'https://example.com/forum'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://example.ning.com/forum/topics/tour-and-travel?feed=yes&xn_auth=no',
     { key: 'ning:topic' },
@@ -243,7 +244,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const buildCases: Array<[NingKey, UrlParams, string]> = [
+const feedBuildCases: Array<[NingKey, UrlParams, string]> = [
   [
     'topic',
     { topic: 'a-trail', group: 'hikers' },
@@ -434,7 +435,7 @@ const buildCases: Array<[NingKey, UrlParams, string]> = [
   ['section', { section: 'blog' }, 'https://example.com/blog/feed/all'],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.ning.com/group/hikers/forum/topics/a-trail?feed=yes&xn_auth=no',
     'https://example.ning.com/forum/topics/a-trail?feed=yes&groupUrl=hikers&xn_auth=no',
@@ -491,7 +492,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('ning', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ning.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -599,7 +600,7 @@ describe('ning', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(buildCases)('should build the %s feed', (key, value, expected) => {
+    it.each(feedBuildCases)('should build the %s feed', (key, value, expected) => {
       const pageFeeds = ning.feeds.forUrl(networkUrl)
 
       expect(pageFeeds?.getFeedUrl(key, value)).toBe(expected)
@@ -741,7 +742,7 @@ describe('ning', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [ning])).toBe(expected)
     })
 

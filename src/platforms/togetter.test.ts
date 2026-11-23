@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { togetter } from './togetter.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://togetter.com/rss/news', { key: 'togetter:news' }],
   ['https://togetter.com/rss/hot', { key: 'togetter:hot' }],
   ['https://www.togetter.com/rss/hot', { key: 'togetter:hot' }],
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['https://togetter.com/rss/id/bob54465820', 'https://posfie.com/@bob54465820/rss'],
   ['https://www.togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
@@ -27,7 +28,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://togetter.com/rss/recent', 'https://togetter.com/rss/recent'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://posfie.com/@example/rss',
   'https://togetter.com/rss/news',
   'https://togetter.com/rss/hot',
@@ -36,7 +37,7 @@ const leftAloneUrls = [
   'https://example.com/rss/id/alice_blue',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://togetter.com/id/example', 'user', { username: 'example' }],
   ['https://togetter.com/Id/example', 'user', { username: 'example' }],
   ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
@@ -53,7 +54,7 @@ const refusedPageValues: Array<string> = [
 
 describe('togetter', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(togetter.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -159,11 +160,11 @@ describe('togetter', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [togetter])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [togetter])).toBeUndefined()
     })
   })

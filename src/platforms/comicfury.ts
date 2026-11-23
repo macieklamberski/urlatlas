@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
@@ -17,16 +18,16 @@ const isComicHost = (host: string): boolean => {
 
 const checks = { comic: comicRegex, host: isComicHost }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'comic', main: '{scheme}://{host}/rss' },
   { key: 'reader', main: 'https://comicfury.com/read/{comic}/rss' },
-] as const
+])
 
 // On the apex a comic's profile names it in the `url` query, and its reader in the path.
-const pages = [
+const pages = pageRows([
   { key: 'profile', main: 'https://comicfury.com/comicprofile.php?url={comic}' },
   { key: 'reader', main: 'https://comicfury.com/read/{comic}/{*}' },
-] as const
+])
 
 export const comicfury = {
   hosts,

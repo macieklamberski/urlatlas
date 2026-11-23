@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { omeka } from './omeka.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.omeka.net/items/browse?output=rss2', { key: 'omeka:items', format: 'rss' }],
   ['https://alice.omeka.net/items/browse?output=atom', { key: 'omeka:items', format: 'atom' }],
   [
@@ -42,7 +43,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.omeka.net/items?output=rss2', 'https://alice.omeka.net/items/browse?output=rss2'],
   ['https://alice.omeka.net/items?output=atom', 'https://alice.omeka.net/items/browse?output=atom'],
   [
@@ -59,7 +60,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('omeka', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(omeka.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -288,7 +289,7 @@ describe('omeka', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [omeka])).toBe(expected)
     })
 

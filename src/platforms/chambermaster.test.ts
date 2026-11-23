@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { chambermaster } from './chambermaster.js'
 
 type ChambermasterKey = Parameters<typeof chambermaster.feeds.getFeedUrl>[0]
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'http://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss',
     { key: 'chambermaster:upcoming-events' },
@@ -49,7 +50,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const builtCases: Array<[ChambermasterKey, string]> = [
+const feedBuiltCases: Array<[ChambermasterKey, string]> = [
   ['upcoming-events', 'https://business.example.com/Feed/rss/UpcomingEvents.rss'],
   ['new-events', 'https://business.example.com/Feed/rss/NewEvents.rss'],
   ['featured-events', 'https://business.example.com/Feed/rss/FeaturedEvents.rss'],
@@ -65,7 +66,7 @@ const builtCases: Array<[ChambermasterKey, string]> = [
 
 describe('chambermaster', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(chambermaster.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -180,7 +181,7 @@ describe('chambermaster', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(builtCases)('should build the %s feed of a custom domain', (key, expected) => {
+    it.each(feedBuiltCases)('should build the %s feed of a custom domain', (key, expected) => {
       const value = 'https://business.example.com/events/calendar'
       const pageFeeds = chambermaster.feeds.forUrl(value)
 

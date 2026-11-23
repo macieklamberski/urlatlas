@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { edlio } from './edlio.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
   ['http://example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
   ['https://example.edlio.com/apps/news/rss?categoryid=12345', { key: 'edlio:news-category' }],
@@ -14,7 +14,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.edlio.com/apps/news/rss',
   'http://example.edlio.com/apps/news/rss',
   'https://example.edlio.com/apps/news/rss?categoryid=12345',
@@ -25,7 +25,7 @@ const leftAloneUrls = [
 
 describe('edlio', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(edlio.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -180,7 +180,7 @@ describe('edlio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [edlio])).toBeUndefined()
     })
   })

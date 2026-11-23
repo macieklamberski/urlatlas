@@ -1,12 +1,13 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 // An instance is known only by its markup, so its feeds are built on the page's origin and claimed
 // on no host.
-const feeds = [{ key: 'posts', main: '{root}/users/{username}.atom' }] as const
+const feeds = feedRows([{ key: 'posts', main: '{root}/users/{username}.atom' }])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const pixelfed = {
   feeds: defineFeedUrls('pixelfed', feeds),

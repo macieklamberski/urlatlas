@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { stackExchange } from './stackExchange.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://askubuntu.com/feeds/tag/shadow', { key: 'stackexchange:tag' }],
   ['https://stackoverflow.com/feeds/tag/javascript?sort=newest', { key: 'stackexchange:tag' }],
   ['https://stackoverflow.com/feeds/tag/c%23', { key: 'stackexchange:tag' }],
@@ -42,7 +43,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('stackExchange', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
     })
 

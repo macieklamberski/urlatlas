@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { weblogLol } from './weblogLol.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.weblog.lol/rss.xml', { key: 'weblog-lol:posts', format: 'rss' }],
   ['https://alice.weblog.lol/rss.xml/', { key: 'weblog-lol:posts', format: 'rss' }],
   ['https://alice.weblog.lol/atom.xml', { key: 'weblog-lol:posts', format: 'atom' }],
   ['https://alice.weblog.lol/feed.json', { key: 'weblog-lol:posts', format: 'json' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.weblog.lol/rss.xml',
   'https://alice.weblog.lol/atom.xml',
   'https://alice.weblog.lol/feed.json',
@@ -20,7 +20,7 @@ const leftAloneUrls = [
 
 describe('weblogLol', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(weblogLol.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -115,7 +115,7 @@ describe('weblogLol', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weblogLol])).toBeUndefined()
     })
   })

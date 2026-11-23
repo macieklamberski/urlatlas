@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -10,7 +11,7 @@ const checks = { fictionId: digitsRegex }
 
 // The fiction page advertises /syndication/{id}. The chapter page links /fiction/syndication/{id},
 // which serves the same feed. A `count` only caps how many chapters the feed lists.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'fiction',
     main: 'https://www.royalroad.com/syndication/{fictionId}',
@@ -21,12 +22,12 @@ const feeds = [
     key: 'fiction',
     main: 'https://www.royalroad.com/syndication/{fictionId}?count={count}',
   },
-] as const
+])
 
 // A chapter URL sits under its fiction, so it carries the fiction id too.
-const pages = [
+const pages = pageRows([
   { key: 'fiction', main: 'https://www.royalroad.com/fiction/{fictionId}/{*}' },
-] as const
+])
 
 export const royalroad = {
   hosts,

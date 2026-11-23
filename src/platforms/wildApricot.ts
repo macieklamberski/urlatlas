@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['wildapricot.org'] }
@@ -8,7 +9,7 @@ const hosts = { tenants: ['wildapricot.org'] }
 // resolve and claimed only on Wild Apricot's own domain. A module's feed also answers under the
 // module's id, which names the blog or the events. A page's own `/RSS` can be either, so it is
 // claimed under a key that names neither.
-const feeds = [
+const feeds = feedRows([
   { key: 'blog', main: '{root}/page-{page}/BlogPost/{id}/RSS' },
   { key: 'events', main: '{root}/page-{page}/EventModule/{id}/RSS' },
   {
@@ -23,9 +24,9 @@ const feeds = [
       '{root}/widget/{path}/RSS',
     ],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const wildApricot = {
   hosts,

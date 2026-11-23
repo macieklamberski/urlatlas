@@ -3,7 +3,7 @@ import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { redcircle } from './redcircle.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/',
   'http://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
@@ -12,7 +12,7 @@ const claimedValues: Array<string> = [
 
 describe('redcircle', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the show hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the show hint of %s', (value) => {
       const expected: FeedHint = { key: 'redcircle:show' }
 
       expect(redcircle.feeds.getFeedHint(value)).toEqual(expected)

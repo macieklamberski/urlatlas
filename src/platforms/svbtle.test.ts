@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { svbtle } from './svbtle.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
   ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.svbtle.com/feed',
   'http://alice.svbtle.com/feed',
   'https://alice.svbtle.com/a-post',
@@ -19,7 +20,7 @@ const leftAloneUrls = [
 
 describe('svbtle', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(svbtle.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -112,7 +113,7 @@ describe('svbtle', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [svbtle])).toBeUndefined()
     })
   })

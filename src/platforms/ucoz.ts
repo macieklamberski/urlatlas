@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex, positiveIntegerRegex } from '../utils/urls.js'
 
@@ -7,18 +8,18 @@ import { getBrandDomainRegex, positiveIntegerRegex } from '../utils/urls.js'
 // own domain is known only by its marker, so its feeds are built but not claimed.
 const hosts = { tenants: [getBrandDomainRegex('ucoz')] }
 
-const modules = ['blog', 'board', 'dir', 'forum', 'load', 'news', 'photo', 'publ', 'stuff'] as const
-
 // A forum section id is a number from 1 up: section 0 is the forum index.
 const checks = { sectionId: positiveIntegerRegex }
 
-const feeds = [
-  ...modules
-    .filter((module) => module !== 'forum')
-    .map((module) => ({
-      key: module,
-      main: `{scheme}://{host}/${module}/rss`,
-    })),
+const feeds = feedRows([
+  { key: 'blog', main: '{scheme}://{host}/blog/rss' },
+  { key: 'board', main: '{scheme}://{host}/board/rss' },
+  { key: 'dir', main: '{scheme}://{host}/dir/rss' },
+  { key: 'load', main: '{scheme}://{host}/load/rss' },
+  { key: 'news', main: '{scheme}://{host}/news/rss' },
+  { key: 'photo', main: '{scheme}://{host}/photo/rss' },
+  { key: 'publ', main: '{scheme}://{host}/publ/rss' },
+  { key: 'stuff', main: '{scheme}://{host}/stuff/rss' },
   {
     key: 'forum',
     main: '{scheme}://{host}/forum/rss',
@@ -26,9 +27,9 @@ const feeds = [
     aliases: ['{scheme}://{host}/forum/0-0-0-37'],
   },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-0-0-37' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const ucoz = {
   hosts,

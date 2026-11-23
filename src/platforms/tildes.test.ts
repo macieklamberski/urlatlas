@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { tildes } from './tildes.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://tildes.net/~example/topics.rss', { key: 'tildes:group', format: 'rss' }],
   ['https://tildes.net/~example/topics.atom', { key: 'tildes:group', format: 'atom' }],
   ['http://tildes.net/~example/topics.rss', { key: 'tildes:group', format: 'rss' }],
@@ -34,7 +35,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://www.tildes.net/topics.atom?tag=example', { key: 'tildes:tag', format: 'atom' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://tildes.net/~example/topics.rss', 'https://tildes.net/~example/topics.rss'],
   [
     'http://www.tildes.net/~example/topics.rss?tag=example',
@@ -44,7 +45,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.tildes.net/topics.atom?tag=example', 'https://tildes.net/topics.atom?tag=example'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://tildes.net/~comp', 'group', { group: 'comp' }],
   ['https://tildes.net/~comp?tag=python', 'group', { group: 'comp', tag: 'python' }],
   ['https://tildes.net/', 'home', {}],
@@ -66,7 +67,7 @@ const refusedPageValues: Array<string> = [
 
 describe('tildes', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(tildes.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -208,7 +209,7 @@ describe('tildes', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [tildes])).toBe(expected)
     })
 

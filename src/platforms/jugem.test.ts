@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jugem } from './jugem.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.jugem.jp/?mode=rss', { key: 'jugem:posts', format: 'rdf' }],
   ['http://alice.jugem.cc/?mode=rss', { key: 'jugem:posts', format: 'rdf' }],
   ['https://alice.jugem.jp/index.rdf', { key: 'jugem:posts', format: 'rdf' }],
@@ -16,13 +17,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://jugem.jp/theme/c12/3456/rss', { key: 'jugem:theme', format: 'rdf' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.jugem.jp/index.rdf', 'https://alice.jugem.jp/?mode=rss'],
   ['https://alice.jugem.jp/atom.xml', 'https://alice.jugem.jp/?mode=atom'],
   ['http://alice.jugem.jp/atom.xml', 'http://alice.jugem.jp/?mode=atom'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.jugem.jp/?mode=rss',
   'http://alice.jugem.cc/?mode=rss',
   'https://alice.jugem.jp/?mode=atom',
@@ -31,7 +32,7 @@ const leftAloneUrls = [
   'http://blog.example.com/index.rdf',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://myblog.jugem.jp/', 'blog', { host: 'myblog.jugem.jp', scheme: 'https' }],
   ['https://myblog.jugem.cc/', 'blog', { host: 'myblog.jugem.cc', scheme: 'https' }],
   ['http://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
@@ -57,7 +58,7 @@ const refusedPageValues: Array<string> = [
 
 describe('jugem', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(jugem.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -259,11 +260,11 @@ describe('jugem', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [jugem])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jugem])).toBeUndefined()
     })
 

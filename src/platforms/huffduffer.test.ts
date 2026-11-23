@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedFormat, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { huffduffer } from './huffduffer.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://huffduffer.com/new/rss', { key: 'huffduffer:new', format: 'rss' }],
   ['https://huffduffer.com/new/atom', { key: 'huffduffer:new', format: 'atom' }],
   ['https://huffduffer.com/new/json', { key: 'huffduffer:new', format: 'json' }],
@@ -43,50 +44,50 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://huffduffer.com/alice/collective/rss/', { key: 'huffduffer:collective', format: 'rss' }],
 ]
 
-const newCases: Array<[FeedFormat, string]> = [
+const feedNewCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://huffduffer.com/new/rss'],
   ['atom', 'https://huffduffer.com/new/atom'],
   ['json', 'https://huffduffer.com/new/json'],
 ]
 
-const popularCases: Array<[FeedFormat, string]> = [
+const feedPopularCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://huffduffer.com/popular/rss'],
   ['atom', 'https://huffduffer.com/popular/atom'],
   ['json', 'https://huffduffer.com/popular/json'],
 ]
 
-const searchCases: Array<[FeedFormat, string]> = [
+const feedSearchCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://huffduffer.com/search/rss?q=example'],
   ['atom', 'https://huffduffer.com/search/atom?q=example'],
   ['json', 'https://huffduffer.com/search/json?q=example'],
 ]
 
-const huffduffsCases: Array<[FeedFormat, string]> = [
+const feedHuffduffsCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://huffduffer.com/alice/rss'],
   ['atom', 'https://huffduffer.com/alice/atom'],
   ['json', 'https://huffduffer.com/alice/json'],
 ]
 
-const relatedCases: Array<[FeedFormat, string]> = [
+const feedRelatedCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://huffduffer.com/alice/12345/related/rss'],
   ['atom', 'https://huffduffer.com/alice/12345/related/atom'],
   ['json', 'https://huffduffer.com/alice/12345/related/json'],
 ]
 
-const collectiveCases: Array<[FeedFormat, string]> = [
+const feedCollectiveCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://huffduffer.com/alice/collective/rss'],
   ['atom', 'https://huffduffer.com/alice/collective/atom'],
   ['json', 'https://huffduffer.com/alice/collective/json'],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['https://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['http://huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['http://www.huffduffer.com/popular/atom', 'https://huffduffer.com/popular/atom'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://huffduffer.com/new/rss',
   'https://huffduffer.com/popular/atom',
   'https://huffduffer.com/search/rss?q=example+query',
@@ -99,7 +100,7 @@ const leftAloneUrls = [
   'http://example.com/alice/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://huffduffer.com/alice', 'profile', { username: 'alice' }],
   ['https://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
   ['https://huffduffer.com/alice/rss', 'profile', { username: 'alice', tail: 'rss' }],
@@ -126,7 +127,7 @@ const refusedPageValues: Array<string> = [
 
 describe('huffduffer', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(huffduffer.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -199,19 +200,22 @@ describe('huffduffer', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(newCases)('should build the %s feed of new huffduffs', (format, expected) => {
+    it.each(feedNewCases)('should build the %s feed of new huffduffs', (format, expected) => {
       const value = {}
 
       expect(huffduffer.feeds.getFeedUrl('new', value, format)).toBe(expected)
     })
 
-    it.each(popularCases)('should build the %s feed of popular huffduffs', (format, expected) => {
-      const value = {}
+    it.each(feedPopularCases)(
+      'should build the %s feed of popular huffduffs',
+      (format, expected) => {
+        const value = {}
 
-      expect(huffduffer.feeds.getFeedUrl('popular', value, format)).toBe(expected)
-    })
+        expect(huffduffer.feeds.getFeedUrl('popular', value, format)).toBe(expected)
+      },
+    )
 
-    it.each(searchCases)('should build the %s feed of a search', (format, expected) => {
+    it.each(feedSearchCases)('should build the %s feed of a search', (format, expected) => {
       const value = { query: 'example' }
 
       expect(huffduffer.feeds.getFeedUrl('search', value, format)).toBe(expected)
@@ -236,7 +240,7 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBeUndefined()
     })
 
-    it.each(huffduffsCases)('should build the %s feed of a user', (format, expected) => {
+    it.each(feedHuffduffsCases)('should build the %s feed of a user', (format, expected) => {
       const value = { username: 'alice' }
 
       expect(huffduffer.feeds.getFeedUrl('huffduffs', value, format)).toBe(expected)
@@ -265,14 +269,17 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBeUndefined()
     })
 
-    it.each(relatedCases)('should build the %s related feed of a huffduff', (format, expected) => {
-      const value = {
-        username: 'alice',
-        id: '12345',
-      }
+    it.each(feedRelatedCases)(
+      'should build the %s related feed of a huffduff',
+      (format, expected) => {
+        const value = {
+          username: 'alice',
+          id: '12345',
+        }
 
-      expect(huffduffer.feeds.getFeedUrl('related', value, format)).toBe(expected)
-    })
+        expect(huffduffer.feeds.getFeedUrl('related', value, format)).toBe(expected)
+      },
+    )
 
     it('should return undefined for the related feed without an id', () => {
       const value = { username: 'alice' }
@@ -280,7 +287,7 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedUrl('related', value, 'rss')).toBeUndefined()
     })
 
-    it.each(collectiveCases)(
+    it.each(feedCollectiveCases)(
       'should build the %s collective feed of a user',
       (format, expected) => {
         const value = { username: 'alice' }
@@ -327,11 +334,11 @@ describe('huffduffer', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [huffduffer])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [huffduffer])).toBeUndefined()
     })
 

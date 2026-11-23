@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['weebly.com'] }
@@ -9,11 +10,11 @@ const extensionRegex = /^[a-z]+$/i
 
 const checks = { extension: extensionRegex }
 
-const feeds = [{ key: 'blog', main: '{scheme}://{host}/{page}/feed' }] as const
+const feeds = feedRows([{ key: 'blog', main: '{scheme}://{host}/{page}/feed' }])
 
 // A blog sits under its page slug, as /articles/feed, and the default one under /blog. A page
 // address ends in an extension, as /articles.html, which redirects to the bare slug.
-const pages = [
+const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}' },
   {
     key: 'blog',
@@ -22,7 +23,7 @@ const pages = [
   },
   { key: 'blog', main: '{scheme}://{host}/{page}.{extension}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{page}/{*}' },
-] as const
+])
 
 export const weebly = {
   hosts,

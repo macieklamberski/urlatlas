@@ -1,17 +1,18 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 // A wiki runs on its own domain, under its install path, and is known only by its marker, so its
 // feeds are built here but not claimed. The template links the namespace's pages feed, not its
 // changes.
-const feeds = [
+const feeds = feedRows([
   { key: 'namespace', main: '{root}/feed.php?ns={namespace}' },
   { key: 'namespace-pages', main: '{root}/feed.php?mode=list&ns={namespace}' },
   { key: 'recent-changes', main: '{root}/feed.php' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const dokuwiki = {
   feeds: defineFeedUrls('dokuwiki', feeds),

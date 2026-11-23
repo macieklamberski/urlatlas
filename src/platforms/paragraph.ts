@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['paragraph.com', 'www.paragraph.com'] }
@@ -7,7 +8,7 @@ const hosts = { exact: ['paragraph.com', 'www.paragraph.com'] }
 // A blog page links `/@{username}/rss.xml`, and `/feed` and `/rss` answer 308 to it. The
 // api.paragraph.com feed holds the same posts under other guids, and `/api/blogs/rss/` answers 308
 // to the linked feed.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'blog',
     main: 'https://paragraph.com/@{username}/rss.xml',
@@ -18,9 +19,9 @@ const feeds = [
     ],
   },
   { key: 'blog', main: 'https://api.paragraph.com/blogs/rss/@{username}' },
-] as const
+])
 
-const pages = [{ key: 'blog', main: 'https://paragraph.com/@{username}/{*}' }] as const
+const pages = pageRows([{ key: 'blog', main: 'https://paragraph.com/@{username}/{*}' }])
 
 export const paragraph = {
   hosts,

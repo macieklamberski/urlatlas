@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
@@ -7,21 +8,21 @@ const hosts = {
 }
 
 // The legacy buttondown.email host redirects each feed to the same path on buttondown.com.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'newsletter',
     main: 'https://buttondown.com/{username}/rss',
     aliases: ['https://buttondown.email/{username}/rss'],
   },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   {
     key: 'newsletter',
     main: 'https://buttondown.com/{username}/{*}',
     aliases: ['https://buttondown.email/{username}/{*}'],
   },
-] as const
+])
 
 export const buttondown = {
   hosts,

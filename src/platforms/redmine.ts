@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -10,7 +11,7 @@ const hosts = { tenants: ['plan.io', 'planio.com'] }
 // An issue id, a user id and a forum id are digits.
 const checks = { issueId: digitsRegex, userId: digitsRegex, boardId: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'project-news', main: '{root}/projects/{project}/news.atom' },
   { key: 'news', main: '{root}/news.atom' },
   {
@@ -36,9 +37,9 @@ const feeds = [
     main: '{root}/projects/{project}/repository/{repository}/changes.atom',
   },
   { key: 'boards', main: '{root}/projects/{project}/boards.atom' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const redmine = {
   hosts,

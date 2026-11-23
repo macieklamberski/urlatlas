@@ -1,6 +1,7 @@
 import { isAnyOf, isHostOf, isRegion, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex, getTenantSubdomain } from '../utils/urls.js'
 
@@ -29,7 +30,7 @@ const isBoard = (value: string): boolean => {
 
 const checks = { host: isPinterestHost, board: isBoard }
 
-const feeds = [
+const feeds = feedRows([
   // Before the board rows, so a pins feed never reads as a board named feed.
   {
     key: 'pins',
@@ -41,11 +42,11 @@ const feeds = [
     main: 'https://www.pinterest.com/{username}/{board}.rss',
     aliases: ['{scheme}://{host}/{username}/{board}.rss'],
   },
-] as const
+])
 
 // A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
 // A profile tab fails the board check and reads as a tab of its user.
-const pages = [
+const pages = pageRows([
   {
     key: 'board',
     main: '{scheme}://{host}/{username}/{board}/{*}',
@@ -53,7 +54,7 @@ const pages = [
   },
   { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
   { key: 'tab', main: '{scheme}://{host}/{username}/{*}', checks: { username: dotlessRegex } },
-] as const
+])
 
 export const pinterest = {
   hosts,

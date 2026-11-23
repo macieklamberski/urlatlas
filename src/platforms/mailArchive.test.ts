@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { mailArchive } from './mailArchive.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://www.mail-archive.com/alice@example.org/maillist.xml',
     { key: 'mail-archive:list', format: 'rss' },
@@ -34,7 +35,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://www.mail-archive.com/alice@example.org/maillist.xml',
   'http://www.mail-archive.com/alice@example.org/maillist.xml',
   'https://mail-archive.com/alice@example.org/maillist.xml',
@@ -43,7 +44,7 @@ const unchangedValues: Array<string> = [
 
 describe('mailArchive', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(mailArchive.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -176,7 +177,7 @@ describe('mailArchive', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [mailArchive])).toBeUndefined()
     })
 

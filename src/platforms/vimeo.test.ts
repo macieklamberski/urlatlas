@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { vimeo } from './vimeo.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://vimeo.com/alice/videos/rss', { key: 'vimeo:videos' }],
   ['http://www.vimeo.com/alice/videos/rss', { key: 'vimeo:videos' }],
   ['https://vimeo.com/user12345/videos/all/rss', { key: 'vimeo:videos' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://vimeo.com/album/12345/rss', { key: 'vimeo:album' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://vimeo.com/user12345/videos/all/rss', 'https://vimeo.com/user12345/videos/rss'],
   ['http://www.vimeo.com/alice/videos/all/rss', 'https://vimeo.com/alice/videos/rss'],
   ['http://www.vimeo.com/alice/videos/rss', 'https://vimeo.com/alice/videos/rss'],
@@ -27,7 +28,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://vimeo.com/album/12345/rss', 'https://vimeo.com/album/12345/rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://vimeo.com/alice/videos/rss',
   'https://vimeo.com/alice/likes/rss',
   'https://vimeo.com/channels/staffpicks/videos/rss',
@@ -40,7 +41,7 @@ const leftAloneUrls = [
 
 describe('vimeo', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(vimeo.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -187,11 +188,11 @@ describe('vimeo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [vimeo])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
     })
 

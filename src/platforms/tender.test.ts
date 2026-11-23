@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { tender } from './tender.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.tenderapp.com/discussions.atom', { key: 'tender:discussions' }],
   ['https://alice.tenderapp.com/discussions.atom/', { key: 'tender:discussions' }],
   ['https://alice.tenderapp.com/help/discussions.atom', { key: 'tender:discussions' }],
@@ -34,7 +35,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('tender', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(tender.feeds.getFeedHint(value)).toEqual(expected)
     })
 

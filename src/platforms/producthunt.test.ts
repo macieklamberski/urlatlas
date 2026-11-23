@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { producthunt } from './producthunt.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.producthunt.com/feed', { key: 'producthunt:products' }],
   ['https://producthunt.com/feed', { key: 'producthunt:products' }],
   ['http://www.producthunt.com/feed', { key: 'producthunt:products' }],
@@ -14,14 +15,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://producthunt.com/feed?category=example', { key: 'producthunt:category' }],
 ]
 
-const pageValues: Array<string> = [
+const feedPageValues: Array<string> = [
   'https://www.producthunt.com/',
   'https://www.producthunt.com/products/example',
   'https://www.producthunt.com/topics/example',
   'https://www.producthunt.com/products/example/feed',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://producthunt.com/feed', 'https://www.producthunt.com/feed'],
   ['http://www.producthunt.com/feed', 'https://www.producthunt.com/feed'],
   ['http://producthunt.com/feed', 'https://www.producthunt.com/feed'],
@@ -31,7 +32,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://www.producthunt.com/products/notion', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
   ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
@@ -70,11 +71,11 @@ const refusedPageValues: Array<string> = [
 
 describe('producthunt', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(producthunt.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(pageValues)('should return undefined for the page %s', (value) => {
+    it.each(feedPageValues)('should return undefined for the page %s', (value) => {
       expect(producthunt.feeds.getFeedHint(value)).toBeUndefined()
     })
 
@@ -141,7 +142,7 @@ describe('producthunt', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [producthunt])).toBe(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ivoox } from './ivoox.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['http://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://feeds.ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
@@ -17,13 +18,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
 ]
 
-const unknownLocaleValues: Array<string> = [
+const feedUnknownLocaleValues: Array<string> = [
   'https://www.ivoox.com/xx/feed_fl_12345_1.xml',
   'https://www.ivoox.com/xx/example_fg_f12345_filtro_1.xml',
   'https://www.ivoox.com/xx/itunes-feed_fp_12345-_24062013_1.xml',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://feeds.ivoox.com/example_fg_f12345_filtro_1.xml',
     'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
@@ -52,13 +53,13 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const mainValues: Array<string> = [
+const feedMainValues: Array<string> = [
   'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   'https://www.ivoox.com/en/feed_fl_12345_1.xml',
   'https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.ivoox.com/podcast-name_sq_f1234_1.html',
     'podcast',
@@ -101,11 +102,11 @@ const refusedPageValues: Array<string> = [
 
 describe('ivoox', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ivoox.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(unknownLocaleValues)('should return undefined for unknown locale %s', (value) => {
+    it.each(feedUnknownLocaleValues)('should return undefined for unknown locale %s', (value) => {
       expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
     })
 
@@ -141,11 +142,11 @@ describe('ivoox', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [ivoox])).toBe(expected)
     })
 
-    it.each(mainValues)('should return undefined for the main URL %s', (value) => {
+    it.each(feedMainValues)('should return undefined for the main URL %s', (value) => {
       expect(getMainFeedUrl(value, [ivoox])).toBeUndefined()
     })
 

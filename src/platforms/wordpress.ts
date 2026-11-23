@@ -8,6 +8,7 @@ import type {
   UrlRowCheck,
 } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -117,7 +118,7 @@ const dateArchiveChecks = { date: isDateArchive }
 
 // The site-wide comments feed takes its query form from the site root, not /comments. Without
 // pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
-const feeds: Array<FeedUrlRow> = [
+const feeds = feedRows([
   {
     key: 'comments',
     main: `${tenant}/comments/feed/`,
@@ -161,9 +162,9 @@ const feeds: Array<FeedUrlRow> = [
     aliases: ['{root}/?feed=comments-atom'],
     isBuildOnly: true,
   },
-]
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {

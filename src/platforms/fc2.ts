@@ -1,5 +1,6 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -14,18 +15,18 @@ const checks = { category: digitsRegex, pageNumber: digitsRegex }
 
 const options: UrlTableOptions = { hosts: { tenants: [...hosts.tenants, blogDomainRegex] }, checks }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/?xml' },
   { key: 'comments', main: '{scheme}://{host}/?xml&comment' },
   { key: 'trackbacks', main: '{scheme}://{host}/?xml&trackback' },
   // The posts narrowed to one category or one tag. Their pages link only the posts feed.
   { key: 'category', main: '{scheme}://{host}/?xml&category={category}' },
   { key: 'tag', main: '{scheme}://{host}/?xml&utag={tag}' },
-] as const
+])
 
 // A category page and its later pages, /blog-category-{n}.html and /blog-category-{n}-{page}.html.
 // A tag page names its tag in `tag`, on any path.
-const pages = [
+const pages = pageRows([
   {
     key: 'category',
     main: '{scheme}://{host}/blog-category-{category}.html',
@@ -33,7 +34,7 @@ const pages = [
   },
   { key: 'tag', main: '{scheme}://{host}/{*}?tag={tag}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const fc2 = {
   hosts,

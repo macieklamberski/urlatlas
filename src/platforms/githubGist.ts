@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -15,7 +16,7 @@ const checks = { username: dotlessRegex, host: isListedHost }
 
 // GitHub serves `/{username}/forks.atom` as the user's own gists, and the forked gists only at
 // `/{username}/forked.atom`.
-const feeds = [
+const feeds = feedRows([
   { key: 'discover', main: 'https://gist.github.com/discover.atom' },
   { key: 'starred', main: 'https://gist.github.com/{username}/starred.atom' },
   { key: 'forks', main: 'https://gist.github.com/{username}/forked.atom' },
@@ -24,10 +25,10 @@ const feeds = [
     main: 'https://gist.github.com/{username}.atom',
     aliases: ['https://gist.github.com/{username}/forks.atom'],
   },
-] as const
+])
 
 // A gist page and the /public and /secret listings are pages of their user, as is the user's feed.
-const pages = [
+const pages = pageRows([
   {
     key: 'discover',
     main: '{scheme}://{host}/discover',
@@ -41,7 +42,7 @@ const pages = [
   },
   { key: 'user', main: '{scheme}://{host}/{username}.atom' },
   { key: 'user', main: '{scheme}://{host}/{username}/{*}' },
-] as const
+])
 
 export const githubGist = {
   hosts,

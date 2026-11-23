@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -9,7 +10,7 @@ const hosts = { tenants: ['sportsregions.fr'] }
 const checks = { typeId: digitsRegex, groupId: digitsRegex }
 
 // A club on its own domain is known only by its markers, so its feeds are built but not claimed.
-const feeds = [
+const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/rss/news' },
   { key: 'events', main: '{scheme}://{host}/rss/evenement' },
   // Removal candidate: a feed of one setting the reader picks.
@@ -26,9 +27,9 @@ const feeds = [
     key: 'filtered-events',
     main: '{scheme}://{host}/rss/evenement?groupe_id={groupId}',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const sportsregions = {
   hosts,

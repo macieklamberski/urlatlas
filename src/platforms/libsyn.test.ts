@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { libsyn } from './libsyn.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
   ['http://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
   ['https://feeds.libsyn.com/12345', { key: 'libsyn:podcast' }],
@@ -22,7 +23,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://sites.libsyn.com/12345/rss/category/example_category', { key: 'libsyn:category' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.libsyn.com/12345', 'https://feeds.libsyn.com/12345/rss'],
   ['http://feeds.libsyn.com/12345/rss', 'https://feeds.libsyn.com/12345/rss'],
   [
@@ -31,7 +32,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://feeds.libsyn.com/12345', 'feed', { showId: '12345' }],
   [
     'https://sites.libsyn.com/12345/example-episode',
@@ -68,7 +69,7 @@ const refusedPageValues: Array<string> = [
 
 describe('libsyn', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(libsyn.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -274,7 +275,7 @@ describe('libsyn', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { dailymotion } from './dailymotion.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.dailymotion.com/rss/trending', { key: 'dailymotion:trending' }],
   ['https://www.dailymotion.com/rss/playlist/x5rwtk', { key: 'dailymotion:playlist' }],
   ['https://www.dailymotion.com/rss/search/cats', { key: 'dailymotion:search' }],
@@ -12,13 +13,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.dailymotion.com/rss/group/12345/1', { key: 'dailymotion:group' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.dailymotion.com/rss/user/CarolNews', 'https://www.dailymotion.com/rss/CarolNews'],
   ['https://dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
   ['http://www.dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://www.dailymotion.com/user/france24', 'user', { username: 'france24' }],
   ['https://www.dailymotion.com/bfmtv', 'user', { username: 'bfmtv' }],
   ['https://dailymotion.com/nasa', 'user', { username: 'nasa' }],
@@ -58,7 +59,7 @@ const refusedPageValues: Array<string> = [
 
 describe('dailymotion', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -367,7 +368,7 @@ describe('dailymotion', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
     })
 

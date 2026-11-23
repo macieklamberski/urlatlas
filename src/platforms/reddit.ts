@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const mirrorHosts = ['old.reddit.com', 'new.reddit.com']
@@ -8,7 +9,7 @@ const hosts = { exact: ['reddit.com', 'www.reddit.com', ...mirrorHosts] }
 // Rows with a fixed segment sit above the `{sort}` rows that would read it as a sort. Within a key,
 // a row with more placeholders sits above one with fewer, since the first row the values fill is
 // built.
-const feeds = [
+const feeds = feedRows([
   // Removal candidate: a feed of the reader's own search.
   {
     key: 'subreddit-search',
@@ -102,9 +103,9 @@ const feeds = [
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'posts', main: 'https://www.reddit.com/{sort}/.rss' },
   { key: 'posts', main: 'https://www.reddit.com/.rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const reddit = {
   hosts,

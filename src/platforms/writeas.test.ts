@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { writeas } from './writeas.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['https://write.as/quietquill/feed', { key: 'writeas:blog' }],
   ['http://write.as/quietquill/feed/', { key: 'writeas:blog' }],
@@ -12,12 +13,12 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://write.as/bob/tag:s%C3%B6dermalm/feed/', { key: 'writeas:tag' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
   ['https://www.write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://write.as/quietquill/feed/',
   'https://write.as/quietquill/feed',
   'https://write.as/carol/tag:mindset/feed/',
@@ -25,7 +26,7 @@ const leftAloneUrls = [
   'https://example.com/quietquill/feed/',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://write.as/alice/tag:writing', 'tag', { username: 'alice', tag: 'writing' }],
   ['https://write.as/alice', 'blog', { username: 'alice' }],
   ['https://www.write.as/user', 'blog', { username: 'user' }],
@@ -46,7 +47,7 @@ const refusedPageValues: Array<string> = [
 
 describe('writeas', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(writeas.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -151,11 +152,11 @@ describe('writeas', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [writeas])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [writeas])).toBeUndefined()
     })
 

@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { statuspage } from './statuspage.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
   ['https://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
   ['http://example.statuspage.io/history.rss/', { key: 'statuspage:history', format: 'rss' }],
   ['http://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.statuspage.io/history.rss',
   'http://example.statuspage.io/history.atom',
   'https://example.statuspage.io/incidents/abc123def456',
@@ -19,7 +20,7 @@ const leftAloneUrls = [
 
 describe('statuspage', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(statuspage.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -131,7 +132,7 @@ describe('statuspage', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [statuspage])).toBeUndefined()
     })
   })

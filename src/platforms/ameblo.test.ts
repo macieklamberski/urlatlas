@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ameblo } from './ameblo.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rssblog.ameba.jp/bob6262/rss20.xml', { key: 'ameblo:posts', format: 'rss' }],
   ['https://rssblog.ameba.jp/bob6262/atom.xml', { key: 'ameblo:posts', format: 'atom' }],
   ['https://rssblog.ameba.jp/bob6262/rss.html', { key: 'ameblo:posts', format: 'rdf' }],
@@ -15,7 +16,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.ameblo.jp/bob6262/rss20.xml', { key: 'ameblo:posts', format: 'rss' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://ameblo.jp/bob6262/rss20.xml', 'https://rssblog.ameba.jp/bob6262/rss20.xml'],
   ['https://ameblo.jp/carol-retro/atom.xml', 'https://rssblog.ameba.jp/carol-retro/atom.xml'],
   ['https://ameblo.jp/bob6262/rss.html', 'https://rssblog.ameba.jp/bob6262/rss.html'],
@@ -24,7 +25,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://rssblog.ameba.jp/carol-retro/rss.html', 'https://rssblog.ameba.jp/carol-retro/rss.html'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://rssblog.ameba.jp/bob6262/rss20.xml',
   'https://rssblog.ameba.jp/bob6262/atom.xml',
   'https://rssblog.ameba.jp/bob6262/rss.html',
@@ -32,7 +33,7 @@ const leftAloneUrls = [
   'https://example.com/bob6262/rss.html',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://ameblo.jp/shibuya',
     'blog',
@@ -81,7 +82,7 @@ const refusedPageValues: Array<string> = [
 
 describe('ameblo', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ameblo.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -196,11 +197,11 @@ describe('ameblo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [ameblo])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ameblo])).toBeUndefined()
     })
   })

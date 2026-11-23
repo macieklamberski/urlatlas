@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex } from '../utils/urls.js'
 
@@ -7,13 +8,13 @@ const hosts = { exact: [getBrandDomainRegex('dasauge')] }
 
 // The 2026-10-26 relaunch removed the profile feed: `/-{username}?rss` serves the profile page.
 // Its row stays so a stored profile feed is still claimed.
-const feeds = [
+const feeds = feedRows([
   { key: 'jobs', main: '{scheme}://{host}/jobs/feed', format: 'atom' },
   { key: 'workspaces', main: '{scheme}://{host}/workspaces/feed', format: 'atom' },
   { key: 'profile', main: '{scheme}://{host}/-{username}/?rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const dasauge = {
   hosts,

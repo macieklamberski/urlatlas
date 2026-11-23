@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
@@ -20,7 +21,7 @@ const blogRegex = /^[^/.]+$/
 
 const checks = { blog: blogRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/{blog}/atom.xml', format: 'atom' },
   { key: 'posts', main: '{scheme}://{host}/{blog}/index.rdf', format: 'rdf' },
   { key: 'posts', main: '{scheme}://{host}/{blog}/rss.xml', format: 'rss' },
@@ -28,9 +29,9 @@ const feeds = [
   // `resolve` cannot tell which one a blog serves, so it builds both.
   { key: 'comments', main: '{scheme}://{host}/{blog}/comment-index.rdf', format: 'rdf' },
   { key: 'comments', main: '{scheme}://{host}/{blog}/comments.xml', format: 'rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const cocolog = {
   hosts,

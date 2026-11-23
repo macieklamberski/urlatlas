@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { seesaa } from './seesaa.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.seesaa.net/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
   ['http://alice.seesaa.net/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
   ['https://alice.seesaa.net/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
@@ -21,7 +22,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('seesaa', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(seesaa.feeds.getFeedHint(value)).toEqual(expected)
     })
 

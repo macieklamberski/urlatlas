@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -9,7 +10,7 @@ const hosts = { tenants: ['tischtennislive.de'] }
 const checks = { group: digitsRegex, league: digitsRegex }
 
 // Next=0 lists the matches of the last 10 days and Next=1 those of the next 10 days.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'group-results',
     main: '{scheme}://{host}/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID={group}&Next=0',
@@ -33,9 +34,9 @@ const feeds = [
     key: 'tournaments',
     main: '{scheme}://{host}/Export/Tischtennis/RSS_Turniere.aspx',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const tischtennislive = {
   hosts,
