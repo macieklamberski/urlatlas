@@ -1,6 +1,15 @@
-import type { FeedFormat, FeedUrlRow, FeedUrlTable, Platform, UrlHosts } from '../types.js'
+import { isSubdomainOf } from 'trousse'
+import type {
+  FeedFormat,
+  FeedUrlRow,
+  FeedUrlTable,
+  Platform,
+  UrlHosts,
+  UrlRowCheck,
+} from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex } from '../utils/urls.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
@@ -91,6 +100,12 @@ const getSiteRows = (key: string, page: string, formats: Array<FeedFormat>): Arr
   return getFeedRows(key, `{root}${page}`, formats).map((row) => ({ ...row, isBuildOnly: true }))
 }
 
+// On hypotheses.org a post lives at /{post_id}, so a path of digits there is a post and never a
+// year archive.
+const isDateArchive: UrlRowCheck = (date, { host }) => {
+  return !(digitsRegex.test(date) && isSubdomainOf(`https://${host}`, 'hypotheses.org'))
+}
+
 const checks = {
   category: archiveSlugRegex,
   tag: archiveSlugRegex,
@@ -98,6 +113,7 @@ const checks = {
   date: dateArchiveRegex,
   post: isPostPath,
 }
+const dateArchiveChecks = { date: isDateArchive }
 
 // The site-wide comments feed takes its query form from the site root, not /comments. Without
 // pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
@@ -124,7 +140,9 @@ const feeds: Array<FeedUrlRow> = [
   ...getTenantRows('tag', '/tag/{tag*}', postsFormats),
   ...getTenantRows('author', '/author/{author*}', postsFormats),
   // The two open paths share a shape, so a path that is no date is read as a post's.
-  ...getTenantRows('date-archive', '/{date*}', postsFormats),
+  ...getTenantRows('date-archive', '/{date*}', postsFormats).map((row) => {
+    return { ...row, checks: dateArchiveChecks }
+  }),
   ...getTenantRows('post-comments', '/{post*}', commentsFormats),
   ...archiveKeys.flatMap((key) => getSiteRows(key, '/{path*}', postsFormats)),
   ...getSiteRows('post-comments', '/{path*}', commentsFormats),

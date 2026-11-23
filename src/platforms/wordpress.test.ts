@@ -622,10 +622,45 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.todo('should return the post comments hint for a hypotheses.org post id of four digits', () => {
-      // hypotheses.org posts are /{post_id} and its date archives sit under /date/, so
-      // https://example.hypotheses.org/1009/feed/ is a post's feed. A check sees no host, so the
-      // table reads it as the year 1009, and feedscout's handler corrects it.
+    it('should return the post comments hint for a hypotheses.org post id of four digits', () => {
+      const value = 'https://example.hypotheses.org/1009/feed/'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint for the Atom feed of a hypotheses.org post id', () => {
+      const value = 'https://example.hypotheses.org/1009/feed/atom/'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'atom' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint for the feed query of a hypotheses.org post id', () => {
+      const value = 'https://example.hypotheses.org/1009/?feed=rss2'
+      const expected: FeedHint = { key: 'wordpress:post-comments', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the RDF feed of a hypotheses.org post id of four digits', () => {
+      const value = 'https://example.hypotheses.org/1009/feed/rdf/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return the date archive hint for a year and a month on hypotheses.org', () => {
+      const value = 'https://example.hypotheses.org/2024/06/feed/'
+      const expected: FeedHint = { key: 'wordpress:date-archive', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the date archive hint for a year under /date/ on hypotheses.org', () => {
+      const value = 'https://example.hypotheses.org/date/2024/feed/'
+      const expected: FeedHint = { key: 'wordpress:date-archive', format: 'rss' }
+
+      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return undefined for the home page', () => {
@@ -885,6 +920,32 @@ describe('wordpress', () => {
         expect(pageFeeds?.getFeedUrl(key, params, format)).toBe(expected)
       },
     )
+
+    it('should return undefined for the date archive of a year on hypotheses.org', () => {
+      const value = 'https://example.hypotheses.org/about/'
+      const params = { date: '2024' }
+      const pageFeeds = wordpress.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('date-archive', params, 'rss')).toBeUndefined()
+    })
+
+    it('should build the date archive of a year under /date/ on hypotheses.org', () => {
+      const value = 'https://example.hypotheses.org/about/'
+      const params = { date: 'date/2024' }
+      const expected = 'https://example.hypotheses.org/date/2024/feed/'
+      const pageFeeds = wordpress.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('date-archive', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the post comments feed of a hypotheses.org post id of four digits', () => {
+      const value = 'https://example.hypotheses.org/about/'
+      const params = { post: '1009' }
+      const expected = 'https://example.hypotheses.org/1009/feed/'
+      const pageFeeds = wordpress.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('post-comments', params, 'rss')).toBe(expected)
+    })
 
     it('should keep the http scheme of a tenant page', () => {
       const value = 'http://example.unblog.fr/2010/11/14/hello-world/'

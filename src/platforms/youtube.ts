@@ -14,6 +14,7 @@ const hosts = {
 }
 
 const feedUrl = 'https://www.youtube.com/feeds/videos.xml'
+const playlistUrl = `${feedUrl}?playlist_id={playlistId}`
 
 // The playlists YouTube derives from a channel, the UC of its ID replaced by the prefix. The bare
 // UU list is the channel's uploads, the second spelling of the channel feed.
@@ -36,8 +37,25 @@ const channelIdRegex = /^UC[\w-]+$/
 // none of them has a feed. RDCLAK lists are curated YouTube Music playlists, not mixes.
 const feedlessListRegex = /^(?:WL|LL|LM)$|^RD(?!CLAK)/
 
+// A channel ID is UC and 22 characters, so an uploads list is its prefix and 22 characters. The
+// fixed length tells UULF and a channel ID from UU and a channel ID that starts with LF.
+const toUploadsListRegex = (prefix: string): RegExp => {
+  return new RegExp(`^${prefix}[\\w-]{22}$`)
+}
+
+const channelUploadsRegex = toUploadsListRegex('UU')
+
+const uploadsListRegexes = [
+  channelUploadsRegex,
+  ...Object.keys(uploadsPlaylistKeys).map(toUploadsListRegex),
+]
+
 const isPlaylistId = (value: string): boolean => {
   return !feedlessListRegex.test(value)
+}
+
+const isPlainPlaylistId = (value: string): boolean => {
+  return !uploadsListRegexes.some((regex) => regex.test(value))
 }
 
 const checks = { channelId: channelIdRegex, playlistId: isPlaylistId }
@@ -50,9 +68,11 @@ const feeds = [
     main: `${feedUrl}?channel_id={channelId}`,
     aliases: [`${feedUrl}?user={user}`],
   },
-  { key: 'playlist', main: `${feedUrl}?playlist_id={playlistId}` },
-  ...Object.values(uploadsPlaylistKeys).map((key) => {
-    return { key, main: `${feedUrl}?playlist_id={playlistId}` }
+  // The channel ID cannot be read from its uploads list by a row, so the list has its own main URL.
+  { key: 'all', main: playlistUrl, checks: { playlistId: channelUploadsRegex } },
+  { key: 'playlist', main: playlistUrl, checks: { playlistId: isPlainPlaylistId } },
+  ...Object.entries(uploadsPlaylistKeys).map(([prefix, key]) => {
+    return { key, main: playlistUrl, checks: { playlistId: toUploadsListRegex(prefix) } }
   }),
 ] as const
 

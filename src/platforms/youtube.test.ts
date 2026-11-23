@@ -22,6 +22,46 @@ const claimedCases: Array<[string, FeedHint]> = [
     'https://youtube.com/Feeds/Videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
     { key: 'youtube:playlist' },
   ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:all' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:videos' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:shorts' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UULVaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:live' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UULPaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:popular-videos' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUPSaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:popular-shorts' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUPVaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:popular-live' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUMOaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:member-videos' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUMSaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:member-shorts' },
+  ],
+  [
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUMVaBcDeFgHiJkLmNoPqRsTuV',
+    { key: 'youtube:member-live' },
+  ],
 ]
 
 const uploadsPlaylistCases: Array<[string, string, string]> = [
@@ -85,6 +125,14 @@ const mainUrlCases: Array<[string, string]> = [
     'https://youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
     'https://www.youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
   ],
+  [
+    'http://youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
+  ],
+  [
+    'http://youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
+    'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV',
+  ],
 ]
 
 describe('youtube', () => {
@@ -128,6 +176,44 @@ describe('youtube', () => {
       const value =
         'https://www.youtube.com/feeds/videos.xml?playlist_id=RDCLAK5uy_aBcDeFgHiJkLmNoP'
       const expected: FeedHint = { key: 'youtube:playlist' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the channel hint for an uploads list whose channel ID starts with a prefix', () => {
+      const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsT'
+      const expected: FeedHint = { key: 'youtube:all' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the videos hint for a videos list whose channel ID starts with a prefix', () => {
+      const value =
+        'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFLFaBcDeFgHiJkLmNoPqRsT'
+      const expected: FeedHint = { key: 'youtube:videos' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the playlist hint for an uploads prefix in lowercase', () => {
+      const value =
+        'https://www.youtube.com/feeds/videos.xml?playlist_id=uulfaBcDeFgHiJkLmNoPqRsTuV'
+      const expected: FeedHint = { key: 'youtube:playlist' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the playlist hint for a UU list longer than a channel ID', () => {
+      const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuVw'
+      const expected: FeedHint = { key: 'youtube:playlist' }
+
+      expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the channel hint for a feed that names a channel and an uploads list', () => {
+      const value =
+        'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV&playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV'
+      const expected: FeedHint = { key: 'youtube:all' }
 
       expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -196,6 +282,55 @@ describe('youtube', () => {
         expect(youtube.feeds.getFeedUrl(key, value)).toBe(expected)
       },
     )
+
+    it('should build the channel feed of the uploads list of a channel', () => {
+      const value = { playlistId: 'UUaBcDeFgHiJkLmNoPqRsTuV' }
+      const expected =
+        'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV'
+
+      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+    })
+
+    it('should build the feed of a channel given its uploads list too', () => {
+      const value = {
+        channelId: 'UCaBcDeFgHiJkLmNoPqRsTuV',
+        playlistId: 'UUaBcDeFgHiJkLmNoPqRsTuV',
+      }
+      const expected =
+        'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
+
+      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+    })
+
+    it('should return undefined for the channel feed of a playlist', () => {
+      const value = { playlistId: 'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012' }
+
+      expect(youtube.feeds.getFeedUrl('all', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the playlist feed of the uploads list of a channel', () => {
+      const value = { playlistId: 'UUaBcDeFgHiJkLmNoPqRsTuV' }
+
+      expect(youtube.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the playlist feed of a videos list', () => {
+      const value = { playlistId: 'UULFaBcDeFgHiJkLmNoPqRsTuV' }
+
+      expect(youtube.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the videos feed of a shorts list', () => {
+      const value = { playlistId: 'UUSHaBcDeFgHiJkLmNoPqRsTuV' }
+
+      expect(youtube.feeds.getFeedUrl('videos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the videos feed of a playlist', () => {
+      const value = { playlistId: 'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012' }
+
+      expect(youtube.feeds.getFeedUrl('videos', value)).toBeUndefined()
+    })
 
     it('should return undefined for the channel feed of an id without the UC prefix', () => {
       const value = { channelId: 'alice' }
