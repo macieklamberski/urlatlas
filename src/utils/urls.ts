@@ -1,4 +1,5 @@
-import { escapeRegex, getSubdomain, isAnyOf } from 'trousse'
+import { getRegistrableDomain, getSubdomain, isAnyOf, isBrandDomainOf } from 'trousse'
+import type { UrlHostCheck } from '../types.js'
 
 export const digitsRegex = /^\d+$/
 // One or more characters, none of them a dot.
@@ -17,10 +18,14 @@ export const alphanumericOrHyphenRegex = /^[a-z0-9-]+$/i
 export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-// A brand's domain under any top-level domain of two or more letters, or under a `co.` or `com.`
-// country second level, as `example.de`, `example.cat`, `example.co.uk` and `example.com.br`.
-export const getBrandDomainRegex = (brand: string): RegExp => {
-  return new RegExp(`^${escapeRegex(brand)}\\.(?:[a-z]{2,}|(?:co|com)\\.[a-z]{2})$`)
+// A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and
+// `example.com.br`, and for no host under one.
+export const getBrandDomainCheck = (brands: string | ReadonlyArray<string>): UrlHostCheck => {
+  return (host) => {
+    const url = `https://${host}`
+
+    return getRegistrableDomain(url) === host.toLowerCase() && isBrandDomainOf(url, brands)
+  }
 }
 
 // The subdomain a platform gives one of its users: a single label other than `www`, which is the
