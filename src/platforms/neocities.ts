@@ -8,10 +8,13 @@ const hosts = { exact: ['neocities.org', 'www.neocities.org'], tenants: ['neocit
 const feeds = feedRows([{ key: 'updates', main: 'https://neocities.org/site/{username}.rss' }])
 
 // A site's profile sits on the apex, and the site itself on its own subdomain.
-const pages = pageRows([{ key: 'site', main: 'https://neocities.org/site/{username}/{*}' }])
+const pages = pageRows([
+  { key: 'site', main: 'https://neocities.org/site/{username}/{*}' },
+  { key: 'site', main: 'https://{username}.neocities.org/{*}' },
+])
 
 export const neocities = {
   hosts,
   feeds: defineFeedUrls('neocities', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

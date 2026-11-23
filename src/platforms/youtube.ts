@@ -34,9 +34,9 @@ const uploadsPlaylistPrefixes = [
 
 // A channel ID is UC and then word characters and hyphens.
 const channelIdRegex = /^UC[\w-]+$/
-// Watch Later, Liked videos and the Music likes are private, and a mix is generated per viewer, so
-// none of them has a feed. RDCLAK lists are curated YouTube Music playlists, not mixes.
-const feedlessListRegex = /^(?:WL|LL|LM)$|^RD(?!CLAK)/
+// Watch Later, Liked videos, the Music likes and the viewer's own mix are private, so none of them
+// has a feed. A mix of a video, as `RD` or `RDAMVM` and the video ID, answers a feed of 15 entries.
+const feedlessListRegex = /^(?:WL|LL|LM|RDMM)$/
 
 // A channel ID is UC and 22 characters, so an uploads list is its prefix and 22 characters. The
 // fixed length tells UULF and a channel ID from UU and a channel ID that starts with LF.
