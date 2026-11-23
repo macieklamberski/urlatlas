@@ -9,10 +9,13 @@ const feeds = [
   { key: 'posts', main: 'https://blog.sme.sk/{username}/rss' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'home', main: 'https://blog.sme.sk' },
+  { key: 'blog', main: 'https://blog.sme.sk/{username}/{*}' },
+] as const
 
 export const smeBlog = {
   hosts,
   feeds: defineFeedUrls('sme-blog', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

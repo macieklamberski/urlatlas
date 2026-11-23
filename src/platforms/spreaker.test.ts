@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { spreaker } from './spreaker.js'
 
@@ -30,6 +31,45 @@ const leftAloneUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
   'https://www.spreaker.com/show/12345/episodes',
   'https://example.com/show/12345/episodes/feed',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
+  ['https://www.spreaker.com/show/12345', 'show', { showId: '12345' }],
+  [
+    'https://www.spreaker.com/podcast/spreaker-live-show--1433865',
+    'show',
+    { slug: 'spreaker-live-show', showId: '1433865' },
+  ],
+  ['https://spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
+  [
+    'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
+    'show',
+    { slug: 'spreaker-live-show', showId: '1433865' },
+  ],
+  [
+    'https://www.spreaker.com/podcast/spreaker-live-show--1433865/episodes/456',
+    'show',
+    { slug: 'spreaker-live-show', showId: '1433865', tail: 'episodes/456' },
+  ],
+  ['https://www.spreaker.com/show/1433865', 'show', { showId: '1433865' }],
+  ['https://www.spreaker.com/Show/1433865', 'show', { showId: '1433865' }],
+  [
+    'https://www.spreaker.com/show/1433865/episodes',
+    'show',
+    { showId: '1433865', tail: 'episodes' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.spreaker.com/',
+  'https://example.com/show/12345',
+  'https://spreaker.com',
+  'https://example.com',
+  'https://example.com/',
+  'https://www.spreaker.com/podcast/my-show',
+  'https://www.spreaker.com/podcast/my-show--12345x',
+  'not-a-url',
 ]
 
 describe('spreaker', () => {
@@ -105,6 +145,19 @@ describe('spreaker', () => {
       const value = 'https://spreaker.com/show/my-show/episodes/feed'
 
       expect(getMainFeedUrl(value, [spreaker])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = spreaker.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(spreaker.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -20,10 +20,10 @@ const feeds = [
   { key: 'blog', main: 'https://api.paragraph.com/blogs/rss/@{username}' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'blog', main: 'https://paragraph.com/@{username}/{*}' }] as const
 
 export const paragraph = {
   hosts,
   feeds: defineFeedUrls('paragraph', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

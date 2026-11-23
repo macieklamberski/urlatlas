@@ -25,10 +25,10 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'profile', main: 'https://hearthis.at/{username}/{*}' }] as const
 
 export const hearthis = {
   hosts,
   feeds: defineFeedUrls('hearthis', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

@@ -17,10 +17,10 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'blog', main: 'https://blog.csdn.net/{username}/{*}' }] as const
 
 export const csdn = {
   hosts,
   feeds: defineFeedUrls('csdn', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

@@ -16,10 +16,10 @@ const feeds = [
   { key: 'new-pages', main: 'https://w.atwiki.jp/{wiki}/rss10_new.xml', format: 'rdf' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}/{*}' }] as const
 
 export const atwiki = {
   hosts,
   feeds: defineFeedUrls('atwiki', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

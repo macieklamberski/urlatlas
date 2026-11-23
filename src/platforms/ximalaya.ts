@@ -10,10 +10,14 @@ const checks = { albumId: digitsRegex }
 
 const feeds = [{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }] as const
 
-const pages = [] as const
+// An album page also sits under its owner's id, the legacy spelling.
+const pages = [
+  { key: 'album', main: 'https://www.ximalaya.com/album/{albumId}/{*}' },
+  { key: 'album', main: 'https://www.ximalaya.com/{userId}/album/{albumId}/{*}' },
+] as const
 
 export const ximalaya = {
   hosts,
   feeds: defineFeedUrls('ximalaya', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

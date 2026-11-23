@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { uuidRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['art19.com', 'www.art19.com'] }
 
@@ -11,10 +12,18 @@ const feeds = [
   { key: 'private', main: 'https://rss.art19.com/alternate_feeds/user/{slug}/{token}' },
 ] as const
 
-const pages = [] as const
+// A show page also answers under the show's uuid, and rss.art19.com serves a feed only under the
+// slug, which the page alone names.
+const isPageSlug = (value: string): boolean => {
+  return !uuidRegex.test(value)
+}
+
+const pages = [
+  { key: 'show', main: 'https://art19.com/shows/{slug}/{*}', checks: { slug: isPageSlug } },
+] as const
 
 export const art19 = {
   hosts,
   feeds: defineFeedUrls('art19', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

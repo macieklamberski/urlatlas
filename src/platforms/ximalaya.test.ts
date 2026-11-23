@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ximalaya } from './ximalaya.js'
 
@@ -13,6 +13,36 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
   ['http://www.ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
   ['http://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.ximalaya.com/album/12345', 'album', { albumId: '12345' }],
+  ['https://www.ximalaya.com/123/album/12345', 'album', { userId: '123', albumId: '12345' }],
+  ['https://www.ximalaya.com/album/1', 'album', { albumId: '1' }],
+  ['https://www.ximalaya.com/album/203355', 'album', { albumId: '203355' }],
+  ['https://ximalaya.com/album/203355', 'album', { albumId: '203355' }],
+  ['https://www.ximalaya.com/Album/203355', 'album', { albumId: '203355' }],
+  [
+    'https://www.ximalaya.com/album/203355/track/12345',
+    'album',
+    { albumId: '203355', tail: 'track/12345' },
+  ],
+  [
+    'https://www.ximalaya.com/61425525/album/6912905',
+    'album',
+    { userId: '61425525', albumId: '6912905' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.ximalaya.com/album/203355abc',
+  'https://www.ximalaya.com/',
+  'https://example.com/album/12345',
+  'https://example.com',
+  'https://example.com/',
+  'https://www.ximalaya.com/category/1',
+  'https://www.ximalaya.com/album/abc',
+  'not-a-url',
 ]
 
 describe('ximalaya', () => {
@@ -100,6 +130,19 @@ describe('ximalaya', () => {
       const value = 'http://ximalaya.com/album/abc.xml'
 
       expect(getMainFeedUrl(value, [ximalaya])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ximalaya.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ximalaya.pages.read(value)).toBeUndefined()
     })
   })
 })

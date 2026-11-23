@@ -20,10 +20,10 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'podcast', main: 'https://www.buzzsprout.com/{podcastId}/{*}' }] as const
 
 export const buzzsprout = {
   hosts,
   feeds: defineFeedUrls('buzzsprout', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

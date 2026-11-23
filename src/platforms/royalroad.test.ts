@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { royalroad } from './royalroad.js'
 
@@ -28,6 +28,29 @@ const mainUrlCases: Array<[string, string]> = [
     'http://royalroad.com/syndication/12345?count=1',
     'https://www.royalroad.com/syndication/12345?count=1',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.royalroad.com/fiction/21220/mother-of-learning/chapter/301778/1-good-morning-brother',
+    'fiction',
+    { fictionId: '21220', tail: 'mother-of-learning/chapter/301778/1-good-morning-brother' },
+  ],
+  [
+    'https://www.royalroad.com/fiction/21220/mother-of-learning',
+    'fiction',
+    { fictionId: '21220', tail: 'mother-of-learning' },
+  ],
+  ['https://www.royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
+  ['https://royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
+  ['https://www.royalroad.com/Fiction/21220', 'fiction', { fictionId: '21220' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.royalroad.com/profile/123456',
+  'https://example.com/fiction/21220',
+  'https://www.royalroad.com/fictions/latest-updates',
+  'not-a-url',
 ]
 
 describe('royalroad', () => {
@@ -154,6 +177,19 @@ describe('royalroad', () => {
       const value = 'https://royalroad.com/fiction/syndication/example-story'
 
       expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = royalroad.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(royalroad.pages.read(value)).toBeUndefined()
     })
   })
 })

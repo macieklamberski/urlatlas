@@ -19,10 +19,10 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'blog', main: 'https://www.cnblogs.com/{username}/{*}' }] as const
 
 export const cnblogs = {
   hosts,
   feeds: defineFeedUrls('cnblogs', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

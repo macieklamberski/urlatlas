@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { csdn } from './csdn.js'
 
@@ -16,6 +16,30 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://blog.csdn.net/alice_dev/rss/list', 'https://rss.csdn.net/alice_dev/rss/map'],
   ['http://blog.csdn.net/alice_dev/rss/list', 'https://rss.csdn.net/alice_dev/rss/map'],
   ['http://rss.csdn.net/alice_dev/rss/map', 'https://rss.csdn.net/alice_dev/rss/map'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://blog.csdn.net/someuser/article/details/1',
+    'blog',
+    { username: 'someuser', tail: 'article/details/1' },
+  ],
+  ['https://blog.csdn.net/csdnnews', 'blog', { username: 'csdnnews' }],
+  ['http://blog.csdn.net/csdnnews', 'blog', { username: 'csdnnews' }],
+  [
+    'https://blog.csdn.net/csdnnews/article/details/12345',
+    'blog',
+    { username: 'csdnnews', tail: 'article/details/12345' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.csdn.net/',
+  'https://example.com/someuser',
+  'https://www.csdn.net/',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('csdn', () => {
@@ -121,6 +145,19 @@ describe('csdn', () => {
       const value = 'https://rss.csdn.net/alice_dev/rss/list'
 
       expect(getMainFeedUrl(value, [csdn])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = csdn.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(csdn.pages.read(value)).toBeUndefined()
     })
   })
 })
