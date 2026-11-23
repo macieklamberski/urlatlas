@@ -4,7 +4,8 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['store.steampowered.com', 'steamcommunity.com'] }
+// `www.steamcommunity.com` answers 301 to the same page on the apex.
+const hosts = { exact: ['store.steampowered.com', 'steamcommunity.com', 'www.steamcommunity.com'] }
 
 // A store app or clan id is digits: /feeds/news/app/{word}/ answers 404 and
 // /feeds/news/group/{word} an empty feed. The community feed takes a game's name too, as

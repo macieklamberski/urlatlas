@@ -16,6 +16,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://bgm.tv/user/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
+  ['https://www.bgm.tv/user/sai', 'user', { host: 'www.bgm.tv', username: 'sai', scheme: 'https' }],
   [
     'https://bangumi.tv/user/animeing',
     'user',

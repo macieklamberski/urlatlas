@@ -11,13 +11,6 @@ const tagsRegex = /^[\w,-]+$/
 // A top period is a count and a unit, as 1d, 2w, 3m or 1y.
 const periodRegex = /^\d+[dwmy]$/i
 
-// A page is read on the host as listed, never with `www` in front of it.
-const isListedHost = (value: string): boolean => {
-  return hosts.exact.includes(value)
-}
-
-const checks = { host: isListedHost }
-
 // A top page links its feed as /top/{period}.rss, which /top/{period}/rss redirects to. /top/rss
 // and /top.rss redirect to the one-week feed, so their rows only claim.
 const feeds = feedRows([
@@ -64,6 +57,6 @@ const pages = pageRows([
 
 export const lobsters = {
   hosts,
-  feeds: defineFeedUrls('lobsters', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('lobsters', feeds),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

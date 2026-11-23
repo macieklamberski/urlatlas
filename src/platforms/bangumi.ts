@@ -3,7 +3,8 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { exact: ['bgm.tv', 'bangumi.tv', 'chii.in'] }
+// `www.bgm.tv` answers a redirect to the same page on the apex.
+const hosts = { exact: ['bgm.tv', 'www.bgm.tv', 'bangumi.tv', 'chii.in'] }
 
 const feeds = feedRows([
   { key: 'collections', main: '{scheme}://{host}/feed/user/{username}/interests' },

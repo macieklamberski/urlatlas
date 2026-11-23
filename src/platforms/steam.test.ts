@@ -92,6 +92,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  ['https://www.steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   [
     'https://store.steampowered.com/app/730/Counter_Strike_2/',
     'app',

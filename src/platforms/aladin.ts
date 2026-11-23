@@ -18,18 +18,9 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://blog.aladin.co.kr/{username}/rss' },
 ])
 
-// A blog is read on the host as listed, never with `www` in front of it.
-const isListedHost = (value: string): boolean => {
-  return hosts.exact.includes(value)
-}
-
 const pages = pageRows([
-  {
-    key: 'category',
-    main: '{scheme}://{host}/{username}/category/{categoryId}/{*}',
-    checks: { host: isListedHost },
-  },
-  { key: 'blog', main: '{scheme}://{host}/{username}/{*}', checks: { host: isListedHost } },
+  { key: 'category', main: '{scheme}://{host}/{username}/category/{categoryId}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{username}/{*}' },
 ])
 
 export const aladin = {
