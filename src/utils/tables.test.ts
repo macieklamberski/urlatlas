@@ -1211,6 +1211,13 @@ describe('defineUrls', () => {
       expect(table.build('item', value, select)).toBeUndefined()
     })
 
+    it('should build nothing from a host label with a space', () => {
+      const table = defineUrls([{ key: 'journal', main: 'https://{journal}.example.com/feed' }])
+      const value = { journal: 'a b' }
+
+      expect(table.build('journal', value)).toBeUndefined()
+    })
+
     it('should write back the URL it read', () => {
       const value = 'https://www.example.com/embed/caf%C3%A9'
       const match = players.read(value)

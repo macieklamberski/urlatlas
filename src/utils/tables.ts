@@ -1223,8 +1223,14 @@ const compileTemplate = (
       : `${fillPlaceholders(scheme)}://${fillPlaceholders(host)}`
 
     const base = writeBase(`${origin}${fillPlaceholders(path, encodePath)}`, pairs)
+    const url = `${base}${writeQuery(sortPairs(pairs))}`
 
-    return `${base}${writeQuery(sortPairs(pairs))}`
+    // A host label and a root are written as given, so a value can hold a space no URL takes.
+    if (!parseUrl(url)) {
+      return
+    }
+
+    return url
   }
 
   const getWrittenText: CompiledTemplate['getWrittenText'] = (pair) => {
