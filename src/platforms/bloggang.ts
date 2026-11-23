@@ -13,14 +13,22 @@ const isBlogHost = (host: string): boolean => {
   return !isAnyOf(host, mobileHosts)
 }
 
-const isBlogLabel = (username: string, { domain }: Record<string, string>): boolean => {
-  return isBlogHost(`${username}.${domain}`)
+const isBlogLabel = (username: string): boolean => {
+  return isBlogHost(`${username}.bloggang.com`)
 }
 
 // A blog name is letters, digits, underscores and hyphens.
 const checks = { host: isBlogHost, username: wordOrHyphenRegex }
 
-const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
+// A page on www names the blog in its query, so its feed host is built from the blog name.
+const feeds = feedRows([
+  {
+    key: 'posts',
+    main: '{scheme}://{username}.bloggang.com/rss',
+    checks: { username: isBlogLabel },
+  },
+  { key: 'posts', main: '{scheme}://{host}/rss' },
+])
 
 // On www a script names the blog in its `id` query: the blog itself, one post or one diary entry.
 const pages = pageRows([

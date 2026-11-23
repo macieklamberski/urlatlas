@@ -14,7 +14,8 @@ const feeds = feedRows([
   { key: 'profile', main: '{scheme}://{host}/-{username}/?rss' },
 ])
 
-const pages = pageRows([])
+// Every page of the site offers the same site-wide feeds.
+const pages = pageRows([{ key: 'home', main: '{scheme}://{host}/{*}' }])
 
 export const dasauge = {
   hosts,

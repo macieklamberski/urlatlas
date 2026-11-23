@@ -18,7 +18,9 @@ const isComicHost = (host: string): boolean => {
 
 const checks = { comic: comicRegex, host: isComicHost }
 
+// Every comic answers on thecomicseries.com, whichever of the domains it picked.
 const feeds = feedRows([
+  { key: 'comic', main: '{scheme}://{comic}.thecomicseries.com/rss' },
   { key: 'comic', main: '{scheme}://{host}/rss' },
   { key: 'reader', main: 'https://comicfury.com/read/{comic}/rss' },
 ])

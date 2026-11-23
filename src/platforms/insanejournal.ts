@@ -3,7 +3,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { dotlessRegex } from '../utils/urls.js'
+import { dotlessRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 // The hosts that name a journal by the first path segment, so a feed there sits under that name.
 const hosts = {
@@ -27,6 +27,9 @@ const checks = { journal: dotlessRegex }
 const pathChecks = { host: isPathHost }
 // A path host names the journal in the first path segment, so `/data/rss` at its root is no feed.
 const rootChecks = { host: isJournalHost }
+// A journal named in a path is built into a host label, which holds no space or other character
+// a host refuses.
+const labelChecks = { journal: wordOrHyphenRegex }
 
 // A feed under a journal's path is built on the host of its page, so the build rows come first:
 // a page fills the `{host}` of a subdomain row too.
@@ -106,6 +109,73 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/data/rss', format: 'rss', checks: rootChecks },
   { key: 'posts', main: '{scheme}://{host}/data/atom', format: 'atom', checks: rootChecks },
   { key: 'userpics', main: '{scheme}://{host}/data/userpics', format: 'atom', checks: rootChecks },
+  // An asylum named on www serves its feeds on the asylums host.
+  {
+    key: 'posts-tag',
+    main: 'https://asylums.insanejournal.com/{asylum}/data/rss?tag={tag}',
+    format: 'rss',
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts-tag',
+    main: 'https://asylums.insanejournal.com/{asylum}/data/atom?tag={tag}',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts',
+    main: 'https://asylums.insanejournal.com/{asylum}/data/rss',
+    format: 'rss',
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts',
+    main: 'https://asylums.insanejournal.com/{asylum}/data/atom',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  {
+    key: 'userpics',
+    main: 'https://asylums.insanejournal.com/{asylum}/data/userpics',
+    format: 'atom',
+    isBuildOnly: true,
+  },
+  // A journal named on www serves its feeds on its own subdomain.
+  {
+    key: 'posts-tag',
+    main: 'https://{journal}.insanejournal.com/data/rss?tag={tag}',
+    format: 'rss',
+    checks: labelChecks,
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts-tag',
+    main: 'https://{journal}.insanejournal.com/data/atom?tag={tag}',
+    format: 'atom',
+    checks: labelChecks,
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts',
+    main: 'https://{journal}.insanejournal.com/data/rss',
+    format: 'rss',
+    checks: labelChecks,
+    isBuildOnly: true,
+  },
+  {
+    key: 'posts',
+    main: 'https://{journal}.insanejournal.com/data/atom',
+    format: 'atom',
+    checks: labelChecks,
+    isBuildOnly: true,
+  },
+  {
+    key: 'userpics',
+    main: 'https://{journal}.insanejournal.com/data/userpics',
+    format: 'atom',
+    checks: labelChecks,
+    isBuildOnly: true,
+  },
 ])
 
 // The www host names a journal under `/users/` or `/~` and an asylum under `/asylum/` or
