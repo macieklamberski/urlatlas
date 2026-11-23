@@ -394,6 +394,13 @@ describe('blogspot', () => {
       expect(blogspot.feeds.read(value, options)).toMatchObject(expected)
     })
 
+    it('should return undefined for a word in place of the post id on any host', () => {
+      const value = 'https://www.example.com/feeds/posts/comments/default'
+      const options = { isAnyHost: true }
+
+      expect(blogspot.feeds.read(value, options)).toBeUndefined()
+    })
+
     it('should read the RSS post comments feed of a custom domain on any host', () => {
       const value = 'https://www.example.com/feeds/1234567/comments/default?alt=rss'
       const options = { isAnyHost: true }
