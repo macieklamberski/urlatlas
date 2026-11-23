@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { github } from './github.js'
 
@@ -56,6 +56,72 @@ const mainUrlCases: Array<[string, string]> = [
     'https://www.github.com/acme/app/commits/main/LICENSE.atom',
     'https://github.com/acme/app/commits/main/LICENSE.atom',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://github.com/microsoft', 'user', { owner: 'microsoft' }],
+  ['https://github.com/my-org', 'user', { owner: 'my-org' }],
+  ['https://github.com/Octocat', 'user', { owner: 'Octocat' }],
+  ['https://www.github.com/octocat', 'user', { owner: 'octocat' }],
+  ['https://github.com/octocat.atom', 'user', { owner: 'octocat' }],
+  ['https://github.com/octocat.png', 'user', { owner: 'octocat' }],
+  ['https://github.com/orgs/someorg', 'user', { owner: 'someorg' }],
+  ['https://github.com/octocat/Hello-World', 'repo', { owner: 'octocat', repo: 'Hello-World' }],
+  [
+    'https://github.com/octocat/Hello-World/tree/main/src',
+    'repo',
+    { owner: 'octocat', repo: 'Hello-World', tail: 'tree/main/src' },
+  ],
+  ['https://github.com/owner/my%20repo', 'repo', { owner: 'owner', repo: 'my repo' }],
+  ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
+  [
+    'https://github.com/acme/app/Wiki/Home',
+    'repo',
+    { owner: 'acme', repo: 'app', section: 'Wiki', tail: 'Home' },
+  ],
+  [
+    'https://github.com/acme/app/discussions',
+    'repo',
+    { owner: 'acme', repo: 'app', section: 'discussions' },
+  ],
+  [
+    'https://github.com/acme/app/discussions/categories/q-a',
+    'repo',
+    { owner: 'acme', repo: 'app', section: 'discussions', category: 'q-a' },
+  ],
+  ['https://github.com/acme/app/tree/dev', 'repo', { owner: 'acme', repo: 'app', branch: 'dev' }],
+  [
+    'https://github.com/acme/app/commits/dev',
+    'repo',
+    { owner: 'acme', repo: 'app', branch: 'dev' },
+  ],
+  [
+    'https://github.com/acme/app/blob/main/src/index.ts',
+    'repo',
+    { owner: 'acme', repo: 'app', branch: 'main', path: 'src/index.ts' },
+  ],
+  [
+    'https://github.com/acme/app/commits/main/src/',
+    'repo',
+    { owner: 'acme', repo: 'app', branch: 'main', path: 'src' },
+  ],
+  ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/orgs/acme/Discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/orgs/Acme/discussions', 'discussions', { org: 'Acme' }],
+  [
+    'https://github.com/orgs/acme/discussions/categories/announcements',
+    'discussions',
+    { org: 'acme', category: 'announcements' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://github.com/robots.txt',
+  'https://github.com/octo.cat/hello-world',
+  'https://github.com',
+  'https://example.com/owner/repo',
+  'not-a-url',
 ]
 
 describe('github', () => {
@@ -303,6 +369,19 @@ describe('github', () => {
       const value = github.feeds.getFeedUrl('activity')
 
       expect(value).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = github.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(github.pages.read(value)).toBeUndefined()
     })
   })
 })

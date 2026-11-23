@@ -36,10 +36,15 @@ const feeds = [
   { key: 'channel', main: 'https://www.are.na/{username}/{channel}/feed/rss' },
 ] as const
 
-const pages = [] as const
+// A profile view such as `/alice/followers` is no channel, so it reads as the profile row.
+const pages = [
+  { key: 'editorial', main: 'https://www.are.na/editorial/{*}' },
+  { key: 'channel', main: 'https://www.are.na/{username}/{channel}/{*}' },
+  { key: 'profile', main: 'https://www.are.na/{username}/{*}' },
+] as const
 
 export const arena = {
   hosts,
   feeds: defineFeedUrls('arena', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform
