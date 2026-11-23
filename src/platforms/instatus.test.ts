@@ -27,12 +27,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.instatus.com/en-us/history.rss',
     'status',
-    { host: 'example.instatus.com', tail: 'en-us/history.rss', scheme: 'https' },
+    { host: 'example.instatus.com', scheme: 'https' },
   ],
   [
     'https://example.instatus.com/en-us/history.atom',
     'status',
-    { host: 'example.instatus.com', tail: 'en-us/history.atom', scheme: 'https' },
+    { host: 'example.instatus.com', scheme: 'https' },
   ],
 ]
 

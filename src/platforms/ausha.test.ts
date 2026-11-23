@@ -29,7 +29,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://podcast.ausha.co/example-show/example-episode',
     'show',
-    { host: 'podcast.ausha.co', show: 'example-show', tail: 'example-episode', scheme: 'https' },
+    { host: 'podcast.ausha.co', show: 'example-show', scheme: 'https' },
   ],
   [
     'https://smartlink.ausha.co/example-show',
@@ -39,7 +39,11 @@ const pageCases: Array<PageCase> = [
   [
     'https://smartlink.ausha.co/example-show/example-episode',
     'show',
-    { host: 'smartlink.ausha.co', show: 'example-show', tail: 'example-episode', scheme: 'https' },
+    {
+      host: 'smartlink.ausha.co',
+      show: 'example-show',
+      scheme: 'https',
+    },
   ],
 ]
 

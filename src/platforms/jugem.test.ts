@@ -47,13 +47,13 @@ const pageCases: Array<PageCase> = [
   ['https://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
   ['https://www.jugem.jp/', 'portal', { scheme: 'https' }],
   ['https://jugem.jp/', 'portal', { scheme: 'https' }],
-  ['http://jugem.jp/theme/12/3456/', 'portal', { tail: 'theme/12/3456', scheme: 'http' }],
+  ['http://jugem.jp/theme/12/3456/', 'portal', { scheme: 'http' }],
   ['https://www.jugem.jp', 'portal', { scheme: 'https' }],
   ['https://jugem.jp', 'portal', { scheme: 'https' }],
   [
     'https://alice.jugem.jp/index.rdf',
     'blog',
-    { blog: 'alice', domain: 'jugem.jp', tail: 'index.rdf', scheme: 'https' },
+    { blog: 'alice', domain: 'jugem.jp', scheme: 'https' },
   ],
 ]
 

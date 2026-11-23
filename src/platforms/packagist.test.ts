@@ -85,7 +85,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://packagist.org/packages/acme/logger/stats',
     'package',
-    { vendor: 'acme', name: 'logger', tail: 'stats' },
+    { vendor: 'acme', name: 'logger' },
   ],
   ['https://packagist.org/packages/acme/', 'vendor', { vendor: 'acme' }],
 ]

@@ -33,18 +33,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://odysee.com/@alice:f', 'channel', { name: 'alice', claimId: 'f' }],
   ['https://odysee.com/@alice', 'channel', { name: 'alice' }],
-  [
-    'https://odysee.com/@lbry:3f/some-video:abc',
-    'channel',
-    { name: 'lbry', claimId: '3f', tail: 'some-video:abc' },
-  ],
+  ['https://odysee.com/@lbry:3f/some-video:abc', 'channel', { name: 'lbry', claimId: '3f' }],
   ['https://www.odysee.com/@lbry:3f', 'channel', { name: 'lbry', claimId: '3f' }],
   ['https://odysee.com/@Alice:F', 'channel', { name: 'Alice', claimId: 'F' }],
   ['https://odysee.com/@%C3%A9lise', 'channel', { name: 'élise' }],
   ['https://odysee.com/@%C3%A9lise:3f', 'channel', { name: 'élise', claimId: '3f' }],
   ['https://odysee.com/@news%23daily:3f', 'channel', { name: 'news#daily', claimId: '3f' }],
   ['https://odysee.com/%40bob%3A0', 'channel', { name: 'bob', claimId: '0' }],
-  ['https://odysee.com/@%E0%A4%A', 'channel', { name: '%25E0%25A4%25A' }],
+  ['https://odysee.com/@%E0%A4%A', 'channel', { name: '%E0%A4%A' }],
   [
     'https://odysee.com/@lbry:3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
     'channel',
