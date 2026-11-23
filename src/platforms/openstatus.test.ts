@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { openstatus } from './openstatus.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -11,6 +11,25 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://status.example.com/api/status/summary.json',
+    'summary',
+    { root: 'https://status.example.com' },
+  ],
+  [
+    'http://status.example.com/api/status/summary.json',
+    'summary',
+    { root: 'https://status.example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://status.example.com/feed/rss',
+  'https://status.example.com/status/api/status/summary.json',
+  'https://status.example.net/api/status/summary.json',
 ]
 
 describe('openstatus', () => {
@@ -132,6 +151,21 @@ describe('openstatus', () => {
       const value = 'https://status.example.com/feed/rss'
 
       expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    const root = 'https://status.example.com'
+
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = openstatus.pages.read(value, { root })
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(openstatus.pages.read(value, { root })).toBeUndefined()
     })
   })
 })
