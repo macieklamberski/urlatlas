@@ -1,12 +1,34 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { hubzilla } from './hubzilla.js'
 
 const feedValues: Array<string> = [
   'https://example.com/feed/alice',
   'https://example.com/hub/feed/alice',
 ]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.org/channel/alice',
+    'channel',
+    { channel: 'alice', root: 'https://example.org' },
+  ],
+  ['https://example.org/@alice', 'channel', { channel: 'alice', root: 'https://example.org' }],
+  [
+    'https://example.org/Channel/alice',
+    'channel',
+    { channel: 'alice', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/profile/alice',
+    'channel',
+    { channel: 'alice', root: 'https://example.org' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
 
 describe('hubzilla', () => {
   describe('getFeedHint', () => {
@@ -106,6 +128,25 @@ describe('hubzilla', () => {
       const value = 'http://example.org/feed/alice'
 
       expect(getMainFeedUrl(value, [hubzilla])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = hubzilla.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(hubzilla.pages.read(value, options)).toBeUndefined()
     })
   })
 })

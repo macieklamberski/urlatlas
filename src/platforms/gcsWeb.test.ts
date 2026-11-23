@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { gcsWeb } from './gcsWeb.js'
 
 type GcsWebKey = Parameters<typeof gcsWeb.feeds.getFeedUrl>[0]
@@ -44,6 +44,52 @@ const feedCompanyDomainCases: Array<[GcsWebKey, string]> = [
   ['news-releases', 'https://www.example.com/rss/news-releases.xml'],
   ['sec-filings', 'https://www.example.com/rss/sec-filings.xml'],
   ['events', 'https://www.example.com/rss/events.xml'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.gcs-web.com/news-releases',
+    'site',
+    { host: 'example.gcs-web.com', tail: 'news-releases', scheme: 'https' },
+  ],
+  ['https://gcs-web.com/', 'platform', { scheme: 'https' }],
+  ['https://www.gcs-web.com/', 'platform', { scheme: 'https' }],
+  ['https://example.gcs-web.com/', 'site', { host: 'example.gcs-web.com', scheme: 'https' }],
+  [
+    'http://example.gcs-web.com/news-releases',
+    'site',
+    { host: 'example.gcs-web.com', tail: 'news-releases', scheme: 'http' },
+  ],
+  [
+    'https://example.gcs-web.com/rss/news-releases.xml',
+    'site',
+    { host: 'example.gcs-web.com', tail: 'rss/news-releases.xml', scheme: 'https' },
+  ],
+  [
+    'https://example.gcs-web.com/rss/sec-filings.xml?items=15&sub_group=4',
+    'site',
+    { host: 'example.gcs-web.com', tail: 'rss/sec-filings.xml', scheme: 'https' },
+  ],
+  [
+    'https://example.gcs-web.com/rss/news-releases.xml?category=Corporate%2FFinancial',
+    'site',
+    { host: 'example.gcs-web.com', tail: 'rss/news-releases.xml', scheme: 'https' },
+  ],
+  [
+    'https://example.gcs-web.com/rss/news-releases.xml?items=15',
+    'site',
+    { host: 'example.gcs-web.com', tail: 'rss/news-releases.xml', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://investors.example.com/news',
+  'https://www.example.gcs-web.com/',
+  'https://example.com/',
+  'https://investors.example.com/',
+  'https://blog.example.org/2024/post',
+  'https://www.example.com/investors/',
+  'not-a-url',
 ]
 
 describe('gcsWeb', () => {
@@ -232,6 +278,19 @@ describe('gcsWeb', () => {
       const value = 'https://investors.example.com/rss/news-releases.xml'
 
       expect(getMainFeedUrl(value, [gcsWeb])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(gcsWeb.pages.read(value)).toBeUndefined()
     })
   })
 })
