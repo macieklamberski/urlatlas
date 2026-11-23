@@ -22,7 +22,11 @@ const feeds = feedRows([
   { key: 'latest', main: 'https://feed.podbean.com/{show}/last1/feed.xml' },
 ])
 
-const pages = pageRows([])
+// The feed host serves every show by path, so its label names no show.
+const pages = pageRows([
+  { key: 'feedHost', main: 'https://feed.podbean.com/{*}' },
+  { key: 'podcast', main: 'https://{show}.podbean.com/{*}' },
+])
 
 export const podbean = {
   hosts,

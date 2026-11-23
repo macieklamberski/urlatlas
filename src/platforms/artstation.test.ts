@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { artstation } from './artstation.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.artstation.com/artwork.rss', { key: 'artstation:artwork' }],
@@ -32,6 +32,27 @@ const feedLeftAloneUrls = [
   'https://www.artstation.com/alice3dvfx.rss',
   'http://www.artstation.com/alice3dvfx',
   'http://alice3dvfx.artstation.com/alice3dvfx.rss',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://artist.artstation.com/', 'profile', { username: 'artist' }],
+  ['https://alice.artstation.com/albums/all', 'profile', { username: 'alice' }],
+  ['https://www.artstation.com/artist', 'profile', { username: 'artist' }],
+  ['https://artstation.com/user', 'profile', { username: 'user' }],
+  ['https://www.artstation.com/alice/albums/all', 'profile', { username: 'alice' }],
+  ['https://www.artstation.com/', 'artwork', {}],
+  ['https://artstation.com', 'artwork', {}],
+  ['https://www.artstation.com/artwork', 'artwork', {}],
+  ['https://www.artstation.com/Artwork', 'artwork', {}],
+  ['https://www.artstation.com/artwork/XnYlQm', 'project', { artworkId: 'XnYlQm' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.artstation.com/robots.txt',
+  'https://a.b.artstation.com/',
+  'https://www.alice.artstation.com/',
+  'https://example.com/artist',
+  'not-a-url',
 ]
 
 describe('artstation', () => {
@@ -160,6 +181,19 @@ describe('artstation', () => {
       const value = 'https://artstation.com/robots.txt.rss'
 
       expect(getMainFeedUrl(value, [artstation])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = artstation.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(artstation.pages.read(value)).toBeUndefined()
     })
   })
 })

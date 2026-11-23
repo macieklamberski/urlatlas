@@ -17,10 +17,18 @@ const feeds = feedRows([
   { key: 'portfolio', main: 'https://www.artstation.com/{username}.rss' },
 ])
 
-const pages = pageRows([])
+// The home page lists the site's artwork, and a single artwork at `/artwork/{id}` names its artist
+// only in the page.
+const pages = pageRows([
+  { key: 'project', main: 'https://artstation.com/artwork/{artworkId}/{*}' },
+  { key: 'artwork', main: 'https://artstation.com/artwork' },
+  { key: 'artwork', main: 'https://artstation.com' },
+  { key: 'profile', main: 'https://{username}.artstation.com/{*}' },
+  { key: 'profile', main: 'https://artstation.com/{username}/{*}' },
+])
 
 export const artstation = {
   hosts,
   feeds: defineFeedUrls('artstation', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

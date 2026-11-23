@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { shinobi } from './shinobi.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -40,6 +40,19 @@ const feedLeftAloneUrls = [
   'https://example.blog.shinobi.jp/RSS/100/',
   'https://example.blog.shinobi.jp/Entry/1/',
   'https://example.3rin.net/RSS/200/',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.blog.shinobi.jp/', 'blog', { blog: 'example' }],
+  ['http://another.blog.shinobi.jp/Entry/1/', 'blog', { blog: 'another' }],
+  ['https://blog.shinobi.jp/', 'portal', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.blog.shinobi.jp/',
+  'https://www.example.blog.shinobi.jp/',
+  'https://example.3rin.net/',
+  'not-a-url',
 ]
 
 describe('shinobi', () => {
@@ -232,6 +245,19 @@ describe('shinobi', () => {
       const value = 'https://example.blog.shinobi.jp/RSS/200'
 
       expect(getMainFeedUrl(value, [shinobi])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = shinobi.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(shinobi.pages.read(value)).toBeUndefined()
     })
   })
 })

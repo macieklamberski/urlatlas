@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { plurk } from './plurk.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,6 +20,27 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.plurk.com/alice.xml', 'https://www.plurk.com/alice.xml'],
   ['https://plurk.com/p/abc123.xml', 'https://www.plurk.com/p/abc123.xml'],
   ['http://plurk.com/p/abc123.xml', 'https://www.plurk.com/p/abc123.xml'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://www.plurk.com/p/abc123', 'post', { postId: 'abc123' }],
+  ['https://www.plurk.com/m/p/abc123', 'post', { postId: 'abc123' }],
+  ['https://www.plurk.com/P/abc123/', 'post', { postId: 'abc123' }],
+  ['https://www.plurk.com/alice', 'user', { username: 'alice' }],
+  ['https://plurk.com/alice/', 'user', { username: 'alice' }],
+  ['https://www.plurk.com/u/alice', 'user', { username: 'alice' }],
+  ['https://www.plurk.com/m/u/alice', 'user', { username: 'alice' }],
+  ['https://www.plurk.com/m/alice/friends', 'user', { username: 'alice' }],
+  ['https://www.plurk.com/p', 'user', { username: 'p' }],
+  ['https://www.plurk.com/m/', 'user', { username: 'm' }],
+  ['https://www.plurk.com/u', 'user', { username: 'u' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.plurk.com/',
+  'https://www.plurk.com/robots.txt',
+  'https://example.com/alice',
+  'not-a-url',
 ]
 
 describe('plurk', () => {
@@ -137,6 +158,19 @@ describe('plurk', () => {
       const value = 'http://example.com/user/alice.xml'
 
       expect(getMainFeedUrl(value, [plurk])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = plurk.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(plurk.pages.read(value)).toBeUndefined()
     })
   })
 })

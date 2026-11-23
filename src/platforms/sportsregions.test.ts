@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { sportsregions } from './sportsregions.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -30,6 +30,59 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example-club.sportsregions.fr/rss/evenement?groupe_id=12345',
     { key: 'sportsregions:filtered-events' },
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example-club.sportsregions.fr/',
+    'club',
+    { scheme: 'https', host: 'example-club.sportsregions.fr' },
+  ],
+  [
+    'http://example-club.sportsregions.fr/saison-2026-2027/actualites-du-club/a-1',
+    'club',
+    { scheme: 'http', host: 'example-club.sportsregions.fr' },
+  ],
+  ['https://sportsregions.fr/', 'portal', {}],
+  ['https://www.sportsregions.fr/signaler-un-contenu-inapproprie', 'portal', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.example.sportsregions.fr/',
+  'https://example.com/evenements?type_id=1',
+  'not-a-url',
+]
+
+// The events page of a club is read under the club's origin, on its own domain too.
+const eventsPageCases: Array<PageCase> = [
+  [
+    'https://example-club.sportsregions.fr/evenements?type_id=1&groupe_id=12345',
+    'filtered-events',
+    { root: 'https://example-club.sportsregions.fr', typeId: '1', groupId: '12345' },
+  ],
+  [
+    'https://example-club.sportsregions.fr/evenements?groupe_id=12345',
+    'filtered-events',
+    { root: 'https://example-club.sportsregions.fr', groupId: '12345' },
+  ],
+  [
+    'http://example.com/evenements/?type_id=2',
+    'filtered-events',
+    { root: 'http://example.com', typeId: '2' },
+  ],
+  [
+    'https://example.com/Evenements?type_id=abc&groupe_id=5',
+    'filtered-events',
+    { root: 'https://example.com', groupId: '5' },
+  ],
+]
+
+const refusedEventsPageValues: Array<string> = [
+  'https://example-club.sportsregions.fr/',
+  'https://example-club.sportsregions.fr/evenements',
+  'https://example-club.sportsregions.fr/evenements?type_evenement_id=1',
+  'https://example-club.sportsregions.fr/evenements?type_id=abc',
+  'https://example.com/club/evenements?type_id=1',
 ]
 
 describe('sportsregions', () => {
@@ -258,6 +311,36 @@ describe('sportsregions', () => {
       const value = 'https://example.com/rss/news'
 
       expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sportsregions.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(eventsPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedEventsPageValues)('should return undefined for %s under its origin', (value) => {
+      const options = { root: new URL(value).origin }
+
+      expect(sportsregions.pages.read(value, options)).toBeUndefined()
     })
   })
 })

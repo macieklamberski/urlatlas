@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { lichess } from './lichess.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,6 +20,36 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://lichess.org/@/alice/blog.atom', 'https://lichess.org/@/alice/blog.atom'],
   ['https://www.lichess.org/@/alice/blog.atom', 'https://lichess.org/@/alice/blog.atom'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://lichess.org/@/alice/blog', 'blog', { username: 'alice' }],
+  ['https://lichess.org/@/Alice/blog', 'blog', { username: 'Alice' }],
+  ['https://lichess.org/@/alice/blog/how-to-report-a-bug/otcAwtvA', 'blog', { username: 'alice' }],
+  ['https://lichess.org/blog/community', 'community', {}],
+  ['https://lichess.org/blog/community/', 'community', {}],
+  ['https://lichess.org/blog/community?filter=best', 'community', {}],
+  ['https://lichess.org/fr/blog/community', 'community', { language: 'fr' }],
+  ['https://lichess.org/FR/blog/community', 'community', { language: 'FR' }],
+  ['https://lichess.org/blog/topic/Chess', 'topic', { topic: 'Chess' }],
+  ['https://lichess.org/blog', 'officialBlog', {}],
+  ['https://lichess.org/Blog/', 'officialBlog', {}],
+  [
+    'https://lichess.org/blog/W3WeMyQAACQAdfAL/7-piece-syzygy-tablebases',
+    'officialBlog',
+    { id: 'W3WeMyQAACQAdfAL', slug: '7-piece-syzygy-tablebases' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://lichess.org/',
+  'https://lichess.org/@/alice',
+  'https://lichess.org/@/a.b/blog',
+  'https://lichess.org/abcd/blog/community',
+  'https://lichess.org/blog/topic',
+  'https://lichess.org/blog/a/b/c',
+  'https://example.com/blog',
+  'not-a-url',
 ]
 
 describe('lichess', () => {
@@ -178,6 +208,19 @@ describe('lichess', () => {
       const value = 'https://example.com/@/alice/blog.atom'
 
       expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = lichess.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(lichess.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['plurk.com', 'www.plurk.com'] }
 
@@ -15,7 +16,23 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A post and a user read the same under the mobile `/m` prefix. A name carries no dot, so a dotted
+// segment such as robots.txt is a file of the site.
+const pages = pageRows([
+  {
+    key: 'post',
+    main: 'https://plurk.com/p/{postId}/{*}',
+    aliases: ['https://plurk.com/m/p/{postId}/{*}'],
+  },
+  {
+    key: 'user',
+    main: 'https://plurk.com/u/{username}/{*}',
+    aliases: ['https://plurk.com/m/u/{username}/{*}'],
+    checks: { username: dotlessRegex },
+  },
+  { key: 'user', main: 'https://plurk.com/m/{username}/{*}', checks: { username: dotlessRegex } },
+  { key: 'user', main: 'https://plurk.com/{username}/{*}', checks: { username: dotlessRegex } },
+])
 
 export const plurk = {
   hosts,
