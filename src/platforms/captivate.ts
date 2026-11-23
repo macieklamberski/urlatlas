@@ -24,7 +24,7 @@ const feeds = feedRows([
   { key: 'private', main: 'https://private.captivate.fm/{show}/{listener}' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'show', main: 'https://{slug}.captivate.fm/{*}' }])
 
 export const captivate = {
   hosts,
