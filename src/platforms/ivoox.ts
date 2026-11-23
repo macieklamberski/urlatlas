@@ -2,6 +2,7 @@ import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
@@ -26,10 +27,25 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A show's page ends in `_sq_f{podcastId}_{page}.html` and an episode's in
+// `_rf_{episodeId}_{page}.html`, under any slug.
+const pages = [
+  {
+    key: 'podcast',
+    main: 'https://www.ivoox.com/{slug}_sq_f{podcastId}_{page}.html',
+    aliases: ['https://www.ivoox.com/{locale}/{slug}_sq_f{podcastId}_{page}.html'],
+    checks: { podcastId: digitsRegex, page: digitsRegex },
+  },
+  {
+    key: 'episode',
+    main: 'https://www.ivoox.com/{slug}_rf_{episodeId}_{page}.html',
+    aliases: ['https://www.ivoox.com/{locale}/{slug}_rf_{episodeId}_{page}.html'],
+    checks: { episodeId: digitsRegex, page: digitsRegex },
+  },
+] as const
 
 export const ivoox = {
   hosts,
   feeds: defineFeedUrls('ivoox', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

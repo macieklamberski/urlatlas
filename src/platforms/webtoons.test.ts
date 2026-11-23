@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { webtoons } from './webtoons.js'
 
@@ -31,6 +31,104 @@ const mainUrlCases: Array<[string, string]> = [
     'http://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
     'https://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.webtoons.com/en/fantasy/example-series/list?title_no=95',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'en',
+      genre: 'fantasy',
+      name: 'example-series',
+      titleNo: '95',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.webtoons.com/en/fantasy/example-series/episode-1/viewer?title_no=95&episode_no=1',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'en',
+      genre: 'fantasy',
+      name: 'example-series',
+      episode: 'episode-1',
+      titleNo: '95',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.webtoons.com/es/canvas/example-series/list?title_no=803012',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'es',
+      genre: 'canvas',
+      name: 'example-series',
+      titleNo: '803012',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.webtoons.com/en/fantasy/example-series/list/?title_no=95',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'en',
+      genre: 'fantasy',
+      name: 'example-series',
+      titleNo: '95',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.webtoons.com/ja/action/example-series/list?title_no=11058',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'ja',
+      genre: 'action',
+      name: 'example-series',
+      titleNo: '11058',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://m.webtoons.com/en/fantasy/example-series/list?title_no=95',
+    'series',
+    {
+      host: 'm.webtoons.com',
+      language: 'en',
+      genre: 'fantasy',
+      name: 'example-series',
+      titleNo: '95',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.webtoons.com/en/canvas/example-series/list?title_no=803012',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'en',
+      genre: 'canvas',
+      name: 'example-series',
+      titleNo: '803012',
+      scheme: 'https',
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.webtoons.com/xx/fantasy/example-series/list?title_no=95',
+  'https://www.webtoons.com/en/fantasy/example-series/list',
+  'https://www.webtoons.com/en/fantasy/example-series/list?title_no=abc',
+  'https://www.webtoons.com/en/genres/fantasy',
+  'https://www.webtoons.com/en/',
+  'https://example.com/en/fantasy/example-series/list?title_no=95',
+  'not-a-url',
 ]
 
 describe('webtoons', () => {
@@ -190,6 +288,19 @@ describe('webtoons', () => {
       const value = 'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=latest'
 
       expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = webtoons.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(webtoons.pages.read(value)).toBeUndefined()
     })
   })
 })

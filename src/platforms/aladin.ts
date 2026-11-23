@@ -17,10 +17,22 @@ const feeds = [
   { key: 'posts', main: 'https://blog.aladin.co.kr/{username}/rss' },
 ] as const
 
-const pages = [] as const
+// A blog is read on the host as listed, never with `www` in front of it.
+const isListedHost = (value: string): boolean => {
+  return hosts.exact.includes(value)
+}
+
+const pages = [
+  {
+    key: 'category',
+    main: '{scheme}://{host}/{username}/category/{categoryId}/{*}',
+    checks: { host: isListedHost },
+  },
+  { key: 'blog', main: '{scheme}://{host}/{username}/{*}', checks: { host: isListedHost } },
+] as const
 
 export const aladin = {
   hosts,
   feeds: defineFeedUrls('aladin', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

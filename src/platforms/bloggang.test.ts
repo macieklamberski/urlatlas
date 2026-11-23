@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggang } from './bloggang.js'
 
@@ -8,6 +8,35 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
   ['https://alice.bloggang.com/rss/', { key: 'bloggang:posts' }],
   ['https://alice_example.bloggang.com/rss', { key: 'bloggang:posts' }],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
+  ['https://bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
+  [
+    'https://www.bloggang.com/viewblog.php?id=alice&date=25-11-2007&group=1&gblog=3',
+    'post',
+    { username: 'alice' },
+  ],
+  ['https://www.bloggang.com/viewdiary.php?id=alice&group=1', 'diary', { username: 'alice' }],
+  ['https://www.bloggang.com/mainblog.php?id=bob', 'blog', { username: 'bob' }],
+  ['http://www.bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://alice.bloggang.com/',
+  'https://carol_home.bloggang.com/',
+  'https://www.bloggang.com/',
+  'https://a.alice.bloggang.com/',
+  'https://m.bloggang.com/mainblog.php?id=someone',
+  'https://www.bloggang.com/follow.php?id=alice',
+  'https://www.bloggang.com/admin/mainblog.php?id=alice',
+  'https://www.bloggang.com/mainblog.php',
+  'https://www.bloggang.com/mainblog.php?id=alice.example.com/x',
+  'https://example.com/mainblog.php?id=alice',
+  'https://bob.bloggang.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('bloggang', () => {
@@ -137,6 +166,19 @@ describe('bloggang', () => {
       const value = 'http://www.bloggang.com/rss'
 
       expect(getMainFeedUrl(value, [bloggang])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bloggang.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bloggang.pages.read(value)).toBeUndefined()
     })
   })
 })

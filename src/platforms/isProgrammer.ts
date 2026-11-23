@@ -25,10 +25,18 @@ const feeds = [
   { key: 'site', main: '{scheme}://{host}/site.rss' },
 ] as const
 
-const pages = [] as const
+// A post page is /posts/{postId}, with or without `.html`.
+const pages = [
+  {
+    key: 'post',
+    main: '{scheme}://{host}/posts/{postId}/{*}',
+    aliases: ['{scheme}://{host}/posts/{postId}.html/{*}'],
+  },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const isProgrammer = {
   hosts,
   feeds: defineFeedUrls('is-programmer', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { tildes } from './tildes.js'
 
@@ -42,6 +42,26 @@ const mainUrlCases: Array<[string, string]> = [
   ],
   ['http://www.tildes.net/topics.rss', 'https://tildes.net/topics.rss'],
   ['http://www.tildes.net/topics.atom?tag=example', 'https://tildes.net/topics.atom?tag=example'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://tildes.net/~comp', 'group', { group: 'comp' }],
+  ['https://tildes.net/~comp?tag=python', 'group', { group: 'comp', tag: 'python' }],
+  ['https://tildes.net/', 'home', {}],
+  ['https://tildes.net/groups', 'home', { tail: 'groups' }],
+  ['https://tildes.net/~tech', 'group', { group: 'tech' }],
+  ['https://www.tildes.net/~science', 'group', { group: 'science' }],
+  ['https://tildes.net', 'home', {}],
+  ['https://tildes.net/~tech/some-topic', 'group', { group: 'tech', tail: 'some-topic' }],
+  ['https://tildes.net/~tech?tag=programming', 'group', { group: 'tech', tag: 'programming' }],
+  ['https://tildes.net/?tag=programming', 'home', { tag: 'programming' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/~comp',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('tildes', () => {
@@ -220,6 +240,19 @@ describe('tildes', () => {
       const value = 'http://example.com/~example/topics.rss'
 
       expect(getMainFeedUrl(value, [tildes])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = tildes.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(tildes.pages.read(value)).toBeUndefined()
     })
   })
 })

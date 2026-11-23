@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { flipboard } from './flipboard.js'
 
@@ -30,6 +30,41 @@ const leftAloneUrls = [
   'https://flipboard.com/topic/africanculture.rss',
   'https://flipboard.com/@BobWrites',
   'https://example.com/@BobWrites.rss',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://flipboard.com/@example', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/', 'profile', { username: 'example' }],
+  ['https://www.flipboard.com/@example', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@ExampleNews', 'profile', { username: 'ExampleNews' }],
+  ['https://flipboard.com/@example/followers', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/following', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/magazines', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/Followers', 'profile', { username: 'example' }],
+  [
+    'https://flipboard.com/@example/business-arsskhdiz',
+    'magazine',
+    { username: 'example', magazine: 'business-arsskhdiz' },
+  ],
+  [
+    'https://flipboard.com/@example/the-fight-against-racism-1hgl9qashpnbq7av',
+    'magazine',
+    { username: 'example', magazine: 'the-fight-against-racism-1hgl9qashpnbq7av' },
+  ],
+  ['https://flipboard.com/topic/technology', 'topic', { topic: 'technology' }],
+  ['https://flipboard.com/Topic/technology', 'topic', { topic: 'technology' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://flipboard.com/topic',
+  'https://flipboard.com/@example/business-arsskhdiz/a-lx3ygqVrTUGLodLkg_7x2g',
+  'https://flipboard.com/explore',
+  'https://flipboard.com/section/technology',
+  'https://flipboard.com/signup',
+  'https://flipboard.com/@',
+  'https://flipboard.com/',
+  'https://example.com/@example',
+  'not-a-url',
 ]
 
 describe('flipboard', () => {
@@ -158,6 +193,19 @@ describe('flipboard', () => {
       const expected = 'https://flipboard.com/@BobWrites.rss'
 
       expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = flipboard.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(flipboard.pages.read(value)).toBeUndefined()
     })
   })
 })

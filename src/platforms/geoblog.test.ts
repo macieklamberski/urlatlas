@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { geoblog } from './geoblog.js'
 
@@ -13,6 +13,43 @@ const leftAloneUrls = [
   'https://alice.geoblog.pl/podroz/rss/12345.xml',
   'http://alice.geoblog.pl/podroz/12345/majorka-2024',
   'https://example.com/podroz/rss/12345.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'http://alice.geoblog.pl/podroz/12345/majorka-2024',
+    'trip',
+    { host: 'alice.geoblog.pl', tripId: '12345', tail: 'majorka-2024', scheme: 'http' },
+  ],
+  [
+    'http://alice.geoblog.pl/podroz/12345',
+    'trip',
+    { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'http' },
+  ],
+  [
+    'http://alice.geoblog.pl/wpis/67890/na-plazy',
+    'entry',
+    { host: 'alice.geoblog.pl', entryId: '67890', tail: 'na-plazy', scheme: 'http' },
+  ],
+  [
+    'https://alice.geoblog.pl/podroz/12345/majorka-2024',
+    'trip',
+    { host: 'alice.geoblog.pl', tripId: '12345', tail: 'majorka-2024', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://alice.geoblog.pl/',
+  'http://alice.geoblog.pl/podroze',
+  'http://alice.geoblog.pl/podroz/rss/12345.xml',
+  'http://alice.geoblog.pl/podroz/kml/12345.kml',
+  'http://alice.geoblog.pl/wpis/na-plazy',
+  'http://www.geoblog.pl/podroz/12345/majorka-2024',
+  'http://www.alice.geoblog.pl/podroz/12345/majorka-2024',
+  'http://geoblog.pl/podroz/12345/majorka-2024',
+  'https://example.com/podroz/12345/majorka-2024',
+  'https://example.com/podroz/12345/x',
+  'not-a-url',
 ]
 
 describe('geoblog', () => {
@@ -121,6 +158,19 @@ describe('geoblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [geoblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = geoblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(geoblog.pages.read(value)).toBeUndefined()
     })
   })
 })

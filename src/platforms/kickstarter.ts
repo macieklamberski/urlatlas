@@ -14,10 +14,14 @@ const feeds = [
   { key: 'page', main: 'https://www.kickstarter.com/pages/{name}.atom' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'project', main: 'https://www.kickstarter.com/projects/{creator}/{project}/{*}' },
+  { key: 'page', main: 'https://www.kickstarter.com/pages/{name}/{*}' },
+  { key: 'home', main: 'https://www.kickstarter.com/{*}' },
+] as const
 
 export const kickstarter = {
   hosts,
   feeds: defineFeedUrls('kickstarter', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { pinterest } from './pinterest.js'
 
@@ -30,6 +30,96 @@ const mainUrlCases: Array<[string, string]> = [
     'http://uk.pinterest.com/alice/garden-ideas.rss',
     'https://www.pinterest.com/alice/garden-ideas.rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.pinterest.com/nasa',
+    'user',
+    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/',
+    'user',
+    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+  ],
+  [
+    'https://pinterest.com/nasa',
+    'user',
+    { host: 'pinterest.com', username: 'nasa', scheme: 'https' },
+  ],
+  [
+    'https://uk.pinterest.com/nasa/',
+    'user',
+    { host: 'uk.pinterest.com', username: 'nasa', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/pins',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: 'pins', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/boards',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: 'boards', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/_saved',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: '_saved', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/_created',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: '_created', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/followers',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: 'followers', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/following',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: 'following', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/Pins',
+    'tab',
+    { host: 'www.pinterest.com', username: 'nasa', tail: 'Pins', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/mars',
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'mars', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/space-exploration/',
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'space-exploration', scheme: 'https' },
+  ],
+  [
+    'https://www.pinterest.com/nasa/mars/rovers',
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'mars', tail: 'rovers', scheme: 'https' },
+  ],
+  [
+    'http://www.pinterest.com/nasa',
+    'user',
+    { host: 'www.pinterest.com', username: 'nasa', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.pinterest.co.uk/nasa/',
+  'https://pinterest.de/nasa/',
+  'https://pinterest.ai/nasa',
+  'https://help.pinterest.com/nasa/',
+  'https://www.pinterest.com/',
+  'https://pin.it/abc123',
+  'https://www.pinterest.com/robots.txt',
+  'https://example.com/pinterest',
+  'not-a-url',
 ]
 
 describe('pinterest', () => {
@@ -164,6 +254,19 @@ describe('pinterest', () => {
       const value = 'https://uk.pinterest.com/alice/_saved.rss'
 
       expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = pinterest.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(pinterest.pages.read(value)).toBeUndefined()
     })
   })
 })

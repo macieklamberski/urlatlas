@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { twoday } from './twoday.js'
 
@@ -42,6 +42,64 @@ const leftAloneUrls = [
   'https://alice.twoday.net/stories/1022710479/',
   'https://www.twoday.net/index.rdf',
   'https://example.com/index.rdf',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://alice.twoday.net/', 'blog', { host: 'alice.twoday.net', scheme: 'https' }],
+  [
+    'https://alice.twoday.net/stories/1022710479/',
+    'blog',
+    { host: 'alice.twoday.net', tail: 'stories/1022710479', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/topics/',
+    'blog',
+    { host: 'alice.twoday.net', tail: 'topics', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
+    'topic',
+    { host: 'alice.twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/',
+    'topic',
+    { host: 'alice.twoday.net', topic: 'Fuer+eilige+Leser', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/topics/kreative+einsatzm%C3%B6glichkeiten',
+    'topic',
+    { host: 'alice.twoday.net', topic: 'kreative+einsatzmöglichkeiten', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/topics/.Der+Rest/?start=10',
+    'topic',
+    { host: 'alice.twoday.net', topic: '.Der+Rest', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/TOPICS/Wo+der+Hase+hinlief/',
+    'topic',
+    { host: 'alice.twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
+  ],
+  [
+    'http://alice.twoday.net/stories/1022710479/',
+    'blog',
+    { host: 'alice.twoday.net', tail: 'stories/1022710479', scheme: 'http' },
+  ],
+  [
+    'http://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
+    'topic',
+    { host: 'alice.twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://twoday.net/',
+  'https://www.twoday.net/',
+  'https://www.alice.twoday.net/',
+  'https://example.com/topics/Wo+der+Hase+hinlief/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('twoday', () => {
@@ -231,6 +289,19 @@ describe('twoday', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [twoday])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = twoday.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(twoday.pages.read(value)).toBeUndefined()
     })
   })
 })

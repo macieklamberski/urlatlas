@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { comicfury } from './comicfury.js'
 
@@ -20,6 +20,42 @@ const mainUrlCases: Array<[string, string]> = [
   ['https://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
   ['http://comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
   ['http://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://comicfury.com/comicprofile.php?url=bobcomic', 'profile', { comic: 'bobcomic' }],
+  [
+    'https://comicfury.com/read/alicecomic/comics/1',
+    'reader',
+    { comic: 'alicecomic', tail: 'comics/1' },
+  ],
+  ['https://www.comicfury.com/read/alicecomic', 'reader', { comic: 'alicecomic' }],
+  [
+    'https://comicfury.com/read/alicecomic/archive',
+    'reader',
+    { comic: 'alicecomic', tail: 'archive' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://carolcomic.thecomicseries.com/',
+  'https://carolcomic.thecomicstrip.org/',
+  'https://carolcomic.the-comic.org/comics/1',
+  'https://carolcomic.webcomic.ws/archive',
+  'https://carolcomic.cfw.me/',
+  'https://www.thecomicseries.com/',
+  'https://a.carolcomic.thecomicseries.com/',
+  'https://comicfury.com/comicprofile.php',
+  'https://comicfury.com/comicprofile.php?url=example.com%2Fpath',
+  'https://comicfury.com/read/example.com',
+  'https://comicfury.com/forum/read/carolcomic',
+  'https://comicfury.com/forum/comicprofile.php?url=carolcomic',
+  'https://comicfury.com/search.php',
+  'https://example.com/read/carolcomic',
+  'https://example.com/',
+  'https://carolcomic.thecomicstrip.org/comics/1',
+  'http://alice.thecomicseries.com/comics/1',
+  'not-a-url',
 ]
 
 describe('comicfury', () => {
@@ -236,6 +272,19 @@ describe('comicfury', () => {
       const value = 'http://www.comicfury.com/read/alice_comic/rss'
 
       expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = comicfury.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(comicfury.pages.read(value)).toBeUndefined()
     })
   })
 })

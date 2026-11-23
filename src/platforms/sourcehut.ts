@@ -18,10 +18,20 @@ const feeds = [
   { key: 'project', main: 'https://sr.ht/~{owner}/{project}/feed.rss' },
 ] as const
 
-const pages = [] as const
+// A repository sits on the git host and a project on the apex, both under the owner. The owner's
+// own page is the same on the apex and on the service hosts.
+const pages = [
+  { key: 'repo', main: 'https://git.sr.ht/~{owner}/{repo}/{*}' },
+  { key: 'project', main: 'https://sr.ht/~{owner}/{project}/{*}' },
+  {
+    key: 'user',
+    main: 'https://sr.ht/~{owner}',
+    aliases: ['https://git.sr.ht/~{owner}', 'https://todo.sr.ht/~{owner}'],
+  },
+] as const
 
 export const sourcehut = {
   hosts,
   feeds: defineFeedUrls('sourcehut', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

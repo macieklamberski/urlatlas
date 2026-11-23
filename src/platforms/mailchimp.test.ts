@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { mailchimp } from './mailchimp.js'
 
@@ -9,6 +9,68 @@ const claimedValues: Array<string> = [
   'http://us17.campaign-archive.com/feed?u=abcdef0123456789abcdef012&id=abcdef0123',
   'https://us17.campaign-archive1.com/feed?u=0123456789abcdef012345678&id=0123456789',
   'https://us17.campaign-archive2.com/feed?u=0123456789abcdef012345678&id=0123456789',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://us1.campaign-archive.com/home/?u=abc&id=def',
+    'archive',
+    { host: 'us1.campaign-archive.com', userId: 'abc', listId: 'def', scheme: 'https' },
+  ],
+  [
+    'https://us1.campaign-archive.com/?u=abc&id=def',
+    'campaign',
+    { host: 'us1.campaign-archive.com', userId: 'abc', campaignId: 'def', scheme: 'https' },
+  ],
+  [
+    'https://us1.campaign-archive.com/?u=abc123def456&id=9a8b7c6d5e',
+    'campaign',
+    {
+      host: 'us1.campaign-archive.com',
+      userId: 'abc123def456',
+      campaignId: '9a8b7c6d5e',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://us1.campaign-archive.com/home/?u=abc123def456&id=0f1e2d3c4b',
+    'archive',
+    {
+      host: 'us1.campaign-archive.com',
+      userId: 'abc123def456',
+      listId: '0f1e2d3c4b',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://us17.campaign-archive.com/home/?u=abc123&id=def456',
+    'archive',
+    { host: 'us17.campaign-archive.com', userId: 'abc123', listId: 'def456', scheme: 'https' },
+  ],
+  [
+    'https://us17.campaign-archive.com/?u=abc123&id=def456&e=xyz',
+    'campaign',
+    { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
+  ],
+  [
+    'https://us1.campaign-archive.com/home/?u=abc&id=def%23x',
+    'archive',
+    { host: 'us1.campaign-archive.com', userId: 'abc', listId: 'def#x', scheme: 'https' },
+  ],
+  [
+    'https://us17.campaign-archive.com/?u=abc123&id=def456',
+    'campaign',
+    { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://us1.campaign-archive.com/home/?u=abc',
+  'https://example.com/',
+  'https://us17.campaign-archive.com/?u=abc123',
+  'https://us17.campaign-archive.com/',
+  'https://example.com/?u=abc123&id=def456',
+  'not-a-url',
 ]
 
 describe('mailchimp', () => {
@@ -180,6 +242,19 @@ describe('mailchimp', () => {
       const value = 'https://example.com/feed?u=0123456789abcdef012345678&id=0123456789'
 
       expect(getMainFeedUrl(value, [mailchimp])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = mailchimp.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(mailchimp.pages.read(value)).toBeUndefined()
     })
   })
 })

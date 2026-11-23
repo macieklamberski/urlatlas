@@ -23,10 +23,13 @@ const feeds = [
   { key: 'commented', main: '{scheme}://{host}/comments.rdf' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'topic', main: '{scheme}://{host}/topics/{topic}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const twoday = {
   hosts,
   feeds: defineFeedUrls('twoday', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

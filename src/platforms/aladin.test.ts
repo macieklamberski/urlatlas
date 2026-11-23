@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { aladin } from './aladin.js'
 
@@ -17,6 +17,78 @@ const mainUrlCases: Array<[string, string]> = [
     'http://blog.aladin.co.kr/712345678/category/12345678/rss',
     'https://blog.aladin.co.kr/712345678/category/12345678/rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://blog.aladin.co.kr/alice',
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/712345678/',
+    'blog',
+    { host: 'blog.aladin.co.kr', username: '712345678', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/12345678',
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'alice', tail: '12345678', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/subscript',
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'alice', tail: 'subscript', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/category/12345678',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/category/12345678?communitytype=MyPaper',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/Category/12345678?CommunityType=AllView&page=2',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/category/abc',
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'alice', tail: 'category/abc', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/ALICE/category/49178853',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'ALICE', categoryId: '49178853', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/ALICE',
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'ALICE', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/alice/category/12345678?communitytype=MyList',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+  ],
+  [
+    'https://blog.aladin.co.kr/ALICE/category/12345678',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'ALICE', categoryId: '12345678', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.aladin.co.kr/',
+  'https://blog.aladin.co.kr/ScriptResource.axd',
+  'https://www.blog.aladin.co.kr/alice',
+  'https://www.aladin.co.kr/alice',
+  'https://example.com/alice',
+  'not-a-url',
 ]
 
 describe('aladin', () => {
@@ -167,6 +239,19 @@ describe('aladin', () => {
       const value = 'http://blog.aladin.co.kr/alice/category/books/rss'
 
       expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = aladin.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(aladin.pages.read(value)).toBeUndefined()
     })
   })
 })

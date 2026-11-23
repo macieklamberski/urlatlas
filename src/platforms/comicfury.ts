@@ -22,10 +22,14 @@ const feeds = [
   { key: 'reader', main: 'https://comicfury.com/read/{comic}/rss' },
 ] as const
 
-const pages = [] as const
+// On the apex a comic's profile names it in the `url` query, and its reader in the path.
+const pages = [
+  { key: 'profile', main: 'https://comicfury.com/comicprofile.php?url={comic}' },
+  { key: 'reader', main: 'https://comicfury.com/read/{comic}/{*}' },
+] as const
 
 export const comicfury = {
   hosts,
   feeds: defineFeedUrls('comicfury', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: defineUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

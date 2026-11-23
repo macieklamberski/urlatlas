@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bearblog } from './bearblog.js'
 
@@ -77,6 +77,38 @@ const leftAloneUrls = [
   'https://alice.bearblog.dev/feed/?q=bearblog&type=rss',
   'https://bob.bearblog.dev/blog/',
   'https://example.com/feed/',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://bearblog.dev/', 'discover', {}],
+  ['https://bob.bearblog.dev/', 'blog', { host: 'bob.bearblog.dev', scheme: 'https' }],
+  [
+    'https://bob.bearblog.dev/blog/?q=python',
+    'blog',
+    { host: 'bob.bearblog.dev', tail: 'blog', tag: 'python', scheme: 'https' },
+  ],
+  ['https://alice.bearblog.dev', 'blog', { host: 'alice.bearblog.dev', scheme: 'https' }],
+  ['https://bearblog.dev', 'discover', {}],
+  ['https://www.bearblog.dev', 'discover', {}],
+  ['http://alice.bearblog.dev/', 'blog', { host: 'alice.bearblog.dev', scheme: 'http' }],
+  [
+    'https://alice.bearblog.dev/some-article-slug',
+    'blog',
+    { host: 'alice.bearblog.dev', tail: 'some-article-slug', scheme: 'https' },
+  ],
+  [
+    'https://alice.bearblog.dev/blog/?q=tips',
+    'blog',
+    { host: 'alice.bearblog.dev', tail: 'blog', tag: 'tips', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/',
+  'https://blog.example.bearblog.dev',
+  'https://www.alice.bearblog.dev',
+  'https://example.com',
+  'not-a-url',
 ]
 
 describe('bearblog', () => {
@@ -277,6 +309,19 @@ describe('bearblog', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bearblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bearblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bearblog.pages.read(value)).toBeUndefined()
     })
   })
 })

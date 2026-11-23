@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ivoox } from './ivoox.js'
 
@@ -56,6 +56,47 @@ const mainValues: Array<string> = [
   'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   'https://www.ivoox.com/en/feed_fl_12345_1.xml',
   'https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.ivoox.com/podcast-name_sq_f1234_1.html',
+    'podcast',
+    { slug: 'podcast-name', podcastId: '1234', page: '1' },
+  ],
+  [
+    'https://www.ivoox.com/episode-name_rf_123_1.html',
+    'episode',
+    { slug: 'episode-name', episodeId: '123', page: '1' },
+  ],
+  [
+    'https://www.ivoox.com/podcast-example-show_sq_f1234_1.html',
+    'podcast',
+    { slug: 'podcast-example-show', podcastId: '1234', page: '1' },
+  ],
+  [
+    'https://ivoox.com/podcast-example-show_sq_f1234_1.html',
+    'podcast',
+    { slug: 'podcast-example-show', podcastId: '1234', page: '1' },
+  ],
+  [
+    'https://www.ivoox.com/en/podcast-example-show_sq_f1234_1.html',
+    'podcast',
+    { locale: 'en', slug: 'podcast-example-show', podcastId: '1234', page: '1' },
+  ],
+  [
+    'https://www.ivoox.com/example-episode-audios-mp3_rf_5678_1.html',
+    'episode',
+    { slug: 'example-episode-audios-mp3', episodeId: '5678', page: '1' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.ivoox.com/',
+  'https://example.com/',
+  'https://example.com/podcast-name_sq_f1234_1.html',
+  'https://example.com/podcast-example-show_sq_f1234_1.html',
+  'not-a-url',
 ]
 
 describe('ivoox', () => {
@@ -211,6 +252,19 @@ describe('ivoox', () => {
       }
 
       expect(value).toEqual(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ivoox.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ivoox.pages.read(value)).toBeUndefined()
     })
   })
 })

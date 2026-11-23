@@ -20,10 +20,20 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A series is named by `title_no` on its episode list and on the viewer of one episode.
+const pages = [
+  {
+    key: 'series',
+    main: '{scheme}://{host}/{language}/{genre}/{name}/list?title_no={titleNo}',
+  },
+  {
+    key: 'series',
+    main: '{scheme}://{host}/{language}/{genre}/{name}/{episode}/viewer?title_no={titleNo}',
+  },
+] as const
 
 export const webtoons = {
   hosts,
   feeds: defineFeedUrls('webtoons', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

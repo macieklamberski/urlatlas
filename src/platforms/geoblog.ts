@@ -10,10 +10,14 @@ const checks = { tripId: digitsRegex }
 
 const feeds = [{ key: 'trip', main: '{scheme}://{host}/podroz/rss/{tripId}.xml' }] as const
 
-const pages = [] as const
+// A trip page and an entry page each carry their id behind the route, under any slug.
+const pages = [
+  { key: 'trip', main: '{scheme}://{host}/podroz/{tripId}/{*}' },
+  { key: 'entry', main: '{scheme}://{host}/wpis/{entryId}/{*}', checks: { entryId: digitsRegex } },
+] as const
 
 export const geoblog = {
   hosts,
   feeds: defineFeedUrls('geoblog', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform
