@@ -2,10 +2,10 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { getBrandDomainRegex } from '../utils/urls.js'
+import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Webnode's country domains, with `webnode.page` and `webnode.cat`.
-const hosts = { tenants: [getBrandDomainRegex('webnode')] }
+const hosts = { tenants: [getBrandDomainCheck('webnode')] }
 
 // A site on its own domain is known only by its marker, so its feeds are built here but not
 // claimed. The site-wide row comes first, as it also fits the section row.
