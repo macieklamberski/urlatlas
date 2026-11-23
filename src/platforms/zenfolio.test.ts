@@ -30,11 +30,7 @@ const pageCases: Array<PageCase> = [
     'site',
     { site: 'bobphotography', domain: 'zenfolio.com', scheme: 'https' },
   ],
-  [
-    'https://zenfolio.com/blog/',
-    'platform',
-    { host: 'zenfolio.com', tail: 'blog', scheme: 'https' },
-  ],
+  ['https://zenfolio.com/blog/', 'platform', { host: 'zenfolio.com', scheme: 'https' }],
   ['https://www.zenfolio.com/', 'platform', { host: 'www.zenfolio.com', scheme: 'https' }],
   [
     'https://photos.example.zenfolio.com/',
@@ -49,12 +45,12 @@ const pageCases: Array<PageCase> = [
   [
     'http://bobphotography.zenfolio.com/recent.rss',
     'site',
-    { site: 'bobphotography', domain: 'zenfolio.com', tail: 'recent.rss', scheme: 'http' },
+    { site: 'bobphotography', domain: 'zenfolio.com', scheme: 'http' },
   ],
   [
     'https://bobphotography.zenfolio.com/blog.atom',
     'site',
-    { site: 'bobphotography', domain: 'zenfolio.com', tail: 'blog.atom', scheme: 'https' },
+    { site: 'bobphotography', domain: 'zenfolio.com', scheme: 'https' },
   ],
 ]
 

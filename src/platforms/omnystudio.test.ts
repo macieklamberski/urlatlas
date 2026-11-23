@@ -51,17 +51,9 @@ const pageCases: Array<PageCase> = [
     { show: 'example-show', playlist: 'example-playlist' },
   ],
   ['https://omny.fm/shows/example-show/playlists/podcast', 'show', { show: 'example-show' }],
-  [
-    'https://omny.fm/shows/example-show/playlists',
-    'show',
-    { show: 'example-show', tail: 'playlists' },
-  ],
+  ['https://omny.fm/shows/example-show/playlists', 'show', { show: 'example-show' }],
   ['https://omny.fm/Shows/example-show', 'show', { show: 'example-show' }],
-  [
-    'https://omny.fm/shows/example-show/an-episode',
-    'show',
-    { show: 'example-show', tail: 'an-episode' },
-  ],
+  ['https://omny.fm/shows/example-show/an-episode', 'show', { show: 'example-show' }],
   ['http://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
   ['https://www.omny.fm/shows/example-show', 'show', { show: 'example-show' }],
 ]

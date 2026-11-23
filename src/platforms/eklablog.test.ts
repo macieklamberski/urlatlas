@@ -32,7 +32,6 @@ const pageCases: Array<PageCase> = [
     {
       blog: 'alice',
       domain: 'eklablog.com',
-      tail: 'critique-en-serie-a129920826',
       scheme: 'https',
     },
   ],
@@ -47,7 +46,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://connect.eklablog.com/fr/login',
     'blog',
-    { blog: 'connect', domain: 'eklablog.com', tail: 'fr/login', scheme: 'https' },
+    { blog: 'connect', domain: 'eklablog.com', scheme: 'https' },
   ],
 ]
 

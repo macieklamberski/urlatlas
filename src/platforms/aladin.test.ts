@@ -34,12 +34,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://blog.aladin.co.kr/alice/12345678',
     'blog',
-    { host: 'blog.aladin.co.kr', username: 'alice', tail: '12345678', scheme: 'https' },
+    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.aladin.co.kr/alice/subscript',
     'blog',
-    { host: 'blog.aladin.co.kr', username: 'alice', tail: 'subscript', scheme: 'https' },
+    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.aladin.co.kr/alice/category/12345678',
@@ -59,7 +59,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://blog.aladin.co.kr/alice/category/abc',
     'blog',
-    { host: 'blog.aladin.co.kr', username: 'alice', tail: 'category/abc', scheme: 'https' },
+    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.aladin.co.kr/ALICE/category/49178853',

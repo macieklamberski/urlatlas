@@ -226,7 +226,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/nmap/reviews',
     'project',
-    { host: 'sourceforge.net', project: 'nmap', tail: 'reviews', scheme: 'https' },
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
   ],
   [
     'https://sourceforge.net/p/nmap/bugs/123',
@@ -240,7 +240,6 @@ const pageCases: Array<PageCase> = [
       host: 'sourceforge.net',
       project: 'example',
       tool: 'code',
-      tail: 'HEAD/tree',
       scheme: 'https',
     },
   ],
@@ -252,12 +251,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/example/files/Win%2064/Release/',
     'files',
-    { host: 'sourceforge.net', project: 'example', path: 'Win 64/Release', scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', path: ['Win 64', 'Release'], scheme: 'https' },
   ],
   [
     'https://sourceforge.net/projects/example/files/',
     'project',
-    { host: 'sourceforge.net', project: 'example', tail: 'files', scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', scheme: 'https' },
   ],
   [
     'https://sourceforge.net/p/example/discussion/12345/thread/abc123/',
@@ -288,7 +287,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/example/files/Win%2064/',
     'files',
-    { host: 'sourceforge.net', project: 'example', path: 'Win 64', scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', path: ['Win 64'], scheme: 'https' },
   ],
   [
     'https://sourceforge.net/p/example/wiki/Home/',

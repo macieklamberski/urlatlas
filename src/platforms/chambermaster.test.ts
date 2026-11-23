@@ -69,12 +69,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://business.example.com/Events/Calendar',
     'events',
-    { tail: 'Calendar', root: 'https://business.example.com' },
+    { root: 'https://business.example.com' },
   ],
   [
     'https://business.example.com/list/searchalpha/a',
     'directory',
-    { tail: 'searchalpha/a', root: 'https://business.example.com' },
+    { root: 'https://business.example.com' },
   ],
   ['https://members.example.com/jobs', 'jobs', { root: 'https://members.example.com' }],
   ['https://members.example.com/hotdeals', 'hotDeals', { root: 'https://members.example.com' }],
@@ -86,12 +86,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://business.example.com/marketplace/detail/165/a-listing',
     'marketSpace',
-    { tail: 'detail/165/a-listing', root: 'https://business.example.com' },
+    { root: 'https://business.example.com' },
   ],
   [
     'https://members.example.com/news/details/new-logo',
     'news',
-    { tail: 'details/new-logo', root: 'https://members.example.com' },
+    { root: 'https://members.example.com' },
   ],
   [
     'https://www.example.com/MemberToMember/',

@@ -29,7 +29,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.proboards.com/board/15/general-board',
     'forum',
-    { forum: 'example', domain: 'proboards.com', tail: 'board/15/general-board', scheme: 'https' },
+    { forum: 'example', domain: 'proboards.com', scheme: 'https' },
   ],
   [
     'https://example.proboards.com/thread/71771/introductions',
@@ -37,7 +37,6 @@ const pageCases: Array<PageCase> = [
     {
       forum: 'example',
       domain: 'proboards.com',
-      tail: 'thread/71771/introductions',
       scheme: 'https',
     },
   ],
@@ -68,12 +67,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.freeforums.net/rss/public',
     'forum',
-    { forum: 'example', domain: 'freeforums.net', tail: 'rss/public', scheme: 'https' },
+    { forum: 'example', domain: 'freeforums.net', scheme: 'https' },
   ],
   [
     'https://example.boards.net/rss/public/',
     'forum',
-    { forum: 'example', domain: 'boards.net', tail: 'rss/public', scheme: 'https' },
+    { forum: 'example', domain: 'boards.net', scheme: 'https' },
   ],
 ]
 

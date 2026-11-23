@@ -70,28 +70,28 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.purot.net/examplewiki',
     'wiki',
-    { wiki: 'example', domain: 'purot.net', tail: 'examplewiki', scheme: 'https' },
+    { wiki: 'example', domain: 'purot.net', scheme: 'https' },
   ],
   ['https://example.purot.net/', 'wiki', { wiki: 'example', domain: 'purot.net', scheme: 'https' }],
   [
     'https://example.purot.net/Examplewiki',
     'wiki',
-    { wiki: 'example', domain: 'purot.net', tail: 'Examplewiki', scheme: 'https' },
+    { wiki: 'example', domain: 'purot.net', scheme: 'https' },
   ],
   [
     'https://example.purot.net/profile/alice',
     'wiki',
-    { wiki: 'example', domain: 'purot.net', tail: 'profile/alice', scheme: 'https' },
+    { wiki: 'example', domain: 'purot.net', scheme: 'https' },
   ],
   [
     'http://example.purot.net/profile/alice',
     'wiki',
-    { wiki: 'example', domain: 'purot.net', tail: 'profile/alice', scheme: 'http' },
+    { wiki: 'example', domain: 'purot.net', scheme: 'http' },
   ],
   [
     'https://example.purot.net/changes/all?mode=rss',
     'wiki',
-    { wiki: 'example', domain: 'purot.net', tail: 'changes/all', scheme: 'https' },
+    { wiki: 'example', domain: 'purot.net', scheme: 'https' },
   ],
 ]
 

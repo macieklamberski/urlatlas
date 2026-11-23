@@ -34,22 +34,22 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/blogs/news/a-post',
     'blog',
-    { handle: 'news', tail: 'a-post', root: 'https://example.com' },
+    { handle: 'news', root: 'https://example.com' },
   ],
   [
     'https://example.com/en-us/blogs/news/a-post',
     'blog',
-    { locale: 'en-us', handle: 'news', tail: 'a-post', root: 'https://example.com' },
+    { locale: 'en-us', handle: 'news', root: 'https://example.com' },
   ],
   [
     'https://example.com/zh-hant-hk/blogs/videos/a-post',
     'blog',
-    { locale: 'zh-hant-hk', handle: 'videos', tail: 'a-post', root: 'https://example.com' },
+    { locale: 'zh-hant-hk', handle: 'videos', root: 'https://example.com' },
   ],
   [
     'https://example.com/blogs/journal/a-post',
     'blog',
-    { handle: 'journal', tail: 'a-post', root: 'https://example.com' },
+    { handle: 'journal', root: 'https://example.com' },
   ],
   ['https://example.com/blogs/news.atom', 'blog', { handle: 'news', root: 'https://example.com' }],
   [

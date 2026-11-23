@@ -34,7 +34,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.is-programmer.com/categories/1234/posts',
     'blog',
-    { blog: 'alice', domain: 'is-programmer.com', tail: 'categories/1234/posts', scheme: 'http' },
+    { blog: 'alice', domain: 'is-programmer.com', scheme: 'http' },
   ],
   [
     'http://Alice.is-programmer.com/',
@@ -54,7 +54,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.is-programmer.com/posts/latest',
     'blog',
-    { blog: 'alice', domain: 'is-programmer.com', tail: 'posts/latest', scheme: 'http' },
+    { blog: 'alice', domain: 'is-programmer.com', scheme: 'http' },
   ],
   [
     'https://alice.is-programmer.com/',
@@ -69,7 +69,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://joe.is-programmer.com/posts/17753.rss',
     'blog',
-    { blog: 'joe', domain: 'is-programmer.com', tail: 'posts/17753.rss', scheme: 'http' },
+    { blog: 'joe', domain: 'is-programmer.com', scheme: 'http' },
   ],
 ]
 

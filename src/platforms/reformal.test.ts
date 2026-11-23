@@ -32,18 +32,18 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.reformal.ru/proj/?ia=123456',
     'project',
-    { host: 'example.reformal.ru', tail: 'proj', scheme: 'https' },
+    { host: 'example.reformal.ru', scheme: 'https' },
   ],
   ['http://example.reformal.ru/', 'project', { host: 'example.reformal.ru', scheme: 'http' }],
   [
     'https://example.idea.informer.com/proj/rss',
     'project',
-    { host: 'example.idea.informer.com', tail: 'proj/rss', scheme: 'https' },
+    { host: 'example.idea.informer.com', scheme: 'https' },
   ],
   [
     'http://example.reformal.ru/proj/rss?ia=12345',
     'project',
-    { host: 'example.reformal.ru', tail: 'proj/rss', scheme: 'http' },
+    { host: 'example.reformal.ru', scheme: 'http' },
   ],
 ]
 

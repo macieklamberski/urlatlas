@@ -50,12 +50,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.twoday.net/stories/1022710479/',
     'blog',
-    { blog: 'alice', domain: 'twoday.net', tail: 'stories/1022710479', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/',
     'blog',
-    { blog: 'alice', domain: 'twoday.net', tail: 'topics', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
@@ -90,7 +90,7 @@ const pageCases: Array<PageCase> = [
   [
     'http://alice.twoday.net/stories/1022710479/',
     'blog',
-    { blog: 'alice', domain: 'twoday.net', tail: 'stories/1022710479', scheme: 'http' },
+    { blog: 'alice', domain: 'twoday.net', scheme: 'http' },
   ],
   [
     'http://alice.twoday.net/topics/Wo+der+Hase+hinlief/',
@@ -100,7 +100,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.twoday.net/index.rdf',
     'blog',
-    { blog: 'alice', domain: 'twoday.net', tail: 'index.rdf', scheme: 'https' },
+    { blog: 'alice', domain: 'twoday.net', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss',
@@ -109,7 +109,6 @@ const pageCases: Array<PageCase> = [
       blog: 'alice',
       domain: 'twoday.net',
       topic: 'Wo+der+Hase+hinlief',
-      tail: 'rss',
       scheme: 'https',
     },
   ],

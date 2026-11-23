@@ -27,17 +27,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.hashnode.dev/some-article-slug',
     'blog',
-    { host: 'example.hashnode.dev', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'example.hashnode.dev', scheme: 'https' },
   ],
   [
     'http://example.hashnode.dev/some-article-slug',
     'blog',
-    { host: 'example.hashnode.dev', tail: 'some-article-slug', scheme: 'http' },
+    { host: 'example.hashnode.dev', scheme: 'http' },
   ],
   [
     'https://example.hashnode.com/rss.xml',
     'blog',
-    { host: 'example.hashnode.com', tail: 'rss.xml', scheme: 'https' },
+    { host: 'example.hashnode.com', scheme: 'https' },
   ],
 ]
 

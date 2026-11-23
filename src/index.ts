@@ -284,6 +284,7 @@ export type {
   UrlRow,
   UrlTable,
   UrlTableOptions,
+  UrlValue,
 } from './types.js'
 export { defineFeedUrls, getMainFeedUrl, getMainSiteUrl } from './utils/feeds.js'
 export { definePageUrls } from './utils/pages.js'

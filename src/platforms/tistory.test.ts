@@ -30,21 +30,9 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://example.tistory.com/', 'blog', { host: 'example.tistory.com', scheme: 'https' }],
   ['https://alice.tistory.com', 'blog', { host: 'alice.tistory.com', scheme: 'https' }],
-  [
-    'https://alice.tistory.com/123',
-    'blog',
-    { host: 'alice.tistory.com', tail: '123', scheme: 'https' },
-  ],
-  [
-    'http://alice.tistory.com/123',
-    'blog',
-    { host: 'alice.tistory.com', tail: '123', scheme: 'http' },
-  ],
-  [
-    'https://alice.tistory.com/feed',
-    'blog',
-    { host: 'alice.tistory.com', tail: 'feed', scheme: 'https' },
-  ],
+  ['https://alice.tistory.com/123', 'blog', { host: 'alice.tistory.com', scheme: 'https' }],
+  ['http://alice.tistory.com/123', 'blog', { host: 'alice.tistory.com', scheme: 'http' }],
+  ['https://alice.tistory.com/feed', 'blog', { host: 'alice.tistory.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

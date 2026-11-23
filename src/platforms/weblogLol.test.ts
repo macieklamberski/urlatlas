@@ -25,14 +25,10 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.weblog.lol/some-article-slug',
     'blog',
-    { host: 'alice.weblog.lol', tail: 'some-article-slug', scheme: 'https' },
+    { host: 'alice.weblog.lol', scheme: 'https' },
   ],
   ['http://alice.weblog.lol/', 'blog', { host: 'alice.weblog.lol', scheme: 'http' }],
-  [
-    'https://alice.weblog.lol/rss.xml',
-    'blog',
-    { host: 'alice.weblog.lol', tail: 'rss.xml', scheme: 'https' },
-  ],
+  ['https://alice.weblog.lol/rss.xml', 'blog', { host: 'alice.weblog.lol', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

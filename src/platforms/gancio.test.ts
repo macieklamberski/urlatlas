@@ -13,16 +13,12 @@ const feedValues: Array<string> = [
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/', 'site', { root: 'https://example.org' }],
-  [
-    'https://example.org/event/book-fair',
-    'site',
-    { tail: 'event/book-fair', root: 'https://example.org' },
-  ],
+  ['https://example.org/event/book-fair', 'site', { root: 'https://example.org' }],
   ['https://example.org/tag/book%20fair', 'tag', { tag: 'book fair', root: 'https://example.org' }],
   [
     'https://example.org/place/27/Town%20Hall',
     'place',
-    { place: '27', tail: 'Town Hall', root: 'https://example.org' },
+    { place: '27', root: 'https://example.org' },
   ],
   [
     'https://example.org/collection/Music',
@@ -200,7 +196,7 @@ describe('gancio', () => {
     it('should read the custom stylesheet as the root of its install', () => {
       const value = 'https://example.com/events/custom_css'
       const options = { isAnyHost: true }
-      const expected: Record<string, string> = { root: 'https://example.com/events' }
+      const expected = { root: 'https://example.com/events' }
       const page = gancio.pages.read(value, options)
 
       expect(page?.key).toBe('stylesheet')
@@ -210,9 +206,8 @@ describe('gancio', () => {
     it('should read a place page under the root given', () => {
       const value = 'https://example.com/events/place/12/town-hall'
       const options = { root: 'https://example.com/events' }
-      const expected: Record<string, string> = {
+      const expected = {
         place: '12',
-        tail: 'town-hall',
         root: 'https://example.com/events',
       }
 

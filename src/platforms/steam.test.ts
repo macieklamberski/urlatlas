@@ -93,11 +93,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
-  [
-    'https://store.steampowered.com/app/730/Counter_Strike_2/',
-    'storeApp',
-    { appId: '730', tail: 'Counter_Strike_2' },
-  ],
+  ['https://store.steampowered.com/app/730/Counter_Strike_2/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
@@ -114,7 +110,7 @@ const pageCases: Array<PageCase> = [
   ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   ['https://store.steampowered.com/news/group/12345', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam/', 'collection', { collection: 'steam' }],
-  ['https://store.steampowered.com/news/group/example', 'news', { tail: 'group/example' }],
+  ['https://store.steampowered.com/news/group/example', 'news', {}],
   ['https://store.steampowered.com/', 'news', {}],
   ['https://store.steampowered.com/newshub/', 'news', {}],
   ['https://store.steampowered.com/news/', 'news', {}],

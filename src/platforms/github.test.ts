@@ -72,15 +72,11 @@ const pageCases: Array<PageCase> = [
   [
     'https://github.com/octocat/Hello-World/tree/main/src',
     'repo',
-    { owner: 'octocat', repo: 'Hello-World', tail: 'tree/main/src' },
+    { owner: 'octocat', repo: 'Hello-World' },
   ],
   ['https://github.com/owner/my%20repo', 'repo', { owner: 'owner', repo: 'my repo' }],
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
-  [
-    'https://github.com/acme/app/Wiki/Home',
-    'repo-wiki',
-    { owner: 'acme', repo: 'app', tail: 'Home' },
-  ],
+  ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
   [
@@ -97,12 +93,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://github.com/acme/app/blob/main/src/index.ts',
     'repo',
-    { owner: 'acme', repo: 'app', branch: 'main', path: 'src/index.ts' },
+    { owner: 'acme', repo: 'app', branch: 'main', path: ['src', 'index.ts'] },
   ],
   [
     'https://github.com/acme/app/commits/main/src/',
     'repo',
-    { owner: 'acme', repo: 'app', branch: 'main', path: 'src' },
+    { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
   ],
   ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
   ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],

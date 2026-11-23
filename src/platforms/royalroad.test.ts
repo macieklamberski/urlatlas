@@ -35,13 +35,11 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.royalroad.com/fiction/21220/mother-of-learning/chapter/301778/1-good-morning-brother',
     'fiction',
-    { fictionId: '21220', tail: 'mother-of-learning/chapter/301778/1-good-morning-brother' },
+    {
+      fictionId: '21220',
+    },
   ],
-  [
-    'https://www.royalroad.com/fiction/21220/mother-of-learning',
-    'fiction',
-    { fictionId: '21220', tail: 'mother-of-learning' },
-  ],
+  ['https://www.royalroad.com/fiction/21220/mother-of-learning', 'fiction', { fictionId: '21220' }],
   ['https://www.royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
   ['https://royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
   ['https://www.royalroad.com/Fiction/21220', 'fiction', { fictionId: '21220' }],

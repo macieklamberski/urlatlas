@@ -5,35 +5,15 @@ import type { PageCase } from './cases.js'
 import { pukiwiki } from './pukiwiki.js'
 
 const anyHostPageCases: Array<PageCase> = [
-  [
-    'http://example.com/wiki/FrontPage/',
-    'page',
-    { tail: 'wiki/FrontPage', root: 'http://example.com' },
-  ],
-  ['http://example.com/wiki/', 'page', { tail: 'wiki', root: 'http://example.com' }],
-  [
-    'http://example.com/wiki/FrontPage',
-    'page',
-    { tail: 'wiki/FrontPage', root: 'http://example.com' },
-  ],
-  [
-    'http://example.com/wiki/dtm.php?FrontPage',
-    'script',
-    { tail: 'wiki/dtm.php', root: 'http://example.com' },
-  ],
-  [
-    'http://example.com/wiki/dtm.php',
-    'script',
-    { tail: 'wiki/dtm.php', root: 'http://example.com' },
-  ],
+  ['http://example.com/wiki/FrontPage/', 'page', { root: 'http://example.com' }],
+  ['http://example.com/wiki/', 'page', { root: 'http://example.com' }],
+  ['http://example.com/wiki/FrontPage', 'page', { root: 'http://example.com' }],
+  ['http://example.com/wiki/dtm.php?FrontPage', 'script', { root: 'http://example.com' }],
+  ['http://example.com/wiki/dtm.php', 'script', { root: 'http://example.com' }],
   ['https://example.com/', 'script', { root: 'https://example.com' }],
-  ['http://example.com/index.php', 'script', { tail: 'index.php', root: 'http://example.com' }],
+  ['http://example.com/index.php', 'script', { root: 'http://example.com' }],
   ['http://example.org/', 'script', { root: 'http://example.org' }],
-  [
-    'http://example.com/examplewiki/index.php?FrontPage',
-    'script',
-    { tail: 'examplewiki/index.php', root: 'http://example.com' },
-  ],
+  ['http://example.com/examplewiki/index.php?FrontPage', 'script', { root: 'http://example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

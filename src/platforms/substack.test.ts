@@ -60,14 +60,14 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.substack.com/p/post',
     'newsletter',
-    { host: 'example.substack.com', tail: 'p/post', scheme: 'https' },
+    { host: 'example.substack.com', scheme: 'https' },
   ],
   ['https://substack.com/@example', 'profile', { username: 'example' }],
   ['https://substack.com/@a', 'profile', { username: 'a' }],
   [
     'https://alicewrites.substack.com/p/first-post',
     'newsletter',
-    { host: 'alicewrites.substack.com', tail: 'p/first-post', scheme: 'https' },
+    { host: 'alicewrites.substack.com', scheme: 'https' },
   ],
   [
     'https://alicewrites.substack.com',
@@ -83,22 +83,18 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.substack.com/p/some-article',
     'newsletter',
-    { host: 'example.substack.com', tail: 'p/some-article', scheme: 'https' },
+    { host: 'example.substack.com', scheme: 'https' },
   ],
   [
     'https://example.substack.com/s/mutual-aid',
     'section',
     { host: 'example.substack.com', slug: 'mutual-aid', scheme: 'https' },
   ],
-  [
-    'https://substack.com/@bob/recommendations',
-    'profile',
-    { username: 'bob', tail: 'recommendations' },
-  ],
+  ['https://substack.com/@bob/recommendations', 'profile', { username: 'bob' }],
   [
     'https://example.substack.com/podcast',
     'newsletter',
-    { host: 'example.substack.com', tail: 'podcast', scheme: 'https' },
+    { host: 'example.substack.com', scheme: 'https' },
   ],
   [
     'https://example.substack.com/s/episodes',
@@ -113,7 +109,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.substack.com/feed.xml',
     'newsletter',
-    { host: 'example.substack.com', tail: 'feed.xml', scheme: 'https' },
+    { host: 'example.substack.com', scheme: 'https' },
   ],
 ]
 

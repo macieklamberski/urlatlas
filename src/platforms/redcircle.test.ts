@@ -20,7 +20,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://redcircle.com/shows/japanese-with-alice/ep/0af0d3c2',
     'slug',
-    { host: 'redcircle.com', slug: 'japanese-with-alice', tail: 'ep/0af0d3c2', scheme: 'https' },
+    { host: 'redcircle.com', slug: 'japanese-with-alice', scheme: 'https' },
   ],
   [
     'https://redcircle.com/shows/7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
@@ -33,7 +33,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'www.redcircle.com',
       showUuid: '7a4e5c0d-5b1f-4c4e-9b7a-2f3d4e5f6a7b',
-      tail: 'ep/0af0d3c2',
       scheme: 'https',
     },
   ],

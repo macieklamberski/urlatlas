@@ -38,12 +38,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://alicetravels.travellerspoint.com/426/',
     'blog',
-    { blog: 'alicetravels', domain: 'travellerspoint.com', tail: '426', scheme: 'https' },
+    { blog: 'alicetravels', domain: 'travellerspoint.com', scheme: 'https' },
   ],
   [
     'https://alicetravels.travellerspoint.com/co/4/',
     'blog',
-    { blog: 'alicetravels', domain: 'travellerspoint.com', tail: 'co/4', scheme: 'https' },
+    { blog: 'alicetravels', domain: 'travellerspoint.com', scheme: 'https' },
   ],
   [
     'http://alicetravels.travellerspoint.com/',
@@ -53,7 +53,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alicetravels.travellerspoint.com/rss.xml',
     'blog',
-    { blog: 'alicetravels', domain: 'travellerspoint.com', tail: 'rss.xml', scheme: 'https' },
+    { blog: 'alicetravels', domain: 'travellerspoint.com', scheme: 'https' },
   ],
 ]
 

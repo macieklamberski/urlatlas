@@ -75,7 +75,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/app.php/help/faq',
     'board',
-    { root: 'https://example.com/community', script: 'app.php', tail: 'help/faq' },
+    { root: 'https://example.com/community', script: 'app.php' },
   ],
 ]
 
@@ -278,7 +278,7 @@ describe('phpbb', () => {
     it('should read a topic page under the root given', () => {
       const value = 'http://www.example.com/community/viewtopic.php?t=345'
       const options = { root: 'https://example.com/community' }
-      const expected: Record<string, string> = {
+      const expected = {
         root: 'https://example.com/community',
         topicId: '345',
       }

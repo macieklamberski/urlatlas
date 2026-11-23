@@ -47,17 +47,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.ucoz.ru/publ/',
     'site',
-    { site: 'example', domain: 'ucoz.ru', tail: 'publ', scheme: 'https' },
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
   ],
   [
     'https://example.ucoz.ru/Load/',
     'site',
-    { site: 'example', domain: 'ucoz.ru', tail: 'Load', scheme: 'https' },
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
   ],
   [
     'https://example.ucoz.ru/forum/',
     'site',
-    { site: 'example', domain: 'ucoz.ru', tail: 'forum', scheme: 'https' },
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
   ],
   [
     'https://forum.example.ucoz.ru/',
@@ -67,7 +67,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.ucoz.ru/news/',
     'site',
-    { site: 'example', domain: 'ucoz.ru', tail: 'news', scheme: 'https' },
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
   ],
   ['https://example.ucoz.ua/', 'site', { site: 'example', domain: 'ucoz.ua', scheme: 'https' }],
   ['https://example.ucoz.club/', 'site', { site: 'example', domain: 'ucoz.club', scheme: 'https' }],
@@ -79,12 +79,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.ucoz.kz/forum/0-0-0-37',
     'site',
-    { site: 'example', domain: 'ucoz.kz', tail: 'forum/0-0-0-37', scheme: 'https' },
+    { site: 'example', domain: 'ucoz.kz', scheme: 'https' },
   ],
   [
     'http://www.example.ucoz.ru/news/rss',
     'site',
-    { site: 'example', domain: 'ucoz.ru', tail: 'news/rss', scheme: 'http' },
+    { site: 'example', domain: 'ucoz.ru', scheme: 'http' },
   ],
 ]
 
@@ -119,16 +119,8 @@ const rootPageCases: Array<PageCase> = [
     'forum-section',
     { sectionId: '108', topic: '107-1', root: 'https://example.com' },
   ],
-  [
-    'https://example.ucoz.kz/forum/0-0-0-37',
-    'forum',
-    { tail: '0-0-0-37', root: 'https://example.ucoz.kz' },
-  ],
-  [
-    'http://www.example.ucoz.ru/news/rss',
-    'news',
-    { tail: 'rss', root: 'http://www.example.ucoz.ru' },
-  ],
+  ['https://example.ucoz.kz/forum/0-0-0-37', 'forum', { root: 'https://example.ucoz.kz' }],
+  ['http://www.example.ucoz.ru/news/rss', 'news', { root: 'http://www.example.ucoz.ru' }],
 ]
 
 describe('ucoz', () => {
