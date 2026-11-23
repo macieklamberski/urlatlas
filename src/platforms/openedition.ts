@@ -56,14 +56,7 @@ const feeds = feedRows([
   },
 ])
 
-// A journal page is read on the host as written, never with `www` in front of it.
-const pages = pageRows([
-  {
-    key: 'journal',
-    main: '{scheme}://{host}/{journal}/{*}',
-    checks: { host: /^journals\.openedition\.org$/ },
-  },
-])
+const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}/{*}' }])
 
 export const openedition = {
   hosts,

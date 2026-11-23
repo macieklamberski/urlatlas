@@ -6,13 +6,8 @@ import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['gist.github.com'] }
 
-// A gist page is read on the host as listed, never with `www` in front of it.
-const isListedHost = (value: string): boolean => {
-  return hosts.exact.includes(value)
-}
-
 // A GitHub name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const checks = { username: dotlessRegex, host: isListedHost }
+const checks = { username: dotlessRegex }
 
 // GitHub serves `/{username}/forks.atom` as the user's own gists, and the forked gists only at
 // `/{username}/forked.atom`.

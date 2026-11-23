@@ -16,18 +16,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://main.bsky.dev/profile/{handle}/rss' },
 ])
 
-// A profile is read on a host as listed, never with `www` in front of it.
-const isListedHost = (value: string): boolean => {
-  return hosts.exact.includes(value)
-}
-
-const pages = pageRows([
-  {
-    key: 'profile',
-    main: '{scheme}://{host}/profile/{handle}/{*}',
-    checks: { host: isListedHost },
-  },
-])
+const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{handle}/{*}' }])
 
 export const bluesky = {
   hosts,

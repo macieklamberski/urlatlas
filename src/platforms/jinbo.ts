@@ -6,13 +6,6 @@ import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.jinbo.net'] }
 
-// A page is read on the host as listed, never with `www` in front of it.
-const isListedHost = (value: string): boolean => {
-  return hosts.exact.includes(value)
-}
-
-const checks = { host: isListedHost }
-
 const feeds = feedRows([
   {
     key: 'category',
@@ -84,6 +77,6 @@ const pages = pageRows([
 
 export const jinbo = {
   hosts,
-  feeds: defineFeedUrls('jinbo', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('jinbo', feeds),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform
