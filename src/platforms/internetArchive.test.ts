@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { internetArchive } from './internetArchive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -118,6 +118,53 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.archive.org/bookmarks/alice?output=rss',
     'https://archive.org/bookmarks/alice?output=rss',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
+  ['https://archive.org/details/oldtimeradio/', 'collection', { collection: 'oldtimeradio' }],
+  [
+    'https://archive.org/details/oldtimeradio?tab=about',
+    'collection',
+    { collection: 'oldtimeradio' },
+  ],
+  ['https://www.archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
+  ['https://archive.org/Details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
+  ['https://archive.org/details/@alice', 'account', { user: 'alice' }],
+  ['https://archive.org/details/@alice/uploads', 'account', { user: 'alice', tail: 'uploads' }],
+  ['https://archive.org/search?query=apollo', 'search', { query: 'apollo' }],
+  ['https://archive.org/Search?query=apollo', 'search', { query: 'apollo' }],
+  [
+    'https://archive.org/search?query=apollo&sin=TXT',
+    'textSearch',
+    { query: 'apollo', sin: 'TXT' },
+  ],
+  ['https://archive.org/details/gd1977-05-08', 'collection', { collection: 'gd1977-05-08' }],
+  ['https://archive.org/details/GratefulDead', 'collection', { collection: 'GratefulDead' }],
+  [
+    'https://archive.org/search?query=creator%3A%22Elf+Eldridge+and+Aimee+Whitcroft%22',
+    'search',
+    { query: 'creator:"Elf Eldridge and Aimee Whitcroft"' },
+  ],
+  [
+    'https://archive.org/search?query=subject%3AEqualizing-X-Distort',
+    'search',
+    { query: 'subject:Equalizing-X-Distort' },
+  ],
+  ['https://archive.org/search?query=apollo+11', 'search', { query: 'apollo 11' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://archive.org/details/oldtimeradio/some-file',
+  'https://archive.org/details/',
+  'https://archive.org/',
+  'https://example.com/details/oldtimeradio',
+  'https://archive.org/search?query=',
+  'https://archive.org/search',
+  'https://archive.org/searchable?query=apollo',
+  'https://cors.archive.org/services/collection-rss.php?collection=Film_Noir',
+  'http://archive.org/services/collection-rss.php?mediatype=audio',
+  'not-a-url',
 ]
 
 describe('internetArchive', () => {
@@ -305,6 +352,19 @@ describe('internetArchive', () => {
       }
 
       expect(value).toEqual(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = internetArchive.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(internetArchive.pages.read(value)).toBeUndefined()
     })
   })
 })

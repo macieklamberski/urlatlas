@@ -12,7 +12,8 @@ const feeds = feedRows([
   { key: 'blog-tag', main: '{scheme}://{host}/rss/blog/{tag}' },
 ])
 
-const pages = pageRows([])
+// Any page of a site narrowed by `?tag=` lists that tag's posts.
+const pages = pageRows([{ key: 'tag', main: '{root}/{*}?tag={tag}' }])
 
 export const jimdo = {
   hosts,

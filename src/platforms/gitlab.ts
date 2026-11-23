@@ -71,10 +71,44 @@ const feeds = feedRows([
   { key: 'activity', main: '{root}/{path*}.atom' },
 ])
 
-const pages = pageRows([])
+// A namespace is no `-` separator.
+const namespaceRegex = /^(?!-$).+$/
+
+// A group page and its tabs sit under /groups/, its subgroups up to the `/-/` separator, and a user
+// page under /users/. A project page ends its path at the separator, and a legacy project URL puts
+// `tree` or `commits` straight after the project path. A namespace alone is one segment.
+const pages = pageRows([
+  // GitLab's own subdomains, such as about.gitlab.com, are its marketing and docs sites.
+  { key: 'platform', main: '{scheme}://{label}.{domain}/{*}' },
+  { key: 'group', main: '{root}/groups/{group*}/-/{feature*}' },
+  { key: 'group', main: '{root}/groups/{group*}' },
+  { key: 'user', main: '{root}/users/{user}/{*}' },
+  { key: 'branch', main: '{root}/{project*}/-/commits/{branch}/{file*}' },
+  { key: 'branch', main: '{root}/{project*}/-/tree/{branch}/{file*}' },
+  { key: 'branch', main: '{root}/{project*}/-/commits/{branch}' },
+  { key: 'branch', main: '{root}/{project*}/-/tree/{branch}' },
+  { key: 'project', main: '{root}/{project*}/-/{feature*}' },
+  {
+    key: 'namespace',
+    main: '{root}/{namespace}/-/{feature*}',
+    checks: { namespace: namespaceRegex },
+  },
+  { key: 'branch', main: '{root}/{project*}/commits/{branch}/{file*}' },
+  { key: 'branch', main: '{root}/{project*}/tree/{branch}/{file*}' },
+  { key: 'branch', main: '{root}/{project*}/commits/{branch}' },
+  { key: 'branch', main: '{root}/{project*}/tree/{branch}' },
+  { key: 'project', main: '{root}/{project*}/commits' },
+  { key: 'project', main: '{root}/{project*}/tree' },
+  { key: 'namespace', main: '{root}/{namespace}.atom', checks: { namespace: namespaceRegex } },
+  { key: 'project', main: '{root}/{project*}' },
+  { key: 'namespace', main: '{root}/{namespace}', checks: { namespace: namespaceRegex } },
+])
 
 export const gitlab = {
   hosts,
   feeds: defineFeedUrls('gitlab', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, {
+    hosts: { exact: hosts.exact, tenants: ['gitlab.com'] },
+    checks,
+  }),
 } satisfies Platform

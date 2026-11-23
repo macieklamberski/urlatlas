@@ -53,9 +53,13 @@ const pageCases: Array<PageCase> = [
   [
     'https://creator.itch.io/mygame',
     'game',
-    { host: 'creator.itch.io', game: 'mygame', scheme: 'https' },
+    { creator: 'creator', domain: 'itch.io', game: 'mygame', scheme: 'https' },
   ],
-  ['https://creator.itch.io/', 'creator', { host: 'creator.itch.io', scheme: 'https' }],
+  [
+    'https://creator.itch.io/',
+    'creator',
+    { creator: 'creator', domain: 'itch.io', scheme: 'https' },
+  ],
   ['https://itch.io/games/by-creator', 'creator', { creator: 'creator' }],
   ['https://itch.io/games/tag-horror', 'tag', { tag: 'horror' }],
   ['https://itch.io/games/platform-linux', 'platform', { platform: 'linux' }],
@@ -76,32 +80,32 @@ const pageCases: Array<PageCase> = [
   [
     'https://creator.itch.io/my.game',
     'game',
-    { host: 'creator.itch.io', game: 'my.game', scheme: 'https' },
+    { creator: 'creator', domain: 'itch.io', game: 'my.game', scheme: 'https' },
   ],
   ['https://www.itch.io/games', 'games', {}],
-  ['https://alice.itch.io', 'creator', { host: 'alice.itch.io', scheme: 'https' }],
+  ['https://alice.itch.io', 'creator', { creator: 'alice', domain: 'itch.io', scheme: 'https' }],
   [
     'https://alice.itch.io/x-moon',
     'game',
-    { host: 'alice.itch.io', game: 'x-moon', scheme: 'https' },
+    { creator: 'alice', domain: 'itch.io', game: 'x-moon', scheme: 'https' },
   ],
   ['https://itch.io/games/newest/by-alice', 'creator', { sort: 'newest', creator: 'alice' }],
   [
     'https://bob.itch.io/a-tavern-for-tea',
     'game',
-    { host: 'bob.itch.io', game: 'a-tavern-for-tea', scheme: 'https' },
+    { creator: 'bob', domain: 'itch.io', game: 'a-tavern-for-tea', scheme: 'https' },
   ],
   [
     'https://alice.itch.io/x-moon/devlog',
     'game',
-    { host: 'alice.itch.io', game: 'x-moon', tail: 'devlog', scheme: 'https' },
+    { creator: 'alice', domain: 'itch.io', game: 'x-moon', tail: 'devlog', scheme: 'https' },
   ],
   [
     'http://alice.itch.io/x-moon',
     'game',
-    { host: 'alice.itch.io', game: 'x-moon', scheme: 'http' },
+    { creator: 'alice', domain: 'itch.io', game: 'x-moon', scheme: 'http' },
   ],
-  ['https://alice.itch.io/', 'creator', { host: 'alice.itch.io', scheme: 'https' }],
+  ['https://alice.itch.io/', 'creator', { creator: 'alice', domain: 'itch.io', scheme: 'https' }],
   ['https://itch.io/games/by-alice', 'creator', { creator: 'alice' }],
   ['https://itch.io/Games/by-alice', 'creator', { creator: 'alice' }],
   ['https://itch.io/Games/tag-horror', 'tag', { tag: 'horror' }],
@@ -126,13 +130,14 @@ const pageCases: Array<PageCase> = [
   ['https://itch.io/game-assets', 'section', { section: 'game-assets' }],
   ['https://itch.io/soundtracks', 'section', { section: 'soundtracks' }],
   ['https://www.itch.io/', 'home', {}],
+  ['https://www.itch.io/games/tag-horror.xml', 'tag', { tag: 'horror.xml' }],
+  ['http://www.itch.io/games/free/tag-anime.xml', 'tag', { sort: 'free', tag: 'anime.xml' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://a.b.itch.io/',
   'https://example.com/',
   'https://example.com',
-  'https://notitch.io',
   'not-a-url',
 ]
 

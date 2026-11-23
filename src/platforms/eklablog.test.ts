@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { eklablog } from './eklablog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,6 +18,43 @@ const feedLeftAloneUrls = [
   'https://alice.eklablog.com/rss/comments',
   'https://alice.kazeo.com/rss',
   'https://alice.eklablog.com/critique-en-serie-a129920826',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.eklablog.com/',
+    'blog',
+    { blog: 'alice', domain: 'eklablog.com', scheme: 'https' },
+  ],
+  [
+    'https://alice.eklablog.com/critique-en-serie-a129920826',
+    'blog',
+    {
+      blog: 'alice',
+      domain: 'eklablog.com',
+      tail: 'critique-en-serie-a129920826',
+      scheme: 'https',
+    },
+  ],
+  ['http://alice.eklablog.com/', 'blog', { blog: 'alice', domain: 'eklablog.com', scheme: 'http' }],
+  ['https://eklablog.com/', 'platform', { host: 'eklablog.com', scheme: 'https' }],
+  ['https://www.eklablog.com/', 'platform', { host: 'www.eklablog.com', scheme: 'https' }],
+  [
+    'https://www.alice.eklablog.com/',
+    'platform',
+    { host: 'www.alice.eklablog.com', scheme: 'https' },
+  ],
+  [
+    'https://connect.eklablog.com/fr/login',
+    'blog',
+    { blog: 'connect', domain: 'eklablog.com', tail: 'fr/login', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://alice.kazeo.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('eklablog', () => {
@@ -131,6 +169,19 @@ describe('eklablog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [eklablog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = eklablog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(eklablog.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,12 +1,39 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { dspace } from './dspace.js'
 
 const feedValues: Array<string> = [
   'https://example.com/server/opensearch/search?format=atom&query=*',
   'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.org/collections/0a1b2c3d-4e5f-6789-abcd-ef0123456789',
+    'collection',
+    { uuid: '0a1b2c3d-4e5f-6789-abcd-ef0123456789', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/communities/0a1b2c3d-4e5f-6789-abcd-ef0123456789/search',
+    'community',
+    { uuid: '0a1b2c3d-4e5f-6789-abcd-ef0123456789', tail: 'search', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/repo/collections/0a1b2c3d-4e5f-6789-abcd-ef0123456789',
+    'collection',
+    { uuid: '0a1b2c3d-4e5f-6789-abcd-ef0123456789', root: 'https://example.org/repo' },
+  ],
+  [
+    'https://example.org/collections/not_hex',
+    'home',
+    { tail: 'collections/not_hex', root: 'https://example.org' },
+  ],
+  ['https://example.org/', 'home', { root: 'https://example.org' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('dspace', () => {
   describe('getFeedHint', () => {
@@ -154,6 +181,22 @@ describe('dspace', () => {
       const value = 'http://example.com/server/opensearch/search?format=atom&query=*'
 
       expect(getMainFeedUrl(value, [dspace])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = dspace.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(dspace.pages.read(value, options)).toBeUndefined()
     })
   })
 })

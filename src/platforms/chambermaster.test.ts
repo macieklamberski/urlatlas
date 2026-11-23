@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { chambermaster } from './chambermaster.js'
 
 type ChambermasterKey = Parameters<typeof chambermaster.feeds.getFeedUrl>[0]
@@ -62,6 +62,50 @@ const feedBuiltCases: Array<[ChambermasterKey, string]> = [
   ['news-releases', 'https://business.example.com/Feed/rss/NewsReleases.rss'],
   ['new-m2m-deals', 'https://business.example.com/Feed/rss/NewM2MDeals.rss'],
   ['new-products', 'https://business.example.com/store/newproducts/rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://business.example.com/events', 'events', { root: 'https://business.example.com' }],
+  [
+    'https://business.example.com/Events/Calendar',
+    'events',
+    { tail: 'Calendar', root: 'https://business.example.com' },
+  ],
+  [
+    'https://business.example.com/list/searchalpha/a',
+    'directory',
+    { tail: 'searchalpha/a', root: 'https://business.example.com' },
+  ],
+  ['https://members.example.com/jobs', 'jobs', { root: 'https://members.example.com' }],
+  ['https://members.example.com/hotdeals', 'hotDeals', { root: 'https://members.example.com' }],
+  [
+    'https://members.example.com/marketspace',
+    'marketSpace',
+    { root: 'https://members.example.com' },
+  ],
+  [
+    'https://business.example.com/marketplace/detail/165/a-listing',
+    'marketSpace',
+    { tail: 'detail/165/a-listing', root: 'https://business.example.com' },
+  ],
+  [
+    'https://members.example.com/news/details/new-logo',
+    'news',
+    { tail: 'details/new-logo', root: 'https://members.example.com' },
+  ],
+  [
+    'https://www.example.com/MemberToMember/',
+    'memberToMember',
+    { root: 'https://www.example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://examplechamber.memberzone.com/events',
+  'https://examplechamber.chambermaster.com/jobs',
+  'https://www.example.com/',
+  'https://www.example.com/about',
+  'not-a-url',
 ]
 
 describe('chambermaster', () => {
@@ -241,6 +285,22 @@ describe('chambermaster', () => {
       const value = 'https://business.example.com/Feed/rss/UpcomingEvents.rss'
 
       expect(getMainFeedUrl(value, [chambermaster])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = chambermaster.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(chambermaster.pages.read(value, options)).toBeUndefined()
     })
   })
 })

@@ -36,14 +36,44 @@ const pageCases: Array<PageCase> = [
     'reader',
     { comic: 'alicecomic', tail: 'archive' },
   ],
+  [
+    'https://carolcomic.thecomicseries.com/',
+    'comic',
+    { comic: 'carolcomic', domain: 'thecomicseries.com', scheme: 'https' },
+  ],
+  [
+    'https://carolcomic.thecomicstrip.org/',
+    'comic',
+    { comic: 'carolcomic', domain: 'thecomicstrip.org', scheme: 'https' },
+  ],
+  [
+    'https://carolcomic.the-comic.org/comics/1',
+    'comic',
+    { comic: 'carolcomic', domain: 'the-comic.org', tail: 'comics/1', scheme: 'https' },
+  ],
+  [
+    'https://carolcomic.webcomic.ws/archive',
+    'comic',
+    { comic: 'carolcomic', domain: 'webcomic.ws', tail: 'archive', scheme: 'https' },
+  ],
+  [
+    'https://carolcomic.cfw.me/',
+    'comic',
+    { comic: 'carolcomic', domain: 'cfw.me', scheme: 'https' },
+  ],
+  [
+    'http://alice.thecomicseries.com/comics/1',
+    'comic',
+    { comic: 'alice', domain: 'thecomicseries.com', tail: 'comics/1', scheme: 'http' },
+  ],
+  [
+    'https://carolcomic.thecomicstrip.org/comics/1',
+    'comic',
+    { comic: 'carolcomic', domain: 'thecomicstrip.org', tail: 'comics/1', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://carolcomic.thecomicseries.com/',
-  'https://carolcomic.thecomicstrip.org/',
-  'https://carolcomic.the-comic.org/comics/1',
-  'https://carolcomic.webcomic.ws/archive',
-  'https://carolcomic.cfw.me/',
   'https://www.thecomicseries.com/',
   'https://a.carolcomic.thecomicseries.com/',
   'https://comicfury.com/comicprofile.php',
@@ -54,9 +84,9 @@ const refusedPageValues: Array<string> = [
   'https://comicfury.com/search.php',
   'https://example.com/read/carolcomic',
   'https://example.com/',
-  'https://carolcomic.thecomicstrip.org/comics/1',
-  'http://alice.thecomicseries.com/comics/1',
   'not-a-url',
+  'https://carol_comic.thecomicseries.com/',
+  'https://thecomicseries.com/',
 ]
 
 describe('comicfury', () => {

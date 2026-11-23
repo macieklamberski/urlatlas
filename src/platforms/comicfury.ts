@@ -27,10 +27,11 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'profile', main: 'https://comicfury.com/comicprofile.php?url={comic}' },
   { key: 'reader', main: 'https://comicfury.com/read/{comic}/{*}' },
+  { key: 'comic', main: '{scheme}://{comic}.{domain}/{*}' },
 ])
 
 export const comicfury = {
   hosts,
   feeds: defineFeedUrls('comicfury', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
 } satisfies Platform

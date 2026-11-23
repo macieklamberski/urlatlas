@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { estranky } from './estranky.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -53,6 +53,37 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://example.estranky.sk/rss/articles/comments.xml',
     'http://example.estranky.sk/rss/articles/data.xml',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.estranky.cz/',
+    'site',
+    { site: 'example', domain: 'estranky.cz', scheme: 'https' },
+  ],
+  [
+    'https://example.estranky.cz/clanky/fkd-a/zapas.html',
+    'site',
+    { site: 'example', domain: 'estranky.cz', tail: 'clanky/fkd-a/zapas.html', scheme: 'https' },
+  ],
+  [
+    'http://www.example.estranky.cz/clanky/',
+    'site',
+    { site: 'example', domain: 'estranky.cz', tail: 'clanky', scheme: 'http' },
+  ],
+  [
+    'https://example.estranky.sk/',
+    'site',
+    { site: 'example', domain: 'estranky.sk', scheme: 'https' },
+  ],
+  ['https://estranky.sk/', 'platform', { host: 'estranky.sk', scheme: 'https' }],
+  ['https://www.estranky.cz/', 'platform', { host: 'www.estranky.cz', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://a.example.estranky.cz/',
+  'https://www.example.com/',
+  'not-a-url',
 ]
 
 describe('estranky', () => {
@@ -271,6 +302,19 @@ describe('estranky', () => {
       const value = 'https://www.example.com/rss/articles/photos.xml'
 
       expect(getMainFeedUrl(value, [estranky])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(estranky.pages.read(value)).toBeUndefined()
     })
   })
 })

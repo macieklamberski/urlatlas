@@ -17,10 +17,10 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'show', main: '{scheme}://{host}/{*}' }])
 
 export const firstory = {
   hosts,
   feeds: defineFeedUrls('firstory', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

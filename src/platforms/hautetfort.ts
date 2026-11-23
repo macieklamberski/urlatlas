@@ -4,6 +4,8 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
+// Business blogs sit under blog.blogspirit-business.com, which comes before its parent so their
+// name reads as one label.
 const hosts = {
   tenants: [
     'hautetfort.com',
@@ -21,9 +23,13 @@ const feeds = feedRows([
 
 // A category page sits one segment deep or under /archives/category. A dotted segment is a file.
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{host}/archives/category/{category}/{*}' },
-  { key: 'category', main: '{scheme}://{host}/{category}', checks: { category: dotlessRegex } },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'category', main: '{scheme}://{blog}.{domain}/archives/category/{category}/{*}' },
+  {
+    key: 'category',
+    main: '{scheme}://{blog}.{domain}/{category}',
+    checks: { category: dotlessRegex },
+  },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
 ])
 
 export const hautetfort = {

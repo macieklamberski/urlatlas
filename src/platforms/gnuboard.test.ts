@@ -1,12 +1,35 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { gnuboard } from './gnuboard.js'
 
 const feedValues: Array<string> = [
   'https://example.com/bbs/rss.php?bo_table=notice',
   'https://example.com/g4/bbs/rss.php?bo_table=notice',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/bbs/board.php?bo_table=notice',
+    'board',
+    { board: 'notice', root: 'https://example.com' },
+  ],
+  [
+    'http://example.org/g4/bbs/board.php?bo_table=column&wr_id=465',
+    'board',
+    { board: 'column', root: 'http://example.org/g4' },
+  ],
+  [
+    'http://example.org/G4/BBS/Board.php?bo_table=column',
+    'board',
+    { board: 'column', root: 'http://example.org/G4' },
+  ],
+  ['https://example.com/bbs/board.php', 'boardScript', { root: 'https://example.com' }],
+  ['https://example.com/blog/535', 'page', { tail: 'blog/535', root: 'https://example.com' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('gnuboard', () => {
   describe('getFeedHint', () => {
@@ -114,6 +137,42 @@ describe('gnuboard', () => {
       const value = 'http://example.com/bbs/rss.php?bo_table=notice'
 
       expect(getMainFeedUrl(value, [gnuboard])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = gnuboard.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it('should read a short URL under the install root given', () => {
+      const value = 'https://example.com/g5/reviews/111'
+      const options = { root: 'https://example.com/g5' }
+      const expected: Record<string, string> = {
+        tail: 'reviews/111',
+        root: 'https://example.com/g5',
+      }
+
+      const page = gnuboard.pages.read(value, options)
+
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should return undefined for a page outside the install root given', () => {
+      const value = 'https://example.com/g6/reviews/111'
+      const options = { root: 'https://example.com/g5' }
+
+      expect(gnuboard.pages.read(value, options)).toBeUndefined()
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(gnuboard.pages.read(value, options)).toBeUndefined()
     })
   })
 })

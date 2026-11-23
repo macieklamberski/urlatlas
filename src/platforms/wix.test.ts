@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { wix } from './wix.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -24,6 +24,48 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.wixstudio.com/mysite/blog/blog-feed.xml',
     'https://alice.wixstudio.com/mysite/blog-feed.xml',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.wixsite.com/mysite',
+    'freeSite',
+    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite' },
+  ],
+  [
+    'https://alice.wixsite.com/mysite/blog',
+    'freeSite',
+    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite', tail: 'blog' },
+  ],
+  [
+    'https://alice.wixstudio.com/mysite/blog',
+    'freeSite',
+    { scheme: 'https', host: 'alice.wixstudio.com', site: 'mysite', tail: 'blog' },
+  ],
+  [
+    'http://account.wixsite.com/mysite/post/hello',
+    'freeSite',
+    { scheme: 'http', host: 'account.wixsite.com', site: 'mysite', tail: 'post/hello' },
+  ],
+  [
+    'https://www.alice.wixsite.com/mysite/blog',
+    'freeSite',
+    { scheme: 'https', host: 'www.alice.wixsite.com', site: 'mysite', tail: 'blog' },
+  ],
+  [
+    'https://www.alice.wixstudio.com/mysite/blog',
+    'freeSite',
+    { scheme: 'https', host: 'www.alice.wixstudio.com', site: 'mysite', tail: 'blog' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://alice.wixsite.com/',
+  'https://wixsite.com/mysite/blog',
+  'https://www.wixsite.com/mysite/blog',
+  'https://a.alice.wixsite.com/mysite/blog',
+  'https://www.example.com/blog',
+  'not-a-url',
 ]
 
 describe('wix', () => {
@@ -206,6 +248,19 @@ describe('wix', () => {
       const value = 'https://example.com/blog-feed.xml'
 
       expect(getMainFeedUrl(value, [wix])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(wix.pages.read(value)).toBeUndefined()
     })
   })
 })
