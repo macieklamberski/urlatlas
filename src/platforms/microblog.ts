@@ -33,10 +33,10 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{host}/categories/{category}/{*}' },
-  { key: 'archive', main: '{scheme}://{host}/archive/{*}' },
-  { key: 'photos', main: '{scheme}://{host}/photos/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'category', main: '{scheme}://{username}.{domain}/categories/{category}/{*}' },
+  { key: 'archive', main: '{scheme}://{username}.{domain}/archive/{*}' },
+  { key: 'photos', main: '{scheme}://{username}.{domain}/photos/{*}' },
+  { key: 'blog', main: '{scheme}://{username}.{domain}/{*}' },
 ])
 
 export const microblog = {

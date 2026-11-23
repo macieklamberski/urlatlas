@@ -20,6 +20,16 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://example.postype.com/',
+    'subdomain',
+    { channel: 'example', domain: 'postype.com', scheme: 'https' },
+  ],
+  [
+    'http://example.postype.com/',
+    'subdomain',
+    { channel: 'example', domain: 'postype.com', scheme: 'http' },
+  ],
   ['https://www.postype.com/@example', 'channel', { channel: 'example' }],
   ['https://postype.com/@example', 'channel', { channel: 'example' }],
   [
@@ -30,13 +40,11 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://example.postype.com/',
   'https://www.postype.com/@',
   'https://www.postype.com/explore',
   'https://www.postype.com/',
   'https://a.b.postype.com',
   'https://example.com/@example',
-  'http://example.postype.com/',
   'not-a-url',
 ]
 

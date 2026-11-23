@@ -1,12 +1,49 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { misskey } from './misskey.js'
 
 const feedValues: Array<string> = [
   'https://example.com/@alice.atom',
   'https://example.com/@alice.rss',
   'https://example.com/@alice.json',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://misskey.io/@alice', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  [
+    'https://misskey.io/@alice/notes',
+    'profile',
+    { username: 'alice', tail: 'notes', root: 'https://misskey.io' },
+  ],
+  [
+    'https://misskey.io/@alice@mastodon.social',
+    'profile',
+    { username: 'alice@mastodon.social', root: 'https://misskey.io' },
+  ],
+  [
+    'https://misskey.io/@first.last@mastodon.social',
+    'profile',
+    { username: 'first.last@mastodon.social', root: 'https://misskey.io' },
+  ],
+  ['https://misskey.io/@alice.rss', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  ['https://misskey.io/@alice.json', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  [
+    'https://misskey.io/@alice.html',
+    'profile',
+    { username: 'alice.html', root: 'https://misskey.io' },
+  ],
+  ['https://misskey.io/@alice.atom', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  ['https://misskey.io/@alice.ATOM', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://misskey.io/explore',
+  'https://misskey.io/',
+  'https://misskey.io/@',
+  'https://misskey.io/notes/@alice',
+  'not-a-url',
 ]
 
 describe('misskey', () => {
@@ -140,6 +177,22 @@ describe('misskey', () => {
       const feedUrl = misskey.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'atom')
 
       expect(feedUrl).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(misskey.pages.read(value, options)).toBeUndefined()
     })
   })
 })

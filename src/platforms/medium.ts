@@ -39,8 +39,8 @@ const pages = pageRows([
     main: 'https://medium.com/{publication}/{*}',
     checks: { publication: publicationRegex },
   },
-  { key: 'subdomain', main: '{scheme}://{host}/tagged/{tag}/{*}' },
-  { key: 'subdomain', main: '{scheme}://{host}/{*}' },
+  { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/tagged/{tag}/{*}' },
+  { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/{*}' },
 ])
 
 export const medium = {

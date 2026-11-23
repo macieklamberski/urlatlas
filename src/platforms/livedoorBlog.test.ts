@@ -37,31 +37,39 @@ const feedLeftAloneUrls = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.blog.jp/', 'blog', { host: 'example.blog.jp', scheme: 'https' }],
-  ['https://example.doorblog.jp/', 'blog', { host: 'example.doorblog.jp', scheme: 'https' }],
-  ['https://example.ldblog.jp/', 'blog', { host: 'example.ldblog.jp', scheme: 'https' }],
-  ['https://example.livedoor.biz/', 'blog', { host: 'example.livedoor.biz', scheme: 'https' }],
+  ['https://example.blog.jp/', 'blog', { blog: 'example', domain: 'blog.jp', scheme: 'https' }],
+  [
+    'https://example.doorblog.jp/',
+    'blog',
+    { blog: 'example', domain: 'doorblog.jp', scheme: 'https' },
+  ],
+  ['https://example.ldblog.jp/', 'blog', { blog: 'example', domain: 'ldblog.jp', scheme: 'https' }],
+  [
+    'https://example.livedoor.biz/',
+    'blog',
+    { blog: 'example', domain: 'livedoor.biz', scheme: 'https' },
+  ],
   [
     'https://example.blog.jp/archives/12345678.html',
     'blog',
-    { host: 'example.blog.jp', tail: 'archives/12345678.html', scheme: 'https' },
+    { blog: 'example', domain: 'blog.jp', tail: 'archives/12345678.html', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/cat_184845.html',
     'category',
-    { host: 'example.blog.jp', category: '184845', scheme: 'https' },
+    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/Archives/Cat_184845.html',
     'category',
-    { host: 'example.blog.jp', category: '184845', scheme: 'https' },
+    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/cat_184845x.html',
     'blog',
-    { host: 'example.blog.jp', tail: 'archives/cat_184845x.html', scheme: 'https' },
+    { blog: 'example', domain: 'blog.jp', tail: 'archives/cat_184845x.html', scheme: 'https' },
   ],
-  ['http://example.ldblog.jp/', 'blog', { host: 'example.ldblog.jp', scheme: 'http' }],
+  ['http://example.ldblog.jp/', 'blog', { blog: 'example', domain: 'ldblog.jp', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [

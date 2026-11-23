@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { nodebb } from './nodebb.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,49 @@ const feedValues: Array<string> = [
   'https://example.com/topic/42.rss',
   'https://example.com/forum/category/7.rss',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://forum.example/category/3/topic/42',
+    'topic',
+    { categoryId: '3', topicId: '42', root: 'https://forum.example' },
+  ],
+  [
+    'https://forum.example/topic/42/some-title',
+    'topic',
+    { topicId: '42', tail: 'some-title', root: 'https://forum.example' },
+  ],
+  [
+    'https://forum.example/category/3/general',
+    'category',
+    { categoryId: '3', tail: 'general', root: 'https://forum.example' },
+  ],
+  ['https://forum.example/topic/1', 'topic', { topicId: '1', root: 'https://forum.example' }],
+  [
+    'https://forum.example/topic/180abc/who-is-using-nodebb',
+    'forum',
+    { tail: 'topic/180abc/who-is-using-nodebb', root: 'https://forum.example' },
+  ],
+  [
+    'https://forum.example/category/1',
+    'category',
+    { categoryId: '1', root: 'https://forum.example' },
+  ],
+  [
+    'https://forum.example/category/2abc/general-discussion',
+    'forum',
+    { tail: 'category/2abc/general-discussion', root: 'https://forum.example' },
+  ],
+  ['https://forum.example/recent', 'forum', { tail: 'recent', root: 'https://forum.example' }],
+  [
+    'https://forum.example/forum/topic/42/x',
+    'topic',
+    { topicId: '42', tail: 'x', root: 'https://forum.example/forum' },
+  ],
+  ['https://forum.example/', 'forum', { root: 'https://forum.example' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('nodebb', () => {
   describe('getFeedHint', () => {
@@ -128,6 +172,22 @@ describe('nodebb', () => {
       const value = 'http://example.com/recent.rss'
 
       expect(getMainFeedUrl(value, [nodebb])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = nodebb.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(nodebb.pages.read(value, options)).toBeUndefined()
     })
   })
 })

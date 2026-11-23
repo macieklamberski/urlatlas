@@ -14,10 +14,13 @@ const feeds = feedRows([
 ])
 
 // The directory on the apex lists a show at /podcasts/{show}. The show sits on its own subdomain.
-const pages = pageRows([{ key: 'podcast', main: 'https://www.podomatic.com/podcasts/{show}/{*}' }])
+const pages = pageRows([
+  { key: 'podcast', main: '{scheme}://{show}.{domain}/{*}' },
+  { key: 'podcast', main: 'https://www.podomatic.com/podcasts/{show}/{*}' },
+])
 
 export const podomatic = {
   hosts,
   feeds: defineFeedUrls('podomatic', feeds, { hosts: { tenants: hosts.tenants } }),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants } }),
 } satisfies Platform

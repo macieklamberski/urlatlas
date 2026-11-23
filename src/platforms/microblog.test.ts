@@ -33,71 +33,87 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.micro.blog', 'blog', { host: 'example.micro.blog', scheme: 'https' }],
+  [
+    'https://example.micro.blog',
+    'blog',
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
+  ],
   [
     'https://example.micro.blog/2026/09/24/hello.html',
     'blog',
-    { host: 'example.micro.blog', tail: '2026/09/24/hello.html', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', tail: '2026/09/24/hello.html', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/categories/Tech/',
     'category',
-    { host: 'example.micro.blog', category: 'Tech', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', category: 'Tech', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/archive/',
     'archive',
-    { host: 'example.micro.blog', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
-  ['https://example.micro.blog/photos', 'photos', { host: 'example.micro.blog', scheme: 'https' }],
+  [
+    'https://example.micro.blog/photos',
+    'photos',
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
+  ],
   [
     'https://example.micro.blog/replies/',
     'blog',
-    { host: 'example.micro.blog', tail: 'replies', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', tail: 'replies', scheme: 'https' },
   ],
-  ['https://alice.micro.blog/', 'blog', { host: 'alice.micro.blog', scheme: 'https' }],
+  [
+    'https://alice.micro.blog/',
+    'blog',
+    { username: 'alice', domain: 'micro.blog', scheme: 'https' },
+  ],
   [
     'https://example.micro.blog/Categories/test',
     'category',
-    { host: 'example.micro.blog', category: 'test', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/categories/test',
     'category',
-    { host: 'example.micro.blog', category: 'test', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/categories/Tech',
     'category',
-    { host: 'example.micro.blog', category: 'Tech', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', category: 'Tech', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/archive',
     'archive',
-    { host: 'example.micro.blog', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/archive_months.css',
     'blog',
-    { host: 'example.micro.blog', tail: 'archive_months.css', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', tail: 'archive_months.css', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/replies',
     'blog',
-    { host: 'example.micro.blog', tail: 'replies', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', tail: 'replies', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/Archive',
     'archive',
-    { host: 'example.micro.blog', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
-  ['https://example.micro.blog/Photos', 'photos', { host: 'example.micro.blog', scheme: 'https' }],
+  [
+    'https://example.micro.blog/Photos',
+    'photos',
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
+  ],
   [
     'https://example.micro.blog/2024/01/01/some-post',
     'blog',
-    { host: 'example.micro.blog', tail: '2024/01/01/some-post', scheme: 'https' },
+    { username: 'example', domain: 'micro.blog', tail: '2024/01/01/some-post', scheme: 'https' },
   ],
-  ['http://alice.micro.blog/', 'blog', { host: 'alice.micro.blog', scheme: 'http' }],
+  ['http://alice.micro.blog/', 'blog', { username: 'alice', domain: 'micro.blog', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [

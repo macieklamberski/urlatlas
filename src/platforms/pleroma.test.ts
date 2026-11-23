@@ -1,11 +1,46 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { pleroma } from './pleroma.js'
 
 const feedValues: Array<string> = [
   'https://example.com/users/alice/feed.atom',
   'https://example.com/users/alice/feed.rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://pleroma.example/users/alice',
+    'profile',
+    { username: 'alice', root: 'https://pleroma.example' },
+  ],
+  [
+    'https://pleroma.example/Users/alice',
+    'profile',
+    { username: 'alice', root: 'https://pleroma.example' },
+  ],
+  [
+    'https://pleroma.example/users/alice/feed.atom',
+    'profile',
+    { username: 'alice', tail: 'feed.atom', root: 'https://pleroma.example' },
+  ],
+  [
+    'https://pleroma.example/@alice',
+    'profile',
+    { username: 'alice', root: 'https://pleroma.example' },
+  ],
+  [
+    'https://pleroma.example/alice/',
+    'profile',
+    { username: 'alice', root: 'https://pleroma.example' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://pleroma.example/',
+  'https://pleroma.example/main/all',
+  'not-a-url',
 ]
 
 describe('pleroma', () => {
@@ -112,6 +147,22 @@ describe('pleroma', () => {
       const value = 'http://example.com/users/alice/feed.atom'
 
       expect(getMainFeedUrl(value, [pleroma])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = pleroma.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(pleroma.pages.read(value, options)).toBeUndefined()
     })
   })
 })

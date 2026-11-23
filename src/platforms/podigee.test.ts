@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { podigee } from './podigee.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -26,6 +26,25 @@ const feedUnchangedValues: Array<string> = [
   'https://alice.podigee.io/feeds/new_feed_12345/mp3',
   'https://alice.podigee.io/feeds/new_feed_12345/opus',
   'http://example.com/feed/mp3',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.podigee.io/', 'podcast', { host: 'alice.podigee.io', scheme: 'https' }],
+  [
+    'https://alice.podigee.io/2024/01/post',
+    'podcast',
+    { host: 'alice.podigee.io', tail: '2024/01/post', scheme: 'https' },
+  ],
+  ['http://alice.podigee.io/', 'podcast', { host: 'alice.podigee.io', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://podigee.io/',
+  'https://www.podigee.io/',
+  'https://a.b.podigee.io/',
+  'https://www.alice.podigee.io/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('podigee', () => {
@@ -179,6 +198,19 @@ describe('podigee', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podigee])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = podigee.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(podigee.pages.read(value)).toBeUndefined()
     })
   })
 })

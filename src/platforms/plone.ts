@@ -16,7 +16,12 @@ const feeds = feedRows([
   { key: 'folder', main: '{root}/atom.xml', format: 'atom' },
 ])
 
-const pages = pageRows([])
+// The search page sits under the portal root, at `search` or the view name `@@search`. The site
+// page is the portal root itself.
+const pages = pageRows([
+  { key: 'search', main: '{root}/search', aliases: ['{root}/@@search'] },
+  { key: 'site', main: '{root}' },
+])
 
 export const plone = {
   feeds: defineFeedUrls('plone', feeds),

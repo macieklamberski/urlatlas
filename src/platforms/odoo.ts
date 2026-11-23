@@ -8,6 +8,8 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // cookies, so feeds on either are built here but not claimed.
 const hosts = { tenants: ['odoo.com'] }
 
+const blogRegex = /^.+-\d+$/
+
 const checks = { language: (value: string) => isLocale(value, { underscore: true }) }
 
 const feeds = feedRows([
@@ -15,7 +17,12 @@ const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/{language}/blog/{blog}/feed', format: 'atom' },
 ])
 
-const pages = pageRows([])
+// A blog is named `{slug}-{id}` in its path, after an optional language prefix such as `/fr` or
+// `/en_GB`, on an Odoo host or on the site's own domain.
+const pages = pageRows([
+  { key: 'blog', main: '{root}/blog/{blog}/{*}', checks: { blog: blogRegex } },
+  { key: 'blog', main: '{root}/{language}/blog/{blog}/{*}', checks: { blog: blogRegex } },
+])
 
 export const odoo = {
   hosts,

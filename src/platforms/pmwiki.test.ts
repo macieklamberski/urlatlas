@@ -1,12 +1,56 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { pmwiki } from './pmwiki.js'
 
 const feedValues: Array<string> = [
   'https://example.com/pmwiki.php?n=Site.AllRecentChanges&action=rss',
   'https://example.com/wiki/?n=Main.RecentChanges&action=atom',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/Main/HomePage',
+    'page',
+    { group: 'Main', tail: 'HomePage', root: 'https://example.com' },
+  ],
+  ['https://example.com/Projects', 'page', { group: 'Projects', root: 'https://example.com' }],
+  [
+    'https://example.com/wiki/Cookbook/WebFeeds',
+    'page',
+    { group: 'Cookbook', tail: 'WebFeeds', root: 'https://example.com/wiki' },
+  ],
+  [
+    'https://example.com/index.php/Main/RecentChanges',
+    'page',
+    { group: 'Main', tail: 'RecentChanges', root: 'https://example.com/index.php' },
+  ],
+  [
+    'https://example.com/Projects/Router-Tools',
+    'page',
+    { group: 'Projects', tail: 'Router-Tools', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/pmwiki.php?n=Main.HomePage',
+    'page',
+    { group: 'Main', page: 'HomePage', root: 'https://example.com/pmwiki.php' },
+  ],
+  [
+    'https://example.com/pmwiki.php?n=Main/HomePage',
+    'page',
+    { group: 'Main', page: 'HomePage', root: 'https://example.com/pmwiki.php' },
+  ],
+  [
+    'https://example.com/pmwiki.php?n=Main',
+    'page',
+    { group: 'Main', root: 'https://example.com/pmwiki.php' },
+  ],
+  ['https://example.com/', 'home', { root: 'https://example.com' }],
+  ['https://example.com/wiki/pmwiki.php', 'home', { root: 'https://example.com/wiki/pmwiki.php' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('pmwiki', () => {
   describe('getFeedHint', () => {
@@ -122,6 +166,22 @@ describe('pmwiki', () => {
       const value = 'http://example.com/pmwiki.php?n=Site.AllRecentChanges&action=rss'
 
       expect(getMainFeedUrl(value, [pmwiki])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = pmwiki.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(pmwiki.pages.read(value, options)).toBeUndefined()
     })
   })
 })

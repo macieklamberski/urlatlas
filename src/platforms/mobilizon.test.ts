@@ -1,6 +1,26 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { mobilizon } from './mobilizon.js'
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://mobilizon.fr/@framasoft',
+    'group',
+    { group: 'framasoft', root: 'https://mobilizon.fr' },
+  ],
+  [
+    'https://mobilizon.fr/@framasoft/events',
+    'group',
+    { group: 'framasoft', tail: 'events', root: 'https://mobilizon.fr' },
+  ],
+  ['https://mobilizon.fr/search', 'instance', { tail: 'search', root: 'https://mobilizon.fr' }],
+  ['https://mobilizon.fr/', 'instance', { root: 'https://mobilizon.fr' }],
+  ['http://mobilizon.fr/@framasoft', 'group', { group: 'framasoft', root: 'http://mobilizon.fr' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('mobilizon', () => {
   describe('getFeedHint', () => {
@@ -92,6 +112,22 @@ describe('mobilizon', () => {
       const value = 'http://example.org/@group/feed/atom'
 
       expect(getMainFeedUrl(value, [mobilizon])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = mobilizon.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(mobilizon.pages.read(value, options)).toBeUndefined()
     })
   })
 })

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { nethouse } from './nethouse.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,6 +20,34 @@ const feedUnchangedValues: Array<string> = [
   'https://alice.nethouse.me/articles/rss',
   'http://alice.nethouse.me/articles/rss/',
   'http://example.com/posts/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://geography.nethouse.ru/',
+    'site',
+    { site: 'geography', domain: 'nethouse.ru', scheme: 'https' },
+  ],
+  [
+    'https://alice.nethouse.ru/articles',
+    'site',
+    { site: 'alice', domain: 'nethouse.ru', tail: 'articles', scheme: 'https' },
+  ],
+  ['https://bob.nethouse.me/', 'site', { site: 'bob', domain: 'nethouse.me', scheme: 'https' }],
+  ['http://alice.nethouse.ru/', 'site', { site: 'alice', domain: 'nethouse.ru', scheme: 'http' }],
+  ['https://www.nethouse.ru/', 'platform', { host: 'www.nethouse.ru', scheme: 'https' }],
+  ['https://www.nethouse.me/', 'platform', { host: 'www.nethouse.me', scheme: 'https' }],
+  [
+    'https://www.geography.nethouse.ru/',
+    'platform',
+    { host: 'www.geography.nethouse.ru', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://nethouse.ru/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('nethouse', () => {
@@ -138,6 +166,19 @@ describe('nethouse', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [nethouse])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = nethouse.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(nethouse.pages.read(value)).toBeUndefined()
     })
   })
 })

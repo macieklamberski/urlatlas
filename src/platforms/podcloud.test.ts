@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { podcloud } from './podcloud.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -15,6 +15,25 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.lepodcast.fr/feed', 'https://alice-podcast.lepodcast.fr/rss'],
   ['http://alice-podcast.lepodcast.fr/feed', 'http://alice-podcast.lepodcast.fr/rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'https' }],
+  [
+    'https://alice.lepodcast.fr/2024/01/post',
+    'show',
+    { host: 'alice.lepodcast.fr', tail: '2024/01/post', scheme: 'https' },
+  ],
+  ['http://alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://lepodcast.fr/',
+  'https://www.lepodcast.fr/',
+  'https://a.b.lepodcast.fr/',
+  'https://www.alice.lepodcast.fr/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('podcloud', () => {
@@ -143,6 +162,19 @@ describe('podcloud', () => {
       const value = 'https://example.com/feed'
 
       expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = podcloud.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(podcloud.pages.read(value)).toBeUndefined()
     })
   })
 })
