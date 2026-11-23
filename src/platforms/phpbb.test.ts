@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { phpbb } from './phpbb.js'
 
@@ -11,6 +11,71 @@ const feedValues: Array<string> = [
   'https://example.com/feed.php?mode=topics',
   'https://example.com/feed.php?mode=topics_active',
   'https://example.com/feed.php?mode=forums',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://example.com/', 'board', { root: 'https://example.com' }],
+  ['https://example.com/community/', 'board', { root: 'https://example.com/community' }],
+  [
+    'https://example.com/community/viewforum.php?f=12',
+    'forum',
+    { root: 'https://example.com/community', forumId: '12' },
+  ],
+  [
+    'https://example.com/community/VIEWFORUM.PHP?f=12',
+    'forum',
+    { root: 'https://example.com/community', forumId: '12' },
+  ],
+  [
+    'https://example.com/community/viewforum.php?F=12',
+    'forum',
+    { root: 'https://example.com/community', forumId: '12' },
+  ],
+  [
+    'https://example.com/community/viewforum.php?f=12abc',
+    'board',
+    { root: 'https://example.com/community', script: 'viewforum.php' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?f=12&t=345',
+    'topic',
+    { root: 'https://example.com/community', forumId: '12', topicId: '345' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?t=345',
+    'topic',
+    { root: 'https://example.com/community', topicId: '345' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?T=345',
+    'topic',
+    { root: 'https://example.com/community', topicId: '345' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?f=12&p=678',
+    'topic',
+    { root: 'https://example.com/community', forumId: '12' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?p=678',
+    'topic',
+    { root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?t=345abc',
+    'topic',
+    { root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/memberlist.php',
+    'board',
+    { root: 'https://example.com/community', script: 'memberlist.php' },
+  ],
+  [
+    'https://example.com/community/app.php/help/faq',
+    'board',
+    { root: 'https://example.com/community', script: 'app.php', tail: 'help/faq' },
+  ],
 ]
 
 describe('phpbb', () => {
@@ -179,6 +244,41 @@ describe('phpbb', () => {
       const value = 'http://example.com/feed.php'
 
       expect(getMainFeedUrl(value, [phpbb])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = phpbb.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it('should read a topic page under the root given', () => {
+      const value = 'http://www.example.com/community/viewtopic.php?t=345'
+      const options = { root: 'https://example.com/community' }
+      const expected: Record<string, string> = {
+        root: 'https://example.com/community',
+        topicId: '345',
+      }
+      const page = phpbb.pages.read(value, options)
+
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+      const options = { isAnyHost: true }
+
+      expect(phpbb.pages.read(value, options)).toBeUndefined()
+    })
+
+    it('should return undefined for a page read on no host', () => {
+      const value = 'https://example.com/community/viewtopic.php?t=345'
+
+      expect(phpbb.pages.read(value)).toBeUndefined()
     })
   })
 })

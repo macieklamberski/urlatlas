@@ -1,6 +1,9 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { digitsRegex } from '../utils/urls.js'
+
+const pageChecks = { forumId: digitsRegex, topicId: digitsRegex }
 
 // A board is known only by its markup and cookies, so its feeds are built under the board root and
 // claimed on no host. Each board-wide feed is an administrator toggle, so a board serves any subset
@@ -15,9 +18,23 @@ const feeds = [
   { key: 'forums', main: '{root}/feed.php?mode=forums' },
 ] as const
 
-const pages = [] as const
+// A post link, `viewtopic.php?p={postId}`, is a topic page whose URL names no topic. The board rows
+// read every other page: the board directory itself, a script in it with its path info, and a
+// rewritten HTML page.
+const pages = [
+  { key: 'topic', main: '{root}/viewtopic.php?f={forumId}&t={topicId}' },
+  { key: 'topic', main: '{root}/viewtopic.php?t={topicId}' },
+  { key: 'topic', main: '{root}/viewtopic.php?f={forumId}' },
+  { key: 'topic', main: '{root}/viewtopic.php' },
+  { key: 'forum', main: '{root}/viewforum.php?f={forumId}' },
+  { key: 'board', main: '{root}' },
+  { key: 'board', main: '{root}/{script}/{*}', checks: { script: /^.+\.(?:php|html?)$/i } },
+] as const
 
 export const phpbb = {
   feeds: defineFeedUrls('phpbb', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, {
+    checks: pageChecks,
+    isFallThrough: true,
+  }),
 } satisfies Platform
