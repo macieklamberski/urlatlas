@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // An instance of any domain is known only by its marker, so its feed is built here but not
 // claimed. The root holds the sub-path the instance is mounted under.
@@ -11,5 +11,5 @@ const pages = pageRows([])
 
 export const snac = {
   feeds: defineFeedUrls('snac', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

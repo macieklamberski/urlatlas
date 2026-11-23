@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['weblog.lol'] }
 
@@ -16,5 +16,5 @@ const pages = pageRows([])
 export const weblogLol = {
   hosts,
   feeds: defineFeedUrls('weblog-lol', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

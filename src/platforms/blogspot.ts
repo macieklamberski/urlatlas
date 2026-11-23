@@ -1,5 +1,6 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { feedParams, withDefaultAltDropped } from './blogger.js'
@@ -215,5 +216,5 @@ export const blogspot = {
   hosts,
   feeds: withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
   sites: defineUrls(sites, { hosts, isWwwTenantPrefix: true }),
-  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true }),
+  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform

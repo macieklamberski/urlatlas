@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['bearblog.dev'] }
 
@@ -60,5 +60,5 @@ const pages = pageRows([
 export const bearblog = {
   hosts,
   feeds: defineFeedUrls('bearblog', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

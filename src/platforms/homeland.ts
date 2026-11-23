@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A forum is self-hosted on any domain, so the table only builds its feeds.
 const feeds = feedRows([
@@ -13,5 +13,5 @@ const pages = pageRows([])
 
 export const homeland = {
   feeds: defineFeedUrls('homeland', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

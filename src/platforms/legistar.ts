@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, hexOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['legistar.com'] }
@@ -25,5 +25,5 @@ export const legistar = {
   hosts,
   // Legistar's server reads `&amp;` between parameters as `&`.
   feeds: defineFeedUrls('legistar', feeds, { hosts, lenient: { ampersandEntity: true }, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

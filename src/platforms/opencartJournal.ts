@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A store is known only by its markup, so its feeds are built under the store root and claimed on
 // no host. The blog route is named for the Journal version. OpenCart 4 separates a route's method
@@ -20,5 +20,5 @@ const pages = pageRows([])
 
 export const opencartJournal = {
   feeds: defineFeedUrls('opencart-journal', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

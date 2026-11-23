@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A board on any host is known only by its markup, which a feed URL does not carry, so the feeds
 // are built under the board root and never claimed. A forum page names the route of the board
@@ -16,5 +16,5 @@ const pages = pageRows([])
 
 export const xenforo = {
   feeds: defineFeedUrls('xenforo', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

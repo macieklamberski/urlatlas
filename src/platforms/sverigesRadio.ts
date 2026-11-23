@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
@@ -40,5 +40,5 @@ const pages = pageRows([])
 export const sverigesRadio = {
   hosts,
   feeds: defineFeedUrls('sveriges-radio', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

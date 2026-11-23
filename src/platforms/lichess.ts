@@ -1,8 +1,8 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['lichess.org'] }
 
@@ -24,5 +24,5 @@ const pages = pageRows([])
 export const lichess = {
   hosts,
   feeds: defineFeedUrls('lichess', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

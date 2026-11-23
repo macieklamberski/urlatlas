@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // lore.kernel.org answers a page request from a browser user agent with an Anubis challenge, and
 // from curl with 403, while its feeds still answer.
@@ -22,5 +22,5 @@ const pages = pageRows([])
 export const publicInbox = {
   hosts,
   feeds: defineFeedUrls('public-inbox', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

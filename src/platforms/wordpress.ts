@@ -8,8 +8,8 @@ import type {
   UrlRowCheck,
 } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
@@ -174,5 +174,5 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
 export const wordpress = {
   hosts,
   feeds: defineWordpressFeeds(hosts),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

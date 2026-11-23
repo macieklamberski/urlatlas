@@ -1,8 +1,8 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
@@ -63,5 +63,5 @@ const pages = pageRows([
 export const dailymotion = {
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks }),
-  pages: defineUrls(pages, { checks, isFallThrough: true }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

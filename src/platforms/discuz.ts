@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A board runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. `discuz` serves Discuz! X, and `discuzLegacy` Discuz! 7 and older, which serve the
@@ -20,10 +20,10 @@ const pages = pageRows([])
 
 export const discuz = {
   feeds: defineFeedUrls('discuz', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform
 
 export const discuzLegacy = {
   feeds: defineFeedUrls('discuz', legacyFeeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['archive.org', 'www.archive.org'] }
 
@@ -44,5 +44,5 @@ const pages = pageRows([])
 export const internetArchive = {
   hosts,
   feeds: defineFeedUrls('internet-archive', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com'] }
 
@@ -22,5 +22,5 @@ const pages = pageRows([{ key: 'channel', main: '{scheme}://{host}/channel/{chan
 export const bitchute = {
   hosts,
   feeds: defineFeedUrls('bitchute', feeds),
-  pages: defineUrls(pages, { hosts, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { getBrandDomainRegex, positiveIntegerRegex } from '../utils/urls.js'
 
 // uCoz's own `ucoz.*` domains. A site on uCoz's free domains, such as at.ua or narod.ru, or on its
@@ -34,5 +34,5 @@ const pages = pageRows([])
 export const ucoz = {
   hosts,
   feeds: defineFeedUrls('ucoz', feeds, { hosts, isWwwTenantPrefix: true, checks }),
-  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
+  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
 } satisfies Platform

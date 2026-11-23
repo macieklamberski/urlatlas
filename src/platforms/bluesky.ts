@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -32,5 +32,5 @@ const pages = pageRows([
 export const bluesky = {
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
-  pages: defineUrls(pages, { hosts, isFallThrough: true }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['blog.canpan.info'] }
 
@@ -15,5 +15,5 @@ const pages = pageRows([{ key: 'blog', main: 'https://blog.canpan.info/{blog}/{*
 export const canpan = {
   hosts,
   feeds: defineFeedUrls('canpan', feeds),
-  pages: defineUrls(pages, { isFallThrough: true }),
+  pages: definePageUrls(pages),
 } satisfies Platform

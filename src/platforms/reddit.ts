@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const mirrorHosts = ['old.reddit.com', 'new.reddit.com']
 const hosts = { exact: ['reddit.com', 'www.reddit.com', ...mirrorHosts] }
@@ -110,5 +110,5 @@ const pages = pageRows([])
 export const reddit = {
   hosts,
   feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
-  pages: defineUrls(pages, { hosts: { exact: mirrorHosts } }),
+  pages: definePageUrls(pages, { hosts: { exact: mirrorHosts } }),
 } satisfies Platform

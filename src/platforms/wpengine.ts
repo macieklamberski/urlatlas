@@ -1,6 +1,6 @@
 import type { Platform } from '../types.js'
+import { definePageUrls } from '../utils/pages.js'
 import { pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { defineWordpressFeeds } from './wordpress.js'
 
 const hosts = { tenants: ['wpenginepowered.com', 'wpengine.com'] }
@@ -11,5 +11,5 @@ const pages = pageRows([])
 export const wpengine = {
   hosts,
   feeds: defineWordpressFeeds(hosts),
-  pages: defineUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

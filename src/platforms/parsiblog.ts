@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['parsiblog.com', 'parsiblog.ir'] }
 
@@ -27,5 +27,5 @@ const pages = pageRows([])
 export const parsiblog = {
   hosts,
   feeds: defineFeedUrls('parsiblog', feeds, { hosts, isWwwTenantPrefix: true }),
-  pages: defineUrls(pages, { hosts, isWwwTenantPrefix: true }),
+  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform

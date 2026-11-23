@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['laget.se', 'www.laget.se'], tenants: ['laget.se'] }
@@ -21,9 +21,8 @@ const pages = pageRows([{ key: 'team', main: '{scheme}://{host}/{team}/{*}' }])
 export const laget = {
   hosts,
   feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
-  pages: defineUrls(pages, {
+  pages: definePageUrls(pages, {
     hosts: { exact: hosts.exact },
     checks,
-    isFallThrough: true,
   }),
 } satisfies Platform

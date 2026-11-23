@@ -1,7 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 // A site is known only by its markup, so its feeds are built under the portal or folder URL the
 // page prints and claimed on no host. The search feed carries the search page's query as it is.
@@ -20,5 +20,5 @@ const pages = pageRows([])
 
 export const plone = {
   feeds: defineFeedUrls('plone', feeds),
-  pages: defineUrls(pages),
+  pages: definePageUrls(pages),
 } satisfies Platform
