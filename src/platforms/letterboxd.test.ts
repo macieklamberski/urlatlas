@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { letterboxd } from './letterboxd.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
   ['http://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
   ['https://www.letterboxd.com/alice/rss', { key: 'letterboxd:diary' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://www.letterboxd.com/journal/rss', { key: 'letterboxd:journal' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
@@ -20,7 +21,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.letterboxd.com/journal/rss/', 'https://letterboxd.com/journal/rss/'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://letterboxd.com/dave', 'member', { username: 'dave' }],
   ['https://letterboxd.com/dave/films/', 'member', { username: 'dave', tail: 'films' }],
   ['https://letterboxd.com/dave/films/diary/', 'member', { username: 'dave', tail: 'films/diary' }],
@@ -52,7 +53,7 @@ const refusedPageValues: Array<string> = [
 
 describe('letterboxd', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(letterboxd.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -130,7 +131,7 @@ describe('letterboxd', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [letterboxd])).toBe(expected)
     })
 

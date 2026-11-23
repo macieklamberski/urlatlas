@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { hatenaAntenna } from './hatenaAntenna.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://a.hatena.ne.jp/alice/rss', { key: 'hatena-antenna:antenna' }],
   ['https://a.hatena.ne.jp/alice/rss', { key: 'hatena-antenna:antenna' }],
   ['http://a.hatena.ne.jp/alice/rss?gid=12345', { key: 'hatena-antenna:group' }],
@@ -11,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://a.hatena.ne.jp/alice/rss?gid=null', { key: 'hatena-antenna:group' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://a.hatena.ne.jp/alice/', 'antenna', { username: 'alice' }],
   ['https://a.hatena.ne.jp/Alice-Smith/', 'antenna', { username: 'Alice-Smith' }],
   ['https://a.hatena.ne.jp/alice/simple', 'antenna', { username: 'alice', tail: 'simple' }],
@@ -49,7 +50,7 @@ const refusedPageValues: Array<string> = [
 
 describe('hatenaAntenna', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hatenaAntenna.feeds.getFeedHint(value)).toEqual(expected)
     })
 

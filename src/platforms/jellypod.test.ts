@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { jellypod } from './jellypod.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
   ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('jellypod', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(jellypod.feeds.getFeedHint(value)).toEqual(expected)
     })
 

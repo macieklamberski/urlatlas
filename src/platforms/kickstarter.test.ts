@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { kickstarter } from './kickstarter.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
   ['https://www.kickstarter.com/projects/12345/example/posts.atom', { key: 'kickstarter:updates' }],
   ['https://kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
@@ -15,7 +16,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://kickstarter.com/pages/example.atom', { key: 'kickstarter:page' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://kickstarter.com/projects/alice/example/posts.atom',
     'https://www.kickstarter.com/projects/alice/example/posts.atom',
@@ -32,14 +33,14 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://kickstarter.com/pages/example.atom', 'https://www.kickstarter.com/pages/example.atom'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://www.kickstarter.com/projects/alice/example/posts.atom',
   'https://www.kickstarter.com/projects/feed.atom',
   'https://www.kickstarter.com/pages/example.atom',
   'https://kickstarter.com/projects/alice/example',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.kickstarter.com/projects/creator/project',
     'project',
@@ -91,7 +92,7 @@ const refusedPageValues: Array<string> = [
 
 describe('kickstarter', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(kickstarter.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -197,11 +198,11 @@ describe('kickstarter', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [kickstarter])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [kickstarter])).toBeUndefined()
     })
   })

@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -15,7 +16,7 @@ const checks = { username: isUsername, id: digitsRegex }
 
 // `/new/{format}` and `/popular/{format}` read before `/{username}/{format}`, so the site-wide
 // feeds keep their own keys. A huffduff id is digits.
-const feeds = [
+const feeds = feedRows([
   { key: 'new', main: 'https://huffduffer.com/new/rss', format: 'rss' },
   { key: 'new', main: 'https://huffduffer.com/new/atom', format: 'atom' },
   { key: 'new', main: 'https://huffduffer.com/new/json', format: 'json' },
@@ -69,9 +70,9 @@ const feeds = [
     main: 'https://huffduffer.com/{username}/collective/json',
     format: 'json',
   },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'home', main: 'https://huffduffer.com' },
   { key: 'popular', main: 'https://huffduffer.com/popular/{*}' },
   { key: 'search', main: 'https://huffduffer.com/search/{*}?q={query}' },
@@ -80,7 +81,7 @@ const pages = [
   { key: 'related', main: 'https://huffduffer.com/{username}/{id}/related/{*}' },
   { key: 'huffduff', main: 'https://huffduffer.com/{username}/{id}/{*}' },
   { key: 'profile', main: 'https://huffduffer.com/{username}/{*}' },
-] as const
+])
 
 export const huffduffer = {
   hosts,

@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['micro.blog'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'category',
     main: '{scheme}://{host}/categories/{category}/feed.xml',
@@ -29,14 +30,14 @@ const feeds = [
   { key: 'posts', main: '{scheme}://{host}/feed.json', format: 'json' },
   { key: 'podcast', main: '{scheme}://{host}/podcast.xml', format: 'rss' },
   { key: 'podcast', main: '{scheme}://{host}/podcast.json', format: 'json' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'category', main: '{scheme}://{host}/categories/{category}/{*}' },
   { key: 'archive', main: '{scheme}://{host}/archive/{*}' },
   { key: 'photos', main: '{scheme}://{host}/photos/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const microblog = {
   hosts,

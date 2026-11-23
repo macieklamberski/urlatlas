@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
 const checks = { locale: isLocale }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feeds.ivoox.com/feed_fg_f{podcastId}_filtro_1.xml',
@@ -25,11 +26,11 @@ const feeds = [
     key: 'playlist',
     main: 'https://www.ivoox.com/{locale}/itunes-feed_fp_{playlistId}-_{date}_{page}.xml',
   },
-] as const
+])
 
 // A show's page ends in `_sq_f{podcastId}_{page}.html` and an episode's in
 // `_rf_{episodeId}_{page}.html`, under any slug.
-const pages = [
+const pages = pageRows([
   {
     key: 'podcast',
     main: 'https://www.ivoox.com/{slug}_sq_f{podcastId}_{page}.html',
@@ -42,7 +43,7 @@ const pages = [
     aliases: ['https://www.ivoox.com/{locale}/{slug}_rf_{episodeId}_{page}.html'],
     checks: { episodeId: digitsRegex, page: digitsRegex },
   },
-] as const
+])
 
 export const ivoox = {
   hosts,

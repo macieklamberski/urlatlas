@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, hexOrHyphenRegex } from '../utils/urls.js'
 
@@ -10,15 +11,15 @@ const checks = { id: digitsRegex, guid: hexOrHyphenRegex }
 
 // A feed on a client's custom domain carries nothing that names Legistar, so the table claims a
 // feed only on a Legistar host and builds it on any.
-const feeds = [
+const feeds = feedRows([
   { key: 'legislation', main: '{scheme}://{host}/Feed.ashx?M=LD&ID={id}&GUID={guid}' },
   {
     key: 'meeting',
     main: '{scheme}://{host}/Feed.ashx?M=CalendarDetail&ID={id}&GUID={guid}',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const legistar = {
   hosts,

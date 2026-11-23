@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { reddit } from './reddit.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.reddit.com/.rss', { key: 'reddit:posts' }],
   ['https://reddit.com/.rss', { key: 'reddit:posts' }],
   ['http://www.reddit.com/.rss', { key: 'reddit:posts' }],
@@ -58,7 +59,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://old.reddit.com/user/alice/m/examplemulti/.rss', { key: 'reddit:multireddit' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['https://reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
   ['http://www.reddit.com/r/examplesub.rss', 'https://www.reddit.com/r/examplesub/.rss'],
@@ -221,7 +222,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const mainUrls: Array<string> = [
+const feedMainUrls: Array<string> = [
   'https://www.reddit.com/.rss',
   'https://www.reddit.com/.rss?limit=5',
   'https://www.reddit.com/top/.rss',
@@ -253,14 +254,14 @@ const mainUrls: Array<string> = [
   'https://www.reddit.com/subreddits/new/.rss',
 ]
 
-const trailingSlashUrls: Array<string> = [
+const feedTrailingSlashUrls: Array<string> = [
   'https://www.reddit.com/.rss/',
   'https://www.reddit.com/r/examplesub/.rss/',
   'https://www.reddit.com/r/examplesub.rss/',
   'https://www.reddit.com/r/examplesub/top/.rss/',
 ]
 
-const pageUrls: Array<string> = [
+const feedPageUrls: Array<string> = [
   'https://www.reddit.com/',
   'https://www.reddit.com/r/examplesub',
   'https://www.reddit.com/r/examplesub/',
@@ -273,7 +274,7 @@ const pageUrls: Array<string> = [
 
 describe('reddit', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(reddit.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -586,19 +587,19 @@ describe('reddit', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [reddit])).toBe(expected)
     })
 
-    it.each(mainUrls)('should return undefined for %s, already a main URL', (value) => {
+    it.each(feedMainUrls)('should return undefined for %s, already a main URL', (value) => {
       expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
     })
 
-    it.each(trailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
+    it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
       expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
     })
 
-    it.each(pageUrls)('should return undefined for the page %s', (value) => {
+    it.each(feedPageUrls)('should return undefined for the page %s', (value) => {
       expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
     })
 

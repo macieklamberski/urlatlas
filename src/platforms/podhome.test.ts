@@ -3,7 +3,7 @@ import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { podhome } from './podhome.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000',
   'http://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000',
   'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000/',
@@ -14,7 +14,7 @@ const claimedValues: Array<string> = [
 
 describe('podhome', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the podcast hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
       const expected: FeedHint = { key: 'podhome:podcast' }
 
       expect(podhome.feeds.getFeedHint(value)).toEqual(expected)

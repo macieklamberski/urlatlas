@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['f.hatena.ne.jp'] }
@@ -25,7 +26,7 @@ const isFolder = (value: string): boolean => {
 
 const checks = { username: isUsername, folder: isFolder }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'photos', main: 'https://f.hatena.ne.jp/{username}/rss' },
   { key: 'model', main: 'https://f.hatena.ne.jp/{username}/rss?model={model}' },
   { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },
@@ -43,9 +44,9 @@ const feeds = [
     main: 'https://f.hatena.ne.jp/focallength/{focalLength}?mode=rss',
   },
   { key: 'color', main: 'https://f.hatena.ne.jp/fotocolor/{color}?mode=rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const hatenaFotolife = {
   hosts,

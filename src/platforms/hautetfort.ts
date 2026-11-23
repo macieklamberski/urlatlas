@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -12,18 +13,18 @@ const hosts = {
   ],
 }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'category', main: '{scheme}://{host}/{category}/index.rss' },
   { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
   { key: 'posts', main: '{scheme}://{host}/index.rss', format: 'rss' },
-] as const
+])
 
 // A category page sits one segment deep or under /archives/category. A dotted segment is a file.
-const pages = [
+const pages = pageRows([
   { key: 'category', main: '{scheme}://{host}/archives/category/{category}/{*}' },
   { key: 'category', main: '{scheme}://{host}/{category}', checks: { category: dotlessRegex } },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const hautetfort = {
   hosts,

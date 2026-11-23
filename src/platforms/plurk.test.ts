@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { plurk } from './plurk.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.plurk.com/alice.xml', { key: 'plurk:plurks' }],
   ['https://www.plurk.com/user/alice.xml', { key: 'plurk:plurks' }],
   ['https://plurk.com/alice.xml', { key: 'plurk:plurks' }],
@@ -12,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://plurk.com/p/abc123.xml', { key: 'plurk:responses' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.plurk.com/user/alice.xml', 'https://www.plurk.com/alice.xml'],
   ['https://plurk.com/user/alice.xml', 'https://www.plurk.com/alice.xml'],
   ['https://plurk.com/alice.xml', 'https://www.plurk.com/alice.xml'],
@@ -23,7 +24,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('plurk', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(plurk.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -116,7 +117,7 @@ describe('plurk', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [plurk])).toBe(expected)
     })
 

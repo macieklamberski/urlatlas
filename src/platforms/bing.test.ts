@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bing } from './bing.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
   ['https://www.bing.com/search?format=rss&q=rss', { key: 'bing:search' }],
   ['https://bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://cn.bing.com/news/search?q=rss&format=rss', { key: 'bing:news' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.bing.com/search?q=rss&format=rss', 'https://www.bing.com/search?format=rss&q=rss'],
   ['https://bing.com/search?q=rss&format=rss', 'https://bing.com/search?format=rss&q=rss'],
   ['https://cn.bing.com/search?q=rss&format=rss', 'https://cn.bing.com/search?format=rss&q=rss'],
@@ -24,7 +25,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://www.bing.com/search?q=feedscout&form=QBLH',
     'search',
@@ -77,7 +78,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bing', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bing.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -204,7 +205,7 @@ describe('bing', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bing])).toBe(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigCartel } from './bigCartel.js'
+import type { FeedClaimCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bigcartel.com/products.rss', { key: 'big-cartel:products' }],
   ['http://alice.bigcartel.com/products.rss', { key: 'big-cartel:products' }],
   ['https://ALICE.bigcartel.com/products.rss', { key: 'big-cartel:products' }],
@@ -13,7 +14,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('bigCartel', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bigCartel.feeds.getFeedHint(value)).toEqual(expected)
     })
 

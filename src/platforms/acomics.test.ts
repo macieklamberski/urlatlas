@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acomics } from './acomics.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acomics.ru/~DaveComic/rss', { key: 'acomics:issues' }],
   ['https://acomics.ru/~DaveComic/rss/', { key: 'acomics:issues' }],
   ['http://www.acomics.ru/~Example/rss', { key: 'acomics:issues' }],
@@ -12,13 +13,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.acomics.ru/-Alicecomic/rss', { key: 'acomics:subscriptions' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://acomics.ru/~DaveComic/rss', 'https://acomics.ru/~DaveComic/rss'],
   ['http://www.acomics.ru/~Example/rss', 'https://acomics.ru/~Example/rss'],
   ['https://www.acomics.ru/-Alicecomic/rss', 'https://acomics.ru/-Alicecomic/rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
   ['https://acomics.ru/~carolcomic/819', 'comic', { comic: 'carolcomic', tail: '819' }],
   ['https://acomics.ru/-Alicecomic', 'user', { username: 'Alicecomic' }],
@@ -38,7 +39,7 @@ const refusedPageValues: Array<string> = [
 
 describe('acomics', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(acomics.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -127,7 +128,7 @@ describe('acomics', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [acomics])).toBe(expected)
     })
 

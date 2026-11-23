@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['are.na', 'www.are.na'] }
@@ -30,18 +31,18 @@ const isChannel = (value: string): boolean => {
 const checks = { username: isUsername, channel: isChannel }
 
 // `/editorial/feed/rss` reads before `/{username}/feed/rss`, so it reads as the editorial feed.
-const feeds = [
+const feeds = feedRows([
   { key: 'editorial', main: 'https://www.are.na/editorial/feed/rss' },
   { key: 'profile', main: 'https://www.are.na/{username}/feed/rss' },
   { key: 'channel', main: 'https://www.are.na/{username}/{channel}/feed/rss' },
-] as const
+])
 
 // A profile view such as `/alice/followers` is no channel, so it reads as the profile row.
-const pages = [
+const pages = pageRows([
   { key: 'editorial', main: 'https://www.are.na/editorial/{*}' },
   { key: 'channel', main: 'https://www.are.na/{username}/{channel}/{*}' },
   { key: 'profile', main: 'https://www.are.na/{username}/{*}' },
-] as const
+])
 
 export const arena = {
   hosts,

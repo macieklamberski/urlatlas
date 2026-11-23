@@ -2,8 +2,9 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedFormat, FeedHint, UrlParams } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blogspot.com/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
   ['https://example.blogspot.de/rss.xml', { key: 'blogspot:posts', format: 'rss' }],
   [
@@ -89,7 +90,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const refusedUrls = [
+const feedRefusedUrls = [
   'https://example.blogspot.com/search/label/News',
   'https://www.blogspot.com/feeds/posts/default',
   'https://blog.example.blogspot.com/feeds/posts/default',
@@ -103,7 +104,7 @@ type FeedKey = Parameters<typeof blogspot.feeds.getFeedUrl>[0]
 
 type HostCase = [string, FeedKey, FeedFormat, UrlParams]
 
-const hostCases: Array<HostCase> = [
+const feedHostCases: Array<HostCase> = [
   ['http://www.example.org/feeds/posts/default', 'posts', 'atom', {}],
   ['http://www.example.org/feeds/posts/default?alt=rss', 'posts', 'rss', {}],
   ['http://www.example.org/feeds/posts/summary', 'posts-summary', 'atom', {}],
@@ -145,7 +146,7 @@ const hostCases: Array<HostCase> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.blogspot.de/feeds/posts/default',
     'https://example.blogspot.com/feeds/posts/default',
@@ -233,7 +234,7 @@ describe('blogspot', () => {
       expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -263,7 +264,7 @@ describe('blogspot', () => {
       expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(refusedUrls)('should return undefined for %s', (value) => {
+    it.each(feedRefusedUrls)('should return undefined for %s', (value) => {
       expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
@@ -272,7 +273,7 @@ describe('blogspot', () => {
     const customDomainPage = 'http://www.example.org/2024/01/post.html'
     const countryDomainPage = 'http://example.blogspot.de/2024/01/post.html'
 
-    it.each(hostCases)(
+    it.each(feedHostCases)(
       'should write %s for a page on its own domain',
       (expected, key, format, value) => {
         const pageFeeds = blogspot.feeds.forUrl(customDomainPage)
@@ -386,7 +387,7 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
 
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
     })
 

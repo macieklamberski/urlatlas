@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { livejournal } from './livejournal.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
   ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
   ['http://alice-b.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
@@ -49,7 +50,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.livejournal.com/data/rss',
   'https://alice.livejournal.com/data/rss/',
   'https://alice.livejournal.com/data/atom',
@@ -64,7 +65,7 @@ const leftAloneUrls = [
 
 describe('livejournal', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(livejournal.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -272,7 +273,7 @@ describe('livejournal', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livejournal])).toBeUndefined()
     })
   })

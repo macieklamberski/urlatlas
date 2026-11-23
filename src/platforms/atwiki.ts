@@ -1,11 +1,12 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['w.atwiki.jp'] }
 
 // The wiki also serves its rss10.xml at /rss, a spelling feeds are stored under but never built.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'updated-pages',
     main: 'https://w.atwiki.jp/{wiki}/rss10.xml',
@@ -14,9 +15,9 @@ const feeds = [
   },
   { key: 'updated-pages', main: 'https://w.atwiki.jp/{wiki}/feed.atom', format: 'atom' },
   { key: 'new-pages', main: 'https://w.atwiki.jp/{wiki}/rss10_new.xml', format: 'rdf' },
-] as const
+])
 
-const pages = [{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}/{*}' }] as const
+const pages = pageRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}/{*}' }])
 
 export const atwiki = {
   hosts,

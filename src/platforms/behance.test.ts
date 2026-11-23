@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { behance } from './behance.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
   ['https://behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
   ['http://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://www.behance.net/feeds/projects', { key: 'behance:projects' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://behance.net/feeds/user?username=alice',
     'https://www.behance.net/feeds/user?username=alice',
@@ -29,7 +30,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
@@ -61,7 +62,7 @@ const refusedPageValues: Array<string> = [
 
 describe('behance', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(behance.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -152,7 +153,7 @@ describe('behance', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [behance])).toBe(expected)
     })
 

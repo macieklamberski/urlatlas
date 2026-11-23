@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { substack } from './substack.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.substack.com/feed', { key: 'substack:newsletter' }],
   ['https://example.substack.com/feed.xml', { key: 'substack:newsletter' }],
   ['https://example.substack.com/feed.rss', { key: 'substack:newsletter' }],
@@ -33,7 +34,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.substack.com/feed.xml', 'https://example.substack.com/feed'],
   ['https://example.substack.com/feed.rss', 'https://example.substack.com/feed'],
   ['http://example.substack.com/feed.xml', 'http://example.substack.com/feed'],
@@ -57,7 +58,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('substack', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(substack.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -440,7 +441,7 @@ describe('substack', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [substack])).toBe(expected)
     })
 

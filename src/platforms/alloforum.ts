@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -9,7 +10,7 @@ const hosts = { tenants: ['alloforum.com'] }
 const checks = { subcategoryId: digitsRegex }
 
 // The subcategory row comes first, since a subcategory feed also fits the category template.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'subcategory',
     main: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}-{subcategorySlug}-s{subcategoryId}.xml',
@@ -19,9 +20,9 @@ const feeds = [
     main: '{scheme}://{host}/derniers-sujets-{slug}-c{categoryId}.xml',
   },
   { key: 'latest-topics', main: '{scheme}://{host}/derniers-sujets.xml' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const alloforum = {
   hosts,

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -8,12 +9,12 @@ const hosts = { exact: ['audioboom.com', 'www.audioboom.com'] }
 // A channel id and a playlist id are digits.
 const checks = { channelId: digitsRegex, playlistId: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'podcast', main: 'https://audioboom.com/channels/{channelId}.rss' },
   { key: 'playlist', main: 'https://audioboom.com/playlists/{playlistId}.rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const audioboom = {
   hosts,

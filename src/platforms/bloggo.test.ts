@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggo } from './bloggo.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dave.bloggo.nu/feed/', { key: 'bloggo:posts' }],
   ['http://bobchess.bloggo.nu/feed', { key: 'bloggo:posts' }],
   ['https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/', { key: 'bloggo:post-comments' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://dave.bloggo.nu/feed/',
   'http://bobchess.bloggo.nu/feed',
   'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/',
@@ -22,7 +23,7 @@ const leftAloneUrls = [
   'https://example.com/feed/',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   [
     'https://alice.bloggo.nu/Min-forsta-resa/',
@@ -63,7 +64,7 @@ const refusedPageValues: Array<string> = [
 
 describe('bloggo', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bloggo.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -179,7 +180,7 @@ describe('bloggo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggo])).toBeUndefined()
     })
   })

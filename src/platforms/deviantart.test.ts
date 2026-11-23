@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { deviantart } from './deviantart.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
     { key: 'deviantart:deviations' },
@@ -21,7 +22,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://backend.deviantart.com/rss.xml?q=special:dd', { key: 'deviantart:daily-deviations' }],
 ]
 
-const encodedCases: Array<[string, FeedHint]> = [
+const feedEncodedCases: Array<FeedClaimCase> = [
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=by%3Aalice%20sort%3Atime%20meta%3Aall',
     { key: 'deviantart:deviations' },
@@ -49,7 +50,7 @@ const encodedCases: Array<[string, FeedHint]> = [
   ['https://backend.deviantart.com/rss.xml?q=special%3Add', { key: 'deviantart:daily-deviations' }],
 ]
 
-const deviationsSpellings = [
+const feedDeviationsSpellings = [
   'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice',
   'https://backend.deviantart.com/rss.xml?q=by%3Aalice&type=gallery',
   'https://backend.deviantart.com/rss.xml?q=by%3Aalice',
@@ -58,7 +59,7 @@ const deviationsSpellings = [
   'http://backend.deviantart.com/rss.xml?q=by%3Aalice&type=gallery',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice',
     'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation',
@@ -97,7 +98,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://deviantart.com/alice', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/alice', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/alice/', 'profile', { username: 'alice' }],
@@ -152,15 +153,15 @@ const refusedPageValues: Array<string> = [
 
 describe('deviantart', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(encodedCases)('should return the hint of the encoded %s', (value, expected) => {
+    it.each(feedEncodedCases)('should return the hint of the encoded %s', (value, expected) => {
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it.each(deviationsSpellings)('should return the deviations hint for %s', (value) => {
+    it.each(feedDeviationsSpellings)('should return the deviations hint for %s', (value) => {
       const expected: FeedHint = { key: 'deviantart:deviations' }
 
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
@@ -387,7 +388,7 @@ describe('deviantart', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [deviantart])).toBe(expected)
     })
 

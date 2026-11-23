@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { qiita } from './qiita.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://qiita.com/alice/feed', { key: 'qiita:posts' }],
   ['https://qiita.com/alice/feed.atom', { key: 'qiita:posts' }],
   ['http://www.qiita.com/alice/feed', { key: 'qiita:posts' }],
@@ -18,7 +19,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://qiita.com/official-columns/feed/atom/', { key: 'qiita:zine', format: 'atom' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://qiita.com/alice/feed.atom', 'https://qiita.com/alice/feed'],
   ['https://qiita.com/tags/cloudformation/feed.atom', 'https://qiita.com/tags/cloudformation/feed'],
   ['https://qiita.com/popular-items/feed.atom', 'https://qiita.com/popular-items/feed'],
@@ -29,7 +30,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://qiita.com/tags/python', 'tag', { tag: 'python' }],
   ['https://qiita.com/organizations/example', 'organization', { organization: 'example' }],
   ['https://qiita.com/popular-items', 'popularItems', {}],
@@ -61,7 +62,7 @@ const refusedPageValues: Array<string> = [
 
 describe('qiita', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(qiita.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -233,7 +234,7 @@ describe('qiita', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [qiita])).toBe(expected)
     })
 

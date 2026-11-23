@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { zenfolio } from './zenfolio.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bobphotography.zenfolio.com/recent.rss', { key: 'zenfolio:recent', format: 'rss' }],
   ['https://bobphotography.zenfolio.com/recent.atom', { key: 'zenfolio:recent', format: 'atom' }],
   ['https://bobphotography.zenfolio.com/featured.rss', { key: 'zenfolio:featured', format: 'rss' }],
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://bobphotography.zenfolio.com/recent.rss', { key: 'zenfolio:recent', format: 'rss' }],
 ]
 
-const unchangedValues: Array<string> = [
+const feedUnchangedValues: Array<string> = [
   'https://bobphotography.zenfolio.com/recent.rss',
   'http://bobphotography.zenfolio.com/recent.rss',
   'https://bobphotography.zenfolio.com/blog.atom',
@@ -25,7 +26,7 @@ const unchangedValues: Array<string> = [
 
 describe('zenfolio', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(zenfolio.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -180,7 +181,7 @@ describe('zenfolio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(unchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [zenfolio])).toBeUndefined()
     })
   })

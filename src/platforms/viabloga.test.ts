@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { viabloga } from './viabloga.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.viabloga.com/index.xml', { key: 'viabloga:posts', format: 'rss' }],
   ['http://alice.viabloga.com/atom.xml', { key: 'viabloga:posts', format: 'atom' }],
   ['http://alice.viabloga.com/atom', { key: 'viabloga:posts', format: 'atom' }],
@@ -16,12 +17,12 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.viabloga.com/cinema_full.xml', { key: 'viabloga:category', format: 'rss' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.viabloga.com/atom', 'http://alice.viabloga.com/atom.xml'],
   ['https://alice.viabloga.com/atom', 'https://alice.viabloga.com/atom.xml'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'http://alice.viabloga.com/index.xml',
   'http://alice.viabloga.com/atom.xml',
   'http://alice.viabloga.com/index.rdf',
@@ -33,7 +34,7 @@ const leftAloneUrls = [
   'http://example.com/atom',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['http://alice.viabloga.com/', 'blog', { host: 'alice.viabloga.com', scheme: 'http' }],
   [
     'http://alice.viabloga.com/news/canal-du-midi',
@@ -57,7 +58,7 @@ const refusedPageValues: Array<string> = [
 
 describe('viabloga', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(viabloga.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -251,11 +252,11 @@ describe('viabloga', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [viabloga])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [viabloga])).toBeUndefined()
     })
   })

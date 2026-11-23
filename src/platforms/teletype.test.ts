@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { teletype } from './teletype.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://teletype.in/rss/bob', { key: 'teletype:posts', format: 'rss' }],
   ['https://teletype.in/atom/bob', { key: 'teletype:posts', format: 'atom' }],
   ['http://teletype.in/rss/bob', { key: 'teletype:posts', format: 'rss' }],
@@ -14,12 +15,12 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://teletype.in/rss/bob', 'https://teletype.in/rss/bob'],
   ['http://teletype.in/atom/bob', 'https://teletype.in/atom/bob'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://teletype.in/rss/bob',
   'https://teletype.in/atom/bob',
   'https://teletype.in/atom/bob/',
@@ -29,7 +30,7 @@ const leftAloneUrls = [
 
 describe('teletype', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(teletype.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -109,11 +110,11 @@ describe('teletype', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [teletype])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [teletype])).toBeUndefined()
     })
   })

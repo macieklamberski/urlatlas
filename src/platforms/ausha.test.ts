@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ausha } from './ausha.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feed.ausha.co/abc123', { key: 'ausha:podcast' }],
   ['http://feed.ausha.co/abc123', { key: 'ausha:podcast' }],
   ['https://feed.ausha.co/abc123/', { key: 'ausha:podcast' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://podcast.ausha.co/my-show',
     'show',
@@ -53,7 +54,7 @@ const refusedPageValues: Array<string> = [
 
 describe('ausha', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(ausha.feeds.getFeedHint(value)).toEqual(expected)
     })
 

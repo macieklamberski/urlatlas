@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint, UrlParams } from '../types.js'
+import type { FeedEntry, FeedFormat, UrlParams } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigcommerce } from './bigcommerce.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 
 type BigcommerceKey = Parameters<typeof bigcommerce.feeds.getFeedUrl>[0]
 
 const storeUrl = 'https://www.example.com/hats/'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://alice.mybigcommerce.com/rss.php?categoryid=18&type=rss',
     { key: 'bigcommerce:category-new-products', format: 'rss' },
@@ -103,7 +104,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const buildCases: Array<[BigcommerceKey, FeedFormat, UrlParams, string]> = [
+const feedBuildCases: Array<[BigcommerceKey, FeedFormat, UrlParams, string]> = [
   [
     'category-new-products',
     'rss',
@@ -170,7 +171,7 @@ const buildCases: Array<[BigcommerceKey, FeedFormat, UrlParams, string]> = [
   ['blog', 'atom', {}, 'https://www.example.com/rss.php?action=newblogs&type=atom'],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://alice.mybigcommerce.com/rss.php?categoryid=18',
     'https://alice.mybigcommerce.com/rss.php?categoryid=18&type=rss',
@@ -205,7 +206,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('bigcommerce', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(bigcommerce.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -290,7 +291,7 @@ describe('bigcommerce', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(buildCases)('should build the %s feed as %s', (key, format, value, expected) => {
+    it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
       const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
 
       expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
@@ -368,7 +369,7 @@ describe('bigcommerce', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { hatenablog } from './hatenablog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
   ['http://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
   ['https://alice.hatenablog.com/rss/', { key: 'hatenablog:posts', format: 'rss' }],
@@ -34,7 +35,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.hatenablog.com/rss',
   'http://alice.hatenablog.com/rss',
   'https://alice.hatenablog.com/rss/',
@@ -46,7 +47,7 @@ const leftAloneUrls = [
   'https://example.com/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://example.hatenablog.com/archive/category/tech',
     'category',
@@ -120,7 +121,7 @@ const refusedPageValues: Array<string> = [
 
 describe('hatenablog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hatenablog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -307,7 +308,7 @@ describe('hatenablog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hatenablog])).toBeUndefined()
     })
   })

@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { heyWorld } from './heyWorld.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
   ['http://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
   ['https://world.hey.com/alice/feed.atom/', { key: 'hey-world:blog' }],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://world.hey.com/bob', 'blog', { username: 'bob' }],
   ['https://world.hey.com/alice', 'blog', { username: 'alice' }],
   [
@@ -30,7 +31,7 @@ const refusedPageValues: Array<string> = [
 
 describe('heyWorld', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(heyWorld.feeds.getFeedHint(value)).toEqual(expected)
     })
 

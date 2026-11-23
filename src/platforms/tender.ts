@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['tenderapp.com'] }
@@ -13,7 +14,7 @@ const checks = { discussion: discussionRegex }
 // A site's root comes from its settings script, which a feed URL does not carry, so the table
 // claims a feed on a Tender host under its origin or `/help` only. A custom domain carries no
 // marker in the URL alone, so its feeds are built here but not claimed.
-const feeds = [
+const feeds = feedRows([
   { key: 'discussions', main: '{root}/discussions.atom' },
   { key: 'discussions', main: '{root}/help/discussions.atom' },
   { key: 'comments', main: '{root}/comments/recent.atom' },
@@ -26,9 +27,9 @@ const feeds = [
     aliases: ['{root}/discussions/{category}/{discussion}.atom'],
   },
   { key: 'discussion', main: '{root}/help/discussions/{category}/{discussion}.atom' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const tender = {
   hosts,

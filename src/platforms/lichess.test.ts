@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { lichess } from './lichess.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lichess.org/@/alice/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/@/Al-I_Ce/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/@/Lichess/blog.atom', { key: 'lichess:blog' }],
@@ -16,14 +17,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://lichess.org/blog/community.atom?lang=pt-BR', { key: 'lichess:community' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://lichess.org/@/alice/blog.atom', 'https://lichess.org/@/alice/blog.atom'],
   ['https://www.lichess.org/@/alice/blog.atom', 'https://lichess.org/@/alice/blog.atom'],
 ]
 
 describe('lichess', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(lichess.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -139,7 +140,7 @@ describe('lichess', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [lichess])).toBe(expected)
     })
 

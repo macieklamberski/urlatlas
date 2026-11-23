@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { mataroa } from './mataroa.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
   ['https://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://alice.mataroa.blog/rss/',
   'https://alice.mataroa.blog/rss',
   'http://alice.mataroa.blog/rss/',
@@ -20,7 +20,7 @@ const leftAloneUrls = [
 
 describe('mataroa', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(mataroa.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -98,7 +98,7 @@ describe('mataroa', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [mataroa])).toBeUndefined()
     })
   })

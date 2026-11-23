@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { fc2 } from './fc2.js'
 
 type Fc2Key = Parameters<typeof fc2.feeds.getFeedUrl>[0]
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.blog.fc2.com/?xml', { key: 'fc2:posts' }],
   ['https://alice.blog.fc2.com/?xml=', { key: 'fc2:posts' }],
   ['http://alice.blog26.fc2.com/?xml=', { key: 'fc2:posts' }],
@@ -24,7 +25,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.blog26.fc2.com/?xml&utag=travel', { key: 'fc2:tag' }],
 ]
 
-const buildCases: Array<[Fc2Key, UrlParams, string]> = [
+const feedBuildCases: Array<[Fc2Key, UrlParams, string]> = [
   ['posts', {}, 'https://alice.blog.fc2.com/?xml'],
   ['comments', {}, 'https://alice.blog.fc2.com/?comment&xml'],
   ['trackbacks', {}, 'https://alice.blog.fc2.com/?trackback&xml'],
@@ -32,13 +33,13 @@ const buildCases: Array<[Fc2Key, UrlParams, string]> = [
   ['tag', { tag: 'travel' }, 'https://alice.blog.fc2.com/?utag=travel&xml'],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.blog.fc2.com/?xml=', 'https://alice.blog.fc2.com/?xml'],
   ['http://alice.blog26.fc2.com/?xml=', 'http://alice.blog26.fc2.com/?xml'],
   ['https://alice.blog26.fc2.com/?comment=&xml=', 'https://alice.blog26.fc2.com/?comment&xml'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://someone.blog.fc2.com/', 'blog', { host: 'someone.blog.fc2.com', scheme: 'https' }],
   [
     'https://someone.blog123.fc2.com/',
@@ -89,7 +90,7 @@ const refusedPageValues: Array<string> = [
 
 describe('fc2', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(fc2.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -179,7 +180,7 @@ describe('fc2', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(buildCases)('should build the %s feed of a blog', (key, value, expected) => {
+    it.each(feedBuildCases)('should build the %s feed of a blog', (key, value, expected) => {
       const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/blog-entry-1.html')
 
       expect(pageFeeds?.getFeedUrl(key, value)).toBe(expected)
@@ -244,7 +245,7 @@ describe('fc2', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [fc2])).toBe(expected)
     })
 

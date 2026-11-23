@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { openedition } from './openedition.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://journals.openedition.org/example/backend?format=rssdocuments',
     { key: 'openedition:documents' },
@@ -78,7 +79,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://journals.openedition.org/example/backend.html?format=rssdocuments',
     'https://journals.openedition.org/example/backend?format=rssdocuments',
@@ -133,7 +134,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://journals.openedition.org/example/backend?format=rssdocuments',
   'https://journals.openedition.org/example/backend?format=rssdocuments&identity=12345',
   'https://journals.openedition.org/example/backend?descriptionlength=800&format=rssdocuments&getreviews=1&idcontainer=12345',
@@ -143,7 +144,7 @@ const leftAloneUrls = [
   'https://books.openedition.org/example/backend/?format=rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://journals.openedition.org/example/',
     'journal',
@@ -193,7 +194,7 @@ const refusedPageValues: Array<string> = [
 
 describe('openedition', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(openedition.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -341,11 +342,11 @@ describe('openedition', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [openedition])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [openedition])).toBeUndefined()
     })
 

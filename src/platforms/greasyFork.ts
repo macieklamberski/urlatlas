@@ -1,6 +1,7 @@
 import { isLocale } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -14,7 +15,7 @@ const checks = { locale: isLocale, userId: digitsRegex }
 // The feeds answer with a redirect to an HTML page without a locale in the path. A user feed lists
 // only the scripts in the locale's language unless `filter_locale=0` is set, while the user page
 // lists them all.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'user',
     main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}&filter_locale=0',
@@ -24,9 +25,9 @@ const feeds = [
   { key: 'new', main: '{scheme}://{host}/{locale}/scripts.atom?sort=created' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const greasyFork = {
   hosts,

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -12,7 +13,7 @@ const checks = { journal: dotlessRegex }
 // documents feed narrows to one entity, such as an issue, by `identity`, and to one index entry
 // by `idcontainer`. The page URL does not say which kind of entity it shows, and an article id
 // gives an empty feed, so those two are claimed and never built.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'documents',
     main: 'https://journals.openedition.org/{journal}/backend?format=rssdocuments',
@@ -53,16 +54,16 @@ const feeds = [
       'https://journals.openedition.org/{journal}/?page=backend&format=rssdocuments&type=review',
     ],
   },
-] as const
+])
 
 // A journal page is read on the host as written, never with `www` in front of it.
-const pages = [
+const pages = pageRows([
   {
     key: 'journal',
     main: '{scheme}://{host}/{journal}/{*}',
     checks: { host: /^journals\.openedition\.org$/ },
   },
-] as const
+])
 
 export const openedition = {
   hosts,

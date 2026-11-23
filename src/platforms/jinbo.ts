@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
@@ -12,7 +13,7 @@ const isListedHost = (value: string): boolean => {
 
 const checks = { host: isListedHost }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'category',
     main: 'https://blog.jinbo.net/{username}/rss/category/{categoryId}',
@@ -57,12 +58,12 @@ const feeds = [
   },
   { key: 'lines', main: 'https://blog.jinbo.net/{username}/rss/line', format: 'rss' },
   { key: 'lines', main: 'https://blog.jinbo.net/{username}/atom/line', format: 'atom' },
-] as const
+])
 
 // A dotted first segment, as favicon.ico, is a file at the root. A post page is
 // /{username}/{postId}. A category named by text answers an empty feed under another category's
 // title, so only a numbered one is a category page.
-const pages = [
+const pages = pageRows([
   {
     key: 'category',
     main: '{scheme}://{host}/{username}/category/{categoryId}/{*}',
@@ -79,7 +80,7 @@ const pages = [
     checks: { username: dotlessRegex, postId: digitsRegex },
   },
   { key: 'blog', main: '{scheme}://{host}/{username}/{*}', checks: { username: dotlessRegex } },
-] as const
+])
 
 export const jinbo = {
   hosts,

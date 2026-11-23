@@ -1,17 +1,18 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['jimdofree.com'] }
 
 // A site on its own domain is known only by its header, so its feeds are built here but not
 // claimed. A post's tag links the blog narrowed to that tag, `/?tag={tag}`.
-const feeds = [
+const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/rss/blog' },
   { key: 'blog-tag', main: '{scheme}://{host}/rss/blog/{tag}' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const jimdo = {
   hosts,

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['noticeable.news'] }
@@ -11,16 +12,16 @@ const checks = { label: labelRegex }
 
 // A newspage serves its feeds on its own host, custom domains too. The `feed.*` rows read before
 // the label rows, so a label named feed reads as the newspage feed.
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/feed.rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}/feed.atom', format: 'atom' },
   { key: 'posts', main: '{scheme}://{host}/feed.json', format: 'json' },
   { key: 'label', main: '{scheme}://{host}/{label}.rss', format: 'rss' },
   { key: 'label', main: '{scheme}://{host}/{label}.atom', format: 'atom' },
   { key: 'label', main: '{scheme}://{host}/{label}.json', format: 'json' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const noticeable = {
   hosts,

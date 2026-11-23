@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['serve.podhome.fm'] }
@@ -11,9 +12,9 @@ const feedIdRegex =
 
 const checks = { feedId: feedIdRegex }
 
-const feeds = [{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{feedId}' }] as const
+const feeds = feedRows([{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{feedId}' }])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const podhome = {
   hosts,

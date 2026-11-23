@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -10,7 +11,7 @@ const checks = { topicId: digitsRegex }
 
 // The feeds of a forum from its root, which a platform subdomain serves from and an install on its
 // own domain can put under a sub-path its markup names.
-const feeds = [
+const feeds = feedRows([
   { key: 'topic', main: '{root}/t/{slug}/{topicId}.rss' },
   { key: 'activity', main: '{root}/u/{username}/activity.rss' },
   { key: 'category', main: '{root}/c/{category*}.rss' },
@@ -24,9 +25,9 @@ const feeds = [
   { key: 'top', main: '{root}/top.rss' },
   { key: 'latest', main: '{root}/latest.rss' },
   { key: 'posts', main: '{root}/posts.rss' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const discourse = {
   hosts,

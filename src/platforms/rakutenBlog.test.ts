@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { rakutenBlog } from './rakutenBlog.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.plaza.rakuten.ne.jp/alicestaff/rss/', { key: 'rakuten-blog:posts' }],
   ['http://api.plaza.rakuten.ne.jp/alicestaff/rss/', { key: 'rakuten-blog:posts' }],
   ['https://api.plaza.rakuten.ne.jp/alicestaff/', { key: 'rakuten-blog:posts' }],
   ['http://api.plaza.rakuten.ne.jp/alicestaff/', { key: 'rakuten-blog:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://api.plaza.rakuten.ne.jp/alicestaff/',
     'https://api.plaza.rakuten.ne.jp/alicestaff/rss/',
@@ -22,7 +23,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://plaza.rakuten.co.jp/example/', 'blog', { username: 'example' }],
   [
     'https://plaza.rakuten.co.jp/example/diary/201107010000/',
@@ -46,7 +47,7 @@ const refusedPageValues: Array<string> = [
 
 describe('rakutenBlog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(rakutenBlog.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -155,7 +156,7 @@ describe('rakutenBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [rakutenBlog])).toBe(expected)
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { paragraph } from './paragraph.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
   ['https://www.paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
   ['https://paragraph.com/@alice/feed', { key: 'paragraph:blog' }],
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://paragraph.com/@alice/feed', 'https://paragraph.com/@alice/rss.xml'],
   ['https://paragraph.com/@alice/rss', 'https://paragraph.com/@alice/rss.xml'],
   ['https://paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
@@ -26,7 +27,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://api.paragraph.com/blogs/rss/@alice', 'https://api.paragraph.com/blogs/rss/@alice'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://paragraph.com/@example', 'blog', { username: 'example' }],
   ['https://paragraph.com/@blog', 'blog', { username: 'blog' }],
   ['https://www.paragraph.com/@user', 'blog', { username: 'user' }],
@@ -47,7 +48,7 @@ const refusedPageValues: Array<string> = [
 
 describe('paragraph', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(paragraph.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -127,7 +128,7 @@ describe('paragraph', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [paragraph])).toBe(expected)
     })
 

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { exact: ['cnblogs.com', 'www.cnblogs.com'] }
 // A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
 const checks = { username: dotlessRegex }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'posts',
     main: 'https://www.cnblogs.com/{username}/rss',
@@ -17,9 +18,9 @@ const feeds = [
       'https://feed.cnblogs.com/blog/u/{blogId}/rss',
     ],
   },
-] as const
+])
 
-const pages = [{ key: 'blog', main: 'https://www.cnblogs.com/{username}/{*}' }] as const
+const pages = pageRows([{ key: 'blog', main: 'https://www.cnblogs.com/{username}/{*}' }])
 
 export const cnblogs = {
   hosts,

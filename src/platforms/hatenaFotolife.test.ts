@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { hatenaFotolife } from './hatenaFotolife.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
   ['https://f.hatena.ne.jp/bob%2Dcam/rss', { key: 'hatena-fotolife:photos' }],
   ['http://f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
@@ -33,7 +33,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://f.hatena.ne.jp/fotocolor/wg?mode=rss', { key: 'hatena-fotolife:color' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
   ['https://www.f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
   ['http://f.hatena.ne.jp/userlist?mode=rss', 'https://f.hatena.ne.jp/userlist?mode=rss'],
@@ -50,7 +50,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('hatenaFotolife', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hatenaFotolife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -309,7 +309,7 @@ describe('hatenaFotolife', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(expected)
     })
 

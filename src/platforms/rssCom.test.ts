@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { rssCom } from './rssCom.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://media.rss.com/alice-show/feed.xml',
   'http://media.rss.com/alice-show/feed.xml',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://rss.com/podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
   ['https://rss.com/es/podcasts/podcasting101', 'podcast', { locale: 'es', show: 'podcasting101' }],
   [
@@ -38,7 +39,7 @@ const refusedPageValues: Array<string> = [
 
 describe('rssCom', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the podcast hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
       const expected: FeedHint = { key: 'rss-com:podcast' }
 
       expect(rssCom.feeds.getFeedHint(value)).toEqual(expected)

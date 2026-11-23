@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -20,7 +21,7 @@ const newsletterChecks = { host: isPublicationHost }
 
 // A custom domain is read only from a profile page, so its feed is built here but not claimed.
 // The same feed answers at feed.xml and feed.rss.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'newsletter',
     main: '{scheme}://{host}/feed',
@@ -53,9 +54,9 @@ const feeds = [
     key: 'spotify-podcast',
     main: '{scheme}://{host}/feed/podcast/spotify/{token}/{publication}.rss',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const substack = {
   hosts,

@@ -1,18 +1,19 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. The feed is the view's own URL with the feed format in its query, and a view
 // without search-engine friendly URLs passes the routing parameters that name it.
-const feeds = [
+const feeds = feedRows([
   { key: 'view', main: '{root}?{query}&format=feed&type=rss', format: 'rss' },
   { key: 'view', main: '{root}?format=feed&type=rss', format: 'rss' },
   { key: 'view', main: '{root}?{query}&format=feed&type=atom', format: 'atom' },
   { key: 'view', main: '{root}?format=feed&type=atom', format: 'atom' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const joomla = {
   feeds: defineFeedUrls('joomla', feeds),

@@ -1,5 +1,6 @@
 import type { Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -31,7 +32,7 @@ const options: UrlTableOptions = { hosts: { exact: siteDomains, tenants: feedDom
 // Area 51 proposals and a network tag set. The network host, stackexchange.com, serves only the
 // network-wide feed and tag sets, and a user id there is a network profile id. So it is no
 // `{host}` of the table, and the last rows write it out.
-const feeds = [
+const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'tag', main: '{scheme}://{host}/feeds/tag/{tag}?sort={sort}' },
   {
@@ -56,9 +57,9 @@ const feeds = [
   { key: 'newest', main: '{scheme}://stackexchange.com/feeds/week' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'newest', main: '{scheme}://stackexchange.com/feeds/month' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const stackExchange = {
   hosts,

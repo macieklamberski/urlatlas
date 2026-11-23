@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
@@ -12,17 +13,17 @@ const checks = { id: digitsRegex, community: wordRegex }
 // A community's posts feed is its first library's feed, so a feed URL reads back as a library. A
 // topic feed narrows a library to one topic. The news alert row goes before the library rows,
 // whose `{id}` would read its suffixed id.
-const feeds = [
+const feeds = feedRows([
   { key: 'topic', main: '{scheme}://{host}/rss?c={id}&t={topic}' },
   { key: 'news-alerts', main: '{scheme}://{host}/rss?c={id},nofriends' },
   { key: 'library', main: '{scheme}://{host}/rss?c={id}' },
   { key: 'posts', main: '{scheme}://{host}/rss?c={id}' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'library', main: '{scheme}://{host}/community/{community}/library/{id}/{*}' },
   { key: 'community', main: '{scheme}://{host}/community/{community}/{*}' },
-] as const
+])
 
 export const bubblelife = {
   hosts,

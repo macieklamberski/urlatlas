@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { flipboard } from './flipboard.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://flipboard.com/@BobWrites.rss', { key: 'flipboard:profile' }],
   ['https://www.flipboard.com/@AliceDrives.rss', { key: 'flipboard:profile' }],
   ['http://flipboard.com/@AliceDrives.rss', { key: 'flipboard:profile' }],
@@ -19,12 +20,12 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://flipboard.com/Topic/aiart.rss', { key: 'flipboard:topic' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
   ['http://flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://flipboard.com/@BobWrites.rss',
   'https://flipboard.com/@carol3abc/cocina-espa%C3%B1ola-de-invierno-q4v8kz2mw.rss',
   'https://flipboard.com/topic/africanculture.rss',
@@ -32,7 +33,7 @@ const leftAloneUrls = [
   'https://example.com/@BobWrites.rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://flipboard.com/@example', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/', 'profile', { username: 'example' }],
   ['https://www.flipboard.com/@example', 'profile', { username: 'example' }],
@@ -69,7 +70,7 @@ const refusedPageValues: Array<string> = [
 
 describe('flipboard', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(flipboard.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -180,11 +181,11 @@ describe('flipboard', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [flipboard])).toBeUndefined()
     })
 

@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
@@ -10,7 +11,7 @@ const contentTypeRegex = /^(?:news|pr|social|image|video|audio|event)$/i
 
 const checks = { contentType: contentTypeRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'beat', main: '{scheme}://{host}/browse/rss/beat/{beat}' },
   { key: 'news', main: '{scheme}://{host}/browse/rss/news' },
   { key: 'press-releases', main: '{scheme}://{host}/browse/rss/pr' },
@@ -22,11 +23,11 @@ const feeds = [
   // The social posts from one network, which no newsroom page names.
   { key: 'social-network', main: '{scheme}://{host}/browse/rss/social/{network}' },
   { key: 'newsroom', main: '{scheme}://{host}/browse/rss' },
-] as const
+])
 
 // A newsroom lists its items by beat, named in letters, digits and hyphens, and by content type.
 // Any other page is the newsroom's.
-const pages = [
+const pages = pageRows([
   {
     key: 'beat',
     main: '{scheme}://{host}/browse/beat/{beat}',
@@ -34,7 +35,7 @@ const pages = [
   },
   { key: 'contentType', main: '{scheme}://{host}/browse/{contentType}' },
   { key: 'newsroom', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const newswire = {
   hosts,

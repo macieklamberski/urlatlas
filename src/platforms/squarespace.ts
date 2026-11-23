@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['squarespace.com'] }
@@ -7,7 +8,7 @@ const hosts = { tenants: ['squarespace.com'] }
 // A site on its own domain is known only by its marker, so only a feed on a squarespace.com site
 // is claimed. A Squarespace 5 site serves the `.xml` feeds, redirects them from https to http with
 // a jsessionid, and answers `?format=rss` with a page.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'collection',
     main: '{scheme}://{host}/{collection}?format=rss',
@@ -95,9 +96,9 @@ const feeds = [
     main: '{scheme}://{host}/{collection}/rss-comments.xml',
     aliases: ['{scheme}://{host}/{collection}/rss-comments.xml;jsessionid={session}'],
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const squarespace = {
   hosts,

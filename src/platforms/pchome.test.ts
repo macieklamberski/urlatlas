@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pchome } from './pchome.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://mypaper.pchome.com.tw/bob/rss?cid=55', { key: 'pchome:category' }],
   ['https://mypaper.pchome.com.tw/carol123/rss?cid=31', { key: 'pchome:category' }],
   ['http://mypaper.pchome.com.tw/carol123/rss?cid=31', { key: 'pchome:category' }],
@@ -11,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://mypaper.pchome.com.tw/carol123/rss', { key: 'pchome:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://mypaper.pchome.com.tw/carol123/rss', 'https://mypaper.pchome.com.tw/carol123/rss'],
   [
     'http://mypaper.pchome.com.tw/carol123/rss?cid=31',
@@ -19,7 +20,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://mypaper.pchome.com.tw/alice',
     'paper',
@@ -77,7 +78,7 @@ const refusedPageValues: Array<string> = [
 
 describe('pchome', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(pchome.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -193,7 +194,7 @@ describe('pchome', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pchome])).toBe(expected)
     })
 

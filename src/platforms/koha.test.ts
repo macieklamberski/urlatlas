@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { koha } from './koha.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss',
     { key: 'koha:search' },
@@ -36,7 +37,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl', { key: 'koha:news' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water&count=50&sort_by=acqdate_dsc&format=rss2',
     'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?count=50&format=rss&q=water&sort_by=acqdate_dsc',
@@ -53,7 +54,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('koha', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(koha.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -267,7 +268,7 @@ describe('koha', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [koha])).toBe(expected)
     })
 

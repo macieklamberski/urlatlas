@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { tenants: ['viabloga.com'] }
 // A category name carries no dot: its page is `/{category}.shtml`.
 const checks = { category: dotlessRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/index.xml', format: 'rss' },
   {
     key: 'posts',
@@ -27,12 +28,12 @@ const feeds = [
     format: 'rss',
     aliases: ['{scheme}://{host}/{category}_full.xml'],
   },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'category', main: '{scheme}://{host}/{category}.shtml' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const viabloga = {
   hosts,

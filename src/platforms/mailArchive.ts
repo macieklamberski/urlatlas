@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['mail-archive.com', 'www.mail-archive.com'] }
@@ -9,12 +10,12 @@ const listRegex = /^.*(?:@|%40).*$/i
 
 const checks = { list: listRegex }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'list', main: '{scheme}://{host}/{list}/maillist.xml', format: 'rss' },
   { key: 'list', main: '{scheme}://{host}/{list}/maillist.rdf', format: 'rdf' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const mailArchive = {
   hosts,

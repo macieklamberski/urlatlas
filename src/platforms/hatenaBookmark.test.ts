@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { hatenaBookmark } from './hatenaBookmark.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://b.hatena.ne.jp/hotentry.rss', { key: 'hatena-bookmark:hot' }],
   ['https://b.hatena.ne.jp/hotentry/all.rss', { key: 'hatena-bookmark:hot' }],
   ['https://b.hatena.ne.jp/hotentry/life.rss', { key: 'hatena-bookmark:hot-category' }],
@@ -45,7 +46,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://b.hatena.ne.jp/alice/bookmark.rss?tag=example', { key: 'hatena-bookmark:user-tag' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
   ['http://b.hatena.ne.jp/hotentry/all.rss', 'https://b.hatena.ne.jp/hotentry.rss'],
   ['https://b.hatena.ne.jp/entrylist/all.rss', 'https://b.hatena.ne.jp/entrylist.rss'],
@@ -68,7 +69,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('hatenaBookmark', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hatenaBookmark.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -448,7 +449,7 @@ describe('hatenaBookmark', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [hatenaBookmark])).toBe(expected)
     })
 

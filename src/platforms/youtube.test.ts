@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { youtube } from './youtube.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+type YoutubeKey = Parameters<typeof youtube.feeds.getFeedUrl>[0]
+
+const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
     { key: 'youtube:all' },
@@ -64,7 +67,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ],
 ]
 
-const uploadsPlaylistCases: Array<[string, string, string]> = [
+const feedUploadsPlaylistCases: Array<[YoutubeKey, string, string]> = [
   [
     'videos',
     'UULFaBcDeFgHiJkLmNoPqRsTuV',
@@ -112,7 +115,7 @@ const uploadsPlaylistCases: Array<[string, string, string]> = [
   ],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
     'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
@@ -137,7 +140,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('youtube', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -274,7 +277,7 @@ describe('youtube', () => {
       expect(youtube.feeds.getFeedUrl('playlist', value)).toBe(expected)
     })
 
-    it.each(uploadsPlaylistCases)(
+    it.each(feedUploadsPlaylistCases)(
       'should build the %s feed of the uploads list %s',
       (key, playlistId, expected) => {
         const value = { playlistId }
@@ -376,7 +379,7 @@ describe('youtube', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [youtube])).toBe(expected)
     })
 

@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { hashnode } from './hashnode.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.hashnode.dev/rss.xml', { key: 'hashnode:blog' }],
   ['http://example.hashnode.dev/rss.xml', { key: 'hashnode:blog' }],
   ['https://example.hashnode.dev/rss.xml/', { key: 'hashnode:blog' }],
   ['https://example.hashnode.com/rss.xml', { key: 'hashnode:blog' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.hashnode.dev/rss.xml',
   'http://example.hashnode.dev/rss.xml',
   'https://example.hashnode.com/rss.xml',
@@ -20,7 +20,7 @@ const leftAloneUrls = [
 
 describe('hashnode', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(hashnode.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -104,7 +104,7 @@ describe('hashnode', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hashnode])).toBeUndefined()
     })
   })

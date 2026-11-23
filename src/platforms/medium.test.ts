@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { medium } from './medium.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.medium.com/feed/@dave', { key: 'medium:posts' }],
   ['http://medium.com/feed/@carol', { key: 'medium:posts' }],
   ['https://medium.com/@alice.example/feed', { key: 'medium:posts' }],
@@ -22,7 +23,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example-press.medium.com/feed/', { key: 'medium:publication' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
   ['http://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
   ['https://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
@@ -52,7 +53,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const mainUrls: Array<string> = [
+const feedMainUrls: Array<string> = [
   'https://medium.com/@carol/feed',
   'https://medium.com/@carol/feed?source=rss',
   'https://medium.com/feed/tag/fake-news',
@@ -72,7 +73,7 @@ const tenantFeedUrls: Array<string> = [
   'https://example-press.medium.com/feed/tagged/poetry?source=rss',
 ]
 
-const trailingSlashUrls: Array<string> = [
+const feedTrailingSlashUrls: Array<string> = [
   'https://medium.com/@carol/feed/',
   'https://medium.com/feed/@carol/',
   'http://www.medium.com/feed/@carol/',
@@ -83,7 +84,7 @@ const trailingSlashUrls: Array<string> = [
   'https://example-press.medium.com/feed/tagged/poetry/',
 ]
 
-const pageUrls: Array<string> = [
+const feedPageUrls: Array<string> = [
   'https://medium.com/@carol',
   'http://www.medium.com/@carol',
   'https://medium.com/@carol/some-article',
@@ -94,7 +95,7 @@ const pageUrls: Array<string> = [
   'https://example-press.medium.com/tagged/poetry',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/@bob/some-article', 'user', { username: 'bob', tail: 'some-article' }],
   ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
@@ -156,7 +157,7 @@ const refusedPageValues: Array<string> = [
 
 describe('medium', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(medium.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -378,11 +379,11 @@ describe('medium', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [medium])).toBe(expected)
     })
 
-    it.each(mainUrls)('should return undefined for %s, already a main URL', (value) => {
+    it.each(feedMainUrls)('should return undefined for %s, already a main URL', (value) => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
@@ -390,11 +391,11 @@ describe('medium', () => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
-    it.each(trailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
+    it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
-    it.each(pageUrls)('should return undefined for the page %s', (value) => {
+    it.each(feedPageUrls)('should return undefined for the page %s', (value) => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sourcehut } from './sourcehut.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://git.sr.ht/~alice/project/log/rss.xml', { key: 'sourcehut:commits' }],
   ['http://git.sr.ht/~alice/project/log/rss.xml', { key: 'sourcehut:commits' }],
   ['https://git.sr.ht/~alice/example.org/log/rss.xml', { key: 'sourcehut:commits' }],
@@ -28,7 +29,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://sr.ht/~alice/example.org/feed.rss', { key: 'sourcehut:project' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://git.sr.ht/~alice/project/log/rss.xml', 'https://git.sr.ht/~alice/project/log/rss.xml'],
   [
     'http://git.sr.ht/~alice/project/log/master/rss.xml',
@@ -42,7 +43,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://sr.ht/~alice/project/feed.rss', 'https://sr.ht/~alice/project/feed.rss'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://git.sr.ht/~alice/project/log/rss.xml',
   'https://git.sr.ht/~alice/project/log/master/rss.xml',
   'https://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml',
@@ -52,7 +53,7 @@ const leftAloneUrls = [
   'http://example.com/~alice/project/log/rss.xml',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
   [
     'https://git.sr.ht/~example/project/log/main',
@@ -78,7 +79,7 @@ const refusedPageValues: Array<string> = [
 
 describe('sourcehut', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sourcehut.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -253,11 +254,11 @@ describe('sourcehut', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sourcehut])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sourcehut])).toBeUndefined()
     })
   })

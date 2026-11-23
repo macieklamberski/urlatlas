@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { discourse } from './discourse.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.discourse.group/t/hello-world/123.rss', { key: 'discourse:topic' }],
   ['https://example.discourse.group/u/alice/activity.rss', { key: 'discourse:activity' }],
   ['https://example.discourse.group/c/support.rss', { key: 'discourse:category' }],
@@ -20,7 +21,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.trydiscourse.com/posts.rss', { key: 'discourse:posts' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://example.trydiscourse.com/latest.rss', 'https://example.trydiscourse.com/latest.rss'],
   [
     'http://example.discourse.group/t/hello-world/123.rss',
@@ -42,7 +43,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('discourse', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(discourse.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -395,7 +396,7 @@ describe('discourse', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [discourse])).toBe(expected)
     })
 

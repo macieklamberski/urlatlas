@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -9,7 +10,7 @@ const hosts = { exact: ['launchpad.net', 'bugs.launchpad.net', 'code.launchpad.n
 const checks = { bugId: digitsRegex }
 
 // Launchpad advertises its feeds over http, and the http URLs redirect to https.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'project-announcements',
     main: 'http://feeds.launchpad.net/{project}/announcements.atom',
@@ -45,9 +46,9 @@ const feeds = [
     key: 'project-revisions',
     main: 'http://feeds.launchpad.net/{project}/revisions.atom',
   },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const launchpad = {
   hosts,

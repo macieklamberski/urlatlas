@@ -1,21 +1,22 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { neocities } from './neocities.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://neocities.org/site/alice.rss', { key: 'neocities:updates' }],
   ['http://neocities.org/site/alice.rss', { key: 'neocities:updates' }],
   ['https://www.neocities.org/site/alice.rss', { key: 'neocities:updates' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
   ['https://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
   ['http://www.neocities.org/site/alice.rss', 'https://neocities.org/site/alice.rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://neocities.org/site/example-site', 'site', { username: 'example-site' }],
   ['https://neocities.org/Site/example-site', 'site', { username: 'example-site' }],
 ]
@@ -34,7 +35,7 @@ const refusedPageValues: Array<string> = [
 
 describe('neocities', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(neocities.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -70,7 +71,7 @@ describe('neocities', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [neocities])).toBe(expected)
     })
 

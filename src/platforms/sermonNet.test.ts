@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { sermonNet } from './sermonNet.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.sermon.net/rss/sermons/audio', { key: 'sermon-net:channel' }],
   ['http://example.sermon.net/rss/sermons/audio', { key: 'sermon-net:channel' }],
   ['https://example.sermon.net/rss/main%2Fextra/audio', { key: 'sermon-net:channel' }],
@@ -15,7 +16,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://example.sermon.net/rss', { key: 'sermon-net:church' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.sermon.net/rss/sermons/audio',
   'http://example.sermon.net/rss/sermons/audio',
   'https://example.sermon.net/rss/sermons',
@@ -26,7 +27,7 @@ const leftAloneUrls = [
   'https://example.com/rss',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://gracehillchurch.sermon.net/',
     'church',
@@ -97,7 +98,7 @@ const refusedPageValues: Array<string> = [
 
 describe('sermonNet', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sermonNet.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -233,7 +234,7 @@ describe('sermonNet', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sermonNet])).toBeUndefined()
     })
   })

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { wix } from './wix.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wixsite.com/mysite/blog-feed.xml', { key: 'wix:blog' }],
   ['http://alice.wixsite.com/mysite/blog-feed.xml', { key: 'wix:blog' }],
   ['https://alice.wixsite.com/mysite/blog-feed.xml/', { key: 'wix:blog' }],
@@ -14,7 +15,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice.wixstudio.com/mysite/blog-feed.xml', { key: 'wix:blog' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://alice.wixsite.com/mysite/de/blog-feed.xml',
     'https://alice.wixsite.com/mysite/blog-feed.xml',
@@ -27,7 +28,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('wix', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(wix.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -179,7 +180,7 @@ describe('wix', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [wix])).toBe(expected)
     })
 

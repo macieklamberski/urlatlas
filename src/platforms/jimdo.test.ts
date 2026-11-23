@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { jimdo } from './jimdo.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
   ['http://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
   ['http://example.jimdofree.com/rss/blog/', { key: 'jimdo:blog' }],
@@ -11,7 +11,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.jimdofree.com/rss/blog/caf%C3%A9', { key: 'jimdo:blog-tag' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.jimdofree.com/rss/blog',
   'http://example.jimdofree.com/rss/blog',
   'https://example.jimdofree.com/rss/blog/news',
@@ -21,7 +21,7 @@ const leftAloneUrls = [
 
 describe('jimdo', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(jimdo.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -125,7 +125,7 @@ describe('jimdo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jimdo])).toBeUndefined()
     })
   })

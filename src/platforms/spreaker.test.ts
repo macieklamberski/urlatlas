@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { spreaker } from './spreaker.js'
 
-const claimedUrls = [
+const feedClaimUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
   'https://spreaker.com/show/12345/episodes/feed',
   'http://www.spreaker.com/show/12345/episodes/feed',
@@ -11,7 +12,7 @@ const claimedUrls = [
   'https://spreaker.com/show/12345/episodes/feed/items/1',
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://spreaker.com/show/12345/episodes/feed',
     'https://www.spreaker.com/show/12345/episodes/feed',
@@ -26,14 +27,14 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
   'https://www.spreaker.com/show/12345/episodes',
   'https://example.com/show/12345/episodes/feed',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://www.spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
   ['https://www.spreaker.com/show/12345', 'show', { showId: '12345' }],
   [
@@ -74,7 +75,7 @@ const refusedPageValues: Array<string> = [
 
 describe('spreaker', () => {
   describe('getFeedHint', () => {
-    it.each(claimedUrls)('should return the podcast hint of %s', (value) => {
+    it.each(feedClaimUrls)('should return the podcast hint of %s', (value) => {
       const expected = { key: 'spreaker:podcast' }
 
       expect(spreaker.feeds.getFeedHint(value)).toEqual(expected)
@@ -133,11 +134,11 @@ describe('spreaker', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [spreaker])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [spreaker])).toBeUndefined()
     })
 

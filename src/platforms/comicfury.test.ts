@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { comicfury } from './comicfury.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.thecomicseries.com/rss', { key: 'comicfury:comic' }],
   ['https://alice.thecomicseries.com/rss/', { key: 'comicfury:comic' }],
   ['http://alice.thecomicseries.com/rss', { key: 'comicfury:comic' }],
@@ -16,13 +17,13 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
   ['http://comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
   ['http://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://comicfury.com/comicprofile.php?url=bobcomic', 'profile', { comic: 'bobcomic' }],
   [
     'https://comicfury.com/read/alicecomic/comics/1',
@@ -60,7 +61,7 @@ const refusedPageValues: Array<string> = [
 
 describe('comicfury', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(comicfury.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -234,7 +235,7 @@ describe('comicfury', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
 

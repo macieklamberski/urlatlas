@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
@@ -18,7 +19,7 @@ const checks = {
 
 // A podcast feed on /api/rss/pod/{id}, with or without /itunes, mostly answers a 301 to the program
 // feed on public-api.sr.se, and a few serve a podcast of their own. resolve builds neither.
-const feeds = [
+const feeds = feedRows([
   { key: 'program', main: 'https://api.sr.se/api/rss/program/{programId}' },
   // Removal candidate: a feed of one setting the reader picks.
   // A format id filters the program's articles to one format, and no page links it.
@@ -32,9 +33,9 @@ const feeds = [
   // A group of programs, and a region's traffic reports, which no page the handler reads names.
   { key: 'group', main: 'https://api.sr.se/api/rss/group/{groupId}' },
   { key: 'traffic', main: 'https://api.sr.se/api/rss/traffic/{areaId}' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const sverigesRadio = {
   hosts,

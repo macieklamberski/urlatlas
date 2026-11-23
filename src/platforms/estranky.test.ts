@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { estranky } from './estranky.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.estranky.cz/rss/articles/data.xml', { key: 'estranky:posts' }],
   ['https://example.estranky.cz/rss/articles/photos.xml', { key: 'estranky:posts' }],
   ['https://example.estranky.sk/rss/articles/comments.xml', { key: 'estranky:posts' }],
@@ -43,7 +44,7 @@ const siteFeedCases: Array<
   ['photos-slice', 'https://example.estranky.cz/rss/slices/l/photos/data.xml'],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.estranky.cz/rss/articles/photos.xml',
     'https://example.estranky.cz/rss/articles/data.xml',
@@ -56,7 +57,7 @@ const mainUrlCases: Array<[string, string]> = [
 
 describe('estranky', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(estranky.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -250,7 +251,7 @@ describe('estranky', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should return the main URL of %s', (value, expected) => {
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
       expect(getMainFeedUrl(value, [estranky])).toBe(expected)
     })
 

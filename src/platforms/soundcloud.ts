@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -8,7 +9,7 @@ const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.co
 // A user or playlist id is digits, and a word in its place answers 400 or 404.
 const checks = { userId: digitsRegex, playlistId: digitsRegex }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'tracks',
     main: 'https://feeds.soundcloud.com/users/soundcloud:users:{userId}/sounds.rss',
@@ -26,16 +27,16 @@ const feeds = [
       'https://feeds.soundcloud.com/playlists/soundcloud:playlists:{playlistId}/sounds.rss',
     ],
   },
-] as const
+])
 
 // A permalink holds only letters, digits, underscores and hyphens, so robots.txt is no user.
-const pages = [
+const pages = pageRows([
   {
     key: 'user',
     main: '{scheme}://{host}/{username}/{*}',
     checks: { username: wordOrHyphenRegex },
   },
-] as const
+])
 
 export const soundcloud = {
   hosts,

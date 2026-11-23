@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
@@ -13,7 +14,7 @@ const hosts = {
   ],
 }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/rss', format: 'rss' },
   { key: 'posts', main: '{scheme}://{host}/feed', format: 'atom' },
   {
@@ -28,13 +29,13 @@ const feeds = [
   },
   { key: 'author', main: '{scheme}://{host}/rss/author/{author}', format: 'rss' },
   { key: 'author', main: '{scheme}://{host}/feed/author/{author}', format: 'atom' },
-] as const
+])
 
-const pages = [
+const pages = pageRows([
   { key: 'category', main: '{scheme}://{host}/archive/category/{category}/{*}' },
   { key: 'author', main: '{scheme}://{host}/archive/author/{author}/{*}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const hatenablog = {
   hosts,

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canalblog } from './canalblog.js'
+import type { FeedClaimCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
@@ -11,7 +12,7 @@ const claimedCases: Array<[string, FeedHint]> = [
 
 describe('canalblog', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(canalblog.feeds.getFeedHint(value)).toEqual(expected)
     })
 

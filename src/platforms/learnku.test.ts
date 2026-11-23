@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { learnku } from './learnku.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://learnku.com/feed', { key: 'learnku:site' }],
   ['http://learnku.com/feed', { key: 'learnku:site' }],
   ['https://learnku.com/feed/', { key: 'learnku:site' }],
@@ -14,14 +15,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://www.learnku.com/example/feed', { key: 'learnku:community' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://learnku.com/feed', 'https://learnku.com/feed'],
   ['https://www.learnku.com/feed', 'https://learnku.com/feed'],
   ['http://learnku.com/example/feed', 'https://learnku.com/example/feed'],
   ['https://www.learnku.com/example/feed', 'https://learnku.com/example/feed'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://learnku.com/laravel', 'community', { community: 'laravel' }],
   ['https://learnku.com/', 'home', {}],
   ['http://www.learnku.com/laravel', 'community', { community: 'laravel' }],
@@ -35,7 +36,7 @@ const refusedPageValues: Array<string> = [
 
 describe('learnku', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(learnku.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -119,7 +120,7 @@ describe('learnku', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [learnku])).toBe(expected)
     })
 

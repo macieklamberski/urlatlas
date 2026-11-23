@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { megaphone } from './megaphone.js'
 
-const claimedValues: Array<string> = [
+const feedClaimValues: Array<string> = [
   'https://feeds.megaphone.fm/ABC1234567890',
   'https://feeds.megaphone.fm/ABC1234567890/',
   'http://feeds.megaphone.fm/ABC1234567890',
@@ -11,7 +12,7 @@ const claimedValues: Array<string> = [
   'https://feeds.megaphone.fm/example-show',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://playlist.megaphone.fm/?p=ADL1234567890', 'playlist', { showId: 'ADL1234567890' }],
   ['https://player.megaphone.fm/ADL1234567890', 'episode', { episodeId: 'ADL1234567890' }],
   ['https://playlist.megaphone.fm/?p=ABC1234567890', 'playlist', { showId: 'ABC1234567890' }],
@@ -37,7 +38,7 @@ const refusedPageValues: Array<string> = [
 
 describe('megaphone', () => {
   describe('getFeedHint', () => {
-    it.each(claimedValues)('should return the podcast hint of %s', (value) => {
+    it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
       const expected: FeedHint = { key: 'megaphone:podcast' }
 
       expect(megaphone.feeds.getFeedHint(value)).toEqual(expected)

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { sportadmin } from './sportadmin.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://exampleclub.web.sportadmin.se/rss/?SID=12345', { key: 'sportadmin:team' }],
   ['https://exampleclub.web.sportadmin.se/rss/?SID=12345&SID=12345', { key: 'sportadmin:team' }],
   ['https://exampleclub.web.sportadmin.se/rss?SID=12345', { key: 'sportadmin:team' }],
@@ -13,7 +13,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://exampleclub.web.sportadmin.se/rss/', { key: 'sportadmin:news' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://exampleclub.web.sportadmin.se/rss/?SID=12345',
   'http://exampleclub.web.sportadmin.se/rss/?SID=12345',
   'https://exampleclub.web.sportadmin.se/rss?SID=12345',
@@ -26,7 +26,7 @@ const leftAloneUrls = [
 
 describe('sportadmin', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(sportadmin.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -127,7 +127,7 @@ describe('sportadmin', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sportadmin])).toBeUndefined()
     })
   })

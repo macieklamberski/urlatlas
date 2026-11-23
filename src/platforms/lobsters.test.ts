@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { lobsters } from './lobsters.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lobste.rs/t/kotlin.rss', { key: 'lobsters:tag' }],
   ['https://lobste.rs/t/programming,security.rss', { key: 'lobsters:tag' }],
   ['http://lobste.rs/t/openbsd.rss', { key: 'lobsters:tag' }],
@@ -22,7 +23,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://lobste.rs/comments.rss', { key: 'lobsters:comments' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://lobste.rs/top/1w/rss', 'https://lobste.rs/top/1w.rss'],
   ['https://lobste.rs/top/3m/rss', 'https://lobste.rs/top/3m.rss'],
   ['http://lobste.rs/t/openbsd.rss', 'https://lobste.rs/t/openbsd.rss'],
@@ -30,7 +31,7 @@ const mainUrlCases: Array<[string, string]> = [
   ['http://www.lobste.rs/rss?token=abc123', 'https://lobste.rs/rss?token=abc123'],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://lobste.rs/t/programming',
     'tag',
@@ -133,7 +134,7 @@ const refusedPageValues: Array<string> = [
 
 describe('lobsters', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(lobsters.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -248,7 +249,7 @@ describe('lobsters', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
     })
 

@@ -1,10 +1,11 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['podbean.com'] }
 
-const feeds = [
+const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feed.podbean.com/{show}/feed.xml',
@@ -19,9 +20,9 @@ const feeds = [
   // The show's feed cut to its latest episode. No other count is served: `last2` and `last5`
   // redirect away.
   { key: 'latest', main: 'https://feed.podbean.com/{show}/last1/feed.xml' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const podbean = {
   hosts,

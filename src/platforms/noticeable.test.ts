@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
+import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { noticeable } from './noticeable.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.noticeable.news/feed.rss', { key: 'noticeable:posts', format: 'rss' }],
   ['https://acme.noticeable.news/feed.atom', { key: 'noticeable:posts', format: 'atom' }],
   ['https://example.noticeable.news/feed.json', { key: 'noticeable:posts', format: 'json' }],
@@ -17,25 +18,25 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.noticeable.news/releases.json', { key: 'noticeable:label', format: 'json' }],
 ]
 
-const postsCases: Array<[FeedFormat, string]> = [
+const feedPostsCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://example.noticeable.news/feed.rss'],
   ['atom', 'https://example.noticeable.news/feed.atom'],
   ['json', 'https://example.noticeable.news/feed.json'],
 ]
 
-const labelCases: Array<[FeedFormat, string]> = [
+const feedLabelCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://example.noticeable.news/bug-fix.rss'],
   ['atom', 'https://example.noticeable.news/bug-fix.atom'],
   ['json', 'https://example.noticeable.news/bug-fix.json'],
 ]
 
-const customDomainCases: Array<[FeedFormat, string]> = [
+const feedCustomDomainCases: Array<[FeedFormat, string]> = [
   ['rss', 'https://changelog.example.com/feed.rss'],
   ['atom', 'https://changelog.example.com/feed.atom'],
   ['json', 'https://changelog.example.com/feed.json'],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.noticeable.news/feed.rss',
   'https://acme.noticeable.news/feed.atom',
   'https://example.noticeable.news/feed.json',
@@ -50,7 +51,7 @@ const leftAloneUrls = [
 
 describe('noticeable', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(noticeable.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -122,7 +123,7 @@ describe('noticeable', () => {
   })
 
   describe('getFeedUrl', () => {
-    it.each(postsCases)(
+    it.each(feedPostsCases)(
       'should build the %s posts feed of the newspage a label page is on',
       (format, expected) => {
         const value = 'https://example.noticeable.news/labels/bug-fix'
@@ -133,7 +134,7 @@ describe('noticeable', () => {
       },
     )
 
-    it.each(labelCases)('should build the %s feed of a label', (format, expected) => {
+    it.each(feedLabelCases)('should build the %s feed of a label', (format, expected) => {
       const value = 'https://example.noticeable.news/labels/bug-fix'
       const params = { label: 'bug-fix' }
       const pageFeeds = noticeable.feeds.forUrl(value)
@@ -141,7 +142,7 @@ describe('noticeable', () => {
       expect(pageFeeds?.getFeedUrl('label', params, format)).toBe(expected)
     })
 
-    it.each(customDomainCases)(
+    it.each(feedCustomDomainCases)(
       'should build the %s posts feed of a newspage on a custom domain',
       (format, expected) => {
         const value = 'https://changelog.example.com/'
@@ -214,7 +215,7 @@ describe('noticeable', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [noticeable])).toBeUndefined()
     })
   })

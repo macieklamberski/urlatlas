@@ -1,17 +1,18 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['statuspage.io'] }
 
 // A status page on its own domain is known only by its markers, so its feeds are built here but
 // not claimed.
-const feeds = [
+const feeds = feedRows([
   { key: 'history', main: '{scheme}://{host}/history.rss', format: 'rss' },
   { key: 'history', main: '{scheme}://{host}/history.atom', format: 'atom' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const statuspage = {
   hosts,

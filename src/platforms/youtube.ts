@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = {
@@ -19,17 +20,17 @@ const playlistUrl = `${feedUrl}?playlist_id={playlistId}`
 // The playlists YouTube derives from a channel, the UC of its ID replaced by the prefix. The bare
 // UU list is the channel's uploads, the second spelling of the channel feed.
 // See: https://stackoverflow.com/a/77816885.
-const uploadsPlaylistKeys: Record<string, string> = {
-  UULF: 'videos',
-  UUSH: 'shorts',
-  UULV: 'live',
-  UULP: 'popular-videos',
-  UUPS: 'popular-shorts',
-  UUPV: 'popular-live',
-  UUMO: 'member-videos',
-  UUMS: 'member-shorts',
-  UUMV: 'member-live',
-}
+const uploadsPlaylistPrefixes = [
+  'UULF',
+  'UUSH',
+  'UULV',
+  'UULP',
+  'UUPS',
+  'UUPV',
+  'UUMO',
+  'UUMS',
+  'UUMV',
+]
 
 // A channel ID is UC and then word characters and hyphens.
 const channelIdRegex = /^UC[\w-]+$/
@@ -45,10 +46,7 @@ const toUploadsListRegex = (prefix: string): RegExp => {
 
 const channelUploadsRegex = toUploadsListRegex('UU')
 
-const uploadsListRegexes = [
-  channelUploadsRegex,
-  ...Object.keys(uploadsPlaylistKeys).map(toUploadsListRegex),
-]
+const uploadsListRegexes = [channelUploadsRegex, ...uploadsPlaylistPrefixes.map(toUploadsListRegex)]
 
 const isPlaylistId = (value: string): boolean => {
   return !feedlessListRegex.test(value)
@@ -62,7 +60,7 @@ const checks = { channelId: channelIdRegex, playlistId: isPlaylistId }
 
 // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
 // Atom content as `?channel_id=`. YouTube's own autodiscovery always uses `channel_id`.
-const feeds = [
+const feeds = feedRows([
   {
     key: 'all',
     main: `${feedUrl}?channel_id={channelId}`,
@@ -71,12 +69,18 @@ const feeds = [
   // The channel ID cannot be read from its uploads list by a row, so the list has its own main URL.
   { key: 'all', main: playlistUrl, checks: { playlistId: channelUploadsRegex } },
   { key: 'playlist', main: playlistUrl, checks: { playlistId: isPlainPlaylistId } },
-  ...Object.entries(uploadsPlaylistKeys).map(([prefix, key]) => {
-    return { key, main: playlistUrl, checks: { playlistId: toUploadsListRegex(prefix) } }
-  }),
-] as const
+  { key: 'videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UULF') } },
+  { key: 'shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUSH') } },
+  { key: 'live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UULV') } },
+  { key: 'popular-videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UULP') } },
+  { key: 'popular-shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUPS') } },
+  { key: 'popular-live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUPV') } },
+  { key: 'member-videos', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMO') } },
+  { key: 'member-shorts', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMS') } },
+  { key: 'member-live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMV') } },
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const youtube = {
   hosts,

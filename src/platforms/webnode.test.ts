@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
 import { webnode } from './webnode.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.webnode.page/rss/all.xml', { key: 'webnode:articles' }],
   ['http://example.webnode.page/rss/all.xml', { key: 'webnode:articles' }],
   ['https://example.webnode.com.br/rss/all.xml', { key: 'webnode:articles' }],
@@ -15,7 +16,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://example.webnode.sk/rss/aktualne.xml', { key: 'webnode:section' }],
 ]
 
-const mainUrlCases = [
+const feedMainUrlCases = [
   'https://example.webnode.page/rss/all.xml',
   'http://example.webnode.page/rss/all.xml',
   'https://example.webnode.sk/rss/aktualne.xml',
@@ -24,7 +25,7 @@ const mainUrlCases = [
 
 describe('webnode', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(webnode.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -158,7 +159,7 @@ describe('webnode', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should return undefined for %s', (value) => {
+    it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [webnode])).toBeUndefined()
     })
   })

@@ -1,6 +1,7 @@
 import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['bloggo.nu'] }
@@ -10,16 +11,16 @@ const blogPaths = ['about']
 
 const checks = { slug: (value: string) => !isAnyOf(value, blogPaths) }
 
-const feeds = [
+const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/feed/' },
   { key: 'post-comments', main: '{scheme}://{host}/{slug}/feed/' },
-] as const
+])
 
 // A post sits one segment deep.
-const pages = [
+const pages = pageRows([
   { key: 'post', main: '{scheme}://{host}/{slug}' },
   { key: 'blog', main: '{scheme}://{host}/{*}' },
-] as const
+])
 
 export const bloggo = {
   hosts,

@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { podcloud } from './podcloud.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
   ['http://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
   ['https://alice-podcast.lepodcast.fr/rss/', { key: 'podcloud:podcast' }],
@@ -11,14 +12,14 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.lepodcast.fr/feed', 'https://alice-podcast.lepodcast.fr/rss'],
   ['http://alice-podcast.lepodcast.fr/feed', 'http://alice-podcast.lepodcast.fr/rss'],
 ]
 
 describe('podcloud', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(podcloud.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -116,7 +117,7 @@ describe('podcloud', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [podcloud])).toBe(expected)
     })
 

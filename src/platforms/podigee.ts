@@ -1,5 +1,6 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
 const hosts = { tenants: ['podigee.io'] }
@@ -8,7 +9,7 @@ const hosts = { tenants: ['podigee.io'] }
 // encoding is a feed of its own. A show's further feeds live under /feeds/{feed} and can list
 // fewer episodes than the main one. No page links either, and a show without an encoding
 // answers 302 to /feed/mp3, so they are claimed and never built.
-const feeds = [
+const feeds = feedRows([
   { key: 'podcast', main: '{scheme}://{host}/feed/mp3' },
   { key: 'podcast-encoding', main: '{scheme}://{host}/feed/aac' },
   { key: 'podcast-encoding', main: '{scheme}://{host}/feed/opus' },
@@ -17,9 +18,9 @@ const feeds = [
   { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/aac' },
   { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/opus' },
   { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/vorbis' },
-] as const
+])
 
-const pages = [] as const
+const pages = pageRows([])
 
 export const podigee = {
   hosts,

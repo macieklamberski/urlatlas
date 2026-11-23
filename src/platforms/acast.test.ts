@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.acast.com/public/shows/bob-sea-podcast', { key: 'acast:podcast' }],
   [
     'https://feeds.acast.com/public/shows/01234567-89ab-4cde-8f01-23456789abcd',
@@ -16,7 +17,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['http://rss.acast.com/bobseapodcast', { key: 'acast:podcast' }],
 ]
 
-const mainUrlCases: Array<[string, string]> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://rss.acast.com/bobseapodcast', 'https://feeds.acast.com/public/shows/bobseapodcast'],
   ['http://rss.acast.com/bobseapodcast', 'https://feeds.acast.com/public/shows/bobseapodcast'],
   [
@@ -25,7 +26,7 @@ const mainUrlCases: Array<[string, string]> = [
   ],
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://shows.acast.com/my-show', 'show', { slug: 'my-show' }],
   ['https://play.acast.com/s/my-show', 'show', { slug: 'my-show' }],
   ['https://embed.acast.com/my-show', 'show', { slug: 'my-show' }],
@@ -63,7 +64,7 @@ const refusedPageValues: Array<string> = [
 
 describe('acast', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(acast.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -166,7 +167,7 @@ describe('acast', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(mainUrlCases)('should write %s as its main URL', (value, expected) => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [acast])).toBe(expected)
     })
 

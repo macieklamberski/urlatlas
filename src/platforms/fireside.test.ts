@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { fireside } from './fireside.js'
 
-const claimedCases: Array<[string, FeedHint]> = [
+const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.fireside.fm/alicecast/rss', { key: 'fireside:podcast', format: 'rss' }],
   ['https://feeds.fireside.fm/bobcast/rss/', { key: 'fireside:podcast', format: 'rss' }],
   ['https://feeds.fireside.fm/assets/rss', { key: 'fireside:podcast', format: 'rss' }],
@@ -18,7 +19,7 @@ const claimedCases: Array<[string, FeedHint]> = [
   ['https://alice.fireside.fm/articles/rss/', { key: 'fireside:blog' }],
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://feeds.fireside.fm/alicecast/rss',
   'https://feeds.fireside.fm/bobcast/rss/',
   'https://alicecast.fireside.fm/json',
@@ -29,7 +30,7 @@ const leftAloneUrls = [
   'https://example.com/json',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   ['https://myshow.fireside.fm/', 'podcast', { host: 'myshow.fireside.fm', scheme: 'https' }],
   [
     'https://alice.fireside.fm/tags/example%20tag',
@@ -58,7 +59,7 @@ const refusedPageValues: Array<string> = [
 
 describe('fireside', () => {
   describe('getFeedHint', () => {
-    it.each(claimedCases)('should return the hint of %s', (value, expected) => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(fireside.feeds.getFeedHint(value)).toEqual(expected)
     })
 
@@ -243,7 +244,7 @@ describe('fireside', () => {
       expect(getMainFeedUrl(value, [fireside])).toBe(expected)
     })
 
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [fireside])).toBeUndefined()
     })
   })

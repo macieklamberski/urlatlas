@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { weebly } from './weebly.js'
 
-const claimedUrls = [
+const feedClaimUrls = [
   'https://example.weebly.com/1/feed',
   'http://alice.weebly.com/5/feed',
   'https://example.weebly.com/wish-you-were-here/feed',
@@ -11,7 +12,7 @@ const claimedUrls = [
   'https://example.weebly.com/1/FEED',
 ]
 
-const leftAloneUrls = [
+const feedLeftAloneUrls = [
   'https://example.weebly.com/1/feed',
   'http://alice.weebly.com/5/feed',
   'https://dave.weebly.com/blog/feed',
@@ -19,7 +20,7 @@ const leftAloneUrls = [
   'https://example.com/1/feed',
 ]
 
-const pageCases: Array<[string, string, Record<string, string>]> = [
+const pageCases: Array<PageCase> = [
   [
     'https://mysite.weebly.com/about.html',
     'blog',
@@ -58,7 +59,7 @@ const refusedPageValues: Array<string> = [
 
 describe('weebly', () => {
   describe('getFeedHint', () => {
-    it.each(claimedUrls)('should return the blog hint of %s', (value) => {
+    it.each(feedClaimUrls)('should return the blog hint of %s', (value) => {
       const expected = { key: 'weebly:blog' }
 
       expect(weebly.feeds.getFeedHint(value)).toEqual(expected)
@@ -157,7 +158,7 @@ describe('weebly', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(leftAloneUrls)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weebly])).toBeUndefined()
     })
   })
