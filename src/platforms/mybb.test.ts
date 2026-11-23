@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { mybb } from './mybb.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,63 @@ const feedValues: Array<string> = [
   'https://example.com/community/syndication.php?fid=12',
   'https://example.com/community/syndication.php?fid=12&type=atom1.0',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/community/index.php',
+    'board',
+    { script: 'index.php', root: 'https://example.com/community' },
+  ],
+  ['https://example.com/community/', 'board', { root: 'https://example.com/community' }],
+  ['https://example.com/', 'board', { root: 'https://example.com' }],
+  [
+    'https://example.com/community/forumdisplay.php?fid=12',
+    'forum',
+    { forumId: '12', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/forumdisplay.php?fid=news',
+    'board',
+    { script: 'forumdisplay.php', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/forum-12.html',
+    'forum',
+    { forumId: '12', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/forum-12-page-2.html',
+    'forum',
+    { forumId: '12', page: '2', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/Forum-12.html',
+    'forum',
+    { forumId: '12', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/showthread.php?tid=345',
+    'thread',
+    { root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/thread-345.html',
+    'thread',
+    { threadId: '345', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/thread-345-page-2.html',
+    'thread',
+    { threadId: '345', route: 'page', page: '2', root: 'https://example.com/community' },
+  ],
+  [
+    'https://example.com/community/thread-345-lastpost.html',
+    'board',
+    { script: 'thread-345-lastpost.html', root: 'https://example.com/community' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('mybb', () => {
   describe('getFeedHint', () => {
@@ -152,6 +210,22 @@ describe('mybb', () => {
       const value = 'http://example.com/community/syndication.php?fid=12'
 
       expect(getMainFeedUrl(value, [mybb])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = mybb.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(mybb.pages.read(value, options)).toBeUndefined()
     })
   })
 })

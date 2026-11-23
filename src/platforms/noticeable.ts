@@ -5,6 +5,8 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['noticeable.news'] }
 
+const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*noticeable\.news$/], tenants: hosts.tenants }
+
 // A comma joins labels on a page, and `/{a},{b}.rss` answers 404.
 const labelRegex = /^[^,]+$/
 
@@ -21,10 +23,18 @@ const feeds = feedRows([
   { key: 'label', main: '{scheme}://{host}/{label}.json', format: 'json' },
 ])
 
-const pages = pageRows([])
+// A newspage sits on a tenant host or on its own domain. Any other host of noticeable.news is the
+// platform's own. A page combining labels, `/labels/{a},{b}`, has no feed of its own.
+const pages = pageRows([
+  { key: 'label', main: '{scheme}://{newspage}.{domain}/labels/{label}' },
+  { key: 'newspage', main: '{scheme}://{newspage}.{domain}/{*}' },
+  { key: 'platform', main: '{scheme}://{host}/{*}' },
+  { key: 'label', main: '{root}/labels/{label}' },
+  { key: 'newspage', main: '{root}/{*}' },
+])
 
 export const noticeable = {
   hosts,
   feeds: defineFeedUrls('noticeable', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
 } satisfies Platform

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { shaarli } from './shaarli.js'
 
 const feedValues: Array<string> = [
@@ -10,6 +11,25 @@ const feedValues: Array<string> = [
   'https://example.com/links/feed/rss',
   'https://example.com/links/?do=rss',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.org/', 'site', { root: 'https://example.org' }],
+  ['https://example.org/links/', 'site', { root: 'https://example.org/links' }],
+  [
+    'https://example.org/links/shaare/abc123',
+    'site',
+    { root: 'https://example.org/links/shaare/abc123' },
+  ],
+  ['https://example.org/links/?searchtags=web', 'site', { root: 'https://example.org/links' }],
+  [
+    'https://example.org/links/index.PHP?searchtags=web',
+    'site',
+    { script: 'index.PHP', root: 'https://example.org/links' },
+  ],
+  ['https://example.org/links', 'site', { root: 'https://example.org/links' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('shaarli', () => {
   describe('getFeedHint', () => {
@@ -126,6 +146,22 @@ describe('shaarli', () => {
       const value = 'http://example.com/?do=rss'
 
       expect(getMainFeedUrl(value, [shaarli])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = shaarli.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(shaarli.pages.read(value, options)).toBeUndefined()
     })
   })
 })

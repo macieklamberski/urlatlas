@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { ucoz } from './ucoz.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -41,6 +41,82 @@ const feedBuiltCases: Array<
   ['photo', 'https://example.ucoz.ru/photo/rss'],
   ['publ', 'https://example.ucoz.ru/publ/rss'],
   ['stuff', 'https://example.ucoz.ru/stuff/rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.ucoz.ru/publ/',
+    'site',
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
+  ],
+  [
+    'https://example.ucoz.ru/Load/',
+    'site',
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
+  ],
+  [
+    'https://example.ucoz.ru/forum/',
+    'site',
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
+  ],
+  [
+    'https://example.ucoz.ru/news/',
+    'site',
+    { site: 'example', domain: 'ucoz.ru', scheme: 'https' },
+  ],
+  ['https://example.ucoz.ua/', 'site', { site: 'example', domain: 'ucoz.ua', scheme: 'https' }],
+  ['https://example.ucoz.club/', 'site', { site: 'example', domain: 'ucoz.club', scheme: 'https' }],
+  ['https://example.ucoz.site/', 'site', { site: 'example', domain: 'ucoz.site', scheme: 'https' }],
+  ['http://example.ucoz.pl/', 'site', { site: 'example', domain: 'ucoz.pl', scheme: 'http' }],
+  ['http://example.ucoz.co.uk/', 'site', { site: 'example', domain: 'ucoz.co.uk', scheme: 'http' }],
+  ['https://www.ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
+  ['https://ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
+  [
+    'https://example.ucoz.kz/forum/0-0-0-37',
+    'site',
+    { site: 'example', domain: 'ucoz.kz', scheme: 'https' },
+  ],
+  [
+    'http://www.example.ucoz.ru/news/rss',
+    'site',
+    { site: 'example', domain: 'ucoz.ru', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://forum.example.ucoz.ru/',
+  'https://example.com/',
+  'https://www.example.com/',
+  'https://example.org/',
+  'http://example.com/news/',
+  'https://example.com/forum/108-107-1',
+  'not-a-url',
+]
+
+const rootPageCases: Array<PageCase> = [
+  ['https://example.ucoz.ru/publ/', 'publ', { root: 'https://example.ucoz.ru' }],
+  ['https://example.ucoz.ru/Load/', 'load', { root: 'https://example.ucoz.ru' }],
+  ['https://example.ucoz.ru/forum/', 'forum', { root: 'https://example.ucoz.ru' }],
+  ['https://forum.example.ucoz.ru/', 'home', { root: 'https://forum.example.ucoz.ru' }],
+  ['https://example.ucoz.ru/news/', 'news', { root: 'https://example.ucoz.ru' }],
+  ['https://example.ucoz.ua/', 'home', { root: 'https://example.ucoz.ua' }],
+  ['https://example.ucoz.club/', 'home', { root: 'https://example.ucoz.club' }],
+  ['https://example.ucoz.site/', 'home', { root: 'https://example.ucoz.site' }],
+  ['http://example.ucoz.pl/', 'home', { root: 'http://example.ucoz.pl' }],
+  ['http://example.ucoz.co.uk/', 'home', { root: 'http://example.ucoz.co.uk' }],
+  ['https://www.ucoz.ru/', 'home', { root: 'https://www.ucoz.ru' }],
+  ['https://ucoz.ru/', 'home', { root: 'https://ucoz.ru' }],
+  ['https://example.com/', 'home', { root: 'https://example.com' }],
+  ['https://www.example.com/', 'home', { root: 'https://www.example.com' }],
+  ['https://example.org/', 'home', { root: 'https://example.org' }],
+  ['http://example.com/news/', 'news', { root: 'http://example.com' }],
+  [
+    'https://example.com/forum/108-107-1',
+    'forum-section',
+    { sectionId: '108', topic: '107-1', root: 'https://example.com' },
+  ],
+  ['https://example.ucoz.kz/forum/0-0-0-37', 'forum', { root: 'https://example.ucoz.kz' }],
+  ['http://www.example.ucoz.ru/news/rss', 'news', { root: 'http://www.example.ucoz.ru' }],
 ]
 
 describe('ucoz', () => {
@@ -265,5 +341,29 @@ describe('ucoz', () => {
 
       expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(ucoz.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

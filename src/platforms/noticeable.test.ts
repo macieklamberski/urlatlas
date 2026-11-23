@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat } from '../types.js'
+import type { FeedEntry, FeedFormat, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { noticeable } from './noticeable.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -48,6 +48,71 @@ const feedLeftAloneUrls = [
   'https://example.noticeable.news/labels/releases',
   'https://changelog.example.com/feed.rss',
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.noticeable.news/labels/bug-fix',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/labels/bug-fix/',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/Labels/bug-fix',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/',
+    'newspage',
+    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/publications/a-post',
+    'newspage',
+    {
+      newspage: 'example',
+      domain: 'noticeable.news',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.noticeable.news/labels/api,bug-fix',
+    'newspage',
+    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/labels/',
+    'newspage',
+    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
+  ],
+  ['https://noticeable.news/', 'platform', { host: 'noticeable.news', scheme: 'https' }],
+  ['https://www.noticeable.news/', 'platform', { host: 'www.noticeable.news', scheme: 'https' }],
+  [
+    'https://news.example.noticeable.news/',
+    'platform',
+    { host: 'news.example.noticeable.news', scheme: 'https' },
+  ],
+]
+
+const rootPageCases: Array<PageCase> = [
+  ['https://changelog.example.com/', 'newspage', { root: 'https://changelog.example.com' }],
+  [
+    'https://changelog.example.com/labels/bug-fix',
+    'label',
+    { label: 'bug-fix', root: 'https://changelog.example.com' },
+  ],
+  [
+    'https://changelog.example.com/labels/api,bug-fix',
+    'newspage',
+    { root: 'https://changelog.example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['https://changelog.example.com/', 'not-a-url']
 
 describe('noticeable', () => {
   describe('getFeedHint', () => {
@@ -218,5 +283,29 @@ describe('noticeable', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [noticeable])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(noticeable.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

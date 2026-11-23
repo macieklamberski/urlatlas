@@ -8,7 +8,7 @@ const hosts = { tenants: [getBrandDomainCheck(['over-blog', 'overblog']), 'over.
 
 const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const overblog = {
   hosts,

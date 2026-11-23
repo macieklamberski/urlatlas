@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 // A board is self-hosted on any domain, so the table only builds its feeds.
 const feeds = feedRows([
@@ -16,8 +17,8 @@ const pages = pageRows([
   { key: 'forum', main: '{root}/viewforum.php?id={forumId}' },
   { key: 'topic', main: '{root}/viewtopic.php?id={topicId}' },
   { key: 'board', main: '{root}' },
-  { key: 'board', main: '{root}/{script}/{*}', checks: { script: /^.*\.php$/i } },
-  { key: 'board', main: '{root}/{page}', checks: { page: /^.*\.html?$/i } },
+  { key: 'board', main: '{root}/{script}/{*}', checks: { script: phpFileRegex } },
+  { key: 'board', main: '{root}/{page}', checks: { page: htmlFileRegex } },
 ])
 
 export const fluxbb = {

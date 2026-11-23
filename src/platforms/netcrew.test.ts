@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { netcrew } from './netcrew.js'
 
 const feedValues: Array<string> = [
   'https://example.com/rss/10/list1.xml',
   'https://example.com/rss/20/list1.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.com/', 'home', { root: 'https://example.com' }],
+  ['https://example.com/index.html', 'home', { root: 'https://example.com' }],
+  ['https://example.com/INDEX.HTML', 'home', { root: 'https://example.com' }],
+  ['http://example.com/', 'home', { root: 'http://example.com' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/soshiki/12/',
+  'https://example.com/site/news/1234.html',
+  'not-a-url',
 ]
 
 describe('netcrew', () => {
@@ -79,6 +93,22 @@ describe('netcrew', () => {
       const feedUrl = netcrew.feeds.forUrl(value)?.getFeedUrl('updates')
 
       expect(feedUrl).toBe(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = netcrew.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(netcrew.pages.read(value, options)).toBeUndefined()
     })
   })
 })

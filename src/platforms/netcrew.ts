@@ -10,7 +10,12 @@ const feeds = feedRows([
   { key: 'updates', main: '{root}/rss/10/list1.xml', aliases: ['{root}/rss/20/list1.xml'] },
 ])
 
-const pages = pageRows([])
+// Section feeds are named by internal ids the page URL does not carry, so only the home page is
+// read. A section page links its own feed.
+const pages = pageRows([
+  { key: 'home', main: '{root}/index.html' },
+  { key: 'home', main: '{root}' },
+])
 
 export const netcrew = {
   feeds: defineFeedUrls('netcrew', feeds),

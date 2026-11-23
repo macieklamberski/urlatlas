@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['wikidot.com'] }
 
@@ -26,7 +27,17 @@ const feeds = feedRows([
   { key: 'pages', main: '{scheme}://{host}/feed/pages/{arguments*}' },
 ])
 
-const pages = pageRows([])
+// A thread page names its thread and a forum category page its category, after any title slug. A
+// site on its own domain is read under its origin.
+const pages = pageRows([
+  { key: 'thread', main: '{root}/forum/t-{threadId}/{*}', checks: { threadId: digitsRegex } },
+  {
+    key: 'category',
+    main: '{root}/forum/c-{categoryId}/{*}',
+    checks: { categoryId: digitsRegex },
+  },
+  { key: 'site', main: '{root}/{*}' },
+])
 
 export const wikidot = {
   hosts,

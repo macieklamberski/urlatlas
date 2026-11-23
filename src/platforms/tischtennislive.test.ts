@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { tischtennislive } from './tischtennislive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -61,6 +62,52 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=56789&Next=1',
     'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?ID=56789&Next=1&Typ=Wett',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://musterkreis.tischtennislive.de/',
+    'association',
+    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+  ],
+  [
+    'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789',
+    'association',
+    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+  ],
+  [
+    'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L3=SpielUebersicht&Gruppe=1234',
+    'association',
+    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+  ],
+  [
+    'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L3=SpielUebersicht&Gruppe=9999',
+    'association',
+    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+  ],
+  [
+    'http://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789',
+    'association',
+    { host: 'musterkreis.tischtennislive.de', scheme: 'http' },
+  ],
+  [
+    'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=0',
+    'group',
+    { host: 'musterkreis.tischtennislive.de', group: '1234', scheme: 'https' },
+  ],
+  [
+    'http://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?ID=56789&Next=1&Typ=Wett',
+    'league',
+    { host: 'musterkreis.tischtennislive.de', league: '56789', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.tischtennislive.de/',
+  'https://www.musterkreis.tischtennislive.de/',
+  'https://tischtennislive.de/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('tischtennislive', () => {
@@ -382,6 +429,19 @@ describe('tischtennislive', () => {
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=herren&Next=1'
 
       expect(getMainFeedUrl(value, [tischtennislive])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = tischtennislive.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(tischtennislive.pages.read(value)).toBeUndefined()
     })
   })
 })

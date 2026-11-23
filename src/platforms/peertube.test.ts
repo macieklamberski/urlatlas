@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { peertube } from './peertube.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,35 @@ const feedValues: Array<string> = [
   'https://example.org/feeds/videos.xml?accountName=alice',
   'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
 ]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.org/c/news', 'channel', { name: 'news', root: 'https://example.org' }],
+  ['https://example.org/c/news/videos', 'channel', { name: 'news', root: 'https://example.org' }],
+  [
+    'https://example.org/c/news@example.com',
+    'channel',
+    { name: 'news@example.com', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/video-channels/news',
+    'channel',
+    { name: 'news', root: 'https://example.org' },
+  ],
+  ['https://example.org/accounts/alice', 'account', { name: 'alice', root: 'https://example.org' }],
+  ['https://example.org/a/alice', 'account', { name: 'alice', root: 'https://example.org' }],
+  ['https://example.org/A/alice', 'account', { name: 'alice', root: 'https://example.org' }],
+  [
+    'https://example.org/a/alice/video-channels',
+    'account',
+    { name: 'alice', root: 'https://example.org' },
+  ],
+  ['https://example.org/C/news', 'channel', { name: 'news', root: 'https://example.org' }],
+  ['https://example.org/c/caf%C3%A9', 'channel', { name: 'café', root: 'https://example.org' }],
+  ['https://example.org/w/abc123', 'instance', { root: 'https://example.org' }],
+  ['https://example.org/', 'instance', { root: 'https://example.org' }],
+]
+
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('peertube', () => {
   describe('getFeedHint', () => {
@@ -189,6 +219,22 @@ describe('peertube', () => {
       const value = 'http://example.org/feeds/videos.xml?videoChannelName=channel'
 
       expect(getMainFeedUrl(value, [peertube])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(peertube.pages.read(value, options)).toBeUndefined()
     })
   })
 })

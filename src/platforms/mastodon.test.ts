@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { mastodon } from './mastodon.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,113 @@ const feedValues: Array<string> = [
   'https://example.com/@Bob/media.rss',
   'https://example.com/@Bob/tagged/mastodev.rss',
   'https://example.com/tags/javascript.rss',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.com/@Bob', 'profile', { username: 'Bob', root: 'https://example.com' }],
+  ['https://example.com/users/Bob', 'profile', { username: 'Bob', root: 'https://example.com' }],
+  ['https://example.com/Users/Bob', 'profile', { username: 'Bob', root: 'https://example.com' }],
+  [
+    'https://example.com/users/Bob/statuses/1',
+    'profile',
+    { username: 'Bob', root: 'https://example.com' },
+  ],
+  ['https://example.com/@user/', 'profile', { username: 'user', root: 'https://example.com' }],
+  ['https://example.com/@user.rss', 'profile', { username: 'user', root: 'https://example.com' }],
+  ['https://example.com/@user.atom', 'profile', { username: 'user', root: 'https://example.com' }],
+  ['https://example.com/@user.RSS', 'profile', { username: 'user', root: 'https://example.com' }],
+  [
+    'https://example.com/users/user.json',
+    'profile',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user@example.net',
+    'profile',
+    { username: 'user@example.net', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user@example.net.rss',
+    'profile',
+    { username: 'user@example.net', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/117299324947033108',
+    'profile',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/with_replies',
+    'replies',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/With_replies',
+    'replies',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  ['https://example.com/@user/media', 'media', { username: 'user', root: 'https://example.com' }],
+  ['https://example.com/@user/Media', 'media', { username: 'user', root: 'https://example.com' }],
+  [
+    'https://example.com/@user/tagged/news',
+    'tagged',
+    { username: 'user', tag: 'news', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/Tagged/news',
+    'tagged',
+    { username: 'user', tag: 'news', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/tagged',
+    'profile',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/tags/javascript/',
+    'tag',
+    { tag: 'javascript', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/tags/javascript',
+    'tag',
+    { tag: 'javascript', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/with_replies.rss',
+    'replies',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/media.json',
+    'media',
+    { username: 'user', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/@user/tagged/news.rss',
+    'tagged',
+    { username: 'user', tag: 'news', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/tags/javascript.rss',
+    'tag',
+    { tag: 'javascript', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/Tags/javascript',
+    'tag',
+    { tag: 'javascript', root: 'https://example.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/users',
+  'https://example.com/tags',
+  'https://example.com/@',
+  'https://example.com/about',
+  'https://example.com/',
+  'https://example.com/blog/@user',
+  'not-a-url',
 ]
 
 describe('mastodon', () => {
@@ -213,6 +321,22 @@ describe('mastodon', () => {
       const value = 'http://example.com/@Bob.rss'
 
       expect(getMainFeedUrl(value, [mastodon])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = mastodon.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+
+      expect(mastodon.pages.read(value, options)).toBeUndefined()
     })
   })
 })

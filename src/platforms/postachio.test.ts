@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { postachio } from './postachio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,6 +14,33 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.postach.io/feed', 'https://alice.postach.io/feed.xml'],
   ['http://alice.postach.io/feed', 'http://alice.postach.io/feed.xml'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.postach.io/',
+    'site',
+    { subdomain: 'alice', domain: 'postach.io', scheme: 'https' },
+  ],
+  [
+    'https://alice.postach.io/2024/01/post',
+    'site',
+    { subdomain: 'alice', domain: 'postach.io', scheme: 'https' },
+  ],
+  [
+    'http://alice.postach.io/',
+    'site',
+    { subdomain: 'alice', domain: 'postach.io', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://postach.io/',
+  'https://www.postach.io/',
+  'https://a.b.postach.io/',
+  'https://www.alice.postach.io/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('postachio', () => {
@@ -142,6 +169,19 @@ describe('postachio', () => {
       const value = 'https://example.com/feed'
 
       expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = postachio.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(postachio.pages.read(value)).toBeUndefined()
     })
   })
 })

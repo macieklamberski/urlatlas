@@ -29,7 +29,24 @@ const feeds = feedRows([
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-0-0-37' },
 ])
 
-const pages = pageRows([])
+// The apex and `www` run uCoz itself. A site on its own domain is known only by its
+// cookie, so its path is read under its origin. Forum section 0 is the forum index.
+const pages = pageRows([
+  { key: 'site', main: '{scheme}://{site}.{domain}/{*}' },
+  { key: 'platform', main: '{scheme}://{domain}/{*}' },
+  { key: 'forum-section', main: '{root}/forum/{sectionId}-{topic}/{*}' },
+  { key: 'forum-section', main: '{root}/forum/{sectionId}/{*}' },
+  { key: 'blog', main: '{root}/blog/{*}' },
+  { key: 'board', main: '{root}/board/{*}' },
+  { key: 'dir', main: '{root}/dir/{*}' },
+  { key: 'forum', main: '{root}/forum/{*}' },
+  { key: 'load', main: '{root}/load/{*}' },
+  { key: 'news', main: '{root}/news/{*}' },
+  { key: 'photo', main: '{root}/photo/{*}' },
+  { key: 'publ', main: '{root}/publ/{*}' },
+  { key: 'stuff', main: '{root}/stuff/{*}' },
+  { key: 'home', main: '{root}/{*}' },
+])
 
 export const ucoz = {
   hosts,

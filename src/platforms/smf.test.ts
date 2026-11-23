@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { smf } from './smf.js'
 
 const feedValues: Array<string> = [
@@ -8,6 +9,30 @@ const feedValues: Array<string> = [
   'https://example.com/forum/index.php?action=.xml;type=atom',
   'https://example.com/forum/index.php?action=.xml;type=rss2;board=11',
   'https://example.com/forum/index.php?action=.xml;type=atom;board=11',
+]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.com/forum/index.php?board=11.0',
+    'board',
+    { board: '11', start: '0', root: 'https://example.com/forum/index.php' },
+  ],
+  [
+    'https://example.com/forum/index.php?PHPSESSID=abc123&board=11.0',
+    'board',
+    { board: '11', start: '0', root: 'https://example.com/forum/index.php' },
+  ],
+  [
+    'https://example.com/forum/index.php?board=11',
+    'board',
+    { board: '11', root: 'https://example.com/forum/index.php' },
+  ],
+]
+
+const refusedRootPageValues: Array<string> = [
+  'https://example.com/forum/index.php?topic=5.0',
+  'https://example.com/forum/index.php?board=general.0',
+  'https://example.org/forum/index.php?board=11.0',
 ]
 
 describe('smf', () => {
@@ -141,6 +166,24 @@ describe('smf', () => {
       const value = 'http://example.com/forum/index.php?action=.xml;type=rss2;board=11'
 
       expect(getMainFeedUrl(value, [smf])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    const options = { root: 'https://example.com/forum/index.php' }
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its script',
+      (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
+
+    it.each(refusedRootPageValues)('should return undefined for %s', (value) => {
+      expect(smf.pages.read(value, options)).toBeUndefined()
     })
   })
 })

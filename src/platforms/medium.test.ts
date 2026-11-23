@@ -125,23 +125,27 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.medium.com/some-article',
     'subdomain',
-    { host: 'alice.medium.com', scheme: 'https' },
+    { subdomain: 'alice', domain: 'medium.com', scheme: 'https' },
   ],
-  ['https://alice.medium.com', 'subdomain', { host: 'alice.medium.com', scheme: 'https' }],
+  [
+    'https://alice.medium.com',
+    'subdomain',
+    { subdomain: 'alice', domain: 'medium.com', scheme: 'https' },
+  ],
   [
     'https://alice.medium.com/tagged/engineering',
     'subdomain',
-    { host: 'alice.medium.com', tag: 'engineering', scheme: 'https' },
+    { subdomain: 'alice', domain: 'medium.com', tag: 'engineering', scheme: 'https' },
   ],
   [
     'https://alice.medium.com/Tagged/engineering',
     'subdomain',
-    { host: 'alice.medium.com', tag: 'engineering', scheme: 'https' },
+    { subdomain: 'alice', domain: 'medium.com', tag: 'engineering', scheme: 'https' },
   ],
   [
     'http://alice.medium.com/some-article',
     'subdomain',
-    { host: 'alice.medium.com', scheme: 'http' },
+    { subdomain: 'alice', domain: 'medium.com', scheme: 'http' },
   ],
 ]
 

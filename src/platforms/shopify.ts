@@ -3,6 +3,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['myshopify.com'] }
 
@@ -30,7 +31,30 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A store on its own domain is read under its origin. A market serves its pages under a locale
+// folder, as `/en-us/blogs/news`. A handle or a tag holds no dot, so `.atom` is the feed's format.
+const pages = pageRows([
+  { key: 'blog-tag', main: '{root}/{locale}/blogs/{handle}/tagged/{tag}.atom' },
+  {
+    key: 'blog-tag',
+    main: '{root}/{locale}/blogs/{handle}/tagged/{tag}/{*}',
+    checks: { tag: dotlessRegex },
+  },
+  { key: 'blog', main: '{root}/{locale}/blogs/{handle}.atom' },
+  {
+    key: 'blog',
+    main: '{root}/{locale}/blogs/{handle}/{*}',
+    checks: { handle: dotlessRegex },
+  },
+  { key: 'blog-tag', main: '{root}/blogs/{handle}/tagged/{tag}.atom' },
+  {
+    key: 'blog-tag',
+    main: '{root}/blogs/{handle}/tagged/{tag}/{*}',
+    checks: { tag: dotlessRegex },
+  },
+  { key: 'blog', main: '{root}/blogs/{handle}.atom' },
+  { key: 'blog', main: '{root}/blogs/{handle}/{*}', checks: { handle: dotlessRegex } },
+])
 
 export const shopify = {
   hosts,
