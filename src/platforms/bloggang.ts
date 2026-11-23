@@ -13,6 +13,10 @@ const isBlogHost = (host: string): boolean => {
   return !isAnyOf(host, mobileHosts)
 }
 
+const isBlogLabel = (username: string, { domain }: Record<string, string>): boolean => {
+  return isBlogHost(`${username}.${domain}`)
+}
+
 // A blog name is letters, digits, underscores and hyphens.
 const checks = { host: isBlogHost, username: wordOrHyphenRegex }
 
@@ -23,10 +27,15 @@ const pages = pageRows([
   { key: 'blog', main: 'https://www.bloggang.com/mainblog.php?id={username}' },
   { key: 'post', main: 'https://www.bloggang.com/viewblog.php?id={username}' },
   { key: 'diary', main: 'https://www.bloggang.com/viewdiary.php?id={username}' },
+  {
+    key: 'blog',
+    main: '{scheme}://{username}.{domain}/{*}',
+    checks: { username: isBlogLabel },
+  },
 ])
 
 export const bloggang = {
   hosts,
   feeds: defineFeedUrls('bloggang', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
 } satisfies Platform

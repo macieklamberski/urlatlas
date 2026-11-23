@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigCartel } from './bigCartel.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bigcartel.com/products.rss', { key: 'big-cartel:products' }],
@@ -11,6 +11,33 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bigcartel.com/products.xml', { key: 'big-cartel:products' }],
   ['http://alice.bigcartel.com/products.xml', { key: 'big-cartel:products' }],
 ]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.bigcartel.com/',
+    'store',
+    { store: 'alice', domain: 'bigcartel.com', scheme: 'https' },
+  ],
+  [
+    'https://alice.bigcartel.com/product/a-print',
+    'store',
+    { store: 'alice', domain: 'bigcartel.com', tail: 'product/a-print', scheme: 'https' },
+  ],
+  [
+    'http://alice.bigcartel.com/',
+    'store',
+    { store: 'alice', domain: 'bigcartel.com', scheme: 'http' },
+  ],
+  ['https://bigcartel.com/', 'platform', { host: 'bigcartel.com', scheme: 'https' }],
+  ['https://www.bigcartel.com/', 'platform', { host: 'www.bigcartel.com', scheme: 'https' }],
+  [
+    'https://foo.alice.bigcartel.com/',
+    'platform',
+    { host: 'foo.alice.bigcartel.com', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = ['https://shop.example.com/category/prints', 'not-a-url']
 
 describe('bigCartel', () => {
   describe('getFeedHint', () => {
@@ -123,6 +150,19 @@ describe('bigCartel', () => {
       const value = 'http://shop.example.com/products.rss'
 
       expect(getMainFeedUrl(value, [bigCartel])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(bigCartel.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,11 +1,39 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { castopod } from './castopod.js'
 
 const feedValues: Array<string> = [
   'https://example.com/@alice/feed.xml',
   'https://example.com/podcasts/@alice/feed.xml',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.org/@podcast', 'podcast', { handle: 'podcast', root: 'https://example.org' }],
+  [
+    'https://example.org/@podcast/episodes/first-episode',
+    'podcast',
+    { handle: 'podcast', tail: 'episodes/first-episode', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/podcasts/@podcast/feed.xml',
+    'podcast',
+    { handle: 'podcast', tail: 'feed.xml', root: 'https://example.org/podcasts' },
+  ],
+  ['https://example.org/themes/colors', 'colors', { root: 'https://example.org' }],
+  [
+    'https://example.org/podcasts/themes/colors',
+    'colors',
+    { root: 'https://example.org/podcasts' },
+  ],
+  ['https://example.org/%40podcast', 'podcast', { handle: 'podcast', root: 'https://example.org' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.org/@alice@example.com',
+  'https://example.org/',
+  'not-a-url',
 ]
 
 describe('castopod', () => {
@@ -114,6 +142,22 @@ describe('castopod', () => {
       const value = 'http://example.com/@alice/feed.xml'
 
       expect(getMainFeedUrl(value, [castopod])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = castopod.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(castopod.pages.read(value, options)).toBeUndefined()
     })
   })
 })

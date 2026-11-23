@@ -74,7 +74,18 @@ const feeds = feedRows([
   },
 ])
 
+// Wiley serves a most cited feed beside the feeds of every host.
 const pages = pageRows([
+  {
+    key: 'wiley-journal',
+    main: 'https://onlinelibrary.wiley.com/toc/{code}/{*}',
+    aliases: [
+      'https://onlinelibrary.wiley.com/journal/{code}/{*}',
+      'https://onlinelibrary.wiley.com/journals/{code}/{*}',
+      'https://onlinelibrary.wiley.com/loi/{code}/{*}',
+      'https://onlinelibrary.wiley.com/home/{code}/{*}',
+    ],
+  },
   {
     key: 'journal',
     main: '{scheme}://{host}/toc/{code}/{*}',

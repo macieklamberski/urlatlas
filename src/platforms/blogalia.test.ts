@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogalia } from './blogalia.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blogalia.com/rdf.xml', { key: 'blogalia:posts', format: 'rdf' }],
@@ -11,6 +11,25 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.blogalia.com/rss20.xml', { key: 'blogalia:posts', format: 'rss' }],
   ['https://www.blogalia.com/rdf.xml', { key: 'blogalia:posts', format: 'rdf' }],
   ['https://www.blogalia.com/rss20.xml', { key: 'blogalia:posts', format: 'rss' }],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.blogalia.com/', 'blog', { host: 'example.blogalia.com', scheme: 'https' }],
+  [
+    'https://example.blogalia.com/historias/12345',
+    'blog',
+    { host: 'example.blogalia.com', tail: 'historias/12345', scheme: 'https' },
+  ],
+  ['https://www.blogalia.com/', 'blog', { host: 'www.blogalia.com', scheme: 'https' }],
+  ['http://example.blogalia.com/', 'blog', { host: 'example.blogalia.com', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.example.blogalia.com/',
+  'https://blogalia.com/',
+  'https://example.blogia.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('blogalia', () => {
@@ -143,6 +162,19 @@ describe('blogalia', () => {
       const value = 'https://example.blogalia.com/historias/12345'
 
       expect(getMainFeedUrl(value, [blogalia])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = blogalia.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(blogalia.pages.read(value)).toBeUndefined()
     })
   })
 })

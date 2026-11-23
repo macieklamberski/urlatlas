@@ -22,11 +22,29 @@ const pageCases: Array<PageCase> = [
   ['https://www.bloggang.com/viewdiary.php?id=alice&group=1', 'diary', { username: 'alice' }],
   ['https://www.bloggang.com/mainblog.php?id=bob', 'blog', { username: 'bob' }],
   ['http://www.bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
+  [
+    'https://alice.bloggang.com/',
+    'blog',
+    { username: 'alice', domain: 'bloggang.com', scheme: 'https' },
+  ],
+  [
+    'https://carol_home.bloggang.com/',
+    'blog',
+    { username: 'carol_home', domain: 'bloggang.com', scheme: 'https' },
+  ],
+  [
+    'https://bob.bloggang.com/',
+    'blog',
+    { username: 'bob', domain: 'bloggang.com', scheme: 'https' },
+  ],
+  [
+    'http://alice.bloggang.com/x',
+    'blog',
+    { username: 'alice', domain: 'bloggang.com', tail: 'x', scheme: 'http' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://alice.bloggang.com/',
-  'https://carol_home.bloggang.com/',
   'https://www.bloggang.com/',
   'https://a.alice.bloggang.com/',
   'https://m.bloggang.com/mainblog.php?id=someone',
@@ -35,9 +53,10 @@ const refusedPageValues: Array<string> = [
   'https://www.bloggang.com/mainblog.php',
   'https://www.bloggang.com/mainblog.php?id=alice.example.com/x',
   'https://example.com/mainblog.php?id=alice',
-  'https://bob.bloggang.com/',
   'https://example.com/',
   'not-a-url',
+  'https://m.bloggang.com/',
+  'https://bloggang.com/',
 ]
 
 describe('bloggang', () => {

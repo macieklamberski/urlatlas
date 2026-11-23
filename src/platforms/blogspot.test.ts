@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedFormat, FeedHint, UrlParams } from '../types.js'
+import type { FeedFormat, FeedHint, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blogspot.com/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
@@ -226,6 +226,68 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.blogspot.com',
+    'blog',
+    { blog: 'example', domain: 'blogspot.com', scheme: 'https' },
+  ],
+  [
+    'https://example.blogspot.co.uk/',
+    'blog',
+    { blog: 'example', domain: 'blogspot.co.uk', scheme: 'https' },
+  ],
+  [
+    'https://example.blogspot.com.br/search/label/News',
+    'blog',
+    { blog: 'example', domain: 'blogspot.com.br', tail: 'search/label/News', scheme: 'https' },
+  ],
+  [
+    'https://www.example.blogspot.com/',
+    'blog',
+    { blog: 'example', domain: 'blogspot.com', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://blog.example.blogspot.com',
+  'https://www.blogspot.com',
+  'https://blogspot.com',
+  'https://example.com/',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.blogspot.com/search/label/News',
+    'label',
+    { label: 'News', root: 'https://example.blogspot.com' },
+  ],
+  [
+    'https://example.com/search/label/News',
+    'label',
+    { label: 'News', root: 'https://example.com' },
+  ],
+  [
+    'https://example.blogspot.com/2024/01/hello.html',
+    'post',
+    { year: '2024', month: '01', slug: 'hello', root: 'https://example.blogspot.com' },
+  ],
+  [
+    'https://example.com/2024/01/hello.html',
+    'post',
+    { year: '2024', month: '01', slug: 'hello', root: 'https://example.com' },
+  ],
+  [
+    'https://example.com/2024/01/hello.htm',
+    'blog',
+    { tail: '2024/01/hello.htm', root: 'https://example.com' },
+  ],
+  ['https://example.blogspot.co.uk/', 'blog', { root: 'https://example.blogspot.co.uk' }],
+  ['https://example.com/about', 'blog', { tail: 'about', root: 'https://example.com' }],
+]
+
+const refusedAnyHostPageValues: Array<string> = ['not-a-url']
+
 describe('blogspot', () => {
   describe('getFeedHint', () => {
     it('should return undefined for an alt no row lists on a path that names the RSS feed', () => {
@@ -436,6 +498,33 @@ describe('blogspot', () => {
       const value = 'https://help.example.blogspot.com/'
 
       expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(blogspot.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(blogspot.pages.read(value, options)).toBeUndefined()
     })
   })
 })

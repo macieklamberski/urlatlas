@@ -1,13 +1,31 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canalblog } from './canalblog.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.canalblog.com/', 'blog', { host: 'alice.canalblog.com', scheme: 'https' }],
+  [
+    'https://alice.canalblog.com/archives/2024/05/19/12345678.html',
+    'blog',
+    { host: 'alice.canalblog.com', tail: 'archives/2024/05/19/12345678.html', scheme: 'https' },
+  ],
+  ['http://alice.canalblog.com/', 'blog', { host: 'alice.canalblog.com', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.canalblog.com/',
+  'https://www.alice.canalblog.com/',
+  'https://canalblog.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('canalblog', () => {
@@ -107,6 +125,19 @@ describe('canalblog', () => {
       const value = 'http://www.canalblog.com/rss'
 
       expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = canalblog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(canalblog.pages.read(value)).toBeUndefined()
     })
   })
 })
