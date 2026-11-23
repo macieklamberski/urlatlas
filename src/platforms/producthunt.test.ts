@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { producthunt } from './producthunt.js'
 
@@ -29,6 +29,43 @@ const mainUrlCases: Array<[string, string]> = [
     'http://producthunt.com/feed?category=example',
     'https://www.producthunt.com/feed?category=example',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://www.producthunt.com/products/notion', 'product', { slug: 'notion' }],
+  ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
+  ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
+  [
+    'https://www.producthunt.com/products/notion/reviews',
+    'product',
+    { slug: 'notion', tail: 'reviews' },
+  ],
+  ['https://www.producthunt.com/topics/productivity', 'topic', { topic: 'productivity' }],
+  ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
+  ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
+  ['https://www.producthunt.com/', 'home', {}],
+  ['https://www.producthunt.com/topics', 'home', { tail: 'topics' }],
+  [
+    'https://www.producthunt.com/topics/productivity/launches',
+    'home',
+    { tail: 'topics/productivity/launches' },
+  ],
+  ['https://www.producthunt.com/categories/tech', 'home', { tail: 'categories/tech' }],
+  ['https://www.producthunt.com/@alice', 'home', { tail: '@alice' }],
+  ['https://producthunt.com/', 'home', {}],
+  [
+    'https://www.producthunt.com/topics/artificial-intelligence',
+    'topic',
+    { topic: 'artificial-intelligence' },
+  ],
+  ['https://www.producthunt.com/posts/some-product', 'home', { tail: 'posts/some-product' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/products/notion',
+  'https://example.com/producthunt',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('producthunt', () => {
@@ -130,6 +167,19 @@ describe('producthunt', () => {
       const value = 'http://example.com/feed'
 
       expect(getMainFeedUrl(value, [producthunt])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = producthunt.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(producthunt.pages.read(value)).toBeUndefined()
     })
   })
 })

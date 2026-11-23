@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { pika } from './pika.js'
 
@@ -32,6 +32,50 @@ const leftAloneUrls = [
   'https://alice.pika.page/tag/tech/feed.rss',
   'https://alice.pika.page/tag/tech',
   'https://example.com/posts_feed',
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://example.pika.page/tag/books',
+    'tag',
+    { host: 'example.pika.page', tag: 'books', scheme: 'https' },
+  ],
+  [
+    'https://example.pika.page/posts/hello',
+    'blog',
+    { host: 'example.pika.page', tail: 'posts/hello', scheme: 'https' },
+  ],
+  ['https://bob.pika.page', 'blog', { host: 'bob.pika.page', scheme: 'https' }],
+  [
+    'https://alice.pika.page/Tag/tech',
+    'tag',
+    { host: 'alice.pika.page', tag: 'tech', scheme: 'https' },
+  ],
+  [
+    'https://alice.pika.page/tag/tech',
+    'tag',
+    { host: 'alice.pika.page', tag: 'tech', scheme: 'https' },
+  ],
+  [
+    'https://bob.pika.page/some-article-slug',
+    'blog',
+    { host: 'bob.pika.page', tail: 'some-article-slug', scheme: 'https' },
+  ],
+  [
+    'http://alice.pika.page/tag/tech',
+    'tag',
+    { host: 'alice.pika.page', tag: 'tech', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/tag/books',
+  'https://blog.example.pika.page',
+  'https://pika.page',
+  'https://www.pika.page',
+  'https://example.com',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('pika', () => {
@@ -213,6 +257,19 @@ describe('pika', () => {
 
     it.each(leftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pika])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = pika.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(pika.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -10,10 +10,13 @@ const feeds = [
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}.atom' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const posthaven = {
   hosts,
   feeds: defineFeedUrls('posthaven', feeds, { hosts }),
-  pages: defineUrls(pages, { hosts }),
+  pages: defineUrls(pages, { hosts, isFallThrough: true }),
 } satisfies Platform

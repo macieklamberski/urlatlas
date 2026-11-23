@@ -41,10 +41,20 @@ const feeds = [
   },
 ] as const
 
-const pages = [] as const
+// A script page such as /PostView.naver names the blog in its `blogId` query and shows a post, as
+// /{blogId}/{logNo} does. /BlogList.naver names no blog.
+const pages = [
+  {
+    key: 'post',
+    main: '{scheme}://{host}/{script}/{*}?blogId={blogId}',
+    checks: { script: /^.*\..*$/ },
+  },
+  { key: 'post', main: '{scheme}://{host}/{blogId}/{logNo}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{blogId}' },
+] as const
 
 export const naverBlog = {
   hosts,
   feeds: defineFeedUrls('naver-blog', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

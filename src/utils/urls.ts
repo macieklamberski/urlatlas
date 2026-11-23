@@ -9,6 +9,8 @@ export const positiveIntegerRegex = /^[1-9]\d*$/
 export const wordRegex = /^\w+$/
 // Letters, digits, underscores and hyphens.
 export const wordOrHyphenRegex = /^[\w-]+$/
+// Letters, digits, underscores, dots and hyphens.
+export const wordDotOrHyphenRegex = /^[\w.-]+$/
 // Hex digits and hyphens.
 export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

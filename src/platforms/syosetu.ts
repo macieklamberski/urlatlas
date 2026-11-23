@@ -14,10 +14,10 @@ const feeds = [
   { key: 'all-novels', main: 'https://api.syosetu.com/allnovel.Atom' },
 ] as const
 
-const pages = [] as const
+const pages = [{ key: 'writer', main: 'https://mypage.syosetu.com/{writerId}/{*}' }] as const
 
 export const syosetu = {
   hosts,
   feeds: defineFeedUrls('syosetu', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { checks, isFallThrough: true }),
 } satisfies Platform

@@ -15,10 +15,13 @@ const feeds = [
   { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'category', main: '{scheme}://{host}/i{category}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{*}' },
+] as const
 
 export const exblog = {
   hosts,
   feeds: defineFeedUrls('exblog', feeds, { hosts, checks }),
-  pages: defineUrls(pages, { hosts, checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

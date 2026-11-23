@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { omnystudio } from './omnystudio.js'
 
@@ -40,6 +40,35 @@ const mainUrlCases: Array<[string, string]> = [
     'https://www.omny.fm/shows/example-show/playlists/podcast.rss',
     'https://omny.fm/shows/example-show/playlists/podcast.rss',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  ['https://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
+  [
+    'https://omny.fm/shows/example-show/playlists/example-playlist',
+    'playlist',
+    { show: 'example-show', playlist: 'example-playlist' },
+  ],
+  ['https://omny.fm/shows/example-show/playlists/podcast', 'show', { show: 'example-show' }],
+  [
+    'https://omny.fm/shows/example-show/playlists',
+    'show',
+    { show: 'example-show', tail: 'playlists' },
+  ],
+  ['https://omny.fm/Shows/example-show', 'show', { show: 'example-show' }],
+  [
+    'https://omny.fm/shows/example-show/an-episode',
+    'show',
+    { show: 'example-show', tail: 'an-episode' },
+  ],
+  ['http://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
+  ['https://www.omny.fm/shows/example-show', 'show', { show: 'example-show' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://omny.fm/',
+  'https://example.com/shows/example-show',
+  'not-a-url',
 ]
 
 describe('omnystudio', () => {
@@ -157,6 +186,19 @@ describe('omnystudio', () => {
       const value = 'http://example.com/shows/example-show/playlists/podcast.rss'
 
       expect(getMainFeedUrl(value, [omnystudio])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = omnystudio.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(omnystudio.pages.read(value)).toBeUndefined()
     })
   })
 })

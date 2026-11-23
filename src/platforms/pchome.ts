@@ -14,10 +14,13 @@ const feeds = [
   { key: 'posts', main: 'https://mypaper.pchome.com.tw/{username}/rss' },
 ] as const
 
-const pages = [] as const
+const pages = [
+  { key: 'category', main: '{scheme}://{host}/{username}/category/{category}/{*}' },
+  { key: 'paper', main: '{scheme}://{host}/{username}/{*}' },
+] as const
 
 export const pchome = {
   hosts,
   feeds: defineFeedUrls('pchome', feeds, { checks }),
-  pages: defineUrls(pages, { checks }),
+  pages: defineUrls(pages, { hosts, checks, isFallThrough: true }),
 } satisfies Platform

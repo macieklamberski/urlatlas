@@ -1,6 +1,7 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { defineUrls } from '../utils/tables.js'
+import { wordDotOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['rubygems.org', 'www.rubygems.org'] }
 
@@ -18,10 +19,19 @@ const feeds = [
   { key: 'dashboard', main: 'https://rubygems.org/dashboard.atom?api_key={apiKey}' },
 ] as const
 
-const pages = [] as const
+// A gem name is letters, digits, underscores, dots and hyphens. Every other page, the home page
+// included, links the latest gems feed.
+const pages = [
+  {
+    key: 'gem',
+    main: 'https://rubygems.org/gems/{gem}/{*}',
+    checks: { gem: wordDotOrHyphenRegex },
+  },
+  { key: 'home', main: 'https://rubygems.org/{*}' },
+] as const
 
 export const rubygems = {
   hosts,
   feeds: defineFeedUrls('rubygems', feeds),
-  pages: defineUrls(pages),
+  pages: defineUrls(pages, { isFallThrough: true }),
 } satisfies Platform

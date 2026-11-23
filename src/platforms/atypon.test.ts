@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atypon } from './atypon.js'
 
@@ -118,6 +118,87 @@ const mainUrlCases: Array<[string, string]> = [
     'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
     'https://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc',
   ],
+]
+
+const pageCases: Array<[string, string, Record<string, string>]> = [
+  [
+    'https://www.tandfonline.com/toc/rjhr20/current',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'rjhr20', tail: 'current', scheme: 'https' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/journal/15214095',
+    'journal',
+    { host: 'onlinelibrary.wiley.com', code: '15214095', scheme: 'https' },
+  ],
+  [
+    'https://dl.acm.org/toc/tog/current',
+    'journal',
+    { host: 'dl.acm.org', code: 'tog', tail: 'current', scheme: 'https' },
+  ],
+  [
+    'https://www.science.org/journal/science',
+    'journal',
+    { host: 'www.science.org', code: 'science', scheme: 'https' },
+  ],
+  [
+    'https://www.tandfonline.com/loi/tprs20',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'https' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/toc/15406261/2025/80/1',
+    'journal',
+    { host: 'onlinelibrary.wiley.com', code: '15406261', tail: '2025/80/1', scheme: 'https' },
+  ],
+  [
+    'https://www.nejm.org/TOC/evid/current',
+    'journal',
+    { host: 'www.nejm.org', code: 'evid', tail: 'current', scheme: 'https' },
+  ],
+  [
+    'https://www.tandfonline.com/journals/tprs20',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'https' },
+  ],
+  [
+    'https://journals.sagepub.com/home/asr',
+    'journal',
+    { host: 'journals.sagepub.com', code: 'asr', scheme: 'https' },
+  ],
+  [
+    'https://www.tandfonline.com/toc/tprs20/current',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'tprs20', tail: 'current', scheme: 'https' },
+  ],
+  [
+    'https://onlinelibrary.wiley.com/journal/15406261',
+    'journal',
+    { host: 'onlinelibrary.wiley.com', code: '15406261', scheme: 'https' },
+  ],
+  [
+    'http://onlinelibrary.wiley.com/journal/15406261',
+    'journal',
+    { host: 'onlinelibrary.wiley.com', code: '15406261', scheme: 'http' },
+  ],
+  [
+    'http://www.tandfonline.com/toc/tprs20/current',
+    'journal',
+    { host: 'www.tandfonline.com', code: 'tprs20', tail: 'current', scheme: 'http' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.science.org/',
+  'https://example.com/toc/rjhr20/current',
+  'https://dl.acm.org/doi/10.1145/3592433',
+  'https://dl.acm.org/toc/',
+  'https://dl.acm.org/journals',
+  'https://www.science.org',
+  'https://example.com/toc/tog/current',
+  'https://example.com/',
+  'https://dl.acm.org/doi/10.1145/3290605.3300233',
+  'not-a-url',
 ]
 
 describe('atypon', () => {
@@ -397,6 +478,19 @@ describe('atypon', () => {
       const value = 'https://www.science.org/action/showFeed/feed?jc=tprs-20&type=etoc'
 
       expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = atypon.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(atypon.pages.read(value)).toBeUndefined()
     })
   })
 })
