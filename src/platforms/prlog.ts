@@ -5,6 +5,8 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['pressroom.prlog.org'] }
 
+// A pressroom answers its feed under its id in any case, as `/TradingGroup101/latest.xml` and
+// `/tradinggroup101/latest.xml`, with the same body.
 const feeds = feedRows([
   { key: 'press-releases', main: 'https://pressroom.prlog.org/{pressroomId}/latest.xml' },
 ])
@@ -15,6 +17,6 @@ const pages = pageRows([
 
 export const prlog = {
   hosts,
-  feeds: defineFeedUrls('prlog', feeds),
+  feeds: defineFeedUrls('prlog', feeds, { lenient: { case: ['pressroomId'] } }),
   pages: definePageUrls(pages),
 } satisfies Platform
