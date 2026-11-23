@@ -43,11 +43,8 @@ const pageCases: Array<PageCase> = [
     'platform',
     { host: 'www.alice.eklablog.com', scheme: 'https' },
   ],
-  [
-    'https://connect.eklablog.com/fr/login',
-    'blog',
-    { blog: 'connect', domain: 'eklablog.com', scheme: 'https' },
-  ],
+  ['https://connect.eklablog.com/fr/login', 'connect', { scheme: 'https' }],
+  ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', { scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

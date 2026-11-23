@@ -15,6 +15,7 @@ const feeds = feedRows([
 // root every page of the install is read under. A place page is `/place/{id}/{name}`.
 const pages = pageRows([
   { key: 'stylesheet', main: '{root}/custom_css' },
+  { key: 'script', main: '{root}/gancio-events.es.js' },
   { key: 'tag', main: '{root}/tag/{tag}/{*}' },
   { key: 'place', main: '{root}/place/{place}/{*}' },
   { key: 'collection', main: '{root}/collection/{collection}/{*}' },

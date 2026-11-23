@@ -30,6 +30,12 @@ const anyHostPageCases: Array<PageCase> = [
     'tag',
     { tag: 'music', root: 'https://example.org/events' },
   ],
+  ['https://example.org/gancio-events.es.js', 'script', { root: 'https://example.org' }],
+  [
+    'https://example.org/events/gancio-events.es.js',
+    'script',
+    { root: 'https://example.org/events' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

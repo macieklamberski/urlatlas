@@ -60,6 +60,8 @@ const feeds = feedRows([
 // own. A site on its own domain is read under its origin. A `t_{id}` segment serves the site in
 // another template, and a chamber of commerce site keeps its pages under /shokokai.
 const pages = pageRows([
+  // Every theme prints the site's QR code from r.goope.jp unless the owner hides it.
+  { key: 'qr', main: 'https://r.goope.jp/qr/{*}' },
   {
     key: 'members',
     main: 'https://r.goope.jp/{site}/shokokai/member/{*}',
@@ -72,6 +74,8 @@ const pages = pageRows([
   },
   { key: 'site', main: 'https://r.goope.jp/{site}/{*}' },
   { key: 'platform', main: '{scheme}://goope.jp/{*}' },
+  // A favicon uploaded to a site loads from cdn.goope.jp.
+  { key: 'asset', main: '{scheme}://cdn.goope.jp/{*}' },
   { key: 'platform', main: '{scheme}://{label}.{domain}/{*}' },
   {
     key: 'members',

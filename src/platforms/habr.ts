@@ -68,7 +68,83 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A page without a language prefix is the Russian site, and its rows are aliases with no
+// language. A company article sits under the company, so it is read before the company page.
+const pages = pageRows([
+  {
+    key: 'hub',
+    main: 'https://habr.com/{language}/hubs/{hub}/{*}',
+    aliases: [
+      'https://habr.com/{language}/hub/{hub}/{*}',
+      'https://habr.com/hubs/{hub}/{*}',
+      'https://habr.com/hub/{hub}/{*}',
+    ],
+  },
+  {
+    key: 'user',
+    main: 'https://habr.com/{language}/users/{username}/{*}',
+    aliases: ['https://habr.com/users/{username}/{*}'],
+  },
+  {
+    key: 'article',
+    main: 'https://habr.com/{language}/companies/{company}/articles/{post}/{*}',
+    aliases: [
+      'https://habr.com/{language}/companies/{company}/blog/{post}/{*}',
+      'https://habr.com/{language}/companies/{company}/news/{post}/{*}',
+      'https://habr.com/{language}/companies/{company}/post/{post}/{*}',
+      'https://habr.com/{language}/companies/{company}/posts/{post}/{*}',
+      'https://habr.com/{language}/company/{company}/articles/{post}/{*}',
+      'https://habr.com/{language}/company/{company}/blog/{post}/{*}',
+      'https://habr.com/{language}/company/{company}/news/{post}/{*}',
+      'https://habr.com/{language}/company/{company}/post/{post}/{*}',
+      'https://habr.com/{language}/company/{company}/posts/{post}/{*}',
+      'https://habr.com/companies/{company}/articles/{post}/{*}',
+      'https://habr.com/companies/{company}/blog/{post}/{*}',
+      'https://habr.com/companies/{company}/news/{post}/{*}',
+      'https://habr.com/companies/{company}/post/{post}/{*}',
+      'https://habr.com/companies/{company}/posts/{post}/{*}',
+      'https://habr.com/company/{company}/articles/{post}/{*}',
+      'https://habr.com/company/{company}/blog/{post}/{*}',
+      'https://habr.com/company/{company}/news/{post}/{*}',
+      'https://habr.com/company/{company}/post/{post}/{*}',
+      'https://habr.com/company/{company}/posts/{post}/{*}',
+    ],
+  },
+  {
+    key: 'article',
+    main: 'https://habr.com/{language}/articles/{post}/{*}',
+    aliases: [
+      'https://habr.com/{language}/blog/{post}/{*}',
+      'https://habr.com/{language}/news/{post}/{*}',
+      'https://habr.com/{language}/post/{post}/{*}',
+      'https://habr.com/{language}/posts/{post}/{*}',
+      'https://habr.com/articles/{post}/{*}',
+      'https://habr.com/blog/{post}/{*}',
+      'https://habr.com/news/{post}/{*}',
+      'https://habr.com/post/{post}/{*}',
+      'https://habr.com/posts/{post}/{*}',
+    ],
+  },
+  {
+    key: 'company',
+    main: 'https://habr.com/{language}/companies/{company}/{*}',
+    aliases: [
+      'https://habr.com/{language}/company/{company}/{*}',
+      'https://habr.com/companies/{company}/{*}',
+      'https://habr.com/company/{company}/{*}',
+    ],
+  },
+  {
+    key: 'flow',
+    main: 'https://habr.com/{language}/flows/{flow}/{*}',
+    aliases: ['https://habr.com/flows/{flow}/{*}'],
+  },
+  {
+    key: 'home',
+    main: 'https://habr.com/{language}/{*}',
+    aliases: ['https://habr.com/{*}'],
+  },
+])
 
 export const habr = {
   hosts,
