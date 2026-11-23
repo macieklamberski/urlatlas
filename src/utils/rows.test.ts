@@ -3,6 +3,7 @@ import type { FeedUrlRow, UrlRow } from '../types.js'
 import { defineFeedUrls } from './feeds.js'
 import { feedRows, pageRows } from './rows.js'
 import { defineUrls } from './tables.js'
+import { digitsRegex, wordRegex } from './urls.js'
 
 describe('feedRows', () => {
   it('should return the list it was given', () => {
@@ -37,5 +38,22 @@ describe('pageRows', () => {
     const throwing = () => pages.build('profile')
 
     expect(throwing).toThrow('No feed template for profile')
+  })
+
+  it('should type the values of rows that check different names', () => {
+    const value = pageRows([
+      { key: 'user', main: 'https://example.com/{user}', checks: { user: wordRegex } },
+      {
+        key: 'post',
+        main: 'https://example.com/{user}/{post}',
+        checks: { user: wordRegex, post: digitsRegex },
+      },
+    ])
+    const match = defineUrls(value).read('https://example.com/alice/42')
+    // The annotation fails the typecheck where the values read as any value of any key.
+    const post: string | undefined = match?.key === 'post' ? match.params.post : undefined
+    const expected = '42'
+
+    expect(post).toBe(expected)
   })
 })
