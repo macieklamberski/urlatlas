@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { svbtle } from './svbtle.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,6 +16,17 @@ const feedLeftAloneUrls = [
   'http://alice.svbtle.com/feed',
   'https://alice.svbtle.com/a-post',
   'http://example.com/feed',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://svbtle.com/', 'platform', {}],
+  ['https://www.svbtle.com/about', 'platform', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://alice.svbtle.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('svbtle', () => {
@@ -115,6 +126,19 @@ describe('svbtle', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [svbtle])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = svbtle.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(svbtle.pages.read(value)).toBeUndefined()
     })
   })
 })
