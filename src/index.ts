@@ -184,7 +184,7 @@ export { wix } from './platforms/wix.js'
 export { wordpress } from './platforms/wordpress.js'
 export { wpengine } from './platforms/wpengine.js'
 export { ximalaya } from './platforms/ximalaya.js'
-export { youtube } from './platforms/youtube.js'
+export { isYoutubeFeedPlaylistId, youtube } from './platforms/youtube.js'
 export { zenn } from './platforms/zenn.js'
 export type {
   FeedEntry,

@@ -49,7 +49,8 @@ const channelUploadsRegex = toUploadsListRegex('UU')
 
 const uploadsListRegexes = [channelUploadsRegex, ...uploadsPlaylistPrefixes.map(toUploadsListRegex)]
 
-const isPlaylistId = (value: string): boolean => {
+// Exported so a reader of a page's `list` value can tell a playlist with a feed from one without.
+export const isYoutubeFeedPlaylistId = (value: string): boolean => {
   return !feedlessListRegex.test(value)
 }
 
@@ -57,7 +58,7 @@ const isPlainPlaylistId = (value: string): boolean => {
   return !uploadsListRegexes.some((regex) => regex.test(value))
 }
 
-const feedChecks = { channelId: channelIdRegex, playlistId: isPlaylistId }
+const feedChecks = { channelId: channelIdRegex, playlistId: isYoutubeFeedPlaylistId }
 
 // A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
 // hyphens.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { youtube } from './youtube.js'
+import { isYoutubeFeedPlaylistId, youtube } from './youtube.js'
 
 type YoutubeKey = Parameters<typeof youtube.feeds.getFeedUrl>[0]
 
@@ -200,6 +200,23 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']
+
+const feedPlaylistIds: Array<string> = [
+  'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
+  'RDCLAK5uy_kmPRjHDECIcuVwnKsx2Ng7fyNgFKWNJFs',
+]
+
+const feedlessPlaylistIds: Array<string> = ['WL', 'LL', 'LM', 'RDdQw4w9WgXcQ', 'RDMM']
+
+describe('isYoutubeFeedPlaylistId', () => {
+  it.each(feedPlaylistIds)('should return true for %s', (value) => {
+    expect(isYoutubeFeedPlaylistId(value)).toBe(true)
+  })
+
+  it.each(feedlessPlaylistIds)('should return false for %s', (value) => {
+    expect(isYoutubeFeedPlaylistId(value)).toBe(false)
+  })
+})
 
 describe('youtube', () => {
   describe('getFeedHint', () => {
