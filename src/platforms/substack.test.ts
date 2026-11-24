@@ -287,6 +287,16 @@ describe('substack', () => {
       expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
     })
 
+    it('should build the newsletter feed of a publication from its label', () => {
+      const value = {
+        scheme: 'https',
+        username: 'alice',
+      }
+      const expected = 'https://alice.substack.com/feed'
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
     it('should return undefined for the newsletter feed of the API host', () => {
       const value = {
         scheme: 'https',

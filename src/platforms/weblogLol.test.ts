@@ -120,13 +120,12 @@ describe('weblogLol', () => {
       expect(pageFeeds?.getFeedUrl('posts', {}, 'json')).toBe(expected)
     })
 
-    it('should take the scheme a caller names over the scheme of the page', () => {
+    it('should build the https feed for an http page', () => {
       const value = 'http://alice.weblog.lol/'
-      const params = { scheme: 'https' }
       const expected = 'https://alice.weblog.lol/rss.xml'
       const pageFeeds = weblogLol.feeds.forUrl(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a page', () => {
@@ -137,6 +136,13 @@ describe('weblogLol', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should write an http feed over https', () => {
+      const value = 'http://alice.weblog.lol/rss.xml'
+      const expected = 'https://alice.weblog.lol/rss.xml'
+
+      expect(getMainFeedUrl(value, [weblogLol])).toBe(expected)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weblogLol])).toBeUndefined()
     })
