@@ -415,7 +415,8 @@ describe('jira', () => {
     it('should build the issue feed under a root with a context path', () => {
       const value = jira.feeds.getFeedUrl('issue', {
         root: 'https://example.org/jira',
-        issue: 'ABC-1',
+        key: 'ABC',
+        number: '1',
       })
       const expected = 'https://example.org/jira/si/jira.issueviews:issue-xml/ABC-1/ABC-1.xml'
 
@@ -440,7 +441,7 @@ describe('jira', () => {
     it('should return undefined for an issue key without an issue number', () => {
       const value = jira.feeds.getFeedUrl('issue', {
         root: 'https://jira.example.org',
-        issue: 'ABC',
+        key: 'ABC',
       })
 
       expect(value).toBeUndefined()
@@ -451,7 +452,8 @@ describe('jira', () => {
     it('should return the issue feed with its rss hint', () => {
       const params = {
         root: 'https://jira.example.org',
-        issue: 'ABC-1',
+        key: 'ABC',
+        number: '1',
       }
       const value = jira.feeds.getFeedEntry('issue', params, 'rss')
       const expected: FeedEntry = {
@@ -514,7 +516,7 @@ describe('jira', () => {
     it('should build the issue feed at the origin of a Cloud page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC-1/ABC-1.xml'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('issue', { issue: 'ABC-1' })
+      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('issue', { key: 'ABC', number: '1' })
 
       expect(feedUrl).toBe(expected)
     })
