@@ -40,6 +40,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.artstation.com/artist', 'profile', { username: 'artist' }],
   ['https://artstation.com/user', 'profile', { username: 'user' }],
   ['https://www.artstation.com/alice/albums/all', 'profile', { username: 'alice' }],
+  ['https://www.artstation.com/caf%C3%A9', 'profile', { username: 'café' }],
   ['https://www.artstation.com/', 'artwork', {}],
   ['https://artstation.com', 'artwork', {}],
   ['https://www.artstation.com/artwork', 'artwork', {}],

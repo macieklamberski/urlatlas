@@ -28,6 +28,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.plurk.com/P/abc123/', 'post', { postId: 'abc123' }],
   ['https://www.plurk.com/alice', 'user', { username: 'alice' }],
   ['https://plurk.com/alice/', 'user', { username: 'alice' }],
+  ['https://www.plurk.com/caf%C3%A9', 'user', { username: 'café' }],
   ['https://www.plurk.com/u/alice', 'user', { username: 'alice' }],
   ['https://www.plurk.com/m/u/alice', 'user', { username: 'alice' }],
   ['https://www.plurk.com/m/alice/friends', 'user', { username: 'alice' }],
