@@ -596,6 +596,12 @@ const compileTemplate = (
     return own
   })
   const ownNames = ownParams.map((param) => param.name)
+
+  // A parameter the template names twice, as `types=page&types=post`, has no one value to read.
+  if (ownNames.some((name, index) => ownNames.indexOf(name) !== index)) {
+    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
+  }
+
   // Behind another pair a name that starts with `amp;` is written `&amp;`, which a table under the
   // mark reads as `&`.
   const entityName = ownNames.find((name) => name.startsWith(entityPrefix))
@@ -792,7 +798,6 @@ const compileTemplate = (
   const rawAsGivenRegex = toHostPathRegex(false, rawPathSource, 'd')
   const rawOptionalWwwRegex = toHostPathRegex(true, rawPathSource, 'd')
   const fixedParams = ownParams.filter((param) => !param.value.includes('{'))
-  const repeatedNames = ownNames.filter((name, index) => ownNames.indexOf(name) !== index)
   const shapeNames = ownNames
     .map((name) => name.toLowerCase())
     .sort((left, right) => left.localeCompare(right))
@@ -827,10 +832,13 @@ const compileTemplate = (
 
     for (const { name, isFlag, regex } of ownParams) {
       const { searchParams } = readQuery(tableUrl)
-      const values = getQueryParamValues(searchParams, name, { preserveEmptyValues: isFlag })
-      // A name the row repeats, as `types=page&types=blogpost`, finds each value in any place.
-      const candidates = repeatedNames.includes(name) ? values : values.slice(0, 1)
-      const queryMatch = candidates.map((value) => regex.exec(value)).find((found) => found)
+      const [value] = getQueryParamValues(searchParams, name, { preserveEmptyValues: isFlag })
+
+      if (value === undefined) {
+        return
+      }
+
+      const queryMatch = regex.exec(value)
 
       if (!queryMatch) {
         return
@@ -944,9 +952,7 @@ const compileTemplate = (
     const match = regex.exec(url.hostname + url.pathname)
     const rawParams: RawParams = {}
 
-    // A row that repeats a parameter name is read loosely, so a URL that gives the name once is
-    // not written as the row writes it.
-    if (!match || repeatedNames.length > 0) {
+    if (!match) {
       return
     }
 

@@ -128,7 +128,6 @@ const formats = defineUrls(
       main: 'https://example.com/feed?alt=rss',
       aliases: ['https://example.com/rss.xml'],
     },
-    { key: 'search', main: 'https://example.com/search.xml?q={query}&types=page&types=post' },
   ],
   { keptParams: ['max-results'] },
 )
@@ -139,7 +138,6 @@ const unsorted = defineUrls([
     main: 'https://example.com/feed?type=RSS&q={query}',
     aliases: ['https://old.example.com/feed?type=RSS&q={query}'],
   },
-  { key: 'tagged', main: 'https://example.com/tags.rss?tag=news&id={id}&tag=art' },
   { key: 'cased', main: 'https://example.com/list.rss?b=2&B=1&a={id}' },
   { key: 'site', main: '{root}/index.php?type=rss&format=feed' },
 ])
@@ -396,14 +394,6 @@ const checkedNameCase = defineUrls(
     { key: 'rss', main: 'https://example.com/feed?format=rss_200' },
   ],
   { checks: { atomFormat: (value) => isAnyOf(value, 'atom') } },
-)
-
-const checkedRepeat = defineUrls(
-  [
-    { key: 'repeated', main: 'https://example.com/search?types=a&types={count}' },
-    { key: 'other', main: 'https://example.com/search?types={type}&other=b' },
-  ],
-  { checks: { count: (value) => digitsRegex.test(value) } },
 )
 
 const checkedByRegex = defineUrls(
@@ -1072,13 +1062,6 @@ describe('defineUrls', () => {
       expect(unsorted.build('search', value)).toBe(expected)
     })
 
-    it('should keep the order of parameters under one name', () => {
-      const value = { id: '7' }
-      const expected = 'https://example.com/tags.rss?id=7&tag=news&tag=art'
-
-      expect(unsorted.build('tagged', value)).toBe(expected)
-    })
-
     it('should keep the order of one name in two cases', () => {
       const value = { id: '7' }
       const expected = 'https://example.com/list.rss?a=7&b=2&B=1'
@@ -1102,12 +1085,13 @@ describe('defineUrls', () => {
       )
     })
 
-    it('should build a name the row gives as a flag and with a value as the flag twice', () => {
-      const table = defineUrls([{ key: 'entry', main: 'https://example.com/feed?rss&rss={id}' }])
-      const value = { id: '7' }
-      const expected = 'https://example.com/feed?rss&rss'
+    it('should throw for a parameter the row names twice', () => {
+      const value = [{ key: 'search', main: 'https://example.com/search?types=page&types=post' }]
+      const throwing = () => defineUrls(value)
 
-      expect(table.build('entry', value)).toBe(expected)
+      expect(throwing).toThrow(
+        'Not a feed URL template: https://example.com/search?types=page&types=post',
+      )
     })
 
     it('should write a URL the main URL of its row leaves alone', () => {
@@ -1595,19 +1579,6 @@ describe('defineUrls', () => {
       expect(spellings.getMainUrl(value)).toBe(expected)
     })
 
-    it('should return undefined for a URL that gives a repeated parameter once', () => {
-      const repeated = defineUrls([
-        {
-          key: 'pair',
-          main: 'https://feeds.example.com/pair.xml?id={id}',
-          aliases: ['https://example.com/pair.xml?id={id}&id={id}'],
-        },
-      ])
-      const value = 'https://example.com/pair.xml?id=7'
-
-      expect(repeated.getMainUrl(value)).toBeUndefined()
-    })
-
     it('should return undefined for an alias value that holds the fixed text of the main URL', () => {
       const value = 'https://example.com/plain/Art/Alice_by_Bob'
 
@@ -1696,15 +1667,6 @@ describe('defineUrls', () => {
       const main = formats.read(value)?.row.main
 
       expect(main).toBe(expected)
-    })
-
-    it('should read another value of a parameter every template of the key sets alike', () => {
-      const value = 'https://example.com/search.xml?q=feeds&types=page&types=post&types=comment'
-      const expected = 'search'
-
-      const key = formats.read(value)?.key
-
-      expect(key).toBe(expected)
     })
 
     it('should return undefined for a value only a row of another key on the path sets', () => {
@@ -2572,12 +2534,6 @@ describe('defineUrls', () => {
       const match = checkedNameCase.read(value)
 
       expect(match?.key).toBe('rss')
-    })
-
-    it('should return undefined beside a row with another parameter', () => {
-      const value = 'https://example.com/search?types=a&types=bad&other=b'
-
-      expect(checkedRepeat.read(value)).toBeUndefined()
     })
   })
 

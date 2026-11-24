@@ -122,21 +122,6 @@ const pathFeeds = defineFeedUrls(
   { hosts: { exact: ['example.com', 'www.example.com'] } },
 )
 
-const repeatedQueryFeeds = defineFeedUrls(
-  'example',
-  [
-    {
-      key: 'space',
-      main: 'https://{host}/createrssfeed.action?types=page&types=blogpost&types=comment&spaces={space}',
-    },
-    {
-      key: 'site',
-      main: 'https://{host}/createrssfeed.action?types=page&spaces=conf_all',
-    },
-  ],
-  { hosts: { exact: ['example.com'] } },
-)
-
 const directoryFeeds = defineFeedUrls('example', [
   { key: 'page', main: 'https://www.example.com/feed/{directory*}/' },
   { key: 'page', main: 'https://www.example.com/feed/{path*}' },
@@ -1635,64 +1620,6 @@ describe('defineFeedUrls', () => {
       const value = 'ftp://www.example.com/'
 
       expect(siteFeeds.forUrl(value)).toBeUndefined()
-    })
-  })
-
-  describe('with a repeated query parameter', () => {
-    describe('getFeedUrl', () => {
-      it('should write every value of the parameter in table order', () => {
-        const value = {
-          host: 'example.com',
-          space: 'DOC',
-        }
-        const expected =
-          'https://example.com/createrssfeed.action?spaces=DOC&types=page&types=blogpost&types=comment'
-
-        expect(repeatedQueryFeeds.getFeedUrl('space', value)).toBe(expected)
-      })
-    })
-
-    describe('getFeedHint', () => {
-      it('should return the key of a feed with every value of the parameter', () => {
-        const value =
-          'https://example.com/createrssfeed.action?types=page&types=blogpost&types=comment&spaces=DOC'
-        const expected = 'example:space'
-        const hint = repeatedQueryFeeds.getFeedHint(value)
-
-        expect(hint?.key).toBe(expected)
-      })
-
-      it('should return the key of a feed with the values in another order', () => {
-        const value =
-          'https://example.com/createrssfeed.action?spaces=DOC&types=comment&types=page&types=blogpost'
-        const expected = 'example:space'
-        const hint = repeatedQueryFeeds.getFeedHint(value)
-
-        expect(hint?.key).toBe(expected)
-      })
-
-      it('should return the key of a feed with a value the row does not list', () => {
-        const value =
-          'https://example.com/createrssfeed.action?types=page&types=blogpost&types=comment&types=attachment&spaces=DOC'
-        const expected = 'example:space'
-        const hint = repeatedQueryFeeds.getFeedHint(value)
-
-        expect(hint?.key).toBe(expected)
-      })
-
-      it('should return undefined for a feed missing a value of the parameter', () => {
-        const value =
-          'https://example.com/createrssfeed.action?types=page&types=blogpost&spaces=DOC'
-
-        expect(repeatedQueryFeeds.getFeedHint(value)).toBeUndefined()
-      })
-
-      it('should read the first value of a parameter the row lists once', () => {
-        const value =
-          'https://example.com/createrssfeed.action?types=blogpost&types=page&spaces=conf_all'
-
-        expect(repeatedQueryFeeds.getFeedHint(value)).toBeUndefined()
-      })
     })
   })
 
