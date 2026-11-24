@@ -18,8 +18,7 @@ const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/Home/NewsRss', isBuildOnly: true },
 ])
 
-// A team's pages sit under its name on the main host. Both club templates load their stylesheets
-// and scripts from a content host, as g-content.laget.se. Every other page on the domain is the
+// A team's pages sit under its name on the main host. Every other page on the domain is the
 // platform's own.
 const pages = pageRows([
   {
@@ -28,6 +27,8 @@ const pages = pageRows([
     aliases: ['{scheme}://laget.se/{team}/{*}'],
   },
   { key: 'platform', main: '{scheme}://laget.se/{*}' },
+  // Both club templates load their stylesheets and scripts from a content host, as
+  // g-content.laget.se.
   {
     key: 'asset',
     main: '{scheme}://{label}.{domain}/{*}',
