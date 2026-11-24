@@ -211,17 +211,17 @@ const feeds = feedRows([
     format: 'rss',
     isBuildOnly: true,
   },
-  // A post page on a blog's own domain links its comments feed, read under the page's root. A post
+  // A post page on a blog's own domain links its comments feed, read on any host. A post
   // id is digits, so `/feeds/posts/comments/default` is no post.
   {
     key: 'post-comments',
-    main: '{root}/feeds/{postId}/comments/default',
+    main: '{scheme}://{host}/feeds/{postId}/comments/default',
     format: 'atom',
     checks: { postId: digitsRegex },
   },
   {
     key: 'post-comments',
-    main: '{root}/feeds/{postId}/comments/default?alt=rss',
+    main: '{scheme}://{host}/feeds/{postId}/comments/default?alt=rss',
     format: 'rss',
     checks: { postId: digitsRegex },
   },
@@ -257,12 +257,12 @@ const sites = pageRows([
 ])
 
 // A blog's host names it in its label. A blog on its own domain serves the same label and post
-// paths, so those read under any root.
+// paths, so those read on any host.
 const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
-  { key: 'label', main: '{root}/search/label/{label}{/tail*}' },
-  { key: 'post', main: '{root}/{year}/{month}/{slug}.html' },
-  { key: 'blog', main: '{root}{/tail*}' },
+  { key: 'label', main: '{scheme}://{host}/search/label/{label}{/tail*}' },
+  { key: 'post', main: '{scheme}://{host}/{year}/{month}/{slug}.html' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const blogspot = {

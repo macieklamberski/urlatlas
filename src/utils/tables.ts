@@ -1,7 +1,6 @@
 import {
   decodePercent,
   escapeRegex,
-  getOrigin,
   getRegistrableDomain,
   isAnyOf,
   isFunction,
@@ -17,6 +16,7 @@ import {
 } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
 import {
+  basePlaceholder,
   type CompiledTemplate,
   compileTemplate,
   decodePath,
@@ -25,14 +25,16 @@ import {
   mapTemplate,
   openTailMark,
   openTailName,
+  openTailSuffix,
   type ParsedTemplate,
   parseTemplate,
   placeholderRegex,
-  rootPlaceholder,
   schemePlaceholder,
+  splitPath,
   type TemplatePart,
   toBareName,
   toRegexSource,
+  toSegments,
   toValueText,
   trailingSlashRegex,
   writeBase,
@@ -146,12 +148,12 @@ const plainValueRegex = /^[\w.~-]+$/
 const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
-const trailingSlashesRegex = /\/+$/
 const fixedPathTextRegex = /[^/]/
 
-// The host a `{root}` row is read on under a root, with the path behind the root as its path.
+// The host a `{host}` row is read on in any-host reads, with the path behind the base as its path.
 const standInOrigin = 'https://root.invalid'
-// An install sits at most a few segments deep, and each root tried is one more pass over the URL.
+const hostPlaceholder = '{host}'
+// An install sits at most a few segments deep, and each base tried is one more pass over the URL.
 const maxBasePathSegments = 8
 const anyDomainSource = '[^./]+(?:\\.[^./]+)+'
 
@@ -213,8 +215,8 @@ const isSameValue = (
 
 const portRegex = /:\d+$/
 
-// Whether the path behind `{root}` holds fixed text, as `viewtopic.php`, which shows where the
-// root ends. A path of values alone fits behind a root of any length.
+// Whether the path behind the base holds fixed text, as `viewtopic.php`, which shows where the
+// base ends. A path of values alone fits behind a base of any length.
 const hasFixedPath = (parsed: ParsedTemplate): boolean => {
   return fixedPathTextRegex.test(parsed.path.replace(placeholderRegex, ''))
 }
@@ -305,8 +307,9 @@ const readTableUrl = (url: string): TableUrl | undefined => {
   return tableUrl
 }
 
-// The root a URL is being read under, which the rows on the stand-in host hand to their checks.
-let readRoot: string | undefined
+// The scheme, host and base a URL is being read under, which the rows on the stand-in host hand
+// to their checks.
+let readBase: UrlParams | undefined
 
 // One pattern any of the patterns matches, so a table reads a URL on none of its rows at once.
 const joinRegexes = (regexes: Array<RegExp>): RegExp => {
@@ -372,10 +375,22 @@ const compileRowTemplate = (
   lenient: UrlLenient | undefined,
   hasAmpersandMark: boolean,
 ): RowTemplate => {
-  const parsed = parseTemplate(template)
-  const { scheme, host, path, isRoot: isRootTemplate, isOpen, names } = parsed
+  const built = parseTemplate(template)
+  const hasBase = built.path.startsWith(basePlaceholder)
+  // A table reads a URL on its own hosts, where the base is empty, so its rows read without it.
+  const parsed: ParsedTemplate = hasBase
+    ? {
+        ...built,
+        text: built.text.replace(basePlaceholder, ''),
+        path: built.path.slice(basePlaceholder.length),
+        names: built.names.filter((name) => name !== 'base*'),
+      }
+    : built
+  const { scheme, host, path, isOpen, names } = parsed
+  const rest = `${host}${path}${parsed.search ?? ''}`
+
   // Behind a value with no slash between, as `/{repo}{*}`, nothing says where the value ends.
-  if (`${host}${path}${parsed.search ?? ''}`.includes(openTailMark)) {
+  if (rest.includes(openTailMark) || rest.includes(openTailSuffix)) {
     throw new Error(t(locales.errors.misplacedOpenTail, { key }))
   }
 
@@ -398,10 +413,7 @@ const compileRowTemplate = (
   const hasHosts = hosts.length > 0 || tenantDomains.length > 0
   const hasHostCheck = [...hosts, ...(options.hosts?.tenants ?? [])].some(isFunction)
 
-  if (
-    (!isRootTemplate && host.includes('{host}') && !hasHosts) ||
-    (host.includes('{domain}') && tenantDomains.length === 0)
-  ) {
+  if (host.includes('{domain}') && tenantDomains.length === 0) {
     throw new Error(t(locales.errors.missingFeedHosts, { key }))
   }
 
@@ -424,7 +436,7 @@ const compileRowTemplate = (
   const hasTwoMultiSegment = names.filter(isMultiSegment).length > 1
   const sharedPieces = hasTwoMultiSegment
     ? [parsed.text]
-    : [...host.split('.'), ...path.split('/'), ...parsed.params.map((param) => param.value)]
+    : [...host.split('.'), ...splitPath(path), ...parsed.params.map((param) => param.value)]
   const sharedName = sharedPieces
     .map((piece) => [...piece.matchAll(placeholderRegex)].map(([, name]) => toBareName(name)))
     .filter((pieceNames) => pieceNames.length > 1)
@@ -438,7 +450,7 @@ const compileRowTemplate = (
   // Two values in one segment: one whose check is a pattern is read by that pattern.
   const pathPatterns: Record<string, string> = {}
 
-  for (const segment of path.split('/')) {
+  for (const segment of splitPath(path)) {
     const segmentNames = [...segment.matchAll(placeholderRegex)].map(([, name]) => name)
 
     for (const name of segmentNames.length > 1 ? segmentNames : []) {
@@ -451,6 +463,7 @@ const compileRowTemplate = (
   }
 
   const compiled: CompiledTemplate = compileTemplate(parsed, pathPatterns)
+  const builtCompiled = hasBase ? compileTemplate(built, pathPatterns) : compiled
   const ownParams = compiled.params
   const { getCaptured } = compiled
   const hasRowChecks = Object.keys(rowChecks).length > 0
@@ -527,8 +540,9 @@ const compileRowTemplate = (
   // A `#` is in no template, so an open template shares its shape with no template that is not.
   const shape = `${shapeHostPath}${isOpen ? '#' : ''}?${shapeQuery}`
 
-  // A `{root}` table without hosts serves any site, so nothing in its URL names the platform.
-  const claimsUrls = !isRootTemplate || hasHosts
+  // A `{host}` row of a table without hosts serves any site, so nothing in its URL names the
+  // platform, and only an any-host read takes it.
+  const claimsUrls = !host.includes(hostPlaceholder) || hasHosts
 
   const readParams = (
     tableUrl: TableUrl,
@@ -567,14 +581,9 @@ const compileRowTemplate = (
       params.scheme = url.protocol.slice(0, -1)
     }
 
-    // A root read back is the origin: nothing in a URL says where a base path ends.
-    if (isRootTemplate) {
-      params.root = url.origin
-    }
-
-    // A row read under a root sits on the stand-in host, and its checks see the root it is under.
-    if (readRoot !== undefined) {
-      params.root = readRoot
+    // A row read under a base sits on the stand-in host, and its checks see the host and base.
+    if (readBase) {
+      Object.assign(params, readBase)
     }
 
     return params
@@ -716,10 +725,6 @@ const compileRowTemplate = (
       rawParams.scheme = { value: url.protocol.slice(0, -1), part: 'host' }
     }
 
-    if (isRootTemplate) {
-      rawParams.root = { value: url.origin, part: 'host' }
-    }
-
     return {
       params: rawParams,
       pathname: respelledHostPath.text.slice(url.hostname.length),
@@ -745,9 +750,7 @@ const compileRowTemplate = (
 
       return mapTemplate(text, fillPlaceholder, mapLiteral)
     }
-    const origin = isRootTemplate
-      ? fill(rootPlaceholder, 'host')
-      : `${fill(scheme, 'host')}://${fill(host, 'host')}`
+    const origin = `${fill(scheme, 'host')}://${fill(host, 'host')}`
     const pairs = ownParams.map((own) => {
       if (!own.isFilled) {
         return own.pair
@@ -781,7 +784,7 @@ const compileRowTemplate = (
 
   // A template whose placeholders the values do not all fill builds no URL.
   const getUrl: RowTemplate['getUrl'] = (params = {}) => {
-    const values = compiled.getValues(params)
+    const values = builtCompiled.getValues(params)
 
     if (!values) {
       return
@@ -804,7 +807,7 @@ const compileRowTemplate = (
 
     if (hasRowChecks) {
       const filled = Object.fromEntries(
-        names.map((name) => [toBareName(name), toValueText(values[name])]),
+        built.names.map((name) => [toBareName(name), toValueText(values[name])]),
       )
 
       const isRefused = Object.entries(filled).some(([name, value]) => {
@@ -816,7 +819,7 @@ const compileRowTemplate = (
       }
     }
 
-    return compiled.fill(values)
+    return builtCompiled.fill(values)
   }
 
   const getWrittenText: RowTemplate['getWrittenText'] = (pair) => {
@@ -847,7 +850,7 @@ const compileRowTemplate = (
     getHttpsOrigin,
     passesChecks,
     shape,
-    openDepth: isOpen ? path.split('/').length : Number.POSITIVE_INFINITY,
+    openDepth: isOpen ? splitPath(path).length : Number.POSITIVE_INFINITY,
     getUrl,
   }
 }
@@ -1145,24 +1148,48 @@ export const defineUrls = <const Row extends UrlRow>(
     return match as UrlMatch<Key, Row>
   }
 
-  type RootRow = UrlRow<Key> & { rootRowIndex: number }
+  type RootRow = UrlRow<Key> & { rootRowIndex: number; isMainRead: boolean }
   type RootTable = UrlTable<Key, RootRow>
-  type RootTables = { all: RootTable; fixed: RootTable }
+  type RootTables = Record<'all' | 'fixed' | 'based' | 'basedFixed', RootTable>
 
-  // The rows that open with `{root}` as rows on one fixed host, which stands for whatever root a
-  // URL is read under. Every other part of a read is the one a table on a fixed host does.
-  const defineRootUrls = (takesTemplate: (parsed: ParsedTemplate) => boolean): RootTable => {
+  // The `{host}` rows as rows on one fixed host, which stands for whatever host and base a URL is
+  // read under. Every other part of a read is the one a table on a fixed host does.
+  const defineRootUrls = (
+    isBaseNeeded: boolean,
+    takesTemplate: (parsed: ParsedTemplate) => boolean,
+  ): RootTable => {
     const rootRows: Array<RootRow> = []
 
     for (const [rootRowIndex, row] of rows.entries()) {
-      const [main, ...aliases] = [row.main, ...(row.aliases ?? [])]
-        .filter((template) => {
-          return template.startsWith(rootPlaceholder) && takesTemplate(parseTemplate(template))
-        })
-        .map((template) => template.replace(rootPlaceholder, standInOrigin))
+      const standIns: Array<string> = []
+      let isMainRead = false
+
+      for (const [index, template] of [row.main, ...(row.aliases ?? [])].entries()) {
+        const parsed = parseTemplate(template)
+        const hasBase = parsed.path.startsWith(basePlaceholder)
+        const path = hasBase ? parsed.path.slice(basePlaceholder.length) : parsed.path
+        const tail = parsed.isOpen ? openTailSuffix : ''
+        const standIn = parseTemplate(`${standInOrigin}${path}${tail}${parsed.search ?? ''}`)
+        const isTaken =
+          isAnyOf(parsed.host, hostPlaceholder) &&
+          (hasBase || !isBaseNeeded) &&
+          takesTemplate(standIn)
+
+        if (!isTaken) {
+          continue
+        }
+
+        standIns.push(standIn.text)
+
+        if (index === 0) {
+          isMainRead = true
+        }
+      }
+
+      const [main, ...aliases] = standIns
 
       if (main !== undefined) {
-        rootRows.push({ ...row, key: row.key, main, aliases, rootRowIndex })
+        rootRows.push({ ...row, key: row.key, main, aliases, rootRowIndex, isMainRead })
       }
     }
 
@@ -1172,100 +1199,116 @@ export const defineUrls = <const Row extends UrlRow>(
     })
   }
 
-  // Defined on the first read under a root, so a table never read that way compiles no pattern.
+  // Defined on the first any-host read, so a table never read that way compiles no pattern.
   let rootTables: RootTables | undefined
 
   const getRootTables = (): RootTables => {
     if (!rootTables) {
-      rootTables = { all: defineRootUrls(() => true), fixed: defineRootUrls(hasFixedPath) }
+      rootTables = {
+        all: defineRootUrls(false, () => true),
+        fixed: defineRootUrls(false, hasFixedPath),
+        based: defineRootUrls(true, () => true),
+        basedFixed: defineRootUrls(true, hasFixedPath),
+      }
     }
 
     return rootTables
   }
 
-  // A URL read by its `{root}` rows alone, whatever its host: under the root given, or under the
-  // root its own path shows.
+  // A URL read by its `{host}` rows alone, whatever its host: under the base given, or under the
+  // base its own path shows. A row without `{/base*}` reads only an empty base.
   const readRooted = (url: string, readOptions: UrlReadOptions): UrlMatch<Key, Row> | undefined => {
     const parsedUrl = parseUrl(url)
-    const origin = getOrigin(parsedUrl)
 
-    if (!parsedUrl || !origin || !isHttpUrl(parsedUrl)) {
+    if (!parsedUrl || !isHttpUrl(parsedUrl)) {
       return
     }
 
-    const { all, fixed } = getRootTables()
+    const tables = getRootTables()
     const segments = parsedUrl.pathname.replace(leadingSlashesRegex, '/').split('/')
-    // A root is the first segments of the path, with the empty one in front of its first slash.
-    const readBehind = (table: RootTable, root: string, rootLength: number) => {
-      const rest = segments.slice(rootLength).map((segment) => `/${segment}`)
+    // A base is the first segments of the path, with the empty one in front of its first slash.
+    const readBehind = (isFixed: boolean, baseLength: number) => {
+      const rest = segments.slice(baseLength).map((segment) => `/${segment}`)
+      const base = segments.slice(1, baseLength).map(decodePercent)
+      const table =
+        baseLength > 1
+          ? tables[isFixed ? 'basedFixed' : 'based']
+          : tables[isFixed ? 'fixed' : 'all']
 
-      readRoot = root
+      readBase = {
+        scheme: parsedUrl.protocol.slice(0, -1),
+        host: parsedUrl.host,
+        ...(base.length > 0 && { base }),
+      }
 
       try {
-        return table.read(`${standInOrigin}${rest.join('')}${parsedUrl.search}${parsedUrl.hash}`)
+        const match = table.read(
+          `${standInOrigin}${rest.join('')}${parsedUrl.search}${parsedUrl.hash}`,
+        )
+
+        if (!match) {
+          return
+        }
+
+        return { match, params: { ...match.params, ...readBase } }
       } finally {
-        readRoot = undefined
+        readBase = undefined
       }
     }
-    const readUnder = (root: string, rootLength: number): UrlMatch<Key, Row> | undefined => {
-      const match = checks.root?.(root) === false ? undefined : readBehind(all, root, rootLength)
+    const readUnder = (baseLength: number): UrlMatch<Key, Row> | undefined => {
+      const read = readBehind(false, baseLength)
 
-      if (!match) {
+      if (!read) {
         return
       }
 
-      const row = rows[match.row.rootRowIndex]
+      const row = rows[read.match.row.rootRowIndex]
 
       return toMatch({
         key: row.key,
-        params: { ...match.params, root },
+        params: read.params,
         row: copyRow(row),
-        isAlias: match.isAlias || !row.main.startsWith(rootPlaceholder),
+        isAlias: read.match.isAlias || !read.match.row.isMainRead,
         isExact: false,
       })
     }
 
-    if (readOptions.root !== undefined) {
-      const rootUrl = parseUrl(readOptions.root)
-      const givenOrigin = getOrigin(rootUrl)
+    if (readOptions.base !== undefined) {
+      const basePath = toSegments(readOptions.base)
+      const baseLength = basePath.length + 1
+      // Whole segments are compared, so the base `/forum` is no base of `/forums`.
+      const urlBase = segments.slice(1, baseLength)
+      const isUnder =
+        urlBase.length === basePath.length &&
+        urlBase.every((segment, index) => {
+          return isSameText(decodePath(segment), decodePath(basePath[index]))
+        })
 
-      if (!rootUrl || !givenOrigin || !isHttpUrl(rootUrl)) {
+      if (!isUnder) {
         return
       }
 
-      const rootPath = rootUrl.pathname.replace(trailingSlashesRegex, '')
-      const rootLength = rootPath.split('/').length
-      const isSameHost =
-        stripWww(rootUrl.hostname) === stripWww(parsedUrl.hostname) &&
-        rootUrl.port === parsedUrl.port
-      // Whole segments are compared, so the root `/forum` is no root of `/forums`.
-      const basePath = segments.slice(0, rootLength).join('/')
-
-      if (!isSameHost || !isSameText(decodePath(basePath), decodePath(rootPath))) {
-        return
-      }
-
-      return readUnder(`${givenOrigin}${rootPath}`, rootLength)
+      return readUnder(baseLength)
     }
 
-    const roots: Array<{ root: string; rootLength: number }> = []
-    const maxRootLength = Math.min(segments.length, maxBasePathSegments + 1)
+    const baseLengths: Array<number> = []
+    const maxBaseLength = Math.min(segments.length, maxBasePathSegments + 1)
 
-    for (let rootLength = 1; rootLength <= maxRootLength; rootLength++) {
-      const root = `${origin}${segments.slice(0, rootLength).join('/')}`
+    for (let baseLength = 1; baseLength <= maxBaseLength; baseLength++) {
+      const basePath = segments.slice(0, baseLength).join('/')
 
-      // A root that ends in a slash is the root in front of that slash.
-      if (!root.endsWith('/')) {
-        roots.push({ root, rootLength })
+      // A base that ends in a slash is the base in front of that slash.
+      if (!basePath.endsWith('/')) {
+        baseLengths.push(baseLength)
       }
     }
 
-    // A row of values alone reads `/forum/viewtopic.php` at the origin, as a user in a group, so
-    // the roots a row with fixed text reads the URL under go first, each list shortest first.
-    const fixedRoots = roots.filter(({ root, rootLength }) => readBehind(fixed, root, rootLength))
+    // A row of values alone reads `/forum/viewtopic.php` with no base, as a user in a group, so
+    // the bases a row with fixed text reads the URL under go first, each list shortest first.
+    const fixedLengths = baseLengths.filter((baseLength) => readBehind(true, baseLength))
 
-    for (const { root, rootLength } of [...fixedRoots, ...roots]) {
-      const match = readUnder(root, rootLength)
+    for (const baseLength of [...fixedLengths, ...baseLengths]) {
+      const match = readUnder(baseLength)
 
       if (match) {
         return match
@@ -1274,7 +1317,7 @@ export const defineUrls = <const Row extends UrlRow>(
   }
 
   const read: UrlTable<Key, Row>['read'] = (url, readOptions) => {
-    if (readOptions?.root !== undefined || readOptions?.isAnyHost) {
+    if (readOptions?.base !== undefined || readOptions?.isAnyHost) {
       return readRooted(url, readOptions)
     }
 
@@ -1414,12 +1457,6 @@ export const defineUrls = <const Row extends UrlRow>(
     const isReadAsWritten = Object.entries(readBack.params).every(([name, value]) => {
       const sourceValue = found.params[name]
 
-      // A root holds the scheme, which a main URL under `http` changes, and the host read beside
-      // it.
-      if (name === 'root') {
-        return true
-      }
-
       if (caseNames.includes(name)) {
         return isSameValue(value, sourceValue, isSameText)
       }
@@ -1434,9 +1471,9 @@ export const defineUrls = <const Row extends UrlRow>(
     return mainUrl
   }
 
-  // The table for one page: `{scheme}`, `{host}` and `{root}` come from the page URL, `{domain}` is
-  // its host without the tenant under `hosts.tenants`, `example.co.uk` for `alice.example.co.uk`.
-  // A value the caller passes wins, so a caller passes a root with the base path the page names.
+  // The table for one page: `{scheme}` and `{host}` come from the page URL, `{domain}` is its host
+  // without the tenant under `hosts.tenants`, `example.co.uk` for `alice.example.co.uk`. A value
+  // the caller passes wins, so a caller passes the `base` the page names.
   const forUrl: UrlTable<Key, Row>['forUrl'] = (url) => {
     const parsedUrl = parseUrl(url)
 
@@ -1447,7 +1484,6 @@ export const defineUrls = <const Row extends UrlRow>(
     const urlParams: UrlParams = {
       scheme: parsedUrl.protocol.slice(0, -1),
       host: parsedUrl.host,
-      root: parsedUrl.origin,
       domain: getTenantDomain(parsedUrl.hostname, options.hosts?.tenants),
     }
     // An undefined value the caller passes leaves the one of the page in place.

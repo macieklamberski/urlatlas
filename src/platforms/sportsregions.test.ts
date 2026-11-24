@@ -36,12 +36,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example-club.sportsregions.fr/',
     'club',
-    { scheme: 'https', host: 'example-club.sportsregions.fr' },
+    { scheme: 'https', club: 'example-club', domain: 'sportsregions.fr' },
   ],
   [
     'http://example-club.sportsregions.fr/saison-2026-2027/actualites-du-club/a-1',
     'club',
-    { scheme: 'http', host: 'example-club.sportsregions.fr' },
+    { scheme: 'http', club: 'example-club', domain: 'sportsregions.fr' },
   ],
   ['https://sportsregions.fr/', 'portal', {}],
   ['https://www.sportsregions.fr/signaler-un-contenu-inapproprie', 'portal', {}],
@@ -58,22 +58,22 @@ const eventsPageCases: Array<PageCase> = [
   [
     'https://example-club.sportsregions.fr/evenements?type_id=1&groupe_id=12345',
     'filtered-events',
-    { root: 'https://example-club.sportsregions.fr', typeId: '1', groupId: '12345' },
+    { scheme: 'https', host: 'example-club.sportsregions.fr', typeId: '1', groupId: '12345' },
   ],
   [
     'https://example-club.sportsregions.fr/evenements?groupe_id=12345',
     'filtered-events',
-    { root: 'https://example-club.sportsregions.fr', groupId: '12345' },
+    { scheme: 'https', host: 'example-club.sportsregions.fr', groupId: '12345' },
   ],
   [
     'http://example.com/evenements/?type_id=2',
     'filtered-events',
-    { root: 'http://example.com', typeId: '2' },
+    { scheme: 'http', host: 'example.com', typeId: '2' },
   ],
   [
     'https://example.com/Evenements?type_id=abc&groupe_id=5',
     'filtered-events',
-    { root: 'https://example.com', groupId: '5' },
+    { scheme: 'https', host: 'example.com', groupId: '5' },
   ],
 ]
 
@@ -295,10 +295,11 @@ describe('sportsregions', () => {
       expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
     })
 
-    it('should return undefined for a news feed over http, which keeps its scheme', () => {
+    it("should write an http news feed on Sportsregions' domain over https", () => {
       const value = 'http://example-club.sportsregions.fr/rss/news'
+      const expected = 'https://example-club.sportsregions.fr/rss/news'
 
-      expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
+      expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
     })
 
     it('should return undefined for an events feed already on its main URL', () => {
@@ -329,7 +330,7 @@ describe('sportsregions', () => {
     it.each(eventsPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.read(value, options)
 
         expect(page?.key).toBe(key)
@@ -338,7 +339,7 @@ describe('sportsregions', () => {
     )
 
     it.each(refusedEventsPageValues)('should return undefined for %s under its origin', (value) => {
-      const options = { root: new URL(value).origin }
+      const options = { base: [] }
 
       expect(sportsregions.pages.read(value, options)).toBeUndefined()
     })

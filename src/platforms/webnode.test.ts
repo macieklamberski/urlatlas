@@ -35,37 +35,46 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://dave.webnode.es/quienes-somos-/',
     'section',
-    { section: 'quienes-somos-', root: 'https://dave.webnode.es' },
+    { section: 'quienes-somos-', scheme: 'https', host: 'dave.webnode.es' },
   ],
   [
     'https://grace-concierge.webnode.vn/our-team/associate/',
     'section',
-    { parent: ['our-team'], section: 'associate', root: 'https://grace-concierge.webnode.vn' },
+    {
+      parent: ['our-team'],
+      section: 'associate',
+      scheme: 'https',
+      host: 'grace-concierge.webnode.vn',
+    },
   ],
-  ['https://bob.webnode.page/%e0%ae%95%e0%ae%9f/', 'site', { root: 'https://bob.webnode.page' }],
+  [
+    'https://bob.webnode.page/%e0%ae%95%e0%ae%9f/',
+    'site',
+    { scheme: 'https', host: 'bob.webnode.page' },
+  ],
   [
     'https://erin.webnode.cz/sitemap/',
     'section',
-    { section: 'sitemap', root: 'https://erin.webnode.cz' },
+    { section: 'sitemap', scheme: 'https', host: 'erin.webnode.cz' },
   ],
   [
     'https://erin.webnode.cz/about/sitemap/',
     'section',
-    { parent: ['about'], section: 'sitemap', root: 'https://erin.webnode.cz' },
+    { parent: ['about'], section: 'sitemap', scheme: 'https', host: 'erin.webnode.cz' },
   ],
-  ['https://prisovice.knihovna.cz/', 'site', { root: 'https://prisovice.knihovna.cz' }],
-  ['https://frank.webnode.sk/news/hasic/', 'site', { root: 'https://frank.webnode.sk' }],
-  ['https://frank.webnode.sk/News/hasic/', 'site', { root: 'https://frank.webnode.sk' }],
-  ['https://www.edumax.cz/products/petra/', 'site', { root: 'https://www.edumax.cz' }],
+  ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
+  ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
+  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
+  ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],
   [
     'https://alice-smith.webnode.cz/archive/news/',
     'site',
-    { root: 'https://alice-smith.webnode.cz' },
+    { scheme: 'https', host: 'alice-smith.webnode.cz' },
   ],
   [
     'https://alice-smith.webnode.cz/about',
     'section',
-    { section: 'about', root: 'https://alice-smith.webnode.cz' },
+    { section: 'about', scheme: 'https', host: 'alice-smith.webnode.cz' },
   ],
 ]
 
@@ -221,7 +230,7 @@ describe('webnode', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.read(value, options)
 
         expect(page?.key).toBe(key)

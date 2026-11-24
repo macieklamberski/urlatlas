@@ -214,10 +214,10 @@ const feeds = feedRows([
 
 // A network sits on a Ning host or on its own domain, so its pages are read under the origin.
 const pages = pageRows([
-  { key: 'topic', main: '{root}/group/{group}/forum/topics/{topic}' },
-  { key: 'topic', main: '{root}/forum/topics/{topic}' },
-  { key: 'group', main: '{root}/group/{group}{/tail*}' },
-  { key: 'home', main: '{root}{/tail*}' },
+  { key: 'topic', main: '{scheme}://{host}/group/{group}/forum/topics/{topic}' },
+  { key: 'topic', main: '{scheme}://{host}/forum/topics/{topic}' },
+  { key: 'group', main: '{scheme}://{host}/group/{group}{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const ning = {

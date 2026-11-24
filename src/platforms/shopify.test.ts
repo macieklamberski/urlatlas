@@ -29,48 +29,60 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  ['https://example.com/blogs/news', 'blog', { handle: 'news', root: 'https://example.com' }],
-  ['https://example.com/Blogs/news', 'blog', { handle: 'news', root: 'https://example.com' }],
+  [
+    'https://example.com/blogs/news',
+    'blog',
+    { handle: 'news', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/Blogs/news',
+    'blog',
+    { handle: 'news', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/blogs/news/a-post',
     'blog',
-    { handle: 'news', root: 'https://example.com' },
+    { handle: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/en-us/blogs/news/a-post',
     'blog',
-    { locale: 'en-us', handle: 'news', root: 'https://example.com' },
+    { locale: 'en-us', handle: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/zh-hant-hk/blogs/videos/a-post',
     'blog',
-    { locale: 'zh-hant-hk', handle: 'videos', root: 'https://example.com' },
+    { locale: 'zh-hant-hk', handle: 'videos', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blogs/journal/a-post',
     'blog',
-    { handle: 'journal', root: 'https://example.com' },
+    { handle: 'journal', scheme: 'https', host: 'example.com' },
   ],
-  ['https://example.com/blogs/news.atom', 'blog', { handle: 'news', root: 'https://example.com' }],
+  [
+    'https://example.com/blogs/news.atom',
+    'blog',
+    { handle: 'news', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/en-us/blogs/news.atom',
     'blog',
-    { locale: 'en-us', handle: 'news', root: 'https://example.com' },
+    { locale: 'en-us', handle: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blogs/news/tagged/travel',
     'blog-tag',
-    { handle: 'news', tag: 'travel', root: 'https://example.com' },
+    { handle: 'news', tag: 'travel', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blogs/news/tagged/travel.atom',
     'blog-tag',
-    { handle: 'news', tag: 'travel', root: 'https://example.com' },
+    { handle: 'news', tag: 'travel', scheme: 'https', host: 'example.com' },
   ],
   [
     'http://example.myshopify.com/fr/blogs/news.atom',
     'blog',
-    { locale: 'fr', handle: 'news', root: 'http://example.myshopify.com' },
+    { locale: 'fr', handle: 'news', scheme: 'http', host: 'example.myshopify.com' },
   ],
 ]
 
@@ -270,7 +282,7 @@ describe('shopify', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = shopify.pages.read(value, options)
 
         expect(page?.key).toBe(key)
@@ -279,7 +291,7 @@ describe('shopify', () => {
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(shopify.pages.read(value, options)).toBeUndefined()
     })

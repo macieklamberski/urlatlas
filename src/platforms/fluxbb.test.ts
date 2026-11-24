@@ -15,61 +15,69 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.com/forums/viewforum.php?id=3',
     'forum',
-    { forumId: '3', root: 'https://example.com/forums' },
+    { forumId: '3', scheme: 'https', host: 'example.com', base: ['forums'] },
   ],
   [
     'https://example.com/viewtopic.php?id=42',
     'topic',
-    { topicId: '42', root: 'https://example.com' },
+    { topicId: '42', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/forums/viewforum.php',
     'board',
-    { script: 'viewforum.php', root: 'https://example.com/forums' },
+    { script: 'viewforum.php', scheme: 'https', host: 'example.com', base: ['forums'] },
   ],
   [
     'https://example.com/forums/index.php',
     'board',
-    { script: 'index.php', root: 'https://example.com/forums' },
+    { script: 'index.php', scheme: 'https', host: 'example.com', base: ['forums'] },
   ],
-  ['https://example.org/', 'board', { root: 'https://example.org' }],
+  ['https://example.org/', 'board', { scheme: 'https', host: 'example.org' }],
   [
     'https://example.com/viewforum.php?id=1%26type%3DRSS',
     'forum',
-    { forumId: '1&type=RSS', root: 'https://example.com' },
+    { forumId: '1&type=RSS', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.org/Viewforum.php?id=3',
     'forum',
-    { forumId: '3', root: 'https://example.org' },
+    { forumId: '3', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/index.php', 'board', { script: 'index.php', root: 'https://example.org' }],
+  [
+    'https://example.org/index.php',
+    'board',
+    { script: 'index.php', scheme: 'https', host: 'example.org' },
+  ],
   [
     'https://example.org/viewforum.php?id=3',
     'forum',
-    { forumId: '3', root: 'https://example.org' },
+    { forumId: '3', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/viewtopic.php?id=7520',
     'topic',
-    { topicId: '7520', root: 'https://example.org' },
+    { topicId: '7520', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/Viewtopic.php?id=7520',
     'topic',
-    { topicId: '7520', root: 'https://example.org' },
+    { topicId: '7520', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/forums/index.php',
     'board',
-    { script: 'index.php', root: 'https://example.org/forums' },
+    { script: 'index.php', scheme: 'https', host: 'example.org', base: ['forums'] },
   ],
   [
     'https://example.org/forums/index.PHP',
     'board',
-    { script: 'index.PHP', root: 'https://example.org/forums' },
+    { script: 'index.PHP', scheme: 'https', host: 'example.org', base: ['forums'] },
   ],
-  ['https://example.org/forums', 'board', { root: 'https://example.org/forums' }],
+  [
+    'https://example.org/forums',
+    'board',
+    { scheme: 'https', host: 'example.org', base: ['forums'] },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -84,7 +92,8 @@ describe('fluxbb', () => {
   describe('getFeedUrl', () => {
     it('should build the feed of a forum', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         forumId: '3',
       }
       const expected = 'https://example.com/extern.php?action=feed&fid=3&type=atom'
@@ -92,9 +101,11 @@ describe('fluxbb', () => {
       expect(fluxbb.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
 
-    it('should build the feed of a forum under a root with a board path', () => {
+    it('should build the feed of a forum under a base with a board path', () => {
       const value = {
-        root: 'https://example.com/forum/',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
         forumId: '3',
       }
       const expected = 'https://example.com/forum/extern.php?action=feed&fid=3&type=atom'
@@ -103,12 +114,15 @@ describe('fluxbb', () => {
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
 
       expect(fluxbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
     })
 
-    it('should return undefined for the forum feed without a root', () => {
+    it('should return undefined for the forum feed without a host', () => {
       const value = { forumId: '3' }
 
       expect(fluxbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
@@ -116,7 +130,8 @@ describe('fluxbb', () => {
 
     it('should build the feed of a topic', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         topicId: '7',
       }
       const expected = 'https://example.com/extern.php?action=feed&tid=7&type=atom'
@@ -125,33 +140,46 @@ describe('fluxbb', () => {
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
 
       expect(fluxbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
     })
 
     it('should build the RSS posts feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/extern.php?action=feed&type=RSS'
 
       expect(fluxbb.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
 
     it('should build the Atom posts feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/extern.php?action=feed&type=atom'
 
       expect(fluxbb.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
-      const value = { root: 'http://example.org/forum' }
+      const value = {
+        scheme: 'http',
+        host: 'example.org',
+        base: ['forum'],
+      }
       const expected = 'http://example.org/forum/extern.php?action=feed&type=atom'
 
       expect(fluxbb.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
     })
 
-    it('should return undefined for the posts feed without a root', () => {
+    it('should return undefined for the posts feed without a host', () => {
       const value = {}
 
       expect(fluxbb.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
@@ -160,7 +188,10 @@ describe('fluxbb', () => {
 
   describe('getFeedEntry', () => {
     it('should return the RSS posts feed with its hint and format', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected: FeedEntry = {
         uri: 'https://example.com/extern.php?action=feed&type=RSS',
         hint: {
@@ -174,7 +205,8 @@ describe('fluxbb', () => {
 
     it('should return the feed of a forum with its hint', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         forumId: '3',
       }
       const expected: FeedEntry = {
@@ -204,9 +236,13 @@ describe('fluxbb', () => {
       expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
     })
 
-    it('should build the posts feed under a root passed for a page', () => {
+    it('should build the posts feed under a base passed for a page', () => {
       const value = 'https://example.com/forum/viewtopic.php?id=7'
-      const params = { root: 'https://example.com/forum' }
+      const params = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
+      }
       const expected = 'https://example.com/forum/extern.php?action=feed&type=atom'
       const pageFeeds = fluxbb.feeds.forUrl(value)
 

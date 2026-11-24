@@ -6,11 +6,11 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // Mastodon is self-hosted and known only by its page marker, so nothing in a feed URL names it and
 // the table only builds.
 const feeds = feedRows([
-  { key: 'posts', main: '{root}/@{username}.rss' },
-  { key: 'replies', main: '{root}/@{username}/with_replies.rss' },
-  { key: 'media', main: '{root}/@{username}/media.rss' },
-  { key: 'tagged', main: '{root}/@{username}/tagged/{tag}.rss' },
-  { key: 'tag', main: '{root}/tags/{tag}.rss' },
+  { key: 'posts', main: '{scheme}://{host}/@{username}.rss' },
+  { key: 'replies', main: '{scheme}://{host}/@{username}/with_replies.rss' },
+  { key: 'media', main: '{scheme}://{host}/@{username}/media.rss' },
+  { key: 'tagged', main: '{scheme}://{host}/@{username}/tagged/{tag}.rss' },
+  { key: 'tag', main: '{scheme}://{host}/tags/{tag}.rss' },
 ])
 
 // Mastodon serves a page's feed at the page path plus `.rss`, the legacy `.atom` or the ActivityPub
@@ -19,49 +19,58 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'tag',
-    main: '{root}/tags/{tag}.rss{/tail*}',
-    aliases: ['{root}/tags/{tag}.atom{/tail*}', '{root}/tags/{tag}.json{/tail*}'],
+    main: '{scheme}://{host}/tags/{tag}.rss{/tail*}',
+    aliases: [
+      '{scheme}://{host}/tags/{tag}.atom{/tail*}',
+      '{scheme}://{host}/tags/{tag}.json{/tail*}',
+    ],
   },
-  { key: 'tag', main: '{root}/tags/{tag}{/tail*}' },
+  { key: 'tag', main: '{scheme}://{host}/tags/{tag}{/tail*}' },
   {
     key: 'profile',
-    main: '{root}/users/{username}.rss{/tail*}',
-    aliases: ['{root}/users/{username}.atom{/tail*}', '{root}/users/{username}.json{/tail*}'],
+    main: '{scheme}://{host}/users/{username}.rss{/tail*}',
+    aliases: [
+      '{scheme}://{host}/users/{username}.atom{/tail*}',
+      '{scheme}://{host}/users/{username}.json{/tail*}',
+    ],
   },
-  { key: 'profile', main: '{root}/users/{username}{/tail*}' },
+  { key: 'profile', main: '{scheme}://{host}/users/{username}{/tail*}' },
   {
     key: 'replies',
-    main: '{root}/@{username}/with_replies{/tail*}',
+    main: '{scheme}://{host}/@{username}/with_replies{/tail*}',
     aliases: [
-      '{root}/@{username}/with_replies.rss{/tail*}',
-      '{root}/@{username}/with_replies.atom{/tail*}',
-      '{root}/@{username}/with_replies.json{/tail*}',
+      '{scheme}://{host}/@{username}/with_replies.rss{/tail*}',
+      '{scheme}://{host}/@{username}/with_replies.atom{/tail*}',
+      '{scheme}://{host}/@{username}/with_replies.json{/tail*}',
     ],
   },
   {
     key: 'media',
-    main: '{root}/@{username}/media{/tail*}',
+    main: '{scheme}://{host}/@{username}/media{/tail*}',
     aliases: [
-      '{root}/@{username}/media.rss{/tail*}',
-      '{root}/@{username}/media.atom{/tail*}',
-      '{root}/@{username}/media.json{/tail*}',
+      '{scheme}://{host}/@{username}/media.rss{/tail*}',
+      '{scheme}://{host}/@{username}/media.atom{/tail*}',
+      '{scheme}://{host}/@{username}/media.json{/tail*}',
     ],
   },
   {
     key: 'tagged',
-    main: '{root}/@{username}/tagged/{tag}.rss{/tail*}',
+    main: '{scheme}://{host}/@{username}/tagged/{tag}.rss{/tail*}',
     aliases: [
-      '{root}/@{username}/tagged/{tag}.atom{/tail*}',
-      '{root}/@{username}/tagged/{tag}.json{/tail*}',
+      '{scheme}://{host}/@{username}/tagged/{tag}.atom{/tail*}',
+      '{scheme}://{host}/@{username}/tagged/{tag}.json{/tail*}',
     ],
   },
-  { key: 'tagged', main: '{root}/@{username}/tagged/{tag}{/tail*}' },
+  { key: 'tagged', main: '{scheme}://{host}/@{username}/tagged/{tag}{/tail*}' },
   {
     key: 'profile',
-    main: '{root}/@{username}.rss{/tail*}',
-    aliases: ['{root}/@{username}.atom{/tail*}', '{root}/@{username}.json{/tail*}'],
+    main: '{scheme}://{host}/@{username}.rss{/tail*}',
+    aliases: [
+      '{scheme}://{host}/@{username}.atom{/tail*}',
+      '{scheme}://{host}/@{username}.json{/tail*}',
+    ],
   },
-  { key: 'profile', main: '{root}/@{username}{/tail*}' },
+  { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
 export const mastodon = {

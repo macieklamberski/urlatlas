@@ -9,34 +9,71 @@ const hosts = { tenants: ['sportsregions.fr'] }
 // An event type id and a group id are digits.
 const checks = { typeId: digitsRegex, groupId: digitsRegex }
 
-// A club on its own domain is known only by its markers, so its feeds are built but not claimed.
+// Sportsregions serves its own domain over https and redirects http there. A club on its own
+// domain is known only by its markers, so its feeds are built but not claimed.
 const feeds = feedRows([
-  { key: 'news', main: '{scheme}://{host}/rss/news' },
-  { key: 'events', main: '{scheme}://{host}/rss/evenement' },
+  {
+    key: 'news',
+    main: 'https://{club}.sportsregions.fr/rss/news',
+    aliases: ['{scheme}://{club}.sportsregions.fr/rss/news'],
+  },
+  {
+    key: 'events',
+    main: 'https://{club}.sportsregions.fr/rss/evenement',
+    aliases: ['{scheme}://{club}.sportsregions.fr/rss/evenement'],
+  },
+  // Removal candidate: a feed of one setting the reader picks.
+  {
+    key: 'filtered-events',
+    main: 'https://{club}.sportsregions.fr/rss/evenement?type_id={typeId}&groupe_id={groupId}',
+    aliases: [
+      '{scheme}://{club}.sportsregions.fr/rss/evenement?type_id={typeId}&groupe_id={groupId}',
+    ],
+  },
+  // Removal candidate: a feed of one setting the reader picks.
+  {
+    key: 'filtered-events',
+    main: 'https://{club}.sportsregions.fr/rss/evenement?type_id={typeId}',
+    aliases: ['{scheme}://{club}.sportsregions.fr/rss/evenement?type_id={typeId}'],
+  },
+  {
+    key: 'filtered-events',
+    main: 'https://{club}.sportsregions.fr/rss/evenement?groupe_id={groupId}',
+    aliases: ['{scheme}://{club}.sportsregions.fr/rss/evenement?groupe_id={groupId}'],
+  },
+  { key: 'news', main: '{scheme}://{host}/rss/news', isBuildOnly: true },
+  { key: 'events', main: '{scheme}://{host}/rss/evenement', isBuildOnly: true },
   // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'filtered-events',
     main: '{scheme}://{host}/rss/evenement?type_id={typeId}&groupe_id={groupId}',
+    isBuildOnly: true,
   },
   // Removal candidate: a feed of one setting the reader picks.
   {
     key: 'filtered-events',
     main: '{scheme}://{host}/rss/evenement?type_id={typeId}',
+    isBuildOnly: true,
   },
   {
     key: 'filtered-events',
     main: '{scheme}://{host}/rss/evenement?groupe_id={groupId}',
+    isBuildOnly: true,
   },
 ])
 
 // The apex is the platform's own portal. The events page of a club, on its own domain too, filters
-// by event type or group as its feed does.
+// by event type or group as its feed does. Any other page is a club's only on Sportsregions' own
+// domain, so a read on any host takes no page the filters refuse.
 const pages = pageRows([
   { key: 'portal', main: 'https://sportsregions.fr{/tail*}' },
-  { key: 'club', main: '{scheme}://{host}{/tail*}' },
-  { key: 'filtered-events', main: '{root}/evenements?type_id={typeId}&groupe_id={groupId}' },
-  { key: 'filtered-events', main: '{root}/evenements?type_id={typeId}' },
-  { key: 'filtered-events', main: '{root}/evenements?groupe_id={groupId}' },
+  {
+    key: 'filtered-events',
+    main: '{scheme}://{host}/evenements?type_id={typeId}&groupe_id={groupId}',
+  },
+  { key: 'filtered-events', main: '{scheme}://{host}/evenements?type_id={typeId}' },
+  { key: 'filtered-events', main: '{scheme}://{host}/evenements?groupe_id={groupId}' },
+  { key: 'club', main: '{scheme}://{club}.{domain}{/tail*}' },
 ])
 
 export const sportsregions = {

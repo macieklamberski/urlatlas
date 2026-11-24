@@ -18,14 +18,14 @@ const unsupportedExpressions = [
 const spellingPairs: Array<[string, string]> = [
   ['https://example.com/-/{labels*}', 'https://example.com/-{/labels*}'],
   ['https://example.com/{owner}/{*}', 'https://example.com/{owner}{/tail*}'],
-  ['{root}/docs/{path*}/feed?alt=rss', '{root}/docs{/path*}/feed?alt=rss'],
+  ['{scheme}://{host}/docs/{path*}/feed?alt=rss', '{scheme}://{host}/docs{/path*}/feed?alt=rss'],
 ]
 
 describe('parseTemplate', () => {
   it('should read a list behind its slash', () => {
     const value = 'https://example.com/-{/labels*}/feed'
     const expected = {
-      path: '/-/{labels*}/feed',
+      path: '/-{/labels*}/feed',
       names: ['labels*'],
       isOpen: false,
     }
@@ -115,6 +115,29 @@ describe('buildUrl', () => {
     expect(buildUrl(docs, value)).toBeUndefined()
   })
 
+  it('should write an empty base as nothing, its slash too', () => {
+    const template = compileTemplate(parseTemplate('https://example.com{/base*}/feed'))
+    const value = { base: [] }
+    const expected = 'https://example.com/feed'
+
+    expect(buildUrl(template, value)).toBe(expected)
+  })
+
+  it('should write a missing base as an empty one', () => {
+    const template = compileTemplate(parseTemplate('https://example.com{/base*}/feed'))
+    const expected = 'https://example.com/feed'
+
+    expect(buildUrl(template)).toBe(expected)
+  })
+
+  it('should write a base as segments behind a slash', () => {
+    const template = compileTemplate(parseTemplate('https://example.com{/base*}/feed'))
+    const value = { base: 'community/forum' }
+    const expected = 'https://example.com/community/forum/feed'
+
+    expect(buildUrl(template, value)).toBe(expected)
+  })
+
   it('should write the query sorted with its values encoded', () => {
     const template = compileTemplate(parseTemplate('https://example.com/feed?q={query}&alt=rss'))
     const value = { query: 'news&weather' }
@@ -165,6 +188,26 @@ describe('readUrl', () => {
     const value = 'https://example.com/feed'
 
     expect(readUrl(template, value)).toBeUndefined()
+  })
+
+  it('should read a base into its segments', () => {
+    const template = compileTemplate(parseTemplate('{scheme}://{host}{/base*}/feed'))
+    const value = 'https://example.org/community/forum/feed'
+    const expected: Record<string, UrlValue> = {
+      scheme: 'https',
+      host: 'example.org',
+      base: ['community', 'forum'],
+    }
+
+    expect(readUrl(template, value)).toEqual(expected)
+  })
+
+  it('should read an empty base as no value', () => {
+    const template = compileTemplate(parseTemplate('{scheme}://{host}{/base*}/feed'))
+    const value = 'https://example.org/feed'
+    const expected: Record<string, UrlValue> = { scheme: 'https', host: 'example.org' }
+
+    expect(readUrl(template, value)).toEqual(expected)
   })
 
   it('should read nothing from a URL with an empty list', () => {

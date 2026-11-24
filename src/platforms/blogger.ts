@@ -90,8 +90,8 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
       return
     }
 
-    // A URL on another host is none of the table's, so its query is never parsed. A read under a
-    // root or on any host reads any host.
+    // A URL on another host is none of the table's, so its query is never parsed. A read in a
+    // folder or on any host reads any host.
     if (!options && !hostRegex.test(cleanedUrl.hostname)) {
       return
     }

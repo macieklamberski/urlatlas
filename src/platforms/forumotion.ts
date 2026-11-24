@@ -98,16 +98,24 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'forum',
-    main: '{root}/f{forumId}p{page}-{slug}{/tail*}',
+    main: '{scheme}://{host}/f{forumId}p{page}-{slug}{/tail*}',
     checks: { forumId: digitsRegex, page: digitsRegex },
   },
-  { key: 'forum', main: '{root}/f{forumId}-{slug}{/tail*}', checks: { forumId: digitsRegex } },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}/f{forumId}-{slug}{/tail*}',
+    checks: { forumId: digitsRegex },
+  },
   {
     key: 'topic',
-    main: '{root}/t{topicId}p{page}-{slug}{/tail*}',
+    main: '{scheme}://{host}/t{topicId}p{page}-{slug}{/tail*}',
     checks: { topicId: digitsRegex, page: digitsRegex },
   },
-  { key: 'topic', main: '{root}/t{topicId}-{slug}{/tail*}', checks: { topicId: digitsRegex } },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}/t{topicId}-{slug}{/tail*}',
+    checks: { topicId: digitsRegex },
+  },
   { key: 'board', main: '{scheme}://{host}{/tail*}' },
   { key: 'platform', main: '{scheme}://{domain}{/tail*}' },
 ])

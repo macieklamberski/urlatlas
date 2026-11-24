@@ -8,17 +8,17 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/2503/miasto-i-gmina.html',
     'page',
-    { pageId: '2503', slug: 'miasto-i-gmina', root: 'https://example.com' },
+    { pageId: '2503', slug: 'miasto-i-gmina', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/2571/ogloszenia.html?page=2',
     'page',
-    { pageId: '2571', slug: 'ogloszenia', root: 'https://example.com' },
+    { pageId: '2571', slug: 'ogloszenia', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/13206/strefa-przedsiebiorcy.html',
     'page',
-    { pageId: '13206', slug: 'strefa-przedsiebiorcy', root: 'https://example.com' },
+    { pageId: '13206', slug: 'strefa-przedsiebiorcy', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -128,7 +128,7 @@ describe('skycms', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = skycms.pages.read(value, options)
 
         expect(page?.key).toBe(key)
@@ -137,7 +137,7 @@ describe('skycms', () => {
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(skycms.pages.read(value, options)).toBeUndefined()
     })

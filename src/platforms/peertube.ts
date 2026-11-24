@@ -6,13 +6,13 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // An instance is known only by its headers, so its feeds are built on the page's origin and
 // claimed on no host.
 const feeds = feedRows([
-  { key: 'channel', main: '{root}/feeds/videos.xml?videoChannelName={name}' },
+  { key: 'channel', main: '{scheme}://{host}/feeds/videos.xml?videoChannelName={name}' },
   {
     key: 'channel-podcast',
-    main: '{root}/feeds/podcast/videos.xml?videoChannelId={channelId}',
+    main: '{scheme}://{host}/feeds/podcast/videos.xml?videoChannelId={channelId}',
   },
-  { key: 'account', main: '{root}/feeds/videos.xml?accountName={name}' },
-  { key: 'instance', main: '{root}/feeds/videos.xml' },
+  { key: 'account', main: '{scheme}://{host}/feeds/videos.xml?accountName={name}' },
+  { key: 'instance', main: '{scheme}://{host}/feeds/videos.xml' },
 ])
 
 // A channel and an account each have a short path and a long one. Every other page is the
@@ -20,11 +20,15 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'channel',
-    main: '{root}/c/{name}{/tail*}',
-    aliases: ['{root}/video-channels/{name}{/tail*}'],
+    main: '{scheme}://{host}/c/{name}{/tail*}',
+    aliases: ['{scheme}://{host}/video-channels/{name}{/tail*}'],
   },
-  { key: 'account', main: '{root}/a/{name}{/tail*}', aliases: ['{root}/accounts/{name}{/tail*}'] },
-  { key: 'instance', main: '{root}{/tail*}' },
+  {
+    key: 'account',
+    main: '{scheme}://{host}/a/{name}{/tail*}',
+    aliases: ['{scheme}://{host}/accounts/{name}{/tail*}'],
+  },
+  { key: 'instance', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const peertube = {

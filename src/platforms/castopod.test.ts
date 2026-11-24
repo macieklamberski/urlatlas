@@ -10,24 +10,32 @@ const feedValues: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.org/@podcast', 'podcast', { handle: 'podcast', root: 'https://example.org' }],
+  [
+    'https://example.org/@podcast',
+    'podcast',
+    { handle: 'podcast', scheme: 'https', host: 'example.org' },
+  ],
   [
     'https://example.org/@podcast/episodes/first-episode',
     'podcast',
-    { handle: 'podcast', root: 'https://example.org' },
+    { handle: 'podcast', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/podcasts/@podcast/feed.xml',
     'podcast',
-    { handle: 'podcast', root: 'https://example.org/podcasts' },
+    { handle: 'podcast', scheme: 'https', host: 'example.org', base: ['podcasts'] },
   ],
-  ['https://example.org/themes/colors', 'colors', { root: 'https://example.org' }],
+  ['https://example.org/themes/colors', 'colors', { scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/podcasts/themes/colors',
     'colors',
-    { root: 'https://example.org/podcasts' },
+    { scheme: 'https', host: 'example.org', base: ['podcasts'] },
   ],
-  ['https://example.org/%40podcast', 'podcast', { handle: 'podcast', root: 'https://example.org' }],
+  [
+    'https://example.org/%40podcast',
+    'podcast',
+    { handle: 'podcast', scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -44,9 +52,10 @@ describe('castopod', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the feed of a podcast under a root', () => {
+    it('should build the feed of a podcast under a base', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         handle: 'alice',
       }
       const expected = 'https://example.com/@alice/feed.xml'
@@ -54,9 +63,11 @@ describe('castopod', () => {
       expect(castopod.feeds.getFeedUrl('podcast', value)).toBe(expected)
     })
 
-    it('should build the feed of a podcast under a root with a base path', () => {
+    it('should build the feed of a podcast under a base with a base path', () => {
       const value = {
-        root: 'https://example.com/podcasts',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['podcasts'],
         handle: 'alice',
       }
       const expected = 'https://example.com/podcasts/@alice/feed.xml'
@@ -66,7 +77,9 @@ describe('castopod', () => {
 
     it('should drop the trailing slash of a root', () => {
       const value = {
-        root: 'https://example.com/podcasts/',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['podcasts'],
         handle: 'alice',
       }
       const expected = 'https://example.com/podcasts/@alice/feed.xml'
@@ -76,7 +89,8 @@ describe('castopod', () => {
 
     it('should keep the http scheme of a root', () => {
       const value = {
-        root: 'http://example.org',
+        scheme: 'http',
+        host: 'example.org',
         handle: 'alice',
       }
       const expected = 'http://example.org/@alice/feed.xml'
@@ -84,14 +98,17 @@ describe('castopod', () => {
       expect(castopod.feeds.getFeedUrl('podcast', value)).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a root', () => {
+    it('should return undefined for the podcast feed without a host', () => {
       const value = { handle: 'alice' }
 
       expect(castopod.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a handle', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
 
       expect(castopod.feeds.getFeedUrl('podcast', value)).toBeUndefined()
     })
@@ -100,7 +117,8 @@ describe('castopod', () => {
   describe('getFeedEntry', () => {
     it('should return the feed of a podcast with its hint', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         handle: 'alice',
       }
       const expected: FeedEntry = {

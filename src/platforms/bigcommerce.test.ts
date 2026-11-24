@@ -189,7 +189,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=searchproducts&search_query=shoes&type=rss',
   ],
   ['https://alice.mybigcommerce.com/rss.php', 'https://alice.mybigcommerce.com/rss.php?type=rss'],
-  ['http://alice.mybigcommerce.com/rss.php', 'http://alice.mybigcommerce.com/rss.php?type=rss'],
+  ['http://alice.mybigcommerce.com/rss.php', 'https://alice.mybigcommerce.com/rss.php?type=rss'],
   [
     'https://alice.mybigcommerce.com/rss.php?action=popularproducts',
     'https://alice.mybigcommerce.com/rss.php?action=popularproducts&type=rss',
@@ -208,12 +208,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.example.com/search.php?search_query=hat',
     'search',
-    { query: 'hat', root: 'https://www.example.com' },
+    { query: 'hat', scheme: 'https', host: 'www.example.com' },
   ],
   [
     'https://www.example.com/search.php?search_query=red%20hat',
     'search',
-    { query: 'red hat', root: 'https://www.example.com' },
+    { query: 'red hat', scheme: 'https', host: 'www.example.com' },
   ],
 ]
 
@@ -394,7 +394,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -408,7 +409,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -423,7 +425,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -438,7 +441,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -472,10 +476,11 @@ describe('bigcommerce', () => {
       expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
     })
 
-    it('should return undefined for an RSS feed over http', () => {
+    it("should write an http feed on BigCommerce's domain over https", () => {
       const value = 'http://alice.mybigcommerce.com/rss.php?type=rss'
+      const expected = 'https://alice.mybigcommerce.com/rss.php?type=rss'
 
-      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
     })
 
     it('should return undefined for a feed without a type on a custom domain', () => {

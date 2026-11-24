@@ -67,7 +67,10 @@ describe('wpengine', () => {
 
   describe('getFeedSpellings', () => {
     it('should return every spelling of the Atom posts feed with the WordPress hint', () => {
-      const value = { root: 'https://example.wpenginepowered.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.wpenginepowered.com',
+      }
       const expected: FeedEntry = {
         uri: [
           'https://example.wpenginepowered.com/feed/atom/',

@@ -28,7 +28,6 @@ const feedLeftAloneUrls = [
   'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
   'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
   'https://alice.wildapricot.org/page-12345/RSS',
-  'http://alice.wildapricot.org/page-12345/RSS',
   'https://alice.wildapricot.org/news/RSS',
   'https://alice.wildapricot.org/widget/Events/RSS',
   'http://example.com/page-12345/BlogPost/67890/RSS',
@@ -102,9 +101,10 @@ describe('wildApricot', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the feed of a blog module under a root', () => {
+    it('should build the feed of a blog module under a base', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         page: '12345',
         id: '67890',
       }
@@ -113,9 +113,10 @@ describe('wildApricot', () => {
       expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
     })
 
-    it('should build the feed of an events module under a root', () => {
+    it('should build the feed of an events module under a base', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         page: '12345',
         id: '67890',
       }
@@ -126,7 +127,8 @@ describe('wildApricot', () => {
 
     it('should build the feed of a blog module under its path', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         path: ['news'],
       }
       const expected = 'https://example.com/news/RSS'
@@ -136,7 +138,8 @@ describe('wildApricot', () => {
 
     it('should build the feed of an events module under its path', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         path: ['Events'],
       }
       const expected = 'https://example.com/Events/RSS'
@@ -146,7 +149,8 @@ describe('wildApricot', () => {
 
     it('should build the feed of a module under a path of several segments', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         path: ['about', 'news'],
       }
       const expected = 'https://example.com/about/news/RSS'
@@ -156,7 +160,8 @@ describe('wildApricot', () => {
 
     it('should return undefined for the blog feed of an empty path', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         path: [],
       }
 
@@ -164,7 +169,10 @@ describe('wildApricot', () => {
     })
 
     it('should build the feed of a blog on the home page under the root', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/RSS'
 
       expect(wildApricot.feeds.getFeedUrl('site', value)).toBe(expected)
@@ -172,7 +180,8 @@ describe('wildApricot', () => {
 
     it('should drop the trailing slash of a root', () => {
       const value = {
-        root: 'https://alice.wildapricot.org/',
+        scheme: 'https',
+        host: 'alice.wildapricot.org',
         page: '12345',
         id: '67890',
       }
@@ -183,7 +192,8 @@ describe('wildApricot', () => {
 
     it('should return undefined for the blog feed without a module id', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         page: '12345',
       }
 
@@ -192,14 +202,15 @@ describe('wildApricot', () => {
 
     it('should return undefined for the events feed without a page id', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         id: '67890',
       }
 
       expect(wildApricot.feeds.getFeedUrl('events', value)).toBeUndefined()
     })
 
-    it('should return undefined for the blog feed without a root', () => {
+    it('should return undefined for the blog feed without a host', () => {
       const value = {
         page: '12345',
         id: '67890',
@@ -218,7 +229,8 @@ describe('wildApricot', () => {
   describe('getFeedEntry', () => {
     it('should return the feed of an events module with its hint', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         page: '12345',
         id: '67890',
       }
@@ -299,6 +311,13 @@ describe('wildApricot', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it("should write an http feed on Wild Apricot's domain over https", () => {
+      const value = 'http://alice.wildapricot.org/page-12345/RSS'
+      const expected = 'https://alice.wildapricot.org/page-12345/RSS'
+
+      expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
     })

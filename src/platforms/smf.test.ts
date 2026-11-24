@@ -15,44 +15,48 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/forum/index.php?board=11.0',
     'board',
-    { board: '11', start: '0', root: 'https://example.com/forum/index.php' },
+    { board: '11', start: '0', scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
   [
     'https://example.com/forum/index.php?PHPSESSID=abc123&board=11.0',
     'board',
-    { board: '11', start: '0', root: 'https://example.com/forum/index.php' },
+    { board: '11', start: '0', scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
   [
     'https://example.com/forum/index.php?board=11',
     'board',
-    { board: '11', root: 'https://example.com/forum/index.php' },
+    { board: '11', scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
   [
     'https://example.com/forum/index.php?topic=5.0',
     'script',
-    { root: 'https://example.com/forum/index.php' },
+    { scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
   [
     'https://example.com/forum/index.php?board=general.0',
     'script',
-    { root: 'https://example.com/forum/index.php' },
+    { scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
 ]
 
-const refusedRootPageValues: Array<string> = ['https://example.org/forum/index.php?board=11.0']
+const refusedRootPageValues: Array<string> = ['https://example.com/board/index.php?board=11.0']
 
 const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.com/forum/index.php',
     'script',
-    { root: 'https://example.com/forum/index.php' },
+    { scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
   [
     'https://example.com/forum/index.php?PHPSESSID=abc123',
     'script',
-    { root: 'https://example.com/forum/index.php' },
+    { scheme: 'https', host: 'example.com', base: ['forum', 'index.php'] },
   ],
-  ['https://example.com/forum/', 'script', { root: 'https://example.com/forum' }],
+  [
+    'https://example.com/forum/',
+    'script',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
 ]
 
 describe('smf', () => {
@@ -70,14 +74,22 @@ describe('smf', () => {
 
   describe('getFeedUrl', () => {
     it('should build the RSS posts feed under a forum URL', () => {
-      const value = { root: 'https://example.com/forum/index.php' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
+      }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2'
 
       expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
 
     it('should build the Atom posts feed under a forum URL', () => {
-      const value = { root: 'https://example.com/forum/index.php' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
+      }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=atom'
 
       expect(smf.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
@@ -85,7 +97,9 @@ describe('smf', () => {
 
     it('should build the RSS feed of a board', () => {
       const value = {
-        root: 'https://example.com/forum/index.php',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
         board: '11',
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=11'
@@ -95,7 +109,9 @@ describe('smf', () => {
 
     it('should build the Atom feed of a board', () => {
       const value = {
-        root: 'https://example.com/forum/index.php',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
         board: '11',
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=atom;board=11'
@@ -104,14 +120,22 @@ describe('smf', () => {
     })
 
     it('should build the posts feed under a forum URL without a script name', () => {
-      const value = { root: 'https://example.com/forum' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
+      }
       const expected = 'https://example.com/forum?action=.xml;type=rss2'
 
       expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
 
     it('should drop the trailing slash of a forum URL', () => {
-      const value = { root: 'https://example.com/forum/' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
+      }
       const expected = 'https://example.com/forum?action=.xml;type=rss2'
 
       expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
@@ -119,7 +143,9 @@ describe('smf', () => {
 
     it('should encode an ampersand in a board', () => {
       const value = {
-        root: 'https://example.com/forum/index.php',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
         board: '1&x=2',
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=1%26x=2'
@@ -128,7 +154,11 @@ describe('smf', () => {
     })
 
     it('should return undefined for the board feed without a board', () => {
-      const value = { root: 'https://example.com/forum/index.php' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
+      }
 
       expect(smf.feeds.getFeedUrl('board', value, 'rss')).toBeUndefined()
     })
@@ -149,7 +179,9 @@ describe('smf', () => {
   describe('getFeedEntry', () => {
     it('should return the Atom feed of a board with its hint', () => {
       const value = {
-        root: 'https://example.com/forum/index.php',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
         board: '11',
       }
       const expected: FeedEntry = {
@@ -165,7 +197,9 @@ describe('smf', () => {
     it('should build under the forum URL given over the origin of the page', () => {
       const value = 'https://example.com/forum/index.php?board=11.0'
       const params = {
-        root: 'https://example.com/forum/index.php',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum', 'index.php'],
         board: '11',
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=11'
@@ -190,7 +224,7 @@ describe('smf', () => {
   })
 
   describe('pages', () => {
-    const options = { root: 'https://example.com/forum/index.php' }
+    const options = { base: '/forum/index.php' }
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its script',

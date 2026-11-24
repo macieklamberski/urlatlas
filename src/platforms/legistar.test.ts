@@ -47,7 +47,7 @@ const pageCases: Array<PageCase> = [
       host: 'madison.legistar.com',
       id: '1065902',
       guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-      root: 'https://madison.legistar.com',
+      scheme: 'https',
     },
   ],
   [
@@ -57,7 +57,7 @@ const pageCases: Array<PageCase> = [
       host: 'a2gov.legistar.com',
       id: '1373416',
       guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
-      root: 'https://a2gov.legistar.com',
+      scheme: 'https',
     },
   ],
   [
@@ -67,7 +67,7 @@ const pageCases: Array<PageCase> = [
       host: 'madison.legistar.com',
       id: '1065902',
       guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-      root: 'https://madison.legistar.com',
+      scheme: 'https',
     },
   ],
   [
@@ -77,7 +77,7 @@ const pageCases: Array<PageCase> = [
       host: 'nashville.legistar.com',
       id: '6706761',
       guid: '053E478F-E646-4638-A793-24217381CB5E',
-      root: 'https://nashville.legistar.com',
+      scheme: 'https',
     },
   ],
   [
@@ -87,7 +87,7 @@ const pageCases: Array<PageCase> = [
       host: 'a2gov.legistar.com',
       id: '1373416',
       guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
-      root: 'https://a2gov.legistar.com',
+      scheme: 'https',
     },
   ],
   [
@@ -97,7 +97,7 @@ const pageCases: Array<PageCase> = [
       host: 'springfield.legistar.com',
       id: '1234567',
       guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
-      root: 'https://springfield.legistar.com',
+      scheme: 'https',
     },
   ],
 ]
@@ -130,7 +130,8 @@ const rootPageCases: Array<PageCase> = [
     {
       id: '1065902',
       guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-      root: 'https://madison.legistar.com',
+      scheme: 'https',
+      host: 'madison.legistar.com',
     },
   ],
   [
@@ -139,7 +140,8 @@ const rootPageCases: Array<PageCase> = [
     {
       id: '1373416',
       guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
-      root: 'https://a2gov.legistar.com',
+      scheme: 'https',
+      host: 'a2gov.legistar.com',
     },
   ],
   [
@@ -148,18 +150,29 @@ const rootPageCases: Array<PageCase> = [
     {
       id: '1065902',
       guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-      root: 'https://madison.legistar.com',
+      scheme: 'https',
+      host: 'madison.legistar.com',
     },
   ],
   [
     'https://example.com/LegislationDetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
     'legislation',
-    { id: '1065902', guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217', root: 'https://example.com' },
+    {
+      id: '1065902',
+      guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+      scheme: 'https',
+      host: 'example.com',
+    },
   ],
   [
     'https://example.com/MeetingDetail.aspx?ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
     'meeting',
-    { id: '1234567', guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D', root: 'https://example.com' },
+    {
+      id: '1234567',
+      guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
+      scheme: 'https',
+      host: 'example.com',
+    },
   ],
   [
     'https://nashville.legistar.com/LegislationDetail.aspx?ID=6706761&GUID=053E478F-E646-4638-A793-24217381CB5E',
@@ -167,13 +180,19 @@ const rootPageCases: Array<PageCase> = [
     {
       id: '6706761',
       guid: '053E478F-E646-4638-A793-24217381CB5E',
-      root: 'https://nashville.legistar.com',
+      scheme: 'https',
+      host: 'nashville.legistar.com',
     },
   ],
   [
     'https://example.com/MeetingDetail.aspx?ID=1373416&GUID=351F7891-35DC-4AE5-BCED-DA4B7A00E804',
     'meeting',
-    { id: '1373416', guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804', root: 'https://example.com' },
+    {
+      id: '1373416',
+      guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
+      scheme: 'https',
+      host: 'example.com',
+    },
   ],
   [
     'https://a2gov.legistar.com/MeetingDetail.aspx?ID=1373416&GUID=351F7891-35DC-4AE5-BCED-DA4B7A00E804',
@@ -181,7 +200,8 @@ const rootPageCases: Array<PageCase> = [
     {
       id: '1373416',
       guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
-      root: 'https://a2gov.legistar.com',
+      scheme: 'https',
+      host: 'a2gov.legistar.com',
     },
   ],
   [
@@ -190,18 +210,29 @@ const rootPageCases: Array<PageCase> = [
     {
       id: '1234567',
       guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
-      root: 'https://springfield.legistar.com',
+      scheme: 'https',
+      host: 'springfield.legistar.com',
     },
   ],
   [
     'https://example.com/MeetingDetail.aspx?ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d',
     'meeting',
-    { id: '1234567', guid: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d', root: 'https://example.com' },
+    {
+      id: '1234567',
+      guid: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d',
+      scheme: 'https',
+      host: 'example.com',
+    },
   ],
   [
     'https://example.com/LegislationDetail.aspx?ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
     'legislation',
-    { id: '1234567', guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D', root: 'https://example.com' },
+    {
+      id: '1234567',
+      guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
+      scheme: 'https',
+      host: 'example.com',
+    },
   ],
 ]
 
@@ -410,11 +441,12 @@ describe('legistar', () => {
     it('should read a legislation feed under the root of a custom domain', () => {
       const value =
         'https://example.com/Feed.ashx?M=LD&ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217'
-      const options = { root: 'https://example.com' }
+      const options = { base: [] }
       const expected = {
         id: '1065902',
         guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
       }
       const feed = legistar.feeds.read(value, options)
 
@@ -425,11 +457,12 @@ describe('legistar', () => {
     it('should read a meeting feed with a title under the root of a custom domain', () => {
       const value =
         'https://example.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&Title=Meeting'
-      const options = { root: 'https://example.com' }
+      const options = { base: [] }
       const expected = {
         id: '1234567',
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
       }
       const feed = legistar.feeds.read(value, options)
 
@@ -437,7 +470,7 @@ describe('legistar', () => {
       expect(feed?.params).toEqual(expected)
     })
 
-    it('should return undefined for a meeting feed on a custom domain without a root', () => {
+    it('should return undefined for a meeting feed on a custom domain without a host', () => {
       const value =
         'https://example.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
 
@@ -506,7 +539,7 @@ describe('legistar', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.read(value, options)
 
         expect(page?.key).toBe(key)

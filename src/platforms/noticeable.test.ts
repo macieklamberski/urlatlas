@@ -99,16 +99,20 @@ const pageCases: Array<PageCase> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  ['https://changelog.example.com/', 'newspage', { root: 'https://changelog.example.com' }],
+  [
+    'https://changelog.example.com/',
+    'newspage',
+    { scheme: 'https', host: 'changelog.example.com' },
+  ],
   [
     'https://changelog.example.com/labels/bug-fix',
     'label',
-    { label: 'bug-fix', root: 'https://changelog.example.com' },
+    { label: 'bug-fix', scheme: 'https', host: 'changelog.example.com' },
   ],
   [
     'https://changelog.example.com/labels/api,bug-fix',
     'newspage',
-    { root: 'https://changelog.example.com' },
+    { scheme: 'https', host: 'changelog.example.com' },
   ],
 ]
 
@@ -300,7 +304,7 @@ describe('noticeable', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.read(value, options)
 
         expect(page?.key).toBe(key)

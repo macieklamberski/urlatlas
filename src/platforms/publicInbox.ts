@@ -10,11 +10,11 @@ const hosts = { exact: ['lore.kernel.org'] }
 const feeds = feedRows([
   { key: 'messages', main: 'https://lore.kernel.org/{inbox}/new.atom' },
   { key: 'thread', main: 'https://lore.kernel.org/{inbox}/{messageId}/t.atom' },
-  // An inbox can sit at any depth below its host, so its feeds are built under the inbox URL as
-  // the root. A self-hosted inbox has nothing in its URL that names the software, so these are
+  // An inbox can sit at any depth below its host, so its feeds are built with the inbox path as
+  // the folder. A self-hosted inbox has nothing in its URL that names the software, so these are
   // not claimed.
-  { key: 'messages', main: '{root}/new.atom', isBuildOnly: true },
-  { key: 'thread', main: '{root}/{messageId}/t.atom', isBuildOnly: true },
+  { key: 'messages', main: '{scheme}://{host}{/base*}/new.atom', isBuildOnly: true },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/{messageId}/t.atom', isBuildOnly: true },
 ])
 
 const pages = pageRows([])

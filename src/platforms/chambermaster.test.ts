@@ -65,38 +65,46 @@ const feedBuiltCases: Array<[ChambermasterKey, string]> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://business.example.com/events', 'events', { root: 'https://business.example.com' }],
+  [
+    'https://business.example.com/events',
+    'events',
+    { scheme: 'https', host: 'business.example.com' },
+  ],
   [
     'https://business.example.com/Events/Calendar',
     'events',
-    { root: 'https://business.example.com' },
+    { scheme: 'https', host: 'business.example.com' },
   ],
   [
     'https://business.example.com/list/searchalpha/a',
     'directory',
-    { root: 'https://business.example.com' },
+    { scheme: 'https', host: 'business.example.com' },
   ],
-  ['https://members.example.com/jobs', 'jobs', { root: 'https://members.example.com' }],
-  ['https://members.example.com/hotdeals', 'hotDeals', { root: 'https://members.example.com' }],
+  ['https://members.example.com/jobs', 'jobs', { scheme: 'https', host: 'members.example.com' }],
+  [
+    'https://members.example.com/hotdeals',
+    'hotDeals',
+    { scheme: 'https', host: 'members.example.com' },
+  ],
   [
     'https://members.example.com/marketspace',
     'marketSpace',
-    { root: 'https://members.example.com' },
+    { scheme: 'https', host: 'members.example.com' },
   ],
   [
     'https://business.example.com/marketplace/detail/165/a-listing',
     'marketSpace',
-    { root: 'https://business.example.com' },
+    { scheme: 'https', host: 'business.example.com' },
   ],
   [
     'https://members.example.com/news/details/new-logo',
     'news',
-    { root: 'https://members.example.com' },
+    { scheme: 'https', host: 'members.example.com' },
   ],
   [
     'https://www.example.com/MemberToMember/',
     'memberToMember',
-    { root: 'https://www.example.com' },
+    { scheme: 'https', host: 'www.example.com' },
   ],
 ]
 
@@ -269,8 +277,22 @@ describe('chambermaster', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed on a chamber subdomain over http', () => {
+    it('should write an http feed on a chamber subdomain over https', () => {
       const value = 'http://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
+      const expected = 'https://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
+
+      expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
+    })
+
+    it('should write an http feed on memberzone.com over https', () => {
+      const value = 'http://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
+      const expected = 'https://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
+
+      expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
+    })
+
+    it('should return undefined for a feed on a preview host over http', () => {
+      const value = 'http://examplechamber.preview.gochambermaster.com/Feed/rss/UpcomingEvents.rss'
 
       expect(getMainFeedUrl(value, [chambermaster])).toBeUndefined()
     })
