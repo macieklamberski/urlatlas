@@ -13,7 +13,8 @@ const feeds = feedRows([
   { key: 'updates', main: '{root}/feed/atom', format: 'atom' },
 ])
 
-const pages = pageRows([])
+// A status page links its summary endpoint at the root of its own origin.
+const pages = pageRows([{ key: 'summary', main: '{root}/api/status/summary.json' }])
 
 export const openstatus = {
   hosts,

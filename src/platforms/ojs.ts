@@ -1,3 +1,4 @@
+import { getPathSegments, isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -26,7 +27,15 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// The site-wide pages of a multi-journal install sit under the reserved `index` path.
+const isJournalRoot = (root: string): boolean => {
+  return !isAnyOf(getPathSegments(root).at(-1), 'index')
+}
+
+// OJS loads its theme stylesheets through the component router under the journal's root.
+const pages = pageRows([
+  { key: 'component', main: '{root}/$$$call$$$/{*}', checks: { root: isJournalRoot } },
+])
 
 export const ojs = {
   feeds: defineFeedUrls('ojs', feeds),

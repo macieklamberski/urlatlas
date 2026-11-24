@@ -55,6 +55,8 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'alice', domain: 'jugem.jp', scheme: 'https' },
   ],
+  ['https://imaging.jugem.jp/portal/img/favicon.ico', 'asset', { scheme: 'https' }],
+  ['http://imaging.jugem.jp/template/js/cookie.js', 'asset', { scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [

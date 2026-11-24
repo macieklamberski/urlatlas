@@ -6,6 +6,9 @@ import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['laget.se', 'www.laget.se'], tenants: ['laget.se'] }
 
+// A content host's label is letters and `-content`, as `g-content`.
+const contentLabelRegex = /^[a-z]+-content$/i
+
 // A team name carries no dot, so a dotted first segment is a file of the site.
 const checks = { team: dotlessRegex }
 
@@ -24,6 +27,13 @@ const pages = pageRows([
     aliases: ['{scheme}://laget.se/{team}/{*}'],
   },
   { key: 'platform', main: '{scheme}://laget.se/{*}' },
+  // Both club templates load their stylesheets and scripts from a content host, as
+  // g-content.laget.se.
+  {
+    key: 'asset',
+    main: '{scheme}://{label}.{domain}/{*}',
+    checks: { label: contentLabelRegex },
+  },
   { key: 'platform', main: '{scheme}://{label}.{domain}/{*}' },
 ])
 
