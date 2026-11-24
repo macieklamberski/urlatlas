@@ -19,10 +19,25 @@ const feeds = feedRows([
       'https://us.webtoons.com/{language}/{genre}/{name}/rss?title_no={titleNo}',
     ],
   },
+  // A Canvas series serves its feed under `challenge`, which the row above reads.
+  {
+    key: 'series',
+    main: 'https://www.webtoons.com/{language}/challenge/{name}/rss?title_no={titleNo}',
+    variant: 'canvas',
+    isBuildOnly: true,
+  },
 ])
 
 // A series is named by `title_no` on its episode list and on the viewer of one episode.
 const pages = pageRows([
+  {
+    key: 'canvas',
+    main: '{scheme}://{host}/{language}/canvas/{name}/list?title_no={titleNo}',
+  },
+  {
+    key: 'canvas',
+    main: '{scheme}://{host}/{language}/canvas/{name}/{episode}/viewer?title_no={titleNo}',
+  },
   {
     key: 'series',
     main: '{scheme}://{host}/{language}/{genre}/{name}/list?title_no={titleNo}',

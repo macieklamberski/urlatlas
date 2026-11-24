@@ -196,6 +196,13 @@ describe('lobsters', () => {
       expect(lobsters.feeds.getFeedUrl('top', value)).toBe(expected)
     })
 
+    it('should build the one-week top feed for a top page without a period', () => {
+      const value = {}
+      const expected = 'https://lobste.rs/top/1w.rss'
+
+      expect(lobsters.feeds.getFeedUrl('top', value, undefined, 'default-period')).toBe(expected)
+    })
+
     it('should build the newest feed', () => {
       const expected = 'https://lobste.rs/newest.rss'
 
