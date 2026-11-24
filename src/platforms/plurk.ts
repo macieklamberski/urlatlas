@@ -27,10 +27,9 @@ const pages = pageRows([
   {
     key: 'user',
     main: 'https://plurk.com/u/{username}/{*}',
-    aliases: ['https://plurk.com/m/u/{username}/{*}'],
+    aliases: ['https://plurk.com/m/u/{username}/{*}', 'https://plurk.com/m/{username}/{*}'],
     checks: { username: dotlessRegex },
   },
-  { key: 'user', main: 'https://plurk.com/m/{username}/{*}', checks: { username: dotlessRegex } },
   { key: 'user', main: 'https://plurk.com/{username}/{*}', checks: { username: dotlessRegex } },
 ])
 
