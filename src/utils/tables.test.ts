@@ -204,7 +204,6 @@ const marked = defineUrls(
       aliases: ['https://example.com/{name}/feed/', 'https://example.com/feed.php?name={name}'],
     },
     { key: 'search', main: 'https://feeds.example.com/search.rss?q={query}' },
-    { key: 'tag', main: 'https://feeds.example.com/tags.rss?tag={query}', lenient: { case: [] } },
   ],
   { lenient: { case: ['name', 'query'] } },
 )
@@ -227,26 +226,14 @@ const localized = defineUrls(
   },
 )
 
-const listed = defineUrls([
-  {
-    key: 'list',
-    main: 'https://example.com/lists/{user}/{list}',
-    lenient: { case: ['user'] },
-  },
-])
+const listed = defineUrls([{ key: 'list', main: 'https://example.com/lists/{user}/{list}' }], {
+  lenient: { case: ['user'] },
+})
 
-const ampersands = defineUrls([
-  {
-    key: 'agenda',
-    main: 'https://example.com/Feed.ashx?M=LD&ID={id}&GUID={guid}',
-    lenient: { ampersandEntity: true },
-  },
-  {
-    key: 'calendar',
-    main: 'https://example.com/Calendar.ashx?M=CL&ID={id}&GUID={guid}',
-    lenient: { ampersandEntity: false },
-  },
-])
+const ampersands = defineUrls(
+  [{ key: 'agenda', main: 'https://example.com/Feed.ashx?M=LD&ID={id}&GUID={guid}' }],
+  { lenient: { ampersandEntity: true } },
+)
 
 const unmarkedAmpersands = defineUrls([
   { key: 'agenda', main: 'https://example.com/Feed.ashx?M=LD&ID={id}&GUID={guid}' },
@@ -268,16 +255,6 @@ const ampersandPairs = defineUrls(
   { lenient: { ampersandEntity: true } },
 )
 
-const ampersandPair = defineUrls([
-  { key: 'one', main: 'https://example.com/feed?a={a}' },
-  { key: 'two', main: 'https://example.com/feed?a={a}&b={b}', lenient: { ampersandEntity: true } },
-])
-
-const ampersandFixed = defineUrls([
-  { key: 'one', main: 'https://example.com/feed?a={a}' },
-  { key: 'two', main: 'https://example.com/feed?a={a}&b=2', lenient: { ampersandEntity: true } },
-])
-
 const ampersandTags = defineUrls(
   [
     { key: 'posts', main: 'https://example.com/feed' },
@@ -290,9 +267,12 @@ const ampersandTags = defineUrls(
 const ampersandItems = defineUrls(
   [
     { key: 'list', main: 'https://example.com/list' },
-    { key: 'item', main: 'https://example.com/list?id={id}', lenient: { ampersandEntity: true } },
+    { key: 'item', main: 'https://example.com/list?id={id}' },
   ],
-  { checks: { id: (value) => digitsRegex.test(value) } },
+  {
+    checks: { id: (value) => digitsRegex.test(value) },
+    lenient: { ampersandEntity: true },
+  },
 )
 const movedBoards = defineUrls([
   {
@@ -310,14 +290,16 @@ const tenantBlogs = defineUrls([
   },
 ])
 
-const ampersandAlias = defineUrls([
-  {
-    key: 'feed',
-    main: 'https://example.com/feed.rss?a={a}',
-    aliases: ['https://example.com/old.rss?a={a}'],
-    lenient: { ampersandEntity: true },
-  },
-])
+const ampersandAlias = defineUrls(
+  [
+    {
+      key: 'feed',
+      main: 'https://example.com/feed.rss?a={a}',
+      aliases: ['https://example.com/old.rss?a={a}'],
+    },
+  ],
+  { lenient: { ampersandEntity: true } },
+)
 
 const escapedName = defineUrls([
   {
@@ -571,10 +553,12 @@ const rowChecked = defineUrls(
       key: 'docs',
       main: 'https://example.com/{locale}/docs',
       checks: { locale: regionLocaleRegex },
-      lenient: { case: ['locale'] },
     },
   ],
-  { checks: { hash: hexRegex } },
+  {
+    checks: { hash: hexRegex },
+    lenient: { case: ['locale'] },
+  },
 )
 
 const reservedHosts = ['api.example.com', 'open.example.com']
@@ -813,39 +797,6 @@ describe('defineUrls', () => {
       const match = table.read(value)
 
       expect(match?.key).toBe(expected)
-    })
-
-    it('should lowercase a value after the case list of a returned row is emptied', () => {
-      const table = defineUrls([
-        {
-          key: 'posts',
-          main: 'https://example.com/{user}/feed',
-          lenient: { case: ['user'] },
-        },
-      ])
-      const value = 'https://example.com/Alice/feed'
-      const expected = 'https://example.com/alice/feed'
-
-      table.rows[0].lenient?.case?.pop()
-
-      expect(table.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should keep a value as written after the case list of a row it was given is edited', () => {
-      const rows: Array<UrlRow> = [
-        {
-          key: 'posts',
-          main: 'https://example.com/{user}/feed',
-          aliases: ['https://example.com/{user}/rss'],
-          lenient: { case: ['none'] },
-        },
-      ]
-      const table = defineUrls(rows)
-      const value = 'https://example.com/Alice/feed'
-
-      rows[0].lenient?.case?.push('user')
-
-      expect(table.getMainUrl(value)).toBeUndefined()
     })
 
     it('should lowercase a value after the case list of the table options is emptied', () => {
@@ -1946,12 +1897,6 @@ describe('defineUrls', () => {
       expect(listed.getMainUrl(value)).toBe(expected)
     })
 
-    it('should keep a value as written on a row that turns the mark off', () => {
-      const value = 'https://feeds.example.com/tags.rss?tag=News'
-
-      expect(marked.getMainUrl(value)).toBeUndefined()
-    })
-
     it('should write a query value of an alias in lowercase', () => {
       const value = 'https://example.com/feed.php?name=Alice'
       const expected = 'https://feeds.example.com/alice'
@@ -1981,44 +1926,26 @@ describe('defineUrls', () => {
     })
 
     it('should not read true as the case mark', () => {
-      const table = defineUrls([
-        {
-          key: 'user',
-          main: 'https://example.com/users/{user}',
-          // @ts-expect-error: The case mark takes a list of placeholder names.
-          lenient: { case: true },
-        },
-      ])
+      const table = defineUrls([{ key: 'user', main: 'https://example.com/users/{user}' }], {
+        // @ts-expect-error: The case mark takes a list of placeholder names.
+        lenient: { case: true },
+      })
       const value = 'https://example.com/users/Alice'
 
       expect(table.getMainUrl(value)).toBeUndefined()
     })
 
-    it('should throw for a marked value that shares a path segment with another value', () => {
-      const throwing = () => {
-        return defineUrls([
-          {
-            key: 'board',
-            main: 'https://example.com/{board}_by_{user}',
-            lenient: { case: ['user'] },
-          },
-        ])
-      }
-
-      expect(throwing).toThrow(
-        'The board row marks the case of user, which shares a part of its URL with another value',
-      )
-    })
-
     it('should throw for a marked value that shares a host label with another value', () => {
       const throwing = () => {
-        return defineUrls([
-          {
-            key: 'blog',
-            main: 'https://{blog}-{user}.example.com/feed',
-            lenient: { case: ['blog'] },
-          },
-        ])
+        return defineUrls(
+          [
+            {
+              key: 'blog',
+              main: 'https://{blog}-{user}.example.com/feed',
+            },
+          ],
+          { lenient: { case: ['blog'] } },
+        )
       }
 
       expect(throwing).toThrow(
@@ -2028,13 +1955,15 @@ describe('defineUrls', () => {
 
     it('should throw for a marked value that shares a query value with another value', () => {
       const throwing = () => {
-        return defineUrls([
-          {
-            key: 'range',
-            main: 'https://example.com/range.rss?r={from}-{to}',
-            lenient: { case: ['to'] },
-          },
-        ])
+        return defineUrls(
+          [
+            {
+              key: 'range',
+              main: 'https://example.com/range.rss?r={from}-{to}',
+            },
+          ],
+          { lenient: { case: ['to'] } },
+        )
       }
 
       expect(throwing).toThrow(
@@ -2044,14 +1973,16 @@ describe('defineUrls', () => {
 
     it('should throw for a marked value that shares a path segment of an alias', () => {
       const throwing = () => {
-        return defineUrls([
-          {
-            key: 'board',
-            main: 'https://example.com/boards/{board}/{user}',
-            aliases: ['https://example.com/{board}_by_{user}'],
-            lenient: { case: ['user'] },
-          },
-        ])
+        return defineUrls(
+          [
+            {
+              key: 'board',
+              main: 'https://example.com/boards/{board}/{user}',
+              aliases: ['https://example.com/{board}_by_{user}'],
+            },
+          ],
+          { lenient: { case: ['user'] } },
+        )
       }
 
       expect(throwing).toThrow(
@@ -2073,35 +2004,20 @@ describe('defineUrls', () => {
 
     it('should throw for a marked value in a template with two values of several segments', () => {
       const throwing = () => {
-        return defineUrls([
-          {
-            key: 'thread',
-            main: 'https://example.com/{board*}/feed/{thread*}',
-            lenient: { case: ['thread'] },
-          },
-        ])
+        return defineUrls(
+          [
+            {
+              key: 'thread',
+              main: 'https://example.com/{board*}/feed/{thread*}',
+            },
+          ],
+          { lenient: { case: ['thread'] } },
+        )
       }
 
       expect(throwing).toThrow(
         'The thread row marks the case of thread, which shares a part of its URL with another value',
       )
-    })
-
-    it('should not throw for a row that turns the mark of the table off', () => {
-      const defining = () => {
-        return defineUrls(
-          [
-            {
-              key: 'board',
-              main: 'https://example.com/{board}_by_{user}',
-              lenient: { case: [] },
-            },
-          ],
-          { lenient: { case: ['user'] } },
-        )
-      }
-
-      expect(defining).not.toThrow()
     })
 
     it('should write 200 kB of a value in lowercase within a second', () => {
@@ -2111,24 +2027,6 @@ describe('defineUrls', () => {
       marked.getMainUrl(value)
 
       expect(performance.now() - startedAt).toBeLessThan(1000)
-    })
-
-    it('should not write a value in lowercase on a row that sets the mark to undefined', () => {
-      const table = defineUrls(
-        [
-          {
-            key: 'user',
-            main: 'https://example.com/users/{user}',
-            aliases: ['https://example.com/u/{user}'],
-            lenient: { case: undefined },
-          },
-        ],
-        { lenient: { case: ['user'] } },
-      )
-      const value = 'https://example.com/u/Alice'
-      const expected = 'https://example.com/users/Alice'
-
-      expect(table.getMainUrl(value)).toBe(expected)
     })
   })
 
@@ -2160,12 +2058,6 @@ describe('defineUrls', () => {
       expect(ampersands.getMainUrl(value)).toBe(expected)
     })
 
-    it('should return undefined for &amp; on a row that turns the mark off', () => {
-      const value = 'https://example.com/Calendar.ashx?M=CL&amp;ID=7&amp;GUID=a1b2'
-
-      expect(ampersands.read(value)).toBeUndefined()
-    })
-
     it('should return undefined for &amp; on a row without the mark', () => {
       const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
 
@@ -2177,23 +2069,6 @@ describe('defineUrls', () => {
         return defineUrls([{ key: 'list', main: 'https://example.com/list.rss?a=1&amp;x=1' }], {
           lenient: { ampersandEntity: true },
         })
-      }
-
-      expect(throwing).toThrow(
-        'The list row sets amp;x, which the ampersand mark reads as another parameter',
-      )
-    })
-
-    it('should throw for such a name on a row without the mark beside a row under it', () => {
-      const throwing = () => {
-        return defineUrls([
-          { key: 'list', main: 'https://example.com/feed?amp;x=1&a=1' },
-          {
-            key: 'item',
-            main: 'https://example.com/feed?a=1&x=1',
-            lenient: { ampersandEntity: true },
-          },
-        ])
       }
 
       expect(throwing).toThrow(
@@ -2282,24 +2157,6 @@ describe('defineUrls', () => {
       expect(match?.isExact).toBe(false)
     })
 
-    it('should return no main URL where the sorted query reads as a row under the mark', () => {
-      const value = 'https://example.com/feed?amp;b=2&a=1'
-
-      expect(ampersandPair.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return no main URL where the sorted query reads as a row with a fixed pair', () => {
-      const value = 'https://example.com/feed?amp;b=2&a=1'
-
-      expect(ampersandFixed.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return no main URL for &amp; on a row without the mark beside a row under it', () => {
-      const value = 'https://example.com/feed?a=1&amp;x=2'
-
-      expect(ampersandPair.getMainUrl(value)).toBeUndefined()
-    })
-
     it('should mark a URL with &amp; on a row without the mark as exact', () => {
       const value = 'https://example.com/Feed.ashx?M=LD&ID=7&GUID=a1b2&amp;x=3'
       const match = unmarkedAmpersands.read(value)
@@ -2335,14 +2192,6 @@ describe('defineUrls', () => {
       expect(ampersandTags.getMainUrl(value)).toBe(expected)
     })
 
-    it('should read a URL with &amp; as a row without the mark beside a row under it', () => {
-      const value = 'https://example.com/feed?amp;b=2&a=1&amp;z=1'
-      const expected = 'one'
-      const match = ampersandFixed.read(value)
-
-      expect(match?.key).toBe(expected)
-    })
-
     it('should not read an entity in capitals as &', () => {
       const value = 'https://example.com/feed?tag=a&AMP;type=posts&amp;z=1'
       const expected = 'posts'
@@ -2352,14 +2201,10 @@ describe('defineUrls', () => {
     })
 
     it('should not read a string as the ampersand entity mark', () => {
-      const table = defineUrls([
-        {
-          key: 'feed',
-          main: 'https://example.com/feed?a={a}&b={b}',
-          // @ts-expect-error: The ampersand entity mark is a boolean.
-          lenient: { ampersandEntity: 'yes' },
-        },
-      ])
+      const table = defineUrls([{ key: 'feed', main: 'https://example.com/feed?a={a}&b={b}' }], {
+        // @ts-expect-error: The ampersand entity mark is a boolean.
+        lenient: { ampersandEntity: 'yes' },
+      })
       const value = 'https://example.com/feed?a=1&amp;b=2'
 
       expect(table.read(value)).toBeUndefined()

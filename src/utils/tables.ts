@@ -78,8 +78,6 @@ type CompiledTemplate = {
     isWwwOptional: boolean,
     params: Record<string, UrlValue>,
   ) => RawRead | undefined
-  // Whether the ampersand mark covers the template, so `&amp;` in a query is read as `&`.
-  isAmpersandEntityRead: boolean
   // The template's URL with values written as they were read, and the pairs no row names kept.
   getRawUrl: (rawParams: RawParams, keptPairs: Array<QueryPair>) => RawUrl | undefined
   // The origin of a template that writes `https` itself, with the host values as the URL has them.
@@ -598,9 +596,8 @@ const compileTemplate = (
     return own
   })
   const ownNames = ownParams.map((param) => param.name)
-  const isAmpersandEntityRead = lenient?.ampersandEntity === true
-  // Behind another pair a name that starts with `amp;` is written `&amp;`, which a table with a
-  // row under the mark reads as `&` on every row.
+  // Behind another pair a name that starts with `amp;` is written `&amp;`, which a table under the
+  // mark reads as `&`.
   const entityName = ownNames.find((name) => name.startsWith(entityPrefix))
 
   if (hasAmpersandMark && entityName !== undefined) {
@@ -1184,7 +1181,6 @@ const compileTemplate = (
     optionalWwwRegex,
     readParams,
     readRawParams,
-    isAmpersandEntityRead,
     getRawUrl,
     getHttpsOrigin,
     passesChecks,
@@ -1207,14 +1203,12 @@ export const defineUrls = <const Row extends UrlRow>(
   // The given rows are copied and never written to.
   const rows = givenRows.map((row) => copyRow<Row>(row))
 
-  const getLenient = (row: Row): UrlLenient => {
-    const marks: UrlLenient = { ...options.lenient, ...row.lenient }
-
-    // A case mark in another form than a list, as `case: true` past the types, is no mark.
-    return { ...marks, case: Array.isArray(marks.case) ? [...marks.case] : undefined }
+  // A case mark in another form than a list, as `case: true` past the types, is no mark.
+  const lenient: UrlLenient = {
+    ...options.lenient,
+    case: Array.isArray(options.lenient?.case) ? [...options.lenient.case] : undefined,
   }
-  const lenients = rows.map(getLenient)
-  const hasAmpersandMark = lenients.some((lenient) => lenient.ampersandEntity === true)
+  const hasAmpersandMark = lenient.ampersandEntity === true
   const checks = toCheckFunctions(options.checks)
   const rowChecks = rows.map((row) => toCheckFunctions(row.checks))
   const compiledRows = rows.map((row, rowIndex) => {
@@ -1227,7 +1221,7 @@ export const defineUrls = <const Row extends UrlRow>(
         options,
         checks,
         rowChecks[rowIndex],
-        lenients[rowIndex],
+        lenient,
         hasAmpersandMark,
       )
     })
@@ -1427,7 +1421,7 @@ export const defineUrls = <const Row extends UrlRow>(
     // An entity left after `&amp;` is read as `&`, as in `&amp;amp;`, or a pair that starts with
     // `amp;`, is written back as `&amp;`, which the mark reads as another query.
     const hasEntityLeft =
-      template.isAmpersandEntityRead &&
+      hasAmpersandMark &&
       readQuery(tableUrl).pairs.some((pair) => pair.text.startsWith(entityPrefix))
 
     if (hasEntityLeft) {
@@ -1453,8 +1447,8 @@ export const defineUrls = <const Row extends UrlRow>(
     }
   }
 
-  // The template a URL is read by. Where the ampersand mark covers it, the pairs are the ones of
-  // the query with `&amp;` read as `&`.
+  // The template a URL is read by. Under the ampersand mark the server sees the query with `&`, so
+  // the pairs are the ones of the query with `&amp;` read as `&`.
   const readTemplate = (url: string): FoundTemplate | undefined => {
     const tableUrl = readTableUrl(url)
 
@@ -1462,24 +1456,18 @@ export const defineUrls = <const Row extends UrlRow>(
       return
     }
 
-    let found = readTableTemplate(tableUrl)
     const takesHostPath = (): boolean => {
       return [asGivenRegex, optionalWwwRegex].some((regex) => regex.test(tableUrl.hostPath))
     }
+    let readUrl = tableUrl
 
     if (hasAmpersandMark && takesHostPath() && readQuery(tableUrl).pairs.some(isEntityPair)) {
       const { pairs, hash } = readQuery(tableUrl)
-      const query = toUrlQuery(readAmpersandEntities(pairs), hash)
-      const ampersandFound = readTableTemplate({ ...tableUrl, query })
 
-      // The server of a row under the mark sees the query with `&`, so only that reading of the
-      // URL names such a row, and a refusal of it stands.
-      if (ampersandFound?.template.isAmpersandEntityRead) {
-        found = ampersandFound
-      } else if (found?.template.isAmpersandEntityRead) {
-        return
-      }
+      readUrl = { ...tableUrl, query: toUrlQuery(readAmpersandEntities(pairs), hash) }
     }
+
+    const found = readTableTemplate(readUrl)
 
     if (!found?.params) {
       return
@@ -1749,8 +1737,7 @@ export const defineUrls = <const Row extends UrlRow>(
       return
     }
 
-    // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`,
-    // and so can a sorted query, as `a=1&amp;b=2` from `amp;b=2&a=1` beside a row under the mark.
+    // A kept parameter can pick another row on the main URL's path, as `type=comments` on `/feed`.
     const readBack = readTemplate(mainUrl)
 
     if (readBack?.template.rowIndex !== found.template.rowIndex) {
@@ -1759,10 +1746,7 @@ export const defineUrls = <const Row extends UrlRow>(
 
     // A value moved into the main URL can hold its fixed text, as `Alice_by_Bob` written into
     // `{board}_by_{user}`, so the main URL reads under other values.
-    const caseNames = [
-      ...(lenients[found.template.rowIndex]?.case ?? []),
-      ...readBack.template.hostNames,
-    ]
+    const caseNames = [...(lenient.case ?? []), ...readBack.template.hostNames]
     const isReadAsWritten = Object.entries(readBack.params).every(([name, value]) => {
       const sourceValue = found.params[name]
 

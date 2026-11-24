@@ -33,9 +33,6 @@ export type UrlRow<Key extends string = string> = {
   // A name that tells the row from another of its key with the same placeholders, which the
   // values cannot tell apart. A build given a variant takes only the rows of that variant.
   variant?: string
-  // The row's marks over the table's, key by key, so `{ case: [] }` or
-  // `{ ampersandEntity: false }` turns the table's mark off.
-  lenient?: UrlLenient
   // The row's own checks beside the table's, in the same forms: a value passes both. A function
   // also gets every value the row read or is built from, as `(date, { host }) => …`. A check
   // left undefined is no check: a list of rows that check different names types each name a row
@@ -89,7 +86,7 @@ export type UrlTableOptions = {
   // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
   // drops every other parameter. Without one it keeps them all.
   keptParams?: Array<string>
-  // The marks of every row, which a row's own `lenient` overrides key by key.
+  // The marks of every row.
   lenient?: UrlLenient
   // Whether a row that refuses a URL, by a check or by a parameter that tells rows apart, passes
   // it to the next row that fits in the order rows are read, of any shape. For page tables: a
