@@ -1229,6 +1229,16 @@ describe('defineUrls', () => {
       expect(listed.build('list', value)).toBe(expected)
     })
 
+    it('should keep a letter outside ASCII under the case mark as written', () => {
+      const value = {
+        user: 'CAFÉ',
+        list: 'Reading',
+      }
+      const expected = 'https://example.com/lists/caf%C3%89/Reading'
+
+      expect(listed.build('list', value)).toBe(expected)
+    })
+
     it('should keep a value under the case mark whose check refuses the lowercase', () => {
       const value = { locale: 'en-US' }
       const expected = 'https://example.com/en-US/feed'
