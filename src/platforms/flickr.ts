@@ -25,7 +25,8 @@ const isRssFormat = (value: string): boolean => {
   return isAnyOf(value, rssFormats)
 }
 
-const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: nsidRegex }
+const feedChecks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: nsidRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   {
@@ -386,6 +387,12 @@ const pages = pageRows([
 
 export const flickr = {
   hosts,
-  feeds: defineFeedUrls('flickr', feeds, { hosts: { exact: feedHosts }, checks }),
-  pages: definePageUrls(pages, { hosts: { exact: feedHosts }, checks }),
+  feeds: defineFeedUrls('flickr', feeds, {
+    hosts: { exact: feedHosts },
+    checks: feedChecks,
+  }),
+  pages: definePageUrls(pages, {
+    hosts: { exact: feedHosts },
+    checks: pageChecks,
+  }),
 } satisfies Platform

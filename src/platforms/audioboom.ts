@@ -7,7 +7,8 @@ import { digitsRegex } from '../utils/urls.js'
 const hosts = { exact: ['audioboom.com', 'www.audioboom.com'] }
 
 // A channel id and a playlist id are digits.
-const checks = { channelId: digitsRegex, playlistId: digitsRegex }
+const feedChecks = { channelId: digitsRegex, playlistId: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   { key: 'podcast', main: 'https://audioboom.com/channels/{channelId}.rss' },
@@ -31,6 +32,6 @@ const pages = pageRows([
 
 export const audioboom = {
   hosts,
-  feeds: defineFeedUrls('audioboom', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('audioboom', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

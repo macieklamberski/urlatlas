@@ -11,7 +11,8 @@ const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*noticeable\.news$/], tenant: host
 // A comma joins labels on a page, and `/{a},{b}.rss` answers 404.
 const labelRegex = /^[^,]+$/
 
-const checks = { label: labelRegex }
+const feedChecks = { label: labelRegex }
+const pageChecks = feedChecks
 
 const isPlatformHost = (host: string): boolean => {
   return isHostOrSubdomainOf(`https://${host}`, hosts.tenant)
@@ -40,6 +41,9 @@ const pages = pageRows([
 
 export const noticeable = {
   hosts,
-  feeds: defineFeedUrls('noticeable', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
+  feeds: defineFeedUrls('noticeable', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, {
+    hosts: pageHosts,
+    checks: pageChecks,
+  }),
 } satisfies Platform

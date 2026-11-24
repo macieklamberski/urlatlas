@@ -7,7 +7,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['habr.com', 'www.habr.com'] }
 
-const checks = { language: isLocale, post: digitsRegex }
+const feedChecks = { language: isLocale, post: digitsRegex }
+const pageChecks = feedChecks
 
 // The first row of a key is the feed Habr's pages link or, for a user, the one that link redirects
 // to. The hub and user spellings below it serve the same items, a top listing is the same feed
@@ -147,6 +148,6 @@ const pages = pageRows([
 
 export const habr = {
   hosts,
-  feeds: defineFeedUrls('habr', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('habr', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

@@ -111,7 +111,7 @@ const isDateArchive: UrlRowCheck = (date, { host }) => {
   return !(digitsRegex.test(date) && isSubdomainOf(`https://${host}`, 'hypotheses.org'))
 }
 
-const checks = {
+const feedChecks = {
   category: archiveSlugRegex,
   tag: archiveSlugRegex,
   author: archiveSlugRegex,
@@ -185,7 +185,10 @@ const pages = pageRows([
 
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
-  return defineFeedUrls('wordpress', feeds, { hosts: tenantHosts, checks })
+  return defineFeedUrls('wordpress', feeds, {
+    hosts: tenantHosts,
+    checks: feedChecks,
+  })
 }
 
 export const wordpress = {

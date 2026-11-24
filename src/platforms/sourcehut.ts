@@ -7,7 +7,8 @@ const hosts = { exact: ['git.sr.ht'] }
 
 const commitHashRegex = /^[0-9a-f]{40}$/i
 
-const checks = { hash: commitHashRegex }
+const feedChecks = { hash: commitHashRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   { key: 'commits', main: 'https://git.sr.ht/~{owner}/{repo}/log/rss.xml' },
@@ -33,6 +34,6 @@ const pages = pageRows([
 
 export const sourcehut = {
   hosts,
-  feeds: defineFeedUrls('sourcehut', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('sourcehut', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

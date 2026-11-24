@@ -6,7 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['exblog.jp'] }
 
-const checks = { category: digitsRegex }
+const feedChecks = { category: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   { key: 'category', main: '{scheme}://{host}/i{category}/index.xml', format: 'rss' },
@@ -22,6 +23,6 @@ const pages = pageRows([
 
 export const exblog = {
   hosts,
-  feeds: defineFeedUrls('exblog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('exblog', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

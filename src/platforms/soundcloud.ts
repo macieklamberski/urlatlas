@@ -7,7 +7,8 @@ import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
 
 // A user or playlist id is digits, and a word in its place answers 400 or 404.
-const checks = { userId: digitsRegex, playlistId: digitsRegex }
+const feedChecks = { userId: digitsRegex, playlistId: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   {
@@ -40,6 +41,6 @@ const pages = pageRows([
 
 export const soundcloud = {
   hosts,
-  feeds: defineFeedUrls('soundcloud', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('soundcloud', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

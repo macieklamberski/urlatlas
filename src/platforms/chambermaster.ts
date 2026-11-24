@@ -18,7 +18,7 @@ const isChamberHost = (host: string): boolean => {
   return !isSubdomainOf(`https://${host}`, hosts.tenant)
 }
 
-const checks = { host: isChamberHost }
+const pageChecks = { host: isChamberHost }
 
 // A chamber's subdomain on chambermaster.com and memberzone.com serves https and redirects http
 // there. A preview host and a custom domain keep the page's own scheme. A custom domain is known
@@ -169,5 +169,5 @@ const pages = pageRows([
 export const chambermaster = {
   hosts,
   feeds: defineFeedUrls('chambermaster', feeds, options),
-  pages: definePageUrls(pages, { ...options, checks }),
+  pages: definePageUrls(pages, { ...options, checks: pageChecks }),
 } satisfies Platform

@@ -6,7 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['tischtennislive.de'] }
 
-const checks = { group: digitsRegex, league: digitsRegex }
+const feedChecks = { group: digitsRegex, league: digitsRegex }
+const pageChecks = feedChecks
 
 // Next=0 lists the matches of the last 10 days and Next=1 those of the next 10 days.
 const feeds = feedRows([
@@ -50,6 +51,6 @@ const pages = pageRows([
 
 export const tischtennislive = {
   hosts,
-  feeds: defineFeedUrls('tischtennislive', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('tischtennislive', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

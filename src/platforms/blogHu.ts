@@ -10,7 +10,13 @@ const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenant: ['blog.hu'] }
 const yearRegex = /^\d{4}$/
 const twoDigitsRegex = /^\d{2}$/
 
-const checks = { year: yearRegex, month: twoDigitsRegex, day: twoDigitsRegex, userId: digitsRegex }
+const feedChecks = {
+  year: yearRegex,
+  month: twoDigitsRegex,
+  day: twoDigitsRegex,
+  userId: digitsRegex,
+}
+const pageChecks = feedChecks
 
 // Blogs serve `/rss`, `/comments/rss`, `/comments/comments/rss` and `/comments/comments/rss2` with
 // the items of the `rss2` feeds their pages link.
@@ -60,9 +66,12 @@ const pages = pageRows([
 
 export const blogHu = {
   hosts,
-  feeds: defineFeedUrls('blog-hu', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: defineFeedUrls('blog-hu', feeds, {
+    hosts: { tenant: hosts.tenant },
+    checks: feedChecks,
+  }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
-    checks,
+    checks: pageChecks,
   }),
 } satisfies Platform

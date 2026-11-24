@@ -6,7 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['blog.jp', 'doorblog.jp', 'ldblog.jp', 'livedoor.biz'] }
 
-const checks = { category: digitsRegex }
+const feedChecks = { category: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   {
@@ -25,6 +26,6 @@ const pages = pageRows([
 
 export const livedoorBlog = {
   hosts,
-  feeds: defineFeedUrls('livedoor-blog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('livedoor-blog', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

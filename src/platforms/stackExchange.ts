@@ -23,9 +23,10 @@ const feedDomains = [...domains, 'meta.stackexchange.com', 'meta.stackoverflow.c
 const hosts = { exact: domains, tenant: feedDomains }
 
 // A question id and a user id are digits.
-const checks = { questionId: digitsRegex, userId: digitsRegex }
+const feedChecks = { questionId: digitsRegex, userId: digitsRegex }
+const pageChecks = feedChecks
 
-const options: UrlTableOptions = { hosts: { exact: siteDomains, tenant: feedDomains }, checks }
+const options: UrlTableOptions = { hosts: { exact: siteDomains, tenant: feedDomains } }
 
 // The `tagnames` query serves the same items as the tag path, and the weekly and monthly hot lists
 // are the site feed sorted. The rows past the user feed are claimed only: chat starred messages,
@@ -73,6 +74,6 @@ const pages = pageRows([
 
 export const stackExchange = {
   hosts,
-  feeds: defineFeedUrls('stackexchange', feeds, options),
-  pages: definePageUrls(pages, options),
+  feeds: defineFeedUrls('stackexchange', feeds, { ...options, checks: feedChecks }),
+  pages: definePageUrls(pages, { ...options, checks: pageChecks }),
 } satisfies Platform

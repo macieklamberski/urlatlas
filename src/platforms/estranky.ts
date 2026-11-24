@@ -16,7 +16,8 @@ const pageHosts = {
   tenant: hosts.tenant,
 }
 
-const checks = { language: isLocale }
+const feedChecks = { language: isLocale }
+const pageChecks = feedChecks
 
 // A site keeps the scheme it picked. A site in another language serves its feeds under the language
 // segment too, as `/rss/en/slices/l/homepage/data.xml`. A section feed and the Web Slices of one
@@ -79,10 +80,14 @@ const pages = pageRows([
 
 export const estranky = {
   hosts,
-  feeds: defineFeedUrls('estranky', feeds, { hosts, isWwwTenantPrefix: true, checks }),
+  feeds: defineFeedUrls('estranky', feeds, {
+    hosts,
+    isWwwTenantPrefix: true,
+    checks: feedChecks,
+  }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     isWwwTenantPrefix: true,
-    checks,
+    checks: pageChecks,
   }),
 } satisfies Platform

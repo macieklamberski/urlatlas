@@ -8,7 +8,8 @@ const hosts = { exact: ['a.hatena.ne.jp'] }
 // A Hatena ID starts with a letter, and goes on in letters, digits, underscores and hyphens.
 const usernameRegex = /^[a-zA-Z][\w-]*$/
 
-const checks = { username: usernameRegex }
+const feedChecks = { username: usernameRegex }
+const pageChecks = feedChecks
 
 // The page links its feeds over http, and the same spelling dedupes against that link.
 const feeds = feedRows([
@@ -25,6 +26,6 @@ const pages = pageRows([
 
 export const hatenaAntenna = {
   hosts,
-  feeds: defineFeedUrls('hatena-antenna', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('hatena-antenna', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

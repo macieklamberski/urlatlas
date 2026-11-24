@@ -8,7 +8,8 @@ const hosts = { tenant: ['ghost.io'] }
 // A private site serves its feed under a 30-character hex token in place of a collection name.
 const privateTokenRegex = /^[\da-f]{30}$/i
 
-const checks = { token: privateTokenRegex }
+const feedChecks = { token: privateTokenRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}/rss/' },
@@ -30,6 +31,6 @@ const pages = pageRows([
 
 export const ghost = {
   hosts,
-  feeds: defineFeedUrls('ghost', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('ghost', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

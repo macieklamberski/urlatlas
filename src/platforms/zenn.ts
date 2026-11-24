@@ -13,7 +13,8 @@ const isUsername = (value: string): boolean => {
   return !isAnyOf(value, reservedUsernames)
 }
 
-const checks = { username: isUsername }
+const feedChecks = { username: isUsername }
+const pageChecks = feedChecks
 
 // A user's feed lists only the posts on their own page. With `all=1` it adds their posts in
 // publications.
@@ -36,6 +37,6 @@ const pages = pageRows([
 
 export const zenn = {
   hosts,
-  feeds: defineFeedUrls('zenn', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('zenn', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

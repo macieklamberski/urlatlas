@@ -8,7 +8,8 @@ const hosts = { exact: ['creators.spotify.com'] }
 // A station id starts with a hex digit, and a word in its place answers 404.
 const stationIdRegex = /^[\da-f].*$/i
 
-const checks = { stationId: stationIdRegex }
+const feedChecks = { stationId: stationIdRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }])
 
@@ -30,6 +31,6 @@ const pages = pageRows([
 
 export const spotifyForCreators = {
   hosts,
-  feeds: defineFeedUrls('spotify-for-creators', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('spotify-for-creators', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

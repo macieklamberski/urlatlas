@@ -18,7 +18,8 @@ const isBlogLabel = (username: string): boolean => {
 }
 
 // A blog name is letters, digits, underscores and hyphens.
-const checks = { host: isBlogHost, username: wordOrHyphenRegex }
+const feedChecks = { host: isBlogHost, username: wordOrHyphenRegex }
+const pageChecks = feedChecks
 
 // A page on www names the blog in its query, so its feed host is built from the blog name.
 const feeds = feedRows([
@@ -44,6 +45,12 @@ const pages = pageRows([
 
 export const bloggang = {
   hosts,
-  feeds: defineFeedUrls('bloggang', feeds, { hosts: { tenant: hosts.tenant }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: defineFeedUrls('bloggang', feeds, {
+    hosts: { tenant: hosts.tenant },
+    checks: feedChecks,
+  }),
+  pages: definePageUrls(pages, {
+    hosts: { tenant: hosts.tenant },
+    checks: pageChecks,
+  }),
 } satisfies Platform

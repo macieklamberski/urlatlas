@@ -26,7 +26,8 @@ const isBoard = (value: string): boolean => {
   return !isAnyOf(value, userSubpaths)
 }
 
-const checks = { host: isPinterestHost, board: isBoard }
+const feedChecks = { host: isPinterestHost, board: isBoard }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   // Before the board rows, so a pins feed never reads as a board named feed.
@@ -56,6 +57,6 @@ const pages = pageRows([
 
 export const pinterest = {
   hosts,
-  feeds: defineFeedUrls('pinterest', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('pinterest', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

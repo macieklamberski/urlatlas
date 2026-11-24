@@ -48,7 +48,7 @@ const options: UrlTableOptions = {
 }
 
 // A post path names its year and month in digits.
-const checks = { year: digitsRegex, month: digitsRegex }
+const pageChecks = { year: digitsRegex, month: digitsRegex }
 
 // A blog serves every feed on blogspot.com over https, and the certificate does not cover `www`
 // in front of its name. Blogger serves the posts feed at /feeds/posts/full, /atom.xml and
@@ -274,6 +274,6 @@ export const blogspot = {
   pages: definePageUrls(pages, {
     hosts,
     isWwwTenantPrefix: true,
-    checks,
+    checks: pageChecks,
   }),
 } satisfies Platform

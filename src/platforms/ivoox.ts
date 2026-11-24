@@ -7,7 +7,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
 
-const checks = { locale: isLocale }
+const feedChecks = { locale: isLocale }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   {
@@ -47,6 +48,6 @@ const pages = pageRows([
 
 export const ivoox = {
   hosts,
-  feeds: defineFeedUrls('ivoox', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('ivoox', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

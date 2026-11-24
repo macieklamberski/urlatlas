@@ -6,7 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['www.ximalaya.com', 'ximalaya.com'] }
 
-const checks = { albumId: digitsRegex }
+const feedChecks = { albumId: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }])
 
@@ -18,6 +19,6 @@ const pages = pageRows([
 
 export const ximalaya = {
   hosts,
-  feeds: defineFeedUrls('ximalaya', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('ximalaya', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

@@ -7,7 +7,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['webtoons.com', 'www.webtoons.com', 'm.webtoons.com'] }
 
-const checks = { language: isLocale, titleNo: digitsRegex }
+const feedChecks = { language: isLocale, titleNo: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   {
@@ -49,6 +50,6 @@ const pages = pageRows([
 
 export const webtoons = {
   hosts,
-  feeds: defineFeedUrls('webtoons', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('webtoons', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

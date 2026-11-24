@@ -21,7 +21,8 @@ const isJournalHost = (host: string): boolean => {
 
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
 // site.
-const checks = { journal: dotlessRegex }
+const feedChecks = { journal: dotlessRegex }
+const pageChecks = feedChecks
 // A feed under a journal's path is a feed on a path host alone, and `www` in front of one is no
 // path host.
 const pathChecks = { host: isPathHost }
@@ -239,6 +240,12 @@ const pages = pageRows([
 
 export const insanejournal = {
   hosts,
-  feeds: defineFeedUrls('insanejournal', feeds, { hosts: { tenant: hosts.tenant }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: defineFeedUrls('insanejournal', feeds, {
+    hosts: { tenant: hosts.tenant },
+    checks: feedChecks,
+  }),
+  pages: definePageUrls(pages, {
+    hosts: { tenant: hosts.tenant },
+    checks: pageChecks,
+  }),
 } satisfies Platform

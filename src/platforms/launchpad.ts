@@ -6,7 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['launchpad.net', 'bugs.launchpad.net', 'code.launchpad.net'] }
 
-const checks = { bugId: digitsRegex }
+const feedChecks = { bugId: digitsRegex }
+const pageChecks = feedChecks
 
 // Launchpad advertises its feeds over http, and the http URLs redirect to https.
 const feeds = feedRows([
@@ -115,6 +116,6 @@ const pages = pageRows([
 
 export const launchpad = {
   hosts,
-  feeds: defineFeedUrls('launchpad', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('launchpad', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

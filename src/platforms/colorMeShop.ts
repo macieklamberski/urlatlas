@@ -12,7 +12,8 @@ const isShopHost = (host: string): boolean => {
   return !numberedHostRegex.test(host)
 }
 
-const checks = { host: isShopHost }
+const feedChecks = { host: isShopHost }
+const pageChecks = feedChecks
 
 // A shop on its own domain is known only by its cookie, so its feeds are built but not claimed.
 const feeds = feedRows([
@@ -24,6 +25,6 @@ const pages = pageRows([{ key: 'shop', main: '{scheme}://{host}{/tail*}' }])
 
 export const colorMeShop = {
   hosts,
-  feeds: defineFeedUrls('color-me-shop', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('color-me-shop', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

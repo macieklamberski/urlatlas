@@ -15,7 +15,8 @@ const isPublicationHost = (host: string): boolean => {
   return !isAnyOf(host, appHosts)
 }
 
-const checks = { publication: digitsRegex, section: digitsRegex }
+const feedChecks = { publication: digitsRegex, section: digitsRegex }
+const pageChecks = feedChecks
 const newsletterChecks = { host: isPublicationHost }
 
 // A custom domain is read only from a profile page, so its feed is built here but not claimed.
@@ -70,6 +71,6 @@ const pages = pageRows([
 
 export const substack = {
   hosts,
-  feeds: defineFeedUrls('substack', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('substack', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

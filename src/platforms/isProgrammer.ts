@@ -6,7 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['is-programmer.com'] }
 
-const checks = { postId: digitsRegex }
+const feedChecks = { postId: digitsRegex }
+const pageChecks = feedChecks
 
 // The blog hosts refuse connections on port 443, and every page links its feeds over http.
 const feeds = feedRows([
@@ -38,6 +39,6 @@ const pages = pageRows([
 
 export const isProgrammer = {
   hosts,
-  feeds: defineFeedUrls('is-programmer', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('is-programmer', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

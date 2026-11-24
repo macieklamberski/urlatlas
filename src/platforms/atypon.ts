@@ -22,7 +22,8 @@ const hosts = {
 }
 
 // A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
-const checks = { code: wordRegex }
+const feedChecks = { code: wordRegex }
+const pageChecks = feedChecks
 
 // The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
 // and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
@@ -100,6 +101,6 @@ const pages = pageRows([
 
 export const atypon = {
   hosts,
-  feeds: defineFeedUrls('atypon', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('atypon', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

@@ -7,7 +7,8 @@ import { positiveIntegerRegex } from '../utils/urls.js'
 const hosts = { tenant: ['mybigcommerce.com'] }
 
 // A category id is a number above zero: rss.php answers a made-up one with an empty feed.
-const checks = { categoryId: positiveIntegerRegex }
+const feedChecks = { categoryId: positiveIntegerRegex }
+const pageChecks = feedChecks
 
 // BigCommerce serves its own domain over https and redirects http there.
 const feeds = feedRows([
@@ -224,6 +225,6 @@ const pages = pageRows([
 
 export const bigcommerce = {
   hosts,
-  feeds: defineFeedUrls('bigcommerce', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('bigcommerce', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

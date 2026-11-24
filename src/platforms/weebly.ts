@@ -9,7 +9,8 @@ const hosts = { tenant: ['weebly.com'] }
 // A file extension is letters.
 const extensionRegex = /^[a-z]+$/i
 
-const checks = { extension: extensionRegex }
+const feedChecks = { extension: extensionRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([{ key: 'blog', main: '{scheme}://{host}/{page}/feed' }])
 
@@ -35,6 +36,6 @@ const pages = pageRows([
 
 export const weebly = {
   hosts,
-  feeds: defineFeedUrls('weebly', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('weebly', feeds, { hosts, checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

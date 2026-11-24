@@ -10,7 +10,8 @@ const hosts = { exact: ['laget.se', 'www.laget.se'], tenant: ['laget.se'] }
 const contentLabelRegex = /^[a-z]+-content$/i
 
 // A team name carries no dot, so a dotted first segment is a file of the site.
-const checks = { team: dotlessRegex }
+const feedChecks = { team: dotlessRegex }
+const pageChecks = feedChecks
 
 // A club on its own domain is known only by its markers, so its feed is built but not claimed.
 const feeds = feedRows([
@@ -39,9 +40,12 @@ const pages = pageRows([
 
 export const laget = {
   hosts,
-  feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
+  feeds: defineFeedUrls('laget', feeds, {
+    hosts: { exact: hosts.exact },
+    checks: feedChecks,
+  }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
-    checks,
+    checks: pageChecks,
   }),
 } satisfies Platform

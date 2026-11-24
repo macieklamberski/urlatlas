@@ -8,7 +8,8 @@ const hosts = { exact: ['dev.to', 'www.dev.to'] }
 // An owner, a user or an organization, is named in letters, digits, underscores and hyphens.
 const ownerRegex = /^[a-z0-9_-]+$/i
 
-const checks = { owner: ownerRegex }
+const feedChecks = { owner: ownerRegex }
+const pageChecks = feedChecks
 
 // `/feed/latest` reads before `/feed/{owner}`, so a user named latest reads as the latest feed.
 // `/rss` serves the same channel as `/feed`, which the page links, so its row only claims.
@@ -29,6 +30,6 @@ const pages = pageRows([
 
 export const devto = {
   hosts,
-  feeds: defineFeedUrls('devto', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('devto', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

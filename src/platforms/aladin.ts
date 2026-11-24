@@ -7,7 +7,8 @@ import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['blog.aladin.co.kr'] }
 
 // A username carries no dot: a dotted segment such as ScriptResource.axd is a file of the site.
-const checks = { username: dotlessRegex, categoryId: digitsRegex }
+const feedChecks = { username: dotlessRegex, categoryId: digitsRegex }
+const pageChecks = feedChecks
 
 const feeds = feedRows([
   {
@@ -24,6 +25,6 @@ const pages = pageRows([
 
 export const aladin = {
   hosts,
-  feeds: defineFeedUrls('aladin', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('aladin', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform
