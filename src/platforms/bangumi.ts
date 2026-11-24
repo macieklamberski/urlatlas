@@ -7,9 +7,21 @@ import { feedRows, pageRows } from '../utils/rows.js'
 const hosts = { exact: ['bgm.tv', 'www.bgm.tv', 'bangumi.tv', 'chii.in'] }
 
 const feeds = feedRows([
-  { key: 'collections', main: '{scheme}://{host}/feed/user/{username}/interests' },
-  { key: 'timeline', main: '{scheme}://{host}/feed/user/{username}/timeline' },
-  { key: 'blog', main: '{scheme}://{host}/feed/blog/all' },
+  {
+    key: 'collections',
+    main: 'https://bgm.tv/feed/user/{username}/interests',
+    aliases: ['{scheme}://{host}/feed/user/{username}/interests'],
+  },
+  {
+    key: 'timeline',
+    main: 'https://bgm.tv/feed/user/{username}/timeline',
+    aliases: ['{scheme}://{host}/feed/user/{username}/timeline'],
+  },
+  {
+    key: 'blog',
+    main: 'https://bgm.tv/feed/blog/all',
+    aliases: ['{scheme}://{host}/feed/blog/all'],
+  },
 ])
 
 const pages = pageRows([
