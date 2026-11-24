@@ -51,6 +51,11 @@ const spellings = defineUrls([
     aliases: ['https://{blog}.example.org/rss.xml'],
   },
   {
+    key: 'search',
+    main: 'https://www.example.com/search.rss?{query}',
+    aliases: ['https://old.example.com/search.rss?{query}'],
+  },
+  {
     key: 'tag',
     main: 'https://feeds.example.com/tags.rss?tag={tag}',
     aliases: ['https://example.com/tags.rss?tag={tag}', 'https://example.com/tag/{tag}/rss.xml'],
@@ -133,6 +138,8 @@ const formats = defineUrls(
   { keptParams: ['max-results'] },
 )
 
+const parserRemovedQueries = ['Mode=1&I\tD=9', 'Mode=1&I\nD=9', 'Mode=1&I\rD=9']
+
 const unsorted = defineUrls([
   {
     key: 'search',
@@ -140,6 +147,7 @@ const unsorted = defineUrls([
     aliases: ['https://old.example.com/feed?type=RSS&q={query}'],
   },
   { key: 'cased', main: 'https://example.com/list.rss?b=2&B=1&a={id}' },
+  { key: 'filtered', main: 'https://example.com/filter.rss?view=rss&{query}' },
   { key: 'site', main: '{root}/index.php?type=rss&format=feed' },
 ])
 
@@ -167,6 +175,11 @@ const keptFormats = defineUrls(
   ],
   { keptParams: ['alt'] },
 )
+
+const passedFormats = defineUrls([
+  { key: 'posts', main: 'https://example.com/feed?alt=rss' },
+  { key: 'posts', main: 'https://example.com/feed?{query}' },
+])
 
 const bare = defineUrls(
   [
@@ -273,6 +286,29 @@ const ampersandItems = defineUrls(
     lenient: { ampersandEntity: true },
   },
 )
+
+const ampersandPassed = defineUrls(
+  [{ key: 'agenda', main: 'https://example.com/Feed.ashx?{query}' }],
+  { lenient: { ampersandEntity: true } },
+)
+const ampersandFallback = defineUrls(
+  [
+    { key: 'agenda', main: 'https://example.com/Feed.ashx?M=LD&{query}' },
+    { key: 'agenda', main: 'https://example.com/Feed.ashx?M=LD' },
+  ],
+  { lenient: { ampersandEntity: true } },
+)
+const ampersandSpellings = defineUrls(
+  [
+    {
+      key: 'agenda',
+      main: 'https://example.com/Feed.ashx?M=LD&{query}',
+      aliases: ['https://example.com/feed.aspx'],
+    },
+  ],
+  { lenient: { ampersandEntity: true } },
+)
+
 const movedBoards = defineUrls([
   {
     key: 'plain',
@@ -470,6 +506,10 @@ const movedVersion = defineUrls([
     main: 'https://example.com/feed?v=2',
     aliases: ['https://old.example.com/feed'],
   },
+])
+
+const passedTwice = defineUrls([
+  { key: 'page', main: 'https://example.com/page?{query}&x={query}' },
 ])
 
 const sharedPages = defineUrls([
@@ -675,7 +715,10 @@ const selectedRows: Array<UrlRow> = [
   { key: 'feed', main: 'https://example.com/feed?alt=rss' },
   { key: 'feed', main: 'https://example.com/feed' },
   { key: 'site', main: 'https://example.com/{*}' },
+  { key: 'page', main: 'https://example.com/{page}?{query}' },
 ]
+
+const fallThroughSelected = defineUrls(selectedRows, { isFallThrough: true })
 
 const sameShapeSelected = defineUrls(selectedRows)
 
@@ -1123,20 +1166,114 @@ describe('defineUrls', () => {
       expect(unsorted.build('cased', value)).toBe(expected)
     })
 
-    it('should throw for a placeholder as a parameter name', () => {
-      const value = [{ key: 'list', main: 'https://example.com/list?{query}' }]
-      const throwing = () => defineUrls(value)
+    it('should sort a passed query together with the parameters of the row', () => {
+      const value = { query: 'year=2024&author=alice' }
+      const expected = 'https://example.com/filter.rss?author=alice&view=rss&year=2024'
 
-      expect(throwing).toThrow('Not a feed URL template: https://example.com/list?{query}')
+      expect(unsorted.build('filtered', value)).toBe(expected)
     })
 
-    it('should throw for a placeholder as a parameter name whose braces the row escapes', () => {
+    it('should sort a percent-encoded name of a passed query as the name it decodes to', () => {
+      const value = { query: '%7Aone=1&b=2' }
+      const expected = 'https://example.com/filter.rss?b=2&view=rss&%7Aone=1'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should end a passed query at its fragment', () => {
+      const value = { query: 'author=alice#top' }
+      const expected = 'https://example.com/filter.rss?author=alice&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should end a passed query at the first of two fragment marks', () => {
+      const value = { query: 'author=alice#top&year=2024#end' }
+      const expected = 'https://example.com/filter.rss?author=alice&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should keep the order of one name written with + and with %20', () => {
+      const value = { query: 'q+x=first&q%20x=second' }
+      const expected = 'https://example.com/filter.rss?q+x=first&q%20x=second&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort a name with two + as the name with two %20', () => {
+      const value = { query: 'q+x+y=first&q%20x%20y=second' }
+      const expected = 'https://example.com/filter.rss?q+x+y=first&q%20x%20y=second&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort a name with an escape that is no UTF-8 as written', () => {
+      const value = { query: 'z=2&%FF=1' }
+      const expected = 'https://example.com/filter.rss?%FF=1&view=rss&z=2'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort a digit in a name before an underscore', () => {
+      const value = { query: 'a_=2&a1=1' }
+      const expected = 'https://example.com/filter.rss?a1=1&a_=2&view=rss'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it.each(parserRemovedQueries)('should build nothing from the passed query %j', (query) => {
+      const table = defineUrls([
+        { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
+      ])
+      const value = {
+        id: '7',
+        query,
+      }
+
+      expect(table.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should throw for a passed query whose braces the row escapes', () => {
+      const value = [{ key: 'list', main: 'https://example.com/list?%7Bquery%7D' }]
+      const throwing = () => defineUrls(value)
+
+      expect(throwing).toThrow('Not a feed URL template: https://example.com/list?%7Bquery%7D')
+    })
+
+    it('should throw for a passed query whose braces the row escapes beside a path value', () => {
       const value = [{ key: 'list', main: 'https://example.com/{user}/list?%7Bquery%7D' }]
       const throwing = () => defineUrls(value)
 
       expect(throwing).toThrow(
         'Not a feed URL template: https://example.com/{user}/list?%7Bquery%7D',
       )
+    })
+
+    it('should build nothing from a passed query of null', () => {
+      const table = defineUrls([
+        { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
+      ])
+      const value = {
+        id: '7',
+        query: null,
+      }
+
+      // @ts-expect-error: This is for testing purposes.
+      expect(table.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should build nothing from a passed query that is no text', () => {
+      const table = defineUrls([
+        { key: 'agenda', main: 'https://example.com/Feed.ashx?ID={id}&{query}' },
+      ])
+      const value = {
+        id: '7',
+        query: 5,
+      }
+
+      // @ts-expect-error: This is for testing purposes.
+      expect(table.build('agenda', value)).toBeUndefined()
     })
 
     it('should throw for a parameter the row names twice', () => {
@@ -1146,6 +1283,58 @@ describe('defineUrls', () => {
       expect(throwing).toThrow(
         'Not a feed URL template: https://example.com/search?types=page&types=post',
       )
+    })
+
+    it('should build a placeholder name with a value as a parameter of the row', () => {
+      const table = defineUrls([{ key: 'list', main: 'https://example.com/list?{query}=5' }])
+      const value = { query: 'page=2' }
+      const expected = 'https://example.com/list?{query}=5'
+
+      expect(table.build('list', value)).toBe(expected)
+    })
+
+    it('should build a placeholder name with a value beside a passed query of that name', () => {
+      const table = defineUrls([
+        { key: 'list', main: 'https://example.com/list?{query}&{query}=5' },
+      ])
+      const value = { query: 'page=2' }
+      const expected = 'https://example.com/list?page=2&{query}=5'
+
+      expect(table.build('list', value)).toBe(expected)
+    })
+
+    it('should drop a passed parameter the row sets, its name written with +', () => {
+      const table = defineUrls([
+        { key: 'filtered', main: 'https://example.com/filter.rss?{query}&sort%20by=date' },
+      ])
+      const value = { query: 'sort+by=title&year=2024' }
+      const expected = 'https://example.com/filter.rss?sort%20by=date&year=2024'
+
+      expect(table.build('filtered', value)).toBe(expected)
+    })
+
+    it('should drop a passed parameter the row sets, its name an escape that is no UTF-8', () => {
+      const table = defineUrls([
+        { key: 'filtered', main: 'https://example.com/filter.rss?{query}&id%FF=1' },
+      ])
+      const value = { query: 'id%FF=2&year=2024' }
+      const expected = 'https://example.com/filter.rss?id%EF%BF%BD=1&year=2024'
+
+      expect(table.build('filtered', value)).toBe(expected)
+    })
+
+    it('should write &amp; in a passed query as given on a row without the ampersand mark', () => {
+      const value = { query: 'year=2024&amp;author=alice' }
+      const expected = 'https://example.com/filter.rss?amp;author=alice&view=rss&year=2024'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should build a passed pair that starts with amp; on a row without the ampersand mark', () => {
+      const value = { query: 'amp;author=alice&year=2024' }
+      const expected = 'https://example.com/filter.rss?amp;author=alice&view=rss&year=2024'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
     })
 
     it('should write a URL the main URL of its row leaves alone', () => {
@@ -1170,6 +1359,29 @@ describe('defineUrls', () => {
 
       // @ts-expect-error: This is for testing purposes.
       expect(moved.build('item', value)).toBe(expected)
+    })
+
+    it('should write no pair for an empty value under the default encoding', () => {
+      const value = { query: '' }
+      const expected = 'https://example.com/page'
+
+      expect(passedTwice.build('page', value)).toBe(expected)
+    })
+
+    it('should drop a passed pair without a name', () => {
+      const value = { query: '=1&year=2024' }
+      const expected = 'https://example.com/filter.rss?view=rss&year=2024'
+
+      expect(unsorted.build('filtered', value)).toBe(expected)
+    })
+
+    it('should sort 200 kB of a passed query within a second', () => {
+      const value = { query: 'b=1&a=1&'.repeat(25000) }
+      const startedAt = performance.now()
+
+      unsorted.build('filtered', value)
+
+      expect(performance.now() - startedAt).toBeLessThan(1000)
     })
   })
 
@@ -1260,6 +1472,13 @@ describe('defineUrls', () => {
     it('should keep a parameter after the query the main URL sets itself', () => {
       const value = 'https://alice.example.org/rss.xml?max-results=5'
       const expected = 'https://alice.example.org/feeds/posts/default?alt=rss&max-results=5'
+
+      expect(spellings.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should hand a passed query to the main URL', () => {
+      const value = 'https://old.example.com/search.rss?q=feeds&sort=new'
+      const expected = 'https://www.example.com/search.rss?q=feeds&sort=new'
 
       expect(spellings.getMainUrl(value)).toBe(expected)
     })
@@ -1751,6 +1970,14 @@ describe('defineUrls', () => {
       expect(main).toBe(expected)
     })
 
+    it('should read any value on a row that passes the query on', () => {
+      const value = 'https://example.com/feed?alt=rss2'
+      const expected = 'https://example.com/feed?{query}'
+      const main = passedFormats.read(value)?.row.main
+
+      expect(main).toBe(expected)
+    })
+
     it('should return no main URL for an alias whose parameter picks another row on the main path', () => {
       const value = 'https://example.com/rss?type=comments'
 
@@ -2080,6 +2307,80 @@ describe('defineUrls', () => {
       expect(unmarkedAmpersands.read(value)).toBeUndefined()
     })
 
+    it('should build a passed query with &amp; between its pairs as one with &', () => {
+      const value = { query: 'M=LD&amp;ID=7' }
+      const expected = 'https://example.com/Feed.ashx?ID=7&M=LD'
+
+      expect(ampersandPassed.build('agenda', value)).toBe(expected)
+    })
+
+    it('should build nothing from a passed query with a pair that starts with amp;', () => {
+      const value = { query: 'amp;ID=7&M=LD' }
+
+      expect(ampersandPassed.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should build nothing from a passed query with a doubled &amp; behind another pair', () => {
+      const value = { query: 'M=LD&amp;amp;ID=7' }
+
+      expect(ampersandPassed.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should end a passed query at its fragment', () => {
+      const value = { query: 'ID=7#top' }
+      const expected = 'https://example.com/Feed.ashx?ID=7'
+
+      expect(ampersandPassed.build('agenda', value)).toBe(expected)
+    })
+
+    it('should build nothing from a refused passed query beside a row without one', () => {
+      const value = { query: 'cat=5&amp;amp;paged=2' }
+
+      expect(ampersandFallback.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should build nothing from a refused passed query beside an alias without one', () => {
+      const value = { query: 'cat=5&amp;amp;paged=2' }
+
+      expect(ampersandSpellings.build('agenda', value)).toBeUndefined()
+    })
+
+    it('should list no URL for a refused passed query beside a row without one', () => {
+      const value = { query: 'cat=5&amp;amp;paged=2' }
+
+      expect(ampersandFallback.buildAll('agenda', value)).toEqual([])
+    })
+
+    it('should list no URL for a refused passed query beside an alias without one', () => {
+      const value = { query: 'cat=5&amp;amp;paged=2' }
+
+      expect(ampersandSpellings.buildAll('agenda', value)).toEqual([])
+    })
+
+    it('should build a passed query that holds amp; behind other text', () => {
+      const value = { query: 'a=amp;x&stamp;y=1' }
+      const expected = 'https://example.com/Feed.ashx?a=amp;x&stamp;y=1'
+
+      expect(ampersandPassed.build('agenda', value)).toBe(expected)
+    })
+
+    it('should list the main URL alone for a refused passed query on an alias', () => {
+      const table = defineUrls(
+        [
+          {
+            key: 'agenda',
+            main: 'https://example.com/Feed.ashx?M=LD',
+            aliases: ['https://example.com/feed.aspx?{query}'],
+          },
+        ],
+        { lenient: { ampersandEntity: true } },
+      )
+      const value = { query: 'cat=5&amp;amp;paged=2' }
+      const expected = ['https://example.com/Feed.ashx?M=LD']
+
+      expect(table.buildAll('agenda', value)).toEqual(expected)
+    })
+
     it('should throw for a name that starts with amp; behind another parameter', () => {
       const throwing = () => {
         return defineUrls([{ key: 'list', main: 'https://example.com/list.rss?a=1&amp;x=1' }], {
@@ -2107,6 +2408,18 @@ describe('defineUrls', () => {
     it('should throw for a row whose own parameter name starts with amp;', () => {
       const throwing = () => {
         return defineUrls([{ key: 'list', main: 'https://example.com/list.rss?amp;x=1&a=1' }], {
+          lenient: { ampersandEntity: true },
+        })
+      }
+
+      expect(throwing).toThrow(
+        'The list row sets amp;x, which the ampersand mark reads as another parameter',
+      )
+    })
+
+    it('should throw for such a name beside a passed query', () => {
+      const throwing = () => {
+        return defineUrls([{ key: 'list', main: 'https://example.com/list.rss?amp;x=1&{query}' }], {
           lenient: { ampersandEntity: true },
         })
       }
@@ -2438,6 +2751,15 @@ describe('defineUrls', () => {
       const throwing = () => defineUrls(value)
 
       expect(throwing).toThrow('Not a feed URL template: https://example.com/items??id={id}')
+    })
+
+    it('should throw for a passed query behind a second question mark', () => {
+      const value = [{ key: 'list', main: 'https://example.com/list??{query}&type=rss' }]
+      const throwing = () => defineUrls(value)
+
+      expect(throwing).toThrow(
+        'Not a feed URL template: https://example.com/list??{query}&type=rss',
+      )
     })
 
     it('should throw for an alias whose query opens with a second question mark', () => {
@@ -4019,6 +4341,14 @@ describe('defineUrls', () => {
       const value = 'https://example.com/issues/alice'
 
       expect(fallThroughIssues.read(value)).toBeUndefined()
+    })
+
+    it('should pass a URL with a parameter value no row of the key lists to a later row', () => {
+      const value = 'https://example.com/feed?alt=json'
+      const expected: Record<string, string> = { page: 'feed' }
+      const match = fallThroughSelected.read(value)
+
+      expect(match?.params).toEqual(expected)
     })
 
     it('should return undefined where the parameter refuses every later row too', () => {

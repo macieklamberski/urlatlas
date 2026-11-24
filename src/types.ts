@@ -23,7 +23,7 @@ export type UrlRow<Key extends string = string> = {
   key: Key
   // The row's URL. `{name}` is one host label, path segment or query value, `{scheme}` the page's
   // scheme, `{root}` its scheme, host and base path, `{name*}` one or more path segments, `/{*}`
-  // at the end of the path zero or more.
+  // at the end of the path zero or more, and a parameter such as `?{query}` a passed query.
   main: string
   // Other URLs that serve the same thing, such as a legacy host, written as `main` is.
   aliases?: Array<string>
@@ -111,9 +111,11 @@ export type UrlReadOptions = {
   isAnyHost?: boolean
 }
 
-// The names of a template's placeholders.
+// The names of a template's placeholders, but a passed query's, which names no value.
 type TemplateNames<Template extends string> =
-  Template extends `${string}{${infer Name}}${infer Rest}` ? Name | TemplateNames<Rest> : never
+  Template extends `${infer Before}{${infer Name}}${infer Rest}`
+    ? (Before extends `${string}${'?' | '&'}` ? never : Name) | TemplateNames<Rest>
+    : never
 
 // The templates of a row: its main URL and its aliases.
 type RowTemplates<Row> = Row extends { main: infer Main extends string }

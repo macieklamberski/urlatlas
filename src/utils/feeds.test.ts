@@ -122,6 +122,17 @@ const pathFeeds = defineFeedUrls(
   { hosts: { exact: ['example.com', 'www.example.com'] } },
 )
 
+const passedQueryFeeds = defineFeedUrls(
+  'example',
+  [
+    { key: 'view', main: '{root}/index.php?{query}&format=feed&type=rss' },
+    { key: 'posts', main: '{root}/index.php?{query}&tempskin=_rss2' },
+    { key: 'search', main: '{root}/jobs/feed?sort=date&{query}' },
+    { key: 'site', main: '{root}/index.php?format=feed&type=atom' },
+  ],
+  { hosts: { exact: ['example.com'] } },
+)
+
 const directoryFeeds = defineFeedUrls('example', [
   { key: 'page', main: 'https://www.example.com/feed/{directory*}/' },
   { key: 'page', main: 'https://www.example.com/feed/{path*}' },
@@ -1620,6 +1631,181 @@ describe('defineFeedUrls', () => {
       const value = 'ftp://www.example.com/'
 
       expect(siteFeeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('with a passed query', () => {
+    describe('getFeedUrl', () => {
+      it('should sort the passed query together with the parameters of the row', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'option=com_content&view=category&id=12',
+        }
+        const expected =
+          'https://example.com/index.php?format=feed&id=12&option=com_content&type=rss&view=category'
+
+        expect(passedQueryFeeds.getFeedUrl('view', value)).toBe(expected)
+      })
+
+      it('should write a passed parameter before a parameter of the row that sorts after it', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'keywords=nurse',
+        }
+        const expected = 'https://example.com/jobs/feed?keywords=nurse&sort=date'
+
+        expect(passedQueryFeeds.getFeedUrl('search', value)).toBe(expected)
+      })
+
+      it('should drop the question mark in front of the passed query', () => {
+        const value = {
+          root: 'https://example.com',
+          query: '?blog=2',
+        }
+        const expected = 'https://example.com/index.php?blog=2&tempskin=_rss2'
+
+        expect(passedQueryFeeds.getFeedUrl('posts', value)).toBe(expected)
+      })
+
+      it('should drop a parameter of the passed query the row sets itself', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'option=com_content&format=html',
+        }
+        const expected = 'https://example.com/index.php?format=feed&option=com_content&type=rss'
+
+        expect(passedQueryFeeds.getFeedUrl('view', value)).toBe(expected)
+      })
+
+      it('should drop a parameter the row sets itself in another case', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'option=com_content&Format=html',
+        }
+        const expected = 'https://example.com/index.php?format=feed&option=com_content&type=rss'
+
+        expect(passedQueryFeeds.getFeedUrl('view', value)).toBe(expected)
+      })
+
+      it('should drop an empty parameter of the passed query', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'blog=2&&page=3&',
+        }
+        const expected = 'https://example.com/index.php?blog=2&page=3&tempskin=_rss2'
+
+        expect(passedQueryFeeds.getFeedUrl('posts', value)).toBe(expected)
+      })
+
+      it('should write a value of the passed query as given', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'keywords=caf%C3%A9+nurse&where=a:b',
+        }
+        const expected =
+          'https://example.com/jobs/feed?keywords=caf%C3%A9+nurse&sort=date&where=a:b'
+
+        expect(passedQueryFeeds.getFeedUrl('search', value)).toBe(expected)
+      })
+
+      it('should percent-encode a non-ASCII character of the passed query', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'keywords=技術',
+        }
+        const expected = 'https://example.com/jobs/feed?keywords=%E6%8A%80%E8%A1%93&sort=date'
+
+        expect(passedQueryFeeds.getFeedUrl('search', value)).toBe(expected)
+      })
+
+      it('should write the parameters of the row alone for an empty passed query', () => {
+        const value = {
+          root: 'https://example.com',
+          query: '',
+        }
+        const expected = 'https://example.com/index.php?format=feed&type=rss'
+
+        expect(passedQueryFeeds.getFeedUrl('view', value)).toBe(expected)
+      })
+
+      it('should return undefined for a passed query with no value', () => {
+        const value = { root: 'https://example.com' }
+
+        expect(passedQueryFeeds.getFeedUrl('view', value)).toBeUndefined()
+      })
+    })
+
+    describe('getFeedEntry', () => {
+      it('should sort the query of the feed by name', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'keywords=nurse',
+        }
+        const expected: FeedEntry = {
+          uri: 'https://example.com/jobs/feed?keywords=nurse&sort=date',
+          hint: { key: 'example:search' },
+        }
+
+        expect(passedQueryFeeds.getFeedEntry('search', value)).toEqual(expected)
+      })
+    })
+
+    describe('getFeedSpellings', () => {
+      it('should sort the query of every spelling by name', () => {
+        const value = {
+          root: 'https://example.com',
+          query: 'keywords=nurse',
+        }
+        const expected: FeedEntry = {
+          uri: 'https://example.com/jobs/feed?keywords=nurse&sort=date',
+          hint: { key: 'example:search' },
+        }
+
+        expect(passedQueryFeeds.getFeedSpellings('search', value)).toEqual(expected)
+      })
+    })
+
+    describe('forUrl', () => {
+      it('should sort the query of a feed built for a page', () => {
+        const value = 'https://example.com/jobs'
+        const expected = 'https://example.com/jobs/feed?keywords=nurse&sort=date'
+        const pageFeeds = passedQueryFeeds.forUrl(value)
+
+        expect(pageFeeds?.getFeedUrl('search', { query: 'keywords=nurse' })).toBe(expected)
+      })
+    })
+
+    describe('getFeedHint', () => {
+      it('should return the key of a feed with a passed query', () => {
+        const value =
+          'https://example.com/index.php?option=com_content&view=category&id=12&format=feed&type=rss'
+        const expected = 'example:view'
+        const hint = passedQueryFeeds.getFeedHint(value)
+
+        expect(hint?.key).toBe(expected)
+      })
+
+      it('should return the key of a feed without the parameters of a passed query', () => {
+        const value = 'https://example.com/index.php?format=feed&type=rss'
+        const expected = 'example:view'
+        const hint = passedQueryFeeds.getFeedHint(value)
+
+        expect(hint?.key).toBe(expected)
+      })
+
+      it('should not count a passed query as a parameter of the row', () => {
+        const value = 'https://example.com/index.php?format=feed&type=atom'
+        const expected = 'example:site'
+        const hint = passedQueryFeeds.getFeedHint(value)
+
+        expect(hint?.key).toBe(expected)
+      })
+
+      it('should return undefined for a feed missing a parameter of the row', () => {
+        const value = 'https://example.com/index.php?option=com_content&format=feed'
+
+        expect(passedQueryFeeds.getFeedHint(value)).toBeUndefined()
+      })
     })
   })
 

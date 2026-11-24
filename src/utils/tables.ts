@@ -9,6 +9,8 @@ import {
   isFunction,
   isHostOf,
   isHttpUrl,
+  isNullish,
+  isPresent,
   isSameText,
   isString,
   parseUrl,
@@ -53,8 +55,9 @@ import {
 type CompiledTemplate = {
   rowIndex: number
   isAlias: boolean
-  // The query parameters the template sets itself.
+  // The query parameters the template sets itself, and the placeholders that take a passed query.
   ownNames: Array<string>
+  passedQueryNames: Array<string>
   // The placeholders of the host, which a URL reads in any case.
   hostNames: Array<string>
   // The parameters the template sets to a fixed value, as `alt=rss`, and the ones it reads a
@@ -89,7 +92,7 @@ type CompiledTemplate = {
   shape: string
   // The path segments in front of an open tail, and infinity for a template without one.
   openDepth: number
-  getUrl: (params?: UrlParams) => string | undefined
+  getUrl: (params?: UrlParams) => string | typeof refusedQuery | undefined
 }
 
 type UrlPart = 'host' | 'path' | 'query'
@@ -133,6 +136,11 @@ type OwnParam = {
   rawRegex: RegExp
 }
 
+// One parameter of a template's query in the order written: its own, or a passed query.
+type TemplateParam =
+  | { own: OwnParam; passedName?: undefined }
+  | { own?: undefined; passedName: string }
+
 // A value as the URL spells it, with the part of the URL it was read from.
 type RawParams = Record<string, { value: string; part: UrlPart }>
 
@@ -163,11 +171,14 @@ const trailingSlashRegex = /\/$/
 const strayPercentRegex = /%(?![0-9a-f]{2})/gi
 const leadingSlashesRegex = /^\/{2,}/
 const anchorsRegex = /^\^|\$$/g
+const passedQueryRegex = /^\{(\w+)\}$/
 // A value every part of a URL reads the same way, so it can move from one part to another.
 const plainValueRegex = /^[\w.~-]+$/
 const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
+// A URL parser removes a tab, a line feed and a carriage return, so `I\nD` is fetched as `ID`.
+const parserRemovedRegex = /[\t\n\r]/
 // A scheme and host with no path, where a parser reads the path `/` before a query.
 const pathlessBaseRegex = /^[^/]+:\/\/[^/]+$/
 const trailingSlashesRegex = /\/+$/
@@ -189,6 +200,8 @@ const openTailSuffix = `/${openTailMark}`
 const openTailName = 'tail'
 const pathCapture: Capture = { source: '[^/]+', unit: '[^/]' }
 const queryCapture: Capture = { source: '.+', unit: '.' }
+// What a template builds from values that fill it and a passed query it cannot write.
+const refusedQuery = Symbol('refusedQuery')
 
 // A pair is under a name as `URLSearchParams` reads it, or with an escape that is no UTF-8 as
 // written, which is how some servers read it.
@@ -571,15 +584,18 @@ const compileTemplate = (
     return captured[Number(group.slice(captureGroupPrefix.length))]
   }
   const entries = search ? [...toSearchParams(parseQuery(search))] : []
+  // A name with no value, such as `?rss`, is a flag, built with no value, and a placeholder
+  // with none, such as `?{query}`, a passed query, which names no parameter of the row.
+  const flagNames = entries
+    .filter(([name, value]) => !value && !passedQueryRegex.test(name))
+    .map(([name]) => name)
+  const templateParams = entries.map(([name, value]): TemplateParam => {
+    const passedName = value ? undefined : passedQueryRegex.exec(name)?.[1]
 
-  // A placeholder fills a value and never names a parameter, as `?{query}` or `?%7Bquery%7D`.
-  if (entries.some(([name]) => name.includes('{'))) {
-    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
-  }
+    if (passedName !== undefined) {
+      return { passedName }
+    }
 
-  // A name with no value, such as `?rss`, is a flag, built with no value.
-  const flagNames = entries.filter(([, value]) => !value).map(([name]) => name)
-  const ownParams = entries.map(([name, value]): OwnParam => {
     const isFlag = flagNames.includes(name)
     const isFilled = !isFlag && value.includes('{')
     const writtenName = encodeText(name)
@@ -597,8 +613,9 @@ const compileTemplate = (
       rawRegex: new RegExp(`^${rawSource}$`, 'd'),
     }
 
-    return own
+    return { own }
   })
+  const ownParams = templateParams.map((param) => param.own).filter(isPresent)
   const ownNames = ownParams.map((param) => param.name)
 
   // A parameter the template names twice, as `types=page&types=post`, has no one value to read.
@@ -606,6 +623,8 @@ const compileTemplate = (
     throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
   }
 
+  // An empty passed query passes nothing, so the row writes its own parameters alone.
+  const passedQueryNames = templateParams.map((param) => param.passedName).filter(isPresent)
   // Behind another pair a name that starts with `amp;` is written `&amp;`, which a table under the
   // mark reads as `&`.
   const entityName = ownNames.find((name) => name.startsWith(entityPrefix))
@@ -614,6 +633,25 @@ const compileTemplate = (
     throw new Error(t(locales.errors.ampersandEntityName, { key, name: entityName }))
   }
 
+  // A passed query is written as given, without the parameters the row sets itself. Under the
+  // ampersand mark `&amp;` separates pairs too.
+  const passQuery = (text: string): Array<QueryPair> | typeof refusedQuery => {
+    if (parserRemovedRegex.test(text)) {
+      return refusedQuery
+    }
+
+    const givenPairs = parseQuery(text)
+    const pairs = hasAmpersandMark ? readAmpersandEntities(givenPairs) : givenPairs
+
+    // A table under the mark reads a pair that starts with `amp;` as another pair.
+    if (hasAmpersandMark && pairs.some((pair) => pair.text.startsWith(entityPrefix))) {
+      return refusedQuery
+    }
+
+    return pairs
+      .filter((pair) => pair.rawName && !isNamed(pair, ownNames))
+      .map((pair) => toPair(pair.text.replace(nonAsciiRegex, encodeURIComponent)))
+  }
   const hosts = options.hosts?.exact ?? []
   const tenantDomains = (options.hosts?.tenants ?? []).map((domain) => toEntrySource(domain))
   const domainSource = `(?:${tenantDomains.join('|')})`
@@ -631,6 +669,11 @@ const compileTemplate = (
   }
 
   const names = [...template.matchAll(placeholderRegex)].map(([, name]) => name)
+
+  // `?%7Bquery%7D` is read as the passed query `{query}`, which the template text never fills.
+  if (passedQueryNames.some((name) => !names.includes(name))) {
+    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
+  }
 
   const pathNames = [...path.matchAll(placeholderRegex)].map(([, name]) => name)
   const multiSegmentName = pathNames.find(isMultiSegment)
@@ -805,7 +848,7 @@ const compileTemplate = (
   const shapeNames = ownNames
     .map((name) => name.toLowerCase())
     .sort((left, right) => left.localeCompare(right))
-  const shapeQuery = shapeNames.join('&')
+  const shapeQuery = [...shapeNames, ...passedQueryNames.map(() => '{}')].join('&')
   const shapeHostPath = `${host}${path}`.replace(placeholderRegex, toShapePlaceholder)
   // A `#` is in no template, so an open template shares its shape with no template that is not.
   const shape = `${shapeHostPath}${isOpen ? '#' : ''}?${shapeQuery}`
@@ -1052,12 +1095,16 @@ const compileTemplate = (
     const origin = isRootTemplate
       ? fill(rootPlaceholder, 'host')
       : `${fill(scheme, 'host')}://${fill(host, 'host')}`
-    const pairs = ownParams.map((own) => {
-      if (!own.isFilled) {
-        return own.pair
+    const pairs = templateParams.flatMap(({ own }) => {
+      if (!own) {
+        return keptPairs
       }
 
-      return appendValue(own.pair, fill(own.value, 'query', encodeText))
+      if (!own.isFilled) {
+        return [own.pair]
+      }
+
+      return [appendValue(own.pair, fill(own.value, 'query', encodeText))]
     })
     const filledPath = fill(path, 'path')
 
@@ -1066,7 +1113,7 @@ const compileTemplate = (
       return
     }
 
-    const writtenPairs = [...pairs, ...keptPairs]
+    const writtenPairs = passedQueryNames.length > 0 ? pairs : [...pairs, ...keptPairs]
 
     return {
       base: writeBase(`${origin}${filledPath}`, writtenPairs),
@@ -1092,8 +1139,10 @@ const compileTemplate = (
     // `?videoChannelId=`.
     for (const name of names) {
       const value = getPlaceholderValue(params, name)
+      // A passed query can be empty. One that is no text, as `5` past the types, is no value.
+      const isMissing = passedQueryNames.includes(name) ? !isString(value) : !value
 
-      if (!value) {
+      if (isNullish(value) || isMissing) {
         return
       }
 
@@ -1130,14 +1179,32 @@ const compileTemplate = (
     }
     const pairs: Array<QueryPair> = []
 
-    for (const own of ownParams) {
+    for (const { own, passedName } of templateParams) {
+      if (!own) {
+        const passedPairs = passQuery(toValueText(values[passedName]))
+
+        // A template without the passed query is another feed than the one the values name.
+        if (passedPairs === refusedQuery) {
+          return refusedQuery
+        }
+
+        pairs.push(...passedPairs)
+
+        continue
+      }
+
       if (!own.isFilled) {
         pairs.push(own.pair)
 
         continue
       }
 
-      pairs.push(appendValue(own.pair, encodeText(fillPlaceholders(own.value))))
+      const valueText = encodeText(fillPlaceholders(own.value))
+
+      // An empty value writes no pair.
+      if (valueText) {
+        pairs.push(appendValue(own.pair, valueText))
+      }
     }
 
     // A host reads in any case, so a value that fills a host label is written in lowercase.
@@ -1182,6 +1249,7 @@ const compileTemplate = (
     rowIndex,
     isAlias,
     ownNames,
+    passedQueryNames,
     hostNames: [...host.matchAll(placeholderRegex)].map(([, name]) => name),
     fixedQuery: fixedParams.map((param) => [param.name, param.value]),
     valueNames: ownParams.filter((param) => param.value.includes('{')).map((param) => param.name),
@@ -1279,19 +1347,29 @@ export const defineUrls = <const Row extends UrlRow>(
     for (const candidate of getRowTemplates(key, select).flat()) {
       const url = candidate.getUrl(params)
 
+      // A template without the passed query is another feed than the one the values name.
+      if (url === refusedQuery) {
+        return
+      }
+
       if (url) {
         return url
       }
     }
   }
 
-  // Every URL the values fill of the first row of the key that builds one.
+  // Every URL the values fill of the first row of the key that builds one, up to a template
+  // whose passed query cannot be written.
   const buildAll: UrlTable<Key, Row>['buildAll'] = (key, params, select) => {
     for (const templates of getRowTemplates(key, select)) {
       const urls: Array<string> = []
 
       for (const candidate of templates) {
         const url = candidate.getUrl(params)
+
+        if (url === refusedQuery) {
+          return urls
+        }
 
         if (url) {
           urls.push(url)
@@ -1361,7 +1439,8 @@ export const defineUrls = <const Row extends UrlRow>(
       ...getPathSelectorNames(template, tableUrl.hostPath, isWwwOptional),
     ]
 
-    if (names.length === 0) {
+    // A row that passes the page's query on takes any parameter.
+    if (names.length === 0 || template.passedQueryNames.length > 0) {
       return false
     }
 
