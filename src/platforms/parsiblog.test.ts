@@ -92,47 +92,29 @@ describe('parsiblog', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the rss feed of a blog under the scheme and host given', () => {
-      const value = {
-        scheme: 'http',
-        host: 'alice.parsiblog.com',
-      }
+    it('should build the rss feed of a blog on parsiblog.com over http', () => {
+      const value = { blog: 'alice' }
       const expected = 'http://alice.parsiblog.com/rss/'
 
       expect(parsiblog.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
 
-    it('should build the atom feed of a blog under the scheme and host given', () => {
-      const value = {
-        scheme: 'http',
-        host: 'alice.parsiblog.com',
-      }
+    it('should build the atom feed of a blog on parsiblog.com over http', () => {
+      const value = { blog: 'alice' }
       const expected = 'http://alice.parsiblog.com/atom/'
 
       expect(parsiblog.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
     })
 
-    it('should build the rss feed on the host of a blog page', () => {
-      const value = 'http://alice.parsiblog.ir/Posts/12/'
-      const expected = 'http://alice.parsiblog.ir/rss/'
+    it('should build the feed on parsiblog.com from an https page on parsiblog.ir', () => {
+      const value = 'https://alice.parsiblog.ir/Posts/12/'
+      const expected = 'http://alice.parsiblog.com/rss/'
       const pageFeeds = parsiblog.feeds.forUrl(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' }, 'rss')).toBe(expected)
     })
 
-    it('should build the atom feed on the scheme and host given over those of the page', () => {
-      const value = 'https://alice.parsiblog.ir/'
-      const params = {
-        scheme: 'http',
-        host: 'alice.parsiblog.com',
-      }
-      const expected = 'http://alice.parsiblog.com/atom/'
-      const pageFeeds = parsiblog.feeds.forUrl(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
-    })
-
-    it('should return undefined without the page of a blog', () => {
+    it('should return undefined without the blog', () => {
       const value = {}
 
       expect(parsiblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
@@ -141,10 +123,7 @@ describe('parsiblog', () => {
 
   describe('getFeedEntry', () => {
     it('should return the atom feed of a blog with its hint', () => {
-      const value = {
-        scheme: 'http',
-        host: 'alice.parsiblog.com',
-      }
+      const value = { blog: 'alice' }
       const expected: FeedEntry = {
         uri: 'http://alice.parsiblog.com/atom/',
         hint: { key: 'parsiblog:posts', format: 'atom' },
@@ -156,10 +135,7 @@ describe('parsiblog', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the rss feed under /rss/ and its two .aspx paths', () => {
-      const value = {
-        scheme: 'http',
-        host: 'alice.parsiblog.com',
-      }
+      const value = { blog: 'alice' }
       const expected: FeedEntry = {
         uri: [
           'http://alice.parsiblog.com/rss/',
@@ -173,10 +149,7 @@ describe('parsiblog', () => {
     })
 
     it('should return the atom feed under /atom/ and its .aspx path', () => {
-      const value = {
-        scheme: 'http',
-        host: 'alice.parsiblog.com',
-      }
+      const value = { blog: 'alice' }
       const expected: FeedEntry = {
         uri: ['http://alice.parsiblog.com/atom/', 'http://alice.parsiblog.com/ATOM.aspx'],
         hint: { key: 'parsiblog:posts', format: 'atom' },
