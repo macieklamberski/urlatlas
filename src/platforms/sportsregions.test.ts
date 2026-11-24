@@ -295,10 +295,11 @@ describe('sportsregions', () => {
       expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
     })
 
-    it('should return undefined for a news feed over http, which keeps its scheme', () => {
+    it("should write an http news feed on Sportsregions' domain over https", () => {
       const value = 'http://example-club.sportsregions.fr/rss/news'
+      const expected = 'https://example-club.sportsregions.fr/rss/news'
 
-      expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
+      expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
     })
 
     it('should return undefined for an events feed already on its main URL', () => {

@@ -277,8 +277,22 @@ describe('chambermaster', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed on a chamber subdomain over http', () => {
+    it('should write an http feed on a chamber subdomain over https', () => {
       const value = 'http://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
+      const expected = 'https://examplechamber.chambermaster.com/Feed/rss/UpcomingEvents.rss'
+
+      expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
+    })
+
+    it('should write an http feed on memberzone.com over https', () => {
+      const value = 'http://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
+      const expected = 'https://examplechamber.memberzone.com/Feed/rss/NewMembers.rss'
+
+      expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
+    })
+
+    it('should return undefined for a feed on a preview host over http', () => {
+      const value = 'http://examplechamber.preview.gochambermaster.com/Feed/rss/UpcomingEvents.rss'
 
       expect(getMainFeedUrl(value, [chambermaster])).toBeUndefined()
     })

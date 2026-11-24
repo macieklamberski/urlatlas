@@ -28,7 +28,6 @@ const feedLeftAloneUrls = [
   'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
   'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
   'https://alice.wildapricot.org/page-12345/RSS',
-  'http://alice.wildapricot.org/page-12345/RSS',
   'https://alice.wildapricot.org/news/RSS',
   'https://alice.wildapricot.org/widget/Events/RSS',
   'http://example.com/page-12345/BlogPost/67890/RSS',
@@ -312,6 +311,13 @@ describe('wildApricot', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it("should write an http feed on Wild Apricot's domain over https", () => {
+      const value = 'http://alice.wildapricot.org/page-12345/RSS'
+      const expected = 'https://alice.wildapricot.org/page-12345/RSS'
+
+      expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
     })
