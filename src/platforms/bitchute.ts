@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'channel', main: 'https://old.bitchute.com/feeds/rss/channel/{channel}/' },
 ])
 
-const pages = pageRows([{ key: 'channel', main: '{scheme}://{host}/channel/{channel}/{*}' }])
+const pages = pageRows([{ key: 'channel', main: '{scheme}://{host}/channel/{channel}{/tail*}' }])
 
 export const bitchute = {
   hosts,

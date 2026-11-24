@@ -137,16 +137,16 @@ const feeds = feedRows([
   },
   ...getTenantRows('posts', '', postsFormats),
   // A slug can carry a parent category or a page number behind it.
-  ...getTenantRows('category', '/category/{category*}', postsFormats),
-  ...getTenantRows('tag', '/tag/{tag*}', postsFormats),
-  ...getTenantRows('author', '/author/{author*}', postsFormats),
+  ...getTenantRows('category', '/category{/category*}', postsFormats),
+  ...getTenantRows('tag', '/tag{/tag*}', postsFormats),
+  ...getTenantRows('author', '/author{/author*}', postsFormats),
   // The two open paths share a shape, so a path that is no date is read as a post's.
-  ...getTenantRows('date-archive', '/{date*}', postsFormats).map((row) => {
+  ...getTenantRows('date-archive', '{/date*}', postsFormats).map((row) => {
     return { ...row, checks: dateArchiveChecks }
   }),
-  ...getTenantRows('post-comments', '/{post*}', commentsFormats),
-  ...archiveKeys.flatMap((key) => getSiteRows(key, '/{path*}', postsFormats)),
-  ...getSiteRows('post-comments', '/{path*}', commentsFormats),
+  ...getTenantRows('post-comments', '{/post*}', commentsFormats),
+  ...archiveKeys.flatMap((key) => getSiteRows(key, '{/path*}', postsFormats)),
+  ...getSiteRows('post-comments', '{/path*}', commentsFormats),
   ...getSiteRows('posts', '', postsFormats),
   {
     key: 'comments',

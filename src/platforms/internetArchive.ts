@@ -42,7 +42,7 @@ const feeds = feedRows([
 // An account is `/details/@{user}` and a collection `/details/{collection}`, with nothing behind
 // it. A `sin` search runs over full text, captions or captures, which the search feed does not.
 const pages = pageRows([
-  { key: 'account', main: 'https://archive.org/details/@{user}/{*}' },
+  { key: 'account', main: 'https://archive.org/details/@{user}{/tail*}' },
   {
     key: 'collection',
     main: 'https://archive.org/details/{collection}',

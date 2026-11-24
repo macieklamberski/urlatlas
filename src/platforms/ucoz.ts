@@ -32,20 +32,20 @@ const feeds = feedRows([
 // The apex and `www` run uCoz itself. A site on its own domain is known only by its
 // cookie, so its path is read under its origin. Forum section 0 is the forum index.
 const pages = pageRows([
-  { key: 'site', main: '{scheme}://{site}.{domain}/{*}' },
-  { key: 'platform', main: '{scheme}://{domain}/{*}' },
-  { key: 'forum-section', main: '{root}/forum/{sectionId}-{topic}/{*}' },
-  { key: 'forum-section', main: '{root}/forum/{sectionId}/{*}' },
-  { key: 'blog', main: '{root}/blog/{*}' },
-  { key: 'board', main: '{root}/board/{*}' },
-  { key: 'dir', main: '{root}/dir/{*}' },
-  { key: 'forum', main: '{root}/forum/{*}' },
-  { key: 'load', main: '{root}/load/{*}' },
-  { key: 'news', main: '{root}/news/{*}' },
-  { key: 'photo', main: '{root}/photo/{*}' },
-  { key: 'publ', main: '{root}/publ/{*}' },
-  { key: 'stuff', main: '{root}/stuff/{*}' },
-  { key: 'home', main: '{root}/{*}' },
+  { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{domain}{/tail*}' },
+  { key: 'forum-section', main: '{root}/forum/{sectionId}-{topic}{/tail*}' },
+  { key: 'forum-section', main: '{root}/forum/{sectionId}{/tail*}' },
+  { key: 'blog', main: '{root}/blog{/tail*}' },
+  { key: 'board', main: '{root}/board{/tail*}' },
+  { key: 'dir', main: '{root}/dir{/tail*}' },
+  { key: 'forum', main: '{root}/forum{/tail*}' },
+  { key: 'load', main: '{root}/load{/tail*}' },
+  { key: 'news', main: '{root}/news{/tail*}' },
+  { key: 'photo', main: '{root}/photo{/tail*}' },
+  { key: 'publ', main: '{root}/publ{/tail*}' },
+  { key: 'stuff', main: '{root}/stuff{/tail*}' },
+  { key: 'home', main: '{root}{/tail*}' },
 ])
 
 export const ucoz = {

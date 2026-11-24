@@ -11,7 +11,7 @@ const checks = { comic: wordRegex }
 
 const feeds = feedRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }])
 
-const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/{*}' }])
+const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}' }])
 
 export const duckWebcomics = {
   hosts,

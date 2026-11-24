@@ -36,7 +36,7 @@ const pages = pageRows([
     ],
     checks: { username: wordOrHyphenRegex },
   },
-  { key: 'home', main: 'https://www.behance.net/{*}' },
+  { key: 'home', main: 'https://www.behance.net{/tail*}' },
 ])
 
 export const behance = {

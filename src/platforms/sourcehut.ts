@@ -22,8 +22,8 @@ const feeds = feedRows([
 // A repository sits on the git host and a project on the apex, both under the owner. The owner's
 // own page is the same on the apex and on the service hosts.
 const pages = pageRows([
-  { key: 'repo', main: 'https://git.sr.ht/~{owner}/{repo}/{*}' },
-  { key: 'project', main: 'https://sr.ht/~{owner}/{project}/{*}' },
+  { key: 'repo', main: 'https://git.sr.ht/~{owner}/{repo}{/tail*}' },
+  { key: 'project', main: 'https://sr.ht/~{owner}/{project}{/tail*}' },
   {
     key: 'user',
     main: 'https://sr.ht/~{owner}',

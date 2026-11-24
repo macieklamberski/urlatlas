@@ -22,16 +22,16 @@ const feeds = feedRows([
 // A site on its own domain is read under its origin.
 const pages = pageRows([
   // The classic editor loads its client script from Webnode's CDN.
-  { key: 'client', main: 'https://d11bh4d8fhuq47.cloudfront.net/_system/client/{*}' },
+  { key: 'client', main: 'https://d11bh4d8fhuq47.cloudfront.net/_system/client{/tail*}' },
   // Articles, e-shop products and article archives belong to the site, and their slugs can repeat
   // a section's slug.
-  { key: 'site', main: '{root}/archive/{*}' },
-  { key: 'site', main: '{root}/news/{*}' },
-  { key: 'site', main: '{root}/products/{*}' },
+  { key: 'site', main: '{root}/archive{/tail*}' },
+  { key: 'site', main: '{root}/news{/tail*}' },
+  { key: 'site', main: '{root}/products{/tail*}' },
   // A section feed is named after the page's last segment at any depth.
-  { key: 'section', main: '{root}/{parent*}/{section}/' },
+  { key: 'section', main: '{root}{/parent*}/{section}/' },
   { key: 'section', main: '{root}/{section}/' },
-  { key: 'site', main: '{root}/{*}' },
+  { key: 'site', main: '{root}{/tail*}' },
 ])
 
 export const webnode = {

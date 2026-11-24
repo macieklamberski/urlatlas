@@ -27,10 +27,10 @@ const feeds = feedRows([
 // platform's own. A page combining labels, `/labels/{a},{b}`, has no feed of its own.
 const pages = pageRows([
   { key: 'label', main: '{scheme}://{newspage}.{domain}/labels/{label}' },
-  { key: 'newspage', main: '{scheme}://{newspage}.{domain}/{*}' },
-  { key: 'platform', main: '{scheme}://{host}/{*}' },
+  { key: 'newspage', main: '{scheme}://{newspage}.{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
   { key: 'label', main: '{root}/labels/{label}' },
-  { key: 'newspage', main: '{root}/{*}' },
+  { key: 'newspage', main: '{root}{/tail*}' },
 ])
 
 export const noticeable = {

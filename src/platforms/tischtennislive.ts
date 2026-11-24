@@ -45,7 +45,7 @@ const pages = pageRows([
     key: 'league',
     main: '{scheme}://{host}/Export/Tischtennis/RSS.aspx?Typ=Wett&ID={league}',
   },
-  { key: 'association', main: '{scheme}://{host}/{*}' },
+  { key: 'association', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const tischtennislive = {

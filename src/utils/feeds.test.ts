@@ -114,17 +114,17 @@ const pathFeeds = defineFeedUrls(
   'example',
   [
     { key: 'tag', main: 'https://www.example.com/t/{tag}/feed' },
-    { key: 'folder', main: 'https://www.example.com/{path*}/feed' },
-    { key: 'category', main: 'https://www.example.com/c/{path*}.rss' },
-    { key: 'search', main: 'https://www.example.com/c/{path*}.rss?q={query}' },
-    { key: 'site', main: '{root}/site/{path*}.rss' },
+    { key: 'folder', main: 'https://www.example.com{/path*}/feed' },
+    { key: 'category', main: 'https://www.example.com/c{/path*}.rss' },
+    { key: 'search', main: 'https://www.example.com/c{/path*}.rss?q={query}' },
+    { key: 'site', main: '{root}/site{/path*}.rss' },
   ],
   { hosts: { exact: ['example.com', 'www.example.com'] } },
 )
 
 const directoryFeeds = defineFeedUrls('example', [
-  { key: 'page', main: 'https://www.example.com/feed/{directory*}/' },
-  { key: 'page', main: 'https://www.example.com/feed/{path*}' },
+  { key: 'page', main: 'https://www.example.com/feed{/directory*}/' },
+  { key: 'page', main: 'https://www.example.com/feed{/path*}' },
 ])
 
 const isShortLabel = (value: string): boolean => value.length === 2
@@ -137,7 +137,7 @@ const checkedFeeds = defineFeedUrls(
     { key: 'collection', main: 'https://www.example.com/collections/{handle}.atom' },
     { key: 'community', main: 'https://www.example.com/community.atom?lang={locale}' },
     { key: 'community', main: 'https://www.example.com/community.atom' },
-    { key: 'docs', main: 'https://www.example.com/{locale}/docs/{path*}.rss' },
+    { key: 'docs', main: 'https://www.example.com/{locale}/docs{/path*}.rss' },
     { key: 'country', main: 'https://{country}.example.net/{username}.rss' },
     { key: 'site', main: 'https://{host}/site.rss' },
   ],
@@ -183,8 +183,8 @@ describe('defineFeedUrls', () => {
   describe('rows', () => {
     it('should return the rows it was given', () => {
       const expected: Array<FeedUrlRow<'page'>> = [
-        { key: 'page', main: 'https://www.example.com/feed/{directory*}/' },
-        { key: 'page', main: 'https://www.example.com/feed/{path*}' },
+        { key: 'page', main: 'https://www.example.com/feed{/directory*}/' },
+        { key: 'page', main: 'https://www.example.com/feed{/path*}' },
       ]
 
       expect(directoryFeeds.rows).toEqual(expected)
@@ -575,7 +575,7 @@ describe('defineFeedUrls', () => {
         main: '{root}/feed/{id}/',
         aliases: ['{root}/index.php/feed/', '{root}/index.php/feed/{id}/'],
       },
-      { key: 'page', main: '{root}/feed/{path*}/' },
+      { key: 'page', main: '{root}/feed{/path*}/' },
     ])
 
     it('should return the main URL and its aliases in order', () => {

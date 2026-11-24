@@ -20,7 +20,7 @@ const feeds = feedRows([
 
 const pages = pageRows([
   { key: 'category', main: '{scheme}://{blog}.{domain}/archives/cat_{category}.html' },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 export const livedoorBlog = {

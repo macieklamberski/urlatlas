@@ -11,10 +11,10 @@ const hosts = { exact: ['feeds.feedburner.com', 'feeds2.feedburner.com', 'feedpr
 const feeds = feedRows([
   {
     key: 'feed',
-    main: '{scheme}://feeds.feedburner.com/{path*}',
+    main: '{scheme}://feeds.feedburner.com{/path*}',
     aliases: [
-      '{scheme}://feeds2.feedburner.com/{path*}',
-      '{scheme}://feedproxy.google.com/{path*}',
+      '{scheme}://feeds2.feedburner.com{/path*}',
+      '{scheme}://feedproxy.google.com{/path*}',
     ],
   },
 ])

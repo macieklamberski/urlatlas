@@ -13,8 +13,8 @@ const feeds = feedRows([{ key: 'show', main: 'https://feeds.redcircle.com/{showU
 
 // A show page under its slug names the show uuid in its `og:url` alone.
 const pages = pageRows([
-  { key: 'show', main: '{scheme}://{host}/shows/{showUuid}/{*}' },
-  { key: 'slug', main: '{scheme}://{host}/shows/{slug}/{*}' },
+  { key: 'show', main: '{scheme}://{host}/shows/{showUuid}{/tail*}' },
+  { key: 'slug', main: '{scheme}://{host}/shows/{slug}{/tail*}' },
 ])
 
 export const redcircle = {

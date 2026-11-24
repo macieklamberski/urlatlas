@@ -28,8 +28,8 @@ const feeds = feedRows([
 // On the apex a comic's profile names it in the `url` query, and its reader in the path.
 const pages = pageRows([
   { key: 'profile', main: 'https://comicfury.com/comicprofile.php?url={comic}' },
-  { key: 'reader', main: 'https://comicfury.com/read/{comic}/{*}' },
-  { key: 'comic', main: '{scheme}://{comic}.{domain}/{*}' },
+  { key: 'reader', main: 'https://comicfury.com/read/{comic}{/tail*}' },
+  { key: 'comic', main: '{scheme}://{comic}.{domain}{/tail*}' },
 ])
 
 export const comicfury = {

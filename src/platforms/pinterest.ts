@@ -47,11 +47,11 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'board',
-    main: '{scheme}://{host}/{username}/{board}/{*}',
+    main: '{scheme}://{host}/{username}/{board}{/tail*}',
     checks: { username: dotlessRegex },
   },
   { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
-  { key: 'tab', main: '{scheme}://{host}/{username}/{*}', checks: { username: dotlessRegex } },
+  { key: 'tab', main: '{scheme}://{host}/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
 export const pinterest = {

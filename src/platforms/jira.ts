@@ -32,41 +32,41 @@ const feeds = feedRows([
 // project sits up to three segments behind the root, as `/jira/software/c/projects/{key}`, and a
 // Bitbucket project's `/repos` is no Jira page.
 const pages = pageRows([
-  { key: 'cloud', main: '{scheme}://{tenant}.{domain}/{*}' },
-  { key: 'confluence', main: '{root}/wiki/{*}' },
+  { key: 'cloud', main: '{scheme}://{tenant}.{domain}{/tail*}' },
+  { key: 'confluence', main: '{root}/wiki{/tail*}' },
   {
     key: 'issue',
-    main: '{root}/browse/{key}-{number}/{*}',
+    main: '{root}/browse/{key}-{number}{/tail*}',
     aliases: [
-      '{root}/{a}/browse/{key}-{number}/{*}',
-      '{root}/{a}/{b}/browse/{key}-{number}/{*}',
-      '{root}/{a}/{b}/{c}/browse/{key}-{number}/{*}',
+      '{root}/{a}/browse/{key}-{number}{/tail*}',
+      '{root}/{a}/{b}/browse/{key}-{number}{/tail*}',
+      '{root}/{a}/{b}/{c}/browse/{key}-{number}{/tail*}',
     ],
     checks: { key: projectKeyRegex, number: digitsRegex },
   },
   {
     key: 'repos',
-    main: '{root}/projects/{key}/repos/{*}',
+    main: '{root}/projects/{key}/repos{/tail*}',
     aliases: [
-      '{root}/{a}/projects/{key}/repos/{*}',
-      '{root}/{a}/{b}/projects/{key}/repos/{*}',
-      '{root}/{a}/{b}/{c}/projects/{key}/repos/{*}',
+      '{root}/{a}/projects/{key}/repos{/tail*}',
+      '{root}/{a}/{b}/projects/{key}/repos{/tail*}',
+      '{root}/{a}/{b}/{c}/projects/{key}/repos{/tail*}',
     ],
   },
   {
     key: 'project',
-    main: '{root}/projects/{key}/{*}',
+    main: '{root}/projects/{key}{/tail*}',
     aliases: [
-      '{root}/{a}/projects/{key}/{*}',
-      '{root}/{a}/{b}/projects/{key}/{*}',
-      '{root}/{a}/{b}/{c}/projects/{key}/{*}',
+      '{root}/{a}/projects/{key}{/tail*}',
+      '{root}/{a}/{b}/projects/{key}{/tail*}',
+      '{root}/{a}/{b}/{c}/projects/{key}{/tail*}',
     ],
     checks: { key: projectKeyRegex },
   },
-  { key: 'app', main: '{root}/jira/{*}' },
-  { key: 'app', main: '{root}/secure/{*}' },
-  { key: 'app', main: '{root}/issues/{*}' },
-  { key: 'site', main: '{root}/{*}' },
+  { key: 'app', main: '{root}/jira{/tail*}' },
+  { key: 'app', main: '{root}/secure{/tail*}' },
+  { key: 'app', main: '{root}/issues{/tail*}' },
+  { key: 'site', main: '{root}{/tail*}' },
 ])
 
 export const jira = {

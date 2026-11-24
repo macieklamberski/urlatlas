@@ -16,10 +16,10 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'profile',
-    main: '{root}/@{username}.atom/{*}',
-    aliases: ['{root}/@{username}.rss/{*}', '{root}/@{username}.json/{*}'],
+    main: '{root}/@{username}.atom{/tail*}',
+    aliases: ['{root}/@{username}.rss{/tail*}', '{root}/@{username}.json{/tail*}'],
   },
-  { key: 'profile', main: '{root}/@{username}/{*}' },
+  { key: 'profile', main: '{root}/@{username}{/tail*}' },
 ])
 
 export const misskey = {

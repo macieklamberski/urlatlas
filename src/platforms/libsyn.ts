@@ -44,9 +44,9 @@ const feeds = feedRows([
 
 // The feeds and sites hosts name a show by its id in the first segment. Any other host is a show's.
 const pages = pageRows([
-  { key: 'feed', main: 'https://feeds.libsyn.com/{showId}/{*}' },
-  { key: 'site', main: 'https://sites.libsyn.com/{showId}/{*}' },
-  { key: 'podcast', main: '{scheme}://{slug}.{domain}/{*}', checks: { slug: isShowLabel } },
+  { key: 'feed', main: 'https://feeds.libsyn.com/{showId}{/tail*}' },
+  { key: 'site', main: 'https://sites.libsyn.com/{showId}{/tail*}' },
+  { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}', checks: { slug: isShowLabel } },
 ])
 
 export const libsyn = {

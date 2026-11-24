@@ -12,8 +12,8 @@ const feeds = feedRows([{ key: 'album', main: 'https://www.ximalaya.com/album/{a
 
 // An album page also sits under its owner's id, the legacy spelling.
 const pages = pageRows([
-  { key: 'album', main: 'https://www.ximalaya.com/album/{albumId}/{*}' },
-  { key: 'album', main: 'https://www.ximalaya.com/{userId}/album/{albumId}/{*}' },
+  { key: 'album', main: 'https://www.ximalaya.com/album/{albumId}{/tail*}' },
+  { key: 'album', main: 'https://www.ximalaya.com/{userId}/album/{albumId}{/tail*}' },
 ])
 
 export const ximalaya = {

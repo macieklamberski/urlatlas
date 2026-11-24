@@ -16,11 +16,11 @@ const feeds = feedRows([])
 const pages = pageRows([
   {
     key: 'podcast',
-    main: 'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}/{*}',
+    main: 'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}{/tail*}',
     aliases: [
-      'https://podcasts.apple.com/{locale}/podcast/id{id}/{*}',
-      'https://podcasts.apple.com/podcast/{name}/id{id}/{*}',
-      'https://podcasts.apple.com/podcast/id{id}/{*}',
+      'https://podcasts.apple.com/{locale}/podcast/id{id}{/tail*}',
+      'https://podcasts.apple.com/podcast/{name}/id{id}{/tail*}',
+      'https://podcasts.apple.com/podcast/id{id}{/tail*}',
     ],
   },
 ])

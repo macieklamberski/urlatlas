@@ -4,7 +4,7 @@ import { defaultPlatforms } from './defaults.js'
 import type { FeedUrlRow, Platform, UrlParams, UrlTable } from './types.js'
 import { defineUrls } from './utils/tables.js'
 
-const placeholderRegex = /\{(\w+)\*?\}/g
+const placeholderRegex = /\{\/?(\w+)\*?\}/g
 
 const valuesPassingChecks: UrlParams = {
   id: '42',

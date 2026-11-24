@@ -13,7 +13,7 @@ const feeds = feedRows([{ key: 'archive', main: '{scheme}://{host}/feed?u={userI
 // The archive page names its list in `id`. On any other page `id` names one campaign.
 const pages = pageRows([
   { key: 'archive', main: '{scheme}://{host}/home?u={userId}&id={listId}' },
-  { key: 'campaign', main: '{scheme}://{host}/{*}?u={userId}&id={campaignId}' },
+  { key: 'campaign', main: '{scheme}://{host}{/tail*}?u={userId}&id={campaignId}' },
 ])
 
 export const mailchimp = {

@@ -35,7 +35,7 @@ const pages = pageRows([
   { key: 'video', main: '{scheme}://{newsroom}.{domain}/browse/video' },
   { key: 'audio', main: '{scheme}://{newsroom}.{domain}/browse/audio' },
   { key: 'event', main: '{scheme}://{newsroom}.{domain}/browse/event' },
-  { key: 'newsroom', main: '{scheme}://{newsroom}.{domain}/{*}' },
+  { key: 'newsroom', main: '{scheme}://{newsroom}.{domain}{/tail*}' },
 ])
 
 export const newswire = {

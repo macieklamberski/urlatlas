@@ -10,10 +10,10 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://media.rss.com/{show}/fe
 
 // A page also sits under a locale, as /es/podcasts/ and /it/podcasts/.
 const pages = pageRows([
-  { key: 'podcast', main: 'https://rss.com/podcasts/{show}/{*}' },
+  { key: 'podcast', main: 'https://rss.com/podcasts/{show}{/tail*}' },
   {
     key: 'podcast',
-    main: 'https://rss.com/{locale}/podcasts/{show}/{*}',
+    main: 'https://rss.com/{locale}/podcasts/{show}{/tail*}',
     checks: { locale: isLocale },
   },
 ])

@@ -20,8 +20,8 @@ const feeds = feedRows([
 // A blog is named `{slug}-{id}` in its path, after an optional language prefix such as `/fr` or
 // `/en_GB`, on an Odoo host or on the site's own domain.
 const pages = pageRows([
-  { key: 'blog', main: '{root}/blog/{blog}/{*}', checks: { blog: blogRegex } },
-  { key: 'blog', main: '{root}/{language}/blog/{blog}/{*}', checks: { blog: blogRegex } },
+  { key: 'blog', main: '{root}/blog/{blog}{/tail*}', checks: { blog: blogRegex } },
+  { key: 'blog', main: '{root}/{language}/blog/{blog}{/tail*}', checks: { blog: blogRegex } },
 ])
 
 export const odoo = {

@@ -24,18 +24,18 @@ const feeds = feedRows([
 // The lists, the history and the tabs under a profile are pages of their user. Any other page
 // reads as the news.
 const pages = pageRows([
-  { key: 'featured', main: 'https://myanimelist.net/featured/{*}' },
+  { key: 'featured', main: 'https://myanimelist.net/featured{/tail*}' },
   { key: 'profile', main: 'https://myanimelist.net/profile/{username}' },
   {
     key: 'user',
-    main: 'https://myanimelist.net/profile/{username}/{*}',
+    main: 'https://myanimelist.net/profile/{username}{/tail*}',
     aliases: [
-      'https://myanimelist.net/animelist/{username}/{*}',
-      'https://myanimelist.net/mangalist/{username}/{*}',
-      'https://myanimelist.net/history/{username}/{*}',
+      'https://myanimelist.net/animelist/{username}{/tail*}',
+      'https://myanimelist.net/mangalist/{username}{/tail*}',
+      'https://myanimelist.net/history/{username}{/tail*}',
     ],
   },
-  { key: 'news', main: 'https://myanimelist.net/{*}' },
+  { key: 'news', main: 'https://myanimelist.net{/tail*}' },
 ])
 
 export const myanimelist = {

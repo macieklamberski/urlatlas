@@ -19,7 +19,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'organizer', main: '{scheme}://{organizer}.{domain}/{*}' }])
+const pages = pageRows([{ key: 'organizer', main: '{scheme}://{organizer}.{domain}{/tail*}' }])
 
 export const kktix = {
   hosts,

@@ -10,7 +10,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://blog.canpan.info/{blog}/index1_0.rdf', format: 'rdf' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://blog.canpan.info/{blog}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: 'https://blog.canpan.info/{blog}{/tail*}' }])
 
 export const canpan = {
   hosts,

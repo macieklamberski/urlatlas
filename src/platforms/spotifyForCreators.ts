@@ -16,8 +16,8 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}
 const pages = pageRows([
   {
     key: 'show',
-    main: 'https://creators.spotify.com/pod/show/{show}/{*}',
-    aliases: ['https://creators.spotify.com/pod/profile/{show}/{*}'],
+    main: 'https://creators.spotify.com/pod/show/{show}{/tail*}',
+    aliases: ['https://creators.spotify.com/pod/profile/{show}{/tail*}'],
   },
   // A show page links its feed, and its alternate link names the station without `/s/`, which
   // answers with HTML.

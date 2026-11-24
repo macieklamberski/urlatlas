@@ -7,7 +7,7 @@ const hosts = { tenants: ['jellypod.com'] }
 
 const feeds = feedRows([{ key: 'podcast', main: '{scheme}://{host}/rss' }])
 
-const pages = pageRows([{ key: 'show', main: '{scheme}://{host}/{*}' }])
+const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const jellypod = {
   hosts,

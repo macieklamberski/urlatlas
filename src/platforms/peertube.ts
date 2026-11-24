@@ -18,9 +18,13 @@ const feeds = feedRows([
 // A channel and an account each have a short path and a long one. Every other page is the
 // instance's.
 const pages = pageRows([
-  { key: 'channel', main: '{root}/c/{name}/{*}', aliases: ['{root}/video-channels/{name}/{*}'] },
-  { key: 'account', main: '{root}/a/{name}/{*}', aliases: ['{root}/accounts/{name}/{*}'] },
-  { key: 'instance', main: '{root}/{*}' },
+  {
+    key: 'channel',
+    main: '{root}/c/{name}{/tail*}',
+    aliases: ['{root}/video-channels/{name}{/tail*}'],
+  },
+  { key: 'account', main: '{root}/a/{name}{/tail*}', aliases: ['{root}/accounts/{name}{/tail*}'] },
+  { key: 'instance', main: '{root}{/tail*}' },
 ])
 
 export const peertube = {

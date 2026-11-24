@@ -32,8 +32,8 @@ const pages = pageRows([
     main: '{scheme}://{host}/blog-category-{category}.html',
     aliases: ['{scheme}://{host}/blog-category-{category}-{pageNumber}.html'],
   },
-  { key: 'tag', main: '{scheme}://{host}/{*}?tag={tag}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const fc2 = {

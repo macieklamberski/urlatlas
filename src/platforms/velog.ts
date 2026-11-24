@@ -17,8 +17,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'user', main: 'https://velog.io/@{username}/{*}' },
-  { key: 'home', main: 'https://velog.io/{*}' },
+  { key: 'user', main: 'https://velog.io/@{username}{/tail*}' },
+  { key: 'home', main: 'https://velog.io{/tail*}' },
 ])
 
 export const velog = {

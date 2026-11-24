@@ -18,8 +18,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{host}/{username}/category/{categoryId}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{username}/{*}' },
+  { key: 'category', main: '{scheme}://{host}/{username}/category/{categoryId}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
 export const aladin = {

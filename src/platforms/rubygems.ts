@@ -25,10 +25,10 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'gem',
-    main: 'https://rubygems.org/gems/{gem}/{*}',
+    main: 'https://rubygems.org/gems/{gem}{/tail*}',
     checks: { gem: wordDotOrHyphenRegex },
   },
-  { key: 'home', main: 'https://rubygems.org/{*}' },
+  { key: 'home', main: 'https://rubygems.org{/tail*}' },
 ])
 
 export const rubygems = {

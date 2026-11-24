@@ -31,10 +31,10 @@ const feeds = feedRows([
   },
   {
     key: 'file-history',
-    main: '{root}/{owner}/{repo}/atom/branch/{path*}',
+    main: '{root}/{owner}/{repo}/atom/branch{/path*}',
     format: 'atom',
   },
-  { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch/{path*}', format: 'rss' },
+  { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch{/path*}', format: 'rss' },
 ])
 
 // suffixes: Gitea's own user routes, such as /{owner}.rss, so no owner name ends with one
@@ -47,9 +47,9 @@ const isOwnerName = (value: string): boolean => {
 // A branch name can contain a slash, as in v11.0/forgejo, and only Gitea knows where it ends, so
 // the branch and the file path behind it are read as one value.
 const pages = pageRows([
-  { key: 'repo', main: '{root}/{owner}/{repo}/src/branch/{branchPath*}' },
-  { key: 'repo', main: '{root}/{owner}/{repo}/commits/branch/{branchPath*}' },
-  { key: 'repo', main: '{root}/{owner}/{repo}/{*}' },
+  { key: 'repo', main: '{root}/{owner}/{repo}/src/branch{/branchPath*}' },
+  { key: 'repo', main: '{root}/{owner}/{repo}/commits/branch{/branchPath*}' },
+  { key: 'repo', main: '{root}/{owner}/{repo}{/tail*}' },
   { key: 'user', main: '{root}/{owner}.atom' },
   { key: 'user', main: '{root}/{owner}.gpg' },
   { key: 'user', main: '{root}/{owner}.keys' },

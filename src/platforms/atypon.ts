@@ -78,22 +78,22 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'wiley-journal',
-    main: 'https://onlinelibrary.wiley.com/toc/{code}/{*}',
+    main: 'https://onlinelibrary.wiley.com/toc/{code}{/tail*}',
     aliases: [
-      'https://onlinelibrary.wiley.com/journal/{code}/{*}',
-      'https://onlinelibrary.wiley.com/journals/{code}/{*}',
-      'https://onlinelibrary.wiley.com/loi/{code}/{*}',
-      'https://onlinelibrary.wiley.com/home/{code}/{*}',
+      'https://onlinelibrary.wiley.com/journal/{code}{/tail*}',
+      'https://onlinelibrary.wiley.com/journals/{code}{/tail*}',
+      'https://onlinelibrary.wiley.com/loi/{code}{/tail*}',
+      'https://onlinelibrary.wiley.com/home/{code}{/tail*}',
     ],
   },
   {
     key: 'journal',
-    main: '{scheme}://{host}/toc/{code}/{*}',
+    main: '{scheme}://{host}/toc/{code}{/tail*}',
     aliases: [
-      '{scheme}://{host}/journal/{code}/{*}',
-      '{scheme}://{host}/journals/{code}/{*}',
-      '{scheme}://{host}/loi/{code}/{*}',
-      '{scheme}://{host}/home/{code}/{*}',
+      '{scheme}://{host}/journal/{code}{/tail*}',
+      '{scheme}://{host}/journals/{code}{/tail*}',
+      '{scheme}://{host}/loi/{code}{/tail*}',
+      '{scheme}://{host}/home/{code}{/tail*}',
     ],
   },
 ])

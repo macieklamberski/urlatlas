@@ -16,7 +16,7 @@ const feeds = feedRows([
 // through one `index.php`, so the directory of a script is the mount path.
 const pages = pageRows([
   { key: 'site', main: '{root}' },
-  { key: 'site', main: '{root}/{script}/{*}', checks: { script: phpFileRegex } },
+  { key: 'site', main: '{root}/{script}{/tail*}', checks: { script: phpFileRegex } },
   { key: 'site', main: '{root}/{page}', checks: { page: htmlFileRegex } },
 ])
 

@@ -72,9 +72,9 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'asset', main: '{scheme}://{host}/{*}', checks: { host: assetHostRegex } },
-  { key: 'site', main: '{scheme}://{site}.{domain}/{*}' },
-  { key: 'platform', main: '{scheme}://{host}/{*}' },
+  { key: 'asset', main: '{scheme}://{host}{/tail*}', checks: { host: assetHostRegex } },
+  { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const estranky = {

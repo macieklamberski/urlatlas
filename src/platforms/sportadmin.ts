@@ -24,9 +24,9 @@ const pages = pageRows([
     main: '{scheme}://{host}/?SID={sectionId}&platform={layout}',
     checks: { layout: layoutRegex },
   },
-  { key: 'section', main: '{scheme}://{host}/{*}?SID={sectionId}' },
+  { key: 'section', main: '{scheme}://{host}{/tail*}?SID={sectionId}' },
   { key: 'home', main: '{scheme}://{host}' },
-  { key: 'club', main: '{scheme}://{host}/{*}' },
+  { key: 'club', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const sportadmin = {

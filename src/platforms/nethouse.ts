@@ -17,8 +17,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'site', main: '{scheme}://{site}.{domain}/{*}' },
-  { key: 'platform', main: '{scheme}://{host}/{*}' },
+  { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const nethouse = {

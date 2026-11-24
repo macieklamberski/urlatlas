@@ -30,10 +30,10 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'post',
-    main: '{scheme}://{blog}.{domain}/posts/{postId}/{*}',
-    aliases: ['{scheme}://{blog}.{domain}/posts/{postId}.html/{*}'],
+    main: '{scheme}://{blog}.{domain}/posts/{postId}{/tail*}',
+    aliases: ['{scheme}://{blog}.{domain}/posts/{postId}.html{/tail*}'],
   },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 export const isProgrammer = {
