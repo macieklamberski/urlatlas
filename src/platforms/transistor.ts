@@ -7,10 +7,10 @@ const hosts = { tenants: ['transistor.fm'] }
 
 const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.transistor.fm/{slug}' }])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}/{*}' }])
 
 export const transistor = {
   hosts,
   feeds: defineFeedUrls('transistor', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

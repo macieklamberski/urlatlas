@@ -1,10 +1,30 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 const mirrorHosts = ['old.reddit.com', 'new.reddit.com']
 const hosts = { exact: ['reddit.com', 'www.reddit.com', ...mirrorHosts] }
+
+const sorts = ['hot', 'new', 'rising', 'controversial', 'top', 'best']
+const subredditsSorts = ['new', 'popular']
+const timeframes = ['hour', 'day', 'week', 'month', 'year', 'all']
+// Only the top and controversial sorts take a timeframe.
+const timeframeSorts = ['top', 'controversial']
+
+const isSort = (value: string): boolean => {
+  return isAnyOf(value, sorts)
+}
+
+const isSubredditsSort = (value: string): boolean => {
+  return isAnyOf(value, subredditsSorts)
+}
+
+const isTimeframe = (value: string, params: Record<string, string>): boolean => {
+  return isAnyOf(params.sort, timeframeSorts) && isAnyOf(value, timeframes)
+}
 
 // Rows with a fixed segment sit above the `{sort}` rows that would read it as a sort. Within a key,
 // a row with more placeholders sits above one with fewer, since the first row the values fill is
@@ -105,10 +125,118 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://www.reddit.com/.rss' },
 ])
 
-const pages = pageRows([])
+// A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
+const pages = pageRows([
+  { key: 'home', main: '{scheme}://{host}' },
+  {
+    key: 'site-sort',
+    main: '{scheme}://{host}/{sort}?t={timeframe}',
+    checks: { sort: isSort, timeframe: isTimeframe },
+  },
+  { key: 'site-sort', main: '{scheme}://{host}/{sort}', checks: { sort: isSort } },
+  { key: 'site-search', main: '{scheme}://{host}/search/{*}?q={query}' },
+  {
+    key: 'subreddits',
+    main: '{scheme}://{host}/subreddits/{sort}/{*}',
+    aliases: [
+      '{scheme}://{host}/subreddits/{sort}.{extension}/{*}',
+      '{scheme}://{host}/reddits/{sort}/{*}',
+      '{scheme}://{host}/reddits/{sort}.{extension}/{*}',
+    ],
+    checks: { sort: isSubredditsSort },
+  },
+  {
+    key: 'subreddits',
+    main: '{scheme}://{host}/subreddits/{*}',
+    aliases: [
+      '{scheme}://{host}/subreddits.{extension}',
+      '{scheme}://{host}/reddits/{*}',
+      '{scheme}://{host}/reddits.{extension}',
+    ],
+  },
+  { key: 'domain', main: '{scheme}://{host}/domain/{domain}/{*}' },
+  {
+    key: 'search',
+    main: '{scheme}://{host}/r/{subreddit}/search/{*}?q={query}',
+    checks: { subreddit: dotlessRegex },
+  },
+  {
+    key: 'search',
+    main: '{scheme}://{host}/r/{subreddit}/search/{*}',
+    checks: { subreddit: dotlessRegex },
+  },
+  {
+    key: 'wiki',
+    main: '{scheme}://{host}/r/{subreddit}/wiki/{*}',
+    checks: { subreddit: dotlessRegex },
+  },
+  {
+    key: 'post',
+    main: '{scheme}://{host}/r/{subreddit}/comments/{postId}/{*}',
+    checks: { subreddit: dotlessRegex },
+  },
+  {
+    key: 'subreddit',
+    main: '{scheme}://{host}/r/{subreddit}/{sort}/{*}?t={timeframe}',
+    checks: { subreddit: dotlessRegex, sort: isSort, timeframe: isTimeframe },
+  },
+  {
+    key: 'subreddit',
+    main: '{scheme}://{host}/r/{subreddit}/{sort}/{*}',
+    checks: { subreddit: dotlessRegex, sort: isSort },
+  },
+  {
+    key: 'subreddit',
+    main: '{scheme}://{host}/r/{subreddit}/{*}',
+    aliases: ['{scheme}://{host}/r/{subreddit}.{extension}/{*}'],
+    checks: { subreddit: dotlessRegex },
+  },
+  {
+    key: 'multireddit',
+    main: '{scheme}://{host}/user/{username}/m/{multireddit}/{*}',
+    aliases: [
+      '{scheme}://{host}/user/{username}/m/{multireddit}.{extension}/{*}',
+      '{scheme}://{host}/u/{username}/m/{multireddit}/{*}',
+      '{scheme}://{host}/u/{username}/m/{multireddit}.{extension}/{*}',
+    ],
+    checks: { username: dotlessRegex, multireddit: dotlessRegex },
+  },
+  {
+    key: 'submitted',
+    main: '{scheme}://{host}/user/{username}/submitted/{*}',
+    aliases: [
+      '{scheme}://{host}/user/{username}/submitted.{extension}/{*}',
+      '{scheme}://{host}/u/{username}/submitted/{*}',
+      '{scheme}://{host}/u/{username}/submitted.{extension}/{*}',
+    ],
+    checks: { username: dotlessRegex },
+  },
+  {
+    key: 'user-post',
+    main: '{scheme}://{host}/user/{username}/comments/{postId}/{*}',
+    aliases: ['{scheme}://{host}/u/{username}/comments/{postId}/{*}'],
+    checks: { username: dotlessRegex },
+  },
+  {
+    key: 'comments',
+    main: '{scheme}://{host}/user/{username}/comments/{*}',
+    aliases: ['{scheme}://{host}/u/{username}/comments/{*}'],
+    checks: { username: dotlessRegex },
+  },
+  {
+    key: 'user',
+    main: '{scheme}://{host}/user/{username}/{*}',
+    aliases: [
+      '{scheme}://{host}/user/{username}.{extension}/{*}',
+      '{scheme}://{host}/u/{username}/{*}',
+      '{scheme}://{host}/u/{username}.{extension}/{*}',
+    ],
+    checks: { username: dotlessRegex },
+  },
+])
 
 export const reddit = {
   hosts,
   feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
-  pages: definePageUrls(pages, { hosts: { exact: mirrorHosts } }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform
