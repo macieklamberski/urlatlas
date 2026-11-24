@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { audioboom } from './audioboom.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
@@ -15,6 +16,42 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.audioboom.com/channels/5050302.rss', 'https://audioboom.com/channels/5050302.rss'],
   ['http://audioboom.com/channels/5016155.rss', 'https://audioboom.com/channels/5016155.rss'],
   ['http://www.audioboom.com/playlists/12345.rss', 'https://audioboom.com/playlists/12345.rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://audioboom.com/channels/5016155',
+    'channel',
+    { scheme: 'https', host: 'audioboom.com', channelId: '5016155' },
+  ],
+  [
+    'https://audioboom.com/channels/5016155-daily-news',
+    'channel',
+    { scheme: 'https', host: 'audioboom.com', channelId: '5016155', slug: 'daily-news' },
+  ],
+  [
+    'https://audioboom.com/Channels/5016155/episodes',
+    'channel',
+    { scheme: 'https', host: 'audioboom.com', channelId: '5016155' },
+  ],
+  [
+    'https://www.audioboom.com/playlists/12345',
+    'playlist',
+    { scheme: 'https', host: 'www.audioboom.com', playlistId: '12345' },
+  ],
+  [
+    'https://audioboom.com/playlists/12345-best-of',
+    'playlist',
+    { scheme: 'https', host: 'audioboom.com', playlistId: '12345', slug: 'best-of' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://audioboom.com/channels/daily-news',
+  'https://audioboom.com/playlists/best-of',
+  'https://audioboom.com/channels',
+  'https://audioboom.com/posts/5016155',
+  'https://example.com/channels/5016155',
 ]
 
 describe('audioboom', () => {
@@ -151,6 +188,19 @@ describe('audioboom', () => {
       const value = 'http://www.audioboom.com/playlists/12345-best-of.rss'
 
       expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = audioboom.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(audioboom.pages.read(value)).toBeUndefined()
     })
   })
 })
