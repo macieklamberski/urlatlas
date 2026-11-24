@@ -24,6 +24,8 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'podcast', main: 'https://www.buzzsprout.com/{podcastId}/{*}' }])
 
+const playerChecks = { ...checks, episodeId: digitsRegex, slug: dotlessRegex }
+
 // The player takes `?iframe=true`. The script of the WordPress shortcode names the same player
 // with `.js`. A slug has no dot, so the episode's `.mp3` is no player. A refused value goes to no
 // other spelling, so a `.js` spelling sits above the one without and a slug row above the bare row.
@@ -40,7 +42,8 @@ const players = playerRows([
     aliases: ['{scheme}://{host}/{podcastId}.js'],
     keptParams: [],
   },
-  // The embed code writes the episode's slug, which is decorative: a build leaves it out.
+  // The embed code writes the episode's slug, which is decorative. A build given no slug leaves it
+  // out.
   {
     key: 'episode',
     main: 'https://www.buzzsprout.com/{podcastId}/{episodeId}-{slug}?iframe=true',
@@ -69,8 +72,5 @@ export const buzzsprout = {
   hosts,
   feeds: defineFeedUrls('buzzsprout', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-  players: defineUrls(players, {
-    hosts,
-    checks: { podcastId: digitsRegex, episodeId: digitsRegex, slug: dotlessRegex },
-  }),
+  players: defineUrls(players, { hosts, checks: playerChecks }),
 } satisfies Platform
