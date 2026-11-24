@@ -43,15 +43,25 @@ const pageCases: Array<PageCase> = [
     'club',
     { scheme: 'http', club: 'example-club', domain: 'sportsregions.fr' },
   ],
-  ['https://sportsregions.fr/', 'portal', {}],
-  ['https://www.sportsregions.fr/signaler-un-contenu-inapproprie', 'portal', {}],
+  ['https://sportsregions.fr/', 'portal', { scheme: 'https', host: 'sportsregions.fr' }],
+  [
+    'https://www.sportsregions.fr/signaler-un-contenu-inapproprie',
+    'portal',
+    { scheme: 'https', host: 'www.sportsregions.fr' },
+  ],
+  [
+    'https://www.example.sportsregions.fr/',
+    'portal',
+    { scheme: 'https', host: 'www.example.sportsregions.fr' },
+  ],
+  [
+    'https://a.b.sportsregions.fr/evenements?type_id=1',
+    'portal',
+    { scheme: 'https', host: 'a.b.sportsregions.fr' },
+  ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://www.example.sportsregions.fr/',
-  'https://example.com/evenements?type_id=1',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.com/evenements?type_id=1', 'not-a-url']
 
 // The events page of a club is read under the club's origin, on its own domain too.
 const eventsPageCases: Array<PageCase> = [
