@@ -36,5 +36,9 @@ const pages = pageRows([
 export const noticeable = {
   hosts,
   feeds: defineFeedUrls('noticeable', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
+  pages: definePageUrls(pages, {
+    hosts: pageHosts,
+    checks,
+    isRootAtOrigin: true,
+  }),
 } satisfies Platform

@@ -223,5 +223,5 @@ const pages = pageRows([
 export const ning = {
   hosts,
   feeds: defineFeedUrls('ning', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, isRootAtOrigin: true }),
 } satisfies Platform

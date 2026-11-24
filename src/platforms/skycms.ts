@@ -14,5 +14,5 @@ const pages = pageRows([
 
 export const skycms = {
   feeds: defineFeedUrls('skycms', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { isRootAtOrigin: true }),
 } satisfies Platform

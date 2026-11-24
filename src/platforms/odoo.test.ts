@@ -211,7 +211,7 @@ describe('odoo', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { root: new URL(value).origin }
+      const options = { isAnyHost: true }
       const page: UrlMatch<string, UrlRow> | undefined = odoo.pages.read(value, options)
 
       expect(page?.key).toBe(key)

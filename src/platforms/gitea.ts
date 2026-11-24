@@ -61,5 +61,5 @@ const pages = pageRows([
 export const gitea = {
   hosts,
   feeds: defineFeedUrls('gitea', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, isRootAtOrigin: true }),
 } satisfies Platform

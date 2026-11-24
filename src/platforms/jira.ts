@@ -72,5 +72,5 @@ const pages = pageRows([
 export const jira = {
   hosts,
   feeds: defineFeedUrls('jira', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, isRootAtOrigin: true }),
 } satisfies Platform

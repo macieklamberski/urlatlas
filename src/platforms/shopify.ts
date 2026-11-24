@@ -59,5 +59,5 @@ const pages = pageRows([
 export const shopify = {
   hosts,
   feeds: defineFeedUrls('shopify', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, isRootAtOrigin: true }),
 } satisfies Platform

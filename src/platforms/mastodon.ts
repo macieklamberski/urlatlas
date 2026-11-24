@@ -66,5 +66,5 @@ const pages = pageRows([
 
 export const mastodon = {
   feeds: defineFeedUrls('mastodon', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { isRootAtOrigin: true }),
 } satisfies Platform

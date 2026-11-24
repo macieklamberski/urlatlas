@@ -25,5 +25,5 @@ const pages = pageRows([
 
 export const peertube = {
   feeds: defineFeedUrls('peertube', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { isRootAtOrigin: true }),
 } satisfies Platform

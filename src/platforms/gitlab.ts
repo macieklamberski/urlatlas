@@ -110,5 +110,6 @@ export const gitlab = {
   pages: definePageUrls(pages, {
     hosts: { exact: hosts.exact, tenants: ['gitlab.com'] },
     checks,
+    isRootAtOrigin: true,
   }),
 } satisfies Platform

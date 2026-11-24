@@ -42,5 +42,5 @@ const pages = pageRows([
 export const wikidot = {
   hosts,
   feeds: defineFeedUrls('wikidot', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, isRootAtOrigin: true }),
 } satisfies Platform

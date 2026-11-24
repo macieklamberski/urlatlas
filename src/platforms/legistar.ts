@@ -33,5 +33,5 @@ export const legistar = {
   hosts,
   // Legistar's server reads `&amp;` between parameters as `&`.
   feeds: defineFeedUrls('legistar', feeds, { hosts, lenient: { ampersandEntity: true }, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, isRootAtOrigin: true }),
 } satisfies Platform

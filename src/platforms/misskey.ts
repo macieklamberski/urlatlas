@@ -24,5 +24,5 @@ const pages = pageRows([
 
 export const misskey = {
   feeds: defineFeedUrls('misskey', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { isRootAtOrigin: true }),
 } satisfies Platform

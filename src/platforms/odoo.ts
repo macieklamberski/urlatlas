@@ -27,5 +27,5 @@ const pages = pageRows([
 export const odoo = {
   hosts,
   feeds: defineFeedUrls('odoo', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, isRootAtOrigin: true }),
 } satisfies Platform

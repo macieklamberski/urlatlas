@@ -20,5 +20,5 @@ const pages = pageRows([
 
 export const friendica = {
   feeds: defineFeedUrls('friendica', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { isRootAtOrigin: true }),
 } satisfies Platform
