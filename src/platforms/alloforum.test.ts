@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { alloforum } from './alloforum.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.alloforum.com/derniers-sujets.xml', { key: 'alloforum:latest-topics' }],
@@ -14,6 +14,65 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.alloforum.com/derniers-sujets-sample-category-c12-board-s34.xml',
     { key: 'alloforum:subcategory' },
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.alloforum.com/sample-category-c12-1.html',
+    'category',
+    {
+      scheme: 'https',
+      forum: 'example',
+      domain: 'alloforum.com',
+      slug: 'sample-category',
+      categoryId: '12',
+      page: '1',
+    },
+  ],
+  [
+    'https://example.alloforum.com/sample-C12-1.html',
+    'category',
+    {
+      scheme: 'https',
+      forum: 'example',
+      domain: 'alloforum.com',
+      slug: 'sample',
+      categoryId: '12',
+      page: '1',
+    },
+  ],
+  [
+    'https://example.alloforum.com/sample-category-C12-sample-board-S34-1.html',
+    'subcategory',
+    {
+      scheme: 'https',
+      forum: 'example',
+      domain: 'alloforum.com',
+      slug: 'sample-category',
+      categoryId: '12',
+      subcategorySlug: 'sample-board',
+      subcategoryId: '34',
+      page: '1',
+    },
+  ],
+  [
+    'https://example.alloforum.com/sample-topic-t123-1.html',
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
+  ],
+  [
+    'http://1234.alloforum.com/',
+    'forum',
+    { scheme: 'http', forum: '1234', domain: 'alloforum.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://alloforum.com/',
+  'https://www.alloforum.com/',
+  'https://www.example.alloforum.com/',
+  'https://example.notalloforum.com/',
+  'not-a-url',
 ]
 
 describe('alloforum', () => {
@@ -211,6 +270,19 @@ describe('alloforum', () => {
       const value = 'http://example.alloforum.com/derniers-sujets-sample-category-c12.xml'
 
       expect(getMainFeedUrl(value, [alloforum])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = alloforum.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(alloforum.pages.read(value)).toBeUndefined()
     })
   })
 })
