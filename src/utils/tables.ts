@@ -261,6 +261,10 @@ const toValueText = (value: UrlValue): string => {
   return Array.isArray(value) ? value.join('/') : value
 }
 
+const toLowerCaseList = (value: UrlValue): UrlValue => {
+  return Array.isArray(value) ? value.map((item) => item.toLowerCase()) : value.toLowerCase()
+}
+
 const toCheckParams = (params: Record<string, UrlValue>): Record<string, string> => {
   return Object.fromEntries(
     Object.entries(params).map(([name, value]) => [name, toValueText(value)]),
@@ -1174,7 +1178,12 @@ const compileTemplate = (
         return
       }
 
-      values[name] = value
+      // A value the case mark covers is written in lowercase, as its main URL holds it. A value
+      // whose check refuses the lowercase, as `en-US`, stays as written.
+      const lowercase = lenient?.case?.includes(toBareName(name)) ? toLowerCaseList(value) : value
+      const isLowercaseRefused = check && !check(toValueText(lowercase))
+
+      values[name] = isLowercaseRefused ? value : lowercase
     }
 
     if (hasRowChecks) {
