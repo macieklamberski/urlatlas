@@ -31,13 +31,28 @@ const getClaimedHost = ({ hosts }: Platform): string => {
   return 'example.com'
 }
 
+// A row that checks its host, such as Seesaa's stablo.jp rows, is built on a tenant it accepts.
+const getRowHost = (platform: Platform, row: FeedUrlRow): string => {
+  const hostCheck = row.checks?.host
+
+  if (!(hostCheck instanceof RegExp)) {
+    return getClaimedHost(platform)
+  }
+
+  const tenantHosts = (platform.hosts?.tenants ?? []).filter(isString).map((tenant) => {
+    return `alice.${tenant}`
+  })
+
+  return tenantHosts.find((host) => hostCheck.test(host)) ?? getClaimedHost(platform)
+}
+
 type BuiltRow = {
   table: UrlTable<string, FeedUrlRow>
   value: string
 }
 
 const buildOnOneRowTable = (platform: Platform, row: FeedUrlRow): BuiltRow => {
-  const host = getClaimedHost(platform)
+  const host = getRowHost(platform, row)
   const names = [...row.main.matchAll(placeholderRegex)].map(([, name]) => name)
   const params: UrlParams = {
     ...Object.fromEntries(names.map((name) => [name, valuesPassingChecks[name] ?? 'alice'])),
