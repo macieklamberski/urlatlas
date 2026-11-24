@@ -33,7 +33,7 @@ const feeds = feedRows([
   { key: 'branch-commits', main: 'https://github.com/{owner}/{repo}/commits/{branch}.atom' },
   {
     key: 'file-history',
-    main: 'https://github.com/{owner}/{repo}/commits/{branch}/{path*}.atom',
+    main: 'https://github.com/{owner}/{repo}/commits/{branch}{/path*}.atom',
   },
 ])
 
@@ -42,21 +42,21 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'discussions',
-    main: 'https://github.com/orgs/{org}/discussions/categories/{category}/{*}',
+    main: 'https://github.com/orgs/{org}/discussions/categories/{category}{/tail*}',
   },
-  { key: 'discussions', main: 'https://github.com/orgs/{org}/discussions/{*}' },
-  { key: 'user', main: 'https://github.com/orgs/{owner}/{*}' },
+  { key: 'discussions', main: 'https://github.com/orgs/{org}/discussions{/tail*}' },
+  { key: 'user', main: 'https://github.com/orgs/{owner}{/tail*}' },
   { key: 'user', main: 'https://github.com/{owner}' },
   { key: 'user', main: 'https://github.com/{owner}.atom' },
   { key: 'user', main: 'https://github.com/{owner}.gpg' },
   { key: 'user', main: 'https://github.com/{owner}.keys' },
   { key: 'user', main: 'https://github.com/{owner}.png' },
-  { key: 'repo-wiki', main: 'https://github.com/{owner}/{repo}/wiki/{*}' },
+  { key: 'repo-wiki', main: 'https://github.com/{owner}/{repo}/wiki{/tail*}' },
   {
     key: 'repo-discussions',
-    main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}/{*}',
+    main: 'https://github.com/{owner}/{repo}/discussions/categories/{category}{/tail*}',
   },
-  { key: 'repo-discussions', main: 'https://github.com/{owner}/{repo}/discussions/{*}' },
+  { key: 'repo-discussions', main: 'https://github.com/{owner}/{repo}/discussions{/tail*}' },
   {
     key: 'repo',
     main: 'https://github.com/{owner}/{repo}/tree/{branch}',
@@ -64,10 +64,10 @@ const pages = pageRows([
   },
   {
     key: 'repo',
-    main: 'https://github.com/{owner}/{repo}/blob/{branch}/{path*}',
-    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}/{path*}'],
+    main: 'https://github.com/{owner}/{repo}/blob/{branch}{/path*}',
+    aliases: ['https://github.com/{owner}/{repo}/commits/{branch}{/path*}'],
   },
-  { key: 'repo', main: 'https://github.com/{owner}/{repo}/{*}' },
+  { key: 'repo', main: 'https://github.com/{owner}/{repo}{/tail*}' },
 ])
 
 export const github = {

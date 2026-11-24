@@ -20,7 +20,7 @@ const isPageSlug = (value: string): boolean => {
 }
 
 const pages = pageRows([
-  { key: 'show', main: 'https://art19.com/shows/{slug}/{*}', checks: { slug: isPageSlug } },
+  { key: 'show', main: 'https://art19.com/shows/{slug}{/tail*}', checks: { slug: isPageSlug } },
 ])
 
 export const art19 = {

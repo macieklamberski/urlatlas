@@ -19,7 +19,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://plaza.rakuten.co.jp/{username}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: 'https://plaza.rakuten.co.jp/{username}{/tail*}' }])
 
 export const rakutenBlog = {
   hosts,

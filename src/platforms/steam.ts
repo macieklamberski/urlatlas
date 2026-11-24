@@ -56,34 +56,34 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'storeApp',
-    main: 'https://store.steampowered.com/app/{appId}/{*}',
+    main: 'https://store.steampowered.com/app/{appId}{/tail*}',
     aliases: [
-      'https://store.steampowered.com/agecheck/app/{appId}/{*}',
-      'https://store.steampowered.com/news/app/{appId}/{*}',
-      'https://store.steampowered.com/newshub/app/{appId}/{*}',
+      'https://store.steampowered.com/agecheck/app/{appId}{/tail*}',
+      'https://store.steampowered.com/news/app/{appId}{/tail*}',
+      'https://store.steampowered.com/newshub/app/{appId}{/tail*}',
     ],
   },
   {
     key: 'app',
-    main: '{scheme}://{host}/app/{appId}/{*}',
+    main: '{scheme}://{host}/app/{appId}{/tail*}',
     aliases: [
-      '{scheme}://{host}/agecheck/app/{appId}/{*}',
-      '{scheme}://{host}/news/app/{appId}/{*}',
-      '{scheme}://{host}/newshub/app/{appId}/{*}',
+      '{scheme}://{host}/agecheck/app/{appId}{/tail*}',
+      '{scheme}://{host}/news/app/{appId}{/tail*}',
+      '{scheme}://{host}/newshub/app/{appId}{/tail*}',
     ],
   },
-  { key: 'group', main: 'https://steamcommunity.com/groups/{group}/{*}' },
-  { key: 'groupNews', main: 'https://store.steampowered.com/news/group/{clanId}/{*}' },
+  { key: 'group', main: 'https://steamcommunity.com/groups/{group}{/tail*}' },
+  { key: 'groupNews', main: 'https://store.steampowered.com/news/group/{clanId}{/tail*}' },
   {
     key: 'collection',
-    main: 'https://store.steampowered.com/news/collection/{collection}/{*}',
+    main: 'https://store.steampowered.com/news/collection/{collection}{/tail*}',
   },
   {
     key: 'news',
     main: 'https://store.steampowered.com',
     aliases: [
-      'https://store.steampowered.com/news/{*}',
-      'https://store.steampowered.com/newshub/{*}',
+      'https://store.steampowered.com/news{/tail*}',
+      'https://store.steampowered.com/newshub{/tail*}',
     ],
   },
 ])

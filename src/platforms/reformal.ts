@@ -9,7 +9,7 @@ const hosts = { tenants: ['reformal.ru', 'idea.informer.com'] }
 // extra parameter.
 const feeds = feedRows([{ key: 'feedback', main: '{scheme}://{host}/proj/rss' }])
 
-const pages = pageRows([{ key: 'project', main: '{scheme}://{host}/{*}' }])
+const pages = pageRows([{ key: 'project', main: '{scheme}://{host}{/tail*}' }])
 
 export const reformal = {
   hosts,

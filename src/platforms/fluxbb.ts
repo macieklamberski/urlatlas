@@ -17,7 +17,7 @@ const pages = pageRows([
   { key: 'forum', main: '{root}/viewforum.php?id={forumId}' },
   { key: 'topic', main: '{root}/viewtopic.php?id={topicId}' },
   { key: 'board', main: '{root}' },
-  { key: 'board', main: '{root}/{script}/{*}', checks: { script: phpFileRegex } },
+  { key: 'board', main: '{root}/{script}{/tail*}', checks: { script: phpFileRegex } },
   { key: 'board', main: '{root}/{page}', checks: { page: htmlFileRegex } },
 ])
 

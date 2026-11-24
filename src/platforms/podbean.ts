@@ -24,8 +24,8 @@ const feeds = feedRows([
 
 // The feed host serves every show by path, so its label names no show.
 const pages = pageRows([
-  { key: 'feedHost', main: 'https://feed.podbean.com/{*}' },
-  { key: 'podcast', main: 'https://{show}.podbean.com/{*}' },
+  { key: 'feedHost', main: 'https://feed.podbean.com{/tail*}' },
+  { key: 'podcast', main: 'https://{show}.podbean.com{/tail*}' },
 ])
 
 export const podbean = {

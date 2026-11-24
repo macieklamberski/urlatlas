@@ -21,7 +21,7 @@ const feeds = feedRows([
   { key: 'blog', main: 'https://api.paragraph.com/blogs/rss/@{username}' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://paragraph.com/@{username}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: 'https://paragraph.com/@{username}{/tail*}' }])
 
 export const paragraph = {
   hosts,

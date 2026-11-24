@@ -54,7 +54,7 @@ const pages = pageRows([
   {
     key: 'tag',
     main: 'https://www.deviantart.com/tag/{tag}',
-    aliases: ['https://www.deviantart.com/tag/{tag}/{*}'],
+    aliases: ['https://www.deviantart.com/tag/{tag}{/tail*}'],
   },
   {
     key: 'favourites',
@@ -63,17 +63,17 @@ const pages = pageRows([
   },
   {
     key: 'folder',
-    main: 'https://www.deviantart.com/{username}/gallery/{folderId}/{*}',
+    main: 'https://www.deviantart.com/{username}/gallery/{folderId}{/tail*}',
     checks: { username: wordOrHyphenRegex, folderId: digitsRegex },
   },
   {
     key: 'journal',
-    main: 'https://www.deviantart.com/{username}/journal/{*}',
+    main: 'https://www.deviantart.com/{username}/journal{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
   {
     key: 'profile',
-    main: 'https://www.deviantart.com/{username}/{*}',
+    main: 'https://www.deviantart.com/{username}{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
 ])

@@ -11,7 +11,7 @@ const feeds = feedRows([{ key: 'podcast', main: '{root}/@{handle}/feed.xml' }])
 // Every page under `/@{handle}` belongs to that podcast, and a remote actor's `@user@domain` has
 // no feed here. Core prints the theme colors stylesheet in every page head, at the install's root.
 const pages = pageRows([
-  { key: 'podcast', main: '{root}/@{handle}/{*}', checks: { handle: wordRegex } },
+  { key: 'podcast', main: '{root}/@{handle}{/tail*}', checks: { handle: wordRegex } },
   { key: 'colors', main: '{root}/themes/colors' },
 ])
 

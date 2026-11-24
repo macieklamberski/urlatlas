@@ -12,7 +12,7 @@ const feeds = feedRows([
 
 const pages = pageRows([
   { key: 'home', main: 'https://blog.sme.sk' },
-  { key: 'blog', main: 'https://blog.sme.sk/{username}/{*}' },
+  { key: 'blog', main: 'https://blog.sme.sk/{username}{/tail*}' },
 ])
 
 export const smeBlog = {

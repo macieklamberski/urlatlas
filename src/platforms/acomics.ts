@@ -11,8 +11,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'comic', main: 'https://acomics.ru/~{comic}/{*}' },
-  { key: 'user', main: 'https://acomics.ru/-{username}/{*}' },
+  { key: 'comic', main: 'https://acomics.ru/~{comic}{/tail*}' },
+  { key: 'user', main: 'https://acomics.ru/-{username}{/tail*}' },
 ])
 
 export const acomics = {

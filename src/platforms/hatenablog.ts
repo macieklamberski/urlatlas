@@ -32,9 +32,9 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{host}/archive/category/{category}/{*}' },
-  { key: 'author', main: '{scheme}://{host}/archive/author/{author}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'category', main: '{scheme}://{host}/archive/category/{category}{/tail*}' },
+  { key: 'author', main: '{scheme}://{host}/archive/author/{author}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const hatenablog = {

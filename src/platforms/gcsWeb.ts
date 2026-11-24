@@ -33,11 +33,11 @@ const feeds = feedRows([
 
 // The apex and `www` are the vendor's own site.
 const pages = pageRows([
-  { key: 'site', main: '{scheme}://{host}/{*}' },
-  { key: 'platform', main: '{scheme}://gcs-web.com/{*}' },
+  { key: 'site', main: '{scheme}://{host}{/tail*}' },
+  { key: 'platform', main: '{scheme}://gcs-web.com{/tail*}' },
   {
     key: 'asset',
-    main: '{root}/sites/g/files/{bucket}/{*}',
+    main: '{root}/sites/g/files/{bucket}{/tail*}',
     checks: { bucket: bucketRegex },
   },
 ])

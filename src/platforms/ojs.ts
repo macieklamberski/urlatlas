@@ -34,7 +34,8 @@ const isJournalRoot = (root: string): boolean => {
 
 // OJS loads its theme stylesheets through the component router under the journal's root.
 const pages = pageRows([
-  { key: 'component', main: '{root}/$$$call$$$/{*}', checks: { root: isJournalRoot } },
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: The `$` is OJS's path text before the tail.
+  { key: 'component', main: '{root}/$$$call$$${/tail*}', checks: { root: isJournalRoot } },
 ])
 
 export const ojs = {

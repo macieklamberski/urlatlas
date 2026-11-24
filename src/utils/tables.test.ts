@@ -21,7 +21,7 @@ const playerRows: Array<PlayerRow> = [
     ratio: '16/9',
   },
   { key: 'playlist', main: 'https://www.example.com/embed/playlist/{playlistId}' },
-  { key: 'docs', main: 'https://www.example.com/{locale}/docs/{path*}' },
+  { key: 'docs', main: 'https://www.example.com/{locale}/docs{/path*}' },
   { key: 'blog', main: 'https://{username}.example.org/feed' },
   { key: 'search', main: 'https://www.example.com/search?q={query}' },
 ]
@@ -378,7 +378,7 @@ const checkedPaths = defineUrls(
   [
     { key: 'user', main: 'https://example.com/{user}/feed' },
     { key: 'tag', main: 'https://example.com/{tag}/feed' },
-    { key: 'page', main: 'https://example.com/{path*}' },
+    { key: 'page', main: 'https://example.com{/path*}' },
   ],
   {
     checks: {
@@ -477,20 +477,20 @@ const sharedPages = defineUrls([
 ])
 
 const openPages = defineUrls([
-  { key: 'user', main: 'https://example.com/{owner}/{*}' },
-  { key: 'repo', main: 'https://example.com/{owner}/{repo}/{*}' },
+  { key: 'user', main: 'https://example.com/{owner}{/tail*}' },
+  { key: 'repo', main: 'https://example.com/{owner}/{repo}{/tail*}' },
   { key: 'releases', main: 'https://example.com/{owner}/{repo}/releases' },
 ])
 
 const checkedOpenPages = defineUrls(
-  [{ key: 'issue', main: 'https://example.com/issues/{id}/{*}' }],
+  [{ key: 'issue', main: 'https://example.com/issues/{id}{/tail*}' }],
   { checks: { id: digitsRegex } },
 )
 
 const tailCheckedPages = defineUrls([
   {
     key: 'issue',
-    main: 'https://example.com/issues/{id}/{*}',
+    main: 'https://example.com/issues/{id}{/tail*}',
     checks: { tail: /^(?:comments\/5|café)$/ },
   },
 ])
@@ -498,7 +498,7 @@ const tailCheckedPages = defineUrls([
 const boards = defineUrls(
   [
     { key: 'topic', main: '{root}/viewtopic.php?t={topicId}', aliases: ['{root}/topic/{topicId}'] },
-    { key: 'tag', main: '{root}/tag/{*}' },
+    { key: 'tag', main: '{root}/tag{/tail*}' },
     { key: 'explore', main: '{root}/explore' },
     { key: 'member', main: '{root}/{group}/{member}' },
   ],
@@ -512,7 +512,7 @@ const topicBoards = defineUrls([{ key: 'topic', main: '{root}/viewtopic.php?t={t
 })
 
 const openBoards = defineUrls([
-  { key: 'page', main: '{root}/{*}' },
+  { key: 'page', main: '{root}{/tail*}' },
   { key: 'topic', main: '{root}/viewtopic.php?t={topicId}' },
 ])
 
@@ -521,7 +521,7 @@ const mixedBoards = defineUrls([
   { key: 'topic', main: '{root}/viewtopic.php?t={topicId}' },
 ])
 
-const fileFeeds = defineUrls([{ key: 'file', main: '{root}/{path*}.atom' }])
+const fileFeeds = defineUrls([{ key: 'file', main: '{root}{/path*}.atom' }])
 
 const sevenCharactersRegex = /^.{7}$/
 const yearRegex = /^\d{4}$/
@@ -593,12 +593,12 @@ const archives = defineUrls(
   [
     {
       key: 'date-archive',
-      main: '{scheme}://{host}/{date*}/feed',
+      main: '{scheme}://{host}{/date*}/feed',
       checks: {
         date: (date, { host }) => !(yearRegex.test(date) && endsWithAnyOf(host, '.example.org')),
       },
     },
-    { key: 'post-comments', main: '{scheme}://{host}/{post*}/feed' },
+    { key: 'post-comments', main: '{scheme}://{host}{/post*}/feed' },
   ],
   { hosts: { tenants: ['example.com', 'example.org'] }, checks: { date: dateRegex } },
 )
@@ -623,9 +623,9 @@ const isChannel = (value: string): boolean => {
 }
 
 const profileRows: Array<UrlRow> = [
-  { key: 'editorial', main: 'https://example.com/editorial/{*}' },
-  { key: 'channel', main: 'https://example.com/{username}/{channel}/{*}' },
-  { key: 'profile', main: 'https://example.com/{username}/{*}' },
+  { key: 'editorial', main: 'https://example.com/editorial{/tail*}' },
+  { key: 'channel', main: 'https://example.com/{username}/{channel}{/tail*}' },
+  { key: 'profile', main: 'https://example.com/{username}{/tail*}' },
 ]
 
 const profileChecks = {
@@ -644,14 +644,14 @@ const fallThroughRowChecked = defineUrls(
       main: 'https://example.com/{username}/{channel}',
       checks: { channel: isChannel },
     },
-    { key: 'view', main: 'https://example.com/{username}/{view*}' },
+    { key: 'view', main: 'https://example.com/{username}{/view*}' },
   ],
   { isFallThrough: true },
 )
 
 const fallThroughIssues = defineUrls(
   [
-    { key: 'issue', main: 'https://example.com/issues/{id}/{*}' },
+    { key: 'issue', main: 'https://example.com/issues/{id}{/tail*}' },
     { key: 'home', main: 'https://example.com' },
   ],
   { checks: { id: digitsRegex }, isFallThrough: true },
@@ -659,8 +659,8 @@ const fallThroughIssues = defineUrls(
 
 const fallThroughBlocks = defineUrls(
   [
-    { key: 'profile', main: 'https://example.com/{username}/{*}' },
-    { key: 'channel', main: 'https://example.com/{username}/{channel}/{*}' },
+    { key: 'profile', main: 'https://example.com/{username}{/tail*}' },
+    { key: 'channel', main: 'https://example.com/{username}/{channel}{/tail*}' },
     {
       key: 'block',
       main: 'https://example.com/{username}/{channel}/{block}',
@@ -673,7 +673,7 @@ const fallThroughBlocks = defineUrls(
 const selectedRows: Array<UrlRow> = [
   { key: 'feed', main: 'https://example.com/feed?alt=rss' },
   { key: 'feed', main: 'https://example.com/feed' },
-  { key: 'site', main: 'https://example.com/{*}' },
+  { key: 'site', main: 'https://example.com{/tail*}' },
 ]
 
 const sameShapeSelected = defineUrls(selectedRows)
@@ -681,8 +681,8 @@ const sameShapeSelected = defineUrls(selectedRows)
 const fallThroughSites = defineUrls(selectedRows.slice(0, 3), { isFallThrough: true })
 
 const rootProfileRows: Array<UrlRow> = [
-  { key: 'channel', main: '{root}/{username}/{channel}/{*}', checks: { channel: isChannel } },
-  { key: 'profile', main: '{root}/{username}/{*}' },
+  { key: 'channel', main: '{root}/{username}/{channel}{/tail*}', checks: { channel: isChannel } },
+  { key: 'profile', main: '{root}/{username}{/tail*}' },
 ]
 
 const fallThroughRootProfiles = defineUrls(rootProfileRows, { isFallThrough: true })
@@ -1070,10 +1070,10 @@ describe('defineUrls', () => {
     })
 
     it('should throw for a placeholder as a parameter name', () => {
-      const value = [{ key: 'list', main: 'https://example.com/list?{query}' }]
+      const value = [{ key: 'list', main: 'https://example.com/list{?query*}' }]
       const throwing = () => defineUrls(value)
 
-      expect(throwing).toThrow('Not a feed URL template: https://example.com/list?{query}')
+      expect(throwing).toThrow('Not a feed URL template: https://example.com/list{?query*}')
     })
 
     it('should throw for a placeholder as a parameter name whose braces the row escapes', () => {
@@ -1970,7 +1970,7 @@ describe('defineUrls', () => {
           [
             {
               key: 'thread',
-              main: 'https://example.com/{board*}/feed/{thread*}',
+              main: 'https://example.com{/board*}/feed{/thread*}',
             },
           ],
           { lenient: { case: ['thread'] } },
@@ -2688,7 +2688,7 @@ describe('defineUrls', () => {
     const tags = defineUrls([
       { key: 'tag', main: 'https://example.com/tag/{tag}' },
       { key: 'tag-feed', main: 'https://example.com/data/rss?tag={tag}' },
-      { key: 'docs', main: 'https://example.com/docs/{path*}' },
+      { key: 'docs', main: 'https://example.com/docs{/path*}' },
     ])
 
     it('should read an escaped percent sign in a path value decoded', () => {
@@ -2952,27 +2952,7 @@ describe('defineUrls', () => {
 
     it('should throw for an open tail in front of another segment', () => {
       const throwing = () => {
-        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}/{*}/issues' }])
-      }
-
-      expect(throwing).toThrow(
-        'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-      )
-    })
-
-    it('should throw for an open tail with no slash in front of it', () => {
-      const throwing = () => {
-        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}/{repo}{*}' }])
-      }
-
-      expect(throwing).toThrow(
-        'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-      )
-    })
-
-    it('should throw for an open tail in the host', () => {
-      const throwing = () => {
-        return defineUrls([{ key: 'repo', main: 'https://{*}.example.com/{owner}' }])
+        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}{/tail*}/issues' }])
       }
 
       expect(throwing).toThrow(
@@ -2982,7 +2962,7 @@ describe('defineUrls', () => {
 
     it('should throw for an open tail in the query', () => {
       const throwing = () => {
-        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}?tab={*}' }])
+        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}?tab={/tail*}' }])
       }
 
       expect(throwing).toThrow(
@@ -2992,7 +2972,7 @@ describe('defineUrls', () => {
 
     it('should throw for two open tails in one path', () => {
       const throwing = () => {
-        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}/{*}/{*}' }])
+        return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}{/tail*}{/tail*}' }])
       }
 
       expect(throwing).toThrow(
@@ -3002,7 +2982,7 @@ describe('defineUrls', () => {
 
     it('should throw for an open tail in a path with a value of several segments', () => {
       const throwing = () => {
-        return defineUrls([{ key: 'docs', main: 'https://example.com/docs/{page*}/edit/{*}' }])
+        return defineUrls([{ key: 'docs', main: 'https://example.com/docs{/page*}/edit{/tail*}' }])
       }
 
       expect(throwing).toThrow(
@@ -3012,7 +2992,7 @@ describe('defineUrls', () => {
 
     it('should throw for a value named tail beside an open tail', () => {
       const throwing = () => {
-        return defineUrls([{ key: 'repo', main: 'https://example.com/{tail}/{*}' }])
+        return defineUrls([{ key: 'repo', main: 'https://example.com/{tail}{/tail*}' }])
       }
 
       expect(throwing).toThrow('The repo row names a value tail, which {*} is read as')
@@ -3835,7 +3815,7 @@ describe('defineUrls', () => {
         },
         row: {
           key: 'profile',
-          main: 'https://example.com/{username}/{*}',
+          main: 'https://example.com/{username}{/tail*}',
         },
         isAlias: false,
         isExact: true,
@@ -3854,7 +3834,7 @@ describe('defineUrls', () => {
         },
         row: {
           key: 'channel',
-          main: 'https://example.com/{username}/{channel}/{*}',
+          main: 'https://example.com/{username}/{channel}{/tail*}',
         },
         isAlias: false,
         isExact: true,
@@ -3872,7 +3852,7 @@ describe('defineUrls', () => {
         },
         row: {
           key: 'profile',
-          main: 'https://example.com/{username}/{*}',
+          main: 'https://example.com/{username}{/tail*}',
         },
         isAlias: false,
         isExact: false,
@@ -3890,7 +3870,7 @@ describe('defineUrls', () => {
         },
         row: {
           key: 'profile',
-          main: 'https://example.com/{username}/{*}',
+          main: 'https://example.com/{username}{/tail*}',
         },
         isAlias: false,
         isExact: false,
@@ -3906,7 +3886,7 @@ describe('defineUrls', () => {
         params: {},
         row: {
           key: 'editorial',
-          main: 'https://example.com/editorial/{*}',
+          main: 'https://example.com/editorial{/tail*}',
         },
         isAlias: false,
         isExact: false,
@@ -4176,7 +4156,7 @@ describe('defineUrls', () => {
           },
           row: {
             key: 'profile',
-            main: '{root}/{username}/{*}',
+            main: '{root}/{username}{/tail*}',
           },
           isAlias: false,
           isExact: false,

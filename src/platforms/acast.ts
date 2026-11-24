@@ -25,18 +25,21 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'show',
-    main: 'https://play.acast.com/s/{slug}/{*}',
-    aliases: ['https://play.acast.com/$/s/{slug}/{*}'],
+    main: 'https://play.acast.com/s/{slug}{/tail*}',
+    aliases: ['https://play.acast.com/$/s/{slug}{/tail*}'],
   },
   {
     key: 'show',
-    main: 'https://shows.acast.com/$/{slug}/{*}',
-    aliases: ['https://embed.acast.com/$/{slug}/{*}', 'https://player.acast.com/$/{slug}/{*}'],
+    main: 'https://shows.acast.com/$/{slug}{/tail*}',
+    aliases: [
+      'https://embed.acast.com/$/{slug}{/tail*}',
+      'https://player.acast.com/$/{slug}{/tail*}',
+    ],
   },
   {
     key: 'show',
-    main: 'https://shows.acast.com/{slug}/{*}',
-    aliases: ['https://embed.acast.com/{slug}/{*}', 'https://player.acast.com/{slug}/{*}'],
+    main: 'https://shows.acast.com/{slug}{/tail*}',
+    aliases: ['https://embed.acast.com/{slug}{/tail*}', 'https://player.acast.com/{slug}{/tail*}'],
     checks: { slug: /^[^$].*$/ },
   },
 ])

@@ -25,8 +25,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'topic', main: '{scheme}://{blog}.{domain}/topics/{topic}/{*}' },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'topic', main: '{scheme}://{blog}.{domain}/topics/{topic}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 export const twoday = {

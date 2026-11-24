@@ -29,7 +29,7 @@ const pages = pageRows([
   { key: 'topic', main: '{root}/viewtopic.php' },
   { key: 'forum', main: '{root}/viewforum.php?f={forumId}' },
   { key: 'board', main: '{root}' },
-  { key: 'board', main: '{root}/{script}/{*}', checks: { script: /^.+\.(?:php|html?)$/i } },
+  { key: 'board', main: '{root}/{script}{/tail*}', checks: { script: /^.+\.(?:php|html?)$/i } },
 ])
 
 export const phpbb = {

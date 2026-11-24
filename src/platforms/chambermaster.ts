@@ -44,20 +44,20 @@ const feeds = feedRows([
 
 // A chamber's site runs on its own domain, and its first segment names a section.
 const pages = pageRows([
-  { key: 'events', main: '{root}/events/{*}' },
-  { key: 'directory', main: '{root}/list/{*}' },
-  { key: 'jobs', main: '{root}/jobs/{*}' },
-  { key: 'hotDeals', main: '{root}/hotdeals/{*}' },
+  { key: 'events', main: '{root}/events{/tail*}' },
+  { key: 'directory', main: '{root}/list{/tail*}' },
+  { key: 'jobs', main: '{root}/jobs{/tail*}' },
+  { key: 'hotDeals', main: '{root}/hotdeals{/tail*}' },
   {
     key: 'marketSpace',
-    main: '{root}/marketspace/{*}',
+    main: '{root}/marketspace{/tail*}',
     aliases: [
       // The market items feed links its items here, and the page renders the same listing.
-      '{root}/marketplace/{*}',
+      '{root}/marketplace{/tail*}',
     ],
   },
-  { key: 'news', main: '{root}/news/{*}' },
-  { key: 'memberToMember', main: '{root}/membertomember/{*}' },
+  { key: 'news', main: '{root}/news{/tail*}' },
+  { key: 'memberToMember', main: '{root}/membertomember{/tail*}' },
 ])
 
 export const chambermaster = {

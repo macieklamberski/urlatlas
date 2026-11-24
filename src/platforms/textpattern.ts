@@ -19,13 +19,13 @@ const feeds = feedRows([
 // a category under `/category/`, and a messy one names them in `?s=` and `?c=` on any path. An
 // author page and a file download belong to the whole site, and a dotted segment is a file.
 const pages = pageRows([
-  { key: 'category', main: '{root}/{*}?c={category}' },
-  { key: 'section', main: '{root}/{*}?s={section}' },
-  { key: 'category', main: '{root}/category/{category}/{*}' },
-  { key: 'author', main: '{root}/author/{author}/{*}' },
-  { key: 'download', main: '{root}/file_download/{id}/{*}' },
-  { key: 'section', main: '{root}/{section}/{*}', checks: { section: dotlessRegex } },
-  { key: 'site', main: '{root}/{*}' },
+  { key: 'category', main: '{root}{/tail*}?c={category}' },
+  { key: 'section', main: '{root}{/tail*}?s={section}' },
+  { key: 'category', main: '{root}/category/{category}{/tail*}' },
+  { key: 'author', main: '{root}/author/{author}{/tail*}' },
+  { key: 'download', main: '{root}/file_download/{id}{/tail*}' },
+  { key: 'section', main: '{root}/{section}{/tail*}', checks: { section: dotlessRegex } },
+  { key: 'site', main: '{root}{/tail*}' },
 ])
 
 export const textpattern = {

@@ -23,9 +23,9 @@ const feeds = feedRows([
 
 // Every other page of a site, a post included, is a page of the blog.
 const pages = pageRows([
-  { key: 'tag', main: '{scheme}://{host}/tag/{tag}/{*}' },
-  { key: 'author', main: '{scheme}://{host}/author/{author}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
+  { key: 'author', main: '{scheme}://{host}/author/{author}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const ghost = {

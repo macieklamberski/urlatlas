@@ -33,13 +33,13 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'hashtag',
-    main: '{scheme}://{host}/hashtag/{tag}/{*}',
-    aliases: ['{scheme}://{host}/tag/{tag}/{*}'],
+    main: '{scheme}://{host}/hashtag/{tag}{/tail*}',
+    aliases: ['{scheme}://{host}/tag/{tag}{/tail*}'],
   },
-  { key: 'magazine', main: '{scheme}://{host}/{username}/m/{magazine}/{*}' },
-  { key: 'note', main: '{scheme}://{host}/{username}/n/{note}/{*}' },
+  { key: 'magazine', main: '{scheme}://{host}/{username}/m/{magazine}{/tail*}' },
+  { key: 'note', main: '{scheme}://{host}/{username}/n/{note}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/{*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
 export const note = {

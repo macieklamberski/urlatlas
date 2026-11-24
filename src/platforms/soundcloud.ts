@@ -33,7 +33,7 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'user',
-    main: '{scheme}://{host}/{username}/{*}',
+    main: '{scheme}://{host}/{username}{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
 ])

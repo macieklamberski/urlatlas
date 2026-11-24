@@ -60,33 +60,33 @@ const feeds = feedRows([
 // another template, and a chamber of commerce site keeps its pages under /shokokai.
 const pages = pageRows([
   // Every theme prints the site's QR code from r.goope.jp unless the owner hides it.
-  { key: 'qr', main: 'https://r.goope.jp/qr/{*}' },
+  { key: 'qr', main: 'https://r.goope.jp/qr{/tail*}' },
   {
     key: 'members',
-    main: 'https://r.goope.jp/{site}/shokokai/member/{*}',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/member/{*}'],
+    main: 'https://r.goope.jp/{site}/shokokai/member{/tail*}',
+    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/member{/tail*}'],
   },
   {
     key: 'association',
-    main: 'https://r.goope.jp/{site}/shokokai/{*}',
-    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai/{*}'],
+    main: 'https://r.goope.jp/{site}/shokokai{/tail*}',
+    aliases: ['https://r.goope.jp/{site}/t_{templateId}/shokokai{/tail*}'],
   },
-  { key: 'site', main: 'https://r.goope.jp/{site}/{*}' },
-  { key: 'platform', main: '{scheme}://goope.jp/{*}' },
+  { key: 'site', main: 'https://r.goope.jp/{site}{/tail*}' },
+  { key: 'platform', main: '{scheme}://goope.jp{/tail*}' },
   // A favicon uploaded to a site loads from cdn.goope.jp.
-  { key: 'asset', main: '{scheme}://cdn.goope.jp/{*}' },
-  { key: 'platform', main: '{scheme}://{label}.{domain}/{*}' },
+  { key: 'asset', main: '{scheme}://cdn.goope.jp{/tail*}' },
+  { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },
   {
     key: 'members',
-    main: '{root}/shokokai/member/{*}',
-    aliases: ['{root}/t_{templateId}/shokokai/member/{*}'],
+    main: '{root}/shokokai/member{/tail*}',
+    aliases: ['{root}/t_{templateId}/shokokai/member{/tail*}'],
   },
   {
     key: 'association',
-    main: '{root}/shokokai/{*}',
-    aliases: ['{root}/t_{templateId}/shokokai/{*}'],
+    main: '{root}/shokokai{/tail*}',
+    aliases: ['{root}/t_{templateId}/shokokai{/tail*}'],
   },
-  { key: 'site', main: '{root}/{*}' },
+  { key: 'site', main: '{root}{/tail*}' },
 ])
 
 export const goope = {

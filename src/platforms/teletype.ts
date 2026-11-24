@@ -10,7 +10,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://teletype.in/atom/{username}', format: 'atom' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://teletype.in/@{username}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: 'https://teletype.in/@{username}{/tail*}' }])
 
 export const teletype = {
   hosts,

@@ -48,11 +48,11 @@ const pages = pageRows([
   },
   {
     key: 'playlist',
-    main: 'https://www.dailymotion.com/playlist/{id}/{*}',
+    main: 'https://www.dailymotion.com/playlist/{id}{/tail*}',
     checks: { id: wordOrHyphenRegex },
   },
-  { key: 'search', main: 'https://www.dailymotion.com/search/{query}/{*}' },
-  { key: 'channel', main: 'https://www.dailymotion.com/channel/{channel}/{*}' },
+  { key: 'search', main: 'https://www.dailymotion.com/search/{query}{/tail*}' },
+  { key: 'channel', main: 'https://www.dailymotion.com/channel/{channel}{/tail*}' },
   {
     key: 'user',
     main: 'https://www.dailymotion.com/{username}',

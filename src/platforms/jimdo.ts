@@ -13,7 +13,7 @@ const feeds = feedRows([
 ])
 
 // Any page of a site narrowed by `?tag=` lists that tag's posts.
-const pages = pageRows([{ key: 'tag', main: '{root}/{*}?tag={tag}' }])
+const pages = pageRows([{ key: 'tag', main: '{root}{/tail*}?tag={tag}' }])
 
 export const jimdo = {
   hosts,

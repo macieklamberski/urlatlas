@@ -38,7 +38,7 @@ const isSort = (value: string): boolean => {
 
 const checks = { section: isSection, sort: isSort }
 
-// A URL takes the key of the first row it matches, so the /games/{filters*}.xml, /games/{sort}.xml
+// A URL takes the key of the first row it matches, so the /games{/filters*}.xml, /games/{sort}.xml
 // and /{section}.xml rows come after the rows whose feeds they also match. A sort keeps the key of
 // the listing it sorts, so a sorted tag or creator listing is that tag's or creator's feed, and a
 // listing with any other filters is a games listing.
@@ -62,7 +62,7 @@ const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   // The filters row reads a sorted listing too, and the sort row under it only builds one. Above
   // it, the sort check would refuse a single filter that is no sort, as /games/last-7-days.xml.
-  { key: 'games', main: 'https://itch.io/games/{filters*}.xml' },
+  { key: 'games', main: 'https://itch.io/games{/filters*}.xml' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'games', main: 'https://itch.io/games/{sort}.xml' },
   { key: 'games', main: 'https://itch.io/games.xml' },
@@ -85,7 +85,7 @@ const pages = pageRows([
   { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}' },
   {
     key: 'listing',
-    main: 'https://itch.io/games/{filters*}',
+    main: 'https://itch.io/games{/filters*}',
     checks: { filters: isCombinedListing },
   },
   { key: 'creator', main: 'https://itch.io/games/by-{creator}' },
@@ -96,9 +96,9 @@ const pages = pageRows([
   { key: 'games', main: 'https://itch.io/games/{sort}' },
   { key: 'games', main: 'https://itch.io/games' },
   { key: 'devlogs', main: 'https://itch.io/devlogs' },
-  { key: 'section', main: 'https://itch.io/{section}/{*}' },
-  { key: 'home', main: 'https://itch.io/{*}' },
-  { key: 'game', main: '{scheme}://{creator}.{domain}/{game}/{*}' },
+  { key: 'section', main: 'https://itch.io/{section}{/tail*}' },
+  { key: 'home', main: 'https://itch.io{/tail*}' },
+  { key: 'game', main: '{scheme}://{creator}.{domain}/{game}{/tail*}' },
   { key: 'creator', main: '{scheme}://{creator}.{domain}' },
 ])
 

@@ -27,11 +27,11 @@ const feeds = feedRows([
 
 // A second segment under a user is one of their articles, books or scraps.
 const pages = pageRows([
-  { key: 'topic', main: 'https://zenn.dev/topics/{topic}/{*}' },
-  { key: 'publication', main: 'https://zenn.dev/p/{publication}/{*}' },
+  { key: 'topic', main: 'https://zenn.dev/topics/{topic}{/tail*}' },
+  { key: 'publication', main: 'https://zenn.dev/p/{publication}{/tail*}' },
   { key: 'home', main: 'https://zenn.dev' },
   { key: 'user', main: 'https://zenn.dev/{username}' },
-  { key: 'post', main: 'https://zenn.dev/{username}/{*}' },
+  { key: 'post', main: 'https://zenn.dev/{username}{/tail*}' },
 ])
 
 export const zenn = {

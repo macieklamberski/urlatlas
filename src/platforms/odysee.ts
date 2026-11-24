@@ -24,8 +24,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'channel', main: 'https://odysee.com/@{name}:{claimId}/{*}' },
-  { key: 'channel', main: 'https://odysee.com/@{name}/{*}' },
+  { key: 'channel', main: 'https://odysee.com/@{name}:{claimId}{/tail*}' },
+  { key: 'channel', main: 'https://odysee.com/@{name}{/tail*}' },
 ])
 
 export const odysee = {

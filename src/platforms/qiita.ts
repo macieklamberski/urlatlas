@@ -42,12 +42,12 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'tag', main: 'https://qiita.com/tags/{tag}/{*}' },
-  { key: 'organization', main: 'https://qiita.com/organizations/{organization}/{*}' },
-  { key: 'popularItems', main: 'https://qiita.com/popular-items/{*}' },
+  { key: 'tag', main: 'https://qiita.com/tags/{tag}{/tail*}' },
+  { key: 'organization', main: 'https://qiita.com/organizations/{organization}{/tail*}' },
+  { key: 'popularItems', main: 'https://qiita.com/popular-items{/tail*}' },
   // Qiita Zine.
-  { key: 'officialColumns', main: 'https://qiita.com/official-columns/{*}' },
-  { key: 'user', main: 'https://qiita.com/{username}/{*}' },
+  { key: 'officialColumns', main: 'https://qiita.com/official-columns{/tail*}' },
+  { key: 'user', main: 'https://qiita.com/{username}{/tail*}' },
 ])
 
 export const qiita = {

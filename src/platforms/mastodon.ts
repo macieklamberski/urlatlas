@@ -19,49 +19,49 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'tag',
-    main: '{root}/tags/{tag}.rss/{*}',
-    aliases: ['{root}/tags/{tag}.atom/{*}', '{root}/tags/{tag}.json/{*}'],
+    main: '{root}/tags/{tag}.rss{/tail*}',
+    aliases: ['{root}/tags/{tag}.atom{/tail*}', '{root}/tags/{tag}.json{/tail*}'],
   },
-  { key: 'tag', main: '{root}/tags/{tag}/{*}' },
+  { key: 'tag', main: '{root}/tags/{tag}{/tail*}' },
   {
     key: 'profile',
-    main: '{root}/users/{username}.rss/{*}',
-    aliases: ['{root}/users/{username}.atom/{*}', '{root}/users/{username}.json/{*}'],
+    main: '{root}/users/{username}.rss{/tail*}',
+    aliases: ['{root}/users/{username}.atom{/tail*}', '{root}/users/{username}.json{/tail*}'],
   },
-  { key: 'profile', main: '{root}/users/{username}/{*}' },
+  { key: 'profile', main: '{root}/users/{username}{/tail*}' },
   {
     key: 'replies',
-    main: '{root}/@{username}/with_replies/{*}',
+    main: '{root}/@{username}/with_replies{/tail*}',
     aliases: [
-      '{root}/@{username}/with_replies.rss/{*}',
-      '{root}/@{username}/with_replies.atom/{*}',
-      '{root}/@{username}/with_replies.json/{*}',
+      '{root}/@{username}/with_replies.rss{/tail*}',
+      '{root}/@{username}/with_replies.atom{/tail*}',
+      '{root}/@{username}/with_replies.json{/tail*}',
     ],
   },
   {
     key: 'media',
-    main: '{root}/@{username}/media/{*}',
+    main: '{root}/@{username}/media{/tail*}',
     aliases: [
-      '{root}/@{username}/media.rss/{*}',
-      '{root}/@{username}/media.atom/{*}',
-      '{root}/@{username}/media.json/{*}',
+      '{root}/@{username}/media.rss{/tail*}',
+      '{root}/@{username}/media.atom{/tail*}',
+      '{root}/@{username}/media.json{/tail*}',
     ],
   },
   {
     key: 'tagged',
-    main: '{root}/@{username}/tagged/{tag}.rss/{*}',
+    main: '{root}/@{username}/tagged/{tag}.rss{/tail*}',
     aliases: [
-      '{root}/@{username}/tagged/{tag}.atom/{*}',
-      '{root}/@{username}/tagged/{tag}.json/{*}',
+      '{root}/@{username}/tagged/{tag}.atom{/tail*}',
+      '{root}/@{username}/tagged/{tag}.json{/tail*}',
     ],
   },
-  { key: 'tagged', main: '{root}/@{username}/tagged/{tag}/{*}' },
+  { key: 'tagged', main: '{root}/@{username}/tagged/{tag}{/tail*}' },
   {
     key: 'profile',
-    main: '{root}/@{username}.rss/{*}',
-    aliases: ['{root}/@{username}.atom/{*}', '{root}/@{username}.json/{*}'],
+    main: '{root}/@{username}.rss{/tail*}',
+    aliases: ['{root}/@{username}.atom{/tail*}', '{root}/@{username}.json{/tail*}'],
   },
-  { key: 'profile', main: '{root}/@{username}/{*}' },
+  { key: 'profile', main: '{root}/@{username}{/tail*}' },
 ])
 
 export const mastodon = {

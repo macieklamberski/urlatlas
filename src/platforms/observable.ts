@@ -30,10 +30,10 @@ const pages = pageRows([
   },
   {
     key: 'collection',
-    main: 'https://observablehq.com/@{owner}/collection/{collection}/{*}',
-    aliases: ['https://observablehq.com/@{owner}/-/collection/{collection}/{*}'],
+    main: 'https://observablehq.com/@{owner}/collection/{collection}{/tail*}',
+    aliases: ['https://observablehq.com/@{owner}/-/collection/{collection}{/tail*}'],
   },
-  { key: 'user', main: 'https://observablehq.com/@{owner}/{*}' },
+  { key: 'user', main: 'https://observablehq.com/@{owner}{/tail*}' },
 ])
 
 export const observable = {

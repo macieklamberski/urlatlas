@@ -19,9 +19,9 @@ const feeds = feedRows([
 
 // A free site lives under a path on its account host, whose root answers 404.
 const pages = pageRows([
-  { key: 'freeSite', main: '{scheme}://{host}/{site}/{*}' },
+  { key: 'freeSite', main: '{scheme}://{host}/{site}{/tail*}' },
   // Every site loads its scripts from static.parastorage.com, on a custom domain too.
-  { key: 'asset', main: '{scheme}://static.parastorage.com/{*}' },
+  { key: 'asset', main: '{scheme}://static.parastorage.com{/tail*}' },
 ])
 
 export const wix = {

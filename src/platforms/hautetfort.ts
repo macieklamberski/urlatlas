@@ -24,13 +24,13 @@ const feeds = feedRows([
 
 // A category page sits one segment deep or under /archives/category. A dotted segment is a file.
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{blog}.{domain}/archives/category/{category}/{*}' },
+  { key: 'category', main: '{scheme}://{blog}.{domain}/archives/category/{category}{/tail*}' },
   {
     key: 'category',
     main: '{scheme}://{blog}.{domain}/{category}',
     checks: { category: dotlessRegex },
   },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 export const hautetfort = {

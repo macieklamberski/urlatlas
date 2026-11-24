@@ -19,8 +19,8 @@ const pageHosts = {
 const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss/public' }])
 
 const pages = pageRows([
-  { key: 'forum', main: '{scheme}://{forum}.{domain}/{*}' },
-  { key: 'platform', main: '{scheme}://{host}/{*}' },
+  { key: 'forum', main: '{scheme}://{forum}.{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const proboards = {

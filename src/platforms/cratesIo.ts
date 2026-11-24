@@ -16,7 +16,7 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'crate',
-    main: 'https://crates.io/crates/{crate}/{*}',
+    main: 'https://crates.io/crates/{crate}{/tail*}',
     checks: { crate: wordOrHyphenRegex },
   },
   { key: 'home', main: 'https://crates.io' },

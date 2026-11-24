@@ -201,3 +201,25 @@ describe('defineUrls with the URI Templates spelling', () => {
     expect(tail).toBeUndefined()
   })
 })
+
+describe('defineUrls with the old spelling', () => {
+  it('should throw for an open tail with no slash in front of it', () => {
+    const throwing = () => {
+      return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}/{repo}{*}' }])
+    }
+
+    expect(throwing).toThrow(
+      'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
+    )
+  })
+
+  it('should throw for an open tail in the host', () => {
+    const throwing = () => {
+      return defineUrls([{ key: 'repo', main: 'https://{*}.example.com/{owner}' }])
+    }
+
+    expect(throwing).toThrow(
+      'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
+    )
+  })
+})

@@ -37,7 +37,7 @@ const pages = pageRows([
   { key: 'diary', main: 'https://www.bloggang.com/viewdiary.php?id={username}' },
   {
     key: 'blog',
-    main: '{scheme}://{username}.{domain}/{*}',
+    main: '{scheme}://{username}.{domain}{/tail*}',
     checks: { username: isBlogLabel },
   },
 ])

@@ -13,7 +13,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
 export const travellerspoint = {
   hosts,

@@ -27,20 +27,20 @@ const feeds = feedRows([
 // A subdomain is a user's or a publication's own host. A tagged page narrows a publication or a
 // subdomain to one tag.
 const pages = pageRows([
-  { key: 'user', main: 'https://medium.com/@{username}/{*}' },
-  { key: 'tag', main: 'https://medium.com/tag/{tag}/{*}' },
+  { key: 'user', main: 'https://medium.com/@{username}{/tail*}' },
+  { key: 'tag', main: 'https://medium.com/tag/{tag}{/tail*}' },
   {
     key: 'publication',
-    main: 'https://medium.com/{publication}/tagged/{tag}/{*}',
+    main: 'https://medium.com/{publication}/tagged/{tag}{/tail*}',
     checks: { publication: publicationRegex },
   },
   {
     key: 'publication',
-    main: 'https://medium.com/{publication}/{*}',
+    main: 'https://medium.com/{publication}{/tail*}',
     checks: { publication: publicationRegex },
   },
-  { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/tagged/{tag}/{*}' },
-  { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/{*}' },
+  { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/tagged/{tag}{/tail*}' },
+  { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}{/tail*}' },
 ])
 
 export const medium = {

@@ -32,8 +32,8 @@ const feeds = feedRows([
 // The apex is the platform's own portal. The events page of a club, on its own domain too, filters
 // by event type or group as its feed does.
 const pages = pageRows([
-  { key: 'portal', main: 'https://sportsregions.fr/{*}' },
-  { key: 'club', main: '{scheme}://{host}/{*}' },
+  { key: 'portal', main: 'https://sportsregions.fr{/tail*}' },
+  { key: 'club', main: '{scheme}://{host}{/tail*}' },
   { key: 'filtered-events', main: '{root}/evenements?type_id={typeId}&groupe_id={groupId}' },
   { key: 'filtered-events', main: '{root}/evenements?type_id={typeId}' },
   { key: 'filtered-events', main: '{root}/evenements?groupe_id={groupId}' },

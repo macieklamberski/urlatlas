@@ -37,23 +37,23 @@ const pages = pageRows([
   { key: 'blog-tag', main: '{root}/{locale}/blogs/{handle}/tagged/{tag}.atom' },
   {
     key: 'blog-tag',
-    main: '{root}/{locale}/blogs/{handle}/tagged/{tag}/{*}',
+    main: '{root}/{locale}/blogs/{handle}/tagged/{tag}{/tail*}',
     checks: { tag: dotlessRegex },
   },
   { key: 'blog', main: '{root}/{locale}/blogs/{handle}.atom' },
   {
     key: 'blog',
-    main: '{root}/{locale}/blogs/{handle}/{*}',
+    main: '{root}/{locale}/blogs/{handle}{/tail*}',
     checks: { handle: dotlessRegex },
   },
   { key: 'blog-tag', main: '{root}/blogs/{handle}/tagged/{tag}.atom' },
   {
     key: 'blog-tag',
-    main: '{root}/blogs/{handle}/tagged/{tag}/{*}',
+    main: '{root}/blogs/{handle}/tagged/{tag}{/tail*}',
     checks: { tag: dotlessRegex },
   },
   { key: 'blog', main: '{root}/blogs/{handle}.atom' },
-  { key: 'blog', main: '{root}/blogs/{handle}/{*}', checks: { handle: dotlessRegex } },
+  { key: 'blog', main: '{root}/blogs/{handle}{/tail*}', checks: { handle: dotlessRegex } },
 ])
 
 export const shopify = {

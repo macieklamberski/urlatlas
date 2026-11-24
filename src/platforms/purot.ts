@@ -26,7 +26,7 @@ const feeds = feedRows([
   { key: 'user-activity', main: '{scheme}://{host}/changes/profile/{user}?mode=rss' },
 ])
 
-const pages = pageRows([{ key: 'wiki', main: '{scheme}://{wiki}.{domain}/{*}' }])
+const pages = pageRows([{ key: 'wiki', main: '{scheme}://{wiki}.{domain}{/tail*}' }])
 
 export const purot = {
   hosts,

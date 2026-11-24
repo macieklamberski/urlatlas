@@ -61,11 +61,11 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'profile',
-    main: 'https://substack.com/@{username}/{*}',
+    main: 'https://substack.com/@{username}{/tail*}',
     checks: { username: wordOrHyphenRegex },
   },
-  { key: 'section', main: '{scheme}://{host}/s/{slug}/{*}', checks: newsletterChecks },
-  { key: 'newsletter', main: '{scheme}://{host}/{*}', checks: newsletterChecks },
+  { key: 'section', main: '{scheme}://{host}/s/{slug}{/tail*}', checks: newsletterChecks },
+  { key: 'newsletter', main: '{scheme}://{host}{/tail*}', checks: newsletterChecks },
 ])
 
 export const substack = {

@@ -16,17 +16,17 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'live',
-    main: 'https://ch.nicovideo.jp/{channel}/live/{*}',
+    main: 'https://ch.nicovideo.jp/{channel}/live{/tail*}',
     checks: { channel: wordOrHyphenRegex },
   },
   {
     key: 'blomaga',
-    main: 'https://ch.nicovideo.jp/{channel}/blomaga/{*}',
+    main: 'https://ch.nicovideo.jp/{channel}/blomaga{/tail*}',
     checks: { channel: wordOrHyphenRegex },
   },
   {
     key: 'channel',
-    main: 'https://ch.nicovideo.jp/{channel}/{*}',
+    main: 'https://ch.nicovideo.jp/{channel}{/tail*}',
     checks: { channel: wordOrHyphenRegex },
   },
 ])

@@ -56,7 +56,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}/{*}' }])
+const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/tail*}' }])
 
 export const openedition = {
   hosts,

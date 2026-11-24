@@ -59,20 +59,20 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'category',
-    main: '{scheme}://{host}/{username}/category/{categoryId}/{*}',
+    main: '{scheme}://{host}/{username}/category/{categoryId}{/tail*}',
     checks: { username: dotlessRegex, categoryId: digitsRegex },
   },
   {
     key: 'tag',
-    main: '{scheme}://{host}/{username}/tag/{tag}/{*}',
+    main: '{scheme}://{host}/{username}/tag/{tag}{/tail*}',
     checks: { username: dotlessRegex },
   },
   {
     key: 'post',
-    main: '{scheme}://{host}/{username}/{postId}/{*}',
+    main: '{scheme}://{host}/{username}/{postId}{/tail*}',
     checks: { username: dotlessRegex, postId: digitsRegex },
   },
-  { key: 'blog', main: '{scheme}://{host}/{username}/{*}', checks: { username: dotlessRegex } },
+  { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
 export const jinbo = {

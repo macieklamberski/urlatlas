@@ -14,8 +14,8 @@ const feeds = feedRows([
   { key: 'events', main: '{root}/page-{page}/EventModule/{id}/RSS' },
   // A module's feed is its path with `/RSS` after it, which the page row below claims when the
   // path is one segment.
-  { key: 'blog', main: '{root}/{path*}/RSS', isBuildOnly: true },
-  { key: 'events', main: '{root}/{path*}/RSS', isBuildOnly: true },
+  { key: 'blog', main: '{root}{/path*}/RSS', isBuildOnly: true },
+  { key: 'events', main: '{root}{/path*}/RSS', isBuildOnly: true },
   // A blog on the home page serves its feed at the root's `/RSS`.
   { key: 'site', main: '{root}/RSS', isBuildOnly: true },
   {
