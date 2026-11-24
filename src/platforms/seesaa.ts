@@ -18,14 +18,14 @@ const feeds = feedRows([
     format: 'rss',
     checks: { host: stabloHostRegex },
   },
-  { key: 'posts', main: '{scheme}://{host}/index20.rdf', format: 'rss' },
+  { key: 'posts', main: 'https://{host}/index20.rdf', format: 'rss' },
   {
     key: 'posts',
     main: 'http://{host}/index.rdf',
     format: 'rdf',
     checks: { host: stabloHostRegex },
   },
-  { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
+  { key: 'posts', main: 'https://{host}/index.rdf', format: 'rdf' },
   // The podcast feed, RSS 2.0 despite its `.rdf` name. A blog that never set one up mostly
   // answers 404, which discovery drops.
   {
@@ -34,7 +34,7 @@ const feeds = feedRows([
     format: 'rss',
     checks: { host: stabloHostRegex },
   },
-  { key: 'podcast', main: '{scheme}://{host}/index_custom.rdf', format: 'rss' },
+  { key: 'podcast', main: 'https://{host}/index_custom.rdf', format: 'rss' },
 ])
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' }])
