@@ -59,7 +59,17 @@ const feeds = feedRows([
   { key: 'newest', main: '{scheme}://stackexchange.com/feeds/month' },
 ])
 
-const pages = pageRows([])
+// A tag page takes its sort from `sort` or `tab`. The network host serves only its home page.
+const pages = pageRows([
+  { key: 'tag', main: '{scheme}://{host}/questions/tagged/{tag}{/tail*}?sort={sort}' },
+  { key: 'tag', main: '{scheme}://{host}/questions/tagged/{tag}{/tail*}?tab={sort}' },
+  { key: 'tag', main: '{scheme}://{host}/questions/tagged/{tag}{/tail*}' },
+  { key: 'question', main: '{scheme}://{host}/questions/{questionId}{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/users/{userId}{/tail*}' },
+  { key: 'collective', main: '{scheme}://{host}/collectives/{collective}{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}/' },
+  { key: 'home', main: '{scheme}://stackexchange.com/' },
+])
 
 export const stackExchange = {
   hosts,
