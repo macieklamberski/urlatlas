@@ -1,0 +1,220 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { discuz, discuzLegacy } from './discuz.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/forum.php?mod=rss',
+  'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0',
+  'https://example.com/forum/forum.php?auth=0&fid=22&mod=rss',
+  'https://example.com/rss.php?auth=0',
+  'https://example.com/forum/rss.php?fid=22&auth=0',
+  'https://example.com/forum/rss.php?auth=0&fid=22',
+  'https://example.com/forum-22-1.html',
+]
+
+describe('discuz', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(discuz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a board', () => {
+      const value = {
+        root: 'https://example.com',
+        boardId: '22',
+      }
+      const expected = 'https://example.com/forum.php?auth=0&fid=22&mod=rss'
+
+      expect(discuz.feeds.getFeedUrl('board', value)).toBe(expected)
+    })
+
+    it('should build the feed of a board under a root with an install directory', () => {
+      const value = {
+        root: 'https://example.com/forum/',
+        boardId: '22',
+      }
+      const expected = 'https://example.com/forum/forum.php?auth=0&fid=22&mod=rss'
+
+      expect(discuz.feeds.getFeedUrl('board', value)).toBe(expected)
+    })
+
+    it('should return undefined for the board feed without a board id', () => {
+      const value = { root: 'https://example.com' }
+
+      expect(discuz.feeds.getFeedUrl('board', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the board feed without a root', () => {
+      const value = { boardId: '22' }
+
+      expect(discuz.feeds.getFeedUrl('board', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a site', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/forum.php?mod=rss'
+
+      expect(discuz.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should keep the http scheme of a root', () => {
+      const value = { root: 'http://example.org/forum' }
+      const expected = 'http://example.org/forum/forum.php?mod=rss'
+
+      expect(discuz.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should return undefined for the site feed without a root', () => {
+      const value = {}
+
+      expect(discuz.feeds.getFeedUrl('site', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a board with its hint', () => {
+      const value = {
+        root: 'https://example.com',
+        boardId: '22',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/forum.php?auth=0&fid=22&mod=rss',
+        hint: { key: 'discuz:board' },
+      }
+
+      expect(discuz.feeds.getFeedEntry('board', value)).toEqual(expected)
+    })
+
+    it('should return the feed of a site with its hint', () => {
+      const value = { root: 'https://example.com' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/forum.php?mod=rss',
+        hint: { key: 'discuz:site' },
+      }
+
+      expect(discuz.feeds.getFeedEntry('site', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the site feed at the origin of a page', () => {
+      const value = 'https://example.com/forum-22-1.html'
+      const expected = 'https://example.com/forum.php?mod=rss'
+      const pageFeeds = discuz.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
+    })
+
+    it('should build the board feed under a root passed for a page', () => {
+      const value = 'https://example.com/forum/forum-22-1.html'
+      const params = {
+        root: 'https://example.com/forum',
+        boardId: '22',
+      }
+      const expected = 'https://example.com/forum/forum.php?auth=0&fid=22&mod=rss'
+      const pageFeeds = discuz.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('board', params)).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedValues)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [discuz, discuzLegacy])).toBeUndefined()
+    })
+  })
+})
+
+describe('discuzLegacy', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(discuzLegacy.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the feed of a board', () => {
+      const value = {
+        root: 'https://example.com',
+        boardId: '22',
+      }
+      const expected = 'https://example.com/rss.php?auth=0&fid=22'
+
+      expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBe(expected)
+    })
+
+    it('should build the feed of a board under a root with an install directory', () => {
+      const value = {
+        root: 'https://example.com/forum/',
+        boardId: '22',
+      }
+      const expected = 'https://example.com/forum/rss.php?auth=0&fid=22'
+
+      expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBe(expected)
+    })
+
+    it('should return undefined for the board feed without a board id', () => {
+      const value = { root: 'https://example.com' }
+
+      expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a site', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/rss.php?auth=0'
+
+      expect(discuzLegacy.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should keep the http scheme of a root', () => {
+      const value = { root: 'http://example.org/forum' }
+      const expected = 'http://example.org/forum/rss.php?auth=0'
+
+      expect(discuzLegacy.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
+    it('should return undefined for the site feed without a root', () => {
+      const value = {}
+
+      expect(discuzLegacy.feeds.getFeedUrl('site', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the feed of a board with the hint of the platform', () => {
+      const value = {
+        root: 'https://example.com',
+        boardId: '22',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/rss.php?auth=0&fid=22',
+        hint: { key: 'discuz:board' },
+      }
+
+      expect(discuzLegacy.feeds.getFeedEntry('board', value)).toEqual(expected)
+    })
+
+    it('should return the feed of a site with the hint of the platform', () => {
+      const value = { root: 'https://example.com' }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/rss.php?auth=0',
+        hint: { key: 'discuz:site' },
+      }
+
+      expect(discuzLegacy.feeds.getFeedEntry('site', value)).toEqual(expected)
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should build the site feed at the origin of a page', () => {
+      const value = 'https://example.com/forum-22-1.html'
+      const expected = 'https://example.com/rss.php?auth=0'
+      const pageFeeds = discuzLegacy.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
+    })
+  })
+})

@@ -1,0 +1,354 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { sapoBlogs } from './sapoBlogs.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://bob.blogs.sapo.pt/data/rss', { key: 'sapo-blogs:posts', format: 'rss' }],
+  ['https://bob.blogs.sapo.pt/data/atom', { key: 'sapo-blogs:posts', format: 'atom' }],
+  ['http://bob.blogs.sapo.pt/data/rss', { key: 'sapo-blogs:posts', format: 'rss' }],
+  ['https://bob.blogs.sapo.pt/data/rss?tag=compal', { key: 'sapo-blogs:tag' }],
+  ['https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio+costa', { key: 'sapo-blogs:tag' }],
+  ['https://alice.blogs.sapo.pt/data/rss?tag=antónio%20costa', { key: 'sapo-blogs:tag' }],
+  ['https://blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
+  ['https://blogs.sapo.pt/commentsrss.bml?blog=dave_blog', { key: 'sapo-blogs:comments' }],
+  ['http://blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
+  ['https://www.blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
+  [
+    'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
+    { key: 'sapo-blogs:post-comments' },
+  ],
+  [
+    'https://blogs.sapo.pt/commentsrss.bml?ditemid=62534&blog=21ng',
+    { key: 'sapo-blogs:post-comments' },
+  ],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'http://blogs.sapo.pt/commentsrss.bml?blog=carol',
+    'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
+  ],
+  [
+    'https://www.blogs.sapo.pt/commentsrss.bml?blog=carol',
+    'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
+  ],
+  [
+    'https://blogs.sapo.pt/commentsrss.bml?ditemid=62534&blog=21ng',
+    'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
+  ],
+]
+
+const feedLeftAloneUrls = [
+  'https://bob.blogs.sapo.pt/data/rss',
+  'http://bob.blogs.sapo.pt/data/rss',
+  'https://bob.blogs.sapo.pt/data/atom',
+  'https://bob.blogs.sapo.pt/data/rss?tag=compal',
+  'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio+costa',
+  'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
+  'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
+  'http://blogs.sapo.pt/commentsrss.bml',
+  'https://example.com/data/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
+  [
+    'https://alice.blogs.sapo.pt/2024/05/',
+    'blog',
+    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/a-new-address-1234567',
+    'post',
+    { host: 'alice.blogs.sapo.pt', slug: 'a-new-address', postId: '1234567', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/12345.html',
+    'post',
+    { host: 'alice.blogs.sapo.pt', postId: '12345', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/blogs',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: ['blogs'], scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/ant%C3%B3nio+costa',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: ['antónio+costa'], scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: ['fim+de+ano+2010', '11'], scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/TAG/blogs',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: ['blogs'], scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/?skip=20&tag=ant%C3%B3nio+costa',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/?skip=20&tag=',
+    'blog',
+    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/a-new-address-123',
+    'post',
+    { host: 'alice.blogs.sapo.pt', slug: 'a-new-address', postId: '123', scheme: 'https' },
+  ],
+  ['http://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'http' }],
+  [
+    'https://alice.blogs.sapo.pt/tag/don%27t+kill+%28me%29%21',
+    'tag',
+    { host: 'alice.blogs.sapo.pt', tag: ["don't+kill+(me)!"], scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.alice.blogs.sapo.pt/',
+  'https://www.blogs.sapo.pt/',
+  'https://blogs.sapo.pt/',
+  'https://alice.sapo.pt/',
+  'https://example.com/',
+  'not-a-url',
+]
+
+describe('sapoBlogs', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(sapoBlogs.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://alice.blogs.sapo.pt/tag/blogs'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://bob.blogs.sapo.pt/12345.html'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog home page', () => {
+      const value = 'https://bob.blogs.sapo.pt/'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a path no row names below data', () => {
+      const value = 'https://bob.blogs.sapo.pt/data/rss2'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog query on another apex path', () => {
+      const value = 'https://blogs.sapo.pt/?blog=alice'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a comments feed without a blog', () => {
+      const value = 'https://blogs.sapo.pt/commentsrss.bml'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a comments feed with a post id and no blog', () => {
+      const value = 'https://blogs.sapo.pt/commentsrss.bml?ditemid=62534'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the comments path on a blog host', () => {
+      const value = 'https://bob.blogs.sapo.pt/commentsrss.bml?blog=carol'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts path on the apex', () => {
+      const value = 'https://blogs.sapo.pt/data/rss'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts path on the www host', () => {
+      const value = 'https://www.blogs.sapo.pt/data/rss'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts path on a nested subdomain', () => {
+      const value = 'https://news.alice.blogs.sapo.pt/data/rss'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/data/rss'
+
+      expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of the blog a page is on', () => {
+      const value = 'https://bob.blogs.sapo.pt/12345.html'
+      const params = {}
+      const expected = 'https://bob.blogs.sapo.pt/data/rss'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of the blog a page is on', () => {
+      const value = 'https://bob.blogs.sapo.pt/12345.html'
+      const params = {}
+      const expected = 'https://bob.blogs.sapo.pt/data/atom'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http page', () => {
+      const value = 'http://bob.blogs.sapo.pt/'
+      const params = {}
+      const expected = 'http://bob.blogs.sapo.pt/data/rss'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(sapoBlogs.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
+    it('should build the feed of a tag', () => {
+      const value = 'https://bob.blogs.sapo.pt/tag/compal'
+      const params = { tag: 'compal' }
+      const expected = 'https://bob.blogs.sapo.pt/data/rss?tag=compal'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+    })
+
+    it('should encode a space and a non-ASCII letter in a tag', () => {
+      const value = 'https://alice.blogs.sapo.pt/'
+      const params = { tag: 'antónio costa' }
+      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+    })
+
+    it('should encode an ampersand in a tag', () => {
+      const value = 'https://alice.blogs.sapo.pt/'
+      const params = { tag: 'a&b' }
+      const expected = 'https://alice.blogs.sapo.pt/data/rss?tag=a%26b'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = 'https://alice.blogs.sapo.pt/'
+      const params = {}
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
+    })
+
+    it('should build the comments feed of a blog', () => {
+      const value = { blog: 'carol' }
+      const expected = 'https://blogs.sapo.pt/commentsrss.bml?blog=carol'
+
+      expect(sapoBlogs.feeds.getFeedUrl('comments', value)).toBe(expected)
+    })
+
+    it('should build the comments feed over https on an http page', () => {
+      const value = 'http://bob.blogs.sapo.pt/'
+      const params = { blog: 'bob' }
+      const expected = 'https://blogs.sapo.pt/commentsrss.bml?blog=bob'
+      const pageFeeds = sapoBlogs.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('comments', params)).toBe(expected)
+    })
+
+    it('should return undefined for the comments feed without a blog', () => {
+      const value = {}
+
+      expect(sapoBlogs.feeds.getFeedUrl('comments', value)).toBeUndefined()
+    })
+
+    it('should build the comments feed of a post', () => {
+      const value = {
+        blog: '21ng',
+        postId: '62534',
+      }
+      const expected = 'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534'
+
+      expect(sapoBlogs.feeds.getFeedUrl('post-comments', value)).toBe(expected)
+    })
+
+    it('should return undefined for the post comments feed without a post id', () => {
+      const value = { blog: '21ng' }
+
+      expect(sapoBlogs.feeds.getFeedUrl('post-comments', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the post comments feed without a blog', () => {
+      const value = { postId: '62534' }
+
+      expect(sapoBlogs.feeds.getFeedUrl('post-comments', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the comments feed of a post with its hint', () => {
+      const value = {
+        blog: '21ng',
+        postId: '62534',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
+        hint: { key: 'sapo-blogs:post-comments' },
+      }
+
+      expect(sapoBlogs.feeds.getFeedEntry('post-comments', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [sapoBlogs])).toBe(expected)
+    })
+
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [sapoBlogs])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sapoBlogs.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sapoBlogs.pages.read(value)).toBeUndefined()
+    })
+  })
+})

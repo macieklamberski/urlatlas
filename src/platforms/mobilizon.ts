@@ -1,0 +1,22 @@
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
+import { feedRows, pageRows } from '../utils/rows.js'
+
+// Mobilizon is self-hosted and known only by its page marker, so nothing in a feed URL names it
+// and the table only builds.
+const feeds = feedRows([
+  { key: 'group', main: '{root}/@{group}/feed/atom' },
+  { key: 'instance', main: '{root}/feed/instance/atom' },
+])
+
+// Every page outside a group is the instance's.
+const pages = pageRows([
+  { key: 'group', main: '{root}/@{group}/{*}' },
+  { key: 'instance', main: '{root}/{*}' },
+])
+
+export const mobilizon = {
+  feeds: defineFeedUrls('mobilizon', feeds),
+  pages: definePageUrls(pages),
+} satisfies Platform

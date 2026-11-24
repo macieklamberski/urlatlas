@@ -1,0 +1,266 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
+import { dreamwidth } from './dreamwidth.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.dreamwidth.org/data/rss', { key: 'dreamwidth:posts', format: 'rss' }],
+  ['https://alice.dreamwidth.org/data/rss/', { key: 'dreamwidth:posts', format: 'rss' }],
+  ['http://alice.dreamwidth.org/data/rss', { key: 'dreamwidth:posts', format: 'rss' }],
+  ['https://alice.dreamwidth.org/data/atom', { key: 'dreamwidth:posts', format: 'atom' }],
+  ['https://alice-b.dreamwidth.org/data/atom', { key: 'dreamwidth:posts', format: 'atom' }],
+  [
+    'https://alice.dreamwidth.org/data/rss?tag=feedback',
+    { key: 'dreamwidth:posts-tag', format: 'rss' },
+  ],
+  ['https://bob.dreamwidth.org/data/rss?tag=café', { key: 'dreamwidth:posts-tag', format: 'rss' }],
+  [
+    'https://alice.dreamwidth.org/data/atom?tag=fandom%3A+example',
+    { key: 'dreamwidth:posts-tag', format: 'atom' },
+  ],
+  [
+    'https://alice.dreamwidth.org/data/atom/?tag=news',
+    { key: 'dreamwidth:posts-tag', format: 'atom' },
+  ],
+  ['https://alice.dreamwidth.org/data/userpics', { key: 'dreamwidth:userpics', format: 'atom' }],
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.dreamwidth.org/data/rss',
+  'http://alice.dreamwidth.org/data/rss',
+  'https://alice.dreamwidth.org/data/rss/',
+  'https://alice.dreamwidth.org/data/atom',
+  'https://alice.dreamwidth.org/data/rss?tag=feedback',
+  'https://alice.dreamwidth.org/data/userpics',
+  'https://alice.dreamwidth.org/tag/feedback',
+  'https://example.com/data/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.dreamwidth.org/',
+    'journal',
+    { host: 'example.dreamwidth.org', scheme: 'https' },
+  ],
+  [
+    'https://www.dreamwidth.org/users/alice/tag/books',
+    'journal',
+    { username: 'alice', tag: 'books' },
+  ],
+  [
+    'https://example.dreamwidth.org/tag/books',
+    'journal',
+    { host: 'example.dreamwidth.org', tag: 'books', scheme: 'https' },
+  ],
+  ['https://www.dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
+  ['https://dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
+  ['https://alice.dreamwidth.org', 'journal', { host: 'alice.dreamwidth.org', scheme: 'https' }],
+  ['https://www.dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
+  ['https://www.dreamwidth.org/~carol-jones', 'journal', { username: 'carol-jones' }],
+  ['https://dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
+  ['https://www.dreamwidth.org/~carol@alice', 'journal', { username: 'carol@alice' }],
+  ['https://www.dreamwidth.org/~www', 'journal', { username: 'www' }],
+  ['http://alice.dreamwidth.org', 'journal', { host: 'alice.dreamwidth.org', scheme: 'http' }],
+  [
+    'https://alice.dreamwidth.org/123456.html',
+    'journal',
+    { host: 'alice.dreamwidth.org', scheme: 'https' },
+  ],
+  [
+    'https://bob.dreamwidth.org/tag/ghc09',
+    'journal',
+    { host: 'bob.dreamwidth.org', tag: 'ghc09', scheme: 'https' },
+  ],
+  [
+    'https://bob.dreamwidth.org/tag/caf%C3%A9',
+    'journal',
+    { host: 'bob.dreamwidth.org', tag: 'café', scheme: 'https' },
+  ],
+  ['https://www.dreamwidth.org/Users/carol_jones', 'journal', { username: 'carol_jones' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.dreamwidth.org/',
+  'https://www.dreamwidth.org/users/robots.txt',
+  'https://example.com/',
+  'https://blog.example.dreamwidth.org',
+  'https://www.alice.dreamwidth.org',
+  'https://www.dreamwidth.org',
+  'https://dreamwidth.org',
+  'https://example.com',
+  'https://www.dreamwidth.org/~..',
+  'https://www.dreamwidth.org/random',
+  'not-a-url',
+]
+
+describe('dreamwidth', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(dreamwidth.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a tag page of a journal', () => {
+      const value = 'https://alice.dreamwidth.org/tag/feedback'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the journal home', () => {
+      const value = 'https://alice.dreamwidth.org/'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another path under /data', () => {
+      const value = 'https://alice.dreamwidth.org/data/foaf'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested subdomain', () => {
+      const value = 'https://blog.example.dreamwidth.org/data/rss'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on www', () => {
+      const value = 'https://www.dreamwidth.org/data/rss'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://dreamwidth.org/data/rss'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/data/rss'
+
+      expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of the journal a tag page is on', () => {
+      const value = 'https://alice.dreamwidth.org/tag/feedback'
+      const params = {}
+      const expected = 'https://alice.dreamwidth.org/data/rss'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a journal', () => {
+      const value = 'https://alice.dreamwidth.org/'
+      const params = {}
+      const expected = 'https://alice.dreamwidth.org/data/atom'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the userpics feed of a journal', () => {
+      const value = 'https://alice.dreamwidth.org/'
+      const params = {}
+      const expected = 'https://alice.dreamwidth.org/data/userpics'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tag', () => {
+      const value = 'https://alice.dreamwidth.org/tag/feedback'
+      const params = { tag: 'feedback' }
+      const expected = 'https://alice.dreamwidth.org/data/rss?tag=feedback'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+    })
+
+    it('should keep a colon and encode a space in the tag of an Atom tag feed', () => {
+      const value = 'https://alice.dreamwidth.org/'
+      const params = { tag: 'fandom: example' }
+      const expected = 'https://alice.dreamwidth.org/data/atom?tag=fandom:%20example'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+    })
+
+    it('should encode a non-ASCII letter in a tag', () => {
+      const value = 'https://alice.dreamwidth.org/'
+      const params = { tag: 'café' }
+      const expected = 'https://alice.dreamwidth.org/data/rss?tag=caf%C3%A9'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http journal', () => {
+      const value = 'http://alice.dreamwidth.org/'
+      const params = {}
+      const expected = 'http://alice.dreamwidth.org/data/rss'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build on the journal host given for a page on the www host', () => {
+      const value = 'https://www.dreamwidth.org/users/alice_b'
+      const params = { host: 'alice-b.dreamwidth.org' }
+      const expected = 'https://alice-b.dreamwidth.org/data/rss'
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = 'https://alice.dreamwidth.org/'
+      const params = {}
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = {}
+
+      expect(dreamwidth.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the userpics feed of a journal with its hint', () => {
+      const value = 'https://alice.dreamwidth.org/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: 'https://alice.dreamwidth.org/data/userpics',
+        hint: { key: 'dreamwidth:userpics', format: 'atom' },
+      }
+      const pageFeeds = dreamwidth.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedEntry('userpics', params, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [dreamwidth])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = dreamwidth.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(dreamwidth.pages.read(value)).toBeUndefined()
+    })
+  })
+})

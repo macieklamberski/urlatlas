@@ -1,0 +1,280 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase } from './cases.js'
+import { livejournal } from './livejournal.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
+  ['http://alice-b.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  ['https://alice.livejournal.com/data/atom', { key: 'livejournal:posts', format: 'atom' }],
+  [
+    'https://alice-b.livejournal.com/data/userpics',
+    { key: 'livejournal:userpics', format: 'atom' },
+  ],
+  [
+    'https://alice.livejournal.com/data/rss?tag=music',
+    { key: 'livejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://alice.livejournal.com/data/rss?tag=café',
+    { key: 'livejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://alice.livejournal.com/data/atom?tag=film',
+    { key: 'livejournal:posts-tag', format: 'atom' },
+  ],
+  ['https://users.livejournal.com/-bob-/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  ['http://users.livejournal.com/-bob-/data/rss', { key: 'livejournal:posts', format: 'rss' }],
+  ['https://users.livejournal.com/-alice-/data/atom', { key: 'livejournal:posts', format: 'atom' }],
+  [
+    'https://users.livejournal.com/-bob-/data/userpics',
+    { key: 'livejournal:userpics', format: 'atom' },
+  ],
+  [
+    'https://users.livejournal.com/-bob-/data/rss?tag=%D1%84%D0%B8%D0%BB%D1%8C%D0%BC%D1%8B',
+    { key: 'livejournal:posts-tag', format: 'rss' },
+  ],
+  [
+    'https://users.livejournal.com/--alice/data/atom?tag=film',
+    { key: 'livejournal:posts-tag', format: 'atom' },
+  ],
+  [
+    'https://community.livejournal.com/alice/data/atom',
+    { key: 'livejournal:posts', format: 'atom' },
+  ],
+  [
+    'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
+    { key: 'livejournal:posts-tag', format: 'rss' },
+  ],
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.livejournal.com/data/rss',
+  'https://alice.livejournal.com/data/rss/',
+  'https://alice.livejournal.com/data/atom',
+  'https://alice.livejournal.com/data/rss?tag=music',
+  'https://alice.livejournal.com/data/userpics',
+  'https://users.livejournal.com/-bob-/data/rss',
+  'http://users.livejournal.com/-bob-/data/rss',
+  'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
+  'https://alice.livejournal.com/tag/music',
+  'https://example.com/data/rss',
+]
+
+describe('livejournal', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(livejournal.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for the journal home', () => {
+      const value = 'https://alice.livejournal.com/'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page of a journal', () => {
+      const value = 'https://alice.livejournal.com/tag/music'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another path under /data', () => {
+      const value = 'https://alice.livejournal.com/data/foaf'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a path on a journal subdomain', () => {
+      const value = 'https://alice.livejournal.com/bob/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a journal page on the users host', () => {
+      const value = 'https://users.livejournal.com/-bob-/'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed two segments deep on the users host', () => {
+      const value = 'https://users.livejournal.com/-bob-/extra/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the mobile host', () => {
+      const value = 'https://m.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on the syndication host', () => {
+      const value = 'https://syndicated.livejournal.com/data/atom'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a dotted name on the users host', () => {
+      const value = 'https://users.livejournal.com/robots.txt/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a nested image host', () => {
+      const value = 'https://ic.pics.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on www', () => {
+      const value = 'https://www.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a users path on www', () => {
+      const value = 'https://www.livejournal.com/users/bob/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex', () => {
+      const value = 'https://livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under a path on a users host of another site', () => {
+      const value = 'https://users.example.com/bob/data/rss'
+
+      expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed from the root of a journal', () => {
+      const value = { root: 'https://alice.livejournal.com' }
+      const expected = 'https://alice.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed from the root of a journal', () => {
+      const value = { root: 'https://alice.livejournal.com' }
+      const expected = 'https://alice.livejournal.com/data/atom'
+
+      expect(livejournal.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the userpics feed from the root of a journal', () => {
+      const value = { root: 'https://alice.livejournal.com' }
+      const expected = 'https://alice.livejournal.com/data/userpics'
+
+      expect(livejournal.feeds.getFeedUrl('userpics', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tag', () => {
+      const value = {
+        root: 'https://alice.livejournal.com',
+        tag: 'music',
+      }
+      const expected = 'https://alice.livejournal.com/data/rss?tag=music'
+
+      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'rss')).toBe(expected)
+    })
+
+    it('should keep a colon and encode a space in the tag of an Atom tag feed', () => {
+      const value = {
+        root: 'https://alice.livejournal.com',
+        tag: 'title: example',
+      }
+      const expected = 'https://alice.livejournal.com/data/atom?tag=title:%20example'
+
+      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'atom')).toBe(expected)
+    })
+
+    it('should encode a non-ASCII letter in a tag', () => {
+      const value = {
+        root: 'https://alice.livejournal.com',
+        tag: 'café',
+      }
+      const expected = 'https://alice.livejournal.com/data/rss?tag=caf%C3%A9'
+
+      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the posts feed under the path of a journal on the users host', () => {
+      const value = { root: 'https://users.livejournal.com/-alice-' }
+      const expected = 'https://users.livejournal.com/-alice-/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the tag feed under the path of a journal on the users host', () => {
+      const value = {
+        root: 'https://users.livejournal.com/-alice-',
+        tag: 'film',
+      }
+      const expected = 'https://users.livejournal.com/-alice-/data/atom?tag=film'
+
+      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'atom')).toBe(expected)
+    })
+
+    it('should build on the origin of a journal page with its http scheme', () => {
+      const value = 'http://alice-b.livejournal.com/123456.html'
+      const params = {}
+      const expected = 'http://alice-b.livejournal.com/data/rss'
+      const pageFeeds = livejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build on the root given for a page on the www host', () => {
+      const value = 'https://www.livejournal.com/users/alice_'
+      const params = { root: 'https://users.livejournal.com/alice-' }
+      const expected = 'https://users.livejournal.com/alice-/data/rss'
+      const pageFeeds = livejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed without a tag', () => {
+      const value = { root: 'https://alice.livejournal.com' }
+
+      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a root', () => {
+      const value = {}
+
+      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the userpics feed of a journal with its hint', () => {
+      const value = { root: 'https://alice.livejournal.com' }
+      const expected: FeedEntry = {
+        uri: 'https://alice.livejournal.com/data/userpics',
+        hint: { key: 'livejournal:userpics', format: 'atom' },
+      }
+
+      expect(livejournal.feeds.getFeedEntry('userpics', value, 'atom')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [livejournal])).toBeUndefined()
+    })
+  })
+})

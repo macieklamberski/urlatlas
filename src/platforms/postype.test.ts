@@ -1,0 +1,208 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { postype } from './postype.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.postype.com/@example/rss', { key: 'postype:posts' }],
+  ['https://postype.com/@example/rss', { key: 'postype:posts' }],
+  ['https://www.postype.com/@example/rss/', { key: 'postype:posts' }],
+  ['http://www.postype.com/@example/rss', { key: 'postype:posts' }],
+  ['https://example.postype.com/rss', { key: 'postype:posts' }],
+  ['http://example.postype.com/rss', { key: 'postype:posts' }],
+  ['https://example.postype.com/rss/', { key: 'postype:posts' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+  ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.postype.com/',
+    'subdomain',
+    { channel: 'example', domain: 'postype.com', scheme: 'https' },
+  ],
+  [
+    'http://example.postype.com/',
+    'subdomain',
+    { channel: 'example', domain: 'postype.com', scheme: 'http' },
+  ],
+  ['https://www.postype.com/@example', 'channel', { channel: 'example' }],
+  ['https://postype.com/@example', 'channel', { channel: 'example' }],
+  ['https://www.postype.com/@example/post/23216701', 'post', { channel: 'example' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.postype.com/@',
+  'https://www.postype.com/explore',
+  'https://www.postype.com/',
+  'https://a.b.postype.com',
+  'https://example.com/@example',
+  'not-a-url',
+]
+
+describe('postype', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(postype.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a channel page', () => {
+      const value = 'https://www.postype.com/@example'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a post page', () => {
+      const value = 'https://www.postype.com/@example/post/23216701'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the home of a channel subdomain', () => {
+      const value = 'https://example.postype.com/'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the www host without a channel', () => {
+      const value = 'https://www.postype.com/rss'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the apex domain without a channel', () => {
+      const value = 'https://postype.com/rss'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed path without the at sign', () => {
+      const value = 'https://www.postype.com/example/rss'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed path on a channel subdomain', () => {
+      const value = 'https://example.postype.com/@example/rss'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a nested subdomain', () => {
+      const value = 'https://a.b.postype.com/rss'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed path on another host', () => {
+      const value = 'https://example.com/@example/rss'
+
+      expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed of a channel', () => {
+      const value = { channel: 'example' }
+      const expected = 'https://www.postype.com/@example/rss'
+
+      expect(postype.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should build the posts feed on the channel subdomain a page is on', () => {
+      const value = 'https://example.postype.com/'
+      const expected = 'https://example.postype.com/rss'
+      const pageFeeds = postype.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should keep the scheme of an http channel subdomain', () => {
+      const value = 'http://example.postype.com/'
+      const expected = 'http://example.postype.com/rss'
+      const pageFeeds = postype.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
+    })
+
+    it('should build the posts feed on www.postype.com for a channel given on a subdomain page', () => {
+      const value = 'https://example.postype.com/'
+      const params = { channel: 'example' }
+      const expected = 'https://www.postype.com/@example/rss'
+      const pageFeeds = postype.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a channel or a page', () => {
+      const value = {}
+
+      expect(postype.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the channel feed alone without a page', () => {
+      const value = { channel: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://www.postype.com/@example/rss',
+        hint: { key: 'postype:posts' },
+      }
+
+      expect(postype.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+    })
+
+    it('should add the feed of the channel subdomain a page is on', () => {
+      const value = 'https://example.postype.com/'
+      const params = { channel: 'example' }
+      const expected: FeedEntry = {
+        uri: ['https://www.postype.com/@example/rss', 'https://example.postype.com/rss'],
+        hint: { key: 'postype:posts' },
+      }
+      const pageFeeds = postype.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [postype])).toBe(expected)
+    })
+
+    it('should return undefined for a channel feed already on its main URL', () => {
+      const value = 'https://www.postype.com/@example/rss'
+
+      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed with a trailing slash', () => {
+      const value = 'https://www.postype.com/@example/rss/'
+
+      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
+    })
+
+    it('should return undefined for a channel feed path on another host', () => {
+      const value = 'http://example.com/@example/rss'
+
+      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = postype.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(postype.pages.read(value)).toBeUndefined()
+    })
+  })
+})

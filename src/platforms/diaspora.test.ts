@@ -1,0 +1,151 @@
+import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
+import { diaspora } from './diaspora.js'
+
+const pageCases: Array<PageCase> = [
+  ['https://example.org/u/alice', 'user', { username: 'alice', root: 'https://example.org' }],
+  ['https://example.org/U/alice', 'user', { username: 'alice', root: 'https://example.org' }],
+  [
+    'https://example.org/u/alice.atom',
+    'user',
+    { username: 'alice.atom', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice',
+    'public',
+    { username: 'alice', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice.atom',
+    'public',
+    { username: 'alice', format: 'atom', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice.atom.atom',
+    'public',
+    { username: 'alice.atom', format: 'atom', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/public/alice.123',
+    'public',
+    { username: 'alice', format: '123', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/people/a6d160218ed02ee7',
+    'people',
+    { username: 'a6d160218ed02ee7', root: 'https://example.org' },
+  ],
+  [
+    'https://example.org/People/a6d160218ed02ee7',
+    'people',
+    { username: 'a6d160218ed02ee7', root: 'https://example.org' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.org/stream',
+  'https://example.org/',
+  'not-a-url',
+]
+
+describe('diaspora', () => {
+  describe('getFeedHint', () => {
+    it('should return undefined for a feed on a pod, which nothing in the URL names', () => {
+      const value = 'https://example.org/public/alice.atom'
+
+      expect(diaspora.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a profile page', () => {
+      const value = 'https://example.org/u/alice'
+
+      expect(diaspora.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the posts feed on the pod of a profile page', () => {
+      const value = 'https://example.org/u/alice'
+      const params = { username: 'alice' }
+      const expected = 'https://example.org/public/alice.atom'
+      const pageFeeds = diaspora.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should keep the scheme of an http pod', () => {
+      const value = 'http://example.org/people/a6d160218ed02ee7'
+      const params = { username: 'alice' }
+      const expected = 'http://example.org/public/alice.atom'
+      const pageFeeds = diaspora.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should keep a dot in the username', () => {
+      const value = 'https://example.org/u/alice.atom'
+      const params = { username: 'alice.atom' }
+      const expected = 'https://example.org/public/alice.atom.atom'
+      const pageFeeds = diaspora.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should encode a slash in the username', () => {
+      const value = 'https://example.org/u/alice'
+      const params = { username: '../alice' }
+      const expected = 'https://example.org/public/..%2Falice.atom'
+      const pageFeeds = diaspora.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed without a username', () => {
+      const value = 'https://example.org/u/alice'
+      const params = {}
+      const pageFeeds = diaspora.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a page', () => {
+      const value = { username: 'alice' }
+
+      expect(diaspora.feeds.getFeedUrl('posts', value)).toBeUndefined()
+    })
+  })
+
+  describe('forUrl', () => {
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+
+      expect(diaspora.feeds.forUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a feed on a pod', () => {
+      const value = 'http://example.org/public/alice.atom'
+
+      expect(getMainFeedUrl(value, [diaspora])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = diaspora.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(diaspora.pages.read(value, options)).toBeUndefined()
+    })
+  })
+})

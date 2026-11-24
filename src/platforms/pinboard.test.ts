@@ -1,0 +1,246 @@
+import { describe, expect, it } from 'bun:test'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import { pinboard } from './pinboard.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
+  ['https://feeds.pinboard.in/rss/u:alice', { key: 'pinboard:bookmarks' }],
+  ['http://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/', { key: 'pinboard:private-bookmarks' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice', { key: 'pinboard:private-bookmarks' }],
+  ['https://feeds.pinboard.in/rss/recent/', { key: 'pinboard:recent' }],
+  ['https://feeds.pinboard.in/rss/popular/', { key: 'pinboard:popular' }],
+  ['https://feeds.pinboard.in/rss/popular', { key: 'pinboard:popular' }],
+  ['https://feeds.pinboard.in/rss/u:alice/from:twitter/', { key: 'pinboard:source' }],
+  ['https://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
+  ['http://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming/from:twitter', { key: 'pinboard:source' }],
+  [
+    'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter/',
+    { key: 'pinboard:source' },
+  ],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming/', { key: 'pinboard:user-tag' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming', { key: 'pinboard:user-tag' }],
+  ['http://feeds.pinboard.in/rss/u:alice/t:programming/', { key: 'pinboard:user-tag' }],
+  [
+    'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/t:async/',
+    { key: 'pinboard:user-tag' },
+  ],
+  ['https://feeds.pinboard.in/rss/u:alice/t:via:shortcuts/', { key: 'pinboard:user-tag' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:rust%252fasync/', { key: 'pinboard:user-tag' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming?count=4', { key: 'pinboard:user-tag' }],
+  ['https://feeds.pinboard.in/RSS/U:alice/T:programming/', { key: 'pinboard:user-tag' }],
+  [
+    'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming',
+    { key: 'pinboard:private-tag' },
+  ],
+  [
+    'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming/t:rust/',
+    { key: 'pinboard:private-tag' },
+  ],
+  ['https://feeds.pinboard.in/rss/t:programming/', { key: 'pinboard:tag' }],
+  ['https://feeds.pinboard.in/rss/t:programming/t:rust/', { key: 'pinboard:tag' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network', { key: 'pinboard:network' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network/', { key: 'pinboard:network' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred', { key: 'pinboard:starred' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred/', { key: 'pinboard:starred' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://feeds.pinboard.in/rss/u:alice/', 'https://feeds.pinboard.in/rss/u:alice/'],
+  [
+    'http://feeds.pinboard.in/rss/u:alice/t:programming/',
+    'https://feeds.pinboard.in/rss/u:alice/t:programming/',
+  ],
+]
+
+describe('pinboard', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'https://pinboard.in/u:alice/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user tag page', () => {
+      const value = 'https://pinboard.in/u:alice/t:programming/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the page host', () => {
+      const value = 'https://pinboard.in/rss/u:alice/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a private feed without a user', () => {
+      const value = 'https://feeds.pinboard.in/rss/secret:abc123/t:programming/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a user path outside /rss', () => {
+      const value = 'https://feeds.pinboard.in/json/u:alice/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed path on another host', () => {
+      const value = 'https://example.com/rss/u:alice/t:programming/'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not a url'
+
+      expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the bookmarks feed of a user', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/'
+
+      expect(pinboard.feeds.getFeedUrl('bookmarks', value)).toBe(expected)
+    })
+
+    it('should keep the case of a username', () => {
+      const value = { username: 'Alice' }
+      const expected = 'https://feeds.pinboard.in/rss/u:Alice/'
+
+      expect(pinboard.feeds.getFeedUrl('bookmarks', value)).toBe(expected)
+    })
+
+    it('should return undefined for the bookmarks feed without a username', () => {
+      const value = {}
+
+      expect(pinboard.feeds.getFeedUrl('bookmarks', value)).toBeUndefined()
+    })
+
+    it('should build the recent feed', () => {
+      const expected = 'https://feeds.pinboard.in/rss/recent/'
+
+      expect(pinboard.feeds.getFeedUrl('recent')).toBe(expected)
+    })
+
+    it('should build the popular feed', () => {
+      const expected = 'https://feeds.pinboard.in/rss/popular/'
+
+      expect(pinboard.feeds.getFeedUrl('popular')).toBe(expected)
+    })
+
+    it('should build the source feed of a user', () => {
+      const value = {
+        username: 'alice',
+        source: 'twitter',
+      }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/from:twitter/'
+
+      expect(pinboard.feeds.getFeedUrl('source', value)).toBe(expected)
+    })
+
+    it('should build the source feed of a user with several tags', () => {
+      const value = {
+        username: 'alice',
+        tags: 'rss/t:atom',
+        source: 'twitter',
+      }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/t:rss/t:atom/from:twitter/'
+
+      expect(pinboard.feeds.getFeedUrl('source', value)).toBe(expected)
+    })
+
+    it('should build the source feed without tags for an empty tags value', () => {
+      const value = {
+        username: 'alice',
+        tags: '',
+        source: 'twitter',
+      }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/from:twitter/'
+
+      expect(pinboard.feeds.getFeedUrl('source', value)).toBe(expected)
+    })
+
+    it('should build the tag feed of a user', () => {
+      const value = {
+        username: 'alice',
+        tags: 'Programming',
+      }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/t:Programming/'
+
+      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+    })
+
+    it('should build the tag feed of a user with several tags', () => {
+      const value = {
+        username: 'alice',
+        tags: 'programming/t:rust',
+      }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/'
+
+      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+    })
+
+    it('should encode a space in a tag', () => {
+      const value = {
+        username: 'alice',
+        tags: 'c sharp',
+      }
+      const expected = 'https://feeds.pinboard.in/rss/u:alice/t:c%20sharp/'
+
+      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+    })
+
+    it('should return undefined for the tag feed of a user without tags', () => {
+      const value = { username: 'alice' }
+
+      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+    })
+
+    it('should build the site-wide tag feed', () => {
+      const value = { tags: 'programming' }
+      const expected = 'https://feeds.pinboard.in/rss/t:programming/'
+
+      expect(pinboard.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should build the site-wide tag feed of several tags', () => {
+      const value = { tags: 'programming/t:rust' }
+      const expected = 'https://feeds.pinboard.in/rss/t:programming/t:rust/'
+
+      expect(pinboard.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [pinboard])).toBe(expected)
+    })
+
+    it('should return undefined for a feed already on its main URL', () => {
+      const value = 'https://feeds.pinboard.in/rss/u:alice/'
+
+      expect(getMainFeedUrl(value, [pinboard])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed without the trailing slash', () => {
+      const value = 'http://feeds.pinboard.in/rss/u:alice'
+
+      expect(getMainFeedUrl(value, [pinboard])).toBeUndefined()
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'http://pinboard.in/u:alice/'
+
+      expect(getMainFeedUrl(value, [pinboard])).toBeUndefined()
+    })
+  })
+})

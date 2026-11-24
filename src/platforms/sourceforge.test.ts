@@ -1,0 +1,768 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { sourceforge } from './sourceforge.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://sourceforge.net/p/example/activity/feed',
+    { key: 'sourceforge:activity', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/activity/feed.rss',
+    { key: 'sourceforge:activity', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/activity/feed.atom',
+    { key: 'sourceforge:activity', format: 'atom' },
+  ],
+  [
+    'http://sourceforge.net/p/example/activity/feed',
+    { key: 'sourceforge:activity', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/mirror/example/activity/feed',
+    { key: 'sourceforge:activity', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/mirror/example/activity/feed.rss',
+    { key: 'sourceforge:activity', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/mirror/example/activity/feed.atom',
+    { key: 'sourceforge:activity', format: 'atom' },
+  ],
+  ['https://sourceforge.net/p/example/feed', { key: 'sourceforge:project-feed', format: 'rss' }],
+  [
+    'https://sourceforge.net/p/example/feed.rss',
+    { key: 'sourceforge:project-feed', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/feed.atom',
+    { key: 'sourceforge:project-feed', format: 'atom' },
+  ],
+  ['https://sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
+  ['https://sourceforge.net/projects/example/rss?path=/', { key: 'sourceforge:files' }],
+  ['https://www.sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
+  [
+    'https://sourceforge.net/projects/example/rss?path=%2FExpect',
+    { key: 'sourceforge:files-folder' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/Expect',
+    { key: 'sourceforge:files-folder' },
+  ],
+  ['https://sourceforge.net/p/example/news/feed.rss', { key: 'sourceforge:news', format: 'rss' }],
+  ['https://sourceforge.net/p/example/news/feed', { key: 'sourceforge:news', format: 'rss' }],
+  ['https://sourceforge.net/p/example/news/feed.atom', { key: 'sourceforge:news', format: 'atom' }],
+  [
+    'https://sourceforge.net/p/example/discussion/feed',
+    { key: 'sourceforge:discussion', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/feed.rss',
+    { key: 'sourceforge:discussion', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/feed.atom',
+    { key: 'sourceforge:discussion', format: 'atom' },
+  ],
+  ['https://sourceforge.net/p/example/bugs/feed.rss', { key: 'sourceforge:bugs', format: 'rss' }],
+  ['https://sourceforge.net/p/example/bugs/feed', { key: 'sourceforge:bugs', format: 'rss' }],
+  ['https://sourceforge.net/p/example/bugs/feed.atom', { key: 'sourceforge:bugs', format: 'atom' }],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed',
+    { key: 'sourceforge:discussion-thread', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed.rss',
+    { key: 'sourceforge:discussion-thread', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed.atom',
+    { key: 'sourceforge:discussion-thread', format: 'atom' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/feed',
+    { key: 'sourceforge:discussion-forum', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/feed.rss',
+    { key: 'sourceforge:discussion-forum', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/feed.atom',
+    { key: 'sourceforge:discussion-forum', format: 'atom' },
+  ],
+  ['https://sourceforge.net/p/example/wiki/feed.rss', { key: 'sourceforge:tool', format: 'rss' }],
+  ['https://sourceforge.net/p/example/wiki/feed', { key: 'sourceforge:tool', format: 'rss' }],
+  [
+    'https://sourceforge.net/p/example/example-git/feed.atom',
+    { key: 'sourceforge:tool', format: 'atom' },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed.rss',
+    { key: 'sourceforge:tool-page', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed',
+    { key: 'sourceforge:tool-page', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed.atom',
+    { key: 'sourceforge:tool-page', format: 'atom' },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/12345/feed.rss',
+    { key: 'sourceforge:tool-page', format: 'rss' },
+  ],
+  ['https://sourceforge.net/u/alice/feed', { key: 'sourceforge:user', format: 'rss' }],
+  ['https://sourceforge.net/u/alice/feed.rss', { key: 'sourceforge:user', format: 'rss' }],
+  ['https://sourceforge.net/u/alice/feed.atom', { key: 'sourceforge:user', format: 'atom' }],
+  ['https://sourceforge.net/u/alice/blog/feed', { key: 'sourceforge:user-tool', format: 'rss' }],
+  [
+    'https://sourceforge.net/u/alice/blog/feed.rss',
+    { key: 'sourceforge:user-tool', format: 'rss' },
+  ],
+  [
+    'https://sourceforge.net/u/alice/blog/feed.atom',
+    { key: 'sourceforge:user-tool', format: 'atom' },
+  ],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://sourceforge.net/p/example/activity/feed.rss',
+    'https://sourceforge.net/p/example/activity/feed',
+  ],
+  [
+    'https://sourceforge.net/mirror/example/activity/feed.rss',
+    'https://sourceforge.net/mirror/example/activity/feed',
+  ],
+  ['https://sourceforge.net/p/example/feed.rss', 'https://sourceforge.net/p/example/feed'],
+  [
+    'https://sourceforge.net/projects/example/rss?path=/',
+    'https://sourceforge.net/projects/example/rss',
+  ],
+  [
+    'https://sourceforge.net/p/example/news/feed',
+    'https://sourceforge.net/p/example/news/feed.rss',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/feed.rss',
+    'https://sourceforge.net/p/example/discussion/feed',
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed',
+    'https://sourceforge.net/p/example/bugs/feed.rss',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed.rss',
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed',
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/feed.rss',
+    'https://sourceforge.net/p/example/discussion/12345/feed',
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/feed',
+    'https://sourceforge.net/p/example/wiki/feed.rss',
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/feed',
+    'https://sourceforge.net/p/example/wiki/Home/feed.rss',
+  ],
+  ['https://sourceforge.net/u/alice/feed.rss', 'https://sourceforge.net/u/alice/feed'],
+  ['https://sourceforge.net/u/alice/blog/feed.rss', 'https://sourceforge.net/u/alice/blog/feed'],
+  [
+    'http://sourceforge.net/p/example/activity/feed',
+    'https://sourceforge.net/p/example/activity/feed',
+  ],
+  [
+    'http://sourceforge.net/p/example/news/feed.atom',
+    'https://sourceforge.net/p/example/news/feed.atom',
+  ],
+  [
+    'https://www.sourceforge.net/projects/example/rss',
+    'https://sourceforge.net/projects/example/rss',
+  ],
+]
+
+const feedUnchangedValues: Array<string> = [
+  'https://sourceforge.net/p/example/activity/feed',
+  'https://sourceforge.net/p/example/activity/feed.atom',
+  'https://sourceforge.net/p/example/feed.atom',
+  'https://sourceforge.net/projects/example/rss',
+  'https://sourceforge.net/projects/example/rss?path=/Expect',
+  'https://sourceforge.net/p/example/news/feed.rss',
+  'https://sourceforge.net/p/example/bugs/feed.rss',
+  'https://sourceforge.net/p/example/wiki/feed.rss',
+  'https://sourceforge.net/u/alice/feed',
+  'https://sourceforge.net/projects/example',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://sourceforge.net/projects/SevenZip/',
+    'project',
+    { host: 'sourceforge.net', project: 'SevenZip', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/filezilla',
+    'project',
+    { host: 'sourceforge.net', project: 'filezilla', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/P/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/nmap/reviews',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/nmap/bugs/123',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'nmap', tool: 'bugs', page: '123', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/code/HEAD/tree/',
+    'tool',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      tool: 'code',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/',
+    'forum',
+    { host: 'sourceforge.net', project: 'example', forum: '12345', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/Win%2064/Release/',
+    'files',
+    { host: 'sourceforge.net', project: 'example', path: ['Win 64', 'Release'], scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/',
+    'project',
+    { host: 'sourceforge.net', project: 'example', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/discussion/12345/thread/abc123/',
+    'thread',
+    {
+      host: 'sourceforge.net',
+      project: 'example',
+      forum: '12345',
+      thread: 'abc123',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://sourceforge.net/projects/my-cool-project',
+    'project',
+    { host: 'sourceforge.net', project: 'my-cool-project', scheme: 'https' },
+  ],
+  [
+    'https://www.sourceforge.net/projects/nmap',
+    'project',
+    { host: 'www.sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://SourceForge.net/projects/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/Win%2064/',
+    'files',
+    { host: 'sourceforge.net', project: 'example', path: ['Win 64'], scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'wiki', page: 'Home', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/2500/',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: '2500', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/news/',
+    'tool',
+    { host: 'sourceforge.net', project: 'example', tool: 'news', scheme: 'https' },
+  ],
+  [
+    'http://sourceforge.net/projects/example',
+    'project',
+    { host: 'sourceforge.net', project: 'example', scheme: 'http' },
+  ],
+  [
+    'https://www.sourceforge.net/p/example',
+    'project',
+    { host: 'www.sourceforge.net', project: 'example', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/feed',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: 'feed', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://sourceforge.net/projects/',
+  'https://sourceforge.net/p',
+  'https://sourceforge.net/directory',
+  'https://sourceforge.net/',
+  'https://example.com/projects/nmap',
+  'https://sourceforge.net',
+  'https://example.com',
+  'https://sourceforge.net/mirror/example/activity/feed.atom',
+  'not-a-url',
+]
+
+describe('sourceforge', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(sourceforge.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a project page', () => {
+      const value = 'https://sourceforge.net/projects/example'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tool page', () => {
+      const value = 'https://sourceforge.net/p/example/activity/'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the homepage', () => {
+      const value = 'https://sourceforge.net/'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed under another extension', () => {
+      const value = 'https://sourceforge.net/p/example/activity/feed.json'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a files feed with an empty path', () => {
+      const value = 'https://sourceforge.net/projects/example/rss?path='
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path under /projects', () => {
+      const value = 'https://sourceforge.net/projects/example/feed'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed below a page of a tool page', () => {
+      const value = 'https://sourceforge.net/p/example/wiki/Home/Sub/feed'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a mirror feed other than activity', () => {
+      const value = 'https://sourceforge.net/mirror/example/news/feed'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed below a page of a user tool', () => {
+      const value = 'https://sourceforge.net/u/alice/blog/2020/feed'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a files feed on the downloads host', () => {
+      const value = 'https://downloads.sourceforge.net/projects/example/rss'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on another host', () => {
+      const value = 'https://example.com/p/example/activity/feed'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an invalid URL', () => {
+      const value = 'not a url'
+
+      expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS activity feed of a project', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/activity/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('activity', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom activity feed of a project', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/activity/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('activity', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the activity feed without a project', () => {
+      const value = {}
+
+      expect(sourceforge.feeds.getFeedUrl('activity', value, 'rss')).toBeUndefined()
+    })
+
+    it('should build the RSS project feed', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('project-feed', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom project feed', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('project-feed', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the files feed of a project', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/projects/example/rss'
+
+      expect(sourceforge.feeds.getFeedUrl('files', value)).toBe(expected)
+    })
+
+    it('should build the files feed of a folder', () => {
+      const value = {
+        project: 'example',
+        path: '/Expect',
+      }
+      const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect'
+
+      expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBe(expected)
+    })
+
+    it('should encode a space in a folder path', () => {
+      const value = {
+        project: 'example',
+        path: '/Expect/5.45 beta',
+      }
+      const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect/5.45%20beta'
+
+      expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBe(expected)
+    })
+
+    it('should return undefined for the folder feed without a path', () => {
+      const value = { project: 'example' }
+
+      expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBeUndefined()
+    })
+
+    it('should build the RSS news feed with the rss extension', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/news/feed.rss'
+
+      expect(sourceforge.feeds.getFeedUrl('news', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom news feed', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/news/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('news', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS discussion feed', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/discussion/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('discussion', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom discussion feed', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/discussion/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('discussion', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS bugs feed with the rss extension', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/bugs/feed.rss'
+
+      expect(sourceforge.feeds.getFeedUrl('bugs', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom bugs feed', () => {
+      const value = { project: 'example' }
+      const expected = 'https://sourceforge.net/p/example/bugs/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('bugs', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a discussion thread', () => {
+      const value = {
+        project: 'example',
+        forum: '12345',
+        thread: 'abc123',
+      }
+      const expected = 'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('discussion-thread', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a discussion thread', () => {
+      const value = {
+        project: 'example',
+        forum: '12345',
+        thread: 'abc123',
+      }
+      const expected = 'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('discussion-thread', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for the thread feed without a thread', () => {
+      const value = {
+        project: 'example',
+        forum: '12345',
+      }
+
+      expect(sourceforge.feeds.getFeedUrl('discussion-thread', value, 'rss')).toBeUndefined()
+    })
+
+    it('should build the RSS feed of a discussion forum', () => {
+      const value = {
+        project: 'example',
+        forum: '12345',
+      }
+      const expected = 'https://sourceforge.net/p/example/discussion/12345/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('discussion-forum', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a discussion forum', () => {
+      const value = {
+        project: 'example',
+        forum: '12345',
+      }
+      const expected = 'https://sourceforge.net/p/example/discussion/12345/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('discussion-forum', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tool with the rss extension', () => {
+      const value = {
+        project: 'example',
+        tool: 'wiki',
+      }
+      const expected = 'https://sourceforge.net/p/example/wiki/feed.rss'
+
+      expect(sourceforge.feeds.getFeedUrl('tool', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a tool', () => {
+      const value = {
+        project: 'example',
+        tool: 'wiki',
+      }
+      const expected = 'https://sourceforge.net/p/example/wiki/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('tool', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a tool page with the rss extension', () => {
+      const value = {
+        project: 'example',
+        tool: 'wiki',
+        page: 'Home',
+      }
+      const expected = 'https://sourceforge.net/p/example/wiki/Home/feed.rss'
+
+      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a tool page', () => {
+      const value = {
+        project: 'example',
+        tool: 'wiki',
+        page: 'Home',
+      }
+      const expected = 'https://sourceforge.net/p/example/wiki/Home/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'atom')).toBe(expected)
+    })
+
+    it('should encode a space in a tool page name', () => {
+      const value = {
+        project: 'example',
+        tool: 'wiki',
+        page: 'Getting Started',
+      }
+      const expected = 'https://sourceforge.net/p/example/wiki/Getting%20Started/feed.rss'
+
+      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the tool page feed without a page', () => {
+      const value = {
+        project: 'example',
+        tool: 'wiki',
+      }
+
+      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'rss')).toBeUndefined()
+    })
+
+    it('should build the RSS feed of a user', () => {
+      const value = { user: 'alice' }
+      const expected = 'https://sourceforge.net/u/alice/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('user', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a user', () => {
+      const value = { user: 'alice' }
+      const expected = 'https://sourceforge.net/u/alice/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('user', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS feed of a user tool', () => {
+      const value = {
+        user: 'alice',
+        tool: 'blog',
+      }
+      const expected = 'https://sourceforge.net/u/alice/blog/feed'
+
+      expect(sourceforge.feeds.getFeedUrl('user-tool', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom feed of a user tool', () => {
+      const value = {
+        user: 'alice',
+        tool: 'blog',
+      }
+      const expected = 'https://sourceforge.net/u/alice/blog/feed.atom'
+
+      expect(sourceforge.feeds.getFeedUrl('user-tool', value, 'atom')).toBe(expected)
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom news feed of a project with its hint', () => {
+      const value = { project: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://sourceforge.net/p/example/news/feed.atom',
+        hint: { key: 'sourceforge:news', format: 'atom' },
+      }
+
+      expect(sourceforge.feeds.getFeedEntry('news', value, 'atom')).toEqual(expected)
+    })
+
+    it('should return the files feed of a project with its hint', () => {
+      const value = { project: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://sourceforge.net/projects/example/rss',
+        hint: { key: 'sourceforge:files' },
+      }
+
+      expect(sourceforge.feeds.getFeedEntry('files', value)).toEqual(expected)
+    })
+  })
+
+  describe('getFeedSpellings', () => {
+    it('should return the RSS activity feed with and without the rss extension', () => {
+      const value = { project: 'example' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://sourceforge.net/p/example/activity/feed',
+          'https://sourceforge.net/p/example/activity/feed.rss',
+        ],
+        hint: { key: 'sourceforge:activity', format: 'rss' },
+      }
+
+      expect(sourceforge.feeds.getFeedSpellings('activity', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the Atom activity feed alone', () => {
+      const value = { project: 'example' }
+      const expected: FeedEntry = {
+        uri: 'https://sourceforge.net/p/example/activity/feed.atom',
+        hint: { key: 'sourceforge:activity', format: 'atom' },
+      }
+
+      expect(sourceforge.feeds.getFeedSpellings('activity', value, 'atom')).toEqual(expected)
+    })
+
+    it('should return the RSS bugs feed with the rss extension first', () => {
+      const value = { project: 'example' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://sourceforge.net/p/example/bugs/feed.rss',
+          'https://sourceforge.net/p/example/bugs/feed',
+        ],
+        hint: { key: 'sourceforge:bugs', format: 'rss' },
+      }
+
+      expect(sourceforge.feeds.getFeedSpellings('bugs', value, 'rss')).toEqual(expected)
+    })
+
+    it('should return the files feed with and without the root folder path', () => {
+      const value = { project: 'example' }
+      const expected: FeedEntry = {
+        uri: [
+          'https://sourceforge.net/projects/example/rss',
+          'https://sourceforge.net/projects/example/rss?path=/',
+        ],
+        hint: { key: 'sourceforge:files' },
+      }
+
+      expect(sourceforge.feeds.getFeedSpellings('files', value)).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [sourceforge])).toBe(expected)
+    })
+
+    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [sourceforge])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sourceforge.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sourceforge.pages.read(value)).toBeUndefined()
+    })
+  })
+})
