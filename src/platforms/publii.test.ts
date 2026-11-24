@@ -1,12 +1,28 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { publii } from './publii.js'
 
 const feedValues: Array<string> = [
   'https://example.com/feed.xml',
   'https://example.com/feed.json',
   'https://example.com/blog/feed.xml',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/blog/media/posts/12/cover.jpg',
+    'media',
+    { postId: '12', root: 'https://example.com/blog' },
+  ],
+  ['https://example.com/media/website/logo.png', 'media', { root: 'https://example.com' }],
+  [
+    'https://www.example.com/blog/media/website/logo.png',
+    'media',
+    { root: 'https://www.example.com/blog' },
+  ],
+  ['https://example.com/media/posts/cover.jpg', 'site', { root: 'https://example.com' }],
 ]
 
 describe('publii', () => {
@@ -121,6 +137,17 @@ describe('publii', () => {
       const value = 'http://example.com/feed.xml'
 
       expect(getMainFeedUrl(value, [publii])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = publii.pages.read(value, {
+        isAnyHost: true,
+      })
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
     })
   })
 })

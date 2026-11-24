@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { sakuraBlog } from './sakuraBlog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -18,6 +18,21 @@ const feedLeftAloneUrls = [
   'https://alice.sblo.jp/rss.xml',
   'http://alice.sblo.jp/article/123456.html',
   'http://example.com/index20.rdf',
+]
+
+const pageCases: Array<PageCase> = [
+  ['http://alice.sblo.jp/', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
+  ['http://alice.sblo.jp/article/123456.html', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
+  ['http://www.alice.sblo.jp/', 'blog', { host: 'www.alice.sblo.jp', scheme: 'http' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'http://sblo.jp/',
+  'http://www.sblo.jp/',
+  'http://blog.alice.sblo.jp/',
+  'https://alice.seesaa.net/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('sakuraBlog', () => {
@@ -178,6 +193,19 @@ describe('sakuraBlog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sakuraBlog])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sakuraBlog.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sakuraBlog.pages.read(value)).toBeUndefined()
     })
   })
 })

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { ojs } from './ojs.js'
 
 const feedValues: Array<string> = [
@@ -8,6 +9,30 @@ const feedValues: Array<string> = [
   'https://example.com/journal/gateway/plugin/WebFeedGatewayPlugin/rss',
   'https://example.com/gateway/plugin/WebFeedGatewayPlugin/rss2',
   'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/atom',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/index.php/journal/$$$call$$$/page/page/css?name=stylesheet',
+    'component',
+    { root: 'https://example.com/index.php/journal' },
+  ],
+  [
+    'https://example.com/$$$call$$$/page/page/css?name=stylesheet',
+    'component',
+    { root: 'https://example.com' },
+  ],
+  [
+    'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
+    'component',
+    { root: 'http://example.com/journal' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/index.php/index/$$$call$$$/page/page/css?name=stylesheet',
+  'https://example.com/index.php/journal/styles/main.css',
+  'not-a-url',
 ]
 
 describe('ojs', () => {
@@ -134,6 +159,22 @@ describe('ojs', () => {
       const value = 'http://example.com/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
       expect(getMainFeedUrl(value, [ojs])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = ojs.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(ojs.pages.read(value, options)).toBeUndefined()
     })
   })
 })

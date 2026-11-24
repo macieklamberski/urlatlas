@@ -34,6 +34,8 @@ const feeds = feedRows([
 // host under the domains is a blog's, and the apex and `www` are the portal's.
 const pages = pageRows([
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}/{*}' },
+  // Every blog template loads its favicon or scripts from imaging.jugem.jp.
+  { key: 'asset', main: '{scheme}://imaging.jugem.jp/{*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
   { key: 'portal', main: '{scheme}://jugem.jp/{*}', aliases: ['{scheme}://jugem.cc/{*}'] },
 ])
