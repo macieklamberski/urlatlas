@@ -33,10 +33,6 @@ export type UrlRow<Key extends string = string> = {
   // A name that tells the row from another of its key with the same placeholders, which the
   // values cannot tell apart. A build given a variant takes only the rows of that variant.
   variant?: string
-  // How the row's query values are written: `minimal`, the default, escapes only what would
-  // change the URL's structure, and `form` encodes as `URLSearchParams` does, `:` as `%3A` and a
-  // space as `+`.
-  queryEncoding?: 'minimal' | 'form'
   // The query parameters the row takes beside the ones its URLs set, as `max-results`: names as
   // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
   // drops every other parameter. Without one it keeps them all.

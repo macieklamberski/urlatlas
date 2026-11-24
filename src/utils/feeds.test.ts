@@ -148,27 +148,6 @@ const repeatedQueryFeeds = defineFeedUrls(
   { hosts: { exact: ['example.com'] } },
 )
 
-const formQueryFeeds = defineFeedUrls(
-  'example',
-  [
-    {
-      key: 'history',
-      main: '{root}/index.php?title={title}&action=history&feed=atom',
-      format: 'atom',
-      queryEncoding: 'form',
-    },
-    {
-      key: 'recent-changes',
-      main: '{root}/index.php?title=Special:RecentChanges&feed=atom&{query}',
-      format: 'atom',
-      queryEncoding: 'form',
-    },
-    { key: 'profile', main: '{root}/index.php?title={title}&rss', queryEncoding: 'form' },
-    { key: 'search', main: '{root}/search?q={terms}&feed=atom' },
-  ],
-  { hosts: { exact: ['example.com'] } },
-)
-
 const directoryFeeds = defineFeedUrls('example', [
   { key: 'page', main: 'https://www.example.com/feed/{directory*}/' },
   { key: 'page', main: 'https://www.example.com/feed/{path*}' },
@@ -1899,100 +1878,6 @@ describe('defineFeedUrls', () => {
           'https://example.com/createrssfeed.action?types=blogpost&types=page&spaces=conf_all'
 
         expect(repeatedQueryFeeds.getFeedHint(value)).toBeUndefined()
-      })
-    })
-  })
-
-  describe('with form query encoding', () => {
-    describe('getFeedUrl', () => {
-      it('should encode a query value as URLSearchParams does', () => {
-        const value = {
-          root: 'https://example.com',
-          title: 'Talk:Main Page',
-        }
-        const expected =
-          'https://example.com/index.php?action=history&feed=atom&title=Talk%3AMain+Page'
-
-        expect(formQueryFeeds.getFeedUrl('history', value)).toBe(expected)
-      })
-
-      it('should encode the text of the template in a query value', () => {
-        const value = {
-          root: 'https://example.com',
-          query: '',
-        }
-        const expected = 'https://example.com/index.php?feed=atom&title=Special%3ARecentChanges'
-
-        expect(formQueryFeeds.getFeedUrl('recent-changes', value)).toBe(expected)
-      })
-
-      it('should percent-encode a non-ASCII query value', () => {
-        const value = {
-          root: 'https://example.com',
-          title: '技術',
-        }
-        const expected =
-          'https://example.com/index.php?action=history&feed=atom&title=%E6%8A%80%E8%A1%93'
-
-        expect(formQueryFeeds.getFeedUrl('history', value)).toBe(expected)
-      })
-
-      it('should return undefined for an empty value', () => {
-        const value = {
-          root: 'https://example.com',
-          title: '',
-        }
-
-        expect(formQueryFeeds.getFeedUrl('history', value)).toBeUndefined()
-      })
-
-      it('should write a query flag with no value', () => {
-        const value = {
-          root: 'https://example.com',
-          title: 'User:Alice',
-        }
-        const expected = 'https://example.com/index.php?rss&title=User%3AAlice'
-
-        expect(formQueryFeeds.getFeedUrl('profile', value)).toBe(expected)
-      })
-
-      it('should write a value of a passed query as given', () => {
-        const value = {
-          root: 'https://example.com',
-          query: 'days=7&namespace=0:1',
-        }
-        const expected =
-          'https://example.com/index.php?days=7&feed=atom&namespace=0:1&title=Special%3ARecentChanges'
-
-        expect(formQueryFeeds.getFeedUrl('recent-changes', value)).toBe(expected)
-      })
-
-      it('should escape only the structure in a row without the form option', () => {
-        const value = {
-          root: 'https://example.com',
-          terms: 'by:alice sort:time',
-        }
-        const expected = 'https://example.com/search?feed=atom&q=by:alice%20sort:time'
-
-        expect(formQueryFeeds.getFeedUrl('search', value)).toBe(expected)
-      })
-    })
-
-    describe('getFeedHint', () => {
-      it('should return the key of a feed with a form-encoded value', () => {
-        const value = 'https://example.com/index.php?title=Special%3ARecentChanges&feed=atom'
-        const expected = 'example:recent-changes'
-        const hint = formQueryFeeds.getFeedHint(value)
-
-        expect(hint?.key).toBe(expected)
-      })
-
-      it('should return the key of a feed with the value as written', () => {
-        const value = 'https://example.com/index.php?title=Special:RecentChanges&feed=atom'
-        const expected = 'example:recent-changes'
-        const hint = formQueryFeeds.getFeedHint(value)
-
-        expect(hint?.key).toBe(expected)
       })
     })
   })

@@ -368,14 +368,7 @@ const escapedName = defineUrls([
   },
 ])
 
-const formName = defineUrls([
-  { key: 'item', main: 'https://example.com/items?item:id={id}', queryEncoding: 'form' },
-])
-
-const joined = defineUrls([
-  { key: 'plain', main: 'https://example.com/search?q={first}{second}' },
-  { key: 'form', main: 'https://example.com/find?q={first}{second}', queryEncoding: 'form' },
-])
+const joined = defineUrls([{ key: 'plain', main: 'https://example.com/search?q={first}{second}' }])
 
 const escapedFlag = defineUrls([
   {
@@ -383,11 +376,6 @@ const escapedFlag = defineUrls([
     main: 'https://example.com/list?my%20flag',
     aliases: ['https://old.example.com/list'],
   },
-])
-
-const formFlag = defineUrls([
-  { key: 'list', main: 'https://example.com/list?my:flag', queryEncoding: 'form' },
-  { key: 'page', main: 'https://example.com/page?{query}&x={query}', queryEncoding: 'form' },
 ])
 
 const brokenName = defineUrls([{ key: 'item', main: 'https://example.com/items?id%FF={id}' }])
@@ -504,15 +492,6 @@ const movedFormat = defineUrls([
   },
 ])
 
-const formAlias = defineUrls([
-  {
-    key: 'item',
-    main: 'https://example.com/items?item:id={id}',
-    aliases: ['https://old.example.com/item/{id}'],
-    queryEncoding: 'form',
-  },
-])
-
 const percentName = defineUrls([
   {
     key: 'entry',
@@ -542,15 +521,6 @@ const percentFlag = defineUrls([
     key: 'list',
     main: 'https://example.com/list?rate%25',
     aliases: ['https://old.example.com/list'],
-  },
-])
-
-const formSecondName = defineUrls([
-  {
-    key: 'item',
-    main: 'https://example.com/items?v=2&item:id={id}',
-    aliases: ['https://old.example.com/item/{id}'],
-    queryEncoding: 'form',
   },
 ])
 
@@ -1452,36 +1422,12 @@ describe('defineUrls', () => {
       expect(joined.build('plain', value)).toBe(expected)
     })
 
-    it('should escape a character split across two values under the form encoding', () => {
-      const value = {
-        first: '\ud83d',
-        second: '\ude00',
-      }
-      const expected = 'https://example.com/find?q=%F0%9F%98%80'
-
-      expect(joined.build('form', value)).toBe(expected)
-    })
-
     it('should write a value that is no text as its text', () => {
       const value = { id: true }
       const expected = 'https://example.com/items?id=true'
 
       // @ts-expect-error: This is for testing purposes.
       expect(moved.build('item', value)).toBe(expected)
-    })
-
-    it('should write a flag as the row spells it under the form encoding', () => {
-      const value = {}
-      const expected = 'https://example.com/list?my:flag'
-
-      expect(formFlag.build('list', value)).toBe(expected)
-    })
-
-    it('should write an empty value under the form encoding', () => {
-      const value = { query: '' }
-      const expected = 'https://example.com/page?x='
-
-      expect(formFlag.build('page', value)).toBe(expected)
     })
 
     it('should write no pair for an empty value under the default encoding', () => {
@@ -2952,27 +2898,6 @@ describe('defineUrls', () => {
       expect(escapedFlag.getMainUrl(value)).toBe(expected)
     })
 
-    it('should mark the name as the form encoding writes it as exact', () => {
-      const value = 'https://example.com/items?item%3Aid=5'
-      const match = formName.read(value)
-
-      expect(match?.isExact).toBe(true)
-    })
-
-    it('should mark the name as the row spells it as exact', () => {
-      const value = 'https://example.com/items?item:id=5'
-      const match = formName.read(value)
-
-      expect(match?.isExact).toBe(true)
-    })
-
-    it('should keep the name as the URL spells it', () => {
-      const value = 'http://example.com/items?item:id=5'
-      const expected = 'https://example.com/items?item:id=5'
-
-      expect(formName.getMainUrl(value)).toBe(expected)
-    })
-
     it('should not mark a name with an escape that is no UTF-8 as exact', () => {
       const value = 'https://example.com/items?id%FF=5'
       const match = brokenName.read(value)
@@ -3012,20 +2937,6 @@ describe('defineUrls', () => {
       expect(keptEscape.getMainUrl(value)).toBe(expected)
     })
 
-    it('should write an alias that gives the parameter of the main URL as the row spells it', () => {
-      const value = 'https://old.example.com/item/5?item:id=5'
-      const expected = 'https://example.com/items?item%3Aid=5'
-
-      expect(formAlias.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should write an alias that gives the parameter of the main URL as the row builds it', () => {
-      const value = 'https://old.example.com/item/5?item%3Aid=5'
-      const expected = 'https://example.com/items?item%3Aid=5'
-
-      expect(formAlias.getMainUrl(value)).toBe(expected)
-    })
-
     it('should write an alias that gives a name with a percent sign as the row names it', () => {
       const value = 'https://old.example.com/entry/5?rate%=5'
       const expected = 'https://example.com/entries?rate%25=5'
@@ -3033,30 +2944,11 @@ describe('defineUrls', () => {
       expect(percentName.getMainUrl(value)).toBe(expected)
     })
 
-    it('should leave an alias that gives the parameter as the row spells it another value', () => {
-      const value = 'https://old.example.com/item/5?item:id=6'
-
-      expect(formAlias.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should leave an alias that gives the parameter in a third spelling', () => {
-      const value = 'https://old.example.com/item/5?item%3aid=5'
-
-      expect(formAlias.getMainUrl(value)).toBeUndefined()
-    })
-
     it('should write an alias that gives a flag with a percent sign as the row names it', () => {
       const value = 'https://old.example.com/list?rate%'
       const expected = 'https://example.com/list?rate%25'
 
       expect(percentFlag.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should write an alias that gives the second parameter as the row spells it', () => {
-      const value = 'https://old.example.com/item/5?item:id=5'
-      const expected = 'https://example.com/items?item%3Aid=5&v=2'
-
-      expect(formSecondName.getMainUrl(value)).toBe(expected)
     })
 
     it('should leave an alias with a name read as one parameter and spelled as another', () => {
