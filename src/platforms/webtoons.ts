@@ -10,7 +10,6 @@ const hosts = { exact: ['webtoons.com', 'www.webtoons.com', 'm.webtoons.com'] }
 // A Canvas series names its genre `canvas` on its pages.
 const canvasRegex = /^canvas$/i
 
-// A title number is digits.
 const checks = { language: isLocale, titleNo: digitsRegex }
 
 const feeds = feedRows([

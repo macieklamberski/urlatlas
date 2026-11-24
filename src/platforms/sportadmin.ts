@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['web.sportadmin.se'] }
 
-// A section id is digits.
 const checks = { sectionId: digitsRegex }
 
 const feeds = feedRows([

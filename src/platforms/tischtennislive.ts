@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['tischtennislive.de'] }
 
-// A group or league id is digits.
 const checks = { group: digitsRegex, league: digitsRegex }
 
 // Next=0 lists the matches of the last 10 days and Next=1 those of the next 10 days.

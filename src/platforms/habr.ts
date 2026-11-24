@@ -7,7 +7,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['habr.com', 'www.habr.com'] }
 
-// An article id is digits.
 const checks = { language: isLocale, post: digitsRegex }
 
 // The first row of a key is the feed Habr's pages link or, for a user, the one that link redirects

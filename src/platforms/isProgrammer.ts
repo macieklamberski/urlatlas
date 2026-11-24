@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['is-programmer.com'] }
 
-// A post id is digits.
 const checks = { postId: digitsRegex }
 
 const feeds = feedRows([

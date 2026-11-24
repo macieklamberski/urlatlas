@@ -6,7 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenants: ['blog.hu'] }
 
-// A post path is dated: a four-digit year, then a two-digit month and day. A user id is digits.
+// A post path is dated: a four-digit year, then a two-digit month and day.
 const yearRegex = /^\d{4}$/
 const twoDigitsRegex = /^\d{2}$/
 

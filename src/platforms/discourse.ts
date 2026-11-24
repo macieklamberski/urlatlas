@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['discourse.group', 'trydiscourse.com'] }
 
-// A topic id is digits.
 const checks = { topicId: digitsRegex }
 
 // The feeds of a forum from its root, which a platform subdomain serves from and an install on its

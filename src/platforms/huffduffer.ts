@@ -15,7 +15,7 @@ const isUsername = (value: string): boolean => {
 const checks = { username: isUsername, id: digitsRegex }
 
 // `/new/{format}` and `/popular/{format}` read before `/{username}/{format}`, so the site-wide
-// feeds keep their own keys. A huffduff id is digits.
+// feeds keep their own keys.
 const feeds = feedRows([
   { key: 'new', main: 'https://huffduffer.com/new/rss', format: 'rss' },
   { key: 'new', main: 'https://huffduffer.com/new/atom', format: 'atom' },

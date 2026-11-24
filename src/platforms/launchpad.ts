@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['launchpad.net', 'bugs.launchpad.net', 'code.launchpad.net'] }
 
-// A bug id is digits.
 const checks = { bugId: digitsRegex }
 
 // Launchpad advertises its feeds over http, and the http URLs redirect to https.

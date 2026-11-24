@@ -6,7 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['jugem.cc', 'jugem.jp'] }
 
-// A theme category is `c` and digits, as `c1`. A theme id is digits.
+// A theme category is `c` and digits, as `c1`.
 const themeCategoryRegex = /^c\d+$/
 
 const checks = { category: themeCategoryRegex, theme: digitsRegex }

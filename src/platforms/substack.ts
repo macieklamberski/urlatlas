@@ -15,7 +15,6 @@ const isPublicationHost = (host: string): boolean => {
   return !isAnyOf(host, appHosts)
 }
 
-// A publication id or section id is digits.
 const checks = { publication: digitsRegex, section: digitsRegex }
 const newsletterChecks = { host: isPublicationHost }
 
