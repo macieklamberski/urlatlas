@@ -23,7 +23,6 @@ import {
   isMultiSegment,
   type MapText,
   mapTemplate,
-  openTailMark,
   openTailName,
   openTailSuffix,
   type ParsedTemplate,
@@ -389,8 +388,8 @@ const compileRowTemplate = (
   const { scheme, host, path, isOpen, names } = parsed
   const rest = `${host}${path}${parsed.search ?? ''}`
 
-  // Behind a value with no slash between, as `/{repo}{*}`, nothing says where the value ends.
-  if (rest.includes(openTailMark) || rest.includes(openTailSuffix)) {
+  // An open tail anywhere but at the end of the path, as `{/tail*}/feed`, has no end to read it to.
+  if (rest.includes(openTailSuffix)) {
     throw new Error(t(locales.errors.misplacedOpenTail, { key }))
   }
 

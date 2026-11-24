@@ -15,10 +15,11 @@ const unsupportedExpressions = [
   '{}',
 ]
 
-const spellingPairs: Array<[string, string]> = [
-  ['https://example.com/-/{labels*}', 'https://example.com/-{/labels*}'],
-  ['https://example.com/{owner}/{*}', 'https://example.com/{owner}{/tail*}'],
-  ['{scheme}://{host}/docs/{path*}/feed?alt=rss', '{scheme}://{host}/docs{/path*}/feed?alt=rss'],
+const oldSpellings: Array<[string, string, string]> = [
+  ['https://example.com/-/{labels*}', '/{labels*}', '{/labels*}'],
+  ['https://example.com/{owner}/{*}', '/{*}', '{/tail*}'],
+  ['https://example.com/{owner}/{repo}{*}', '{*}', '{/tail*}'],
+  ['https://{*}.example.com/{owner}', '{*}', '{/tail*}'],
 ]
 
 describe('parseTemplate', () => {
@@ -56,11 +57,16 @@ describe('parseTemplate', () => {
     expect(params).toMatchObject(expected)
   })
 
-  it.each(spellingPairs)('should read %s as %s', (old, value) => {
-    const expected = parseTemplate(old)
+  it.each(oldSpellings)(
+    'should throw for %s, naming the new spelling',
+    (value, expression, spelling) => {
+      const throwing = () => parseTemplate(value)
 
-    expect(parseTemplate(value)).toEqual(expected)
-  })
+      expect(throwing).toThrow(
+        `The template ${value} writes ${expression}, which is spelled ${spelling}`,
+      )
+    },
+  )
 
   it.each(unsupportedExpressions)('should throw for %s', (expression) => {
     const value = `https://example.com/feed/${expression}`
@@ -68,6 +74,15 @@ describe('parseTemplate', () => {
 
     expect(throwing).toThrow(
       `The template ${value} writes ${expression}, an operator or modifier no template takes`,
+    )
+  })
+
+  it('should throw for the old spelling of a passed query, naming no new one', () => {
+    const value = 'https://example.com/search?{query}'
+    const throwing = () => parseTemplate(value)
+
+    expect(throwing).toThrow(
+      `The template ${value} writes ?{query}, a passed query, which no template takes yet`,
     )
   })
 
@@ -242,27 +257,5 @@ describe('defineUrls with the URI Templates spelling', () => {
 
     expect(match?.params).toEqual(expected)
     expect(tail).toBeUndefined()
-  })
-})
-
-describe('defineUrls with the old spelling', () => {
-  it('should throw for an open tail with no slash in front of it', () => {
-    const throwing = () => {
-      return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}/{repo}{*}' }])
-    }
-
-    expect(throwing).toThrow(
-      'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-    )
-  })
-
-  it('should throw for an open tail in the host', () => {
-    const throwing = () => {
-      return defineUrls([{ key: 'repo', main: 'https://{*}.example.com/{owner}' }])
-    }
-
-    expect(throwing).toThrow(
-      'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-    )
   })
 })

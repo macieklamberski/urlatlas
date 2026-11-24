@@ -22,9 +22,9 @@ export type UrlLenient = {
 export type UrlRow<Key extends string = string> = {
   key: Key
   // The row's URL. `{name}` is one host label, path segment or query value, `{scheme}` the page's
-  // scheme, `{/name*}` or `/{name*}` one or more path segments, `{/base*}` behind the host the
-  // folder the site sits in, and `{/tail*}` or `/{*}` at the end of the path any segments. The
-  // base and the tail may be empty. A `{host}` row of a table without hosts reads only on any host.
+  // scheme, `{/name*}` one or more path segments, `{/base*}` behind the host the folder the site
+  // sits in, and `{/tail*}` at the end of the path any segments. The base and the tail may be
+  // empty. A `{host}` row of a table without hosts reads only on any host.
   main: string
   // Other URLs that serve the same thing, such as a legacy host, written as `main` is.
   aliases?: Array<string>
@@ -129,21 +129,19 @@ type CommonNames<Template extends string> = (
   ? Names
   : never
 
-// The open tail, in either spelling, is no value, and the base is absent where it is empty.
-type TailName = '*' | '/tail*'
+// The open tail is no value, and the base is absent where it is empty.
+type TailName = '/tail*'
 type BaseName = '/base*'
 
 type ValueName<Name> = Name extends `/${infer Bare extends string}*`
   ? Bare
-  : Name extends `${infer Bare extends string}*`
-    ? Bare
-    : Name extends string
-      ? Name
-      : never
+  : Name extends string
+    ? Name
+    : never
 
 type NameValue<Name> = Name extends `${string}*` ? Array<string> : string
 
-// The values the templates of a key read: a `{name*}` value a list, every other name a string,
+// The values the templates of a key read: a `{/name*}` value a list, every other name a string,
 // and the open tail none. A name only some templates hold may be absent. A template the type does
 // not spell out reads any value.
 type TemplateValues<Template extends string> = string extends Template
@@ -171,8 +169,8 @@ export type UrlMatch<Key extends string, Row> = Key extends Key ? UrlKeyMatch<Ke
 
 export type UrlKeyMatch<Key extends string, Row> = {
   key: Key
-  // The values read, decoded. The segments a row's `/{*}` took are no value: only the checks see
-  // them, as `tail`. A URL with a tail is not exact and has no main URL.
+  // The values read, decoded. The segments a row's `{/tail*}` took are no value: only the checks
+  // see them, as `tail`. A URL with a tail is not exact and has no main URL.
   params: KeyValues<Key, Row>
   row: Row
   isAlias: boolean
