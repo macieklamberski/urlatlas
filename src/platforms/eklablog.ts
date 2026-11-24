@@ -15,6 +15,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
+  // Every blog page loads its login ping script from connect.eklablog.com, on a custom domain too.
+  { key: 'connect', main: '{scheme}://connect.eklablog.com/{*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
   { key: 'platform', main: '{scheme}://{host}/{*}' },
 ])

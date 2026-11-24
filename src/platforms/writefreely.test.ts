@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { writefreely } from './writefreely.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,26 @@ const feedValues: Array<string> = [
   'https://example.com/read/feed/',
   'https://example.com/alice/tag:travel/feed/',
   'https://example.com/tag:travel/feed/',
+]
+
+const rootPageCases: Array<PageCase> = [
+  ['https://example.org/alice', 'blog', { blog: 'alice', root: 'https://example.org' }],
+  ['https://example.org/alice/a-post', 'blog', { blog: 'alice', root: 'https://example.org' }],
+  ['https://example.org/alice/page/2', 'blog', { blog: 'alice', root: 'https://example.org' }],
+  ['https://example.org/page/', 'blog', { blog: 'page', root: 'https://example.org' }],
+  [
+    'https://example.org/alice/tag:coolify',
+    'tag',
+    { blog: 'alice', tag: 'coolify', root: 'https://example.org' },
+  ],
+  ['https://example.org/tag:coolify', 'tag', { tag: 'coolify', root: 'https://example.org' }],
+  ['https://example.org/TAG:coolify', 'tag', { tag: 'coolify', root: 'https://example.org' }],
+  ['https://example.org/page/2', 'blog', { page: '2', root: 'https://example.org' }],
+  ['https://example.org/lang:en', 'blog', { lang: 'en', root: 'https://example.org' }],
+  ['https://example.org/archive/', 'blog', { root: 'https://example.org' }],
+  ['https://example.org/Archive', 'blog', { root: 'https://example.org' }],
+  ['https://example.org/archive/post', 'blog', { blog: 'archive', root: 'https://example.org' }],
+  ['https://example.org/', 'home', { root: 'https://example.org' }],
 ]
 
 describe('writefreely', () => {
@@ -177,5 +198,18 @@ describe('writefreely', () => {
 
       expect(getMainFeedUrl(value, [writefreely])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { root: new URL(value).origin }
+        const page: UrlMatch<string, UrlRow> | undefined = writefreely.pages.read(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.params).toEqual(params)
+      },
+    )
   })
 })

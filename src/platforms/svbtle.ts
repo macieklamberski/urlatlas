@@ -9,7 +9,9 @@ const hosts = { tenants: ['svbtle.com'] }
 // only on Svbtle's own domain.
 const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/feed' }])
 
-const pages = pageRows([])
+// `www.svbtle.com/feed` answers 200 with an HTML page, and `svbtle.com/{user}/feed` does not exist,
+// so the platform's own site is no blog.
+const pages = pageRows([{ key: 'platform', main: 'https://svbtle.com/{*}' }])
 
 export const svbtle = {
   hosts,

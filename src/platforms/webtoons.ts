@@ -7,9 +7,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['webtoons.com', 'www.webtoons.com', 'm.webtoons.com'] }
 
-// A Canvas series names its genre `canvas` on its pages.
-const canvasRegex = /^canvas$/i
-
 const checks = { language: isLocale, titleNo: digitsRegex }
 
 const feeds = feedRows([
@@ -34,13 +31,11 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'canvas',
-    main: '{scheme}://{host}/{language}/{genre}/{name}/list?title_no={titleNo}',
-    checks: { genre: canvasRegex },
+    main: '{scheme}://{host}/{language}/canvas/{name}/list?title_no={titleNo}',
   },
   {
     key: 'canvas',
-    main: '{scheme}://{host}/{language}/{genre}/{name}/{episode}/viewer?title_no={titleNo}',
-    checks: { genre: canvasRegex },
+    main: '{scheme}://{host}/{language}/canvas/{name}/{episode}/viewer?title_no={titleNo}',
   },
   {
     key: 'series',

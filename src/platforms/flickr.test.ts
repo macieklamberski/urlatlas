@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, UrlParams } from '../types.js'
+import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { flickr } from './flickr.js'
 
 type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
@@ -666,6 +666,60 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const pageCases: Array<PageCase> = [
+  ['https://www.flickr.com/help/forum/en-us/', 'forum', {}],
+  ['https://www.flickr.com/Help/forum/en-us/', 'forum', {}],
+  ['https://flickr.com/photos/tags/cats', 'tag', { tags: 'cats' }],
+  ['https://flickr.com/Photos/tags/cats', 'tag', { tags: 'cats' }],
+  ['https://www.flickr.com/photos/tags/rock&roll', 'tag', { tags: 'rock&roll' }],
+  ['https://www.flickr.com/photos/tags/c%2B%2B', 'tag', { tags: 'c++' }],
+  ['https://www.flickr.com/photos/87654321@N07', 'photostream', { userId: '87654321@N07' }],
+  ['https://www.flickr.com/Photos/alice', 'photostream', { userId: 'alice' }],
+  ['https://flickr.com/photos/alice/', 'photostream', { userId: 'alice' }],
+  ['https://www.flickr.com/photos/tags/', 'photostream', { userId: 'tags' }],
+  ['https://www.flickr.com/photos/87654321@N07/favorites', 'favorites', { userId: '87654321@N07' }],
+  [
+    'https://www.flickr.com/photos/87654321@N07/Favorites/page2',
+    'favorites',
+    { userId: '87654321@N07' },
+  ],
+  ['https://www.flickr.com/photos/alice/albums', 'albums', { userId: 'alice' }],
+  ['https://www.flickr.com/photos/alice/Albums/', 'albums', { userId: 'alice' }],
+  [
+    'https://www.flickr.com/photos/alice/albums/72177720335744738',
+    'album',
+    { userId: 'alice', set: '72177720335744738' },
+  ],
+  [
+    'https://www.flickr.com/photos/alice/sets/72177720335744738/',
+    'album',
+    { userId: 'alice', set: '72177720335744738' },
+  ],
+  [
+    'https://www.flickr.com/photos/87654321@N07/tags/c%2B%2B/',
+    'userTag',
+    { userId: '87654321@N07', tags: 'c++' },
+  ],
+  ['https://www.flickr.com/photos/alice/galleries', 'galleries', { userId: 'alice' }],
+  ['https://www.flickr.com/photos/alice/53012345678', 'subpage', { userId: 'alice' }],
+  ['https://www.flickr.com/photos/alice/sets', 'subpage', { userId: 'alice' }],
+  ['https://www.flickr.com/groups/42097308@N00/', 'group', { id: '42097308@N00' }],
+  ['https://www.flickr.com/Groups/42097308@N00/members', 'group', { id: '42097308@N00' }],
+  ['https://www.flickr.com/groups/42097308@N00/pool/', 'group-pool', { id: '42097308@N00' }],
+  ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group-discuss', { id: '42097308@N00' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://www.flickr.com',
+  'https://www.flickr.com/explore',
+  'https://www.flickr.com/help/forums',
+  'https://www.flickr.com/groups/mygroup',
+  'https://www.flickr.com/groups/42097308@n00/pool',
+  'https://api.flickr.com/photos/alice',
+  'https://flickr.com.example.com/photos/alice',
+  'not-a-url',
+]
+
 describe('flickr', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -892,6 +946,19 @@ describe('flickr', () => {
       const value = 'https://example.com/services/feeds/photos_public.gne?id=87654321@N07'
 
       expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = flickr.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(flickr.pages.read(value)).toBeUndefined()
     })
   })
 })

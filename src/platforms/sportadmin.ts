@@ -6,6 +6,9 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['web.sportadmin.se'] }
 
+// The app and the web layout.
+const layoutRegex = /^(?:app|web)$/i
+
 const checks = { sectionId: digitsRegex }
 
 const feeds = feedRows([
@@ -13,7 +16,18 @@ const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/rss/' },
 ])
 
-const pages = pageRows([])
+// The link to a page's other layout names its section. The new template keeps the section in the
+// url on any path, and its home page is the root.
+const pages = pageRows([
+  {
+    key: 'layout',
+    main: '{scheme}://{host}/?SID={sectionId}&platform={layout}',
+    checks: { layout: layoutRegex },
+  },
+  { key: 'section', main: '{scheme}://{host}/{*}?SID={sectionId}' },
+  { key: 'home', main: '{scheme}://{host}' },
+  { key: 'club', main: '{scheme}://{host}/{*}' },
+])
 
 export const sportadmin = {
   hosts,

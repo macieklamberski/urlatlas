@@ -31,7 +31,11 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// The branded domain is the platform's own portal, and a blog is a label under it.
+const pages = pageRows([
+  { key: 'portal', main: 'https://blog.shinobi.jp/{*}' },
+  { key: 'blog', main: 'https://{blog}.blog.shinobi.jp/{*}' },
+])
 
 export const shinobi = {
   hosts,

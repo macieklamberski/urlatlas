@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { dotlessRegex } from '../utils/urls.js'
 
 // A site on any host is known only by its generator tag, which a feed URL does not carry, so the
 // feeds are built under the site root and never claimed.
@@ -14,7 +15,18 @@ const feeds = feedRows([
   { key: 'posts', main: '{root}/atom', format: 'atom' },
 ])
 
-const pages = pageRows([])
+// A page is read under the site root its feed link names. A clean URL names the section first and
+// a category under `/category/`, and a messy one names them in `?s=` and `?c=` on any path. An
+// author page and a file download belong to the whole site, and a dotted segment is a file.
+const pages = pageRows([
+  { key: 'category', main: '{root}/{*}?c={category}' },
+  { key: 'section', main: '{root}/{*}?s={section}' },
+  { key: 'category', main: '{root}/category/{category}/{*}' },
+  { key: 'author', main: '{root}/author/{author}/{*}' },
+  { key: 'download', main: '{root}/file_download/{id}/{*}' },
+  { key: 'section', main: '{root}/{section}/{*}', checks: { section: dotlessRegex } },
+  { key: 'site', main: '{root}/{*}' },
+])
 
 export const textpattern = {
   feeds: defineFeedUrls('textpattern', feeds),

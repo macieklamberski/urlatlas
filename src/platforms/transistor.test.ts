@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { transistor } from './transistor.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -9,6 +9,27 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.transistor.fm/alice.show', { key: 'transistor:podcast' }],
   ['https://feeds.transistor.fm/bob-podcast/', { key: 'transistor:podcast' }],
   ['http://feeds.transistor.fm/bob-podcast', { key: 'transistor:podcast' }],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.transistor.fm/',
+    'show',
+    { slug: 'alice', domain: 'transistor.fm', scheme: 'https' },
+  ],
+  [
+    'https://alice.transistor.fm/episodes/one',
+    'show',
+    { slug: 'alice', domain: 'transistor.fm', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://transistor.fm/',
+  'https://www.transistor.fm/',
+  'https://a.b.transistor.fm/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('transistor', () => {
@@ -107,6 +128,19 @@ describe('transistor', () => {
       const value = 'http://bob-podcast.transistor.fm/'
 
       expect(getMainFeedUrl(value, [transistor])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = transistor.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(transistor.pages.read(value)).toBeUndefined()
     })
   })
 })

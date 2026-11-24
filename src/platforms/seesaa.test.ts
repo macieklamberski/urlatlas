@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { seesaa } from './seesaa.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -18,6 +18,37 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.stablo.jp/index20.rdf', { key: 'seesaa:posts', format: 'rss' }],
   ['http://alice.stablo.jp/index.rdf', { key: 'seesaa:posts', format: 'rdf' }],
   ['https://alice.xblog.jp/index_custom.rdf', { key: 'seesaa:podcast', format: 'rss' }],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.seesaa.net/',
+    'blog',
+    { blog: 'example', domain: 'seesaa.net', scheme: 'https' },
+  ],
+  [
+    'https://example.seesaa.net/article/1.html',
+    'blog',
+    { blog: 'example', domain: 'seesaa.net', scheme: 'https' },
+  ],
+  [
+    'https://example.seesaa.space/',
+    'blog',
+    { blog: 'example', domain: 'seesaa.space', scheme: 'https' },
+  ],
+  ['http://example.stablo.jp/', 'blog', { blog: 'example', domain: 'stablo.jp', scheme: 'http' }],
+  ['https://example.xblog.jp/', 'blog', { blog: 'example', domain: 'xblog.jp', scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://seesaa.net/',
+  'https://seesaa.space/',
+  'https://www.seesaa.net/',
+  'https://example.up.seesaa.net/image/photo.jpg',
+  'https://blog.example.seesaa.net/',
+  'https://example.exblog.jp/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('seesaa', () => {
@@ -192,6 +223,19 @@ describe('seesaa', () => {
       const value = 'https://example.com/index20.rdf'
 
       expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = seesaa.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(seesaa.pages.read(value)).toBeUndefined()
     })
   })
 })

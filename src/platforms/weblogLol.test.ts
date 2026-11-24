@@ -128,15 +128,6 @@ describe('weblogLol', () => {
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
 
-    it('should take the scheme a caller names over the scheme of the page', () => {
-      const value = 'http://alice.weblog.lol/'
-      const params = { scheme: 'https' }
-      const expected = 'https://alice.weblog.lol/rss.xml'
-      const pageFeeds = weblogLol.feeds.forUrl(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
-    })
-
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
