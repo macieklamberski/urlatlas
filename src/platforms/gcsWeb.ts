@@ -5,6 +5,9 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['gcs-web.com'] }
 
+// A site on its own domain loads its assets from its own bucket under /sites/g/files.
+const bucketRegex = /^knoqqb\d+$/i
+
 // A site on its own domain is known only by its markup, so its feeds are built but not claimed.
 // No page URL names a news category or an SEC filing group, so those feeds are claimed only. An
 // `items` count stays under the feed it sizes, with its rows last, so a filter decides the key.
@@ -32,6 +35,11 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}/{*}' },
   { key: 'platform', main: '{scheme}://gcs-web.com/{*}' },
+  {
+    key: 'asset',
+    main: '{root}/sites/g/files/{bucket}/{*}',
+    checks: { bucket: bucketRegex },
+  },
 ])
 
 export const gcsWeb = {
