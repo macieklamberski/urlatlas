@@ -92,6 +92,25 @@ const refusedPageValues: Array<string> = [
   'not-a-url',
 ]
 
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://investors.example.com/sites/g/files/knoqqb12345/files/css/css_abc.css',
+    'asset',
+    { bucket: 'knoqqb12345', root: 'https://investors.example.com' },
+  ],
+  [
+    'https://www.investors.example.com/sites/g/files/knoqqb12345/files/logo.png',
+    'asset',
+    { bucket: 'knoqqb12345', root: 'https://investors.example.com' },
+  ],
+]
+
+const refusedRootPageValues: Array<string> = [
+  'https://investors.example.com/sites/g/files/example/files/logo.png',
+  'https://ir.example.net/sites/g/files/knoqqb12345/files/logo.png',
+  'https://investors.example.com/news',
+]
+
 describe('gcsWeb', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -291,6 +310,20 @@ describe('gcsWeb', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(gcsWeb.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(rootPageCases)('should read %s as the %s page under its root', (value, key, params) => {
+      const options = { root: 'https://investors.example.com' }
+      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedRootPageValues)('should return undefined for %s under its root', (value) => {
+      const options = { root: 'https://investors.example.com' }
+
+      expect(gcsWeb.pages.read(value, options)).toBeUndefined()
     })
   })
 })

@@ -3,6 +3,7 @@ import { acomics } from './platforms/acomics.js'
 import { aladin } from './platforms/aladin.js'
 import { alloforum } from './platforms/alloforum.js'
 import { ameblo } from './platforms/ameblo.js'
+import { applePodcasts } from './platforms/applePodcasts.js'
 import { arena } from './platforms/arena.js'
 import { art19 } from './platforms/art19.js'
 import { artstation } from './platforms/artstation.js'
@@ -276,6 +277,7 @@ export const defaultPlatforms: Array<Platform> = [
   aladin,
   alloforum,
   ameblo,
+  applePodcasts,
   arena,
   art19,
   artstation,
