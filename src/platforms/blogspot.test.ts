@@ -286,6 +286,32 @@ const refusedAnyHostPageValues: Array<string> = ['not-a-url']
 
 describe('blogspot', () => {
   describe('getFeedHint', () => {
+    it('should return the comments hint of an RSS comments feed on www.blogger.com', () => {
+      const value = 'https://www.blogger.com/feeds/1234567890/comments/default?alt=rss'
+      const expected: FeedHint = { key: 'blogspot:comments', format: 'rss' }
+
+      expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return the post comments hint of a feed on www.blogger.com', () => {
+      const value = 'https://www.blogger.com/feeds/1234567890/12345/comments/default'
+      const expected: FeedHint = { key: 'blogspot:post-comments', format: 'atom' }
+
+      expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a www.blogger.com feed that names no feed of a blog', () => {
+      const value = 'https://www.blogger.com/feeds/1234567890/blogs'
+
+      expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on a host that is no Blogger host', () => {
+      const value = 'https://example.com/feeds/1234567890/comments/default'
+
+      expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for an alt no row lists on a path that names the RSS feed', () => {
       const value = 'https://example.blogspot.com/rss.xml?alt=rss2'
 

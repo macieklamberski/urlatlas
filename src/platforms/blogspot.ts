@@ -1,10 +1,11 @@
-import type { Platform, UrlTableOptions } from '../types.js'
+import { parseUrl } from 'trousse'
+import type { FeedHint, Platform, UrlTableOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
-import { feedParams, withDefaultAltDropped } from './blogger.js'
+import { blogger, feedParams, withDefaultAltDropped } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
@@ -12,6 +13,33 @@ const hosts = { tenants: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
 
 // Every host a row of the feeds table is on.
 const feedHostRegex = /\.blogspot\.[a-z.]+$/
+const blogIdPathRegex = /^\/feeds\/[^/]+\//i
+
+type HintTable = { getFeedHint: (url: string) => FeedHint | undefined }
+
+// Blogger serves a blog's feeds under its id on www.blogger.com too, where the path after the id
+// names the feed as it does on the blog's own host.
+const withBloggerFeedHint = <Table extends HintTable>(table: Table): Table => {
+  return {
+    ...table,
+    getFeedHint: (url: string) => {
+      const hint = table.getFeedHint(url)
+      const parsedUrl = parseUrl(url)
+
+      if (hint) {
+        return hint
+      }
+
+      if (!parsedUrl || !blogger.feeds.read(url)) {
+        return
+      }
+
+      const path = parsedUrl.pathname.replace(blogIdPathRegex, '/feeds/')
+
+      return table.getFeedHint(`https://blog.blogspot.com${path}${parsedUrl.search}`)
+    },
+  }
+}
 
 const options: UrlTableOptions = {
   hosts,
@@ -239,7 +267,9 @@ const pages = pageRows([
 
 export const blogspot = {
   hosts,
-  feeds: withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
+  feeds: withBloggerFeedHint(
+    withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
+  ),
   sites: defineUrls(sites, { hosts, isWwwTenantPrefix: true }),
   pages: definePageUrls(pages, {
     hosts,
