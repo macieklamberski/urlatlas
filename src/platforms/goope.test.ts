@@ -67,6 +67,9 @@ const pageCases: Array<PageCase> = [
     'association',
     { site: 'example', templateId: '123456' },
   ],
+  ['https://r.goope.jp/qr/example', 'qr', {}],
+  ['https://r.goope.jp/img/icon/rss2.png', 'site', { site: 'img' }],
+  ['https://cdn.goope.jp/12345/5ff7f4b32d656.ico', 'asset', { scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [

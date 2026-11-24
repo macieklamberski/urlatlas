@@ -12,7 +12,8 @@ const hosts = { tenants: ['wildapricot.org'] }
 const feeds = feedRows([
   { key: 'blog', main: '{root}/page-{page}/BlogPost/{id}/RSS' },
   { key: 'events', main: '{root}/page-{page}/EventModule/{id}/RSS' },
-  // A module's feed is its path with `/RSS` after it, which the page row below claims.
+  // A module's feed is its path with `/RSS` after it, which the page row below claims when the
+  // path is one segment.
   { key: 'blog', main: '{root}/{path*}/RSS', isBuildOnly: true },
   { key: 'events', main: '{root}/{path*}/RSS', isBuildOnly: true },
   {

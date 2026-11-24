@@ -66,7 +66,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'www.webtoons.com',
       language: 'es',
-      genre: 'canvas',
       name: 'example-series',
       titleNo: '803012',
       scheme: 'https',
@@ -78,7 +77,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'www.webtoons.com',
       language: 'en',
-      genre: 'canvas',
       name: 'example-series',
       episode: 'episode-1',
       titleNo: '803012',
@@ -127,7 +125,6 @@ const pageCases: Array<PageCase> = [
     {
       host: 'www.webtoons.com',
       language: 'en',
-      genre: 'canvas',
       name: 'example-series',
       titleNo: '803012',
       scheme: 'https',
