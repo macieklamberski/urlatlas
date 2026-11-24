@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { sportadmin } from './sportadmin.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -22,6 +23,57 @@ const feedLeftAloneUrls = [
   'http://exampleclub.web.sportadmin.se/rss/',
   'https://exampleclub.web.sportadmin.se/start/?ID=2000',
   'https://example.com/rss/',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://exampleclub.web.sportadmin.se/?SID=1002&platform=WEB',
+    'layout',
+    { host: 'exampleclub.web.sportadmin.se', sectionId: '1002', layout: 'WEB', scheme: 'https' },
+  ],
+  [
+    'https://exampleclub.web.sportadmin.se/?SID=1002&platform=app',
+    'layout',
+    { host: 'exampleclub.web.sportadmin.se', sectionId: '1002', layout: 'app', scheme: 'https' },
+  ],
+  [
+    'https://exampleclub.web.sportadmin.se/?SID=1002',
+    'section',
+    { host: 'exampleclub.web.sportadmin.se', sectionId: '1002', scheme: 'https' },
+  ],
+  [
+    'https://exampleclub.web.sportadmin.se/start/?sid=1002',
+    'section',
+    { host: 'exampleclub.web.sportadmin.se', sectionId: '1002', scheme: 'https' },
+  ],
+  [
+    'https://exampleclub.web.sportadmin.se/?SID=1002abc',
+    'home',
+    { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
+  ],
+  [
+    'https://exampleclub.web.sportadmin.se/',
+    'home',
+    { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
+  ],
+  [
+    'http://exampleclub.web.sportadmin.se',
+    'home',
+    { host: 'exampleclub.web.sportadmin.se', scheme: 'http' },
+  ],
+  [
+    'https://exampleclub.web.sportadmin.se/start/?ID=2001',
+    'club',
+    { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://web.sportadmin.se/',
+  'https://www.web.sportadmin.se/',
+  'https://www.exampleclub.web.sportadmin.se/start/?ID=2001',
+  'https://example.com/?SID=1002',
+  'not-a-url',
 ]
 
 describe('sportadmin', () => {
@@ -129,6 +181,19 @@ describe('sportadmin', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sportadmin])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sportadmin.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sportadmin.pages.read(value)).toBeUndefined()
     })
   })
 })

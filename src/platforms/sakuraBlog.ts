@@ -20,7 +20,7 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
 
 export const sakuraBlog = {
   hosts,

@@ -16,7 +16,7 @@ const feeds = feedRows([
   { key: 'podcast', main: '{scheme}://{host}/index_custom.rdf', format: 'rss' },
 ])
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' }])
 
 export const seesaa = {
   hosts,
