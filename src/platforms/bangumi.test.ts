@@ -83,10 +83,11 @@ describe('bangumi', () => {
       expect(bangumi.feeds.getFeedUrl('blog', value)).toBe(expected)
     })
 
-    it('should return undefined for the blog feed without a host', () => {
+    it('should build the blog feed on bgm.tv without a host', () => {
       const value = {}
+      const expected = 'https://bgm.tv/feed/blog/all'
 
-      expect(bangumi.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(bangumi.feeds.getFeedUrl('blog', value)).toBe(expected)
     })
 
     it('should encode a username that would change the path', () => {
@@ -111,10 +112,10 @@ describe('bangumi', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should build the timeline feed on bangumi.tv', () => {
+    it('should build the timeline feed on bgm.tv for a page on bangumi.tv', () => {
       const value = 'https://bangumi.tv/user/alice'
       const params = { username: 'alice' }
-      const expected = 'https://bangumi.tv/feed/user/alice/timeline'
+      const expected = 'https://bgm.tv/feed/user/alice/timeline'
       const feedUrl = bangumi.feeds.forUrl(value)?.getFeedUrl('timeline', params)
 
       expect(feedUrl).toBe(expected)
@@ -127,9 +128,9 @@ describe('bangumi', () => {
       expect(feedUrl).toBeUndefined()
     })
 
-    it('should build the blog feed under the http scheme of the page', () => {
+    it('should build the blog feed over https for a page over http', () => {
       const value = 'http://bangumi.tv/'
-      const expected = 'http://bangumi.tv/feed/blog/all'
+      const expected = 'https://bgm.tv/feed/blog/all'
       const feedUrl = bangumi.feeds.forUrl(value)?.getFeedUrl('blog')
 
       expect(feedUrl).toBe(expected)
@@ -160,16 +161,18 @@ describe('bangumi', () => {
       expect(getMainFeedUrl(value, [bangumi])).toBeUndefined()
     })
 
-    it('should return undefined for a timeline feed on bangumi.tv, which keeps its host', () => {
+    it('should return the bgm.tv URL for a timeline feed on bangumi.tv', () => {
       const value = 'https://bangumi.tv/feed/user/alice/timeline'
+      const expected = 'https://bgm.tv/feed/user/alice/timeline'
 
-      expect(getMainFeedUrl(value, [bangumi])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bangumi])).toBe(expected)
     })
 
-    it('should return undefined for a blog feed over http, which keeps its scheme', () => {
+    it('should return the https URL for a blog feed over http', () => {
       const value = 'http://bgm.tv/feed/blog/all'
+      const expected = 'https://bgm.tv/feed/blog/all'
 
-      expect(getMainFeedUrl(value, [bangumi])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bangumi])).toBe(expected)
     })
 
     it('should return undefined for a user page', () => {

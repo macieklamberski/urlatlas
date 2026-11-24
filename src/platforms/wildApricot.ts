@@ -16,6 +16,8 @@ const feeds = feedRows([
   // path is one segment.
   { key: 'blog', main: '{root}/{path*}/RSS', isBuildOnly: true },
   { key: 'events', main: '{root}/{path*}/RSS', isBuildOnly: true },
+  // A blog on the home page serves its feed at the root's `/RSS`.
+  { key: 'site', main: '{root}/RSS', isBuildOnly: true },
   {
     key: 'page',
     main: '{scheme}://{host}/page-{page}/RSS',

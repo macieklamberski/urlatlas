@@ -163,6 +163,13 @@ describe('wildApricot', () => {
       expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
     })
 
+    it('should build the feed of a blog on the home page under the root', () => {
+      const value = { root: 'https://example.com' }
+      const expected = 'https://example.com/RSS'
+
+      expect(wildApricot.feeds.getFeedUrl('site', value)).toBe(expected)
+    })
+
     it('should drop the trailing slash of a root', () => {
       const value = {
         root: 'https://alice.wildapricot.org/',
