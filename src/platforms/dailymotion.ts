@@ -1,4 +1,4 @@
-import { isLocale } from 'trousse'
+import { isLocale, isLocaleOrRegion } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -27,7 +27,7 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
 
 // A share URL appends `_` and a title slug to an id, and an id has no `_`.
-const playerChecks = { language: isLocale, id: /^[^_]+$/ }
+const playerChecks = { language: isLocaleOrRegion, id: /^[^_]+$/ }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = feedRows([

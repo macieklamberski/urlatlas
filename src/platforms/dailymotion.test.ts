@@ -92,6 +92,11 @@ const playerCases: Array<PlayerCase> = [
     { scheme: 'https', host: 'www.dailymotion.com', language: 'fr', id: 'x7tgad0' },
   ],
   [
+    'https://www.dailymotion.com/embed/us/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'www.dailymotion.com', language: 'us', id: 'x7tgad0' },
+  ],
+  [
     'http://www.dailymotion.com/swf/video/x7tgad0',
     'video',
     { scheme: 'http', host: 'www.dailymotion.com', id: 'x7tgad0' },
