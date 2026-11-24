@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -34,9 +35,9 @@ const uploadsPlaylistPrefixes = [
 
 // A channel ID is UC and then word characters and hyphens.
 const channelIdRegex = /^UC[\w-]+$/
-// Watch Later, Liked videos, the Music likes and the viewer's own mix are private, so none of them
-// has a feed. A mix of a video, as `RD` or `RDAMVM` and the video ID, answers a feed of 15 entries.
-const feedlessListRegex = /^(?:WL|LL|LM|RDMM)$/
+// Watch Later, Liked videos and the Music likes are private, and a mix is generated per viewer, so
+// none of them has a feed. RDCLAK lists are curated YouTube Music playlists, not mixes.
+const feedlessListRegex = /^(?:WL|LL|LM|RD(?!CLAK).*)$/
 
 // A channel ID is UC and 22 characters, so an uploads list is its prefix and 22 characters. The
 // fixed length tells UULF and a channel ID from UU and a channel ID that starts with LF.
@@ -56,7 +57,11 @@ const isPlainPlaylistId = (value: string): boolean => {
   return !uploadsListRegexes.some((regex) => regex.test(value))
 }
 
-const checks = { channelId: channelIdRegex, playlistId: isPlaylistId }
+const feedChecks = { channelId: channelIdRegex, playlistId: isPlaylistId }
+
+// A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
+// hyphens.
+const pageChecks = { channelId: channelIdRegex, format: wordRegex, videoId: wordOrHyphenRegex }
 
 // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
 // Atom content as `?channel_id=`. YouTube's own autodiscovery always uses `channel_id`.
@@ -80,10 +85,26 @@ const feeds = feedRows([
   { key: 'member-live', main: playlistUrl, checks: { playlistId: toUploadsListRegex('UUMV') } },
 ])
 
-const pages = pageRows([])
+// A live stream embed without a channel ID shows no channel. The list a page carries in `list` is
+// read by the caller.
+const pages = pageRows([
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}' },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}{/tail*}' },
+  { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream?channel={channelId}' },
+  { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream' },
+  { key: 'handle', main: '{scheme}://{host}/@{handle}{/tail*}' },
+  { key: 'handle', main: '{scheme}://{host}/user/{user}{/tail*}' },
+  { key: 'handle', main: '{scheme}://{host}/c/{name}{/tail*}' },
+  { key: 'watch', main: '{scheme}://{host}/watch?v={videoId}' },
+  { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}' },
+  { key: 'watch', main: '{scheme}://{host}/live/{videoId}{/tail*}' },
+  { key: 'short', main: '{scheme}://{host}/shorts/{videoId}{/tail*}' },
+  { key: 'player', main: '{scheme}://{host}{/tail*}?v={videoId}' },
+  { key: 'other', main: '{scheme}://{host}{/tail*}' },
+])
 
 export const youtube = {
   hosts,
-  feeds: defineFeedUrls('youtube', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform
