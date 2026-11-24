@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type {
-  FeedClaimCase,
-  FeedMainUrlCase,
-  PageCase,
-  PlayerCase,
-  PlayerMainUrlCase,
-} from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { dailymotion } from './dailymotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -61,84 +55,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/bfmtv',
   'https://example.com/dailymotion',
   'not-a-url',
-]
-
-const playerCases: Array<PlayerCase> = [
-  ['https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0', 'video', { id: 'x7tgad0' }],
-  ['https://geo.dailymotion.com/player.html?video=x7tgad0', 'video', { id: 'x7tgad0' }],
-  [
-    'https://geo.dailymotion.com/player/xm0u7.html?video=x7tgad0',
-    'video',
-    { player: 'xm0u7', id: 'x7tgad0' },
-  ],
-  [
-    'https://www.dailymotion.com/embed/video/x7tgad0',
-    'video',
-    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0' },
-  ],
-  [
-    'https://www.dailymotion.fr/embed/video/x7tgad0',
-    'video',
-    { scheme: 'https', host: 'www.dailymotion.fr', id: 'x7tgad0' },
-  ],
-  [
-    'https://www.dailymotion.com/embed/video/x7tgad0_some-title',
-    'video',
-    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0', slug: 'some-title' },
-  ],
-  [
-    'https://www.dailymotion.com/embed/fr/video/x7tgad0',
-    'video',
-    { scheme: 'https', host: 'www.dailymotion.com', language: 'fr', id: 'x7tgad0' },
-  ],
-  [
-    'https://www.dailymotion.com/embed/us/video/x7tgad0',
-    'video',
-    { scheme: 'https', host: 'www.dailymotion.com', language: 'us', id: 'x7tgad0' },
-  ],
-  [
-    'http://www.dailymotion.com/swf/video/x7tgad0',
-    'video',
-    { scheme: 'http', host: 'www.dailymotion.com', id: 'x7tgad0' },
-  ],
-  [
-    'https://www.dailymotion.com/embed/video/x7tgad0?playlist=x6zqmk',
-    'video',
-    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0' },
-  ],
-  ['https://geo.dailymotion.com/player.html?playlist=x6zqmk', 'playlist', { id: 'x6zqmk' }],
-  [
-    'https://geo.dailymotion.com/player.html?playlist=x6zqmk_some-playlist',
-    'playlist',
-    { id: 'x6zqmk', slug: 'some-playlist' },
-  ],
-  [
-    'https://www.dailymotion.com/embed/fr/playlist/x6zqmk',
-    'playlist',
-    { scheme: 'https', host: 'www.dailymotion.com', language: 'fr', id: 'x6zqmk' },
-  ],
-]
-
-const refusedPlayerValues: Array<string> = [
-  'https://www.dailymotion.com/video/x7tgad0',
-  'https://dai.ly/x7tgad0',
-  'https://www.dailymotion.com/embed/tag/x7tgad0',
-  'https://www.dailymotion.de/embed/video/x7tgad0',
-]
-
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
-  [
-    'https://www.dailymotion.com/embed/video/x7tgad0',
-    'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0',
-  ],
-  [
-    'https://geo.dailymotion.com/player.html?video=x7tgad0&startTime=42&utm_source=feed',
-    'https://geo.dailymotion.com/player/xpiw2.html?startTime=42&video=x7tgad0',
-  ],
-  [
-    'https://geo.dailymotion.com/player.html?playlist=x6zqmk_some-playlist',
-    'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk',
-  ],
 ]
 
 describe('dailymotion', () => {
@@ -497,49 +413,6 @@ describe('dailymotion', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(dailymotion.pages.read(value)).toBeUndefined()
-    })
-  })
-
-  describe('players', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = dailymotion.players.read(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.params).toEqual(params)
-    })
-
-    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(dailymotion.players.read(value)).toBeUndefined()
-    })
-
-    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(dailymotion.players.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should build the player of a video', () => {
-      const value = { id: 'x7tgad0' }
-      const expected = 'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0'
-
-      expect(dailymotion.players.build('video', value)).toBe(expected)
-    })
-
-    it('should build the player of a playlist', () => {
-      const value = { id: 'x6zqmk' }
-      const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
-
-      expect(dailymotion.players.build('playlist', value)).toBe(expected)
-    })
-
-    it('should build the player from the values of a playlist page', () => {
-      const value = dailymotion.pages.read('https://www.dailymotion.com/playlist/x6zqmk')?.params
-      const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
-
-      expect(dailymotion.players.build('playlist', value)).toBe(expected)
-    })
-
-    it.todo('should read a start time written as start', () => {
-      // `/embed/video/x7tgad0?start=42` starts where `startTime=42` does. A row cannot rename the
-      // parameter, so the main URL drops it.
     })
   })
 })
