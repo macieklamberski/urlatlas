@@ -10,6 +10,7 @@
     "misplacedOpenTail": "The {{key}} row writes {*} elsewhere than at the end of its path, behind a slash",
     "openTailBesideMultiSegment": "The {{key}} row writes {*} in a path with {{name}}, which takes several segments, so the two are split by a guess",
     "openTailName": "The {{key}} row names a value tail, which {*} is read as",
-    "feedFallThrough": "The {{platform}} feed table sets isFallThrough, which only a page table takes"
+    "feedFallThrough": "The {{platform}} feed table sets isFallThrough, which only a page table takes",
+    "unsupportedTemplateExpression": "The template {{template}} writes {{expression}}, an operator or modifier no template takes"
   }
 }
