@@ -15,9 +15,6 @@ export type UrlLenient = {
   // The placeholders whose value is read in any letter case. The main URL writes it in lowercase.
   // A table throws for one that shares a host label, path segment or query value with another.
   case?: Array<string>
-  // A URL with or without a trailing slash. A slash another row writes on the same path is not
-  // covered: such a URL is not exact and not rewritten.
-  trailingSlash?: boolean
   // `&amp;` between query pairs read as `&`.
   ampersandEntity?: boolean
 }
@@ -44,8 +41,8 @@ export type UrlRow<Key extends string = string> = {
   // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
   // drops every other parameter. Without one it keeps them all.
   keptParams?: Array<string>
-  // The row's marks over the table's, key by key, so `{ case: [] }` or `{ trailingSlash: false }`
-  // turns the table's mark off.
+  // The row's marks over the table's, key by key, so `{ case: [] }` or
+  // `{ ampersandEntity: false }` turns the table's mark off.
   lenient?: UrlLenient
   // The row's own checks beside the table's, in the same forms: a value passes both. A function
   // also gets every value the row read or is built from, as `(date, { host }) => …`. A check

@@ -81,10 +81,6 @@ type CompiledTemplate = {
     isWwwOptional: boolean,
     params: Record<string, UrlValue>,
   ) => RawRead | undefined
-  // Whether the trailing slash mark writes the path with another trailing slash, and whether the
-  // template takes a host and decoded path with the trailing slash the path has.
-  isSlashRespelled: (pathname: string) => boolean
-  takesSlashedHostPath: (hostPath: string, isWwwOptional: boolean) => boolean
   // Whether the ampersand mark covers the template, so `&amp;` in a query is read as `&`.
   isAmpersandEntityRead: boolean
   // The template's URL with values written as they were read, and the pairs no row names kept.
@@ -163,12 +159,11 @@ type RawUrl = {
   pairs: Array<QueryPair>
 }
 
-// A URL as the templates read it: the host joined to the decoded path, without its trailing slash
-// and with it, and the query, parsed by the first template that takes the host and path.
+// A URL as the templates read it: the host joined to the decoded path without its trailing slash,
+// and the query, parsed by the first template that takes the host and path.
 type TableUrl = {
   url: URL
   hostPath: string
-  slashedHostPath: string
   query?: UrlQuery
 }
 
@@ -393,12 +388,11 @@ const copyRow = <Row extends UrlRow>(row: Row): Row => {
 const toTableUrl = (url: URL): TableUrl => {
   // A doubled slash after the host names the same feed: pages link `host//feed` for `host/feed`.
   const path = url.pathname.replace(leadingSlashesRegex, '/')
-  const slashedHostPath = url.hostname + decodePath(path)
+  const hostPath = url.hostname + decodePath(path)
 
   return {
     url,
-    hostPath: slashedHostPath.replace(trailingSlashRegex, ''),
-    slashedHostPath,
+    hostPath: hostPath.replace(trailingSlashRegex, ''),
   }
 }
 
@@ -855,10 +849,6 @@ const compileTemplate = (
   // Matched on the path as given, with the indices a case mark lowercases.
   const rawAsGivenRegex = toHostPathRegex(false, rawPathSource, 'd')
   const rawOptionalWwwRegex = toHostPathRegex(true, rawPathSource, 'd')
-  const slashedPathSource = path ? `${pathSource}${path.endsWith('/') ? '/' : ''}` : '/?'
-  const slashedAsGivenRegex = toHostPathRegex(false, slashedPathSource, 'i')
-  const slashedOptionalWwwRegex = toHostPathRegex(true, slashedPathSource, 'i')
-  const isSlashFree = Boolean(path) && lenient?.trailingSlash === true
   const fixedParams = ownParams.filter((param) => !param.value.includes('{'))
   const repeatedNames = ownNames.filter((name, index) => ownNames.indexOf(name) !== index)
   const shapeNames = ownNames
@@ -1005,30 +995,11 @@ const compileTemplate = (
     return { text, groups }
   }
 
-  // A path with the trailing slash the template writes, where the trailing slash mark covers it.
-  const respellSlash = (pathname: string): string => {
-    if (!isSlashFree || pathname === '/') {
-      return pathname
-    }
-
-    const bare = pathname.replace(trailingSlashRegex, '')
-
-    return path.endsWith('/') ? `${bare}/` : bare
-  }
-
-  const isSlashRespelled = (pathname: string): boolean => {
-    return respellSlash(pathname) !== pathname
-  }
-
-  const takesSlashedHostPath = (hostPath: string, isWwwOptional: boolean): boolean => {
-    return (isWwwOptional ? slashedOptionalWwwRegex : slashedAsGivenRegex).test(hostPath)
-  }
-
   const readRawParams: CompiledTemplate['readRawParams'] = (tableUrl, isWwwOptional, params) => {
     const { url } = tableUrl
     const { pairs } = readQuery(tableUrl)
     const regex = isWwwOptional ? rawOptionalWwwRegex : rawAsGivenRegex
-    const match = regex.exec(url.hostname + respellSlash(url.pathname))
+    const match = regex.exec(url.hostname + url.pathname)
     const rawParams: RawParams = {}
 
     // A row that repeats a parameter name is read loosely, so a URL that gives the name once is
@@ -1293,8 +1264,6 @@ const compileTemplate = (
     optionalWwwRegex,
     readParams,
     readRawParams,
-    isSlashRespelled,
-    takesSlashedHostPath,
     isAmpersandEntityRead,
     getRawUrl,
     getHttpsOrigin,
@@ -1548,29 +1517,19 @@ export const defineUrls = <const Row extends UrlRow>(
     return refused
   }
 
-  // A trailing slash another row writes, as `/{user}/` beside `/{user}`, is what picks that row,
-  // so the trailing slash mark does not cover it.
   const readRawParams = ({
     template,
     params,
     tableUrl,
     isWwwOptional,
   }: FoundTemplate): RawRead | undefined => {
-    const isOtherRowSlash =
-      template.isSlashRespelled(tableUrl.url.pathname) &&
-      compiled.some((other) => {
-        return (
-          other.rowIndex !== template.rowIndex &&
-          other.takesSlashedHostPath(tableUrl.slashedHostPath, isWwwOptional)
-        )
-      })
     // An entity left after `&amp;` is read as `&`, as in `&amp;amp;`, or a pair that starts with
     // `amp;`, is written back as `&amp;`, which the mark reads as another query.
     const hasEntityLeft =
       template.isAmpersandEntityRead &&
       readQuery(tableUrl).pairs.some((pair) => pair.text.startsWith(entityPrefix))
 
-    if (isOtherRowSlash || hasEntityLeft) {
+    if (hasEntityLeft) {
       return
     }
 

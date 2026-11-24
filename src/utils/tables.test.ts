@@ -219,13 +219,8 @@ const marked = defineUrls(
     },
     { key: 'search', main: 'https://feeds.example.com/search.rss?q={query}' },
     { key: 'tag', main: 'https://feeds.example.com/tags.rss?tag={query}', lenient: { case: [] } },
-    {
-      key: 'archive',
-      main: 'https://feeds.example.com/archive/{name}/feed',
-      lenient: { trailingSlash: false },
-    },
   ],
-  { lenient: { case: ['name', 'query'], trailingSlash: true } },
+  { lenient: { case: ['name', 'query'] } },
 )
 
 const localized = defineUrls(
@@ -245,19 +240,6 @@ const localized = defineUrls(
     },
   },
 )
-
-const slashed = defineUrls([
-  { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
-  { key: 'page', main: 'https://example.com/{user}/' },
-  { key: 'blog', main: 'https://example.com/blog/{user}/', lenient: { trailingSlash: true } },
-  { key: 'posts', main: 'https://example.com/blog/{user}' },
-])
-
-const profiles = defineUrls([
-  { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
-  { key: 'page', main: 'https://example.com/@{user}/' },
-  { key: 'about', main: 'https://example.com/about/' },
-])
 
 const listed = defineUrls([
   {
@@ -366,20 +348,6 @@ const tenantBlogs = defineUrls([
     key: 'blog',
     main: 'https://{user}.example.com/feed',
     aliases: ['https://example.com/blogs/{user}/feed'],
-  },
-])
-
-const builtSlash = defineUrls([
-  { key: 'user', main: 'https://example.com/u/{user}', lenient: { trailingSlash: true } },
-  { key: 'page', main: 'https://example.com/u/{user}/', isBuildOnly: true },
-])
-
-const aliasSlash = defineUrls([
-  { key: 'user', main: 'https://example.com/{user}', lenient: { trailingSlash: true } },
-  {
-    key: 'page',
-    main: 'https://example.com/p/{page}',
-    aliases: ['https://example.com/{page}/'],
   },
 ])
 
@@ -777,11 +745,7 @@ const fallThroughRowChecked = defineUrls(
       main: 'https://example.com/{username}/{channel}',
       checks: { channel: isChannel },
     },
-    {
-      key: 'view',
-      main: 'https://example.com/{username}/{view*}',
-      lenient: { trailingSlash: true },
-    },
+    { key: 'view', main: 'https://example.com/{username}/{view*}' },
   ],
   { isFallThrough: true },
 )
@@ -2507,146 +2471,6 @@ describe('defineUrls', () => {
     })
   })
 
-  describe('with the trailing slash mark', () => {
-    it('should mark a URL with a trailing slash the row does not write as exact', () => {
-      const value = 'https://feeds.example.com/alice/'
-      const match = marked.read(value)
-
-      expect(match?.isExact).toBe(true)
-    })
-
-    it('should drop a trailing slash the main URL does not write', () => {
-      const value = 'https://feeds.example.com/alice/'
-      const expected = 'https://feeds.example.com/alice'
-
-      expect(marked.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should write an alias without the trailing slash it writes as the main URL', () => {
-      const value = 'https://example.com/alice/feed'
-      const expected = 'https://feeds.example.com/alice'
-
-      expect(marked.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should return undefined for a trailing slash another row writes', () => {
-      const value = 'https://example.com/alice/'
-
-      expect(slashed.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a trailing slash the alias of another row writes', () => {
-      const value = 'https://example.com/alice/'
-
-      expect(aliasSlash.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a trailing slash another row writes on the www host', () => {
-      const value = 'https://www.example.com/alice/'
-
-      expect(slashed.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a missing trailing slash another row writes without', () => {
-      const value = 'https://example.com/blog/alice'
-
-      expect(slashed.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a trailing slash another row writes after fixed text given as an escape', () => {
-      const value = 'https://example.com/%40alice/'
-
-      expect(profiles.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a trailing slash another row writes after fixed text in another case', () => {
-      const value = 'https://example.com/About/'
-
-      expect(profiles.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should not mark a trailing slash another row writes after an escape as exact', () => {
-      const value = 'https://example.com/%61bout/'
-      const match = profiles.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should not mark a trailing slash as exact on a row that turns the mark off', () => {
-      const value = 'https://feeds.example.com/archive/alice/feed/'
-      const match = marked.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should not mark a trailing slash as exact on a row that sets the mark to undefined', () => {
-      const table = defineUrls(
-        [
-          {
-            key: 'user',
-            main: 'https://example.com/users/{user}',
-            lenient: { trailingSlash: undefined },
-          },
-        ],
-        { lenient: { trailingSlash: true } },
-      )
-      const value = 'https://example.com/users/alice/'
-      const match = table.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should not read a list as the trailing slash mark', () => {
-      const table = defineUrls([
-        {
-          key: 'user',
-          main: 'https://example.com/{user}',
-          // @ts-expect-error: The trailing slash mark is a boolean.
-          lenient: { trailingSlash: ['user'] },
-        },
-      ])
-      const value = 'https://example.com/alice/'
-      const match = table.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should not read a misspelled key as the trailing slash mark', () => {
-      const table = defineUrls([
-        {
-          key: 'user',
-          main: 'https://example.com/{user}',
-          // @ts-expect-error: A key that is no mark fails the typecheck.
-          lenient: { trailingslash: true },
-        },
-      ])
-      const value = 'https://example.com/alice/'
-      const match = table.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should not mark a trailing slash another row writes as exact', () => {
-      const value = 'https://example.com/alice/'
-      const match = slashed.read(value)
-
-      expect(match?.isExact).toBe(false)
-    })
-
-    it('should return undefined for a trailing slash a row that is only built writes', () => {
-      const value = 'https://example.com/u/alice/'
-
-      expect(builtSlash.getMainUrl(value)).toBeUndefined()
-    })
-
-    it('should mark a trailing slash as exact on a row that turns another mark off', () => {
-      const value = 'https://feeds.example.com/tags.rss/?tag=news'
-      const match = marked.read(value)
-
-      expect(match?.isExact).toBe(true)
-    })
-  })
-
   describe('with the ampersand entity mark', () => {
     it('should read &amp; between query pairs as &', () => {
       const value = 'https://example.com/Feed.ashx?M=LD&amp;ID=7&amp;GUID=a1b2'
@@ -3307,8 +3131,8 @@ describe('defineUrls', () => {
       expect(performance.now() - startedAt).toBeLessThan(1000)
     })
 
-    it('should keep a bare question mark of a URL it drops the trailing slash of', () => {
-      const value = 'https://feeds.example.com/alice/?'
+    it('should keep a bare question mark of a URL it writes a value of in lowercase', () => {
+      const value = 'https://feeds.example.com/Alice?'
       const expected = 'https://feeds.example.com/alice?'
 
       expect(marked.getMainUrl(value)).toBe(expected)
@@ -4867,14 +4691,14 @@ describe('defineUrls', () => {
     })
 
     it('should say whether the URL is written as the row that took it writes it', () => {
-      const value = 'https://example.com/alice/followers/'
+      const value = 'https://example.com/alice/followers'
       const match = fallThroughRowChecked.read(value)
 
       expect(match?.isExact).toBe(true)
     })
 
     it('should write the main URL of the row that took the URL', () => {
-      const value = 'http://example.com/alice/followers/'
+      const value = 'http://example.com/alice/followers'
       const expected = 'https://example.com/alice/followers'
 
       expect(fallThroughRowChecked.getMainUrl(value)).toBe(expected)
