@@ -1590,6 +1590,11 @@ export const defineUrls = <const Row extends UrlRow>(
       return readUnder(`${givenOrigin}${rootPath}`, rootLength)
     }
 
+    // A site at its origin has no base path, which the path would otherwise be read for.
+    if (options.isRootAtOrigin) {
+      return readUnder(origin, 1)
+    }
+
     const roots: Array<{ root: string; rootLength: number }> = []
     const maxRootLength = Math.min(segments.length, maxBasePathSegments + 1)
 

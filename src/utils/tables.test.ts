@@ -511,6 +511,14 @@ const topicBoards = defineUrls([{ key: 'topic', main: '{root}/viewtopic.php?t={t
   checks: { topicId: digitsRegex },
 })
 
+const originBoards = defineUrls(
+  [
+    { key: 'explore', main: '{root}/explore' },
+    { key: 'member', main: '{root}/{group}/{member}' },
+  ],
+  { isRootAtOrigin: true },
+)
+
 const openBoards = defineUrls([
   { key: 'page', main: '{root}/{*}' },
   { key: 'topic', main: '{root}/viewtopic.php?t={topicId}' },
@@ -3511,6 +3519,57 @@ describe('defineUrls', () => {
       boards.read(value, options)
 
       expect(performance.now() - startedAt).toBeLessThan(1000)
+    })
+  })
+
+  describe('with a root at the origin', () => {
+    it('should read a URL on any host under its origin', () => {
+      const value = 'https://example.org/explore'
+      const options = { isAnyHost: true }
+      const expected = { root: 'https://example.org' }
+      const match = originBoards.read(value, options)
+
+      expect(match?.key).toBe('explore')
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read the whole path from the origin and not under a base path', () => {
+      const value = 'https://example.org/community/explore'
+      const options = { isAnyHost: true }
+      const expected = {
+        group: 'community',
+        member: 'explore',
+        root: 'https://example.org',
+      }
+      const match = originBoards.read(value, options)
+
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read under the root given over the origin', () => {
+      const value = 'https://example.org/community/explore'
+      const options = {
+        root: 'https://example.org/community',
+        isAnyHost: true,
+      }
+      const expected = { root: 'https://example.org/community' }
+      const match = originBoards.read(value, options)
+
+      expect(match?.key).toBe('explore')
+      expect(match?.params).toEqual(expected)
+    })
+
+    it('should read nothing on a host the table does not list without a read option', () => {
+      const value = 'https://example.org/explore'
+
+      expect(originBoards.read(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a URL that does not parse', () => {
+      const value = 'not-a-url'
+      const options = { isAnyHost: true }
+
+      expect(originBoards.read(value, options)).toBeUndefined()
     })
   })
 

@@ -92,6 +92,9 @@ export type UrlTableOptions = {
   // it to the next row that fits in the order rows are read, of any shape. For page tables: a
   // feed table tries only rows of the same shape.
   isFallThrough?: boolean
+  // Whether the platform's sites sit at their origin unless a page names a base path, so a read
+  // with `isAnyHost` takes the URL's origin as `{root}` and the caller passes a root only then.
+  isRootAtOrigin?: boolean
 }
 
 // A feed table takes no `isFallThrough`, since a looser row would claim a feed another row
@@ -106,6 +109,7 @@ export type UrlReadOptions = {
   root?: string
   // Whether the URL shows the root: the shortest one under which a row with fixed text in its path
   // reads the URL, then the shortest under which any row does, up to eight segments of base path.
+  // A table that sets `isRootAtOrigin` takes the origin alone.
   isAnyHost?: boolean
 }
 
