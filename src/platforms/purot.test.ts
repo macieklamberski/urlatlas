@@ -226,6 +226,24 @@ describe('purot', () => {
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
     })
 
+    it('should encode a space in a page id a feed link read decoded', () => {
+      const value = 'https://example.purot.net/'
+      const params = { page: 'kevat juhla' }
+      const expected = 'https://example.purot.net/changes/kevat%20juhla?messages=0&mode=rss'
+      const pageFeeds = purot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+    })
+
+    it('should encode a slash in a page id a feed link read decoded', () => {
+      const value = 'https://example.purot.net/'
+      const params = { page: 'a/b' }
+      const expected = 'https://example.purot.net/changes/a%2Fb?messages=0&mode=rss'
+      const pageFeeds = purot.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+    })
+
     it('should keep a page id that is already encoded', () => {
       const value = 'https://example.purot.net/'
       const params = { page: 'p%C3%A4%C3%A4sivu' }

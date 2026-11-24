@@ -187,30 +187,18 @@ describe('hautetfort', () => {
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
 
-    it('should keep the scheme of an https page', () => {
+    it('should build the feed over http for an https page', () => {
       const value = 'https://alice.hautetfort.com/'
       const params = {}
-      const expected = 'https://alice.hautetfort.com/atom.xml'
+      const expected = 'http://alice.hautetfort.com/atom.xml'
       const pageFeeds = hautetfort.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
 
-    it('should write the scheme given over the scheme of the page', () => {
-      const value = 'https://alice.hautetfort.com/'
-      const params = { scheme: 'http' }
-      const expected = 'http://alice.hautetfort.com/index.rss'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
-    })
-
     it('should build the feed of a category', () => {
       const value = 'https://alice.hautetfort.com/histoire/'
-      const params = {
-        scheme: 'http',
-        category: 'histoire',
-      }
+      const params = { category: 'histoire' }
       const expected = 'http://alice.hautetfort.com/histoire/index.rss'
       const pageFeeds = hautetfort.feeds.forUrl(value)
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { vimeo } from './vimeo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -37,6 +37,58 @@ const feedLeftAloneUrls = [
   'https://vimeo.com/showcase/12345/rss',
   'https://vimeo.com/alice',
   'https://example.com/alice/videos/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://vimeo.com/channels/staffpicks',
+    'channel',
+    { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
+  ],
+  [
+    'https://vimeo.com/Channels/staffpicks/videos',
+    'channel',
+    { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
+  ],
+  [
+    'https://vimeo.com/groups/animation',
+    'group',
+    { scheme: 'https', host: 'vimeo.com', group: 'animation' },
+  ],
+  [
+    'https://vimeo.com/album/12345',
+    'album',
+    { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
+  ],
+  [
+    'https://vimeo.com/Showcase/12345/video/678',
+    'album',
+    { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
+  ],
+  [
+    'https://vimeo.com/alice/Likes',
+    'likes',
+    { scheme: 'https', host: 'vimeo.com', username: 'alice' },
+  ],
+  [
+    'http://www.vimeo.com/alice/videos',
+    'user',
+    { scheme: 'http', host: 'www.vimeo.com', username: 'alice' },
+  ],
+  [
+    'https://vimeo.com/channels',
+    'user',
+    { scheme: 'https', host: 'vimeo.com', username: 'channels' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://vimeo.com/album/holiday',
+  'https://vimeo.com/showcase/holiday',
+  'https://vimeo.com/123456789',
+  'https://vimeo.com/123456789/likes',
+  'https://vimeo.com',
+  'https://example.com/alice',
 ]
 
 describe('vimeo', () => {
@@ -206,6 +258,19 @@ describe('vimeo', () => {
       const value = 'https://vimeo.com/123456789/videos/all/rss'
 
       expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = vimeo.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(vimeo.pages.read(value)).toBeUndefined()
     })
   })
 })
