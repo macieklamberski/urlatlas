@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { textpattern } from './textpattern.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +10,49 @@ const feedValues: Array<string> = [
   'https://example.com/rss?section=articles',
   'https://example.com/atom?category=news',
   'https://example.com/blog/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.com/', 'site', { root: 'https://example.com' }],
+  ['https://example.com/robots.txt', 'site', { root: 'https://example.com' }],
+  [
+    'https://example.com/articles/1/hello',
+    'section',
+    { root: 'https://example.com', section: 'articles' },
+  ],
+  ['https://example.com/a%20b/', 'section', { root: 'https://example.com', section: 'a b' }],
+  ['https://example.com/category', 'section', { root: 'https://example.com', section: 'category' }],
+  [
+    'https://example.com/category/News%20Items/',
+    'category',
+    { root: 'https://example.com', category: 'News Items' },
+  ],
+  [
+    'https://example.com/Category/news',
+    'category',
+    { root: 'https://example.com', category: 'news' },
+  ],
+  [
+    'https://example.com/index.php?c=news',
+    'category',
+    { root: 'https://example.com', category: 'news' },
+  ],
+  [
+    'https://example.com/?c=news&s=articles',
+    'category',
+    { root: 'https://example.com', category: 'news' },
+  ],
+  [
+    'https://example.com/index.php?s=articles',
+    'section',
+    { root: 'https://example.com', section: 'articles' },
+  ],
+  ['https://example.com/author/alice/', 'author', { root: 'https://example.com', author: 'alice' }],
+  [
+    'https://example.com/file_download/3/notes.zip',
+    'download',
+    { root: 'https://example.com', id: '3' },
+  ],
 ]
 
 describe('textpattern', () => {
@@ -216,6 +260,36 @@ describe('textpattern', () => {
       const value = 'http://example.com/rss'
 
       expect(getMainFeedUrl(value, [textpattern])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      const options = { root: new URL(value).origin }
+      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it('should read a page under a site root on a sub-path', () => {
+      const value = 'https://example.com/blog/articles/1/hello'
+      const options = { root: 'https://example.com/blog' }
+      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.read(value, options)
+
+      expect(page?.key).toBe('section')
+      expect(page?.params).toEqual({ root: 'https://example.com/blog', section: 'articles' })
+    })
+
+    it('should return undefined for a page outside the site root', () => {
+      const value = 'https://example.com/articles/1/hello'
+      const options = { root: 'https://example.com/blog' }
+
+      expect(textpattern.pages.read(value, options)).toBeUndefined()
+    })
+
+    it('should return undefined for a page read without a root', () => {
+      expect(textpattern.pages.read('https://example.com/articles/1/hello')).toBeUndefined()
     })
   })
 })

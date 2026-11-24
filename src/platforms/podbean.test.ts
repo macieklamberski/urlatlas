@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { podbean } from './podbean.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -21,6 +21,23 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://feed.podbean.com/erinnotes/feed.xml',
   ],
   ['http://feed.podbean.com/alice/last1/feed.xml', 'https://feed.podbean.com/alice/last1/feed.xml'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://example.podbean.com/', 'podcast', { show: 'example' }],
+  ['https://alice.podbean.com', 'podcast', { show: 'alice' }],
+  ['http://alice.podbean.com/e/some-episode', 'podcast', { show: 'alice' }],
+  ['https://feed.podbean.com/myshow/feed.xml', 'feedHost', {}],
+  ['https://feed.podbean.com', 'feedHost', {}],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://podbean.com/',
+  'https://www.podbean.com/',
+  'https://www.example.podbean.com/',
+  'https://blog.example.podbean.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('podbean', () => {
@@ -179,6 +196,19 @@ describe('podbean', () => {
       const value = 'http://example.com/carolcast/feed.xml'
 
       expect(getMainFeedUrl(value, [podbean])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = podbean.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(podbean.pages.read(value)).toBeUndefined()
     })
   })
 })
