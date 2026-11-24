@@ -192,6 +192,7 @@ export type {
   FeedUrlRow,
   FeedUrlTable,
   Platform,
+  PlatformTableOptions,
   UrlCheck,
   UrlHosts,
   UrlLenient,
