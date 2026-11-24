@@ -534,7 +534,7 @@ const toRegexSource = (
 // A template as two functions: the values of a URL it takes, and its URL for a page's values.
 const compileTemplate = (
   template: string,
-  { key, checks: givenRowChecks }: UrlRow,
+  { key, queryEncoding, checks: givenRowChecks }: UrlRow,
   rowIndex: number,
   isAlias: boolean,
   options: UrlTableOptions,
@@ -583,6 +583,7 @@ const compileTemplate = (
 
     return captured[Number(group.slice(captureGroupPrefix.length))]
   }
+  const encodeQueryText: MapText = (text) => encodeText(text, queryEncoding)
   const entries = search ? [...toSearchParams(parseQuery(search))] : []
   // A name with no value, such as `?rss`, is a flag, built with no value, and a placeholder
   // with none, such as `?{query}`, a passed query, which names no parameter of the row.
@@ -598,10 +599,17 @@ const compileTemplate = (
 
     const isFlag = flagNames.includes(name)
     const isFilled = !isFlag && value.includes('{')
-    const writtenName = encodeText(name)
-    const writtenValue = isFilled ? '' : encodeText(value)
+    // A flag is written by `composeQuery` under either encoding.
+    const writtenName = encodeText(name, isFlag ? 'minimal' : queryEncoding)
+    const writtenValue = isFilled ? '' : encodeQueryText(value)
     const source = toRegexSource(value, wrapCaptureIn('query'), queryCapture)
-    const rawSource = toRegexSource(value, wrapCaptureIn('query'), queryCapture, {}, encodeText)
+    const rawSource = toRegexSource(
+      value,
+      wrapCaptureIn('query'),
+      queryCapture,
+      {},
+      encodeQueryText,
+    )
     const own: OwnParam = {
       name,
       value,
@@ -1104,7 +1112,7 @@ const compileTemplate = (
         return [own.pair]
       }
 
-      return [appendValue(own.pair, fill(own.value, 'query', encodeText))]
+      return [appendValue(own.pair, fill(own.value, 'query', encodeQueryText))]
     })
     const filledPath = fill(path, 'path')
 
@@ -1199,10 +1207,10 @@ const compileTemplate = (
         continue
       }
 
-      const valueText = encodeText(fillPlaceholders(own.value))
+      const valueText = encodeQueryText(fillPlaceholders(own.value))
 
-      // An empty value writes no pair.
-      if (valueText) {
+      // `composeQuery` writes no pair for an empty value, `URLSearchParams` writes `name=`.
+      if (valueText || queryEncoding === 'form') {
         pairs.push(appendValue(own.pair, valueText))
       }
     }
