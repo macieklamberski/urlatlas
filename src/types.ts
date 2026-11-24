@@ -22,8 +22,8 @@ export type UrlLenient = {
 export type UrlRow<Key extends string = string> = {
   key: Key
   // The row's URL. `{name}` is one host label, path segment or query value, `{scheme}` the page's
-  // scheme, `{root}` its scheme, host and base path, `{name*}` one or more path segments, `/{*}`
-  // at the end of the path zero or more.
+  // scheme, `{root}` its scheme, host and base path, `{/name*}` or `/{name*}` one or more path
+  // segments, `{/tail*}` or `/{*}` at the end of the path zero or more.
   main: string
   // Other URLs that serve the same thing, such as a legacy host, written as `main` is.
   aliases?: Array<string>
@@ -127,11 +127,16 @@ type CommonNames<Template extends string> = (
   ? Names
   : never
 
-type ValueName<Name> = Name extends `${infer Bare extends string}*`
+// The open tail, in either spelling, is no value.
+type TailName = '*' | '/tail*'
+
+type ValueName<Name> = Name extends `/${infer Bare extends string}*`
   ? Bare
-  : Name extends string
-    ? Name
-    : never
+  : Name extends `${infer Bare extends string}*`
+    ? Bare
+    : Name extends string
+      ? Name
+      : never
 
 type NameValue<Name> = Name extends `${string}*` ? Array<string> : string
 
@@ -141,11 +146,11 @@ type NameValue<Name> = Name extends `${string}*` ? Array<string> : string
 type TemplateValues<Template extends string> = string extends Template
   ? Record<string, UrlValue | undefined>
   : {
-      [Name in Exclude<CommonNames<Template>, '*'> as ValueName<Name>]: NameValue<Name>
+      [Name in Exclude<CommonNames<Template>, TailName> as ValueName<Name>]: NameValue<Name>
     } & {
       [Name in Exclude<
         TemplateNames<Template>,
-        '*' | CommonNames<Template>
+        TailName | CommonNames<Template>
       > as ValueName<Name>]?: NameValue<Name>
     }
 

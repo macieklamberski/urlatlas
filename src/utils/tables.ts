@@ -1,9 +1,7 @@
 import {
   decodePercent,
-  encodePathSegment,
   escapeRegex,
   getOrigin,
-  getQueryParamValues,
   getRegistrableDomain,
   isAnyOf,
   isFunction,
@@ -18,6 +16,27 @@ import {
   trimObject,
 } from 'trousse'
 import locales from '../locales.json' with { type: 'json' }
+import {
+  type CompiledTemplate,
+  compileTemplate,
+  decodePath,
+  isMultiSegment,
+  type MapText,
+  mapTemplate,
+  openTailMark,
+  openTailName,
+  type ParsedTemplate,
+  parseTemplate,
+  placeholderRegex,
+  rootPlaceholder,
+  schemePlaceholder,
+  type TemplatePart,
+  toBareName,
+  toRegexSource,
+  toValueText,
+  trailingSlashRegex,
+  writeBase,
+} from '../templates.js'
 import type {
   UrlHostCheck,
   UrlKeyMatch,
@@ -36,21 +55,18 @@ import {
   encodeText,
   entityPrefix,
   isEntityPair,
-  nonAsciiRegex,
-  parseQuery,
   type QueryPair,
   readAmpersandEntities,
   readUrlQuery,
   sortPairs,
   toPair,
-  toSearchParams,
   toUrlQuery,
   type UrlQuery,
   writeQuery,
 } from './queries.js'
 
 // One URL of a row: its main one or an alias.
-type CompiledTemplate = {
+type RowTemplate = {
   rowIndex: number
   isAlias: boolean
   // The query parameters the template sets itself.
@@ -92,49 +108,15 @@ type CompiledTemplate = {
   getUrl: (params?: UrlParams) => string | undefined
 }
 
-type UrlPart = 'host' | 'path' | 'query'
-
 type HostEntry = string | RegExp | UrlHostCheck
-
-type MapText = (text: string) => string
 
 // A check of the table gets the value alone, and one of a row the values read beside it.
 type CheckFunction<Rest extends Array<unknown> = []> = (value: string, ...rest: Rest) => boolean
 
 type RowCheckFunction = CheckFunction<[params: Record<string, string>]>
 
-// The pattern of a value, and of one character of it where a value can sit behind fixed text.
-type Capture = {
-  source: string
-  unit?: string
-}
-
-// A placeholder a pattern captures, with the part of the URL it sits in, and whether its value
-// spans several path segments, as a `{name*}` value and the open tail do.
-type Captured = {
-  name: string
-  part: UrlPart
-  isList: boolean
-}
-
-// A parameter a template sets itself, as `alt=rss`, `id={id}` or the flag `rss`.
-type OwnParam = {
-  name: string
-  value: string
-  isFlag: boolean
-  // The name as the row writes it, which a URL written as the row is spells the same way.
-  writtenName: string
-  // The pair as the row writes it: whole for a flag and a fixed value, `name=` where a value
-  // fills it.
-  pair: QueryPair
-  isFilled: boolean
-  // The values the template takes, decoded, and the ones of a URL in its own spelling.
-  regex: RegExp
-  rawRegex: RegExp
-}
-
 // A value as the URL spells it, with the part of the URL it was read from.
-type RawParams = Record<string, { value: string; part: UrlPart }>
+type RawParams = Record<string, { value: string; part: TemplatePart }>
 
 // A URL read in its own spelling: its values, and its path and pairs as the template writes them.
 type RawRead = {
@@ -157,10 +139,6 @@ type TableUrl = {
   query?: UrlQuery
 }
 
-const templateRegex = /^(https?|\{scheme\}):\/\/([^/?#]+)(\/[^?#]*)?(\?(?!\?)[^#]*)?$/i
-const placeholderRegex = /\{(\w+\*?)\}/g
-const trailingSlashRegex = /\/$/
-const strayPercentRegex = /%(?![0-9a-f]{2})/gi
 const leadingSlashesRegex = /^\/{2,}/
 const anchorsRegex = /^\^|\$$/g
 // A value every part of a URL reads the same way, so it can move from one part to another.
@@ -168,27 +146,14 @@ const plainValueRegex = /^[\w.~-]+$/
 const dotSegmentRegex = /^(?:\.|%2e){1,2}$/i
 const captureRegex = /\(\?<p\d+>/g
 const escapeSplitRegex = /(%[0-9a-f]{2})/i
-// A scheme and host with no path, where a parser reads the path `/` before a query.
-const pathlessBaseRegex = /^[^/]+:\/\/[^/]+$/
 const trailingSlashesRegex = /\/+$/
 const fixedPathTextRegex = /[^/]/
 
-const rootPlaceholder = '{root}'
 // The host a `{root}` row is read on under a root, with the path behind the root as its path.
 const standInOrigin = 'https://root.invalid'
 // An install sits at most a few segments deep, and each root tried is one more pass over the URL.
 const maxBasePathSegments = 8
-const schemePlaceholder = '{scheme}'
-const captureGroupPrefix = 'p'
-const ownGroupRegex = /^p\d+$/
-const multiSegmentCapture = '[^/]+(?:/[^/]+)*'
 const anyDomainSource = '[^./]+(?:\\.[^./]+)+'
-// The open tail: `{*}` behind the last slash of a path, which the checks see as the value `tail`.
-const openTailMark = '{*}'
-const openTailSuffix = `/${openTailMark}`
-const openTailName = 'tail'
-const pathCapture: Capture = { source: '[^/]+', unit: '[^/]' }
-const queryCapture: Capture = { source: '.+', unit: '.' }
 
 // A pair is under a name as `URLSearchParams` reads it, or with an escape that is no UTF-8 as
 // written, which is how some servers read it.
@@ -201,44 +166,12 @@ const toShapePlaceholder = (_: string, name: string): string => {
   return name.endsWith('*') ? '{*}' : '{}'
 }
 
-const isMultiSegment = (placeholder: string): boolean => {
-  return placeholder.endsWith('*')
-}
-
-const toBareName = (placeholder: string): string => {
-  return isMultiSegment(placeholder) ? placeholder.slice(0, -1) : placeholder
-}
-
 // A value in lowercase, with its percent escapes as written.
 const toLowerCaseValue = (value: string): string => {
   return value
     .split(escapeSplitRegex)
     .map((piece, index) => (index % 2 === 1 ? piece : piece.toLowerCase()))
     .join('')
-}
-
-// A `{name*}` value is a list of one or more segments. An empty segment is dropped, as a doubled
-// slash names the same page, and a value with no segment left is no value. A string is read as
-// segments joined by `/`, and a list is no value of a placeholder of one segment.
-const getPlaceholderValue = (params: UrlParams, placeholder: string): UrlValue | undefined => {
-  const value = params[toBareName(placeholder)]
-
-  if (!isMultiSegment(placeholder)) {
-    return Array.isArray(value) ? undefined : value
-  }
-
-  const segments = (isString(value) ? value.split('/') : value)?.filter((segment) => segment)
-
-  if (!segments?.length) {
-    return
-  }
-
-  return segments
-}
-
-// A value as text, as a check sees it: a list as its segments joined by `/`.
-const toValueText = (value: UrlValue): string => {
-  return Array.isArray(value) ? value.join('/') : value
 }
 
 const asciiUpperCaseRegex = /[A-Z]+/g
@@ -278,42 +211,12 @@ const isSameValue = (
   )
 }
 
-// A path value as pages link it: a `%` that starts no escape becomes `%25` and non-ASCII is
-// percent-encoded, while a valid escape keeps its spelling, so a caller can pass `caf%C3%A9`.
-const encodePathValue = (value: string): string => {
-  return encodePathSegment(value)
-    .replace(strayPercentRegex, '%25')
-    .replace(nonAsciiRegex, encodeURIComponent)
-}
-
-const encodePath = (value: UrlValue): string => {
-  return Array.isArray(value) ? value.map(encodePathValue).join('/') : encodePathValue(value)
-}
-
-// A path decoded segment by segment, so `%40` and `@` compare equal. A decoded `%` and `/` are
-// written back as `%25` and `%2F`, so `%252F` stays apart from `%2F` and no segment splits.
-const decodePath = (path: string): string => {
-  if (!path.includes('%')) {
-    return path
-  }
-
-  return path
-    .split('/')
-    .map((segment) => decodePercent(segment).replaceAll('%', '%25').replaceAll('/', '%2F'))
-    .join('/')
-}
-
 const portRegex = /:\d+$/
-// The characters that end a host in a URL, and in a root all but the path's slash.
-const hostDelimiterRegex = /[/?#@\\]/
-const rootDelimiterRegex = /[?#@\\]/
 
 // Whether the path behind `{root}` holds fixed text, as `viewtopic.php`, which shows where the
 // root ends. A path of values alone fits behind a root of any length.
-const hasFixedPath = (template: string): boolean => {
-  const [path] = template.slice(rootPlaceholder.length).split('?')
-
-  return fixedPathTextRegex.test(path.replace(placeholderRegex, '').replace(openTailMark, ''))
+const hasFixedPath = (parsed: ParsedTemplate): boolean => {
+  return fixedPathTextRegex.test(parsed.path.replace(placeholderRegex, ''))
 }
 
 // Every check as a function. A pattern with a `g` or `y` flag answers differently on a second
@@ -457,65 +360,8 @@ const isApexHost = (host: string): boolean => {
   return getRegistrableDomain(`https://${host}`) === host
 }
 
-// A template text with each placeholder and each piece of text around one written anew.
-const mapTemplate = (
-  text: string,
-  mapPlaceholder: MapText,
-  mapLiteral: MapText = (literal) => literal,
-): string => {
-  return text
-    .split(placeholderRegex)
-    .map((piece, index) => (index % 2 === 1 ? mapPlaceholder(piece) : mapLiteral(piece)))
-    .join('')
-}
-
-// A value behind another value and fixed text never holds that text with more of the value after
-// it: the value in front takes all it can. A pattern that says so reads a long run of the fixed
-// text once, where one that does not tries every split of it.
-const toLaterSource = ({ unit }: Capture, separator: string): string | undefined => {
-  // The value in front can only take fixed text it can hold, as text without a slash in a path.
-  if (!unit || !new RegExp(`^(?:${unit})+$`).test(separator)) {
-    return
-  }
-
-  // Text free of the fixed text, then an end no longer than it, which can be the fixed text.
-  return `(?:(?!${escapeRegex(separator)})${unit})*${unit}{1,${separator.length}}`
-}
-
-// A placeholder becomes the capture, the text around it a literal, decoded for a path so an
-// encoded brace in it stays a literal, and encoded for a raw query value as the row writes it.
-const toRegexSource = (
-  text: string,
-  wrapCapture: (name: string, source: string) => string,
-  capture: Capture,
-  captures: Record<string, string> = {},
-  mapLiteral: MapText = (literal) => literal,
-  patterns: Record<string, string> = {},
-): string => {
-  const pieces = text
-    .split(placeholderRegex)
-    .map((piece, index) => (index % 2 === 1 ? piece : mapLiteral(piece)))
-
-  return pieces
-    .map((piece, index) => {
-      if (index % 2 === 0) {
-        return escapeRegex(piece)
-      }
-
-      const frontPattern = index > 1 ? patterns[pieces[index - 2]] : undefined
-      // A value in front that its pattern ends before the fixed text leaves the rest to this one.
-      const isFreed =
-        frontPattern !== undefined && !new RegExp(`^${frontPattern}$`, 'i').test(pieces[index - 1])
-      const laterSource =
-        index > 1 && !isFreed ? toLaterSource(capture, pieces[index - 1]) : undefined
-
-      return wrapCapture(piece, captures[piece] ?? patterns[piece] ?? laterSource ?? capture.source)
-    })
-    .join('')
-}
-
 // A template as two functions: the values of a URL it takes, and its URL for a page's values.
-const compileTemplate = (
+const compileRowTemplate = (
   template: string,
   { key, checks: givenRowChecks }: UrlRow,
   rowIndex: number,
@@ -525,82 +371,15 @@ const compileTemplate = (
   rowChecks: Record<string, RowCheckFunction>,
   lenient: UrlLenient | undefined,
   hasAmpersandMark: boolean,
-): CompiledTemplate => {
-  const isRootTemplate = template.startsWith(rootPlaceholder)
-  // A `{root}` template reads as one on `{host}`: a tenant serves from its origin.
-  const match = templateRegex.exec(
-    isRootTemplate ? template.replace(rootPlaceholder, 'https://{host}') : template,
-  )
-
-  if (!match) {
-    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
-  }
-
-  const [, scheme, host, givenPath = '', search] = match
-  const isOpen = givenPath.endsWith(openTailSuffix)
-  const path = isOpen ? givenPath.slice(0, -openTailSuffix.length) : givenPath
-
+): RowTemplate => {
+  const parsed = parseTemplate(template)
+  const { scheme, host, path, isRoot: isRootTemplate, isOpen, names } = parsed
   // Behind a value with no slash between, as `/{repo}{*}`, nothing says where the value ends.
-  if (`${host}${path}${search ?? ''}`.includes(openTailMark)) {
+  if (`${host}${path}${parsed.search ?? ''}`.includes(openTailMark)) {
     throw new Error(t(locales.errors.misplacedOpenTail, { key }))
   }
 
-  const captured: Array<Captured> = []
-  // Every placeholder is captured as `p{index}`, so a URL is read back to its values.
-  const wrapCaptureIn = (part: UrlPart) => {
-    return (name: string, source: string): string => {
-      captured.push({
-        name: toBareName(name),
-        part,
-        isList: part === 'path' && isMultiSegment(name),
-      })
-
-      return `(?<${captureGroupPrefix}${captured.length - 1}>${source})`
-    }
-  }
-  // A host pattern can hold a named group of its own, which is no value of the template.
-  const getCaptured = (group: string): Captured | undefined => {
-    if (!ownGroupRegex.test(group)) {
-      return
-    }
-
-    return captured[Number(group.slice(captureGroupPrefix.length))]
-  }
-  const entries = search ? [...toSearchParams(parseQuery(search))] : []
-
-  // A placeholder fills a value and never names a parameter, as `?{query}` or `?%7Bquery%7D`.
-  if (entries.some(([name]) => name.includes('{'))) {
-    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
-  }
-
-  // A name with no value, such as `?rss`, is a flag, built with no value.
-  const flagNames = entries.filter(([, value]) => !value).map(([name]) => name)
-  const ownParams = entries.map(([name, value]): OwnParam => {
-    const isFlag = flagNames.includes(name)
-    const isFilled = !isFlag && value.includes('{')
-    const writtenName = encodeText(name)
-    const writtenValue = isFilled ? '' : encodeText(value)
-    const source = toRegexSource(value, wrapCaptureIn('query'), queryCapture)
-    const rawSource = toRegexSource(value, wrapCaptureIn('query'), queryCapture, {}, encodeText)
-    const own: OwnParam = {
-      name,
-      value,
-      isFlag,
-      writtenName,
-      pair: toPair(isFlag ? writtenName : `${writtenName}=${writtenValue}`),
-      isFilled,
-      regex: new RegExp(`^${source}$`, 'i'),
-      rawRegex: new RegExp(`^${rawSource}$`, 'd'),
-    }
-
-    return own
-  })
-  const ownNames = ownParams.map((param) => param.name)
-
-  // A parameter the template names twice, as `types=page&types=post`, has no one value to read.
-  if (ownNames.some((name, index) => ownNames.indexOf(name) !== index)) {
-    throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
-  }
+  const ownNames = parsed.params.map((param) => param.name)
 
   // Behind another pair a name that starts with `amp;` is written `&amp;`, which a table under the
   // mark reads as `&`.
@@ -626,12 +405,10 @@ const compileTemplate = (
     throw new Error(t(locales.errors.missingFeedHosts, { key }))
   }
 
-  const names = [...template.matchAll(placeholderRegex)].map(([, name]) => name)
-
   const pathNames = [...path.matchAll(placeholderRegex)].map(([, name]) => name)
   const multiSegmentName = pathNames.find(isMultiSegment)
 
-  // A `{name*}` value takes every segment it can, so the tail behind it starts at a guess.
+  // A list takes every segment it can, so the tail behind it starts at a guess.
   if (isOpen && multiSegmentName !== undefined) {
     const name = toBareName(multiSegmentName)
 
@@ -643,11 +420,11 @@ const compileTemplate = (
   }
 
   // Two values in one host label, path segment or query value are split by a guess, and a
-  // lowercase can move the split to another place. So are two `{name*}` values in one template.
+  // lowercase can move the split to another place. So are two lists in one template.
   const hasTwoMultiSegment = names.filter(isMultiSegment).length > 1
   const sharedPieces = hasTwoMultiSegment
-    ? [template]
-    : [...host.split('.'), ...path.split('/'), ...ownParams.map((param) => param.value)]
+    ? [parsed.text]
+    : [...host.split('.'), ...path.split('/'), ...parsed.params.map((param) => param.value)]
   const sharedName = sharedPieces
     .map((piece) => [...piece.matchAll(placeholderRegex)].map(([, name]) => toBareName(name)))
     .filter((pieceNames) => pieceNames.length > 1)
@@ -657,48 +434,6 @@ const compileTemplate = (
   if (sharedName !== undefined) {
     throw new Error(t(locales.errors.sharedCaseMark, { key, name: sharedName }))
   }
-
-  const hasRowChecks = Object.keys(rowChecks).length > 0
-  // A name the template holds twice keeps the first value read.
-  const readGroups = (params: Record<string, UrlValue>, groups: Record<string, string> = {}) => {
-    for (const [group, value] of Object.entries(groups)) {
-      const captured = getCaptured(group)
-
-      if (!captured || params[captured.name] !== undefined) {
-        continue
-      }
-
-      // A group left unset holds no value.
-      if (captured.part !== 'path' || !isString(value)) {
-        params[captured.name] = value
-
-        continue
-      }
-
-      // The path is matched with a decoded `%` and `/` written as `%25` and `%2F`, so a value
-      // decodes once more to `100%` and `a/b`, and a list is cut at the slashes left.
-      params[captured.name] = captured.isList
-        ? value
-            .split('/')
-            .filter((segment) => segment)
-            .map(decodePercent)
-        : decodePercent(value)
-    }
-  }
-  const passesChecks = (listParams: Record<string, UrlValue>): boolean => {
-    const params = toCheckParams(listParams)
-
-    return Object.entries(params).every(([name, value]) => {
-      return (checks[name]?.(value) ?? true) && (rowChecks[name]?.(value, params) ?? true)
-    })
-  }
-  // A query on a host with no path sits behind the slash of its root, as `example.com/?rss`.
-  const writeBase = (base: string, pairs: Array<QueryPair>): string => {
-    return pairs.length > 0 && pathlessBaseRegex.test(base) ? `${base}/` : base
-  }
-  const multiSegmentCaptures = Object.fromEntries(
-    names.filter(isMultiSegment).map((name) => [name, multiSegmentCapture]),
-  )
 
   // Two values in one segment: one whose check is a pattern is read by that pattern.
   const pathPatterns: Record<string, string> = {}
@@ -715,27 +450,17 @@ const compileTemplate = (
     }
   }
 
-  // Matched on the decoded path without its trailing slash.
-  const pathSource = toRegexSource(
-    path.replace(trailingSlashRegex, ''),
-    wrapCaptureIn('path'),
-    pathCapture,
-    multiSegmentCaptures,
-    decodePath,
-    pathPatterns,
-  )
-  // The path as the template writes it, for a URL read in its own spelling.
-  // A template with no path is a site, which a URL names with or without the slash of its root.
-  const rawPathSource = path
-    ? toRegexSource(
-        path,
-        wrapCaptureIn('path'),
-        pathCapture,
-        multiSegmentCaptures,
-        undefined,
-        pathPatterns,
-      )
-    : '/?'
+  const compiled: CompiledTemplate = compileTemplate(parsed, pathPatterns)
+  const ownParams = compiled.params
+  const { getCaptured } = compiled
+  const hasRowChecks = Object.keys(rowChecks).length > 0
+  const passesChecks = (listParams: Record<string, UrlValue>): boolean => {
+    const params = toCheckParams(listParams)
+
+    return Object.entries(params).every(([name, value]) => {
+      return (checks[name]?.(value) ?? true) && (rowChecks[name]?.(value, params) ?? true)
+    })
+  }
   // A fixed host matches with or without `www` in front, a tenant label only with
   // `isWwwTenantPrefix`, so `www.alice.example.com` is otherwise no tenant's host.
   const toHostPathRegex = (isWwwOptional: boolean, pathPattern: string, flags: string): RegExp => {
@@ -773,7 +498,7 @@ const compileTemplate = (
     }
     const hostSource = toRegexSource(
       normalize(host),
-      wrapCaptureIn('host'),
+      compiled.captureIn('host'),
       { source: tenantSource },
       hostCaptures,
     )
@@ -788,15 +513,11 @@ const compileTemplate = (
 
     return new RegExp(`^${prefixSource}${hostSource}${pathPattern}$`, flags)
   }
-  // An open tail is every segment behind the path, an empty one included, as pages link them.
-  const readPathSource = isOpen
-    ? `${pathSource}(?:/${wrapCaptureIn('path')(`${openTailName}*`, '.*')})?`
-    : pathSource
-  const asGivenRegex = toHostPathRegex(false, readPathSource, 'i')
-  const optionalWwwRegex = toHostPathRegex(true, readPathSource, 'i')
+  const asGivenRegex = toHostPathRegex(false, compiled.readPathSource, 'i')
+  const optionalWwwRegex = toHostPathRegex(true, compiled.readPathSource, 'i')
   // Matched on the path as given, with the indices a case mark lowercases.
-  const rawAsGivenRegex = toHostPathRegex(false, rawPathSource, 'd')
-  const rawOptionalWwwRegex = toHostPathRegex(true, rawPathSource, 'd')
+  const rawAsGivenRegex = toHostPathRegex(false, compiled.rawPathSource, 'd')
+  const rawOptionalWwwRegex = toHostPathRegex(true, compiled.rawPathSource, 'd')
   const fixedParams = ownParams.filter((param) => !param.value.includes('{'))
   const shapeNames = ownNames
     .map((name) => name.toLowerCase())
@@ -820,31 +541,10 @@ const compileTemplate = (
       return
     }
 
-    const params: Record<string, UrlValue> = {}
+    const params = compiled.read(match.groups, () => readQuery(tableUrl).searchParams)
 
-    readGroups(params, match.groups)
-
-    // A tail is read as a `{name*}` value: without its empty segments, and one with no segment
-    // left, as after a doubled slash, is no value.
-    if (isOpen && !params[openTailName]?.length) {
-      delete params[openTailName]
-    }
-
-    for (const { name, isFlag, regex } of ownParams) {
-      const { searchParams } = readQuery(tableUrl)
-      const [value] = getQueryParamValues(searchParams, name, { preserveEmptyValues: isFlag })
-
-      if (value === undefined) {
-        return
-      }
-
-      const queryMatch = regex.exec(value)
-
-      if (!queryMatch) {
-        return
-      }
-
-      readGroups(params, queryMatch.groups)
+    if (!params) {
+      return
     }
 
     // A function among the hosts matched any domain, so the host read is checked by it.
@@ -903,7 +603,7 @@ const compileTemplate = (
   }
 
   // A raw value as `readParams` reads it.
-  const decodeValue = (value: string, part: UrlPart): string => {
+  const decodeValue = (value: string, part: TemplatePart): string => {
     if (part === 'host') {
       return value
     }
@@ -945,7 +645,7 @@ const compileTemplate = (
     return { text, groups }
   }
 
-  const readRawParams: CompiledTemplate['readRawParams'] = (tableUrl, isWwwOptional, params) => {
+  const readRawParams: RowTemplate['readRawParams'] = (tableUrl, isWwwOptional, params) => {
     const { url } = tableUrl
     const { pairs } = readQuery(tableUrl)
     const regex = isWwwOptional ? rawOptionalWwwRegex : rawAsGivenRegex
@@ -1030,7 +730,7 @@ const compileTemplate = (
   const getRawUrl = (rawParams: RawParams, keptPairs: Array<QueryPair>): RawUrl | undefined => {
     let isFilled = true
     // A value moved to another part of the URL is written only when it reads the same there.
-    const fill = (text: string, part: UrlPart, mapLiteral?: MapText): string => {
+    const fill = (text: string, part: TemplatePart, mapLiteral?: MapText): string => {
       const fillPlaceholder = (placeholder: string): string => {
         const rawParam = rawParams[toBareName(placeholder)]
 
@@ -1080,19 +780,14 @@ const compileTemplate = (
   }
 
   // A template whose placeholders the values do not all fill builds no URL.
-  const getUrl: CompiledTemplate['getUrl'] = (params = {}) => {
-    const values: Record<string, UrlValue> = {}
+  const getUrl: RowTemplate['getUrl'] = (params = {}) => {
+    const values = compiled.getValues(params)
 
-    // An empty value is no value: a host label or path segment left empty builds a broken URL, as
-    // `/t//feed`, and a query value left empty a feed the page does not name, as
-    // `?videoChannelId=`.
-    for (const name of names) {
-      const value = getPlaceholderValue(params, name)
+    if (!values) {
+      return
+    }
 
-      if (!value) {
-        return
-      }
-
+    for (const [name, value] of Object.entries(values)) {
       const check = checks[toBareName(name)]
 
       if (check && !check(toValueText(value))) {
@@ -1121,49 +816,10 @@ const compileTemplate = (
       }
     }
 
-    const fillPlaceholders = (text: string, encode: (value: UrlValue) => string = toValueText) => {
-      return text.replace(placeholderRegex, (_placeholder, name: string) => encode(values[name]))
-    }
-    const pairs: Array<QueryPair> = []
-
-    for (const own of ownParams) {
-      if (!own.isFilled) {
-        pairs.push(own.pair)
-
-        continue
-      }
-
-      pairs.push(appendValue(own.pair, encodeText(fillPlaceholders(own.value))))
-    }
-
-    // A host reads in any case, so a value that fills a host label is written in lowercase.
-    const filledHost = isRootTemplate ? '' : fillPlaceholders(host).toLowerCase()
-    // A root is written as given, without the trailing slash the path brings.
-    const origin = isRootTemplate
-      ? fillPlaceholders(rootPlaceholder).replace(trailingSlashRegex, '')
-      : `${fillPlaceholders(scheme)}://${filledHost}`
-    // A value carried into a host or a root from a path, as `a/b`, would move the URL to another
-    // host that still parses, so a delimiter there builds nothing.
-    const isMoved = isRootTemplate
-      ? rootDelimiterRegex.test(origin)
-      : hostDelimiterRegex.test(filledHost)
-
-    if (isMoved) {
-      return
-    }
-
-    const base = writeBase(`${origin}${fillPlaceholders(path, encodePath)}`, pairs)
-    const url = `${base}${writeQuery(sortPairs(pairs))}`
-
-    // A host label and a root are written as given, so a value can hold a space no URL takes.
-    if (!parseUrl(url)) {
-      return
-    }
-
-    return url
+    return compiled.fill(values)
   }
 
-  const getWrittenText: CompiledTemplate['getWrittenText'] = (pair) => {
+  const getWrittenText: RowTemplate['getWrittenText'] = (pair) => {
     // `a+b` is read as the name `a b`, and may be the raw spelling of another parameter of the row.
     const param = ownParams.find((own) => own.name === pair.rawName && own.name === pair.name)
 
@@ -1219,7 +875,7 @@ export const defineUrls = <const Row extends UrlRow>(
   const rowChecks = rows.map((row) => toCheckFunctions(row.checks))
   const compiledRows = rows.map((row, rowIndex) => {
     return [row.main, ...(row.aliases ?? [])].map((template, index) => {
-      return compileTemplate(
+      return compileRowTemplate(
         template,
         row,
         rowIndex,
@@ -1252,7 +908,7 @@ export const defineUrls = <const Row extends UrlRow>(
   const optionalWwwRegex = joinRegexes(claimed.map((candidate) => candidate.optionalWwwRegex))
 
   // The templates of the key's rows in the order written, each row's main URL before its aliases.
-  const getRowTemplates = (key: string, select?: Select): Array<Array<CompiledTemplate>> => {
+  const getRowTemplates = (key: string, select?: Select): Array<Array<RowTemplate>> => {
     if (!rows.some((row) => row.key === key)) {
       throw new Error(t(locales.errors.missingFeedTemplate, { key }))
     }
@@ -1302,7 +958,7 @@ export const defineUrls = <const Row extends UrlRow>(
       .filter((_templates, rowIndex) => rows[rowIndex].key === key)
       .flat()
     const fixedNames = keyTemplates.flatMap((template) => template.fixedQuery.map(([name]) => name))
-    const getFixedValues = (template: CompiledTemplate, name: string): string => {
+    const getFixedValues = (template: RowTemplate, name: string): string => {
       const values = template.fixedQuery
         .filter(([fixedName]) => fixedName === name)
         .map(([, value]) => value)
@@ -1321,7 +977,7 @@ export const defineUrls = <const Row extends UrlRow>(
   // A parameter another template taking the same host and path sets to a value this one does
   // not set, tells the two apart too, also across keys, as `type=comments` on `/feed`.
   const getPathSelectorNames = (
-    template: CompiledTemplate,
+    template: RowTemplate,
     hostPath: string,
     isWwwOptional: boolean,
   ): Array<string> => {
@@ -1339,7 +995,7 @@ export const defineUrls = <const Row extends UrlRow>(
   }
 
   const hasUnlistedSelector = (
-    template: CompiledTemplate,
+    template: RowTemplate,
     tableUrl: TableUrl,
     isWwwOptional: boolean,
   ): boolean => {
@@ -1372,7 +1028,7 @@ export const defineUrls = <const Row extends UrlRow>(
 
   // A template that takes a URL, without values where it refuses the URL.
   type TakenTemplate = {
-    template: CompiledTemplate
+    template: RowTemplate
     params?: Record<string, UrlValue>
     tableUrl: TableUrl
     isWwwOptional: boolean
@@ -1495,12 +1151,14 @@ export const defineUrls = <const Row extends UrlRow>(
 
   // The rows that open with `{root}` as rows on one fixed host, which stands for whatever root a
   // URL is read under. Every other part of a read is the one a table on a fixed host does.
-  const defineRootUrls = (takesTemplate: (template: string) => boolean): RootTable => {
+  const defineRootUrls = (takesTemplate: (parsed: ParsedTemplate) => boolean): RootTable => {
     const rootRows: Array<RootRow> = []
 
     for (const [rootRowIndex, row] of rows.entries()) {
       const [main, ...aliases] = [row.main, ...(row.aliases ?? [])]
-        .filter((template) => template.startsWith(rootPlaceholder) && takesTemplate(template))
+        .filter((template) => {
+          return template.startsWith(rootPlaceholder) && takesTemplate(parseTemplate(template))
+        })
         .map((template) => template.replace(rootPlaceholder, standInOrigin))
 
       if (main !== undefined) {
@@ -1643,7 +1301,7 @@ export const defineUrls = <const Row extends UrlRow>(
 
   // The URL a template read, written as its row's main URL, or undefined where it cannot be.
   const writeMainUrl = (
-    template: CompiledTemplate,
+    template: RowTemplate,
     tableUrl: TableUrl,
     rawRead: RawRead,
   ): string | undefined => {
