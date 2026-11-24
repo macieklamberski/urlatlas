@@ -220,8 +220,9 @@ describe('plone', () => {
       const value = 'https://example.org/agency/'
       const options = { root: 'https://example.org/agency' }
       const page = plone.pages.read(value, options)
+      const expected = 'site'
 
-      expect(page?.key).toBe('site')
+      expect(page?.key).toBe(expected)
     })
 
     it('should not read a view below the portal as the site under its root', () => {
