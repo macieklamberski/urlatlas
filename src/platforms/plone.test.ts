@@ -24,6 +24,7 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/plone/@@search', 'search', { root: 'https://example.com/plone' }],
   ['https://example.com/@@search/', 'search', { root: 'https://example.com' }],
   ['https://example.com/Search', 'search', { root: 'https://example.com' }],
+  ['https://example.com/plone/@@Search', 'search', { root: 'https://example.com/plone' }],
   ['https://example.com/plone', 'site', { root: 'https://example.com/plone' }],
   ['https://example.com/', 'site', { root: 'https://example.com' }],
 ]
@@ -211,6 +212,22 @@ describe('plone', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
+
+      expect(plone.pages.read(value, options)).toBeUndefined()
+    })
+
+    it('should read the portal URL with a trailing slash as the site under its root', () => {
+      const value = 'https://example.org/agency/'
+      const options = { root: 'https://example.org/agency' }
+      const page = plone.pages.read(value, options)
+      const expected = 'site'
+
+      expect(page?.key).toBe(expected)
+    })
+
+    it('should not read a view below the portal as the site under its root', () => {
+      const value = 'https://example.org/agency/folder_contents'
+      const options = { root: 'https://example.org/agency' }
 
       expect(plone.pages.read(value, options)).toBeUndefined()
     })

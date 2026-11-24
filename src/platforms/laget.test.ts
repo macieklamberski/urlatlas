@@ -42,6 +42,16 @@ const pageCases: Array<PageCase> = [
     { label: 'bloggen', domain: 'laget.se', scheme: 'https' },
   ],
   ['https://api.laget.se/', 'platform', { label: 'api', domain: 'laget.se', scheme: 'https' }],
+  [
+    'https://g-content.laget.se/Public/Css/site-blessed-702adedac2.css',
+    'asset',
+    { label: 'g-content', domain: 'laget.se', scheme: 'https' },
+  ],
+  [
+    'http://b-content.laget.se/Public/Frontend/index-c1d1486059.js',
+    'asset',
+    { label: 'b-content', domain: 'laget.se', scheme: 'http' },
+  ],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'team', { team: 'ExempelIF-P14', scheme: 'http' }],
   ['http://laget.se/ExempelIF/Home/NewsRss', 'team', { team: 'ExempelIF', scheme: 'http' }],
 ]

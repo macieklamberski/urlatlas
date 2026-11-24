@@ -78,11 +78,23 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://estranky.sk/', 'platform', { host: 'estranky.sk', scheme: 'https' }],
   ['https://www.estranky.cz/', 'platform', { host: 'www.estranky.cz', scheme: 'https' }],
+  [
+    'https://s3a.estranky.cz/css/d1000000011.css?nc=1910677575',
+    'asset',
+    { host: 's3a.estranky.cz', scheme: 'https' },
+  ],
+  ['https://s3c.estranky.sk/js/ui.js?nc=1', 'asset', { host: 's3c.estranky.sk', scheme: 'https' }],
+  [
+    'https://s3a.eoldal.hu/css/d1000000021.css',
+    'asset',
+    { host: 's3a.eoldal.hu', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://a.example.estranky.cz/',
   'https://www.example.com/',
+  'https://example.eoldal.hu/',
   'not-a-url',
 ]
 

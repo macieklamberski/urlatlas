@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { reddit } from './reddit.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -270,6 +270,169 @@ const feedPageUrls: Array<string> = [
   'https://www.reddit.com/r/examplesub/comments/abc123/some_title',
   'https://www.reddit.com/user/alice/',
   'https://www.reddit.com/search?q=typescript',
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://reddit.com/', 'home', { host: 'reddit.com', scheme: 'https' }],
+  [
+    'https://www.reddit.com/new',
+    'site-sort',
+    { host: 'www.reddit.com', sort: 'new', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/Top?t=week',
+    'site-sort',
+    { host: 'www.reddit.com', sort: 'Top', timeframe: 'week', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/new?t=week',
+    'site-sort',
+    { host: 'www.reddit.com', sort: 'new', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/search?q=typescript',
+    'site-search',
+    { host: 'reddit.com', query: 'typescript', scheme: 'https' },
+  ],
+  ['https://www.reddit.com/subreddits', 'subreddits', { host: 'www.reddit.com', scheme: 'https' }],
+  [
+    'https://www.reddit.com/subreddits/popular',
+    'subreddits',
+    { host: 'www.reddit.com', sort: 'popular', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/subreddits.rss',
+    'subreddits',
+    { host: 'www.reddit.com', extension: 'rss', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/reddits/new.rss',
+    'subreddits',
+    { host: 'www.reddit.com', sort: 'new', extension: 'rss', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/domain/example.com',
+    'domain',
+    { host: 'reddit.com', domain: 'example.com', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/search?q=rust',
+    'search',
+    { host: 'reddit.com', subreddit: 'programming', query: 'rust', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/search',
+    'search',
+    { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/Wiki',
+    'wiki',
+    { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/AskReddit/comments/abc123/whats_your_favorite',
+    'post',
+    { host: 'reddit.com', subreddit: 'AskReddit', postId: 'abc123', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/AskReddit/comments',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'AskReddit', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/r/rust/top?t=month',
+    'subreddit',
+    { host: 'www.reddit.com', subreddit: 'rust', sort: 'top', timeframe: 'month', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/r/rust/hot?t=month',
+    'subreddit',
+    { host: 'www.reddit.com', subreddit: 'rust', sort: 'hot', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/Hot',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', sort: 'Hot', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/r/programming/about',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://old.reddit.com/r/programming',
+    'subreddit',
+    { host: 'old.reddit.com', subreddit: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/R/programming+javascript',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming+javascript', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/r/programming.rss',
+    'subreddit',
+    { host: 'www.reddit.com', subreddit: 'programming', extension: 'rss', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/User/bob/M/sfwpornnetwork',
+    'multireddit',
+    { host: 'reddit.com', username: 'bob', multireddit: 'sfwpornnetwork', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/u/bob/m/sfwpornnetwork.rss',
+    'multireddit',
+    {
+      host: 'www.reddit.com',
+      username: 'bob',
+      multireddit: 'sfwpornnetwork',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://reddit.com/U/alice/Submitted',
+    'submitted',
+    { host: 'reddit.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/user/alice/submitted.rss',
+    'submitted',
+    { host: 'www.reddit.com', username: 'alice', extension: 'rss', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/user/alice/comments/abc123/whats_your_favorite',
+    'user-post',
+    { host: 'reddit.com', username: 'alice', postId: 'abc123', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/user/alice/Comments',
+    'comments',
+    { host: 'reddit.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://reddit.com/user/alice/upvoted',
+    'user',
+    { host: 'reddit.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://www.reddit.com/u/alice.rss',
+    'user',
+    { host: 'www.reddit.com', username: 'alice', extension: 'rss', scheme: 'https' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://reddit.com/settings/profile',
+  'https://reddit.com/about',
+  'https://reddit.com/search',
+  'https://reddit.com/r/',
+  'https://reddit.com/user',
+  'https://reddit.com/r/.rss',
+  'https://reddit.com/new/today',
+  'https://example.com/r/programming',
+  'not-a-url',
 ]
 
 describe('reddit', () => {
@@ -625,6 +788,19 @@ describe('reddit', () => {
       const value = 'https://www.reddit.com/R/examplesub/.rss'
 
       expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = reddit.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(reddit.pages.read(value)).toBeUndefined()
     })
   })
 })

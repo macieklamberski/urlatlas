@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { xenforo } from './xenforo.js'
 
 const feedUnclaimedUrls = [
@@ -8,6 +9,32 @@ const feedUnclaimedUrls = [
   'https://example.com/forums/-/index.rss',
   'https://example.com/f/-/index.rss',
   'https://example.com/forums/general.17/',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://forum.example/f/general.2/',
+    'forum',
+    { forumPath: 'general.2', root: 'https://forum.example' },
+  ],
+  [
+    'https://forum.example/Forums/general.2/',
+    'forum',
+    { forumPath: 'general.2', root: 'https://forum.example' },
+  ],
+  [
+    'https://forum.example/community/forums/general.2/',
+    'forum',
+    { forumPath: 'general.2', root: 'https://forum.example/community' },
+  ],
+  [
+    'https://example.com/forums/general.17',
+    'forum',
+    { forumPath: 'general.17', root: 'https://example.com' },
+  ],
+  ['https://example.com/forums/general.17x/', 'board', { root: 'https://example.com' }],
+  ['https://forum.example/threads/hello.5/', 'board', { root: 'https://forum.example' }],
+  ['https://forum.example/', 'board', { root: 'https://forum.example' }],
 ]
 
 describe('xenforo', () => {
@@ -219,6 +246,17 @@ describe('xenforo', () => {
       const value = 'http://example.com/f/-/index.rss'
 
       expect(getMainFeedUrl(value, [xenforo])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = xenforo.pages.read(value, {
+        isAnyHost: true,
+      })
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
     })
   })
 })

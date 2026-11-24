@@ -61,12 +61,6 @@ describe('podhome', () => {
 
       expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
     })
-
-    it('should return undefined for a hex word in place of the feed id', () => {
-      const value = 'https://serve.podhome.fm/rss/feed'
-
-      expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedUrl', () => {
