@@ -11,27 +11,51 @@ const feedValues: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://misskey.io/@alice', 'profile', { username: 'alice', root: 'https://misskey.io' }],
-  ['https://misskey.io/@alice/notes', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  [
+    'https://misskey.io/@alice',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+  ],
+  [
+    'https://misskey.io/@alice/notes',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+  ],
   [
     'https://misskey.io/@alice@mastodon.social',
     'profile',
-    { username: 'alice@mastodon.social', root: 'https://misskey.io' },
+    { username: 'alice@mastodon.social', scheme: 'https', host: 'misskey.io' },
   ],
   [
     'https://misskey.io/@first.last@mastodon.social',
     'profile',
-    { username: 'first.last@mastodon.social', root: 'https://misskey.io' },
+    { username: 'first.last@mastodon.social', scheme: 'https', host: 'misskey.io' },
   ],
-  ['https://misskey.io/@alice.rss', 'profile', { username: 'alice', root: 'https://misskey.io' }],
-  ['https://misskey.io/@alice.json', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  [
+    'https://misskey.io/@alice.rss',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+  ],
+  [
+    'https://misskey.io/@alice.json',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+  ],
   [
     'https://misskey.io/@alice.html',
     'profile',
-    { username: 'alice.html', root: 'https://misskey.io' },
+    { username: 'alice.html', scheme: 'https', host: 'misskey.io' },
   ],
-  ['https://misskey.io/@alice.atom', 'profile', { username: 'alice', root: 'https://misskey.io' }],
-  ['https://misskey.io/@alice.ATOM', 'profile', { username: 'alice', root: 'https://misskey.io' }],
+  [
+    'https://misskey.io/@alice.atom',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+  ],
+  [
+    'https://misskey.io/@alice.ATOM',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -58,9 +82,10 @@ describe('misskey', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the atom feed of a profile under a root', () => {
+    it('should build the atom feed of a profile under a base', () => {
       const params = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         username: 'alice',
       }
       const value = misskey.feeds.getFeedUrl('posts', params, 'atom')
@@ -69,9 +94,10 @@ describe('misskey', () => {
       expect(value).toBe(expected)
     })
 
-    it('should build the rss feed of a profile under a root', () => {
+    it('should build the rss feed of a profile under a base', () => {
       const params = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         username: 'alice',
       }
       const value = misskey.feeds.getFeedUrl('posts', params, 'rss')
@@ -80,9 +106,10 @@ describe('misskey', () => {
       expect(value).toBe(expected)
     })
 
-    it('should build the json feed of a profile under a root', () => {
+    it('should build the json feed of a profile under a base', () => {
       const params = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         username: 'alice',
       }
       const value = misskey.feeds.getFeedUrl('posts', params, 'json')
@@ -91,7 +118,7 @@ describe('misskey', () => {
       expect(value).toBe(expected)
     })
 
-    it('should return undefined for a profile feed without a root', () => {
+    it('should return undefined for a profile feed without a host', () => {
       const value = misskey.feeds.getFeedUrl('posts', { username: 'alice' }, 'atom')
 
       expect(value).toBeUndefined()
@@ -178,7 +205,7 @@ describe('misskey', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { root: new URL(value).origin }
+      const options = { base: [] }
       const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.read(value, options)
 
       expect(page?.key).toBe(key)
@@ -186,7 +213,7 @@ describe('misskey', () => {
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(misskey.pages.read(value, options)).toBeUndefined()
     })

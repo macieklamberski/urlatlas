@@ -128,27 +128,27 @@ const feeds = feedRows([
   // Several labels, as `/-/{a}/{b}`, give the posts carrying all of them.
   {
     key: 'label',
-    main: 'https://{blog}.blogspot.com/feeds/posts/default/-/{labels*}',
+    main: 'https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}',
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/default/-/{labels*}'],
+    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}'],
   },
   {
     key: 'label',
-    main: 'https://{blog}.blogspot.com/feeds/posts/default/-/{labels*}?alt=rss',
+    main: 'https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}?alt=rss',
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/default/-/{labels*}?alt=rss'],
+    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}?alt=rss'],
   },
   {
     key: 'label-summary',
-    main: 'https://{blog}.blogspot.com/feeds/posts/summary/-/{labels*}',
+    main: 'https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}',
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-/{labels*}'],
+    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}'],
   },
   {
     key: 'label-summary',
-    main: 'https://{blog}.blogspot.com/feeds/posts/summary/-/{labels*}?alt=rss',
+    main: 'https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}?alt=rss',
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-/{labels*}?alt=rss'],
+    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}?alt=rss'],
   },
   // A blog on its own domain has no blog name and is known only by its page's markup.
   {
@@ -211,41 +211,41 @@ const feeds = feedRows([
     format: 'rss',
     isBuildOnly: true,
   },
-  // A post page on a blog's own domain links its comments feed, read under the page's root. A post
+  // A post page on a blog's own domain links its comments feed, read on any host. A post
   // id is digits, so `/feeds/posts/comments/default` is no post.
   {
     key: 'post-comments',
-    main: '{root}/feeds/{postId}/comments/default',
+    main: '{scheme}://{host}/feeds/{postId}/comments/default',
     format: 'atom',
     checks: { postId: digitsRegex },
   },
   {
     key: 'post-comments',
-    main: '{root}/feeds/{postId}/comments/default?alt=rss',
+    main: '{scheme}://{host}/feeds/{postId}/comments/default?alt=rss',
     format: 'rss',
     checks: { postId: digitsRegex },
   },
   {
     key: 'label',
-    main: '{scheme}://{host}/feeds/posts/default/-/{labels*}',
+    main: '{scheme}://{host}/feeds/posts/default/-{/labels*}',
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'label',
-    main: '{scheme}://{host}/feeds/posts/default/-/{labels*}?alt=rss',
+    main: '{scheme}://{host}/feeds/posts/default/-{/labels*}?alt=rss',
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'label-summary',
-    main: '{scheme}://{host}/feeds/posts/summary/-/{labels*}',
+    main: '{scheme}://{host}/feeds/posts/summary/-{/labels*}',
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'label-summary',
-    main: '{scheme}://{host}/feeds/posts/summary/-/{labels*}?alt=rss',
+    main: '{scheme}://{host}/feeds/posts/summary/-{/labels*}?alt=rss',
     format: 'rss',
     isBuildOnly: true,
   },
@@ -257,12 +257,12 @@ const sites = pageRows([
 ])
 
 // A blog's host names it in its label. A blog on its own domain serves the same label and post
-// paths, so those read under any root.
+// paths, so those read on any host.
 const pages = pageRows([
-  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
-  { key: 'label', main: '{root}/search/label/{label}/{*}' },
-  { key: 'post', main: '{root}/{year}/{month}/{slug}.html' },
-  { key: 'blog', main: '{root}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
+  { key: 'label', main: '{scheme}://{host}/search/label/{label}{/tail*}' },
+  { key: 'post', main: '{scheme}://{host}/{year}/{month}/{slug}.html' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const blogspot = {

@@ -16,8 +16,8 @@ const feeds = feedRows([
 
 // A channel page and its postings sit at /{mediaCentre}/{channel}.
 const pages = pageRows([
-  { key: 'channel', main: '{scheme}://{host}/{mediaCentre}/{channel}/{*}' },
-  { key: 'church', main: '{scheme}://{host}/{*}' },
+  { key: 'channel', main: '{scheme}://{host}/{mediaCentre}/{channel}{/tail*}' },
+  { key: 'church', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const sermonNet = {

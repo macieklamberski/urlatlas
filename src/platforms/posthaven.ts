@@ -12,8 +12,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'tag', main: '{scheme}://{host}/tag/{tag}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const posthaven = {

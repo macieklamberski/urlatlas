@@ -110,14 +110,22 @@ describe('publicInbox', () => {
     })
 
     it('should build the messages feed under an inbox root', () => {
-      const value = { root: 'https://lore.example.org/example/' }
+      const value = {
+        scheme: 'https',
+        host: 'lore.example.org',
+        base: ['example'],
+      }
       const expected = 'https://lore.example.org/example/new.atom'
 
       expect(publicInbox.feeds.getFeedUrl('messages', value)).toBe(expected)
     })
 
     it('should build the messages feed under a two-level inbox root', () => {
-      const value = { root: 'https://lore.kernel.org/example/lists/' }
+      const value = {
+        scheme: 'https',
+        host: 'lore.kernel.org',
+        base: ['example', 'lists'],
+      }
       const expected = 'https://lore.kernel.org/example/lists/new.atom'
 
       expect(publicInbox.feeds.getFeedUrl('messages', value)).toBe(expected)
@@ -125,7 +133,9 @@ describe('publicInbox', () => {
 
     it('should build the thread feed under an inbox root over http', () => {
       const value = {
-        root: 'http://lore.example.org/example/',
+        scheme: 'http',
+        host: 'lore.example.org',
+        base: ['example'],
         messageId: '20260101000000.12345-1-alice@example.com',
       }
       const expected =
@@ -141,7 +151,11 @@ describe('publicInbox', () => {
     })
 
     it('should return undefined for the thread feed without a message id', () => {
-      const value = { root: 'https://lore.example.org/example/' }
+      const value = {
+        scheme: 'https',
+        host: 'lore.example.org',
+        base: ['example'],
+      }
 
       expect(publicInbox.feeds.getFeedUrl('thread', value)).toBeUndefined()
     })
@@ -150,7 +164,11 @@ describe('publicInbox', () => {
   describe('forUrl', () => {
     it('should build the messages feed under the inbox root of a message page', () => {
       const value = 'https://lore.example.org/example/20260101000000.12345-1-alice@example.com/'
-      const params = { root: 'https://lore.example.org/example/' }
+      const params = {
+        scheme: 'https',
+        host: 'lore.example.org',
+        base: ['example'],
+      }
       const expected = 'https://lore.example.org/example/new.atom'
       const pageFeeds = publicInbox.feeds.forUrl(value)
 
@@ -160,7 +178,9 @@ describe('publicInbox', () => {
     it('should build the thread feed under the scheme of a lore.kernel.org page over http', () => {
       const value = 'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/'
       const params = {
-        root: 'http://lore.kernel.org/example/',
+        scheme: 'http',
+        host: 'lore.kernel.org',
+        base: ['example'],
         messageId: '20260101000000.12345-1-alice@example.com',
       }
       const expected =

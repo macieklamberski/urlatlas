@@ -9,64 +9,68 @@ const hosts = { tenants: ['atlassian.net'] }
 // A project key opens with a letter, as ABC.
 const projectKeyRegex = /^[a-z][a-z0-9_]+$/i
 
-// A Data Center install runs on its own host, under a root its page names.
+// A Data Center install runs on its own host, in a folder its page names.
 const feeds = feedRows([
   {
     key: 'project',
-    main: '{root}/activity?key={key}',
-    aliases: ['{root}/plugins/servlet/streams?key={key}'],
+    main: '{scheme}://{host}{/base*}/activity?key={key}',
+    aliases: ['{scheme}://{host}{/base*}/plugins/servlet/streams?key={key}'],
   },
-  { key: 'site', main: '{root}/activity', aliases: ['{root}/plugins/servlet/streams'] },
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/activity',
+    aliases: ['{scheme}://{host}{/base*}/plugins/servlet/streams'],
+  },
   // An issue's XML view is an RSS document of that one issue. Its key is the project key, a hyphen
   // and the issue's number, as ABC-12.
   {
     key: 'issue',
-    main: '{root}/si/jira.issueviews:issue-xml/{key}-{number}/{key}-{number}.xml',
+    main: '{scheme}://{host}{/base*}/si/jira.issueviews:issue-xml/{key}-{number}/{key}-{number}.xml',
     format: 'rss',
     checks: { key: projectKeyRegex, number: digitsRegex },
   },
 ])
 
-// A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its root. A Data
-// Center install sits under a context path, so its pages are read at any root. An issue or a
-// project sits up to three segments behind the root, as `/jira/software/c/projects/{key}`, and a
+// A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its top. A Data
+// Center install sits under a context path, so its pages are read in any folder. An issue or a
+// project sits up to three segments behind the folder, as `/jira/software/c/projects/{key}`, and a
 // Bitbucket project's `/repos` is no Jira page.
 const pages = pageRows([
-  { key: 'cloud', main: '{scheme}://{tenant}.{domain}/{*}' },
-  { key: 'confluence', main: '{root}/wiki/{*}' },
+  { key: 'cloud', main: '{scheme}://{tenant}.{domain}{/tail*}' },
+  { key: 'confluence', main: '{scheme}://{host}{/base*}/wiki{/tail*}' },
   {
     key: 'issue',
-    main: '{root}/browse/{key}-{number}/{*}',
+    main: '{scheme}://{host}{/base*}/browse/{key}-{number}{/tail*}',
     aliases: [
-      '{root}/{a}/browse/{key}-{number}/{*}',
-      '{root}/{a}/{b}/browse/{key}-{number}/{*}',
-      '{root}/{a}/{b}/{c}/browse/{key}-{number}/{*}',
+      '{scheme}://{host}{/base*}/{a}/browse/{key}-{number}{/tail*}',
+      '{scheme}://{host}{/base*}/{a}/{b}/browse/{key}-{number}{/tail*}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/browse/{key}-{number}{/tail*}',
     ],
     checks: { key: projectKeyRegex, number: digitsRegex },
   },
   {
     key: 'repos',
-    main: '{root}/projects/{key}/repos/{*}',
+    main: '{scheme}://{host}{/base*}/projects/{key}/repos{/tail*}',
     aliases: [
-      '{root}/{a}/projects/{key}/repos/{*}',
-      '{root}/{a}/{b}/projects/{key}/repos/{*}',
-      '{root}/{a}/{b}/{c}/projects/{key}/repos/{*}',
+      '{scheme}://{host}{/base*}/{a}/projects/{key}/repos{/tail*}',
+      '{scheme}://{host}{/base*}/{a}/{b}/projects/{key}/repos{/tail*}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/projects/{key}/repos{/tail*}',
     ],
   },
   {
     key: 'project',
-    main: '{root}/projects/{key}/{*}',
+    main: '{scheme}://{host}{/base*}/projects/{key}{/tail*}',
     aliases: [
-      '{root}/{a}/projects/{key}/{*}',
-      '{root}/{a}/{b}/projects/{key}/{*}',
-      '{root}/{a}/{b}/{c}/projects/{key}/{*}',
+      '{scheme}://{host}{/base*}/{a}/projects/{key}{/tail*}',
+      '{scheme}://{host}{/base*}/{a}/{b}/projects/{key}{/tail*}',
+      '{scheme}://{host}{/base*}/{a}/{b}/{c}/projects/{key}{/tail*}',
     ],
     checks: { key: projectKeyRegex },
   },
-  { key: 'app', main: '{root}/jira/{*}' },
-  { key: 'app', main: '{root}/secure/{*}' },
-  { key: 'app', main: '{root}/issues/{*}' },
-  { key: 'site', main: '{root}/{*}' },
+  { key: 'app', main: '{scheme}://{host}{/base*}/jira{/tail*}' },
+  { key: 'app', main: '{scheme}://{host}{/base*}/secure{/tail*}' },
+  { key: 'app', main: '{scheme}://{host}{/base*}/issues{/tail*}' },
+  { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
 export const jira = {

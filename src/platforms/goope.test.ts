@@ -85,33 +85,45 @@ const refusedPageValues: Array<string> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  ['https://r.goope.jp/example/info/1234567', 'site', { root: 'https://r.goope.jp' }],
-  ['https://r.goope.jp/example/t_123456/menu', 'site', { root: 'https://r.goope.jp' }],
-  ['https://r.goope.jp/example/shokokai/member/info/', 'site', { root: 'https://r.goope.jp' }],
-  ['https://r.goope.jp/', 'site', { root: 'https://r.goope.jp' }],
-  ['https://admin.goope.jp/', 'site', { root: 'https://admin.goope.jp' }],
-  ['https://r.goope.jp/example', 'site', { root: 'https://r.goope.jp' }],
-  ['https://goope.jp/', 'site', { root: 'https://goope.jp' }],
-  ['https://r.goope.jp/example/shokokai/', 'site', { root: 'https://r.goope.jp' }],
-  ['https://r.goope.jp/example/t_123456/shokokai/', 'site', { root: 'https://r.goope.jp' }],
-  ['http://r.goope.jp/example/', 'site', { root: 'http://r.goope.jp' }],
+  ['https://r.goope.jp/example/info/1234567', 'site', { scheme: 'https', host: 'r.goope.jp' }],
+  ['https://r.goope.jp/example/t_123456/menu', 'site', { scheme: 'https', host: 'r.goope.jp' }],
+  [
+    'https://r.goope.jp/example/shokokai/member/info/',
+    'site',
+    { scheme: 'https', host: 'r.goope.jp' },
+  ],
+  ['https://r.goope.jp/', 'site', { scheme: 'https', host: 'r.goope.jp' }],
+  ['https://admin.goope.jp/', 'site', { scheme: 'https', host: 'admin.goope.jp' }],
+  ['https://r.goope.jp/example', 'site', { scheme: 'https', host: 'r.goope.jp' }],
+  ['https://goope.jp/', 'site', { scheme: 'https', host: 'goope.jp' }],
+  ['https://r.goope.jp/example/shokokai/', 'site', { scheme: 'https', host: 'r.goope.jp' }],
+  [
+    'https://r.goope.jp/example/t_123456/shokokai/',
+    'site',
+    { scheme: 'https', host: 'r.goope.jp' },
+  ],
+  ['http://r.goope.jp/example/', 'site', { scheme: 'http', host: 'r.goope.jp' }],
   [
     'https://r.goope.jp/example/t_123456/shokokai/member/feed.rss',
     'site',
-    { root: 'https://r.goope.jp' },
+    { scheme: 'https', host: 'r.goope.jp' },
   ],
-  ['https://r.goope.jp/example/t_123456/shokokai/feed.rss', 'site', { root: 'https://r.goope.jp' }],
-  ['https://example.com/info/1234567', 'site', { root: 'https://example.com' }],
-  ['https://example.com/t_123456', 'site', { root: 'https://example.com' }],
-  ['https://example.com/shokokai/member/2/', 'members', { root: 'https://example.com' }],
-  ['https://example.com/shokokai/', 'association', { root: 'https://example.com' }],
-  ['https://example.com/', 'site', { root: 'https://example.com' }],
-  ['http://example.com/info/1234567', 'site', { root: 'http://example.com' }],
-  ['https://example.com/t_123456/', 'site', { root: 'https://example.com' }],
+  [
+    'https://r.goope.jp/example/t_123456/shokokai/feed.rss',
+    'site',
+    { scheme: 'https', host: 'r.goope.jp' },
+  ],
+  ['https://example.com/info/1234567', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/t_123456', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/shokokai/member/2/', 'members', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/shokokai/', 'association', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
+  ['http://example.com/info/1234567', 'site', { scheme: 'http', host: 'example.com' }],
+  ['https://example.com/t_123456/', 'site', { scheme: 'https', host: 'example.com' }],
   [
     'https://example.com/t_123456/shokokai/member/',
     'members',
-    { templateId: '123456', root: 'https://example.com' },
+    { templateId: '123456', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -304,7 +316,7 @@ describe('goope', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = goope.pages.read(value, options)
 
         expect(page?.key).toBe(key)

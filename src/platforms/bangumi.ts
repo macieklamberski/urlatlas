@@ -25,8 +25,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'user', main: '{scheme}://{host}/user/{username}/{*}' },
-  { key: 'home', main: '{scheme}://{host}/{*}' },
+  { key: 'user', main: '{scheme}://{host}/user/{username}{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const bangumi = {

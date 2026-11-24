@@ -8,16 +8,25 @@ import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 // claimed. Installs older than 0.12 answer 404 on `/feed/*` and serve `/?do=rss` instead, and
 // later installs redirect `/?do=rss` to the same feed.
 const feeds = feedRows([
-  { key: 'posts', main: '{root}/feed/rss', format: 'rss', aliases: ['{root}/?do=rss'] },
-  { key: 'posts', main: '{root}/feed/atom', format: 'atom' },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}{/base*}/feed/rss',
+    format: 'rss',
+    aliases: ['{scheme}://{host}{/base*}/?do=rss'],
+  },
+  { key: 'posts', main: '{scheme}://{host}{/base*}/feed/atom', format: 'atom' },
 ])
 
 // Shaarli 0.12 and later print the mount path in the page. An older install routes every page
 // through one `index.php`, so the directory of a script is the mount path.
 const pages = pageRows([
-  { key: 'site', main: '{root}' },
-  { key: 'site', main: '{root}/{script}/{*}', checks: { script: phpFileRegex } },
-  { key: 'site', main: '{root}/{page}', checks: { page: htmlFileRegex } },
+  { key: 'site', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'site',
+    main: '{scheme}://{host}{/base*}/{script}{/tail*}',
+    checks: { script: phpFileRegex },
+  },
+  { key: 'site', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
 ])
 
 export const shaarli = {

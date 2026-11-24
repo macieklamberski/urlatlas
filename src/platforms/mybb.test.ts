@@ -15,54 +15,70 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/index.php',
     'board',
-    { script: 'index.php', root: 'https://example.com/community' },
+    { script: 'index.php', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
-  ['https://example.com/community/', 'board', { root: 'https://example.com/community' }],
-  ['https://example.com/', 'board', { root: 'https://example.com' }],
+  [
+    'https://example.com/community/',
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['community'] },
+  ],
+  ['https://example.com/', 'board', { scheme: 'https', host: 'example.com' }],
   [
     'https://example.com/community/forumdisplay.php?fid=12',
     'forum',
-    { forumId: '12', root: 'https://example.com/community' },
+    { forumId: '12', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/forumdisplay.php?fid=news',
     'board',
-    { script: 'forumdisplay.php', root: 'https://example.com/community' },
+    { script: 'forumdisplay.php', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/forum-12.html',
     'forum',
-    { forumId: '12', root: 'https://example.com/community' },
+    { forumId: '12', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/forum-12-page-2.html',
     'forum',
-    { forumId: '12', page: '2', root: 'https://example.com/community' },
+    { forumId: '12', page: '2', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/Forum-12.html',
     'forum',
-    { forumId: '12', root: 'https://example.com/community' },
+    { forumId: '12', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/showthread.php?tid=345',
     'thread',
-    { root: 'https://example.com/community' },
+    { scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/thread-345.html',
     'thread',
-    { threadId: '345', root: 'https://example.com/community' },
+    { threadId: '345', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/thread-345-page-2.html',
     'thread',
-    { threadId: '345', route: 'page', page: '2', root: 'https://example.com/community' },
+    {
+      threadId: '345',
+      route: 'page',
+      page: '2',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['community'],
+    },
   ],
   [
     'https://example.com/community/thread-345-lastpost.html',
     'board',
-    { script: 'thread-345-lastpost.html', root: 'https://example.com/community' },
+    {
+      script: 'thread-345-lastpost.html',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['community'],
+    },
   ],
 ]
 
@@ -83,14 +99,22 @@ describe('mybb', () => {
 
   describe('getFeedUrl', () => {
     it('should build the RSS threads feed under a board URL', () => {
-      const value = { root: 'https://example.com/community' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
+      }
       const expected = 'https://example.com/community/syndication.php'
 
       expect(mybb.feeds.getFeedUrl('threads', value, 'rss')).toBe(expected)
     })
 
     it('should build the Atom threads feed under a board URL', () => {
-      const value = { root: 'https://example.com/community' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
+      }
       const expected = 'https://example.com/community/syndication.php?type=atom1.0'
 
       expect(mybb.feeds.getFeedUrl('threads', value, 'atom')).toBe(expected)
@@ -98,7 +122,9 @@ describe('mybb', () => {
 
     it('should build the RSS feed of a forum', () => {
       const value = {
-        root: 'https://example.com/community',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
         forumId: '12',
       }
       const expected = 'https://example.com/community/syndication.php?fid=12'
@@ -108,7 +134,9 @@ describe('mybb', () => {
 
     it('should build the Atom feed of a forum', () => {
       const value = {
-        root: 'https://example.com/community',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
         forumId: '12',
       }
       const expected = 'https://example.com/community/syndication.php?fid=12&type=atom1.0'
@@ -117,7 +145,11 @@ describe('mybb', () => {
     })
 
     it('should drop the trailing slash of a board URL', () => {
-      const value = { root: 'https://example.com/community/' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
+      }
       const expected = 'https://example.com/community/syndication.php'
 
       expect(mybb.feeds.getFeedUrl('threads', value, 'rss')).toBe(expected)
@@ -125,7 +157,9 @@ describe('mybb', () => {
 
     it('should encode an ampersand in a forum id', () => {
       const value = {
-        root: 'https://example.com/community',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
         forumId: '1&2',
       }
       const expected = 'https://example.com/community/syndication.php?fid=1%262'
@@ -134,7 +168,11 @@ describe('mybb', () => {
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
-      const value = { root: 'https://example.com/community' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
+      }
 
       expect(mybb.feeds.getFeedUrl('forum', value, 'rss')).toBeUndefined()
     })
@@ -155,7 +193,9 @@ describe('mybb', () => {
   describe('getFeedEntry', () => {
     it('should return the Atom feed of a forum with its hint', () => {
       const value = {
-        root: 'https://example.com/community',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
         forumId: '12',
       }
       const expected: FeedEntry = {
@@ -189,7 +229,9 @@ describe('mybb', () => {
     it('should build under the board URL given over the origin of the page', () => {
       const value = 'https://example.com/community/forumdisplay.php?fid=12'
       const params = {
-        root: 'https://example.com/community',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
         forumId: '12',
       }
       const expected = 'https://example.com/community/syndication.php?fid=12'

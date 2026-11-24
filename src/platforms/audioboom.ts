@@ -19,13 +19,13 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'playlist',
-    main: '{scheme}://{host}/playlists/{playlistId}/{*}',
-    aliases: ['{scheme}://{host}/playlists/{playlistId}-{slug}/{*}'],
+    main: '{scheme}://{host}/playlists/{playlistId}{/tail*}',
+    aliases: ['{scheme}://{host}/playlists/{playlistId}-{slug}{/tail*}'],
   },
   {
     key: 'channel',
-    main: '{scheme}://{host}/channels/{channelId}/{*}',
-    aliases: ['{scheme}://{host}/channels/{channelId}-{slug}/{*}'],
+    main: '{scheme}://{host}/channels/{channelId}{/tail*}',
+    aliases: ['{scheme}://{host}/channels/{channelId}-{slug}{/tail*}'],
   },
 ])
 

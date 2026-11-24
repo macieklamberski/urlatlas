@@ -32,7 +32,7 @@ const feeds = feedRows([
 
 const pages = pageRows([
   { key: 'category', main: '{scheme}://{host}/{category}.shtml' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const viabloga = {

@@ -19,8 +19,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'journal', main: 'https://letterboxd.com/journal/{*}' },
-  { key: 'member', main: 'https://letterboxd.com/{username}/{*}' },
+  { key: 'journal', main: 'https://letterboxd.com/journal{/tail*}' },
+  { key: 'member', main: 'https://letterboxd.com/{username}{/tail*}' },
 ])
 
 export const letterboxd = {

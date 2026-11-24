@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'new-pages', main: 'https://w.atwiki.jp/{wiki}/rss10_new.xml', format: 'rdf' },
 ])
 
-const pages = pageRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}/{*}' }])
+const pages = pageRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}{/tail*}' }])
 
 export const atwiki = {
   hosts,

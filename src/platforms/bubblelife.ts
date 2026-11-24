@@ -26,8 +26,8 @@ const pages = pageRows([
     key: 'library-rssinfo',
     main: '{scheme}://{host}/community/{community}/library/{id}/type/rssinfo',
   },
-  { key: 'library', main: '{scheme}://{host}/community/{community}/library/{id}/{*}' },
-  { key: 'community', main: '{scheme}://{host}/community/{community}/{*}' },
+  { key: 'library', main: '{scheme}://{host}/community/{community}/library/{id}{/tail*}' },
+  { key: 'community', main: '{scheme}://{host}/community/{community}{/tail*}' },
 ])
 
 export const bubblelife = {

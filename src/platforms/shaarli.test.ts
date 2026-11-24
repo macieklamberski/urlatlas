@@ -13,20 +13,24 @@ const feedValues: Array<string> = [
 ]
 
 const anyHostPageCases: Array<PageCase> = [
-  ['https://example.org/', 'site', { root: 'https://example.org' }],
-  ['https://example.org/links/', 'site', { root: 'https://example.org/links' }],
+  ['https://example.org/', 'site', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/links/', 'site', { scheme: 'https', host: 'example.org', base: ['links'] }],
   [
     'https://example.org/links/shaare/abc123',
     'site',
-    { root: 'https://example.org/links/shaare/abc123' },
+    { scheme: 'https', host: 'example.org', base: ['links', 'shaare', 'abc123'] },
   ],
-  ['https://example.org/links/?searchtags=web', 'site', { root: 'https://example.org/links' }],
+  [
+    'https://example.org/links/?searchtags=web',
+    'site',
+    { scheme: 'https', host: 'example.org', base: ['links'] },
+  ],
   [
     'https://example.org/links/index.PHP?searchtags=web',
     'site',
-    { script: 'index.PHP', root: 'https://example.org/links' },
+    { script: 'index.PHP', scheme: 'https', host: 'example.org', base: ['links'] },
   ],
-  ['https://example.org/links', 'site', { root: 'https://example.org/links' }],
+  ['https://example.org/links', 'site', { scheme: 'https', host: 'example.org', base: ['links'] }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -39,28 +43,38 @@ describe('shaarli', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the rss feed under a root', () => {
-      const value = { root: 'https://example.com' }
+    it('should build the rss feed under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed/rss'
 
       expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
 
-    it('should build the atom feed under a root', () => {
-      const value = { root: 'https://example.com' }
+    it('should build the atom feed under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed/atom'
 
       expect(shaarli.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
     })
 
-    it('should build the rss feed under a root with a base path', () => {
-      const value = { root: 'https://example.com/links' }
+    it('should build the rss feed under a base with a base path', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['links'],
+      }
       const expected = 'https://example.com/links/feed/rss'
 
       expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
 
-    it('should return undefined for the rss feed without a root', () => {
+    it('should return undefined for the rss feed without a host', () => {
       const value = {}
 
       expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
@@ -68,8 +82,12 @@ describe('shaarli', () => {
   })
 
   describe('getFeedEntry', () => {
-    it('should return the atom feed under a root with its hint', () => {
-      const value = { root: 'https://example.com/links' }
+    it('should return the atom feed under a base with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['links'],
+      }
       const expected: FeedEntry = {
         uri: 'https://example.com/links/feed/atom',
         hint: { key: 'shaarli:posts', format: 'atom' },
@@ -81,7 +99,10 @@ describe('shaarli', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the rss feed under /feed/rss and under the legacy query', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected: FeedEntry = {
         uri: ['https://example.com/feed/rss', 'https://example.com/?do=rss'],
         hint: { key: 'shaarli:posts', format: 'rss' },
@@ -90,8 +111,12 @@ describe('shaarli', () => {
       expect(shaarli.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
     })
 
-    it('should return both rss spellings under a root with a base path', () => {
-      const value = { root: 'https://example.com/links' }
+    it('should return both rss spellings under a base with a base path', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['links'],
+      }
       const expected: FeedEntry = {
         uri: ['https://example.com/links/feed/rss', 'https://example.com/links/?do=rss'],
         hint: { key: 'shaarli:posts', format: 'rss' },
@@ -101,7 +126,11 @@ describe('shaarli', () => {
     })
 
     it('should return the atom feed under its one spelling', () => {
-      const value = { root: 'https://example.com/links' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['links'],
+      }
       const expected: FeedEntry = {
         uri: 'https://example.com/links/feed/atom',
         hint: { key: 'shaarli:posts', format: 'atom' },

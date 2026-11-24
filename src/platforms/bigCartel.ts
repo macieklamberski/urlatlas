@@ -15,8 +15,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'store', main: '{scheme}://{store}.{domain}/{*}' },
-  { key: 'platform', main: '{scheme}://{host}/{*}' },
+  { key: 'store', main: '{scheme}://{store}.{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const bigCartel = {

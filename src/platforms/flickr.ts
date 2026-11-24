@@ -366,22 +366,22 @@ const feeds = feedRows([
 // A member page names the member by NSID or by the path alias the account picked, which the feeds
 // do not take, so `userId` is unchecked. A group page names the group by NSID alone.
 const pages = pageRows([
-  { key: 'forum', main: 'https://flickr.com/help/forum/{*}' },
-  { key: 'tag', main: 'https://flickr.com/photos/tags/{tags}/{*}' },
+  { key: 'forum', main: 'https://flickr.com/help/forum{/tail*}' },
+  { key: 'tag', main: 'https://flickr.com/photos/tags/{tags}{/tail*}' },
   { key: 'photostream', main: 'https://flickr.com/photos/{userId}' },
-  { key: 'favorites', main: 'https://flickr.com/photos/{userId}/favorites/{*}' },
+  { key: 'favorites', main: 'https://flickr.com/photos/{userId}/favorites{/tail*}' },
   { key: 'albums', main: 'https://flickr.com/photos/{userId}/albums' },
   {
     key: 'album',
-    main: 'https://flickr.com/photos/{userId}/albums/{set}/{*}',
-    aliases: ['https://flickr.com/photos/{userId}/sets/{set}/{*}'],
+    main: 'https://flickr.com/photos/{userId}/albums/{set}{/tail*}',
+    aliases: ['https://flickr.com/photos/{userId}/sets/{set}{/tail*}'],
   },
-  { key: 'userTag', main: 'https://flickr.com/photos/{userId}/tags/{tags}/{*}' },
+  { key: 'userTag', main: 'https://flickr.com/photos/{userId}/tags/{tags}{/tail*}' },
   { key: 'galleries', main: 'https://flickr.com/photos/{userId}/galleries' },
-  { key: 'subpage', main: 'https://flickr.com/photos/{userId}/{*}' },
-  { key: 'group-pool', main: 'https://flickr.com/groups/{id}/pool/{*}' },
-  { key: 'group-discuss', main: 'https://flickr.com/groups/{id}/discuss/{*}' },
-  { key: 'group', main: 'https://flickr.com/groups/{id}/{*}' },
+  { key: 'subpage', main: 'https://flickr.com/photos/{userId}{/tail*}' },
+  { key: 'group-pool', main: 'https://flickr.com/groups/{id}/pool{/tail*}' },
+  { key: 'group-discuss', main: 'https://flickr.com/groups/{id}/discuss{/tail*}' },
+  { key: 'group', main: 'https://flickr.com/groups/{id}{/tail*}' },
 ])
 
 export const flickr = {

@@ -6,9 +6,9 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // Misskey is self-hosted and known only by its page marker, so nothing in a feed URL names it and
 // the table only builds.
 const feeds = feedRows([
-  { key: 'posts', main: '{root}/@{username}.atom', format: 'atom' },
-  { key: 'posts', main: '{root}/@{username}.rss', format: 'rss' },
-  { key: 'posts', main: '{root}/@{username}.json', format: 'json' },
+  { key: 'posts', main: '{scheme}://{host}/@{username}.atom', format: 'atom' },
+  { key: 'posts', main: '{scheme}://{host}/@{username}.rss', format: 'rss' },
+  { key: 'posts', main: '{scheme}://{host}/@{username}.json', format: 'json' },
 ])
 
 // A feed URL, as `/@alice.atom`, names its profile too. A remote handle, `@user@host.tld`, holds
@@ -16,10 +16,13 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'profile',
-    main: '{root}/@{username}.atom/{*}',
-    aliases: ['{root}/@{username}.rss/{*}', '{root}/@{username}.json/{*}'],
+    main: '{scheme}://{host}/@{username}.atom{/tail*}',
+    aliases: [
+      '{scheme}://{host}/@{username}.rss{/tail*}',
+      '{scheme}://{host}/@{username}.json{/tail*}',
+    ],
   },
-  { key: 'profile', main: '{root}/@{username}/{*}' },
+  { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
 export const misskey = {

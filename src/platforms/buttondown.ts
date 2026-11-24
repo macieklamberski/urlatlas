@@ -19,8 +19,8 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'newsletter',
-    main: 'https://buttondown.com/{username}/{*}',
-    aliases: ['https://buttondown.email/{username}/{*}'],
+    main: 'https://buttondown.com/{username}{/tail*}',
+    aliases: ['https://buttondown.email/{username}{/tail*}'],
   },
 ])
 

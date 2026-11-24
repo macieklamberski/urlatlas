@@ -40,8 +40,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'user', main: '{scheme}://{host}/people/{username}/{*}' },
-  { key: 'subject', main: '{scheme}://{host}/subject/{subjectId}/{*}' },
+  { key: 'user', main: '{scheme}://{host}/people/{username}{/tail*}' },
+  { key: 'subject', main: '{scheme}://{host}/subject/{subjectId}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}' },
 ])
 

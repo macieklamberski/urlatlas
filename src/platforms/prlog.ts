@@ -12,7 +12,7 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'pressroom', main: 'https://pressroom.prlog.org/{pressroomId}/{*}' },
+  { key: 'pressroom', main: 'https://pressroom.prlog.org/{pressroomId}{/tail*}' },
 ])
 
 export const prlog = {

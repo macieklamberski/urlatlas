@@ -10,7 +10,7 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://{host}/comentarios.xml' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
 export const blogia = {
   hosts,

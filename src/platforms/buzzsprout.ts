@@ -20,7 +20,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'podcast', main: 'https://www.buzzsprout.com/{podcastId}/{*}' }])
+const pages = pageRows([{ key: 'podcast', main: 'https://www.buzzsprout.com/{podcastId}{/tail*}' }])
 
 export const buzzsprout = {
   hosts,

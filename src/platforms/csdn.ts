@@ -18,7 +18,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://blog.csdn.net/{username}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: 'https://blog.csdn.net/{username}{/tail*}' }])
 
 export const csdn = {
   hosts,

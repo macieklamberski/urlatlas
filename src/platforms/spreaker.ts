@@ -21,10 +21,10 @@ const feeds = feedRows([
 
 // `/show/{showId}` answers 301 to the show's page, which ends its slug with the show id.
 const pages = pageRows([
-  { key: 'show', main: 'https://www.spreaker.com/show/{showId}/{*}' },
+  { key: 'show', main: 'https://www.spreaker.com/show/{showId}{/tail*}' },
   {
     key: 'show',
-    main: 'https://www.spreaker.com/podcast/{slug}--{showId}/{*}',
+    main: 'https://www.spreaker.com/podcast/{slug}--{showId}{/tail*}',
     checks: { slug: wordOrHyphenRegex },
   },
 ])

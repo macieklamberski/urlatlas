@@ -14,7 +14,7 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'podcast',
-    main: 'https://player.soundon.fm/p/{podcastId}/{*}',
+    main: 'https://player.soundon.fm/p/{podcastId}{/tail*}',
     aliases: ['https://player.soundon.fm/embed?podcast={podcastId}'],
     checks: { podcastId: hexOrHyphenRegex },
   },

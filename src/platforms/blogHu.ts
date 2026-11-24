@@ -52,10 +52,10 @@ const feeds = feedRows([
 // A user's page sits on the apex. A post page of a blog is dated, /{year}/{month}/{day}/{slug},
 // and a tag page lists the posts with one tag.
 const pages = pageRows([
-  { key: 'user', main: 'https://blog.hu/user/{userId}/{*}' },
+  { key: 'user', main: 'https://blog.hu/user/{userId}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/{year}/{month}/{day}/{slug}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/tags/{tag}' },
-  { key: 'blog', main: '{scheme}://{blog}.{domain}/{*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 export const blogHu = {

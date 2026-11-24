@@ -4,7 +4,7 @@ import { definePageUrls } from './pages.js'
 const pages = definePageUrls(
   [
     { key: 'issue', main: 'https://example.com/issues/{issueId}' },
-    { key: 'user', main: 'https://example.com/{username}/{*}' },
+    { key: 'user', main: 'https://example.com/{username}{/tail*}' },
   ],
   { checks: { issueId: /^\d+$/ } },
 )

@@ -14,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedLeftAloneUrls = [
   'https://example.jimdofree.com/rss/blog',
-  'http://example.jimdofree.com/rss/blog',
   'https://example.jimdofree.com/rss/blog/news',
   'https://example.jimdofree.com/blog/',
   'https://www.example.com/rss/blog',
@@ -24,7 +23,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.jimdofree.com/?tag=travel',
     'tag',
-    { tag: 'travel', root: 'https://example.jimdofree.com' },
+    { tag: 'travel', scheme: 'https', host: 'example.jimdofree.com' },
   ],
 ]
 
@@ -140,6 +139,13 @@ describe('jimdo', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it("should write an http feed on Jimdo's domain over https", () => {
+      const value = 'http://example.jimdofree.com/rss/blog'
+      const expected = 'https://example.jimdofree.com/rss/blog'
+
+      expect(getMainFeedUrl(value, [jimdo])).toBe(expected)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jimdo])).toBeUndefined()
     })

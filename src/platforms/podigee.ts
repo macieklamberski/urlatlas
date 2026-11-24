@@ -20,7 +20,7 @@ const feeds = feedRows([
   { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/vorbis' },
 ])
 
-const pages = pageRows([{ key: 'podcast', main: '{scheme}://{host}/{*}' }])
+const pages = pageRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
 
 export const podigee = {
   hosts,

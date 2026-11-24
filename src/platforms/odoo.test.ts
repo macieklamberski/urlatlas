@@ -14,36 +14,40 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.com/blog/news-1', 'blog', { blog: 'news-1', root: 'https://example.com' }],
+  [
+    'https://example.com/blog/news-1',
+    'blog',
+    { blog: 'news-1', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/blog/news-1/ubuntu-touch-q-a-199-4013',
     'blog',
-    { blog: 'news-1', root: 'https://example.com' },
+    { blog: 'news-1', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/blog/news-1/post/a-post-12',
     'blog',
-    { blog: 'news-1', root: 'https://example.com' },
+    { blog: 'news-1', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/fr_FR/blog/actualites-5',
     'blog',
-    { language: 'fr_FR', blog: 'actualites-5', root: 'https://example.com' },
+    { language: 'fr_FR', blog: 'actualites-5', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/fr/blog/actualites-5',
     'blog',
-    { language: 'fr', blog: 'actualites-5', root: 'https://example.com' },
+    { language: 'fr', blog: 'actualites-5', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/es_419/blog/noticias-5',
     'blog',
-    { language: 'es_419', blog: 'noticias-5', root: 'https://example.com' },
+    { language: 'es_419', blog: 'noticias-5', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.odoo.com/Blog/news-1',
     'blog',
-    { blog: 'news-1', root: 'https://example.odoo.com' },
+    { blog: 'news-1', scheme: 'https', host: 'example.odoo.com' },
   ],
 ]
 
@@ -211,7 +215,7 @@ describe('odoo', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { root: new URL(value).origin }
+      const options = { base: [] }
       const page: UrlMatch<string, UrlRow> | undefined = odoo.pages.read(value, options)
 
       expect(page?.key).toBe(key)
@@ -219,7 +223,7 @@ describe('odoo', () => {
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(odoo.pages.read(value, options)).toBeUndefined()
     })

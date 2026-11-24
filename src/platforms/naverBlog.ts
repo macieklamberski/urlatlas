@@ -47,10 +47,10 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'post',
-    main: '{scheme}://{host}/{script}/{*}?blogId={blogId}',
+    main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}',
     checks: { script: /^.*\..*$/ },
   },
-  { key: 'post', main: '{scheme}://{host}/{blogId}/{logNo}/{*}' },
+  { key: 'post', main: '{scheme}://{host}/{blogId}/{logNo}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}/{blogId}' },
 ])
 

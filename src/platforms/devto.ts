@@ -23,8 +23,8 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'home', main: 'https://dev.to' },
   { key: 'latest', main: 'https://dev.to/latest' },
-  { key: 'tag', main: 'https://dev.to/t/{tag}/{*}' },
-  { key: 'profile', main: 'https://dev.to/{owner}/{*}' },
+  { key: 'tag', main: 'https://dev.to/t/{tag}{/tail*}' },
+  { key: 'profile', main: 'https://dev.to/{owner}{/tail*}' },
 ])
 
 export const devto = {

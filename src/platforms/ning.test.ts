@@ -494,27 +494,27 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.ning.com/forum/topics/tour-and-travel',
     'topic',
-    { topic: 'tour-and-travel', root: 'https://example.ning.com' },
+    { topic: 'tour-and-travel', scheme: 'https', host: 'example.ning.com' },
   ],
   [
     'https://example.ning.com/group/hikers/forum/topics/best-trails',
     'topic',
-    { group: 'hikers', topic: 'best-trails', root: 'https://example.ning.com' },
+    { group: 'hikers', topic: 'best-trails', scheme: 'https', host: 'example.ning.com' },
   ],
   [
     'https://example.ning.com/group/hikers',
     'group',
-    { group: 'hikers', root: 'https://example.ning.com' },
+    { group: 'hikers', scheme: 'https', host: 'example.ning.com' },
   ],
   [
     'https://example.ning.com/group/hikers/page/about',
     'group',
-    { group: 'hikers', root: 'https://example.ning.com' },
+    { group: 'hikers', scheme: 'https', host: 'example.ning.com' },
   ],
-  ['https://example.ning.com/', 'home', { root: 'https://example.ning.com' }],
-  ['https://example.com/profiles/blogs/a-post', 'home', { root: 'https://example.com' }],
-  ['https://example.com/forum/topics/', 'home', { root: 'https://example.com' }],
-  ['https://example.com/forum/topics/a/b', 'home', { root: 'https://example.com' }],
+  ['https://example.ning.com/', 'home', { scheme: 'https', host: 'example.ning.com' }],
+  ['https://example.com/profiles/blogs/a-post', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/forum/topics/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/forum/topics/a/b', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -809,7 +809,7 @@ describe('ning', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { root: new URL(value).origin }
+      const options = { base: [] }
       const page: UrlMatch<string, UrlRow> | undefined = ning.pages.read(value, options)
 
       expect(page?.key).toBe(key)
@@ -817,7 +817,7 @@ describe('ning', () => {
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(ning.pages.read(value, options)).toBeUndefined()
     })

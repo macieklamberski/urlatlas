@@ -1,3 +1,4 @@
+import { isSubdomainOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -31,13 +32,17 @@ const feeds = feedRows([
   { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
 ])
 
+const isTenantHost = (host: string): boolean => {
+  return isSubdomainOf(`https://${host}`, hosts.tenants)
+}
+
 // The apex and `www` are the vendor's own site.
 const pages = pageRows([
-  { key: 'site', main: '{scheme}://{host}/{*}' },
-  { key: 'platform', main: '{scheme}://gcs-web.com/{*}' },
+  { key: 'site', main: '{scheme}://{host}{/tail*}', checks: { host: isTenantHost } },
+  { key: 'platform', main: '{scheme}://gcs-web.com{/tail*}' },
   {
     key: 'asset',
-    main: '{root}/sites/g/files/{bucket}/{*}',
+    main: '{scheme}://{host}/sites/g/files/{bucket}{/tail*}',
     checks: { bucket: bucketRegex },
   },
 ])

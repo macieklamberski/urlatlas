@@ -20,7 +20,7 @@ const feeds = feedRows([
   { key: 'products', main: '{scheme}://{host}/?mode=atom', format: 'atom' },
 ])
 
-const pages = pageRows([{ key: 'shop', main: '{scheme}://{host}/{*}' }])
+const pages = pageRows([{ key: 'shop', main: '{scheme}://{host}{/tail*}' }])
 
 export const colorMeShop = {
   hosts,

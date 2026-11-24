@@ -15,29 +15,37 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/profile/alice',
     'profile',
-    { username: 'alice', root: 'https://example.com' },
+    { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/Profile/alice',
     'profile',
-    { username: 'alice', root: 'https://example.com' },
+    { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
-  ['https://example.com/u/alice', 'profile', { username: 'alice', root: 'https://example.com' }],
-  ['https://example.com/~alice', 'profile', { username: 'alice', root: 'https://example.com' }],
+  [
+    'https://example.com/u/alice',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/~alice',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/profile/admin',
     'profile',
-    { username: 'admin', root: 'https://example.com' },
+    { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/Profile/admin',
     'profile',
-    { username: 'admin', root: 'https://example.com' },
+    { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/profile/admin/photos',
     'profile',
-    { username: 'admin', root: 'https://example.com' },
+    { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -102,26 +110,6 @@ describe('friendica', () => {
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
 
-    it('should build the posts feed under a root with a base path', () => {
-      const value = {
-        root: 'https://example.org/social',
-        username: 'admin',
-      }
-      const expected = 'https://example.org/social/feed/admin'
-
-      expect(friendica.feeds.getFeedUrl('posts', value)).toBe(expected)
-    })
-
-    it('should drop the trailing slash of a root', () => {
-      const value = {
-        root: 'https://example.org/social/',
-        username: 'admin',
-      }
-      const expected = 'https://example.org/social/feed/admin'
-
-      expect(friendica.feeds.getFeedUrl('posts', value)).toBe(expected)
-    })
-
     it('should encode a space and a slash in a username', () => {
       const value = 'https://example.com/profile/admin'
       const params = { username: 'a b/c' }
@@ -180,7 +168,7 @@ describe('friendica', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = friendica.pages.read(value, options)
 
         expect(page?.key).toBe(key)
@@ -189,7 +177,7 @@ describe('friendica', () => {
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(friendica.pages.read(value, options)).toBeUndefined()
     })

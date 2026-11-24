@@ -7,7 +7,7 @@ const hosts = { tenants: ['canalblog.com'] }
 
 const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
 
-const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const canalblog = {
   hosts,

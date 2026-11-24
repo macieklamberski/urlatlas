@@ -15,8 +15,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'category', main: '{scheme}://{host}/{username}/category/{category}/{*}' },
-  { key: 'paper', main: '{scheme}://{host}/{username}/{*}' },
+  { key: 'category', main: '{scheme}://{host}/{username}/category/{category}{/tail*}' },
+  { key: 'paper', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
 export const pchome = {

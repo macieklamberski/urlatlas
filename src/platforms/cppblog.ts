@@ -27,9 +27,9 @@ const feeds = feedRows([
 // A category or favorites list page names its list before `.html`. Any other page under a blog
 // is the blog's.
 const pages = pageRows([
-  { key: 'category', main: 'http://www.cppblog.com/{username}/category/{categoryId}.html/{*}' },
-  { key: 'favorite', main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html/{*}' },
-  { key: 'blog', main: 'http://www.cppblog.com/{username}/{*}' },
+  { key: 'category', main: 'http://www.cppblog.com/{username}/category/{categoryId}.html{/tail*}' },
+  { key: 'favorite', main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html{/tail*}' },
+  { key: 'blog', main: 'http://www.cppblog.com/{username}{/tail*}' },
 ])
 
 export const cppblog = {

@@ -17,7 +17,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'show', main: '{scheme}://{host}/{*}' }])
+const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const firstory = {
   hosts,

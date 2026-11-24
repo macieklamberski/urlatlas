@@ -15,8 +15,8 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.megaphone.fm/{sho
 // The playlist embed names its show in `p`. The episode player names its episode in `e` or in its
 // path.
 const pages = pageRows([
-  { key: 'playlist', main: 'https://playlist.megaphone.fm/{*}?p={showId}' },
-  { key: 'episode', main: 'https://player.megaphone.fm/{*}?e={episodeId}' },
+  { key: 'playlist', main: 'https://playlist.megaphone.fm{/tail*}?p={showId}' },
+  { key: 'episode', main: 'https://player.megaphone.fm{/tail*}?e={episodeId}' },
   { key: 'episode', main: 'https://player.megaphone.fm/{episodeId}' },
 ])
 

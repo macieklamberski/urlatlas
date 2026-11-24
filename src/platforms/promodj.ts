@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'events', main: 'https://promodj.com/{username}/avisha.xml' },
 ])
 
-const pages = pageRows([{ key: 'profile', main: 'https://promodj.com/{username}/{*}' }])
+const pages = pageRows([{ key: 'profile', main: 'https://promodj.com/{username}{/tail*}' }])
 
 export const promodj = {
   hosts,

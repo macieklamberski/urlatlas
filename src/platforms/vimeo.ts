@@ -38,15 +38,15 @@ const feeds = feedRows([
 // A channel, a group and an album are fixed routes above the user's own pages. `/album/{id}`
 // redirects to `/showcase/{id}`, and only `/album/{id}/rss` serves the feed.
 const pages = pageRows([
-  { key: 'channel', main: '{scheme}://{host}/channels/{channel}/{*}' },
-  { key: 'group', main: '{scheme}://{host}/groups/{group}/{*}' },
+  { key: 'channel', main: '{scheme}://{host}/channels/{channel}{/tail*}' },
+  { key: 'group', main: '{scheme}://{host}/groups/{group}{/tail*}' },
   {
     key: 'album',
-    main: '{scheme}://{host}/album/{albumId}/{*}',
-    aliases: ['{scheme}://{host}/showcase/{albumId}/{*}'],
+    main: '{scheme}://{host}/album/{albumId}{/tail*}',
+    aliases: ['{scheme}://{host}/showcase/{albumId}{/tail*}'],
   },
-  { key: 'likes', main: '{scheme}://{host}/{username}/likes/{*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/{*}' },
+  { key: 'likes', main: '{scheme}://{host}/{username}/likes{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
 export const vimeo = {

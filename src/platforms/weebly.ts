@@ -20,8 +20,8 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}' },
   {
     key: 'blog',
-    main: '{scheme}://{host}/blog/{*}',
-    aliases: ['{scheme}://{host}/blog.{extension}/{*}'],
+    main: '{scheme}://{host}/blog{/tail*}',
+    aliases: ['{scheme}://{host}/blog.{extension}{/tail*}'],
   },
   {
     key: 'page',
@@ -29,8 +29,8 @@ const pages = pageRows([
     aliases: ['{scheme}://{host}/{page}.html'],
     checks: { page: dotlessRegex },
   },
-  { key: 'blog', main: '{scheme}://{host}/{page}.{extension}/{*}' },
-  { key: 'blog', main: '{scheme}://{host}/{page}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{page}.{extension}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}/{page}{/tail*}' },
 ])
 
 export const weebly = {

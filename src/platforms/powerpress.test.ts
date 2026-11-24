@@ -14,12 +14,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/blog/?powerpress_pinw=123-podcast',
     'player',
-    { episode: '123-podcast', root: 'https://example.com/blog' },
+    { episode: '123-podcast', scheme: 'https', host: 'example.com', base: ['blog'] },
   ],
   [
     'https://example.com/?powerpress_pinw=123-podcast',
     'player',
-    { episode: '123-podcast', root: 'https://example.com' },
+    { episode: '123-podcast', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -36,28 +36,39 @@ describe('powerpress', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the podcast feed under a root', () => {
-      const value = { root: 'https://example.com' }
+    it('should build the podcast feed under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed/podcast/'
 
       expect(powerpress.feeds.getFeedUrl('podcast', value)).toBe(expected)
     })
 
-    it('should build the podcast feed under a root with a base path', () => {
-      const value = { root: 'https://example.com/blog' }
+    it('should build the podcast feed under a base with a base path', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+      }
       const expected = 'https://example.com/blog/feed/podcast/'
 
       expect(powerpress.feeds.getFeedUrl('podcast', value)).toBe(expected)
     })
 
-    it('should build the podcast feed under a root with a trailing slash', () => {
-      const value = { root: 'https://example.com/blog/' }
+    it('should build the podcast feed under a base with a trailing slash', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+      }
       const expected = 'https://example.com/blog/feed/podcast/'
 
       expect(powerpress.feeds.getFeedUrl('podcast', value)).toBe(expected)
     })
 
-    it('should return undefined for the podcast feed without a root', () => {
+    it('should return undefined for the podcast feed without a host', () => {
       const value = {}
 
       expect(powerpress.feeds.getFeedUrl('podcast', value)).toBeUndefined()
@@ -76,9 +87,13 @@ describe('powerpress', () => {
       expect(pageFeeds?.getFeedEntry('podcast')).toEqual(expected)
     })
 
-    it('should build the podcast feed under a root the caller names', () => {
+    it('should build the podcast feed under a base the caller names', () => {
       const value = 'https://example.com/blog/an-episode/'
-      const params = { root: 'https://example.com/blog' }
+      const params = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+      }
       const expected = 'https://example.com/blog/feed/podcast/'
       const pageFeeds = powerpress.feeds.forUrl(value)
 

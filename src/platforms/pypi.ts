@@ -16,10 +16,10 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'project',
-    main: 'https://pypi.org/project/{project}/{*}',
+    main: 'https://pypi.org/project/{project}{/tail*}',
     checks: { project: wordDotOrHyphenRegex },
   },
-  { key: 'home', main: 'https://pypi.org/{*}' },
+  { key: 'home', main: 'https://pypi.org{/tail*}' },
 ])
 
 export const pypi = {

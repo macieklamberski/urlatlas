@@ -180,44 +180,44 @@ const feeds = feedRows([
   // go first, and a filtered row before the bare one, so the longer shape wins.
   {
     key: 'group-section-tag',
-    main: '{scheme}://{host}/group/{group}/{section*}/feed/tag/{tag}',
+    main: '{scheme}://{host}/group/{group}{/section*}/feed/tag/{tag}',
   },
   {
     key: 'group-section-tag',
-    main: '{scheme}://{host}/groups/{group}/{section*}/feed/tag/{tag}',
+    main: '{scheme}://{host}/groups/{group}{/section*}/feed/tag/{tag}',
   },
   {
     key: 'group-section-category',
-    main: '{scheme}://{host}/group/{group}/{section*}/feed/category/{category}',
+    main: '{scheme}://{host}/group/{group}{/section*}/feed/category/{category}',
   },
   {
     key: 'group-section-category',
-    main: '{scheme}://{host}/groups/{group}/{section*}/feed/category/{category}',
+    main: '{scheme}://{host}/groups/{group}{/section*}/feed/category/{category}',
   },
   {
     key: 'group-section-featured',
-    main: '{scheme}://{host}/group/{group}/{section*}/feed/featured',
+    main: '{scheme}://{host}/group/{group}{/section*}/feed/featured',
   },
   {
     key: 'group-section-featured',
-    main: '{scheme}://{host}/groups/{group}/{section*}/feed/featured',
+    main: '{scheme}://{host}/groups/{group}{/section*}/feed/featured',
   },
-  { key: 'group-section', main: '{scheme}://{host}/group/{group}/{section*}/feed/all' },
-  { key: 'group-section', main: '{scheme}://{host}/groups/{group}/{section*}/feed/all' },
-  { key: 'section-tag', main: '{scheme}://{host}/{section*}/feed/tag/{tag}' },
-  { key: 'section-author', main: '{scheme}://{host}/{section*}/feed/by/{user}' },
-  { key: 'section-category', main: '{scheme}://{host}/{section*}/feed/category/{category}' },
-  { key: 'section-location', main: '{scheme}://{host}/{section*}/feed/at/{location}' },
-  { key: 'section-featured', main: '{scheme}://{host}/{section*}/feed/featured' },
-  { key: 'section', main: '{scheme}://{host}/{section*}/feed/all' },
+  { key: 'group-section', main: '{scheme}://{host}/group/{group}{/section*}/feed/all' },
+  { key: 'group-section', main: '{scheme}://{host}/groups/{group}{/section*}/feed/all' },
+  { key: 'section-tag', main: '{scheme}://{host}{/section*}/feed/tag/{tag}' },
+  { key: 'section-author', main: '{scheme}://{host}{/section*}/feed/by/{user}' },
+  { key: 'section-category', main: '{scheme}://{host}{/section*}/feed/category/{category}' },
+  { key: 'section-location', main: '{scheme}://{host}{/section*}/feed/at/{location}' },
+  { key: 'section-featured', main: '{scheme}://{host}{/section*}/feed/featured' },
+  { key: 'section', main: '{scheme}://{host}{/section*}/feed/all' },
 ])
 
 // A network sits on a Ning host or on its own domain, so its pages are read under the origin.
 const pages = pageRows([
-  { key: 'topic', main: '{root}/group/{group}/forum/topics/{topic}' },
-  { key: 'topic', main: '{root}/forum/topics/{topic}' },
-  { key: 'group', main: '{root}/group/{group}/{*}' },
-  { key: 'home', main: '{root}/{*}' },
+  { key: 'topic', main: '{scheme}://{host}/group/{group}/forum/topics/{topic}' },
+  { key: 'topic', main: '{scheme}://{host}/forum/topics/{topic}' },
+  { key: 'group', main: '{scheme}://{host}/group/{group}{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const ning = {

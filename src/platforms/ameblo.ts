@@ -32,7 +32,7 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/s/embed/reblog-card/{username}/entry-{entry}.html' },
   { key: 'blog', main: '{scheme}://{host}/p/embed/{username}/image-{image}.html' },
-  { key: 'blog', main: '{scheme}://{host}/{username}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
 export const ameblo = {

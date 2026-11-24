@@ -47,43 +47,44 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.com/forum/t-12345/a-title',
     'thread',
-    { threadId: '12345', root: 'https://example.com' },
+    { threadId: '12345', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/forum/c-678/general',
     'category',
-    { categoryId: '678', root: 'https://example.com' },
+    { categoryId: '678', scheme: 'https', host: 'example.com' },
   ],
-  ['https://example.com/forum:start', 'site', { root: 'https://example.com' }],
-  ['https://example.wikidot.com/page', 'site', { root: 'https://example.wikidot.com' }],
-  ['https://example.com/page', 'site', { root: 'https://example.com' }],
-  ['https://alice.wikidot.com/page', 'site', { root: 'https://alice.wikidot.com' }],
-  ['http://alice.wikidot.com/page', 'site', { root: 'http://alice.wikidot.com' }],
+  ['https://example.com/forum:start', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.wikidot.com/page', 'site', { scheme: 'https', host: 'example.wikidot.com' }],
+  ['https://example.com/page', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://alice.wikidot.com/page', 'site', { scheme: 'https', host: 'alice.wikidot.com' }],
+  ['http://alice.wikidot.com/page', 'site', { scheme: 'http', host: 'alice.wikidot.com' }],
   [
     'https://alice.wikidot.com/forum/t-12345/a-title',
     'thread',
-    { threadId: '12345', root: 'https://alice.wikidot.com' },
+    { threadId: '12345', scheme: 'https', host: 'alice.wikidot.com' },
   ],
   [
     'https://alice.wikidot.com/feed/site-changes.xml',
     'site',
-    { root: 'https://alice.wikidot.com' },
+    { scheme: 'https', host: 'alice.wikidot.com' },
   ],
   [
     'https://alice.wikidot.com/feed/page/comments-1234567.xml',
     'site',
-    { root: 'https://alice.wikidot.com' },
+    { scheme: 'https', host: 'alice.wikidot.com' },
   ],
   [
     'https://alice.wikidot.com/feed/front/en:start/news.xml',
     'site',
-    { root: 'https://alice.wikidot.com' },
+    { scheme: 'https', host: 'alice.wikidot.com' },
   ],
   [
     'https://alice.wikidot.com/feed/pages/pagename/blog:_start/category/blog/limit/10/t/My+Blog',
     'site',
     {
-      root: 'https://alice.wikidot.com',
+      scheme: 'https',
+      host: 'alice.wikidot.com',
     },
   ],
 ]
@@ -236,7 +237,7 @@ describe('wikidot', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = wikidot.pages.read(value, options)
 
         expect(page?.key).toBe(key)
@@ -245,7 +246,7 @@ describe('wikidot', () => {
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(wikidot.pages.read(value, options)).toBeUndefined()
     })

@@ -26,7 +26,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'profile', main: 'https://hearthis.at/{username}/{*}' }])
+const pages = pageRows([{ key: 'profile', main: 'https://hearthis.at/{username}{/tail*}' }])
 
 export const hearthis = {
   hosts,

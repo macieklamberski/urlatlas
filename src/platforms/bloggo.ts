@@ -19,7 +19,7 @@ const feeds = feedRows([
 // A post sits one segment deep.
 const pages = pageRows([
   { key: 'post', main: '{scheme}://{host}/{slug}' },
-  { key: 'blog', main: '{scheme}://{host}/{*}' },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const bloggo = {

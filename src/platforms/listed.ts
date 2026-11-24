@@ -14,7 +14,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://listed.to/@{username}/{*}' }])
+const pages = pageRows([{ key: 'blog', main: 'https://listed.to/@{username}{/tail*}' }])
 
 export const listed = {
   hosts,

@@ -24,19 +24,23 @@ const feeds = feedRows([
   },
   { key: 'page-comments', main: '{scheme}://{host}/feed/page/comments-{pageId}.xml' },
   { key: 'front-forum', main: '{scheme}://{host}/feed/front/{page}/{feed}.xml' },
-  { key: 'pages', main: '{scheme}://{host}/feed/pages/{arguments*}' },
+  { key: 'pages', main: '{scheme}://{host}/feed/pages{/arguments*}' },
 ])
 
 // A thread page names its thread and a forum category page its category, after any title slug. A
 // site on its own domain is read under its origin.
 const pages = pageRows([
-  { key: 'thread', main: '{root}/forum/t-{threadId}/{*}', checks: { threadId: digitsRegex } },
+  {
+    key: 'thread',
+    main: '{scheme}://{host}/forum/t-{threadId}{/tail*}',
+    checks: { threadId: digitsRegex },
+  },
   {
     key: 'category',
-    main: '{root}/forum/c-{categoryId}/{*}',
+    main: '{scheme}://{host}/forum/c-{categoryId}{/tail*}',
     checks: { categoryId: digitsRegex },
   },
-  { key: 'site', main: '{root}/{*}' },
+  { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const wikidot = {

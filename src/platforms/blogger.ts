@@ -90,8 +90,8 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
       return
     }
 
-    // A URL on another host is none of the table's, so its query is never parsed. A read under a
-    // root or on any host reads any host.
+    // A URL on another host is none of the table's, so its query is never parsed. A read in a
+    // folder or on any host reads any host.
     if (!options && !hostRegex.test(cleanedUrl.hostname)) {
       return
     }
@@ -150,15 +150,15 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
 const feeds = feedRows([
   {
     key: 'feed',
-    main: 'https://www.blogger.com/feeds/{path*}',
+    main: 'https://www.blogger.com/feeds{/path*}',
     format: 'atom',
-    aliases: ['https://beta.blogger.com/feeds/{path*}'],
+    aliases: ['https://beta.blogger.com/feeds{/path*}'],
   },
   {
     key: 'feed',
-    main: 'https://www.blogger.com/feeds/{path*}?alt=rss',
+    main: 'https://www.blogger.com/feeds{/path*}?alt=rss',
     format: 'rss',
-    aliases: ['https://beta.blogger.com/feeds/{path*}?alt=rss'],
+    aliases: ['https://beta.blogger.com/feeds{/path*}?alt=rss'],
   },
 ])
 
