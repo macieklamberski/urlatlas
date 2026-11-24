@@ -6,10 +6,8 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['atlassian.net'] }
 
-// An issue key is a project key, a hyphen and the issue's number, as ABC-12.
-const issueKeyRegex = /^[a-z][a-z0-9_]+-\d+$/i
-
-const checks = { issue: issueKeyRegex }
+// A project key opens with a letter, as ABC.
+const projectKeyRegex = /^[a-z][a-z0-9_]+$/i
 
 // A Data Center install runs on its own host, under a root its page names.
 const feeds = feedRows([
@@ -19,16 +17,15 @@ const feeds = feedRows([
     aliases: ['{root}/plugins/servlet/streams?key={key}'],
   },
   { key: 'site', main: '{root}/activity', aliases: ['{root}/plugins/servlet/streams'] },
-  // An issue's XML view is an RSS document of that one issue.
+  // An issue's XML view is an RSS document of that one issue. Its key is the project key, a hyphen
+  // and the issue's number, as ABC-12.
   {
     key: 'issue',
-    main: '{root}/si/jira.issueviews:issue-xml/{issue}/{issue}.xml',
+    main: '{root}/si/jira.issueviews:issue-xml/{key}-{number}/{key}-{number}.xml',
     format: 'rss',
+    checks: { key: projectKeyRegex, number: digitsRegex },
   },
 ])
-
-// A project key opens with a letter, as ABC.
-const projectKeyRegex = /^[a-z][a-z0-9_]+$/i
 
 // A cloud site is a tenant of atlassian.net, and Confluence serves `/wiki` at its root. A Data
 // Center install sits under a context path, so its pages are read at any root. An issue or a
@@ -74,6 +71,6 @@ const pages = pageRows([
 
 export const jira = {
   hosts,
-  feeds: defineFeedUrls('jira', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('jira', feeds, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

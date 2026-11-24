@@ -14,10 +14,23 @@ const feeds = feedRows([
   { key: 'playlist', main: 'https://audioboom.com/playlists/{playlistId}.rss' },
 ])
 
-const pages = pageRows([])
+// A page answers at /channels/{id} and at its canonical /channels/{id}-{slug}, and a playlist the
+// same way.
+const pages = pageRows([
+  {
+    key: 'playlist',
+    main: '{scheme}://{host}/playlists/{playlistId}/{*}',
+    aliases: ['{scheme}://{host}/playlists/{playlistId}-{slug}/{*}'],
+  },
+  {
+    key: 'channel',
+    main: '{scheme}://{host}/channels/{channelId}/{*}',
+    aliases: ['{scheme}://{host}/channels/{channelId}-{slug}/{*}'],
+  },
+])
 
 export const audioboom = {
   hosts,
   feeds: defineFeedUrls('audioboom', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

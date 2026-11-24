@@ -1,3 +1,4 @@
+import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -11,7 +12,16 @@ const isUsername = (value: string): boolean => {
   return !digitsRegex.test(value)
 }
 
-const checks = { albumId: digitsRegex, username: isUsername }
+// `/album/{id}` and `/showcase/{id}` name an album, so neither route word is a user.
+const albumRoutes = ['album', 'showcase']
+
+const isUserPage = (value: string): boolean => {
+  return isUsername(value) && !isAnyOf(value, albumRoutes)
+}
+
+const feedChecks = { albumId: digitsRegex, username: isUsername }
+
+const pageChecks = { albumId: digitsRegex, username: isUserPage }
 
 const feeds = feedRows([
   { key: 'channel', main: 'https://vimeo.com/channels/{channel}/videos/rss' },
@@ -25,10 +35,22 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A channel, a group and an album are fixed routes above the user's own pages. `/album/{id}`
+// redirects to `/showcase/{id}`, and only `/album/{id}/rss` serves the feed.
+const pages = pageRows([
+  { key: 'channel', main: '{scheme}://{host}/channels/{channel}/{*}' },
+  { key: 'group', main: '{scheme}://{host}/groups/{group}/{*}' },
+  {
+    key: 'album',
+    main: '{scheme}://{host}/album/{albumId}/{*}',
+    aliases: ['{scheme}://{host}/showcase/{albumId}/{*}'],
+  },
+  { key: 'likes', main: '{scheme}://{host}/{username}/likes/{*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/{*}' },
+])
 
 export const vimeo = {
   hosts,
-  feeds: defineFeedUrls('vimeo', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('vimeo', feeds, { checks: feedChecks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

@@ -181,13 +181,12 @@ describe('seesaa', () => {
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
 
-    it('should build the posts feed under a scheme passed for a stablo.jp page', () => {
+    it('should build the posts feed over http for an https stablo.jp page', () => {
       const value = 'https://alice.stablo.jp/'
-      const params = { scheme: 'http' }
       const expected = 'http://alice.stablo.jp/index20.rdf'
       const pageFeeds = seesaa.feeds.forUrl(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
 
     it('should build the podcast feed under a scheme passed for an http page', () => {
@@ -198,6 +197,15 @@ describe('seesaa', () => {
 
       expect(pageFeeds?.getFeedUrl('podcast', params, 'rss')).toBe(expected)
     })
+
+    it('should build the posts feed over http for a stablo.jp page whatever scheme is passed', () => {
+      const value = 'https://alice.stablo.jp/'
+      const params = { scheme: 'https' }
+      const expected = 'http://alice.stablo.jp/index20.rdf'
+      const pageFeeds = seesaa.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -207,7 +215,7 @@ describe('seesaa', () => {
       expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should return undefined for a stablo.jp posts feed over http', () => {
       const value = 'http://alice.stablo.jp/index20.rdf'
 
       expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()

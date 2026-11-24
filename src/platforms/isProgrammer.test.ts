@@ -138,18 +138,15 @@ describe('isProgrammer', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the posts feed of a blog from its scheme and host', () => {
-      const value = {
-        scheme: 'http',
-        host: 'joe.is-programmer.com',
-      }
+    it('should build the posts feed of a blog from its host', () => {
+      const value = { host: 'joe.is-programmer.com' }
       const expected = 'http://joe.is-programmer.com/feed'
 
       expect(isProgrammer.feeds.getFeedUrl('posts', value)).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
-      const value = { scheme: 'http' }
+      const value = {}
 
       expect(isProgrammer.feeds.getFeedUrl('posts', value)).toBeUndefined()
     })
@@ -164,13 +161,12 @@ describe('isProgrammer', () => {
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
 
-    it('should build the posts feed over a scheme passed for an https page', () => {
+    it('should build the posts feed over http for an https page', () => {
       const value = 'https://joe.is-programmer.com/'
-      const params = { scheme: 'http' }
       const expected = 'http://joe.is-programmer.com/feed'
       const pageFeeds = isProgrammer.feeds.forUrl(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
 
     it('should write a mixed-case host in lowercase', () => {

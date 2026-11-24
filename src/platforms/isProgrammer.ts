@@ -8,21 +8,22 @@ const hosts = { tenants: ['is-programmer.com'] }
 
 const checks = { postId: digitsRegex }
 
+// The blog hosts refuse connections on port 443, and every page links its feeds over http.
 const feeds = feedRows([
-  { key: 'post-comments', main: '{scheme}://{host}/posts/{postId}.rss' },
+  { key: 'post-comments', main: 'http://{host}/posts/{postId}.rss' },
   {
     key: 'posts',
-    main: '{scheme}://{host}/feed',
+    main: 'http://{host}/feed',
     aliases: [
-      '{scheme}://{host}/posts.rss',
-      '{scheme}://{host}/feed.rss',
-      '{scheme}://{host}/rss',
-      '{scheme}://{host}/?format=rss',
+      'http://{host}/posts.rss',
+      'http://{host}/feed.rss',
+      'http://{host}/rss',
+      'http://{host}/?format=rss',
     ],
   },
-  { key: 'comments', main: '{scheme}://{host}/comments.rss' },
-  { key: 'messages', main: '{scheme}://{host}/messages.rss' },
-  { key: 'site', main: '{scheme}://{host}/site.rss' },
+  { key: 'comments', main: 'http://{host}/comments.rss' },
+  { key: 'messages', main: 'http://{host}/messages.rss' },
+  { key: 'site', main: 'http://{host}/site.rss' },
 ])
 
 // A post page is /posts/{postId}, with or without `.html`.

@@ -57,6 +57,8 @@ const pageCases: Array<PageCase> = [
     'freeSite',
     { scheme: 'https', host: 'www.alice.wixstudio.com', site: 'mysite' },
   ],
+  ['https://static.parastorage.com/services/app.js', 'asset', { scheme: 'https' }],
+  ['http://static.parastorage.com/services/app.js', 'asset', { scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -65,6 +67,7 @@ const refusedPageValues: Array<string> = [
   'https://www.wixsite.com/mysite/blog',
   'https://a.alice.wixsite.com/mysite/blog',
   'https://www.example.com/blog',
+  'https://cdn.parastorage.com/services/app.js',
   'not-a-url',
 ]
 
