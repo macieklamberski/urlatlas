@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['shop-pro.jp'] }
+const hosts = { tenant: ['shop-pro.jp'] }
 
 // A numbered image or access-log host, such as img15 and acclog001, is no shop.
 const numberedHostRegex = /^(?:acclog|img)\d+\.shop-pro\.jp$/

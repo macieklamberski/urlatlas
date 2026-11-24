@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['bearblog.dev'] }
+const hosts = { tenant: ['bearblog.dev'] }
 
 const feeds = feedRows([
   { key: 'discover', main: 'https://bearblog.dev/discover/feed/', format: 'atom' },

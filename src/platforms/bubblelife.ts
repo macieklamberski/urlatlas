@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['bubblelife.com'] }
+const hosts = { tenant: ['bubblelife.com'] }
 
 // A library id is digits, so a word in its place is no feed of the platform. A community is named
 // in letters, digits and underscores.

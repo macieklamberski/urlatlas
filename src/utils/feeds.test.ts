@@ -34,7 +34,7 @@ const feeds = defineFeedUrls(
     { key: 'handle', main: 'https://www.example.com/rss/@{username}' },
     { key: 'topic', main: 'https://www.example.com/topics/tag:{tag}/feed' },
   ],
-  { hosts: { exact: ['example.com', 'www.example.com'], tenants: ['example.net', 'example.edu'] } },
+  { hosts: { exact: ['example.com', 'www.example.com'], tenant: ['example.net', 'example.edu'] } },
 )
 
 const encodedFeeds = defineFeedUrls('example', [
@@ -72,7 +72,7 @@ const wwwPrefixDomainFeeds = defineFeedUrls(
     { key: 'blog', main: '{scheme}://{username}.{domain}/feed' },
     { key: 'site', main: 'https://{host}/feeds/site' },
   ],
-  { hosts: { tenants: ['example.net'] }, isWwwTenantPrefix: true },
+  { hosts: { tenant: ['example.net'] }, isWwwTenantPrefix: true },
 )
 
 const domainPatternTemplates = [
@@ -81,7 +81,7 @@ const domainPatternTemplates = [
 ]
 
 const domainPatternOptions = {
-  hosts: { tenants: ['example.net', /^example\.(?:com|co\.[a-z]{2}|[a-z]{2})$/] },
+  hosts: { tenant: ['example.net', /^example\.(?:com|co\.[a-z]{2}|[a-z]{2})$/] },
 }
 
 const domainPatternFeeds = defineFeedUrls('example', domainPatternTemplates, domainPatternOptions)
@@ -98,7 +98,7 @@ const rootTemplates = [
 ]
 
 const rootFeeds = defineFeedUrls('example', rootTemplates, {
-  hosts: { exact: ['example.com'], tenants: ['example.net'] },
+  hosts: { exact: ['example.com'], tenant: ['example.net'] },
 })
 
 const selfHostedRootFeeds = defineFeedUrls('example', rootTemplates)
@@ -939,7 +939,7 @@ describe('defineFeedUrls', () => {
       const wwwTenantHostFeeds = defineFeedUrls(
         'example',
         [{ key: 'site', main: 'https://{host}/feeds/site' }],
-        { hosts: { tenants: ['example.net'] }, isWwwTenant: true },
+        { hosts: { tenant: ['example.net'] }, isWwwTenant: true },
       )
       const value = 'https://www.example.net/feeds/site'
       const expected = 'example:site'
@@ -958,7 +958,7 @@ describe('defineFeedUrls', () => {
       const hostFeeds = defineFeedUrls(
         'example',
         [{ key: 'site', main: 'https://{host}/feeds/site' }],
-        { hosts: { exact: ['example.net'], tenants: ['example.net'] } },
+        { hosts: { exact: ['example.net'], tenant: ['example.net'] } },
       )
       const value = 'https://example.net/feeds/site'
       const expected = 'example:site'
@@ -1508,7 +1508,7 @@ describe('defineFeedUrls', () => {
         { key: 'posts', main: '{scheme}://{blog}.{domain}/feed' },
         { key: 'products', main: '{scheme}://{host}/feed' },
       ],
-      { hosts: { tenants: ['example.net', 'example.org'] } },
+      { hosts: { tenant: ['example.net', 'example.org'] } },
     )
 
     it('should fill the scheme of an http page', () => {

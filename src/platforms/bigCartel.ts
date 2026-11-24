@@ -3,10 +3,10 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['bigcartel.com'] }
+const hosts = { tenant: ['bigcartel.com'] }
 
 // The apex, `www` and a nested host such as my.bigcartel.com run Big Cartel itself.
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*bigcartel\.com$/], tenants: hosts.tenants }
+const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*bigcartel\.com$/], tenant: hosts.tenant }
 
 // A store on its own domain is known only by its markers, so its feed is built but not claimed.
 const feeds = feedRows([

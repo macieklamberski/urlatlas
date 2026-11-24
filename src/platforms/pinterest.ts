@@ -5,7 +5,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenants: ['pinterest.com'] }
+const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenant: ['pinterest.com'] }
 
 // A country site such as pinterest.co.uk redirects to its label on pinterest.com, uk.pinterest.com,
 // which serves the same profiles and boards.
@@ -16,7 +16,7 @@ const isPinterestHost = (host: string): boolean => {
     return false
   }
 
-  return isHostOf(parsedUrl, hosts.exact) || isRegion(getSubdomain(parsedUrl, hosts.tenants) ?? '')
+  return isHostOf(parsedUrl, hosts.exact) || isRegion(getSubdomain(parsedUrl, hosts.tenant) ?? '')
 }
 
 // Profile tabs of a user, which name the user, not a board.

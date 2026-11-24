@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['viabloga.com'] }
+const hosts = { tenant: ['viabloga.com'] }
 
 // A category name carries no dot: its page is `/{category}.shtml`.
 const checks = { category: dotlessRegex }

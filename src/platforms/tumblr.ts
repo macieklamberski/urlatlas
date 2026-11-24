@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenants: ['tumblr.com'] }
+const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenant: ['tumblr.com'] }
 
 // A blog name is one host label of letters, digits and hyphens.
 const feedChecks = { blog: alphanumericOrHyphenRegex }
@@ -37,11 +37,11 @@ const pages = pageRows([
 export const tumblr = {
   hosts,
   feeds: defineFeedUrls('tumblr', feeds, {
-    hosts: { tenants: hosts.tenants },
+    hosts: { tenant: hosts.tenant },
     checks: feedChecks,
   }),
   pages: definePageUrls(pages, {
-    hosts: { tenants: hosts.tenants },
+    hosts: { tenant: hosts.tenant },
     checks: pageChecks,
   }),
 } satisfies Platform

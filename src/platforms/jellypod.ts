@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['jellypod.com'] }
+const hosts = { tenant: ['jellypod.com'] }
 
 const feeds = feedRows([{ key: 'podcast', main: '{scheme}://{host}/rss' }])
 

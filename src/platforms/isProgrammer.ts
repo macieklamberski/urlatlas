@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['is-programmer.com'] }
+const hosts = { tenant: ['is-programmer.com'] }
 
 const checks = { postId: digitsRegex }
 

@@ -5,7 +5,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['bloggang.com', 'www.bloggang.com'], tenants: ['bloggang.com'] }
+const hosts = { exact: ['bloggang.com', 'www.bloggang.com'], tenant: ['bloggang.com'] }
 // The mobile site is no blog: m.bloggang.com/rss redirects to www.bloggang.com/rss/.
 const mobileHosts = ['m.bloggang.com']
 
@@ -44,6 +44,6 @@ const pages = pageRows([
 
 export const bloggang = {
   hosts,
-  feeds: defineFeedUrls('bloggang', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  feeds: defineFeedUrls('bloggang', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

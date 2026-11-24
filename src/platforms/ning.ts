@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['ning.com'] }
+const hosts = { tenant: ['ning.com'] }
 
 // A network on its own domain is known only by its marker, so its feeds are built here but not
 // claimed. Past the feeds `resolve` builds, the table only claims. A topic in a group, or one

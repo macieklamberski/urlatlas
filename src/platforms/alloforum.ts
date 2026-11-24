@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['alloforum.com'] }
+const hosts = { tenant: ['alloforum.com'] }
 
 // A category id and a subcategory id are digits.
 const feedChecks = { categoryId: digitsRegex, subcategoryId: digitsRegex }

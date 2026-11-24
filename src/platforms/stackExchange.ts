@@ -20,12 +20,12 @@ const domains = [...siteDomains, 'stackexchange.com']
 // same feeds one label deeper.
 const feedDomains = [...domains, 'meta.stackexchange.com', 'meta.stackoverflow.com']
 
-const hosts = { exact: domains, tenants: feedDomains }
+const hosts = { exact: domains, tenant: feedDomains }
 
 // A question id and a user id are digits.
 const checks = { questionId: digitsRegex, userId: digitsRegex }
 
-const options: UrlTableOptions = { hosts: { exact: siteDomains, tenants: feedDomains }, checks }
+const options: UrlTableOptions = { hosts: { exact: siteDomains, tenant: feedDomains }, checks }
 
 // The `tagnames` query serves the same items as the tag path, and the weekly and monthly hot lists
 // are the site feed sorted. The rows past the user feed are claimed only: chat starred messages,

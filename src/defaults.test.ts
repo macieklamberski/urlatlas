@@ -18,7 +18,7 @@ const valuesPassingChecks: UrlParams = {
 
 const getClaimedHost = ({ hosts }: Platform): string => {
   const exactHost = hosts?.exact?.find(isString)
-  const tenantDomain = hosts?.tenants?.find(isString)
+  const tenantDomain = hosts?.tenant?.find(isString)
 
   if (exactHost) {
     return exactHost
@@ -39,7 +39,7 @@ const getRowHost = (platform: Platform, row: FeedUrlRow): string => {
     return getClaimedHost(platform)
   }
 
-  const tenantHosts = (platform.hosts?.tenants ?? []).filter(isString).map((tenant) => {
+  const tenantHosts = (platform.hosts?.tenant ?? []).filter(isString).map((tenant) => {
     return `alice.${tenant}`
   })
 

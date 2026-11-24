@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['laget.se', 'www.laget.se'], tenants: ['laget.se'] }
+const hosts = { exact: ['laget.se', 'www.laget.se'], tenant: ['laget.se'] }
 
 // A content host's label is letters and `-content`, as `g-content`.
 const contentLabelRegex = /^[a-z]+-content$/i
@@ -41,7 +41,7 @@ export const laget = {
   hosts,
   feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
   pages: definePageUrls(pages, {
-    hosts: { tenants: hosts.tenants },
+    hosts: { tenant: hosts.tenant },
     checks,
   }),
 } satisfies Platform

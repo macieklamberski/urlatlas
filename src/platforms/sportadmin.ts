@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['web.sportadmin.se'] }
+const hosts = { tenant: ['web.sportadmin.se'] }
 
 // The app and the web layout.
 const layoutRegex = /^(?:app|web)$/i

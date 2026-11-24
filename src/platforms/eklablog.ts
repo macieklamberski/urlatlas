@@ -3,10 +3,10 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['eklablog.com'] }
+const hosts = { tenant: ['eklablog.com'] }
 
 // The apex, `www` and a nested host such as connect.eklablog.com run Eklablog itself.
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*eklablog\.com$/], tenants: hosts.tenants }
+const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*eklablog\.com$/], tenant: hosts.tenant }
 
 // A blog off the domains is known only by its marker, so its feeds are built here but not claimed.
 const feeds = feedRows([

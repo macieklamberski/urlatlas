@@ -5,7 +5,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['substack.com'] }
+const hosts = { tenant: ['substack.com'] }
 
 // The app host names a publication in the path and the API host serves podcast feeds, so neither
 // is a publication and `/feed` answers 404 on both.

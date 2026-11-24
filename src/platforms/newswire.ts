@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['newswire.com'] }
+const hosts = { tenant: ['newswire.com'] }
 
 const feeds = feedRows([
   { key: 'beat', main: '{scheme}://{host}/browse/rss/beat/{beat}' },

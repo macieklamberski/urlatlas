@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['twoday.net'] }
+const hosts = { tenant: ['twoday.net'] }
 
 // A blog's skin links its posts feed as `/index.rdf` or `/rss`, the same stories.
 const feeds = feedRows([

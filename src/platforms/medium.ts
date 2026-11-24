@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { exact: ['medium.com', 'www.medium.com'], tenants: ['medium.com'] }
+const hosts = { exact: ['medium.com', 'www.medium.com'], tenant: ['medium.com'] }
 
 // A publication is named in two or more characters and never opens with `@`, which names a user.
 const publicationRegex = /^[^@].+$/
@@ -45,8 +45,8 @@ const pages = pageRows([
 
 export const medium = {
   hosts,
-  feeds: defineFeedUrls('medium', feeds, { hosts: { tenants: hosts.tenants } }),
+  feeds: defineFeedUrls('medium', feeds, { hosts: { tenant: hosts.tenant } }),
   pages: definePageUrls(pages, {
-    hosts: { tenants: hosts.tenants },
+    hosts: { tenant: hosts.tenant },
   }),
 } satisfies Platform

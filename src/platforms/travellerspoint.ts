@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['travellerspoint.com'] }
+const hosts = { tenant: ['travellerspoint.com'] }
 
 const feeds = feedRows([
   {

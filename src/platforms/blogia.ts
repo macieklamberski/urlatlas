@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['blogia.com'] }
+const hosts = { tenant: ['blogia.com'] }
 
 const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/feed.xml' },

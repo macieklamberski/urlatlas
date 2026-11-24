@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['posthaven.com'] }
+const hosts = { tenant: ['posthaven.com'] }
 
 const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/posts.atom' },

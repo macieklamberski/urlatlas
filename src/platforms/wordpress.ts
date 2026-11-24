@@ -15,7 +15,7 @@ import { digitsRegex } from '../utils/urls.js'
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
 
 const hosts = {
-  tenants: [
+  tenant: [
     'edublogs.org',
     'home.blog',
     'hypotheses.org',

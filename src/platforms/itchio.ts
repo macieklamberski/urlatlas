@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['itch.io'] }
+const hosts = { tenant: ['itch.io'] }
 
 // The sections itch.io lists. Any other single-segment .xml is no section feed, as /sitemap.xml.
 const sections = [

@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['bloggo.nu'] }
+const hosts = { tenant: ['bloggo.nu'] }
 
 // The about page belongs to the blog, not to a post.
 const blogPaths = ['about']

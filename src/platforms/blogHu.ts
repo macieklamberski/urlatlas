@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenants: ['blog.hu'] }
+const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenant: ['blog.hu'] }
 
 // A post path is dated: a four-digit year, then a two-digit month and day.
 const yearRegex = /^\d{4}$/
@@ -60,9 +60,9 @@ const pages = pageRows([
 
 export const blogHu = {
   hosts,
-  feeds: defineFeedUrls('blog-hu', feeds, { hosts: { tenants: hosts.tenants }, checks }),
+  feeds: defineFeedUrls('blog-hu', feeds, { hosts: { tenant: hosts.tenant }, checks }),
   pages: definePageUrls(pages, {
-    hosts: { tenants: hosts.tenants },
+    hosts: { tenant: hosts.tenant },
     checks,
   }),
 } satisfies Platform
