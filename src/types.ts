@@ -33,6 +33,10 @@ export type UrlRow<Key extends string = string> = {
   // A name that tells the row from another of its key with the same placeholders, which the
   // values cannot tell apart. A build given a variant takes only the rows of that variant.
   variant?: string
+  // The query parameters the row takes beside the ones its URLs set, as `max-results`: names as
+  // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
+  // drops every other parameter. Without one it keeps them all.
+  keptParams?: Array<string>
   // The row's own checks beside the table's, in the same forms: a value passes both. A function
   // also gets every value the row read or is built from, as `(date, { host }) => …`. A check
   // left undefined is no check: a list of rows that check different names types each name a row
@@ -82,9 +86,7 @@ export type UrlTableOptions = {
   // both ends with no `g` or `y` flag, as `{ id: /^\d+$/ }`. A URL whose value fails its check is
   // neither built nor read.
   checks?: Record<string, UrlCheck>
-  // The query parameters every row takes beside the ones its URLs set, as `max-results`: names as
-  // the platform writes them, never placeholder names. With a list, a rewrite to the main URL
-  // drops every other parameter. Without one it keeps them all.
+  // The `keptParams` of every row that names none of its own.
   keptParams?: Array<string>
   // The marks of every row.
   lenient?: UrlLenient

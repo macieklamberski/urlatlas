@@ -115,6 +115,7 @@ const paged = defineUrls(
       key: 'search',
       main: 'https://feeds.example.com/search.xml?q={query}',
       aliases: ['https://example.com/search.xml?q={query}'],
+      keptParams: ['sort'],
     },
   ],
   { keptParams: ['max-results', 'start-index'] },
@@ -787,6 +788,59 @@ describe('defineUrls', () => {
       const match = table.read(value)
 
       expect(match?.key).toBe(expected)
+    })
+
+    it('should keep the listed parameters after the list of a returned row is edited', () => {
+      const table = defineUrls<UrlRow>([
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          aliases: ['https://example.com/rss'],
+          keptParams: ['page'],
+        },
+      ])
+      const value = 'https://example.com/rss?page=2&ref=home'
+      const expected = 'https://example.com/feed?page=2'
+
+      table.rows[0].keptParams?.push('ref')
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the listed parameters after the list of a row it was given is edited', () => {
+      const rows: Array<UrlRow> = [
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          aliases: ['https://example.com/rss'],
+          keptParams: ['page'],
+        },
+      ]
+      const table = defineUrls(rows)
+      const value = 'https://example.com/rss?page=2&ref=home'
+      const expected = 'https://example.com/feed?page=2'
+
+      rows[0].keptParams?.push('ref')
+
+      expect(table.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should keep the listed parameters after the list of a row it read is edited', () => {
+      const table = defineUrls<UrlRow>([
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          aliases: ['https://example.com/rss'],
+          keptParams: ['page'],
+        },
+      ])
+      const value = 'https://example.com/rss?page=2&ref=home'
+      const expected = 'https://example.com/feed?page=2'
+      const match = table.read(value)
+
+      match?.row.keptParams?.push('ref')
+
+      expect(table.getMainUrl(value)).toBe(expected)
     })
 
     it('should lowercase a value after the case list of the table options is emptied', () => {
@@ -2218,9 +2272,13 @@ describe('defineUrls', () => {
     })
 
     it('should keep a listed parameter whose name is written with +', () => {
-      const table = defineUrls([{ key: 'posts', main: 'https://example.com/posts.xml?id={id}' }], {
-        keptParams: ['max results'],
-      })
+      const table = defineUrls([
+        {
+          key: 'posts',
+          main: 'https://example.com/posts.xml?id={id}',
+          keptParams: ['max results'],
+        },
+      ])
       const value = 'https://example.com/posts.xml?ref=home&max+results=5&id=7'
       const expected = 'https://example.com/posts.xml?id=7&max+results=5'
 
@@ -2228,12 +2286,23 @@ describe('defineUrls', () => {
     })
 
     it('should return undefined for a main URL with an own parameter given again with +', () => {
-      const table = defineUrls([{ key: 'posts', main: 'https://example.com/posts.xml?id={id}' }], {
-        keptParams: ['page'],
-      })
+      const table = defineUrls([
+        {
+          key: 'posts',
+          main: 'https://example.com/posts.xml?id={id}',
+          keptParams: ['page'],
+        },
+      ])
       const value = 'https://example.com/posts.xml?id=7&id+=8&ref=home'
 
       expect(table.getMainUrl(value)).toBeUndefined()
+    })
+
+    it('should take the list of the row over the list of the table', () => {
+      const value = 'https://example.com/search.xml?q=feeds&sort=new&max-results=5'
+      const expected = 'https://feeds.example.com/search.xml?q=feeds&sort=new'
+
+      expect(paged.getMainUrl(value)).toBe(expected)
     })
 
     it('should drop every parameter for an empty list', () => {
@@ -2248,6 +2317,16 @@ describe('defineUrls', () => {
       const expected = 'http://feeds.example.com/alice'
 
       expect(bare.getMainUrl(value)).toBe(expected)
+    })
+
+    it('should throw for a kept parameter the URL of the row already sets', () => {
+      const throwing = () => {
+        return defineUrls([
+          { key: 'search', main: 'https://example.com/search.xml?q={query}', keptParams: ['q'] },
+        ])
+      }
+
+      expect(throwing).toThrow('The search row keeps q, which its URL already sets')
     })
   })
 

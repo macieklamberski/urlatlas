@@ -359,6 +359,10 @@ const toCheckFunctions = <Rest extends Array<unknown>>(
 const copyRow = <Row extends UrlRow>(row: Row): Row => {
   const copy = { ...row }
 
+  if (row.keptParams) {
+    copy.keptParams = [...row.keptParams]
+  }
+
   if (row.checks) {
     copy.checks = { ...row.checks }
   }
@@ -1234,6 +1238,14 @@ export const defineUrls = <const Row extends UrlRow>(
   })
   const compiled = compiledRows.flat()
 
+  for (const [rowIndex, row] of rows.entries()) {
+    const ownNames = compiledRows[rowIndex].flatMap((template) => template.ownNames)
+    const name = row.keptParams?.find((keptParam) => isAnyOf(keptParam, ownNames))
+
+    if (name !== undefined) {
+      throw new Error(t(locales.errors.keptParamInTemplate, { key: row.key, name }))
+    }
+  }
   // A template without an open tail is read before one with it, and of two with one the deeper
   // first. Then the one with more query parameters, then the earlier row, so a `{name*}` row goes
   // after the rows its paths overlap.
@@ -1356,7 +1368,7 @@ export const defineUrls = <const Row extends UrlRow>(
     const rowFixedQuery = compiledRows[template.rowIndex].flatMap(
       (candidate) => candidate.fixedQuery,
     )
-    const openNames = [...template.valueNames, ...(options.keptParams ?? [])]
+    const openNames = [...template.valueNames, ...(row.keptParams ?? options.keptParams ?? [])]
 
     return [...readQuery(tableUrl).searchParams].some(([name, value]) => {
       if (!isAnyOf(name, names) || isAnyOf(name, openNames)) {
@@ -1649,7 +1661,8 @@ export const defineUrls = <const Row extends UrlRow>(
   ): string | undefined => {
     const { url } = tableUrl
     const [main] = compiledRows[template.rowIndex]
-    const { keptParams } = options
+    const row = rows[template.rowIndex]
+    const keptParams = row.keptParams ?? options.keptParams
     const pairs = rawRead.pairs.filter((pair) => pair.text)
     // A parameter no template names stays, and with a list only when the list names it.
     const isKept = (pair: QueryPair): boolean => !keptParams || isNamed(pair, keptParams)
