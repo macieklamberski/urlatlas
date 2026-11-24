@@ -291,8 +291,8 @@ export const toRegexSource = (
     .join('')
 }
 
-// An old spelling is refused with the one that replaces it, and any operator or modifier but a
-// list with its slash.
+// An old spelling is refused with the one that replaces it, a passed query as one no template
+// takes yet, and any operator or modifier but a list with its slash.
 const checkExpressions = (template: string): void => {
   const throwOldSpelling = (expression: string, spelling: string): never => {
     throw new Error(t(locales.errors.oldTemplateSpelling, { template, expression, spelling }))
@@ -303,8 +303,9 @@ const checkExpressions = (template: string): void => {
     throwOldSpelling(oldList[0], `{/${oldList[1] || openTailName}*}`)
   }
 
+  // A passed query is no part of the core yet, so its old spelling names no new one.
   if (template.includes(oldQuery)) {
-    throwOldSpelling(oldQuery, '{?query*}')
+    throw new Error(t(locales.errors.unsupportedPassedQuery, { template, expression: oldQuery }))
   }
 
   for (const [expression, body] of template.matchAll(expressionRegex)) {

@@ -20,7 +20,6 @@ const oldSpellings: Array<[string, string, string]> = [
   ['https://example.com/{owner}/{*}', '/{*}', '{/tail*}'],
   ['https://example.com/{owner}/{repo}{*}', '{*}', '{/tail*}'],
   ['https://{*}.example.com/{owner}', '{*}', '{/tail*}'],
-  ['https://example.com/search?{query}', '?{query}', '{?query*}'],
 ]
 
 describe('parseTemplate', () => {
@@ -75,6 +74,15 @@ describe('parseTemplate', () => {
 
     expect(throwing).toThrow(
       `The template ${value} writes ${expression}, an operator or modifier no template takes`,
+    )
+  })
+
+  it('should throw for the old spelling of a passed query, naming no new one', () => {
+    const value = 'https://example.com/search?{query}'
+    const throwing = () => parseTemplate(value)
+
+    expect(throwing).toThrow(
+      `The template ${value} writes ?{query}, a passed query, which no template takes yet`,
     )
   })
 
