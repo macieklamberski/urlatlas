@@ -30,7 +30,8 @@ const feeds = feedRows([
 ])
 
 // The apex is the platform's own portal. The events page of a club, on its own domain too, filters
-// by event type or group as its feed does.
+// by event type or group as its feed does. Any other page is a club's only on Sportsregions' own
+// domain, so a read on any host takes no page the filters refuse.
 const pages = pageRows([
   { key: 'portal', main: 'https://sportsregions.fr{/tail*}' },
   {
@@ -39,7 +40,7 @@ const pages = pageRows([
   },
   { key: 'filtered-events', main: '{scheme}://{host}/evenements?type_id={typeId}' },
   { key: 'filtered-events', main: '{scheme}://{host}/evenements?groupe_id={groupId}' },
-  { key: 'club', main: '{scheme}://{host}{/tail*}' },
+  { key: 'club', main: '{scheme}://{club}.{domain}{/tail*}' },
 ])
 
 export const sportsregions = {

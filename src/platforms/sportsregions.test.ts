@@ -36,12 +36,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example-club.sportsregions.fr/',
     'club',
-    { scheme: 'https', host: 'example-club.sportsregions.fr' },
+    { scheme: 'https', club: 'example-club', domain: 'sportsregions.fr' },
   ],
   [
     'http://example-club.sportsregions.fr/saison-2026-2027/actualites-du-club/a-1',
     'club',
-    { scheme: 'http', host: 'example-club.sportsregions.fr' },
+    { scheme: 'http', club: 'example-club', domain: 'sportsregions.fr' },
   ],
   ['https://sportsregions.fr/', 'portal', {}],
   ['https://www.sportsregions.fr/signaler-un-contenu-inapproprie', 'portal', {}],
@@ -77,8 +77,7 @@ const eventsPageCases: Array<PageCase> = [
   ],
 ]
 
-// A page the filters refuse is the club's own, as the catch-all row reads it.
-const clubPageValues: Array<string> = [
+const refusedEventsPageValues: Array<string> = [
   'https://example-club.sportsregions.fr/',
   'https://example-club.sportsregions.fr/evenements',
   'https://example-club.sportsregions.fr/evenements?type_evenement_id=1',
@@ -338,12 +337,10 @@ describe('sportsregions', () => {
       },
     )
 
-    it.each(clubPageValues)('should read %s as the club page under its origin', (value) => {
+    it.each(refusedEventsPageValues)('should return undefined for %s under its origin', (value) => {
       const options = { base: [] }
 
-      const page = sportsregions.pages.read(value, options)
-
-      expect(page?.key).toBe('club')
+      expect(sportsregions.pages.read(value, options)).toBeUndefined()
     })
   })
 })
