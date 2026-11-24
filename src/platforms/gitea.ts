@@ -11,30 +11,38 @@ const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gi
 // reads as the file history, so the one-segment rows come first, and a repo's activity comes
 // before its owner's, so a page with a repo builds the repo's.
 const feeds = feedRows([
-  { key: 'activity', main: '{root}/{owner}/{repo}.atom', format: 'atom' },
-  { key: 'activity', main: '{root}/{owner}/{repo}.rss', format: 'rss' },
-  { key: 'activity', main: '{root}/{owner}.atom', format: 'atom' },
-  { key: 'activity', main: '{root}/{owner}.rss', format: 'rss' },
-  { key: 'releases', main: '{root}/{owner}/{repo}/releases.atom', format: 'atom' },
-  { key: 'releases', main: '{root}/{owner}/{repo}/releases.rss', format: 'rss' },
-  { key: 'tags', main: '{root}/{owner}/{repo}/tags.atom', format: 'atom' },
-  { key: 'tags', main: '{root}/{owner}/{repo}/tags.rss', format: 'rss' },
+  { key: 'activity', main: '{scheme}://{host}{/base*}/{owner}/{repo}.atom', format: 'atom' },
+  { key: 'activity', main: '{scheme}://{host}{/base*}/{owner}/{repo}.rss', format: 'rss' },
+  { key: 'activity', main: '{scheme}://{host}{/base*}/{owner}.atom', format: 'atom' },
+  { key: 'activity', main: '{scheme}://{host}{/base*}/{owner}.rss', format: 'rss' },
+  {
+    key: 'releases',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}/releases.atom',
+    format: 'atom',
+  },
+  { key: 'releases', main: '{scheme}://{host}{/base*}/{owner}/{repo}/releases.rss', format: 'rss' },
+  { key: 'tags', main: '{scheme}://{host}{/base*}/{owner}/{repo}/tags.atom', format: 'atom' },
+  { key: 'tags', main: '{scheme}://{host}{/base*}/{owner}/{repo}/tags.rss', format: 'rss' },
   {
     key: 'branch-commits',
-    main: '{root}/{owner}/{repo}/atom/branch/{branch}',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}/atom/branch/{branch}',
     format: 'atom',
   },
   {
     key: 'branch-commits',
-    main: '{root}/{owner}/{repo}/rss/branch/{branch}',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}/rss/branch/{branch}',
     format: 'rss',
   },
   {
     key: 'file-history',
-    main: '{root}/{owner}/{repo}/atom/branch{/path*}',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}/atom/branch{/path*}',
     format: 'atom',
   },
-  { key: 'file-history', main: '{root}/{owner}/{repo}/rss/branch{/path*}', format: 'rss' },
+  {
+    key: 'file-history',
+    main: '{scheme}://{host}{/base*}/{owner}/{repo}/rss/branch{/path*}',
+    format: 'rss',
+  },
 ])
 
 // suffixes: Gitea's own user routes, such as /{owner}.rss, so no owner name ends with one
@@ -47,15 +55,15 @@ const isOwnerName = (value: string): boolean => {
 // A branch name can contain a slash, as in v11.0/forgejo, and only Gitea knows where it ends, so
 // the branch and the file path behind it are read as one value.
 const pages = pageRows([
-  { key: 'repo', main: '{root}/{owner}/{repo}/src/branch{/branchPath*}' },
-  { key: 'repo', main: '{root}/{owner}/{repo}/commits/branch{/branchPath*}' },
-  { key: 'repo', main: '{root}/{owner}/{repo}{/tail*}' },
-  { key: 'user', main: '{root}/{owner}.atom' },
-  { key: 'user', main: '{root}/{owner}.gpg' },
-  { key: 'user', main: '{root}/{owner}.keys' },
-  { key: 'user', main: '{root}/{owner}.png' },
-  { key: 'user', main: '{root}/{owner}.rss' },
-  { key: 'user', main: '{root}/{owner}', checks: { owner: isOwnerName } },
+  { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}/src/branch{/branchPath*}' },
+  { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}/commits/branch{/branchPath*}' },
+  { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.atom' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.gpg' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.keys' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.png' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.rss' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}', checks: { owner: isOwnerName } },
 ])
 
 export const gitea = {

@@ -92,33 +92,12 @@ const feeds = feedRows([
     main: '{scheme}://{host}/rss.php?action=newblogs&type=atom',
     format: 'atom',
   },
-  // A category page links its feeds on the store's own domain, so they are read under its root.
-  {
-    key: 'category-new-products',
-    main: '{root}/rss.php?categoryid={categoryId}&type=rss',
-    format: 'rss',
-    aliases: ['{root}/rss.php?categoryid={categoryId}'],
-  },
-  {
-    key: 'category-new-products',
-    main: '{root}/rss.php?categoryid={categoryId}&type=atom',
-    format: 'atom',
-  },
-  {
-    key: 'category-popular-products',
-    main: '{root}/rss.php?action=popularproducts&categoryid={categoryId}&type=rss',
-    format: 'rss',
-    aliases: ['{root}/rss.php?action=popularproducts&categoryid={categoryId}'],
-  },
-  {
-    key: 'category-popular-products',
-    main: '{root}/rss.php?action=popularproducts&categoryid={categoryId}&type=atom',
-    format: 'atom',
-  },
 ])
 
 // A store runs on its own domain, and its search page names the query.
-const pages = pageRows([{ key: 'search', main: '{root}/search.php?search_query={query}' }])
+const pages = pageRows([
+  { key: 'search', main: '{scheme}://{host}/search.php?search_query={query}' },
+])
 
 export const bigcommerce = {
   hosts,

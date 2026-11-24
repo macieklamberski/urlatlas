@@ -12,32 +12,44 @@ const checks = { threadId: digitsRegex, page: digitsRegex }
 // MyBB is self-hosted and known only by its page marker, so nothing in a feed URL names it and the
 // table only builds, under the board URL the page names.
 const feeds = feedRows([
-  { key: 'forum', main: '{root}/syndication.php?fid={forumId}', format: 'rss' },
-  { key: 'forum', main: '{root}/syndication.php?type=atom1.0&fid={forumId}', format: 'atom' },
-  { key: 'threads', main: '{root}/syndication.php', format: 'rss' },
-  { key: 'threads', main: '{root}/syndication.php?type=atom1.0', format: 'atom' },
+  { key: 'forum', main: '{scheme}://{host}{/base*}/syndication.php?fid={forumId}', format: 'rss' },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/syndication.php?type=atom1.0&fid={forumId}',
+    format: 'atom',
+  },
+  { key: 'threads', main: '{scheme}://{host}{/base*}/syndication.php', format: 'rss' },
+  {
+    key: 'threads',
+    main: '{scheme}://{host}{/base*}/syndication.php?type=atom1.0',
+    format: 'atom',
+  },
 ])
 
-// Every MyBB script sits in the board root, so a page's directory is the root. A forum page names
-// its forum in `fid` or in its search engine friendly name. A thread page names no forum, and its
-// breadcrumb links it.
+// Every MyBB script sits in the board's folder, so a page's directory is the folder. A forum page
+// names its forum in `fid` or in its search engine friendly name. A thread page names no forum,
+// and its breadcrumb links it.
 const pages = pageRows([
   {
     key: 'forum',
-    main: '{root}/forumdisplay.php?fid={forumId}',
+    main: '{scheme}://{host}{/base*}/forumdisplay.php?fid={forumId}',
     checks: { forumId: digitsRegex },
   },
-  { key: 'forum', main: '{root}/forum-{forumId}.html', checks: { forumId: digitsRegex } },
   {
     key: 'forum',
-    main: '{root}/forum-{forumId}-page-{page}.html',
+    main: '{scheme}://{host}{/base*}/forum-{forumId}.html',
     checks: { forumId: digitsRegex },
   },
-  { key: 'thread', main: '{root}/showthread.php' },
-  { key: 'thread', main: '{root}/thread-{threadId}.html' },
-  { key: 'thread', main: '{root}/thread-{threadId}-{route}-{page}.html' },
-  { key: 'board', main: '{root}/{script}', checks: { script: fileRegex } },
-  { key: 'board', main: '{root}' },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/forum-{forumId}-page-{page}.html',
+    checks: { forumId: digitsRegex },
+  },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/showthread.php' },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}.html' },
+  { key: 'thread', main: '{scheme}://{host}{/base*}/thread-{threadId}-{route}-{page}.html' },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{script}', checks: { script: fileRegex } },
+  { key: 'board', main: '{scheme}://{host}{/base*}' },
 ])
 
 export const mybb = {

@@ -260,26 +260,26 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.blogspot.com/search/label/News',
     'label',
-    { label: 'News', root: 'https://example.blogspot.com' },
+    { label: 'News', scheme: 'https', host: 'example.blogspot.com' },
   ],
   [
     'https://example.com/search/label/News',
     'label',
-    { label: 'News', root: 'https://example.com' },
+    { label: 'News', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.blogspot.com/2024/01/hello.html',
     'post',
-    { year: '2024', month: '01', slug: 'hello', root: 'https://example.blogspot.com' },
+    { year: '2024', month: '01', slug: 'hello', scheme: 'https', host: 'example.blogspot.com' },
   ],
   [
     'https://example.com/2024/01/hello.html',
     'post',
-    { year: '2024', month: '01', slug: 'hello', root: 'https://example.com' },
+    { year: '2024', month: '01', slug: 'hello', scheme: 'https', host: 'example.com' },
   ],
-  ['https://example.com/2024/01/hello.htm', 'blog', { root: 'https://example.com' }],
-  ['https://example.blogspot.co.uk/', 'blog', { root: 'https://example.blogspot.co.uk' }],
-  ['https://example.com/about', 'blog', { root: 'https://example.com' }],
+  ['https://example.com/2024/01/hello.htm', 'blog', { scheme: 'https', host: 'example.com' }],
+  ['https://example.blogspot.co.uk/', 'blog', { scheme: 'https', host: 'example.blogspot.co.uk' }],
+  ['https://example.com/about', 'blog', { scheme: 'https', host: 'example.com' }],
 ]
 
 const refusedAnyHostPageValues: Array<string> = ['not-a-url']
@@ -414,7 +414,7 @@ describe('blogspot', () => {
       const options = { isAnyHost: true }
       const expected = {
         key: 'post-comments',
-        params: { postId: '1234567', root: 'https://www.example.com' },
+        params: { postId: '1234567', scheme: 'https', host: 'www.example.com' },
       }
 
       expect(blogspot.feeds.read(value, options)).toMatchObject(expected)
@@ -438,7 +438,7 @@ describe('blogspot', () => {
 
     it('should read the post comments feed of a custom domain with its default alt dropped', () => {
       const value = 'https://www.example.com/feeds/1234567/comments/default?alt=atom'
-      const options = { root: 'https://www.example.com' }
+      const options = { base: [] }
       const expected: FeedFormat = 'atom'
       const feed = blogspot.feeds.read(value, options)
 

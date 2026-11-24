@@ -69,7 +69,7 @@ const pageCases: Array<PageCase> = [
       host: 'alice.forumotion.com',
       forumId: '104',
       slug: 'the-nexus',
-      root: 'https://alice.forumotion.com',
+      scheme: 'https',
     },
   ],
   [
@@ -80,7 +80,7 @@ const pageCases: Array<PageCase> = [
       forumId: '104',
       page: '20',
       slug: 'the-nexus',
-      root: 'https://alice.forumotion.com',
+      scheme: 'https',
     },
   ],
   [
@@ -90,7 +90,7 @@ const pageCases: Array<PageCase> = [
       host: 'alice.forumotion.com',
       topicId: '550',
       slug: 'i-have-returned',
-      root: 'https://alice.forumotion.com',
+      scheme: 'https',
     },
   ],
   [
@@ -100,7 +100,7 @@ const pageCases: Array<PageCase> = [
       host: 'alice.forumotion.com',
       forumId: '99999',
       slug: 'zzqq',
-      root: 'https://alice.forumotion.com',
+      scheme: 'https',
     },
   ],
   [
@@ -128,22 +128,28 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://alice.forumotion.com/f104-the-nexus',
     'forum',
-    { forumId: '104', slug: 'the-nexus', root: 'https://alice.forumotion.com' },
+    { forumId: '104', slug: 'the-nexus', scheme: 'https', host: 'alice.forumotion.com' },
   ],
   [
     'https://alice.forumotion.com/f104p20-the-nexus',
     'forum',
-    { forumId: '104', page: '20', slug: 'the-nexus', root: 'https://alice.forumotion.com' },
+    {
+      forumId: '104',
+      page: '20',
+      slug: 'the-nexus',
+      scheme: 'https',
+      host: 'alice.forumotion.com',
+    },
   ],
   [
     'https://alice.forumotion.com/t550-i-have-returned',
     'topic',
-    { topicId: '550', slug: 'i-have-returned', root: 'https://alice.forumotion.com' },
+    { topicId: '550', slug: 'i-have-returned', scheme: 'https', host: 'alice.forumotion.com' },
   ],
   [
     'https://alice.forumotion.com/f99999-zzqq',
     'forum',
-    { forumId: '99999', slug: 'zzqq', root: 'https://alice.forumotion.com' },
+    { forumId: '99999', slug: 'zzqq', scheme: 'https', host: 'alice.forumotion.com' },
   ],
 ]
 
@@ -382,7 +388,7 @@ describe('forumotion', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.read(value, options)
 
         expect(page?.key).toBe(key)

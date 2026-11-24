@@ -53,12 +53,14 @@ type BuiltRow = {
 
 const buildOnOneRowTable = (platform: Platform, row: FeedUrlRow): BuiltRow => {
   const host = getRowHost(platform, row)
-  const names = [...row.main.matchAll(placeholderRegex)].map(([, name]) => name)
+  // The base is empty on a host the table lists.
+  const names = [...row.main.matchAll(placeholderRegex)]
+    .map(([, name]) => name)
+    .filter((name) => name !== 'base')
   const params: UrlParams = {
     ...Object.fromEntries(names.map((name) => [name, valuesPassingChecks[name] ?? 'alice'])),
     scheme: 'https',
     host,
-    root: `https://${host}`,
   }
   // The row is built from made-up values, which its own checks need not take.
   const mainRow: FeedUrlRow = { ...row, aliases: [], checks: undefined }

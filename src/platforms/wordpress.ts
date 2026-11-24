@@ -98,7 +98,11 @@ const getTenantRows = (
 
 // A site on its own domain, where nothing in the URL names WordPress.
 const getSiteRows = (key: string, page: string, formats: Array<FeedFormat>): Array<FeedUrlRow> => {
-  return getFeedRows(key, `{root}${page}`, formats).map((row) => ({ ...row, isBuildOnly: true }))
+  return getFeedRows(key, `{scheme}://{host}{/base*}${page}`, formats).map((row) => ({
+    ...row,
+    variant: 'site',
+    isBuildOnly: true,
+  }))
 }
 
 // On hypotheses.org a post lives at /{post_id}, so a path of digits there is a post and never a
@@ -150,16 +154,21 @@ const feeds = feedRows([
   ...getSiteRows('posts', '', postsFormats),
   {
     key: 'comments',
-    main: '{root}/comments/feed/',
+    main: '{scheme}://{host}{/base*}/comments/feed/',
+    variant: 'site',
     format: 'rss',
-    aliases: ['{root}/comments/feed/rss2/', '{root}/?feed=comments-rss2'],
+    aliases: [
+      '{scheme}://{host}{/base*}/comments/feed/rss2/',
+      '{scheme}://{host}{/base*}/?feed=comments-rss2',
+    ],
     isBuildOnly: true,
   },
   {
     key: 'comments',
-    main: '{root}/comments/feed/atom/',
+    main: '{scheme}://{host}{/base*}/comments/feed/atom/',
+    variant: 'site',
     format: 'atom',
-    aliases: ['{root}/?feed=comments-atom'],
+    aliases: ['{scheme}://{host}{/base*}/?feed=comments-atom'],
     isBuildOnly: true,
   },
 ])

@@ -15,67 +15,71 @@ const feedValues: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.com/', 'board', { root: 'https://example.com' }],
-  ['https://example.com/community/', 'board', { root: 'https://example.com/community' }],
+  ['https://example.com/', 'board', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/community/',
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['community'] },
+  ],
   [
     'https://example.com/community/viewforum.php?f=12',
     'forum',
-    { root: 'https://example.com/community', forumId: '12' },
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/VIEWFORUM.PHP?f=12',
     'forum',
-    { root: 'https://example.com/community', forumId: '12' },
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/viewforum.php?F=12',
     'forum',
-    { root: 'https://example.com/community', forumId: '12' },
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/viewforum.php?f=12abc',
     'board',
-    { root: 'https://example.com/community', script: 'viewforum.php' },
+    { scheme: 'https', host: 'example.com', base: ['community'], script: 'viewforum.php' },
   ],
   [
     'https://example.com/community/viewtopic.php?f=12&t=345',
     'topic',
-    { root: 'https://example.com/community', forumId: '12', topicId: '345' },
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12', topicId: '345' },
   ],
   [
     'https://example.com/community/viewtopic.php?t=345',
     'topic',
-    { root: 'https://example.com/community', topicId: '345' },
+    { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
   ],
   [
     'https://example.com/community/viewtopic.php?T=345',
     'topic',
-    { root: 'https://example.com/community', topicId: '345' },
+    { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
   ],
   [
     'https://example.com/community/viewtopic.php?f=12&p=678',
     'topic',
-    { root: 'https://example.com/community', forumId: '12' },
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/viewtopic.php?p=678',
     'topic',
-    { root: 'https://example.com/community' },
+    { scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/viewtopic.php?t=345abc',
     'topic',
-    { root: 'https://example.com/community' },
+    { scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/memberlist.php',
     'board',
-    { root: 'https://example.com/community', script: 'memberlist.php' },
+    { scheme: 'https', host: 'example.com', base: ['community'], script: 'memberlist.php' },
   ],
   [
     'https://example.com/community/app.php/help/faq',
     'board',
-    { root: 'https://example.com/community', script: 'app.php' },
+    { scheme: 'https', host: 'example.com', base: ['community'], script: 'app.php' },
   ],
 ]
 
@@ -89,7 +93,8 @@ describe('phpbb', () => {
   describe('getFeedUrl', () => {
     it('should build the feed of a topic', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         topicId: '42',
       }
       const expected = 'https://example.com/feed.php?t=42'
@@ -97,9 +102,11 @@ describe('phpbb', () => {
       expect(phpbb.feeds.getFeedUrl('topic', value)).toBe(expected)
     })
 
-    it('should build the feed of a topic under a root with a board path', () => {
+    it('should build the feed of a topic under a base with a board path', () => {
       const value = {
-        root: 'https://example.com/forum/',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['forum'],
         topicId: '42',
       }
       const expected = 'https://example.com/forum/feed.php?t=42'
@@ -108,12 +115,15 @@ describe('phpbb', () => {
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
 
       expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
     })
 
-    it('should return undefined for the topic feed without a root', () => {
+    it('should return undefined for the topic feed without a host', () => {
       const value = { topicId: '42' }
 
       expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
@@ -121,7 +131,8 @@ describe('phpbb', () => {
 
     it('should return undefined for the topic feed of a topic id that is not digits', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         topicId: '42abc',
       }
 
@@ -130,7 +141,8 @@ describe('phpbb', () => {
 
     it('should build the feed of a forum', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         forumId: '7',
       }
       const expected = 'https://example.com/feed.php?f=7'
@@ -139,14 +151,18 @@ describe('phpbb', () => {
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
 
       expect(phpbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
     })
 
     it('should return undefined for the forum feed of a forum id that is not digits', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         forumId: 'general',
       }
 
@@ -154,48 +170,67 @@ describe('phpbb', () => {
     })
 
     it('should build the site feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed.php'
 
       expect(phpbb.feeds.getFeedUrl('site', value)).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
-      const value = { root: 'http://example.org/community' }
+      const value = {
+        scheme: 'http',
+        host: 'example.org',
+        base: ['community'],
+      }
       const expected = 'http://example.org/community/feed.php'
 
       expect(phpbb.feeds.getFeedUrl('site', value)).toBe(expected)
     })
 
-    it('should return undefined for the site feed without a root', () => {
+    it('should return undefined for the site feed without a host', () => {
       const value = {}
 
       expect(phpbb.feeds.getFeedUrl('site', value)).toBeUndefined()
     })
 
     it('should build the news feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed.php?mode=news'
 
       expect(phpbb.feeds.getFeedUrl('news', value)).toBe(expected)
     })
 
     it('should build the new topics feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed.php?mode=topics'
 
       expect(phpbb.feeds.getFeedUrl('new-topics', value)).toBe(expected)
     })
 
     it('should build the active topics feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed.php?mode=topics_active'
 
       expect(phpbb.feeds.getFeedUrl('active-topics', value)).toBe(expected)
     })
 
     it('should build the forums feed of a board', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/feed.php?mode=forums'
 
       expect(phpbb.feeds.getFeedUrl('forums', value)).toBe(expected)
@@ -205,7 +240,8 @@ describe('phpbb', () => {
   describe('getFeedEntry', () => {
     it('should return the feed of a topic with its hint', () => {
       const value = {
-        root: 'https://example.com',
+        scheme: 'https',
+        host: 'example.com',
         topicId: '42',
       }
       const expected: FeedEntry = {
@@ -217,7 +253,10 @@ describe('phpbb', () => {
     })
 
     it('should return the active topics feed with its hint', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected: FeedEntry = {
         uri: 'https://example.com/feed.php?mode=topics_active',
         hint: { key: 'phpbb:active-topics' },
@@ -245,10 +284,12 @@ describe('phpbb', () => {
       expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
     })
 
-    it('should build the forum feed under a root passed for a page', () => {
+    it('should build the forum feed under a base passed for a page', () => {
       const value = 'https://example.com/community/viewforum.php?f=7'
       const params = {
-        root: 'https://example.com/community',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['community'],
         forumId: '7',
       }
       const expected = 'https://example.com/community/feed.php?f=7'
@@ -275,11 +316,13 @@ describe('phpbb', () => {
       expect(page?.params).toEqual(params)
     })
 
-    it('should read a topic page under the root given', () => {
+    it('should read a topic page under the base given', () => {
       const value = 'http://www.example.com/community/viewtopic.php?t=345'
-      const options = { root: 'https://example.com/community' }
+      const options = { base: '/community' }
       const expected = {
-        root: 'https://example.com/community',
+        scheme: 'http',
+        host: 'www.example.com',
+        base: ['community'],
         topicId: '345',
       }
       const page = phpbb.pages.read(value, options)

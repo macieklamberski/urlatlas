@@ -68,12 +68,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo',
     'repo',
-    { host: 'codeberg.org', owner: 'forgejo', repo: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', repo: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/issues',
@@ -82,7 +82,7 @@ const pageCases: Array<PageCase> = [
       host: 'codeberg.org',
       owner: 'forgejo',
       repo: 'forgejo',
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -93,7 +93,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['main'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -104,7 +104,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo', 'docs', 'README.md'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -115,7 +115,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -126,7 +126,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo', 'README.md'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -137,7 +137,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['v11.0', 'forgejo'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -148,7 +148,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['main'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -158,68 +158,64 @@ const pageCases: Array<PageCase> = [
       host: 'codeberg.org',
       owner: 'forgejo',
       repo: 'forgejo',
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
     'https://codeberg.org/forgejo.rss',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo.atom',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo.keys',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo.gpg',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo.png',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/a.smith',
     'user',
-    { host: 'codeberg.org', owner: 'a.smith', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'a.smith', scheme: 'https' },
   ],
   [
     'https://codeberg.org/a.smith/notes',
     'repo',
-    { host: 'codeberg.org', owner: 'a.smith', repo: 'notes', root: 'https://codeberg.org' },
+    { host: 'codeberg.org', owner: 'a.smith', repo: 'notes', scheme: 'https' },
   ],
   [
     'https://www.codeberg.org/forgejo',
     'user',
-    { host: 'www.codeberg.org', owner: 'forgejo', root: 'https://www.codeberg.org' },
+    { host: 'www.codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
-  [
-    'https://gitea.com/gitea',
-    'user',
-    { host: 'gitea.com', owner: 'gitea', root: 'https://gitea.com' },
-  ],
+  ['https://gitea.com/gitea', 'user', { host: 'gitea.com', owner: 'gitea', scheme: 'https' }],
   [
     'https://www.gitea.com/gitea',
     'user',
-    { host: 'www.gitea.com', owner: 'gitea', root: 'https://www.gitea.com' },
+    { host: 'www.gitea.com', owner: 'gitea', scheme: 'https' },
   ],
   [
     'https://gitea.com/gitea/go-sdk',
     'repo',
-    { host: 'gitea.com', owner: 'gitea', repo: 'go-sdk', root: 'https://gitea.com' },
+    { host: 'gitea.com', owner: 'gitea', repo: 'go-sdk', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/branch/forgejo',
@@ -229,7 +225,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -240,7 +236,7 @@ const pageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo', 'README.md'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -250,7 +246,7 @@ const pageCases: Array<PageCase> = [
       host: 'www.codeberg.org',
       owner: 'forgejo',
       repo: 'forgejo',
-      root: 'https://www.codeberg.org',
+      scheme: 'https',
     },
   ],
   [
@@ -260,7 +256,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitea.com',
       owner: 'carol',
       repo: 'tea',
-      root: 'https://gitea.com',
+      scheme: 'https',
     },
   ],
 ]
@@ -281,21 +277,31 @@ const refusedPageValues: Array<string> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  ['https://codeberg.org/forgejo', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
+  [
+    'https://codeberg.org/forgejo',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
   [
     'https://codeberg.org/forgejo/forgejo',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', root: 'https://codeberg.org' },
+    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/issues',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', root: 'https://codeberg.org' },
+    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/branch/main',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', branchPath: ['main'], root: 'https://codeberg.org' },
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['main'],
+      scheme: 'https',
+      host: 'codeberg.org',
+    },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/branch/forgejo/docs/README.md',
@@ -304,13 +310,20 @@ const rootPageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo', 'docs', 'README.md'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
+      host: 'codeberg.org',
     },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/commits/branch/forgejo',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', branchPath: ['forgejo'], root: 'https://codeberg.org' },
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['forgejo'],
+      scheme: 'https',
+      host: 'codeberg.org',
+    },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/commits/branch/forgejo/README.md',
@@ -319,7 +332,8 @@ const rootPageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo', 'README.md'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
+      host: 'codeberg.org',
     },
   ],
   [
@@ -329,75 +343,120 @@ const rootPageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['v11.0', 'forgejo'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
+      host: 'codeberg.org',
     },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', branchPath: ['main'], root: 'https://codeberg.org' },
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['main'],
+      scheme: 'https',
+      host: 'codeberg.org',
+    },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', root: 'https://codeberg.org' },
+    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://git.example.org/owner/project',
     'repo',
-    { owner: 'owner', repo: 'project', root: 'https://git.example.org' },
+    { owner: 'owner', repo: 'project', scheme: 'https', host: 'git.example.org' },
   ],
-  ['https://codeberg.org/forgejo.rss', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
-  ['https://codeberg.org/forgejo.atom', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
-  ['https://codeberg.org/forgejo.keys', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
-  ['https://codeberg.org/forgejo.gpg', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
-  ['https://codeberg.org/forgejo.png', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
-  ['https://codeberg.org/forgejo.RSS', 'user', { owner: 'forgejo', root: 'https://codeberg.org' }],
-  ['https://codeberg.org/a.smith', 'user', { owner: 'a.smith', root: 'https://codeberg.org' }],
+  [
+    'https://codeberg.org/forgejo.rss',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.atom',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.keys',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.gpg',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.png',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/forgejo.RSS',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  [
+    'https://codeberg.org/a.smith',
+    'user',
+    { owner: 'a.smith', scheme: 'https', host: 'codeberg.org' },
+  ],
   [
     'https://codeberg.org/a.smith/notes',
     'repo',
-    { owner: 'a.smith', repo: 'notes', root: 'https://codeberg.org' },
+    { owner: 'a.smith', repo: 'notes', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://example.org/gitea/owner/project',
     'repo',
-    { owner: 'gitea', repo: 'owner', root: 'https://example.org' },
+    { owner: 'gitea', repo: 'owner', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/gitea', 'user', { owner: 'gitea', root: 'https://example.org' }],
+  ['https://example.org/gitea', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/gitea/owner',
     'repo',
-    { owner: 'gitea', repo: 'owner', root: 'https://example.org' },
+    { owner: 'gitea', repo: 'owner', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/gitea/', 'user', { owner: 'gitea', root: 'https://example.org' }],
+  ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/gitea2/owner',
     'repo',
-    { owner: 'gitea2', repo: 'owner', root: 'https://example.org' },
+    { owner: 'gitea2', repo: 'owner', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://www.codeberg.org/forgejo',
     'user',
-    { owner: 'forgejo', root: 'https://www.codeberg.org' },
+    { owner: 'forgejo', scheme: 'https', host: 'www.codeberg.org' },
   ],
-  ['https://gitea.com/gitea', 'user', { owner: 'gitea', root: 'https://gitea.com' }],
-  ['https://www.gitea.com/gitea', 'user', { owner: 'gitea', root: 'https://www.gitea.com' }],
+  ['https://gitea.com/gitea', 'user', { owner: 'gitea', scheme: 'https', host: 'gitea.com' }],
+  [
+    'https://www.gitea.com/gitea',
+    'user',
+    { owner: 'gitea', scheme: 'https', host: 'www.gitea.com' },
+  ],
   [
     'https://example.org/user/repo',
     'repo',
-    { owner: 'user', repo: 'repo', root: 'https://example.org' },
+    { owner: 'user', repo: 'repo', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.com/owner', 'user', { owner: 'owner', root: 'https://example.com' }],
+  ['https://example.com/owner', 'user', { owner: 'owner', scheme: 'https', host: 'example.com' }],
   [
     'https://gitea.com/gitea/go-sdk',
     'repo',
-    { owner: 'gitea', repo: 'go-sdk', root: 'https://gitea.com' },
+    { owner: 'gitea', repo: 'go-sdk', scheme: 'https', host: 'gitea.com' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/branch/forgejo',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', branchPath: ['forgejo'], root: 'https://codeberg.org' },
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['forgejo'],
+      scheme: 'https',
+      host: 'codeberg.org',
+    },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/branch/forgejo/README.md',
@@ -406,13 +465,14 @@ const rootPageCases: Array<PageCase> = [
       owner: 'forgejo',
       repo: 'forgejo',
       branchPath: ['forgejo', 'README.md'],
-      root: 'https://codeberg.org',
+      scheme: 'https',
+      host: 'codeberg.org',
     },
   ],
   [
     'https://www.codeberg.org/forgejo/forgejo/releases.atom',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', root: 'https://www.codeberg.org' },
+    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'www.codeberg.org' },
   ],
   [
     'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
@@ -420,7 +480,8 @@ const rootPageCases: Array<PageCase> = [
     {
       owner: 'carol',
       repo: 'tea',
-      root: 'https://gitea.com',
+      scheme: 'https',
+      host: 'gitea.com',
     },
   ],
 ]
@@ -507,7 +568,8 @@ describe('gitea', () => {
   describe('getFeedUrl', () => {
     it('should build the Atom activity feed of an owner', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
       }
       const expected = 'https://codeberg.org/alice.atom'
@@ -517,7 +579,8 @@ describe('gitea', () => {
 
     it('should build the RSS activity feed of an owner', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
       }
       const expected = 'https://codeberg.org/alice.rss'
@@ -527,7 +590,8 @@ describe('gitea', () => {
 
     it('should build the Atom activity feed of a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -538,7 +602,8 @@ describe('gitea', () => {
 
     it('should build the RSS activity feed of a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -547,9 +612,11 @@ describe('gitea', () => {
       expect(gitea.feeds.getFeedUrl('activity', value, 'rss')).toBe(expected)
     })
 
-    it('should build the activity feed under a root with an install path', () => {
+    it('should build the activity feed under a base with an install path', () => {
       const value = {
-        root: 'https://example.org/gitea',
+        scheme: 'https',
+        host: 'example.org',
+        base: ['gitea'],
         owner: 'alice',
         repo: 'project',
       }
@@ -560,7 +627,9 @@ describe('gitea', () => {
 
     it('should keep the http scheme of a root', () => {
       const value = {
-        root: 'http://example.org/gitea/',
+        scheme: 'http',
+        host: 'example.org',
+        base: ['gitea'],
         owner: 'alice',
       }
       const expected = 'http://example.org/gitea/alice.rss'
@@ -570,14 +639,15 @@ describe('gitea', () => {
 
     it('should return undefined for the activity feed without an owner', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         repo: 'project',
       }
 
       expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBeUndefined()
     })
 
-    it('should return undefined for the activity feed without a root', () => {
+    it('should return undefined for the activity feed without a host', () => {
       const value = { owner: 'alice' }
 
       expect(gitea.feeds.getFeedUrl('activity', value, 'atom')).toBeUndefined()
@@ -585,7 +655,8 @@ describe('gitea', () => {
 
     it('should build the Atom releases feed of a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -596,7 +667,8 @@ describe('gitea', () => {
 
     it('should build the RSS releases feed of a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -607,7 +679,8 @@ describe('gitea', () => {
 
     it('should return undefined for the releases feed without a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
       }
 
@@ -616,7 +689,8 @@ describe('gitea', () => {
 
     it('should build the Atom tags feed of a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -627,7 +701,8 @@ describe('gitea', () => {
 
     it('should build the RSS tags feed of a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -638,7 +713,8 @@ describe('gitea', () => {
 
     it('should return undefined for the tags feed without a repo', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
       }
 
@@ -647,7 +723,8 @@ describe('gitea', () => {
 
     it('should build the Atom commits feed of a branch', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         branch: 'main',
@@ -659,7 +736,8 @@ describe('gitea', () => {
 
     it('should build the RSS commits feed of a branch', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         branch: 'main',
@@ -671,7 +749,8 @@ describe('gitea', () => {
 
     it('should encode a space and a hash in a branch name', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         branch: 'fix #12',
@@ -683,7 +762,8 @@ describe('gitea', () => {
 
     it('should return undefined for the branch commits feed without a branch', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -693,7 +773,8 @@ describe('gitea', () => {
 
     it('should build the Atom history feed of a file', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         path: 'main/README.md',
@@ -705,7 +786,8 @@ describe('gitea', () => {
 
     it('should build the RSS history feed of a file', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         path: 'main/README.md',
@@ -717,7 +799,8 @@ describe('gitea', () => {
 
     it('should encode a space in a file path and keep its slashes', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         path: 'main/docs/user guide.md',
@@ -729,7 +812,8 @@ describe('gitea', () => {
 
     it('should return undefined for the file history feed without a path', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -741,7 +825,8 @@ describe('gitea', () => {
   describe('getFeedEntry', () => {
     it('should return the Atom releases feed with its hint and format', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
       }
@@ -758,7 +843,8 @@ describe('gitea', () => {
 
     it('should return the RSS history feed of a file with its hint and format', () => {
       const value = {
-        root: 'https://codeberg.org',
+        scheme: 'https',
+        host: 'codeberg.org',
         owner: 'alice',
         repo: 'project',
         path: 'main/README.md',
@@ -797,10 +883,12 @@ describe('gitea', () => {
       expect(pageFeeds?.getFeedUrl('releases', params, 'rss')).toBe(expected)
     })
 
-    it('should build the releases feed under a root passed for a page', () => {
+    it('should build the releases feed under a base passed for a page', () => {
       const value = 'https://example.org/gitea/alice/project'
       const params = {
-        root: 'https://example.org/gitea',
+        scheme: 'https',
+        host: 'example.org',
+        base: ['gitea'],
         owner: 'alice',
         repo: 'project',
       }
@@ -852,7 +940,7 @@ describe('gitea', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.read(value, options)
 
         expect(page?.key).toBe(key)

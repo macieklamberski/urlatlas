@@ -65,38 +65,46 @@ const feedBuiltCases: Array<[ChambermasterKey, string]> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://business.example.com/events', 'events', { root: 'https://business.example.com' }],
+  [
+    'https://business.example.com/events',
+    'events',
+    { scheme: 'https', host: 'business.example.com' },
+  ],
   [
     'https://business.example.com/Events/Calendar',
     'events',
-    { root: 'https://business.example.com' },
+    { scheme: 'https', host: 'business.example.com' },
   ],
   [
     'https://business.example.com/list/searchalpha/a',
     'directory',
-    { root: 'https://business.example.com' },
+    { scheme: 'https', host: 'business.example.com' },
   ],
-  ['https://members.example.com/jobs', 'jobs', { root: 'https://members.example.com' }],
-  ['https://members.example.com/hotdeals', 'hotDeals', { root: 'https://members.example.com' }],
+  ['https://members.example.com/jobs', 'jobs', { scheme: 'https', host: 'members.example.com' }],
+  [
+    'https://members.example.com/hotdeals',
+    'hotDeals',
+    { scheme: 'https', host: 'members.example.com' },
+  ],
   [
     'https://members.example.com/marketspace',
     'marketSpace',
-    { root: 'https://members.example.com' },
+    { scheme: 'https', host: 'members.example.com' },
   ],
   [
     'https://business.example.com/marketplace/detail/165/a-listing',
     'marketSpace',
-    { root: 'https://business.example.com' },
+    { scheme: 'https', host: 'business.example.com' },
   ],
   [
     'https://members.example.com/news/details/new-logo',
     'news',
-    { root: 'https://members.example.com' },
+    { scheme: 'https', host: 'members.example.com' },
   ],
   [
     'https://www.example.com/MemberToMember/',
     'memberToMember',
-    { root: 'https://www.example.com' },
+    { scheme: 'https', host: 'www.example.com' },
   ],
 ]
 

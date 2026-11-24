@@ -15,17 +15,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/index.php/journal/$$$call$$$/page/page/css?name=stylesheet',
     'component',
-    { root: 'https://example.com/index.php/journal' },
+    { scheme: 'https', host: 'example.com', base: ['index.php', 'journal'] },
   ],
   [
     'https://example.com/$$$call$$$/page/page/css?name=stylesheet',
     'component',
-    { root: 'https://example.com' },
+    { scheme: 'https', host: 'example.com' },
   ],
   [
     'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
     'component',
-    { root: 'http://example.com/journal' },
+    { scheme: 'http', host: 'example.com', base: ['journal'] },
   ],
 ]
 
@@ -44,7 +44,11 @@ describe('ojs', () => {
 
   describe('getFeedUrl', () => {
     it('should build the Atom articles feed of a journal', () => {
-      const value = { root: 'https://example.com/index.php/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['index.php', 'journal'],
+      }
       const expected =
         'https://example.com/index.php/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
@@ -52,7 +56,11 @@ describe('ojs', () => {
     })
 
     it('should build the RDF articles feed of a journal', () => {
-      const value = { root: 'https://example.com/index.php/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['index.php', 'journal'],
+      }
       const expected =
         'https://example.com/index.php/journal/gateway/plugin/WebFeedGatewayPlugin/rss'
 
@@ -60,7 +68,11 @@ describe('ojs', () => {
     })
 
     it('should build the RSS articles feed of a journal', () => {
-      const value = { root: 'https://example.com/index.php/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['index.php', 'journal'],
+      }
       const expected =
         'https://example.com/index.php/journal/gateway/plugin/WebFeedGatewayPlugin/rss2'
 
@@ -68,7 +80,11 @@ describe('ojs', () => {
     })
 
     it('should build the Atom announcements feed of a journal', () => {
-      const value = { root: 'https://example.com/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['journal'],
+      }
       const expected =
         'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/atom'
 
@@ -76,7 +92,11 @@ describe('ojs', () => {
     })
 
     it('should build the RDF announcements feed of a journal', () => {
-      const value = { root: 'https://example.com/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['journal'],
+      }
       const expected =
         'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/rss'
 
@@ -84,7 +104,11 @@ describe('ojs', () => {
     })
 
     it('should build the RSS announcements feed of a journal', () => {
-      const value = { root: 'https://example.com/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['journal'],
+      }
       const expected =
         'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/rss2'
 
@@ -92,40 +116,55 @@ describe('ojs', () => {
     })
 
     it('should build the Atom articles feed without a format', () => {
-      const value = { root: 'https://example.com/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['journal'],
+      }
       const expected = 'https://example.com/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
       expect(ojs.feeds.getFeedUrl('articles', value)).toBe(expected)
     })
 
     it('should build the articles feed of a journal on its own domain', () => {
-      const value = { root: 'https://example.com' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/gateway/plugin/WebFeedGatewayPlugin/atom'
 
       expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
-      const value = { root: 'https://example.com/journal/' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['journal'],
+      }
       const expected = 'https://example.com/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
       expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
-      const value = { root: 'http://example.org/journal' }
+      const value = {
+        scheme: 'http',
+        host: 'example.org',
+        base: ['journal'],
+      }
       const expected = 'http://example.org/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
       expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
     })
 
-    it('should return undefined for the articles feed without a root', () => {
+    it('should return undefined for the articles feed without a host', () => {
       const value = {}
 
       expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBeUndefined()
     })
 
-    it('should return undefined for the announcements feed without a root', () => {
+    it('should return undefined for the announcements feed without a host', () => {
       const value = {}
 
       expect(ojs.feeds.getFeedUrl('announcements', value, 'rss')).toBeUndefined()
@@ -134,7 +173,11 @@ describe('ojs', () => {
 
   describe('getFeedEntry', () => {
     it('should return the RDF announcements feed of a journal with its hint', () => {
-      const value = { root: 'https://example.com/journal' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['journal'],
+      }
       const expected: FeedEntry = {
         uri: 'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/rss',
         hint: { key: 'ojs:announcements', format: 'rdf' },

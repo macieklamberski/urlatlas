@@ -52,8 +52,8 @@ export type TemplateParam = {
   isFilled: boolean
 }
 
-// A template read into its parts. Its text writes a list as `/{name*}` and the open tail as `/{*}`,
-// in either spelling the template has.
+// A template read into its parts. Its text writes a list as `{/name*}` and the open tail as
+// `{/tail*}`, in either spelling the template has.
 export type ParsedTemplate = {
   text: string
   scheme: string
@@ -62,9 +62,8 @@ export type ParsedTemplate = {
   path: string
   // The query as written, with its question mark.
   search?: string
-  isRoot: boolean
   isOpen: boolean
-  // The placeholders, a list as `name*`.
+  // The placeholders but the open tail, a list as `name*`.
   names: Array<string>
   params: Array<TemplateParam>
 }
@@ -98,31 +97,39 @@ export type CompiledTemplate = Omit<ParsedTemplate, 'params'> & {
   fill: (values: Record<string, UrlValue>) => string | undefined
 }
 
-export const placeholderRegex = /\{(\w+\*?)\}/g
+// A list holds the slash in front of it, `{/name*}`, which the name leaves out.
+export const placeholderRegex = /\{\/?(\w+\*?)\}/g
 export const trailingSlashRegex = /\/$/
 
-const templateRegex = /^(https?|\{scheme\}):\/\/([^/?#]+)(\/[^?#]*)?(\?(?!\?)[^#]*)?$/i
+// A host ends where a path, a query or a list starts, as `{host}{/base*}`.
+const templateRegex =
+  /^(https?|\{scheme\}):\/\/((?:[^/?#{]|\{[^/{}]*\})+)((?:\/|\{\/)[^?#]*)?(\?(?!\?)[^#]*)?$/i
 const expressionRegex = /\{([^{}]*)\}/g
-// The spellings of a placeholder: `{name}`, `{name*}` and `{*}` behind a slash, and `{/name*}`.
-const plainExpressionRegex = /^(?:\w+\*?|\*)$/
-const listExpressionRegex = /^\/(\w+)\*$/
+// The old spelling of a list and of the open tail, behind a slash: `/{name*}` and `/{*}`. The
+// slashes after the scheme are no path.
+const oldListRegex = /(?<!\/)\/\{(\w*)\*\}/g
+// A value, a list behind its slash, and `{*}` anywhere else than behind a slash, which a row
+// refuses as an open tail out of place.
+const plainExpressionRegex = /^(?:\w+|\/\w+\*|\*)$/
 const queryExpressionRegex = /^\?\w+\*$/
 const strayPercentRegex = /%(?![0-9a-f]{2})/gi
 // A scheme and host with no path, where a parser reads the path `/` before a query.
 const pathlessBaseRegex = /^[^/]+:\/\/[^/]+$/
 const ownGroupRegex = /^p\d+$/
 
-// The characters that end a host in a URL, and in a root all but the path's slash.
+// The characters that end a host in a URL.
 const hostDelimiterRegex = /[/?#@\\]/
-const rootDelimiterRegex = /[?#@\\]/
 
-export const rootPlaceholder = '{root}'
 export const schemePlaceholder = '{scheme}'
-// The open tail: `{/tail*}` or `/{*}` at the end of a path, which checks see as the value `tail`.
+// The folder a site sits in, `{/base*}` behind the host.
+export const basePlaceholder = '{/base*}'
+// The open tail: `{/tail*}` at the end of a path, which checks see as the value `tail`.
 export const openTailMark = '{*}'
 export const openTailName = 'tail'
+export const openTailSuffix = '{/tail*}'
 
-const openTailSuffix = `/${openTailMark}`
+// The lists that may hold no segment: the folder and the open tail.
+const emptyListNames = ['base*', `${openTailName}*`]
 const captureGroupPrefix = 'p'
 const multiSegmentCapture = '[^/]+(?:/[^/]+)*'
 const anyDomainSource = '[^./]+(?:\\.[^./]+)+'
@@ -138,9 +145,18 @@ export const toBareName = (placeholder: string): string => {
   return isMultiSegment(placeholder) ? placeholder.slice(0, -1) : placeholder
 }
 
-// A list is one or more segments. An empty segment is dropped, as a doubled slash names the same
-// page, and a value with no segment left is no value. A string is read as segments joined by `/`,
-// and a list is no value of a placeholder of one segment.
+const isEmptyList = (placeholder: string): boolean => {
+  return emptyListNames.includes(placeholder)
+}
+
+// A path a list or a string of segments names, as `['forum']` or `/forum/`, without empty ones.
+export const toSegments = (value: UrlValue | undefined): Array<string> => {
+  return (isString(value) ? value.split('/') : (value ?? [])).filter((segment) => segment)
+}
+
+// A list is one or more segments, and `base` and `tail` zero or more. An empty segment is dropped,
+// as a doubled slash names the same page, and any other list with no segment left is no value. A
+// string is read as segments joined by `/`, and a list is no value of a placeholder of one segment.
 const getPlaceholderValue = (params: UrlParams, placeholder: string): UrlValue | undefined => {
   const value = params[toBareName(placeholder)]
 
@@ -148,13 +164,19 @@ const getPlaceholderValue = (params: UrlParams, placeholder: string): UrlValue |
     return Array.isArray(value) ? undefined : value
   }
 
-  const segments = (isString(value) ? value.split('/') : value)?.filter((segment) => segment)
+  const segments = toSegments(value)
 
-  if (!segments?.length) {
+  if (segments.length === 0 && !isEmptyList(placeholder)) {
     return
   }
 
   return segments
+}
+
+// A path with each list written as the old spelling has it, `/{name*}`, so it splits into its
+// segments at every slash.
+export const splitPath = (path: string): Array<string> => {
+  return path.replaceAll('{/', '/{').split('/')
 }
 
 // A value as text, as a check sees it: a list as its segments joined by `/`.
@@ -192,7 +214,8 @@ export const writeBase = (base: string, pairs: Array<QueryPair>): string => {
   return pairs.length > 0 && pathlessBaseRegex.test(base) ? `${base}/` : base
 }
 
-// A template text with each placeholder and each piece of text around one written anew.
+// A template text with each placeholder and each piece of text around one written anew. A list
+// holds the slash in front of it, so a list written as nothing leaves out the slash too.
 export const mapTemplate = (
   text: string,
   mapPlaceholder: MapText,
@@ -200,7 +223,15 @@ export const mapTemplate = (
 ): string => {
   return text
     .split(placeholderRegex)
-    .map((piece, index) => (index % 2 === 1 ? mapPlaceholder(piece) : mapLiteral(piece)))
+    .map((piece, index) => {
+      if (index % 2 === 0) {
+        return mapLiteral(piece)
+      }
+
+      const value = mapPlaceholder(piece)
+
+      return isMultiSegment(piece) && value ? `/${value}` : value
+    })
     .join('')
 }
 
@@ -244,23 +275,31 @@ export const toRegexSource = (
       const laterSource =
         index > 1 && !isFreed ? toLaterSource(capture, pieces[index - 1]) : undefined
 
-      return wrapCapture(piece, captures[piece] ?? patterns[piece] ?? laterSource ?? capture.source)
+      const source = wrapCapture(
+        piece,
+        captures[piece] ?? patterns[piece] ?? laterSource ?? capture.source,
+      )
+
+      // A list holds the slash in front of it, so a list that may be empty leaves out both.
+      if (!isMultiSegment(piece)) {
+        return source
+      }
+
+      return isEmptyList(piece) ? `(?:/${source})?` : `/${source}`
     })
     .join('')
 }
 
-// A template in the one spelling the engine reads: `{/name*}` as `/{name*}` and `{/tail*}` as
-// `/{*}`. Any other operator or modifier is refused.
+// A template in the one spelling the engine reads: `/{name*}` as `{/name*}` and `/{*}` as
+// `{/tail*}`. Any other operator or modifier is refused.
 const toTemplateText = (template: string): string => {
-  return template.replace(expressionRegex, (expression, body: string) => {
+  const text = template.replace(oldListRegex, (_list, name: string) => {
+    return `{/${name || openTailName}*}`
+  })
+
+  return text.replace(expressionRegex, (expression, body: string) => {
     if (plainExpressionRegex.test(body)) {
       return expression
-    }
-
-    const listName = listExpressionRegex.exec(body)?.[1]
-
-    if (listName !== undefined) {
-      return listName === openTailName ? openTailSuffix : `/{${listName}*}`
     }
 
     // A passed query is no part of the core, so `{?query*}` is refused as `?{query}` is.
@@ -275,9 +314,7 @@ const toTemplateText = (template: string): string => {
 // A template as its scheme, host, path and query parameters, in either spelling.
 export const parseTemplate = (template: string): ParsedTemplate => {
   const text = toTemplateText(template)
-  const isRoot = text.startsWith(rootPlaceholder)
-  // A `{root}` template reads as one on `{host}`: a tenant serves from its origin.
-  const match = templateRegex.exec(isRoot ? text.replace(rootPlaceholder, 'https://{host}') : text)
+  const match = templateRegex.exec(text)
 
   if (!match) {
     throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
@@ -317,15 +354,18 @@ export const parseTemplate = (template: string): ParsedTemplate => {
     throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
   }
 
+  const path = isOpen ? givenPath.slice(0, -openTailSuffix.length) : givenPath
+
   return {
     text,
     scheme,
     host,
-    path: isOpen ? givenPath.slice(0, -openTailSuffix.length) : givenPath,
+    path,
     search,
-    isRoot,
     isOpen,
-    names: [...text.matchAll(placeholderRegex)].map(([, name]) => name),
+    names: [...`${scheme}${host}${path}${search ?? ''}`.matchAll(placeholderRegex)].map(
+      ([, name]) => name,
+    ),
     params,
   }
 }
@@ -337,7 +377,7 @@ export const compileTemplate = (
   parsed: ParsedTemplate,
   pathPatterns: Record<string, string> = {},
 ): CompiledTemplate => {
-  const { scheme, host, path, isRoot, isOpen, names } = parsed
+  const { scheme, host, path, isOpen, names } = parsed
   const captured: Array<Captured> = []
   const captureIn: CaptureIn = (part) => {
     return (name, source) => {
@@ -400,12 +440,12 @@ export const compileTemplate = (
     for (const [group, value] of Object.entries(groups)) {
       const groupCaptured = getCaptured(group)
 
-      if (!groupCaptured || values[groupCaptured.name] !== undefined) {
+      // A list that may be empty and holds no segment leaves its group unset.
+      if (!groupCaptured || value === undefined || values[groupCaptured.name] !== undefined) {
         continue
       }
 
-      // A group left unset holds no value.
-      if (groupCaptured.part !== 'path' || !isString(value)) {
+      if (groupCaptured.part !== 'path') {
         values[groupCaptured.name] = value
 
         continue
@@ -472,7 +512,16 @@ export const compileTemplate = (
 
   const fill: CompiledTemplate['fill'] = (values) => {
     const fillPlaceholders = (text: string, encode: (value: UrlValue) => string = toValueText) => {
-      return text.replace(placeholderRegex, (_placeholder, name: string) => encode(values[name]))
+      return text.replace(placeholderRegex, (_placeholder, name: string) => {
+        const value = values[name]
+
+        // A list holds the slash in front of it, so a list of no segment writes nothing.
+        if (!isMultiSegment(name)) {
+          return encode(value)
+        }
+
+        return value.length > 0 ? `/${encode(value)}` : ''
+      })
     }
     const pairs: Array<QueryPair> = []
 
@@ -487,23 +536,19 @@ export const compileTemplate = (
     }
 
     // A host reads in any case, so a value that fills a host label is written in lowercase.
-    const filledHost = isRoot ? '' : fillPlaceholders(host).toLowerCase()
-    // A root is written as given, without the trailing slash the path brings.
-    const origin = isRoot
-      ? fillPlaceholders(rootPlaceholder).replace(trailingSlashRegex, '')
-      : `${fillPlaceholders(scheme)}://${filledHost}`
-    // A value carried into a host or a root from a path, as `a/b`, would move the URL to another
-    // host that still parses, so a delimiter there builds nothing.
-    const isMoved = isRoot ? rootDelimiterRegex.test(origin) : hostDelimiterRegex.test(filledHost)
+    const filledHost = fillPlaceholders(host).toLowerCase()
 
-    if (isMoved) {
+    // A value carried into a host from a path, as `a/b`, would move the URL to another host that
+    // still parses, so a delimiter there builds nothing.
+    if (hostDelimiterRegex.test(filledHost)) {
       return
     }
 
+    const origin = `${fillPlaceholders(scheme)}://${filledHost}`
     const base = writeBase(`${origin}${fillPlaceholders(path, encodePath)}`, pairs)
     const url = `${base}${writeQuery(sortPairs(pairs))}`
 
-    // A host label and a root are written as given, so a value can hold a space no URL takes.
+    // A host label is written as given, so a value can hold a space no URL takes.
     if (!parseUrl(url)) {
       return
     }

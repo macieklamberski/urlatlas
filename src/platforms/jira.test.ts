@@ -121,61 +121,65 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC',
     'project',
-    { a: 'jira', b: 'software', key: 'ABC', root: 'https://example.atlassian.net' },
+    { a: 'jira', b: 'software', key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://www.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://www.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'www.atlassian.net' },
   ],
   [
     'https://a.b.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://a.b.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'a.b.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/wiki/spaces/DOCS',
     'confluence',
-    { root: 'https://example.atlassian.net' },
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
     'confluence',
-    { root: 'https://example.atlassian.net' },
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://jira.example.org/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://jira.example.org' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'jira.example.org' },
   ],
   [
     'https://jira.example.org/projects/ABC',
     'project',
-    { key: 'ABC', root: 'https://jira.example.org' },
+    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
   [
     'https://jira.example.org/Projects/ABC',
     'project',
-    { key: 'ABC', root: 'https://jira.example.org' },
+    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  ['https://example.org/jira', 'app', { root: 'https://example.org' }],
-  ['https://example.org/Jira', 'app', { root: 'https://example.org' }],
+  ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
-    { key: 'ABC', root: 'https://code.example.org' },
+    { key: 'ABC', scheme: 'https', host: 'code.example.org' },
   ],
-  ['https://wiki.example.org/display/DOCS', 'site', { root: 'https://wiki.example.org' }],
-  ['https://jira.example.org/secure/Dashboard.jspa', 'app', { root: 'https://jira.example.org' }],
+  ['https://wiki.example.org/display/DOCS', 'site', { scheme: 'https', host: 'wiki.example.org' }],
+  [
+    'https://jira.example.org/secure/Dashboard.jspa',
+    'app',
+    { scheme: 'https', host: 'jira.example.org' },
+  ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -184,24 +188,25 @@ const anyHostPageCases: Array<PageCase> = [
       a: 'jira',
       b: 'software',
       key: 'ABC',
-      root: 'https://example.atlassian.net',
+      scheme: 'https',
+      host: 'example.atlassian.net',
     },
   ],
   [
     'https://example.org/jira/browse/ABC-1',
     'issue',
-    { a: 'jira', key: 'ABC', number: '1', root: 'https://example.org' },
+    { a: 'jira', key: 'ABC', number: '1', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.atlassian.net/', 'site', { root: 'https://example.atlassian.net' }],
+  ['https://example.atlassian.net/', 'site', { scheme: 'https', host: 'example.atlassian.net' }],
   [
     'http://example.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'http://example.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'http', host: 'example.atlassian.net' },
   ],
   [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
     'site',
-    { root: 'https://carolsoft.atlassian.net' },
+    { scheme: 'https', host: 'carolsoft.atlassian.net' },
   ],
 ]
 
@@ -209,61 +214,65 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC',
     'project',
-    { a: 'jira', b: 'software', key: 'ABC', root: 'https://example.atlassian.net' },
+    { a: 'jira', b: 'software', key: 'ABC', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://www.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://www.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'www.atlassian.net' },
   ],
   [
     'https://a.b.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://a.b.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'a.b.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/wiki/spaces/DOCS',
     'confluence',
-    { root: 'https://example.atlassian.net' },
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
     'confluence',
-    { root: 'https://example.atlassian.net' },
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://jira.example.org/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://jira.example.org' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'jira.example.org' },
   ],
   [
     'https://jira.example.org/projects/ABC',
     'project',
-    { key: 'ABC', root: 'https://jira.example.org' },
+    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
   [
     'https://jira.example.org/Projects/ABC',
     'project',
-    { key: 'ABC', root: 'https://jira.example.org' },
+    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  ['https://example.org/jira', 'app', { root: 'https://example.org' }],
-  ['https://example.org/Jira', 'app', { root: 'https://example.org' }],
+  ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
-    { key: 'ABC', root: 'https://code.example.org' },
+    { key: 'ABC', scheme: 'https', host: 'code.example.org' },
   ],
-  ['https://wiki.example.org/display/DOCS', 'site', { root: 'https://wiki.example.org' }],
-  ['https://jira.example.org/secure/Dashboard.jspa', 'app', { root: 'https://jira.example.org' }],
+  ['https://wiki.example.org/display/DOCS', 'site', { scheme: 'https', host: 'wiki.example.org' }],
+  [
+    'https://jira.example.org/secure/Dashboard.jspa',
+    'app',
+    { scheme: 'https', host: 'jira.example.org' },
+  ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'https://example.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -272,24 +281,25 @@ const rootPageCases: Array<PageCase> = [
       a: 'jira',
       b: 'software',
       key: 'ABC',
-      root: 'https://example.atlassian.net',
+      scheme: 'https',
+      host: 'example.atlassian.net',
     },
   ],
   [
     'https://example.org/jira/browse/ABC-1',
     'issue',
-    { a: 'jira', key: 'ABC', number: '1', root: 'https://example.org' },
+    { a: 'jira', key: 'ABC', number: '1', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.atlassian.net/', 'site', { root: 'https://example.atlassian.net' }],
+  ['https://example.atlassian.net/', 'site', { scheme: 'https', host: 'example.atlassian.net' }],
   [
     'http://example.atlassian.net/browse/ABC-1',
     'issue',
-    { key: 'ABC', number: '1', root: 'http://example.atlassian.net' },
+    { key: 'ABC', number: '1', scheme: 'http', host: 'example.atlassian.net' },
   ],
   [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
     'site',
-    { root: 'https://carolsoft.atlassian.net' },
+    { scheme: 'https', host: 'carolsoft.atlassian.net' },
   ],
 ]
 
@@ -385,9 +395,10 @@ describe('jira', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the project feed under a root', () => {
+    it('should build the project feed under a base', () => {
       const value = jira.feeds.getFeedUrl('project', {
-        root: 'https://jira.example.org',
+        scheme: 'https',
+        host: 'jira.example.org',
         key: 'ABC',
       })
       const expected = 'https://jira.example.org/activity?key=ABC'
@@ -397,7 +408,8 @@ describe('jira', () => {
 
     it('should encode an ampersand in a project key', () => {
       const value = jira.feeds.getFeedUrl('project', {
-        root: 'https://jira.example.org',
+        scheme: 'https',
+        host: 'jira.example.org',
         key: 'A&B',
       })
       const expected = 'https://jira.example.org/activity?key=A%26B'
@@ -405,16 +417,22 @@ describe('jira', () => {
       expect(value).toBe(expected)
     })
 
-    it('should build the site feed under a root with a context path', () => {
-      const value = jira.feeds.getFeedUrl('site', { root: 'https://example.org/jira' })
+    it('should build the site feed under a base with a context path', () => {
+      const value = jira.feeds.getFeedUrl('site', {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['jira'],
+      })
       const expected = 'https://example.org/jira/activity'
 
       expect(value).toBe(expected)
     })
 
-    it('should build the issue feed under a root with a context path', () => {
+    it('should build the issue feed under a base with a context path', () => {
       const value = jira.feeds.getFeedUrl('issue', {
-        root: 'https://example.org/jira',
+        scheme: 'https',
+        host: 'example.org',
+        base: ['jira'],
         key: 'ABC',
         number: '1',
       })
@@ -423,7 +441,7 @@ describe('jira', () => {
       expect(value).toBe(expected)
     })
 
-    it('should return undefined for a project feed without a root', () => {
+    it('should return undefined for a project feed without a host', () => {
       const value = jira.feeds.getFeedUrl('project', { key: 'ABC' })
 
       expect(value).toBeUndefined()
@@ -431,7 +449,8 @@ describe('jira', () => {
 
     it('should return undefined for a project feed with an empty key', () => {
       const value = jira.feeds.getFeedUrl('project', {
-        root: 'https://jira.example.org',
+        scheme: 'https',
+        host: 'jira.example.org',
         key: '',
       })
 
@@ -440,7 +459,8 @@ describe('jira', () => {
 
     it('should return undefined for an issue key without an issue number', () => {
       const value = jira.feeds.getFeedUrl('issue', {
-        root: 'https://jira.example.org',
+        scheme: 'https',
+        host: 'jira.example.org',
         key: 'ABC',
       })
 
@@ -451,7 +471,8 @@ describe('jira', () => {
   describe('getFeedEntry', () => {
     it('should return the issue feed with its rss hint', () => {
       const params = {
-        root: 'https://jira.example.org',
+        scheme: 'https',
+        host: 'jira.example.org',
         key: 'ABC',
         number: '1',
       }
@@ -468,7 +489,8 @@ describe('jira', () => {
   describe('getFeedSpellings', () => {
     it('should list the streams servlet spelling of a project feed', () => {
       const value = jira.feeds.getFeedSpellings('project', {
-        root: 'https://jira.example.org',
+        scheme: 'https',
+        host: 'jira.example.org',
         key: 'ABC',
       })
       const expected: FeedEntry = {
@@ -483,7 +505,10 @@ describe('jira', () => {
     })
 
     it('should list the streams servlet spelling of a site feed', () => {
-      const value = jira.feeds.getFeedSpellings('site', { root: 'https://jira.example.org' })
+      const value = jira.feeds.getFeedSpellings('site', {
+        scheme: 'https',
+        host: 'jira.example.org',
+      })
       const expected: FeedEntry = {
         uri: [
           'https://jira.example.org/activity',
@@ -537,19 +562,23 @@ describe('jira', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should build under a root given over the origin of the page', () => {
+    it('should build under a base given over the origin of the page', () => {
       const value = 'https://example.org/jira/browse/ABC-1'
-      const params = { root: 'https://example.org/jira' }
+      const params = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['jira'],
+      }
       const expected = 'https://example.org/jira/activity'
       const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('site', params)
 
       expect(feedUrl).toBe(expected)
     })
 
-    it('should build at the origin of the page for a root left undefined', () => {
+    it('should build at the origin of the page for a base left undefined', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/activity'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('site', { root: undefined })
+      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('site', { base: undefined })
 
       expect(feedUrl).toBe(expected)
     })
@@ -578,7 +607,7 @@ describe('jira', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value, options)
 
         expect(page?.key).toBe(key)

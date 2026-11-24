@@ -14,11 +14,11 @@ const previewDomains = ['gochambermaster.com', 'preview.gochambermaster.com']
 const options: UrlTableOptions = { hosts: { tenants: [...hosts.tenants, ...previewDomains] } }
 
 // A page on a platform subdomain gets no feeds, so it goes on to the other methods.
-const isChamberRoot = (root: string): boolean => {
-  return !isSubdomainOf(root, hosts.tenants)
+const isChamberHost = (host: string): boolean => {
+  return !isSubdomainOf(`https://${host}`, hosts.tenants)
 }
 
-const checks = { root: isChamberRoot }
+const checks = { host: isChamberHost }
 
 // A custom domain is known only by its marker, so its feeds are built here but not claimed.
 const feeds = feedRows([
@@ -44,20 +44,20 @@ const feeds = feedRows([
 
 // A chamber's site runs on its own domain, and its first segment names a section.
 const pages = pageRows([
-  { key: 'events', main: '{root}/events{/tail*}' },
-  { key: 'directory', main: '{root}/list{/tail*}' },
-  { key: 'jobs', main: '{root}/jobs{/tail*}' },
-  { key: 'hotDeals', main: '{root}/hotdeals{/tail*}' },
+  { key: 'events', main: '{scheme}://{host}/events{/tail*}' },
+  { key: 'directory', main: '{scheme}://{host}/list{/tail*}' },
+  { key: 'jobs', main: '{scheme}://{host}/jobs{/tail*}' },
+  { key: 'hotDeals', main: '{scheme}://{host}/hotdeals{/tail*}' },
   {
     key: 'marketSpace',
-    main: '{root}/marketspace{/tail*}',
+    main: '{scheme}://{host}/marketspace{/tail*}',
     aliases: [
       // The market items feed links its items here, and the page renders the same listing.
-      '{root}/marketplace{/tail*}',
+      '{scheme}://{host}/marketplace{/tail*}',
     ],
   },
-  { key: 'news', main: '{root}/news{/tail*}' },
-  { key: 'memberToMember', main: '{root}/membertomember{/tail*}' },
+  { key: 'news', main: '{scheme}://{host}/news{/tail*}' },
+  { key: 'memberToMember', main: '{scheme}://{host}/membertomember{/tail*}' },
 ])
 
 export const chambermaster = {

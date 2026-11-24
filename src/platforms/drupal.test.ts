@@ -10,9 +10,9 @@ const feedValues: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.com/', 'site', { root: 'https://example.com' }],
-  ['https://example.com/site/node/1', 'site', { root: 'https://example.com' }],
-  ['http://example.com:8080/node/1', 'site', { root: 'http://example.com:8080' }],
+  ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/site/node/1', 'site', { scheme: 'https', host: 'example.com' }],
+  ['http://example.com:8080/node/1', 'site', { scheme: 'http', host: 'example.com:8080' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -25,35 +25,48 @@ describe('drupal', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the feed of a site under a root', () => {
-      const value = { root: 'https://example.com' }
+    it('should build the feed of a site under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/rss.xml'
 
       expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
-      const value = { root: 'https://example.com/' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+      }
       const expected = 'https://example.com/rss.xml'
 
       expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
     })
 
-    it('should build the feed of a site under a root with a base path', () => {
-      const value = { root: 'https://example.com/site/' }
+    it('should build the feed of a site under a base with a base path', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['site'],
+      }
       const expected = 'https://example.com/site/rss.xml'
 
       expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
-      const value = { root: 'http://example.org' }
+      const value = {
+        scheme: 'http',
+        host: 'example.org',
+      }
       const expected = 'http://example.org/rss.xml'
 
       expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
     })
 
-    it('should return undefined for the site feed without a root', () => {
+    it('should return undefined for the site feed without a host', () => {
       const value = {}
 
       expect(drupal.feeds.getFeedUrl('site', value)).toBeUndefined()
@@ -62,7 +75,11 @@ describe('drupal', () => {
 
   describe('getFeedEntry', () => {
     it('should return the feed of a site with its hint', () => {
-      const value = { root: 'https://example.com/site/' }
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['site'],
+      }
       const expected: FeedEntry = {
         uri: 'https://example.com/site/rss.xml',
         hint: { key: 'drupal:site' },
@@ -89,9 +106,13 @@ describe('drupal', () => {
       expect(feedUrl).toBe(expected)
     })
 
-    it('should build the feed under a root passed for a page', () => {
+    it('should build the feed under a base passed for a page', () => {
       const value = 'https://example.com/site/node/1'
-      const params = { root: 'https://example.com/site/' }
+      const params = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['site'],
+      }
       const expected = 'https://example.com/site/rss.xml'
       const feedUrl = drupal.feeds.forUrl(value)?.getFeedUrl('site', params)
 

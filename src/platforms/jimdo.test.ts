@@ -24,7 +24,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'https://example.jimdofree.com/?tag=travel',
     'tag',
-    { tag: 'travel', root: 'https://example.jimdofree.com' },
+    { tag: 'travel', scheme: 'https', host: 'example.jimdofree.com' },
   ],
 ]
 

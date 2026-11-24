@@ -1,3 +1,4 @@
+import { isHostOrSubdomainOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -11,6 +12,10 @@ const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*noticeable\.news$/], tenants: hos
 const labelRegex = /^[^,]+$/
 
 const checks = { label: labelRegex }
+
+const isPlatformHost = (host: string): boolean => {
+  return isHostOrSubdomainOf(`https://${host}`, hosts.tenants)
+}
 
 // A newspage serves its feeds on its own host, custom domains too. The `feed.*` rows read before
 // the label rows, so a label named feed reads as the newspage feed.
@@ -28,9 +33,9 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'label', main: '{scheme}://{newspage}.{domain}/labels/{label}' },
   { key: 'newspage', main: '{scheme}://{newspage}.{domain}{/tail*}' },
-  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
-  { key: 'label', main: '{root}/labels/{label}' },
-  { key: 'newspage', main: '{root}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: isPlatformHost } },
+  { key: 'label', main: '{scheme}://{host}/labels/{label}' },
+  { key: 'newspage', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const noticeable = {

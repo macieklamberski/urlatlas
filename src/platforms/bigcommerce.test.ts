@@ -208,12 +208,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.example.com/search.php?search_query=hat',
     'search',
-    { query: 'hat', root: 'https://www.example.com' },
+    { query: 'hat', scheme: 'https', host: 'www.example.com' },
   ],
   [
     'https://www.example.com/search.php?search_query=red%20hat',
     'search',
-    { query: 'red hat', root: 'https://www.example.com' },
+    { query: 'red hat', scheme: 'https', host: 'www.example.com' },
   ],
 ]
 
@@ -394,7 +394,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -408,7 +409,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -423,7 +425,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 
@@ -438,7 +441,8 @@ describe('bigcommerce', () => {
       const options = { isAnyHost: true }
       const expected = {
         categoryId: '153033',
-        root: 'https://www.example.com',
+        scheme: 'https',
+        host: 'www.example.com',
       }
       const feed = bigcommerce.feeds.read(value, options)
 

@@ -12,9 +12,8 @@ const feeds = feedRows([
     format: 'rss',
     aliases: [
       // A blog made since the platform's redesign serves its posts at `/rss.xml` alone, and an
-      // older blog answers 404 there. It is built under the page's own origin, since a newer blog
-      // serves https and redirects http there.
-      '{root}/rss.xml',
+      // older blog answers 404 there. A newer blog serves https and redirects http there.
+      'https://{host}/rss.xml',
     ],
   },
   { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },

@@ -58,26 +58,27 @@ const eventsPageCases: Array<PageCase> = [
   [
     'https://example-club.sportsregions.fr/evenements?type_id=1&groupe_id=12345',
     'filtered-events',
-    { root: 'https://example-club.sportsregions.fr', typeId: '1', groupId: '12345' },
+    { scheme: 'https', host: 'example-club.sportsregions.fr', typeId: '1', groupId: '12345' },
   ],
   [
     'https://example-club.sportsregions.fr/evenements?groupe_id=12345',
     'filtered-events',
-    { root: 'https://example-club.sportsregions.fr', groupId: '12345' },
+    { scheme: 'https', host: 'example-club.sportsregions.fr', groupId: '12345' },
   ],
   [
     'http://example.com/evenements/?type_id=2',
     'filtered-events',
-    { root: 'http://example.com', typeId: '2' },
+    { scheme: 'http', host: 'example.com', typeId: '2' },
   ],
   [
     'https://example.com/Evenements?type_id=abc&groupe_id=5',
     'filtered-events',
-    { root: 'https://example.com', groupId: '5' },
+    { scheme: 'https', host: 'example.com', groupId: '5' },
   ],
 ]
 
-const refusedEventsPageValues: Array<string> = [
+// A page the filters refuse is the club's own, as the catch-all row reads it.
+const clubPageValues: Array<string> = [
   'https://example-club.sportsregions.fr/',
   'https://example-club.sportsregions.fr/evenements',
   'https://example-club.sportsregions.fr/evenements?type_evenement_id=1',
@@ -329,7 +330,7 @@ describe('sportsregions', () => {
     it.each(eventsPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.read(value, options)
 
         expect(page?.key).toBe(key)
@@ -337,10 +338,12 @@ describe('sportsregions', () => {
       },
     )
 
-    it.each(refusedEventsPageValues)('should return undefined for %s under its origin', (value) => {
-      const options = { root: new URL(value).origin }
+    it.each(clubPageValues)('should read %s as the club page under its origin', (value) => {
+      const options = { base: [] }
 
-      expect(sportsregions.pages.read(value, options)).toBeUndefined()
+      const page = sportsregions.pages.read(value, options)
+
+      expect(page?.key).toBe('club')
     })
   })
 })

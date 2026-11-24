@@ -63,17 +63,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://gitlab.com/gitlab-org',
     'namespace',
-    { host: 'gitlab.com', namespace: 'gitlab-org', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', namespace: 'gitlab-org', scheme: 'https' },
   ],
   [
     'https://gitlab.com/groups/somegroup',
     'group',
-    { host: 'gitlab.com', group: ['somegroup'], root: 'https://gitlab.com' },
+    { host: 'gitlab.com', group: ['somegroup'], scheme: 'https' },
   ],
   [
     'https://gitlab.com/groups/somegroup/subgroup',
     'group',
-    { host: 'gitlab.com', group: ['somegroup', 'subgroup'], root: 'https://gitlab.com' },
+    { host: 'gitlab.com', group: ['somegroup', 'subgroup'], scheme: 'https' },
   ],
   [
     'https://gitlab.com/groups/somegroup/subgroup/-/issues',
@@ -82,38 +82,38 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       group: ['somegroup', 'subgroup'],
       feature: ['issues'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
     'https://gitlab.com/users/someone',
     'user',
-    { host: 'gitlab.com', user: 'someone', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', user: 'someone', scheme: 'https' },
   ],
   [
     'https://gitlab.com/john.doe',
     'namespace',
-    { host: 'gitlab.com', namespace: 'john.doe', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', namespace: 'john.doe', scheme: 'https' },
   ],
   [
     'https://gitlab.com/alice.atom',
     'namespace',
-    { host: 'gitlab.com', namespace: 'alice', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
   ],
   [
     'https://gitlab.com/alice.ATOM',
     'namespace',
-    { host: 'gitlab.com', namespace: 'alice', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
   ],
   [
     'https://gitlab.com/john.doe.atom',
     'namespace',
-    { host: 'gitlab.com', namespace: 'john.doe', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', namespace: 'john.doe', scheme: 'https' },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab',
     'project',
-    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], root: 'https://gitlab.com' },
+    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], scheme: 'https' },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/issues',
@@ -122,7 +122,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'gitlab'],
       feature: ['issues'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -131,7 +131,7 @@ const pageCases: Array<PageCase> = [
     {
       host: 'gitlab.com',
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -141,7 +141,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       feature: ['issues'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -151,7 +151,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'gitlab'],
       branch: 'master',
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -161,7 +161,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'gitlab'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -171,7 +171,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'gitlab'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -181,7 +181,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -191,7 +191,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
@@ -201,13 +201,13 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
   [
     'https://gitlab.com/group/tree',
     'project',
-    { host: 'gitlab.com', project: ['group', 'tree'], root: 'https://gitlab.com' },
+    { host: 'gitlab.com', project: ['group', 'tree'], scheme: 'https' },
   ],
   [
     'https://about.gitlab.com/blog/2024/05/01/some-post/',
@@ -217,7 +217,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://gitlab.com/0xa.atom',
     'namespace',
-    { host: 'gitlab.com', namespace: '0xa', root: 'https://gitlab.com' },
+    { host: 'gitlab.com', namespace: '0xa', scheme: 'https' },
   ],
   [
     'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
@@ -226,7 +226,7 @@ const pageCases: Array<PageCase> = [
       host: 'gitlab.com',
       project: ['bobgroup', 'bobapp'],
       feature: ['tags'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
     },
   ],
 ]
@@ -250,60 +250,65 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://gitlab.com/gitlab-org',
     'namespace',
-    { namespace: 'gitlab-org', root: 'https://gitlab.com' },
+    { namespace: 'gitlab-org', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/groups/somegroup',
     'group',
-    { group: ['somegroup'], root: 'https://gitlab.com' },
+    { group: ['somegroup'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/groups/somegroup/subgroup',
     'group',
-    { group: ['somegroup', 'subgroup'], root: 'https://gitlab.com' },
+    { group: ['somegroup', 'subgroup'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/groups/somegroup/subgroup/-/issues',
     'group',
-    { group: ['somegroup', 'subgroup'], feature: ['issues'], root: 'https://gitlab.com' },
+    { group: ['somegroup', 'subgroup'], feature: ['issues'], scheme: 'https', host: 'gitlab.com' },
   ],
-  ['https://gitlab.com/users/someone', 'user', { user: 'someone', root: 'https://gitlab.com' }],
+  [
+    'https://gitlab.com/users/someone',
+    'user',
+    { user: 'someone', scheme: 'https', host: 'gitlab.com' },
+  ],
   [
     'https://gitlab.com/john.doe',
     'namespace',
-    { namespace: 'john.doe', root: 'https://gitlab.com' },
+    { namespace: 'john.doe', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/alice.atom',
     'namespace',
-    { namespace: 'alice', root: 'https://gitlab.com' },
+    { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/alice.ATOM',
     'namespace',
-    { namespace: 'alice', root: 'https://gitlab.com' },
+    { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/john.doe.atom',
     'namespace',
-    { namespace: 'john.doe', root: 'https://gitlab.com' },
+    { namespace: 'john.doe', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab',
     'project',
-    { project: ['gitlab-org', 'gitlab'], root: 'https://gitlab.com' },
+    { project: ['gitlab-org', 'gitlab'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/issues',
     'project',
-    { project: ['gitlab-org', 'gitlab'], feature: ['issues'], root: 'https://gitlab.com' },
+    { project: ['gitlab-org', 'gitlab'], feature: ['issues'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep',
     'project',
     {
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
+      host: 'gitlab.com',
     },
   ],
   [
@@ -312,23 +317,24 @@ const rootPageCases: Array<PageCase> = [
     {
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       feature: ['issues'],
-      root: 'https://gitlab.com',
+      scheme: 'https',
+      host: 'gitlab.com',
     },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/commits/master',
     'branch',
-    { project: ['gitlab-org', 'gitlab'], branch: 'master', root: 'https://gitlab.com' },
+    { project: ['gitlab-org', 'gitlab'], branch: 'master', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/tree/main',
     'branch',
-    { project: ['gitlab-org', 'gitlab'], branch: 'main', root: 'https://gitlab.com' },
+    { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
     'branch',
-    { project: ['gitlab-org', 'gitlab'], branch: 'main', root: 'https://gitlab.com' },
+    { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
@@ -336,7 +342,8 @@ const rootPageCases: Array<PageCase> = [
     {
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
+      host: 'gitlab.com',
     },
   ],
   [
@@ -345,7 +352,8 @@ const rootPageCases: Array<PageCase> = [
     {
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
+      host: 'gitlab.com',
     },
   ],
   [
@@ -354,60 +362,73 @@ const rootPageCases: Array<PageCase> = [
     {
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
       branch: 'main',
-      root: 'https://gitlab.com',
+      scheme: 'https',
+      host: 'gitlab.com',
     },
   ],
   [
     'https://gitlab.com/group/tree',
     'project',
-    { project: ['group', 'tree'], root: 'https://gitlab.com' },
+    { project: ['group', 'tree'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://about.gitlab.com/blog/2024/05/01/some-post/',
     'project',
-    { project: ['blog', '2024', '05', '01', 'some-post'], root: 'https://about.gitlab.com' },
+    {
+      project: ['blog', '2024', '05', '01', 'some-post'],
+      scheme: 'https',
+      host: 'about.gitlab.com',
+    },
   ],
-  ['https://gitlab.com/0xa.atom', 'namespace', { namespace: '0xa', root: 'https://gitlab.com' }],
+  [
+    'https://gitlab.com/0xa.atom',
+    'namespace',
+    { namespace: '0xa', scheme: 'https', host: 'gitlab.com' },
+  ],
   [
     'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
     'project',
-    { project: ['bobgroup', 'bobapp'], feature: ['tags'], root: 'https://gitlab.com' },
+    { project: ['bobgroup', 'bobapp'], feature: ['tags'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.example.com/team',
     'namespace',
-    { namespace: 'team', root: 'https://gitlab.example.com' },
+    { namespace: 'team', scheme: 'https', host: 'gitlab.example.com' },
   ],
   [
     'https://gitlabtips.example.org/guides/ci-cache',
     'project',
-    { project: ['guides', 'ci-cache'], root: 'https://gitlabtips.example.org' },
+    { project: ['guides', 'ci-cache'], scheme: 'https', host: 'gitlabtips.example.org' },
   ],
   [
     'https://gitlab.example.com/user/repo',
     'project',
-    { project: ['user', 'repo'], root: 'https://gitlab.example.com' },
+    { project: ['user', 'repo'], scheme: 'https', host: 'gitlab.example.com' },
   ],
   [
     'https://gitlab.example.com/user/repo/-/issues',
     'project',
-    { project: ['user', 'repo'], feature: ['issues'], root: 'https://gitlab.example.com' },
+    { project: ['user', 'repo'], feature: ['issues'], scheme: 'https', host: 'gitlab.example.com' },
   ],
   [
     'https://gitlab.example.com/group',
     'namespace',
-    { namespace: 'group', root: 'https://gitlab.example.com' },
+    { namespace: 'group', scheme: 'https', host: 'gitlab.example.com' },
   ],
-  ['https://example.com/group', 'namespace', { namespace: 'group', root: 'https://example.com' }],
+  [
+    'https://example.com/group',
+    'namespace',
+    { namespace: 'group', scheme: 'https', host: 'example.com' },
+  ],
   [
     'https://example.com/group/project',
     'project',
-    { project: ['group', 'project'], root: 'https://example.com' },
+    { project: ['group', 'project'], scheme: 'https', host: 'example.com' },
   ],
   [
     'http://gitlab.example.com:8080/team',
     'namespace',
-    { namespace: 'team', root: 'http://gitlab.example.com:8080' },
+    { namespace: 'team', scheme: 'http', host: 'gitlab.example.com:8080' },
   ],
 ]
 
@@ -748,7 +769,7 @@ describe('gitlab', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.read(value, options)
 
         expect(page?.key).toBe(key)

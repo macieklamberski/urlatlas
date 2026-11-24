@@ -6,19 +6,37 @@ import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 // A board is self-hosted on any domain, so the table only builds its feeds.
 const feeds = feedRows([
-  { key: 'forum', main: '{root}/extern.php?action=feed&fid={forumId}&type=atom' },
-  { key: 'topic', main: '{root}/extern.php?action=feed&tid={topicId}&type=atom' },
-  { key: 'posts', main: '{root}/extern.php?action=feed&type=RSS', format: 'rss' },
-  { key: 'posts', main: '{root}/extern.php?action=feed&type=atom', format: 'atom' },
+  {
+    key: 'forum',
+    main: '{scheme}://{host}{/base*}/extern.php?action=feed&fid={forumId}&type=atom',
+  },
+  {
+    key: 'topic',
+    main: '{scheme}://{host}{/base*}/extern.php?action=feed&tid={topicId}&type=atom',
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}{/base*}/extern.php?action=feed&type=RSS',
+    format: 'rss',
+  },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}{/base*}/extern.php?action=feed&type=atom',
+    format: 'atom',
+  },
 ])
 
 // A board sits in a directory, which a page names with or without a script in it.
 const pages = pageRows([
-  { key: 'forum', main: '{root}/viewforum.php?id={forumId}' },
-  { key: 'topic', main: '{root}/viewtopic.php?id={topicId}' },
-  { key: 'board', main: '{root}' },
-  { key: 'board', main: '{root}/{script}{/tail*}', checks: { script: phpFileRegex } },
-  { key: 'board', main: '{root}/{page}', checks: { page: htmlFileRegex } },
+  { key: 'forum', main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}' },
+  { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}' },
+  { key: 'board', main: '{scheme}://{host}{/base*}' },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/{script}{/tail*}',
+    checks: { script: phpFileRegex },
+  },
+  { key: 'board', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
 ])
 
 export const fluxbb = {

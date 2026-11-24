@@ -94,29 +94,29 @@ const refusedPageValues: Array<string> = [
 ]
 
 const rootPageCases: Array<PageCase> = [
-  ['https://example.ucoz.ru/publ/', 'publ', { root: 'https://example.ucoz.ru' }],
-  ['https://example.ucoz.ru/Load/', 'load', { root: 'https://example.ucoz.ru' }],
-  ['https://example.ucoz.ru/forum/', 'forum', { root: 'https://example.ucoz.ru' }],
-  ['https://forum.example.ucoz.ru/', 'home', { root: 'https://forum.example.ucoz.ru' }],
-  ['https://example.ucoz.ru/news/', 'news', { root: 'https://example.ucoz.ru' }],
-  ['https://example.ucoz.ua/', 'home', { root: 'https://example.ucoz.ua' }],
-  ['https://example.ucoz.club/', 'home', { root: 'https://example.ucoz.club' }],
-  ['https://example.ucoz.site/', 'home', { root: 'https://example.ucoz.site' }],
-  ['http://example.ucoz.pl/', 'home', { root: 'http://example.ucoz.pl' }],
-  ['http://example.ucoz.co.uk/', 'home', { root: 'http://example.ucoz.co.uk' }],
-  ['https://www.ucoz.ru/', 'home', { root: 'https://www.ucoz.ru' }],
-  ['https://ucoz.ru/', 'home', { root: 'https://ucoz.ru' }],
-  ['https://example.com/', 'home', { root: 'https://example.com' }],
-  ['https://www.example.com/', 'home', { root: 'https://www.example.com' }],
-  ['https://example.org/', 'home', { root: 'https://example.org' }],
-  ['http://example.com/news/', 'news', { root: 'http://example.com' }],
+  ['https://example.ucoz.ru/publ/', 'publ', { scheme: 'https', host: 'example.ucoz.ru' }],
+  ['https://example.ucoz.ru/Load/', 'load', { scheme: 'https', host: 'example.ucoz.ru' }],
+  ['https://example.ucoz.ru/forum/', 'forum', { scheme: 'https', host: 'example.ucoz.ru' }],
+  ['https://forum.example.ucoz.ru/', 'home', { scheme: 'https', host: 'forum.example.ucoz.ru' }],
+  ['https://example.ucoz.ru/news/', 'news', { scheme: 'https', host: 'example.ucoz.ru' }],
+  ['https://example.ucoz.ua/', 'home', { scheme: 'https', host: 'example.ucoz.ua' }],
+  ['https://example.ucoz.club/', 'home', { scheme: 'https', host: 'example.ucoz.club' }],
+  ['https://example.ucoz.site/', 'home', { scheme: 'https', host: 'example.ucoz.site' }],
+  ['http://example.ucoz.pl/', 'home', { scheme: 'http', host: 'example.ucoz.pl' }],
+  ['http://example.ucoz.co.uk/', 'home', { scheme: 'http', host: 'example.ucoz.co.uk' }],
+  ['https://www.ucoz.ru/', 'home', { scheme: 'https', host: 'www.ucoz.ru' }],
+  ['https://ucoz.ru/', 'home', { scheme: 'https', host: 'ucoz.ru' }],
+  ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://www.example.com/', 'home', { scheme: 'https', host: 'www.example.com' }],
+  ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
+  ['http://example.com/news/', 'news', { scheme: 'http', host: 'example.com' }],
   [
     'https://example.com/forum/108-107-1',
     'forum-section',
-    { sectionId: '108', topic: '107-1', root: 'https://example.com' },
+    { sectionId: '108', topic: '107-1', scheme: 'https', host: 'example.com' },
   ],
-  ['https://example.ucoz.kz/forum/0-0-0-37', 'forum', { root: 'https://example.ucoz.kz' }],
-  ['http://www.example.ucoz.ru/news/rss', 'news', { root: 'http://www.example.ucoz.ru' }],
+  ['https://example.ucoz.kz/forum/0-0-0-37', 'forum', { scheme: 'https', host: 'example.ucoz.kz' }],
+  ['http://www.example.ucoz.ru/news/rss', 'news', { scheme: 'http', host: 'www.example.ucoz.ru' }],
 ]
 
 describe('ucoz', () => {
@@ -358,7 +358,7 @@ describe('ucoz', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { root: new URL(value).origin }
+        const options = { base: [] }
         const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.read(value, options)
 
         expect(page?.key).toBe(key)

@@ -12,30 +12,50 @@ const feedValues: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://example.org/c/news', 'channel', { name: 'news', root: 'https://example.org' }],
-  ['https://example.org/c/news/videos', 'channel', { name: 'news', root: 'https://example.org' }],
+  ['https://example.org/c/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/c/news/videos',
+    'channel',
+    { name: 'news', scheme: 'https', host: 'example.org' },
+  ],
   [
     'https://example.org/c/news@example.com',
     'channel',
-    { name: 'news@example.com', root: 'https://example.org' },
+    { name: 'news@example.com', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/video-channels/news',
     'channel',
-    { name: 'news', root: 'https://example.org' },
+    { name: 'news', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/accounts/alice', 'account', { name: 'alice', root: 'https://example.org' }],
-  ['https://example.org/a/alice', 'account', { name: 'alice', root: 'https://example.org' }],
-  ['https://example.org/A/alice', 'account', { name: 'alice', root: 'https://example.org' }],
+  [
+    'https://example.org/accounts/alice',
+    'account',
+    { name: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/a/alice',
+    'account',
+    { name: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/A/alice',
+    'account',
+    { name: 'alice', scheme: 'https', host: 'example.org' },
+  ],
   [
     'https://example.org/a/alice/video-channels',
     'account',
-    { name: 'alice', root: 'https://example.org' },
+    { name: 'alice', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/C/news', 'channel', { name: 'news', root: 'https://example.org' }],
-  ['https://example.org/c/caf%C3%A9', 'channel', { name: 'café', root: 'https://example.org' }],
-  ['https://example.org/w/abc123', 'instance', { root: 'https://example.org' }],
-  ['https://example.org/', 'instance', { root: 'https://example.org' }],
+  ['https://example.org/C/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/c/caf%C3%A9',
+    'channel',
+    { name: 'café', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/w/abc123', 'instance', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/', 'instance', { scheme: 'https', host: 'example.org' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -180,8 +200,11 @@ describe('peertube', () => {
       expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
     })
 
-    it('should build the instance feed under a root', () => {
-      const value = { root: 'https://example.org' }
+    it('should build the instance feed under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+      }
       const expected = 'https://example.org/feeds/videos.xml'
 
       expect(peertube.feeds.getFeedUrl('instance', value)).toBe(expected)
@@ -224,7 +247,7 @@ describe('peertube', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { root: new URL(value).origin }
+      const options = { base: [] }
       const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.read(value, options)
 
       expect(page?.key).toBe(key)
@@ -232,7 +255,7 @@ describe('peertube', () => {
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      const options = { root: URL.canParse(value) ? new URL(value).origin : '' }
+      const options = { base: [] }
 
       expect(peertube.pages.read(value, options)).toBeUndefined()
     })

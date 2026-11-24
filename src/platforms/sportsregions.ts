@@ -33,10 +33,13 @@ const feeds = feedRows([
 // by event type or group as its feed does.
 const pages = pageRows([
   { key: 'portal', main: 'https://sportsregions.fr{/tail*}' },
+  {
+    key: 'filtered-events',
+    main: '{scheme}://{host}/evenements?type_id={typeId}&groupe_id={groupId}',
+  },
+  { key: 'filtered-events', main: '{scheme}://{host}/evenements?type_id={typeId}' },
+  { key: 'filtered-events', main: '{scheme}://{host}/evenements?groupe_id={groupId}' },
   { key: 'club', main: '{scheme}://{host}{/tail*}' },
-  { key: 'filtered-events', main: '{root}/evenements?type_id={typeId}&groupe_id={groupId}' },
-  { key: 'filtered-events', main: '{root}/evenements?type_id={typeId}' },
-  { key: 'filtered-events', main: '{root}/evenements?groupe_id={groupId}' },
 ])
 
 export const sportsregions = {

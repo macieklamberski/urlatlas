@@ -30,13 +30,17 @@ const feeds = feedRows([
 // A thread page names its thread and a forum category page its category, after any title slug. A
 // site on its own domain is read under its origin.
 const pages = pageRows([
-  { key: 'thread', main: '{root}/forum/t-{threadId}{/tail*}', checks: { threadId: digitsRegex } },
+  {
+    key: 'thread',
+    main: '{scheme}://{host}/forum/t-{threadId}{/tail*}',
+    checks: { threadId: digitsRegex },
+  },
   {
     key: 'category',
-    main: '{root}/forum/c-{categoryId}{/tail*}',
+    main: '{scheme}://{host}/forum/c-{categoryId}{/tail*}',
     checks: { categoryId: digitsRegex },
   },
-  { key: 'site', main: '{root}{/tail*}' },
+  { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const wikidot = {

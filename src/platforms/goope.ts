@@ -78,15 +78,15 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },
   {
     key: 'members',
-    main: '{root}/shokokai/member{/tail*}',
-    aliases: ['{root}/t_{templateId}/shokokai/member{/tail*}'],
+    main: '{scheme}://{host}/shokokai/member{/tail*}',
+    aliases: ['{scheme}://{host}/t_{templateId}/shokokai/member{/tail*}'],
   },
   {
     key: 'association',
-    main: '{root}/shokokai{/tail*}',
-    aliases: ['{root}/t_{templateId}/shokokai{/tail*}'],
+    main: '{scheme}://{host}/shokokai{/tail*}',
+    aliases: ['{scheme}://{host}/t_{templateId}/shokokai{/tail*}'],
   },
-  { key: 'site', main: '{root}{/tail*}' },
+  { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const goope = {
