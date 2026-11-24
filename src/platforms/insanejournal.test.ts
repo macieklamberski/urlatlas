@@ -212,18 +212,33 @@ const feedBuildCases: Array<[InsanejournalKey, FeedFormat, UrlParams, string]> =
   [
     'posts-tag',
     'rss',
-    { journal: 'alice', tag: 'photography' },
+    { scheme: 'https', journal: 'alice', tag: 'photography' },
     'https://alice.insanejournal.com/data/rss?tag=photography',
   ],
   [
     'posts-tag',
     'atom',
-    { journal: 'alice', tag: 'photography' },
+    { scheme: 'https', journal: 'alice', tag: 'photography' },
     'https://alice.insanejournal.com/data/atom?tag=photography',
   ],
-  ['posts', 'rss', { journal: 'alice' }, 'https://alice.insanejournal.com/data/rss'],
-  ['posts', 'atom', { journal: 'alice' }, 'https://alice.insanejournal.com/data/atom'],
-  ['userpics', 'atom', { journal: 'alice' }, 'https://alice.insanejournal.com/data/userpics'],
+  [
+    'posts',
+    'rss',
+    { scheme: 'https', journal: 'alice' },
+    'https://alice.insanejournal.com/data/rss',
+  ],
+  [
+    'posts',
+    'atom',
+    { scheme: 'https', journal: 'alice' },
+    'https://alice.insanejournal.com/data/atom',
+  ],
+  [
+    'userpics',
+    'atom',
+    { scheme: 'https', journal: 'alice' },
+    'https://alice.insanejournal.com/data/userpics',
+  ],
 ]
 
 describe('insanejournal', () => {
@@ -390,13 +405,19 @@ describe('insanejournal', () => {
     })
 
     it('should return undefined for the posts feed of a journal name that is no host label', () => {
-      const value = { journal: 'a b' }
+      const value = {
+        scheme: 'https',
+        journal: 'a b',
+      }
 
       expect(insanejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
     })
 
     it('should return undefined for the posts feed of a dotted journal name', () => {
-      const value = { journal: 'robots.txt' }
+      const value = {
+        scheme: 'https',
+        journal: 'robots.txt',
+      }
 
       expect(insanejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
     })
