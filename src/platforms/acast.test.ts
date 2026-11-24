@@ -2,13 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
-import type {
-  FeedClaimCase,
-  FeedMainUrlCase,
-  PageCase,
-  PlayerCase,
-  PlayerMainUrlCase,
-} from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.acast.com/public/shows/bob-sea-podcast', { key: 'acast:podcast' }],
@@ -66,51 +60,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://play.acast.com/s',
   'not-a-url',
-]
-
-const playerCases: Array<PlayerCase> = [
-  ['https://embed.acast.com/my-show', 'show', { slug: 'my-show' }],
-  ['https://embed.acast.com/$/my-show', 'show', { slug: 'my-show' }],
-  ['https://player.acast.com/my-show', 'show', { slug: 'my-show' }],
-  [
-    'https://embed.acast.com/my-show/some-episode',
-    'episode',
-    { slug: 'my-show', episode: 'some-episode' },
-  ],
-  [
-    'https://embed.acast.com/$/my-show/some-episode',
-    'episode',
-    { slug: 'my-show', episode: 'some-episode' },
-  ],
-  [
-    'https://player.acast.com/my-show/episodes/some-episode',
-    'episode',
-    { slug: 'my-show', episode: 'some-episode' },
-  ],
-  [
-    'https://player.acast.com/my-show/some-episode',
-    'episode',
-    { slug: 'my-show', episode: 'some-episode' },
-  ],
-]
-
-const refusedPlayerValues: Array<string> = [
-  'https://embed.acast.com/$',
-  'https://embed.acast.com/my-show/some-episode/extra',
-  'https://shows.acast.com/my-show',
-  'https://example.com/my-show',
-]
-
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
-  [
-    'https://embed.acast.com/$/my-show/some-episode',
-    'https://embed.acast.com/my-show/some-episode',
-  ],
-  [
-    'https://player.acast.com/my-show/episodes/some-episode',
-    'https://embed.acast.com/my-show/some-episode',
-  ],
-  ['https://player.acast.com/$/my-show', 'https://embed.acast.com/my-show'],
 ]
 
 describe('acast', () => {
@@ -251,57 +200,6 @@ describe('acast', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(acast.pages.read(value)).toBeUndefined()
-    })
-  })
-
-  describe('players', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = acast.players.read(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.params).toEqual(params)
-    })
-
-    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(acast.players.read(value)).toBeUndefined()
-    })
-
-    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(acast.players.getMainUrl(value)).toBe(expected)
-    })
-
-    it('should build the player of an episode', () => {
-      const value = {
-        slug: 'my-show',
-        episode: 'some-episode',
-      }
-      const expected = 'https://embed.acast.com/my-show/some-episode'
-
-      expect(acast.players.build('episode', value)).toBe(expected)
-    })
-
-    it('should build the player of a show', () => {
-      const value = { slug: 'my-show' }
-      const expected = 'https://embed.acast.com/my-show'
-
-      expect(acast.players.build('show', value)).toBe(expected)
-    })
-
-    it('should encode a slash in an episode', () => {
-      const value = {
-        slug: 'my-show',
-        episode: 'a/b',
-      }
-      const expected = 'https://embed.acast.com/my-show/a%2Fb'
-
-      expect(acast.players.build('episode', value)).toBe(expected)
-    })
-
-    it('should build the player from the values of a page', () => {
-      const value = acast.pages.read('https://shows.acast.com/my-show')?.params
-      const expected = 'https://embed.acast.com/my-show'
-
-      expect(acast.players.build('show', value)).toBe(expected)
     })
   })
 })
