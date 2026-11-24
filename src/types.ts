@@ -169,8 +169,8 @@ export type UrlMatch<Key extends string, Row> = Key extends Key ? UrlKeyMatch<Ke
 
 export type UrlKeyMatch<Key extends string, Row> = {
   key: Key
-  // The values read, decoded. The segments a row's `{/tail*}` took are no value: only the checks see
-  // them, as `tail`. A URL with a tail is not exact and has no main URL.
+  // The values read, decoded. The segments a row's `{/tail*}` took are no value: only the checks
+  // see them, as `tail`. A URL with a tail is not exact and has no main URL.
   params: KeyValues<Key, Row>
   row: Row
   isAlias: boolean
