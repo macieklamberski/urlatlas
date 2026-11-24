@@ -53,7 +53,7 @@ export type TemplateParam = {
 }
 
 // A template read into its parts. Its text writes a list as `{/name*}` and the open tail as
-// `{/tail*}`, in either spelling the template has.
+// `{/tail*}`.
 export type ParsedTemplate = {
   text: string
   scheme: string
@@ -105,12 +105,14 @@ export const trailingSlashRegex = /\/$/
 const templateRegex =
   /^(https?|\{scheme\}):\/\/((?:[^/?#{]|\{[^/{}]*\})+)((?:\/|\{\/)[^?#]*)?(\?(?!\?)[^#]*)?$/i
 const expressionRegex = /\{([^{}]*)\}/g
-// The old spelling of a list and of the open tail, behind a slash: `/{name*}` and `/{*}`. The
-// slashes after the scheme are no path.
-const oldListRegex = /(?<!\/)\/\{(\w*)\*\}/g
-// A value, a list behind its slash, and `{*}` anywhere else than behind a slash, which a row
-// refuses as an open tail out of place.
-const plainExpressionRegex = /^(?:\w+|\/\w+\*|\*)$/
+// An old spelling of a list and of the open tail, with the slash in front of the brace: `/{name*}`
+// and `/{*}`. The slashes after the scheme are no path.
+const oldListRegex = /(?<!\/)\/\{(\w*)\*\}/
+// The old spellings of the open tail anywhere else and of a passed query.
+const oldTail = '{*}'
+const oldQuery = '?{query}'
+// A value, and a list with its slash.
+const plainExpressionRegex = /^(?:\w+|\/\w+\*)$/
 const queryExpressionRegex = /^\?\w+\*$/
 const strayPercentRegex = /%(?![0-9a-f]{2})/gi
 // A scheme and host with no path, where a parser reads the path `/` before a query.
@@ -124,7 +126,6 @@ export const schemePlaceholder = '{scheme}'
 // The folder a site sits in, `{/base*}` behind the host.
 export const basePlaceholder = '{/base*}'
 // The open tail: `{/tail*}` at the end of a path, which checks see as the value `tail`.
-export const openTailMark = '{*}'
 export const openTailName = 'tail'
 export const openTailSuffix = '{/tail*}'
 
@@ -173,8 +174,8 @@ const getPlaceholderValue = (params: UrlParams, placeholder: string): UrlValue |
   return segments
 }
 
-// A path with each list written as the old spelling has it, `/{name*}`, so it splits into its
-// segments at every slash.
+// A path with the slash of each list moved in front of its brace, `/{name*}`, so it splits into
+// its segments at every slash.
 export const splitPath = (path: string): Array<string> => {
   return path.replaceAll('{/', '/{').split('/')
 }
@@ -290,31 +291,45 @@ export const toRegexSource = (
     .join('')
 }
 
-// A template in the one spelling the engine reads: `/{name*}` as `{/name*}` and `/{*}` as
-// `{/tail*}`. Any other operator or modifier is refused.
-const toTemplateText = (template: string): string => {
-  const text = template.replace(oldListRegex, (_list, name: string) => {
-    return `{/${name || openTailName}*}`
-  })
+// An old spelling is refused with the one that replaces it, and any operator or modifier but a
+// list with its slash.
+const checkExpressions = (template: string): void => {
+  const throwOldSpelling = (expression: string, spelling: string): never => {
+    throw new Error(t(locales.errors.oldTemplateSpelling, { template, expression, spelling }))
+  }
+  const oldList = oldListRegex.exec(template)
 
-  return text.replace(expressionRegex, (expression, body: string) => {
-    if (plainExpressionRegex.test(body)) {
-      return expression
+  if (oldList) {
+    throwOldSpelling(oldList[0], `{/${oldList[1] || openTailName}*}`)
+  }
+
+  if (template.includes(oldQuery)) {
+    throwOldSpelling(oldQuery, '{?query*}')
+  }
+
+  for (const [expression, body] of template.matchAll(expressionRegex)) {
+    if (expression === oldTail) {
+      throwOldSpelling(oldTail, openTailSuffix)
     }
 
-    // A passed query is no part of the core, so `{?query*}` is refused as `?{query}` is.
+    if (plainExpressionRegex.test(body)) {
+      continue
+    }
+
+    // A passed query is no part of the core, so `{?query*}` is refused.
     if (queryExpressionRegex.test(body)) {
       throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
     }
 
     throw new Error(t(locales.errors.unsupportedTemplateExpression, { template, expression }))
-  })
+  }
 }
 
-// A template as its scheme, host, path and query parameters, in either spelling.
+// A template as its scheme, host, path and query parameters.
 export const parseTemplate = (template: string): ParsedTemplate => {
-  const text = toTemplateText(template)
-  const match = templateRegex.exec(text)
+  checkExpressions(template)
+
+  const match = templateRegex.exec(template)
 
   if (!match) {
     throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
@@ -324,7 +339,7 @@ export const parseTemplate = (template: string): ParsedTemplate => {
   const isOpen = givenPath.endsWith(openTailSuffix)
   const entries = search ? [...toSearchParams(parseQuery(search))] : []
 
-  // A placeholder fills a value and never names a parameter, as `?{query}` or `?%7Bquery%7D`.
+  // A placeholder fills a value and never names a parameter, as `?{name}` or `?%7Bname%7D`.
   if (entries.some(([name]) => name.includes('{'))) {
     throw new Error(t(locales.errors.invalidFeedTemplate, { template }))
   }
@@ -357,7 +372,7 @@ export const parseTemplate = (template: string): ParsedTemplate => {
   const path = isOpen ? givenPath.slice(0, -openTailSuffix.length) : givenPath
 
   return {
-    text,
+    text: template,
     scheme,
     host,
     path,

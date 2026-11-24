@@ -2981,9 +2981,7 @@ describe('defineUrls', () => {
         return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}{/tail*}/issues' }])
       }
 
-      expect(throwing).toThrow(
-        'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-      )
+      expect(throwing).toThrow('The repo row writes {/tail*} elsewhere than at the end of its path')
     })
 
     it('should throw for an open tail in the query', () => {
@@ -2991,9 +2989,7 @@ describe('defineUrls', () => {
         return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}?tab={/tail*}' }])
       }
 
-      expect(throwing).toThrow(
-        'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-      )
+      expect(throwing).toThrow('The repo row writes {/tail*} elsewhere than at the end of its path')
     })
 
     it('should throw for two open tails in one path', () => {
@@ -3001,9 +2997,7 @@ describe('defineUrls', () => {
         return defineUrls([{ key: 'repo', main: 'https://example.com/{owner}{/tail*}{/tail*}' }])
       }
 
-      expect(throwing).toThrow(
-        'The repo row writes {*} elsewhere than at the end of its path, behind a slash',
-      )
+      expect(throwing).toThrow('The repo row writes {/tail*} elsewhere than at the end of its path')
     })
 
     it('should throw for an open tail in a path with a value of several segments', () => {
@@ -3012,7 +3006,7 @@ describe('defineUrls', () => {
       }
 
       expect(throwing).toThrow(
-        'The docs row writes {*} in a path with page, which takes several segments, so the two are split by a guess',
+        'The docs row writes {/tail*} in a path with page, which takes several segments, so the two are split by a guess',
       )
     })
 
@@ -3021,7 +3015,7 @@ describe('defineUrls', () => {
         return defineUrls([{ key: 'repo', main: 'https://example.com/{tail}{/tail*}' }])
       }
 
-      expect(throwing).toThrow('The repo row names a value tail, which {*} is read as')
+      expect(throwing).toThrow('The repo row names a value tail, which {/tail*} is read as')
     })
 
     it('should read a path of 20,000 segments within a second', () => {
