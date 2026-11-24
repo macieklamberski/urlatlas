@@ -13,7 +13,6 @@ const isUsername = (value: string): boolean => {
 
 const checks = { albumId: digitsRegex, username: isUsername }
 
-// An album id is digits.
 const feeds = feedRows([
   { key: 'channel', main: 'https://vimeo.com/channels/{channel}/videos/rss' },
   { key: 'group', main: 'https://vimeo.com/groups/{group}/videos/rss' },

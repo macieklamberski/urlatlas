@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['r.goope.jp'], tenants: ['goope.jp'] }
 
-// A template id is digits.
 const checks = { templateId: digitsRegex }
 
 // A page under a `t_{id}` template segment links the plain feeds, so the template rows only claim.

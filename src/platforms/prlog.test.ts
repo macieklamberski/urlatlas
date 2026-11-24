@@ -70,9 +70,9 @@ describe('prlog', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the feed of a pressroom', () => {
+    it('should build the feed of a pressroom with the id in lowercase', () => {
       const value = { pressroomId: 'Example_Co' }
-      const expected = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+      const expected = 'https://pressroom.prlog.org/example_co/latest.xml'
 
       expect(prlog.feeds.getFeedUrl('press-releases', value)).toBe(expected)
     })
@@ -88,7 +88,7 @@ describe('prlog', () => {
     it('should return the feed of a pressroom with its hint', () => {
       const value = { pressroomId: 'Example_Co' }
       const expected: FeedEntry = {
-        uri: 'https://pressroom.prlog.org/Example_Co/latest.xml',
+        uri: 'https://pressroom.prlog.org/example_co/latest.xml',
         hint: { key: 'prlog:press-releases' },
       }
 

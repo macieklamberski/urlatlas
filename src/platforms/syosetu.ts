@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['mypage.syosetu.com'] }
 
-// A writer id is digits.
 const checks = { writerId: digitsRegex }
 
 const feeds = feedRows([

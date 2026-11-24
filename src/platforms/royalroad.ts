@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['royalroad.com', 'www.royalroad.com'] }
 
-// A fiction id is digits.
 const checks = { fictionId: digitsRegex }
 
 // The fiction page advertises /syndication/{id}. The chapter page links /fiction/syndication/{id},

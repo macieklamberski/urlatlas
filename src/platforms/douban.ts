@@ -15,7 +15,6 @@ const hosts = {
   ],
 }
 
-// A subject id is digits.
 const checks = { subjectId: digitsRegex }
 
 const feeds = feedRows([

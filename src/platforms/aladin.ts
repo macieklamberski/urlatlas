@@ -6,7 +6,6 @@ import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.aladin.co.kr'] }
 
-// A category id is digits.
 // A username carries no dot: a dotted segment such as ScriptResource.axd is a file of the site.
 const checks = { username: dotlessRegex, categoryId: digitsRegex }
 

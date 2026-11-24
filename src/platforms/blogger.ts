@@ -2,7 +2,7 @@ import { decodePercent, isAnyOf, parseUrl } from 'trousse'
 import type { FeedFormat, FeedHint, Platform, UrlReadOptions } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
-import { cutHref, parseQuery, type QueryPair, writeHref } from '../utils/queries.js'
+import { cutHref, parseQuery, type QueryPair, writeQuery } from '../utils/queries.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { defineUrls } from '../utils/tables.js'
 
@@ -55,7 +55,7 @@ const dropDefaultAlt = (url: URL): string => {
 
   const keptPairs = otherPairs.filter((pair) => pair.text)
 
-  return writeHref(parts, keptPairs)
+  return `${parts.base}${writeQuery(keptPairs)}${parts.hash}`
 }
 
 type AltMatch = {
