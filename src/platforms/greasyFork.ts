@@ -9,7 +9,7 @@ import { digitsRegex } from '../utils/urls.js'
 const hosts = { exact: ['greasyfork.org', 'sleazyfork.org'] }
 const feedHosts = ['api.greasyfork.org', 'api.sleazyfork.org']
 
-// The first path segment is a locale, as `en` or `zh-CN`, and a user id is digits.
+// The first path segment is a locale, as `en` or `zh-CN`.
 const checks = { locale: isLocale, userId: digitsRegex }
 
 // The feeds answer with a redirect to an HTML page without a locale in the path. A user feed lists

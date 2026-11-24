@@ -1,4 +1,4 @@
-import { getRegistrableDomain, getSubdomain, isAnyOf, isBrandDomainOf } from 'trousse'
+import { getRegistrableDomain, isBrandDomainOf } from 'trousse'
 import type { UrlHostCheck } from '../types.js'
 
 export const digitsRegex = /^\d+$/
@@ -30,23 +30,4 @@ export const getBrandDomainCheck = (brands: string | ReadonlyArray<string>): Url
 
     return getRegistrableDomain(url) === host.toLowerCase() && isBrandDomainOf(url, brands)
   }
-}
-
-// The subdomain a platform gives one of its users: a single label other than `www`, which is the
-// platform's own site everywhere.
-export const getTenantSubdomain = (
-  url: string | URL,
-  tenantDomains: Array<string | RegExp>,
-): string | undefined => {
-  const subdomain = getSubdomain(url, tenantDomains)
-
-  if (!subdomain || subdomain.includes('.')) {
-    return
-  }
-
-  if (isAnyOf(subdomain, 'www')) {
-    return
-  }
-
-  return subdomain
 }

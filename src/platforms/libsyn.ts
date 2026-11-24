@@ -18,7 +18,6 @@ const isShowLabel = (slug: string, params: Record<string, string>): boolean => {
   return isShowHost(`${slug}.${params.domain}`)
 }
 
-// A show id is digits.
 const checks = { showId: digitsRegex, host: isShowHost }
 
 const feeds = feedRows([

@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['www.ximalaya.com', 'ximalaya.com'] }
 
-// An album id is digits.
 const checks = { albumId: digitsRegex }
 
 const feeds = feedRows([{ key: 'album', main: 'https://www.ximalaya.com/album/{albumId}.xml' }])

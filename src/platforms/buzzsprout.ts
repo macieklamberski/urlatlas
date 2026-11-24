@@ -7,7 +7,6 @@ import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['buzzsprout.com', 'www.buzzsprout.com'] }
 
-// A podcast id is digits.
 const checks = { podcastId: digitsRegex }
 
 const feeds = feedRows([

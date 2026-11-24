@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['geoblog.pl'] }
 
-// A trip id is digits.
 const checks = { tripId: digitsRegex }
 
 const feeds = feedRows([{ key: 'trip', main: '{scheme}://{host}/podroz/rss/{tripId}.xml' }])

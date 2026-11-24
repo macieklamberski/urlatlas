@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['blog.jp', 'doorblog.jp', 'ldblog.jp', 'livedoor.biz'] }
 
-// A category id is digits.
 const checks = { category: digitsRegex }
 
 const feeds = feedRows([

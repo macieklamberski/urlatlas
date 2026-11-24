@@ -7,7 +7,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['webtoons.com', 'www.webtoons.com', 'm.webtoons.com'] }
 
-// A title number is digits.
 const checks = { language: isLocale, titleNo: digitsRegex }
 
 const feeds = feedRows([

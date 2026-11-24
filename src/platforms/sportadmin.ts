@@ -9,7 +9,6 @@ const hosts = { tenants: ['web.sportadmin.se'] }
 // The app and the web layout.
 const layoutRegex = /^(?:app|web)$/i
 
-// A section id is digits.
 const checks = { sectionId: digitsRegex }
 
 const feeds = feedRows([

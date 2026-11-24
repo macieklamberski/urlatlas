@@ -2,9 +2,9 @@ import { type Browser, chromium } from 'playwright'
 import { decodePercent, isHostOrSubdomainOf, parseUrl, sleep } from 'trousse'
 import * as constants from './constants.js'
 
-export const timeoutMs = 30_000
-export const delayMs = 1_000
-export const userAgent = 'Feedintel (https://github.com/macieklamberski/feedintel)'
+const timeoutMs = 30_000
+const delayMs = 1_000
+const userAgent = 'Feedintel (https://github.com/macieklamberski/feedintel)'
 // Akamai on GCS-web answers 403 to the headless shell and to a user agent that names HeadlessChrome.
 // The full Chromium build in headless mode with a desktop Chrome user agent passes.
 const browserUserAgent =
@@ -16,17 +16,9 @@ const fallbackStatuses = [403, 408, 413, 429, 500, 502, 503, 504]
 // A retry does not change that, so a 404 goes to the browser without one.
 const browserFallbackStatuses = [...fallbackStatuses, 404]
 
-export type FetchResult = {
+type FetchResult = {
   status: number
-  statusText: string
   body: string
-  headers: Headers
-  url: string
-}
-
-export type FetchOptions = {
-  method?: string
-  headers?: Record<string, string>
 }
 
 // Reddit answers 429 past one anonymous request per minute per IP.
@@ -46,42 +38,35 @@ const waitForReddit = async (url: string) => {
   }
 }
 
-const fetchOnce = async (url: string, options?: FetchOptions) => {
+const fetchOnce = async (url: string) => {
   await waitForReddit(url)
 
   return fetch(url, {
-    method: options?.method ?? 'GET',
-    headers: { 'User-Agent': userAgent, ...options?.headers },
+    headers: { 'User-Agent': userAgent },
     signal: AbortSignal.timeout(timeoutMs),
     proxy: constants.fetchProxy,
   })
 }
 
-const fetchWithRetry = async (url: string, options?: FetchOptions): Promise<FetchResult> => {
-  let response = await fetchOnce(url, options)
+const fetchWithRetry = async (url: string): Promise<FetchResult> => {
+  let response = await fetchOnce(url)
 
   for (const retryDelayMs of retryDelaysMs) {
     if (!fallbackStatuses.includes(response.status)) {
       break
     }
     await sleep(retryDelayMs)
-    response = await fetchOnce(url, options)
+    response = await fetchOnce(url)
   }
 
   return {
     status: response.status,
-    statusText: response.statusText,
     body: await response.text(),
-    headers: response.headers,
-    url: response.url,
   }
 }
 
-const fetchWithBrowser = async (url: string, options?: FetchOptions): Promise<FetchResult> => {
-  const context = await (await getBrowser()).newContext({
-    userAgent: browserUserAgent,
-    extraHTTPHeaders: options?.headers,
-  })
+const fetchWithBrowser = async (url: string): Promise<FetchResult> => {
+  const context = await (await getBrowser()).newContext({ userAgent: browserUserAgent })
   try {
     const page = await context.newPage()
     const response = await page.goto(url, {
@@ -95,32 +80,26 @@ const fetchWithBrowser = async (url: string, options?: FetchOptions): Promise<Fe
 
     return {
       status: response.status(),
-      statusText: response.statusText(),
       body: await response.text(),
-      headers: new Headers(response.headers()),
-      url: response.url(),
     }
   } finally {
     await context.close()
   }
 }
 
-export const fetchWithFallback = async (
-  url: string,
-  options?: FetchOptions,
-): Promise<FetchResult> => {
+export const fetchWithFallback = async (url: string): Promise<FetchResult> => {
   try {
-    const result = await fetchWithRetry(url, options)
+    const result = await fetchWithRetry(url)
     if (!browserFallbackStatuses.includes(result.status)) {
       return result
     }
     try {
-      return await fetchWithBrowser(url, options)
+      return await fetchWithBrowser(url)
     } catch {
       return result
     }
   } catch {
-    return await fetchWithBrowser(url, options)
+    return await fetchWithBrowser(url)
   }
 }
 
@@ -143,7 +122,7 @@ const parseProxy = (url: string | undefined) => {
   }
 }
 
-export const getBrowser = async () => {
+const getBrowser = async () => {
   if (!browser) {
     browser = await chromium.launch({
       channel: 'chromium',
@@ -153,7 +132,7 @@ export const getBrowser = async () => {
   return browser
 }
 
-export const closeBrowser = async () => {
+const closeBrowser = async () => {
   await browser?.close()
   browser = undefined
 }

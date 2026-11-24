@@ -6,7 +6,6 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['omeka.net'] }
 
-// An item id is digits.
 const checks = { id: digitsRegex }
 
 // A site on a custom domain is known only by its marker, so its feeds are built in resolve, under
