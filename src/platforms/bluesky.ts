@@ -1,7 +1,8 @@
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -18,8 +19,15 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{handle}/{*}' }])
 
+// The player lives on embed.bsky.app alone, whatever host the post was read on. It answers 400 to
+// a handle and takes a DID.
+const players = playerRows([
+  { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
+])
+
 export const bluesky = {
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts }),
+  players: defineUrls(players),
 } satisfies Platform
