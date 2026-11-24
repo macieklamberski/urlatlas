@@ -97,23 +97,31 @@ describe('prlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write a pressroom feed over http as its main URL', () => {
+    it('should write a pressroom feed over http as its main URL with the id in lowercase', () => {
       const value = 'http://pressroom.prlog.org/Example_Co/latest.xml'
-      const expected = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+      const expected = 'https://pressroom.prlog.org/example_co/latest.xml'
+
+      expect(getMainFeedUrl(value, [prlog])).toBe(expected)
+    })
+
+    it('should write a pressroom id in any case as its lowercase main URL', () => {
+      const value = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+      const expected = 'https://pressroom.prlog.org/example_co/latest.xml'
 
       expect(getMainFeedUrl(value, [prlog])).toBe(expected)
     })
 
     it('should return undefined for a pressroom feed already on its main URL', () => {
-      const value = 'https://pressroom.prlog.org/Example_Co/latest.xml'
+      const value = 'https://pressroom.prlog.org/example_co/latest.xml'
 
       expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
     })
 
-    it('should return undefined for a pressroom feed with a tracking query', () => {
+    it('should keep a tracking query beside the lowercase pressroom id', () => {
       const value = 'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example'
+      const expected = 'https://pressroom.prlog.org/example_co/latest.xml?utm_source=example'
 
-      expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [prlog])).toBe(expected)
     })
 
     it('should return undefined for another host', () => {
