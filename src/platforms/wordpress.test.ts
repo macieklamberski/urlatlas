@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { wordpress } from './wordpress.js'
 
 const feedSiteValues: Array<string> = [
@@ -562,6 +562,32 @@ const feedPageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
       hint: { key: 'wordpress:post-comments', format: 'atom' },
     },
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://home.blog/feed/', 'platform-feed', {}],
+  ['https://Home.blog/feed', 'platform-feed', {}],
+  ['https://dave.hypotheses.org/1009', 'post', { scheme: 'https', blog: 'dave', postId: '1009' }],
+  [
+    'https://dave.hypotheses.org/1009/comments',
+    'site',
+    { scheme: 'https', host: 'dave.hypotheses.org' },
+  ],
+  ['https://example.home.blog/', 'site', { scheme: 'https', host: 'example.home.blog' }],
+  [
+    'http://example.wordpress.com/2024/05/post/',
+    'site',
+    { scheme: 'http', host: 'example.wordpress.com' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://home.blog/',
+  'https://hypotheses.org/',
+  'https://www.example.wordpress.com/',
+  'https://a.b.wordpress.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('wordpress', () => {
@@ -1148,6 +1174,19 @@ describe('wordpress', () => {
       const value = 'https://example.com/?feed=rss2'
 
       expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = wordpress.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(wordpress.pages.read(value)).toBeUndefined()
     })
   })
 })

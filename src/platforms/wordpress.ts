@@ -120,6 +120,8 @@ const checks = {
 }
 const dateArchiveChecks = { date: isDateArchive }
 
+const pageChecks = { postId: digitsRegex }
+
 // The site-wide comments feed takes its query form from the site root, not /comments. Without
 // pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
 const feeds = feedRows([
@@ -173,7 +175,13 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. On
+// hypotheses.org a post lives at /{postId}, so a path of digits there is a post.
+const pages = pageRows([
+  { key: 'platform-feed', main: 'https://home.blog/feed/' },
+  { key: 'post', main: '{scheme}://{blog}.hypotheses.org/{postId}' },
+  { key: 'site', main: '{scheme}://{host}{/tail*}' },
+])
 
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
@@ -183,5 +191,5 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
 export const wordpress = {
   hosts,
   feeds: defineWordpressFeeds(hosts),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform
