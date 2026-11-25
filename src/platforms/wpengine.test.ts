@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { wpengine } from './wpengine.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,6 +20,22 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.wpenginepowered.com/2024/06/feed/rdf/',
     { key: 'wordpress:date-archive', format: 'rdf' },
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.wpenginepowered.com/tag/news/',
+    'site',
+    { scheme: 'https', host: 'example.wpenginepowered.com' },
+  ],
+  ['https://example.wpengine.com/', 'site', { scheme: 'https', host: 'example.wpengine.com' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://wpengine.com/',
+  'https://a.b.wpengine.com/',
+  'https://example.wordpress.com/',
+  'not-a-url',
 ]
 
 describe('wpengine', () => {
@@ -121,6 +137,19 @@ describe('wpengine', () => {
       const value = 'https://example.wordpress.com/?feed=rss2'
 
       expect(getMainFeedUrl(value, [wpengine])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = wpengine.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(wpengine.pages.read(value)).toBeUndefined()
     })
   })
 })

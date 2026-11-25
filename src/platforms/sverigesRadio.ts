@@ -35,10 +35,16 @@ const feeds = feedRows([
   { key: 'traffic', main: 'https://api.sr.se/api/rss/traffic/{areaId}' },
 ])
 
-const pages = pageRows([])
+// A legacy page names its program by id alone, on any path. A program page redirects to
+// /poddar/{slug}.
+const pages = pageRows([
+  { key: 'legacy-program', main: '{scheme}://{host}{/tail*}?programid={programId}' },
+  { key: 'program', main: '{scheme}://{host}/poddar/{slug}{/tail*}' },
+  { key: 'program', main: '{scheme}://{host}/{slug}{/tail*}' },
+])
 
 export const sverigesRadio = {
   hosts,
   feeds: defineFeedUrls('sveriges-radio', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

@@ -45,15 +45,16 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://example.blog.shinobi.jp/', 'blog', { blog: 'example' }],
   ['http://another.blog.shinobi.jp/Entry/1/', 'blog', { blog: 'another' }],
-  ['https://blog.shinobi.jp/', 'portal', {}],
+  ['https://blog.shinobi.jp/', 'portal', { scheme: 'https', host: 'blog.shinobi.jp' }],
+  ['https://www.blog.shinobi.jp/', 'portal', { scheme: 'https', host: 'www.blog.shinobi.jp' }],
+  [
+    'https://www.example.blog.shinobi.jp/',
+    'portal',
+    { scheme: 'https', host: 'www.example.blog.shinobi.jp' },
+  ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://www.blog.shinobi.jp/',
-  'https://www.example.blog.shinobi.jp/',
-  'https://example.3rin.net/',
-  'not-a-url',
-]
+const refusedPageValues: Array<string> = ['https://example.3rin.net/', 'not-a-url']
 
 describe('shinobi', () => {
   describe('getFeedHint', () => {

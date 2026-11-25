@@ -123,6 +123,7 @@ import { pinterest } from './platforms/pinterest.js'
 import { podbean } from './platforms/podbean.js'
 import { podcloud } from './platforms/podcloud.js'
 import { podigee } from './platforms/podigee.js'
+import { podlove } from './platforms/podlove.js'
 import { postachio } from './platforms/postachio.js'
 import { posthaven } from './platforms/posthaven.js'
 import { powerpress } from './platforms/powerpress.js'
@@ -312,6 +313,7 @@ export const defaultPlatforms: Array<Platform> = [
   podbean,
   podcloud,
   podigee,
+  podlove,
   postachio,
   posthaven,
   powerpress,

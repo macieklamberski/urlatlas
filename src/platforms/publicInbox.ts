@@ -7,6 +7,18 @@ import { feedRows, pageRows } from '../utils/rows.js'
 // from curl with 403, while its feeds still answer.
 const hosts = { exact: ['lore.kernel.org'] }
 
+// A file at the root, such as the list of inboxes, is no inbox.
+const fileRegex = /^.*\.(?:html?|txt|json|xml|ico)$/i
+
+// Every Message-ID carries an `@`, and no route segment of an inbox does.
+const messageIdRegex = /^.*@.*$/
+
+const isInbox = (value: string): boolean => {
+  return !fileRegex.test(value)
+}
+
+const pageChecks = { inbox: isInbox, base: isInbox, messageId: messageIdRegex }
+
 const feeds = feedRows([
   { key: 'messages', main: 'https://lore.kernel.org/{inbox}/new.atom' },
   { key: 'thread', main: 'https://lore.kernel.org/{inbox}/{messageId}/t.atom' },
@@ -17,10 +29,17 @@ const feeds = feedRows([
   { key: 'thread', main: '{scheme}://{host}{/base*}/{messageId}/t.atom', isBuildOnly: true },
 ])
 
-const pages = pageRows([])
+// An inbox on lore.kernel.org is its first segment. Elsewhere an inbox can sit at any depth, and
+// the caller passes its path as the folder.
+const pages = pageRows([
+  { key: 'message', main: 'https://lore.kernel.org/{inbox}/{messageId}{/tail*}' },
+  { key: 'inbox', main: 'https://lore.kernel.org/{inbox}{/tail*}' },
+  { key: 'message', main: '{scheme}://{host}{/base*}/{messageId}{/tail*}' },
+  { key: 'inbox', main: '{scheme}://{host}{/base*}{/tail*}' },
+])
 
 export const publicInbox = {
   hosts,
   feeds: defineFeedUrls('public-inbox', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { checks: pageChecks }),
 } satisfies Platform

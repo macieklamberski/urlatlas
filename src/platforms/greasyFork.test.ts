@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { greasyFork } from './greasyFork.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -13,6 +13,73 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.greasyfork.org/en/scripts.atom?sort=created', { key: 'greasy-fork:new' }],
   ['https://api.greasyfork.org/en/scripts.atom?sort=updated', { key: 'greasy-fork:updated' }],
   ['https://api.sleazyfork.org/zh-CN/scripts.atom?sort=updated', { key: 'greasy-fork:updated' }],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://greasyfork.org/en/users/1-jasonbarnabe',
+    'user',
+    { scheme: 'https', host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe' },
+  ],
+  [
+    'https://greasyfork.org/zh-CN/users/1076667-schimon',
+    'user',
+    {
+      scheme: 'https',
+      host: 'greasyfork.org',
+      locale: 'zh-CN',
+      userId: '1076667',
+      name: 'schimon',
+    },
+  ],
+  [
+    'https://greasyfork.org/en/Users/1-jasonbarnabe',
+    'user',
+    { scheme: 'https', host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe' },
+  ],
+  [
+    'https://greasyfork.org/en/users/1',
+    'user',
+    { scheme: 'https', host: 'greasyfork.org', locale: 'en', userId: '1' },
+  ],
+  [
+    'https://sleazyfork.org/users/989635-canaan-hs',
+    'user',
+    { scheme: 'https', host: 'sleazyfork.org', userId: '989635', name: 'canaan-hs' },
+  ],
+  [
+    'https://greasyfork.org/en/scripts/6261-rss-atom-feed-subscribe-button-generator/feedback',
+    'script',
+    {
+      scheme: 'https',
+      host: 'greasyfork.org',
+      locale: 'en',
+      scriptId: '6261',
+      slug: 'rss-atom-feed-subscribe-button-generator',
+    },
+  ],
+  [
+    'https://greasyfork.org/scripts/6261',
+    'script',
+    { scheme: 'https', host: 'greasyfork.org', scriptId: '6261' },
+  ],
+  [
+    'https://greasyfork.org/en/users/sign_in',
+    'home',
+    { scheme: 'https', host: 'greasyfork.org', locale: 'en' },
+  ],
+  [
+    'https://greasyfork.org/de/scripts?sort=updated',
+    'home',
+    { scheme: 'https', host: 'greasyfork.org', locale: 'de' },
+  ],
+  ['https://greasyfork.org/', 'home', { scheme: 'https', host: 'greasyfork.org' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/en/users/1-jasonbarnabe',
+  'https://api.greasyfork.org/en/scripts.atom?by=1',
+  'not-a-url',
 ]
 
 describe('greasyFork', () => {
@@ -240,6 +307,19 @@ describe('greasyFork', () => {
       const value = 'https://api.greasyfork.org/en/scripts.atom?filter_locale=0&by=alice'
 
       expect(getMainFeedUrl(value, [greasyFork])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = greasyFork.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(greasyFork.pages.read(value)).toBeUndefined()
     })
   })
 })
