@@ -16,17 +16,27 @@ const pageChecks = { locale: isLocale, userId: digitsRegex, scriptId: digitsRege
 
 // The feeds answer with a redirect to an HTML page without a locale in the path. A user feed lists
 // only the scripts in the locale's language unless `filter_locale=0` is set, while the user page
-// lists them all.
+// lists them all. A page without a locale redirects to one by the browser language, so its feeds
+// are built under `en`.
 const feeds = feedRows([
   {
     key: 'user',
     main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}&filter_locale=0',
   },
   { key: 'user', main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}' },
+  {
+    key: 'user',
+    main: '{scheme}://{host}/en/scripts.atom?by={userId}&filter_locale=0',
+    isBuildOnly: true,
+  },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'new', main: '{scheme}://{host}/{locale}/scripts.atom?sort=created' },
   // Removal candidate: a feed of one setting the reader picks.
+  { key: 'new', main: '{scheme}://{host}/en/scripts.atom?sort=created', isBuildOnly: true },
+  // Removal candidate: a feed of one setting the reader picks.
   { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'updated', main: '{scheme}://{host}/en/scripts.atom?sort=updated', isBuildOnly: true },
 ])
 
 // A page path may open with a locale, and a user or script segment is `{id}-{slug}`, the slug

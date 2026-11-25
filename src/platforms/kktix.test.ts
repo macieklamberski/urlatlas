@@ -13,12 +13,9 @@ const feedClaimValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://example.kktix.cc/events.atom', 'https://example.kktix.cc/events.atom?locale=zh-TW'],
-  [
-    'https://example.kktix.cc/events.atom?locale=ja',
-    'https://example.kktix.cc/events.atom?locale=zh-TW',
-  ],
-  ['http://example.kktix.cc/events.atom', 'http://example.kktix.cc/events.atom?locale=zh-TW'],
+  ['https://example.kktix.cc/events.atom?locale=zh-TW', 'https://example.kktix.cc/events.atom'],
+  ['https://example.kktix.cc/events.atom?locale=ja', 'https://example.kktix.cc/events.atom'],
+  ['http://example.kktix.cc/events.atom?locale=zh-TW', 'http://example.kktix.cc/events.atom'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -113,7 +110,7 @@ describe('kktix', () => {
         scheme: 'https',
         host: 'example.kktix.cc',
       }
-      const expected = 'https://example.kktix.cc/events.atom?locale=zh-TW'
+      const expected = 'https://example.kktix.cc/events.atom'
 
       expect(kktix.feeds.getFeedUrl('events', value)).toBe(expected)
     })
@@ -123,7 +120,7 @@ describe('kktix', () => {
         scheme: 'http',
         host: 'example.kktix.cc',
       }
-      const expected = 'http://example.kktix.cc/events.atom?locale=zh-TW'
+      const expected = 'http://example.kktix.cc/events.atom'
 
       expect(kktix.feeds.getFeedUrl('events', value)).toBe(expected)
     })
@@ -142,7 +139,7 @@ describe('kktix', () => {
         host: 'example.kktix.cc',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.kktix.cc/events.atom?locale=zh-TW',
+        uri: 'https://example.kktix.cc/events.atom',
         hint: { key: 'kktix:events' },
       }
 
@@ -151,16 +148,13 @@ describe('kktix', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the events feed with and without the locale', () => {
+    it('should return the events feed alone without a locale', () => {
       const value = {
         scheme: 'https',
         host: 'example.kktix.cc',
       }
       const expected: FeedEntry = {
-        uri: [
-          'https://example.kktix.cc/events.atom?locale=zh-TW',
-          'https://example.kktix.cc/events.atom',
-        ],
+        uri: 'https://example.kktix.cc/events.atom',
         hint: { key: 'kktix:events' },
       }
 
@@ -175,7 +169,6 @@ describe('kktix', () => {
       }
       const expected: FeedEntry = {
         uri: [
-          'https://example.kktix.cc/events.atom?locale=zh-TW',
           'https://example.kktix.cc/events.atom',
           'https://example.kktix.cc/events.atom?locale=en',
         ],
@@ -189,7 +182,7 @@ describe('kktix', () => {
   describe('forUrl', () => {
     it('should build the events feed on the host of an organizer page', () => {
       const value = 'https://example.kktix.cc/'
-      const expected = 'https://example.kktix.cc/events.atom?locale=zh-TW'
+      const expected = 'https://example.kktix.cc/events.atom'
       const pageFeeds = kktix.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('events')).toBe(expected)
@@ -197,7 +190,7 @@ describe('kktix', () => {
 
     it('should keep the http scheme of an organizer page', () => {
       const value = 'http://example.kktix.cc/events/meetup'
-      const expected = 'http://example.kktix.cc/events.atom?locale=zh-TW'
+      const expected = 'http://example.kktix.cc/events.atom'
       const pageFeeds = kktix.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('events')).toBe(expected)
@@ -210,7 +203,7 @@ describe('kktix', () => {
     })
 
     it('should return undefined for the main events feed', () => {
-      const value = 'https://example.kktix.cc/events.atom?locale=zh-TW'
+      const value = 'https://example.kktix.cc/events.atom'
 
       expect(getMainFeedUrl(value, [kktix])).toBeUndefined()
     })
