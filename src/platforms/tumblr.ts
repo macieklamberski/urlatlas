@@ -7,9 +7,7 @@ import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenant: ['tumblr.com'] }
 
 // A blog name is one host label of letters, digits and hyphens.
-const feedChecks = { blog: alphanumericOrHyphenRegex }
-
-const pageChecks = { blog: alphanumericOrHyphenRegex }
+const checks = { blog: alphanumericOrHyphenRegex }
 
 // `?format=rss` holds the posts as the theme renders them, `/podcast` the audio posts. Both
 // answer a plain request with a browser check. `/podcast/rss` is a spelling of the podcast.
@@ -38,10 +36,10 @@ export const tumblr = {
   hosts,
   feeds: defineFeedUrls('tumblr', feeds, {
     hosts: { tenant: hosts.tenant },
-    checks: feedChecks,
+    checks,
   }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
-    checks: pageChecks,
+    checks,
   }),
 } satisfies Platform
