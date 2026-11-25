@@ -5,12 +5,6 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['wildapricot.org'] }
 
-// A page's friendly path is one segment, so a list of segments, which a slot of one value writes
-// joined by commas, is no page path.
-const segmentRegex = /^[^/,]+$/
-
-const checks = { path: segmentRegex }
-
 // Wild Apricot serves its own domain over https and redirects http there. A site on a custom
 // domain is known only by its load balancer header, so its feeds are built on its host and claimed
 // only on Wild Apricot's own domain. A module's feed also answers under the module's id, which
@@ -34,10 +28,9 @@ const feeds = feedRows([
       '{scheme}://{site}.wildapricot.org/page-{page}/RSS',
       '{scheme}://{site}.wildapricot.org/RSS',
       '{scheme}://{site}.wildapricot.org/widget/RSS',
-      '{scheme}://{site}.wildapricot.org/{path}/RSS',
-      '{scheme}://{site}.wildapricot.org/widget/{path}/RSS',
+      '{scheme}://{site}.wildapricot.org/{name}/RSS',
+      '{scheme}://{site}.wildapricot.org/widget/{name}/RSS',
     ],
-    checks,
   },
   { key: 'blog', main: '{scheme}://{host}/page-{page}/BlogPost/{id}/RSS' },
   { key: 'events', main: '{scheme}://{host}/page-{page}/EventModule/{id}/RSS' },
@@ -52,13 +45,13 @@ const feeds = feedRows([
     main: '{scheme}://{host}/page-{page}/RSS',
     aliases: [
       // A page's feed answers under its friendly path too, and in its widget view, as `/news/RSS`
-      // and `/widget/Events/RSS`. Each names its module feed as its self link.
+      // and `/widget/Events/RSS`. Each names its module feed as its self link. The friendly path
+      // is one segment, named apart from a module's `{/path*}`, so a module's path never fills it.
       '{scheme}://{host}/RSS',
       '{scheme}://{host}/widget/RSS',
-      '{scheme}://{host}/{path}/RSS',
-      '{scheme}://{host}/widget/{path}/RSS',
+      '{scheme}://{host}/{name}/RSS',
+      '{scheme}://{host}/widget/{name}/RSS',
     ],
-    checks,
   },
 ])
 

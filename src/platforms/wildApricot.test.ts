@@ -311,7 +311,7 @@ describe('wildApricot', () => {
       const value = 'https://alice.wildapricot.org/news'
       const params = {
         page: '12345',
-        path: 'news',
+        name: 'news',
       }
       const expected: FeedEntry = {
         uri: [
