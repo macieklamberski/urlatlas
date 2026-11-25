@@ -13,6 +13,11 @@ const feedHosts = [...hosts.exact, 'api.flickr.com']
 // alias.
 const nsidRegex = /^\d+@N\d+$/
 
+// Exported so a reader of a page's `userId` value can tell an NSID from a path alias.
+export const isFlickrNsid = (value: string): boolean => {
+  return nsidRegex.test(value)
+}
+
 // The other names Flickr answers each format under.
 const atomFormats = ['atom', 'atom_1', 'atom_03']
 const rssFormats = ['rss', 'rss2', 'rss_091', 'rss_092']
@@ -25,7 +30,7 @@ const isRssFormat = (value: string): boolean => {
   return isAnyOf(value, rssFormats)
 }
 
-const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: nsidRegex }
+const checks = { atomFormat: isAtomFormat, rssFormat: isRssFormat, id: isFlickrNsid }
 
 const feeds = feedRows([
   {
