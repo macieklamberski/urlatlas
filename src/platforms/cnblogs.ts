@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['cnblogs.com', 'www.cnblogs.com'] }
 
 // A username carries no dot: a dotted segment such as skins.aspx is a file of the site.
-const feedChecks = { username: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { username: dotlessRegex }
 
 const feeds = feedRows([
   {
@@ -25,6 +24,6 @@ const pages = pageRows([{ key: 'blog', main: 'https://www.cnblogs.com/{username}
 
 export const cnblogs = {
   hosts,
-  feeds: defineFeedUrls('cnblogs', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('cnblogs', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
 
 // A blog id carries no dot, so a file on the feed host such as /robots.txt is no blog's feed.
-const feedChecks = { blogId: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { blogId: dotlessRegex }
 
 // The feed host serves feeds only, so it stays out of `hosts` and its pages are not read as blogs.
 // The bare path and the old `blogRss.nhn` script serve the same items as `.xml`, and each serves
@@ -57,6 +56,6 @@ const pages = pageRows([
 
 export const naverBlog = {
   hosts,
-  feeds: defineFeedUrls('naver-blog', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('naver-blog', feeds, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

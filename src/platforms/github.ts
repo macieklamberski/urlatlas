@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['github.com', 'www.github.com'] }
 
 // A user or organization name carries no dot, so a dotted segment such as robots.txt is a file.
-const feedChecks = { owner: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { owner: dotlessRegex }
 
 // The private feed of a signed-in user answers only with its `token`, so it is claimed and never
 // built. Its tokenless spelling goes before the activity row, which would read it as the owner
@@ -73,6 +72,6 @@ const pages = pageRows([
 
 export const github = {
   hosts,
-  feeds: defineFeedUrls('github', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('github', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

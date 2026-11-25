@@ -15,8 +15,7 @@ const hosts = {
   ],
 }
 
-const feedChecks = { subjectId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { subjectId: digitsRegex }
 
 const feeds = feedRows([
   { key: 'interests', main: 'https://www.douban.com/feed/people/{username}/interests' },
@@ -48,6 +47,6 @@ const pages = pageRows([
 
 export const douban = {
   hosts,
-  feeds: defineFeedUrls('douban', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('douban', feeds, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

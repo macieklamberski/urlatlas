@@ -10,8 +10,7 @@ const nameRegex = /^[^/:]+$/
 // A claim ID is hex, whole or cut to its first characters.
 const hexRegex = /^[0-9a-f]+$/i
 
-const feedChecks = { name: nameRegex, claimId: hexRegex }
-const pageChecks = feedChecks
+const checks = { name: nameRegex, claimId: hexRegex }
 
 const feeds = feedRows([
   {
@@ -31,6 +30,6 @@ const pages = pageRows([
 
 export const odysee = {
   hosts,
-  feeds: defineFeedUrls('odysee', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('odysee', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

@@ -6,8 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['buzzsprout.com', 'www.buzzsprout.com'] }
 
-const feedChecks = { podcastId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { podcastId: digitsRegex }
 
 const feeds = feedRows([
   {
@@ -25,6 +24,6 @@ const pages = pageRows([{ key: 'podcast', main: 'https://www.buzzsprout.com/{pod
 
 export const buzzsprout = {
   hosts,
-  feeds: defineFeedUrls('buzzsprout', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('buzzsprout', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

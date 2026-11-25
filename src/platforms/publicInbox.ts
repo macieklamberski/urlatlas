@@ -17,7 +17,7 @@ const isInbox = (value: string): boolean => {
   return !fileRegex.test(value)
 }
 
-const pageChecks = { inbox: isInbox, base: isInbox, messageId: messageIdRegex }
+const checks = { inbox: isInbox, base: isInbox, messageId: messageIdRegex }
 
 const feeds = feedRows([
   { key: 'messages', main: 'https://lore.kernel.org/{inbox}/new.atom' },
@@ -41,5 +41,5 @@ const pages = pageRows([
 export const publicInbox = {
   hosts,
   feeds: defineFeedUrls('public-inbox', feeds),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

@@ -36,8 +36,7 @@ const isSort = (value: string): boolean => {
   return isAnyOf(value, sorts)
 }
 
-const feedChecks = { section: isSection, sort: isSort }
-const pageChecks = feedChecks
+const checks = { section: isSection, sort: isSort }
 
 // A URL takes the key of the first row it matches, so the /games{/filters*}.xml, /games/{sort}.xml
 // and /{section}.xml rows come after the rows whose feeds they also match. A sort keeps the key of
@@ -105,6 +104,6 @@ const pages = pageRows([
 
 export const itchio = {
   hosts,
-  feeds: defineFeedUrls('itchio', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('itchio', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

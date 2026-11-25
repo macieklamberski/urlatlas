@@ -4,8 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const feedChecks = { forumId: digitsRegex, topicId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { forumId: digitsRegex, topicId: digitsRegex }
 
 // A board is known only by its markup and cookies, so its feeds are built in the board's folder and
 // claimed on no host. Each board-wide feed is an administrator toggle, so a board serves any subset
@@ -38,6 +37,6 @@ const pages = pageRows([
 ])
 
 export const phpbb = {
-  feeds: defineFeedUrls('phpbb', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('phpbb', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

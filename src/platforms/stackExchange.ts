@@ -23,8 +23,7 @@ const feedDomains = [...domains, 'meta.stackexchange.com', 'meta.stackoverflow.c
 const hosts = { exact: domains, tenant: feedDomains }
 
 // A question id and a user id are digits.
-const feedChecks = { questionId: digitsRegex, userId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { questionId: digitsRegex, userId: digitsRegex }
 
 const options: UrlTableOptions = { hosts: { exact: siteDomains, tenant: feedDomains } }
 
@@ -74,6 +73,6 @@ const pages = pageRows([
 
 export const stackExchange = {
   hosts,
-  feeds: defineFeedUrls('stackexchange', feeds, { ...options, checks: feedChecks }),
-  pages: definePageUrls(pages, { ...options, checks: pageChecks }),
+  feeds: defineFeedUrls('stackexchange', feeds, { ...options, checks }),
+  pages: definePageUrls(pages, { ...options, checks }),
 } satisfies Platform

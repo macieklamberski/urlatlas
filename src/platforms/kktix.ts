@@ -6,8 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['kktix.cc'] }
 
-const feedChecks = { locale: isLocale }
-const pageChecks = feedChecks
+const checks = { locale: isLocale }
 
 // The page links the feed with the locale its request negotiated, zh-TW without an
 // Accept-Language header, and only that spelling dedupes against the page's own link. The feed
@@ -24,6 +23,6 @@ const pages = pageRows([{ key: 'organizer', main: '{scheme}://{organizer}.{domai
 
 export const kktix = {
   hosts,
-  feeds: defineFeedUrls('kktix', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('kktix', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

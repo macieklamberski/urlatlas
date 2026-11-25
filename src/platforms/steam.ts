@@ -10,8 +10,7 @@ const hosts = { exact: ['store.steampowered.com', 'steamcommunity.com', 'www.ste
 // A store app or clan id is digits: /feeds/news/app/{word}/ answers 404 and
 // /feeds/news/group/{word} an empty feed. The community feed takes a game's name too, as
 // /games/CSGO/rss.
-const feedChecks = { appId: digitsRegex, clanId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { appId: digitsRegex, clanId: digitsRegex }
 
 // The app page links /feeds/news/app/{id}/. The news hub path and a trailing name serve the same
 // feed, for an app, a group and a collection alike. The community /games/{id}/rss carries the
@@ -91,6 +90,6 @@ const pages = pageRows([
 
 export const steam = {
   hosts,
-  feeds: defineFeedUrls('steam', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('steam', feeds, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

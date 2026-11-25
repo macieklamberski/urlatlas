@@ -7,8 +7,7 @@ import { wordRegex } from '../utils/urls.js'
 const hosts = { exact: ['theduckwebcomics.com', 'www.theduckwebcomics.com'] }
 
 // A comic name is letters, digits and underscores, so favicon.ico is no comic.
-const feedChecks = { comic: wordRegex }
-const pageChecks = feedChecks
+const checks = { comic: wordRegex }
 
 const feeds = feedRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }])
 
@@ -16,6 +15,6 @@ const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}
 
 export const duckWebcomics = {
   hosts,
-  feeds: defineFeedUrls('duck-webcomics', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('duck-webcomics', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

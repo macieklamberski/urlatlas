@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { tenant: ['viabloga.com'] }
 
 // A category name carries no dot: its page is `/{category}.shtml`.
-const feedChecks = { category: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { category: dotlessRegex }
 
 const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/index.xml', format: 'rss' },
@@ -38,6 +37,6 @@ const pages = pageRows([
 
 export const viabloga = {
   hosts,
-  feeds: defineFeedUrls('viabloga', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('viabloga', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

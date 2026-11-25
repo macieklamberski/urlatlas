@@ -6,8 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['r.goope.jp'], tenant: ['goope.jp'] }
 
-const feedChecks = { templateId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { templateId: digitsRegex }
 
 // A page under a `t_{id}` template segment links the plain feeds, so the template rows only claim.
 const feeds = feedRows([
@@ -94,10 +93,10 @@ export const goope = {
   hosts,
   feeds: defineFeedUrls('goope', feeds, {
     hosts: { exact: hosts.exact },
-    checks: feedChecks,
+    checks,
   }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
-    checks: pageChecks,
+    checks,
   }),
 } satisfies Platform

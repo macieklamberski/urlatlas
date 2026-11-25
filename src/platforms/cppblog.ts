@@ -8,8 +8,7 @@ const hosts = { exact: ['cppblog.com', 'www.cppblog.com'] }
 
 // A category or favorites list page is named by digits, as /category/5356.html.
 // A blog name carries no dot, so a dotted first segment is a file of the site.
-const feedChecks = { username: dotlessRegex, categoryId: digitsRegex, favoriteId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { username: dotlessRegex, categoryId: digitsRegex, favoriteId: digitsRegex }
 
 // The https certificate has expired, and every page links its feeds at this origin, the apex too.
 const feeds = feedRows([
@@ -35,6 +34,6 @@ const pages = pageRows([
 
 export const cppblog = {
   hosts,
-  feeds: defineFeedUrls('cppblog', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('cppblog', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

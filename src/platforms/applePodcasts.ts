@@ -7,7 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 const hosts = { exact: ['podcasts.apple.com'] }
 
 // A podcast id is digits.
-const pageChecks = { id: digitsRegex }
+const checks = { id: digitsRegex }
 
 // A directory: each podcast's feed is hosted elsewhere, and only its page names it.
 const feeds = feedRows([])
@@ -28,5 +28,5 @@ const pages = pageRows([
 export const applePodcasts = {
   hosts,
   feeds: defineFeedUrls('apple-podcasts', feeds),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

@@ -8,8 +8,7 @@ const hosts = { tenant: ['castos.com'] }
 // A feed id is letters and digits.
 const feedIdRegex = /^[a-z0-9]+$/i
 
-const feedChecks = { feedId: feedIdRegex }
-const pageChecks = feedChecks
+const checks = { feedId: feedIdRegex }
 
 const feeds = feedRows([
   {
@@ -26,6 +25,6 @@ const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}
 
 export const castos = {
   hosts,
-  feeds: defineFeedUrls('castos', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('castos', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

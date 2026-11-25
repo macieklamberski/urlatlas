@@ -10,8 +10,7 @@ const hosts = { tenant: ['odoo.com'] }
 
 const blogRegex = /^.+-\d+$/
 
-const feedChecks = { language: (value: string) => isLocale(value, { underscore: true }) }
-const pageChecks = feedChecks
+const checks = { language: (value: string) => isLocale(value, { underscore: true }) }
 
 const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/blog/{blog}/feed', format: 'atom' },
@@ -31,6 +30,6 @@ const pages = pageRows([
 
 export const odoo = {
   hosts,
-  feeds: defineFeedUrls('odoo', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('odoo', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

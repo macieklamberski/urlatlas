@@ -9,8 +9,7 @@ const hosts = { tenant: ['bloggo.nu'] }
 // The about page belongs to the blog, not to a post.
 const blogPaths = ['about']
 
-const feedChecks = { slug: (value: string) => !isAnyOf(value, blogPaths) }
-const pageChecks = feedChecks
+const checks = { slug: (value: string) => !isAnyOf(value, blogPaths) }
 
 const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/feed/' },
@@ -25,6 +24,6 @@ const pages = pageRows([
 
 export const bloggo = {
   hosts,
-  feeds: defineFeedUrls('bloggo', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('bloggo', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

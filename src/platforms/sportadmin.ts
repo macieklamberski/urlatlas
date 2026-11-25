@@ -9,8 +9,7 @@ const hosts = { tenant: ['web.sportadmin.se'] }
 // The app and the web layout.
 const layoutRegex = /^(?:app|web)$/i
 
-const feedChecks = { sectionId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { sectionId: digitsRegex }
 
 const feeds = feedRows([
   { key: 'team', main: '{scheme}://{host}/rss/?SID={sectionId}' },
@@ -32,6 +31,6 @@ const pages = pageRows([
 
 export const sportadmin = {
   hosts,
-  feeds: defineFeedUrls('sportadmin', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('sportadmin', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

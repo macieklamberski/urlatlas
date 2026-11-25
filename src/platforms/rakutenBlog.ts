@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['plaza.rakuten.co.jp'] }
 
 // A blog name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const feedChecks = { username: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { username: dotlessRegex }
 
 // A blog page links its feed under `/rss/`, and the feed host serves the same feed at the blog's
 // root too, so the table reads both paths.
@@ -24,6 +23,6 @@ const pages = pageRows([{ key: 'blog', main: 'https://plaza.rakuten.co.jp/{usern
 
 export const rakutenBlog = {
   hosts,
-  feeds: defineFeedUrls('rakuten-blog', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('rakuten-blog', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

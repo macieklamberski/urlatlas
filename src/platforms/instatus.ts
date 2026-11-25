@@ -6,8 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['instatus.com'] }
 
-const feedChecks = { language: isLocale }
-const pageChecks = feedChecks
+const checks = { language: isLocale }
 
 // A status page on its own domain is known only by its markers, so its feeds are built here but
 // not claimed. A translation's feeds serve the same items as the bare ones.
@@ -34,6 +33,6 @@ const pages = pageRows([
 
 export const instatus = {
   hosts,
-  feeds: defineFeedUrls('instatus', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('instatus', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

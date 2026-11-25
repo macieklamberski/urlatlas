@@ -13,8 +13,7 @@ const isUsername = (value: string): boolean => {
   return !isAnyOf(value, routeWords)
 }
 
-const feedChecks = { username: isUsername }
-const pageChecks = feedChecks
+const checks = { username: isUsername }
 
 // Qiita serves the user, tag and popular feeds at `/feed.atom` too. The literal rows read before
 // `/{username}/feed`, so a user named popular-items or official-columns reads as the site feed.
@@ -53,6 +52,6 @@ const pages = pageRows([
 
 export const qiita = {
   hosts,
-  feeds: defineFeedUrls('qiita', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('qiita', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

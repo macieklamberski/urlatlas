@@ -10,7 +10,7 @@ const hosts = { tenant: [getBrandDomainCheck('webnode')] }
 // Webnode serves no feed for a slug outside printable ASCII on any spelling.
 const asciiSlugRegex = /^[!-~]+$/
 
-const pageChecks = { section: asciiSlugRegex }
+const checks = { section: asciiSlugRegex }
 
 // A site on its own domain is known only by its marker, so its feeds are built here but not
 // claimed. The site-wide row comes first, as it also fits the section row.
@@ -37,5 +37,5 @@ const pages = pageRows([
 export const webnode = {
   hosts,
   feeds: defineFeedUrls('webnode', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

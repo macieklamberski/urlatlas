@@ -11,8 +11,7 @@ const hosts = { tenant: ['fc2.net'] }
 const blogDomainRegex = /^blog\d*\.fc2\.com$/i
 
 // A category is named by its number, as in /blog-category-12.html, and so is a later page of it.
-const feedChecks = { category: digitsRegex, pageNumber: digitsRegex }
-const pageChecks = feedChecks
+const checks = { category: digitsRegex, pageNumber: digitsRegex }
 
 const options: UrlTableOptions = { hosts: { tenant: [...hosts.tenant, blogDomainRegex] } }
 
@@ -39,6 +38,6 @@ const pages = pageRows([
 
 export const fc2 = {
   hosts,
-  feeds: defineFeedUrls('fc2', feeds, { ...options, checks: feedChecks }),
-  pages: definePageUrls(pages, { ...options, checks: pageChecks }),
+  feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
+  pages: definePageUrls(pages, { ...options, checks }),
 } satisfies Platform

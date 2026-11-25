@@ -7,8 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 const hosts = { exact: ['librivox.org'] }
 
 // An audiobook id is digits, so a file such as rss/robots.txt is not one.
-const feedChecks = { audiobookId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { audiobookId: digitsRegex }
 
 const feeds = feedRows([
   // The site's new releases. It needs no value from the page, so `resolve` builds it on every
@@ -25,6 +24,6 @@ const pages = pageRows([
 
 export const librivox = {
   hosts,
-  feeds: defineFeedUrls('librivox', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('librivox', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

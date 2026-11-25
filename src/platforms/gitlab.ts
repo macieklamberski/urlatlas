@@ -37,8 +37,7 @@ const isActivityPath = (value: string): boolean => {
   return !parents.slice(2).some((segment) => isAnyOf(segment, legacyFeaturePaths))
 }
 
-const feedChecks = { project: isProjectPath, path: isActivityPath }
-const pageChecks = feedChecks
+const checks = { project: isProjectPath, path: isActivityPath }
 
 // The feeds of every GitLab install. The table claims a feed only on gitlab.com: a self-hosted
 // instance is known by its page markup, which a feed URL does not carry. A project path has any
@@ -115,9 +114,9 @@ const pages = pageRows([
 
 export const gitlab = {
   hosts,
-  feeds: defineFeedUrls('gitlab', feeds, { hosts, checks: feedChecks }),
+  feeds: defineFeedUrls('gitlab', feeds, { hosts, checks }),
   pages: definePageUrls(pages, {
     hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
-    checks: pageChecks,
+    checks,
   }),
 } satisfies Platform

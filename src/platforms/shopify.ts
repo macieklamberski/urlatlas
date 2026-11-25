@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['myshopify.com'] }
 
-const feedChecks = { locale: isLocale }
-const pageChecks = feedChecks
+const checks = { locale: isLocale }
 
 // A store on its own domain is known only by its header, so its feeds are built here but not
 // claimed. A collection and a collection narrowed to product tags are linked from pages `resolve`
@@ -63,6 +62,6 @@ const pages = pageRows([
 
 export const shopify = {
   hosts,
-  feeds: defineFeedUrls('shopify', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('shopify', feeds, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

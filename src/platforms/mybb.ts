@@ -7,8 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 // A board script or a rewritten page is a file, named with a dot.
 const fileRegex = /^.+\..+$/
 
-const feedChecks = { threadId: digitsRegex, page: digitsRegex }
-const pageChecks = feedChecks
+const checks = { threadId: digitsRegex, page: digitsRegex }
 
 // MyBB is self-hosted and known only by its page marker, so nothing in a feed URL names it and the
 // table only builds, under the board URL the page names.
@@ -54,6 +53,6 @@ const pages = pageRows([
 ])
 
 export const mybb = {
-  feeds: defineFeedUrls('mybb', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('mybb', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

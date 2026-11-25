@@ -8,8 +8,7 @@ import { wordOrHyphenRegex } from '../utils/urls.js'
 const episodeIdRegex = /^[A-Z]+\d+$/
 
 // A show id is word characters and hyphens. The feeds host also serves files, as robots.txt.
-const feedChecks = { showId: wordOrHyphenRegex, episodeId: episodeIdRegex }
-const pageChecks = feedChecks
+const checks = { showId: wordOrHyphenRegex, episodeId: episodeIdRegex }
 
 const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.megaphone.fm/{showId}' }])
 
@@ -22,6 +21,6 @@ const pages = pageRows([
 ])
 
 export const megaphone = {
-  feeds: defineFeedUrls('megaphone', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('megaphone', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

@@ -7,7 +7,7 @@ import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
 
 // An id on api.sr.se is digits, and a word in its place answers 400.
-const feedChecks = {
+const checks = {
   programId: digitsRegex,
   podId: digitsRegex,
   groupId: digitsRegex,
@@ -16,7 +16,6 @@ const feedChecks = {
   // 404.
   slug: alphanumericOrHyphenRegex,
 }
-const pageChecks = feedChecks
 
 // A podcast feed on /api/rss/pod/{id}, with or without /itunes, mostly answers a 301 to the program
 // feed on public-api.sr.se, and a few serve a podcast of their own. resolve builds neither.
@@ -46,6 +45,6 @@ const pages = pageRows([
 
 export const sverigesRadio = {
   hosts,
-  feeds: defineFeedUrls('sveriges-radio', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('sveriges-radio', feeds, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

@@ -7,8 +7,7 @@ import { digitsRegex, hexOrHyphenRegex } from '../utils/urls.js'
 const hosts = { tenant: ['legistar.com'] }
 
 // A record id is digits, and its GUID is hex digits and hyphens.
-const feedChecks = { id: digitsRegex, guid: hexOrHyphenRegex }
-const pageChecks = feedChecks
+const checks = { id: digitsRegex, guid: hexOrHyphenRegex }
 
 // A feed on a client's custom domain carries nothing that names Legistar, so the table claims a
 // feed only on a Legistar host and builds it on any.
@@ -36,7 +35,7 @@ export const legistar = {
   feeds: defineFeedUrls('legistar', feeds, {
     hosts,
     lenient: { ampersandEntity: true },
-    checks: feedChecks,
+    checks,
   }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

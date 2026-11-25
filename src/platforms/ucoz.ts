@@ -9,8 +9,7 @@ import { getBrandDomainCheck, positiveIntegerRegex } from '../utils/urls.js'
 const hosts = { tenant: [getBrandDomainCheck('ucoz')] }
 
 // A forum section id is a number from 1 up: section 0 is the forum index.
-const feedChecks = { sectionId: positiveIntegerRegex }
-const pageChecks = feedChecks
+const checks = { sectionId: positiveIntegerRegex }
 
 const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/blog/rss' },
@@ -54,11 +53,11 @@ export const ucoz = {
   feeds: defineFeedUrls('ucoz', feeds, {
     hosts,
     isWwwTenantPrefix: true,
-    checks: feedChecks,
+    checks,
   }),
   pages: definePageUrls(pages, {
     hosts,
     isWwwTenantPrefix: true,
-    checks: pageChecks,
+    checks,
   }),
 } satisfies Platform

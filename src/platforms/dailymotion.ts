@@ -11,8 +11,7 @@ const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
 const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 
 // A channel outside [\w-], such as news.tv, has no /rss/channel/ feed: it answers 404.
-const feedChecks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
-const pageChecks = feedChecks
+const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = feedRows([
@@ -63,6 +62,6 @@ const pages = pageRows([
 
 export const dailymotion = {
   hosts,
-  feeds: defineFeedUrls('dailymotion', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('dailymotion', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

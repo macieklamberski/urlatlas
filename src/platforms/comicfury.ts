@@ -16,8 +16,7 @@ const isComicHost = (host: string): boolean => {
   return comicRegex.test(host.split('.')[0])
 }
 
-const feedChecks = { comic: comicRegex, host: isComicHost }
-const pageChecks = feedChecks
+const checks = { comic: comicRegex, host: isComicHost }
 
 // Every comic answers on thecomicseries.com, whichever of the domains it picked.
 const feeds = feedRows([
@@ -37,10 +36,10 @@ export const comicfury = {
   hosts,
   feeds: defineFeedUrls('comicfury', feeds, {
     hosts: { tenant: hosts.tenant },
-    checks: feedChecks,
+    checks,
   }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
-    checks: pageChecks,
+    checks,
   }),
 } satisfies Platform

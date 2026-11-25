@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['note.com', 'note.mu'] }
 
 // A note name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const feedChecks = { username: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { username: dotlessRegex }
 
 // note.mu, the old domain, redirects every feed to the same path on note.com.
 const feeds = feedRows([
@@ -45,6 +44,6 @@ const pages = pageRows([
 
 export const note = {
   hosts,
-  feeds: defineFeedUrls('note', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('note', feeds, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

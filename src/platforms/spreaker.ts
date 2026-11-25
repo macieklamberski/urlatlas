@@ -7,8 +7,7 @@ import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 const hosts = { exact: ['spreaker.com', 'www.spreaker.com'] }
 
 // A show id is digits, and a word in its place answers 404.
-const feedChecks = { showId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { showId: digitsRegex }
 
 const feeds = feedRows([
   { key: 'podcast', main: 'https://www.spreaker.com/show/{showId}/episodes/feed' },
@@ -32,6 +31,6 @@ const pages = pageRows([
 
 export const spreaker = {
   hosts,
-  feeds: defineFeedUrls('spreaker', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('spreaker', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform

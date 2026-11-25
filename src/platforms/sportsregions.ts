@@ -12,8 +12,7 @@ const portalHostRegex = /^(?:www\.|(?:[a-z0-9-]+\.){2,})?sportsregions\.fr$/
 const pageHosts = { exact: [portalHostRegex], tenant: hosts.tenant }
 
 // An event type id and a group id are digits.
-const feedChecks = { typeId: digitsRegex, groupId: digitsRegex }
-const pageChecks = feedChecks
+const checks = { typeId: digitsRegex, groupId: digitsRegex }
 
 // Sportsregions serves its own domain over https and redirects http there. A club on its own
 // domain is known only by its markers, so its feeds are built but not claimed.
@@ -84,9 +83,9 @@ const pages = pageRows([
 
 export const sportsregions = {
   hosts,
-  feeds: defineFeedUrls('sportsregions', feeds, { hosts, checks: feedChecks }),
+  feeds: defineFeedUrls('sportsregions', feeds, { hosts, checks }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
-    checks: pageChecks,
+    checks,
   }),
 } satisfies Platform

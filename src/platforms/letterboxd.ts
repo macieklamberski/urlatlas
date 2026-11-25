@@ -7,8 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['letterboxd.com', 'www.letterboxd.com'] }
 
 // A member name holds no dot, so a dotted segment such as robots.txt is a file of the site.
-const feedChecks = { username: dotlessRegex }
-const pageChecks = feedChecks
+const checks = { username: dotlessRegex }
 
 const feeds = feedRows([
   { key: 'journal', main: 'https://letterboxd.com/journal/rss/' },
@@ -26,6 +25,6 @@ const pages = pageRows([
 
 export const letterboxd = {
   hosts,
-  feeds: defineFeedUrls('letterboxd', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { checks: pageChecks }),
+  feeds: defineFeedUrls('letterboxd', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
 } satisfies Platform
