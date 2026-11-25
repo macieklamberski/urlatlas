@@ -187,7 +187,7 @@ import { youtube } from './platforms/youtube.js'
 import { zenn } from './platforms/zenn.js'
 import type { Platform } from './types.js'
 
-export const defaultPlatforms: Array<Platform> = [
+export const defaultPlatforms: ReadonlyArray<Platform> = [
   acast,
   acomics,
   aladin,

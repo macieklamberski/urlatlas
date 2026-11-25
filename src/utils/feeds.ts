@@ -110,7 +110,10 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 const trailingSlashRegex = /\/$/
 
 // The main URL of a feed, from the first platform whose table reads the URL.
-export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string | undefined => {
+export const getMainFeedUrl = (
+  url: string,
+  platforms: ReadonlyArray<Platform>,
+): string | undefined => {
   for (const platform of platforms) {
     if (platform.feeds.read(url)) {
       return platform.feeds.getMainFeedUrl(url)
@@ -120,7 +123,10 @@ export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string 
 
 // A URL of any page on the main host and scheme of its site, from the first platform whose sites
 // take its origin. The path, the query and the hash stay as given.
-export const getMainSiteUrl = (url: string, platforms: Array<Platform>): string | undefined => {
+export const getMainSiteUrl = (
+  url: string,
+  platforms: ReadonlyArray<Platform>,
+): string | undefined => {
   const parsedUrl = parseUrl(url)
 
   // A URL with credentials is left as it is, as the main URL of a feed is.
