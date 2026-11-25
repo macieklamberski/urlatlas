@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { wildApricot } from './wildApricot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -32,6 +32,24 @@ const feedLeftAloneUrls = [
   'https://alice.wildapricot.org/widget/Events/RSS',
   'http://example.com/page-12345/BlogPost/67890/RSS',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.org/news', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
+  ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/Club-News?skip=10',
+    'module',
+    { path: ['Club-News'], scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'http://www.example.org/about/news',
+    'module',
+    { path: ['about', 'news'], scheme: 'http', host: 'www.example.org' },
+  ],
+  ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
+]
+
+const refusedAnyHostPageValues: Array<string> = ['not-a-url']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
@@ -320,6 +338,22 @@ describe('wildApricot', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = wildApricot.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(wildApricot.pages.read(value, options)).toBeUndefined()
     })
   })
 })
