@@ -27,8 +27,9 @@ const feeds = feedRows([
     aliases: ['{scheme}://{host}/feed.xml', '{scheme}://{host}/feed.rss'],
     checks: newsletterChecks,
   },
-  // A profile names its publication by the label of its host, which the row above reads.
-  { key: 'newsletter', main: '{scheme}://{username}.substack.com/feed', isBuildOnly: true },
+  // A profile names its publication by the label of its host, which the row above reads. Substack
+  // serves its own domain over https.
+  { key: 'newsletter', main: 'https://{username}.substack.com/feed', isBuildOnly: true },
   // One section of the newsletter, which holds only that section's posts.
   {
     key: 'newsletter-section',
