@@ -239,12 +239,6 @@ const pages = pageRows([
 
 export const insanejournal = {
   hosts,
-  feeds: defineFeedUrls('insanejournal', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-  }),
-  pages: definePageUrls(pages, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-  }),
+  feeds: defineFeedUrls('insanejournal', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

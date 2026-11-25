@@ -84,8 +84,5 @@ const pages = pageRows([
 export const sportsregions = {
   hosts,
   feeds: defineFeedUrls('sportsregions', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, {
-    hosts: pageHosts,
-    checks,
-  }),
+  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
 } satisfies Platform

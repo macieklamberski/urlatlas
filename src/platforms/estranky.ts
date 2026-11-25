@@ -79,11 +79,7 @@ const pages = pageRows([
 
 export const estranky = {
   hosts,
-  feeds: defineFeedUrls('estranky', feeds, {
-    hosts,
-    isWwwTenantPrefix: true,
-    checks,
-  }),
+  feeds: defineFeedUrls('estranky', feeds, { hosts, isWwwTenantPrefix: true, checks }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     isWwwTenantPrefix: true,

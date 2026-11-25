@@ -50,14 +50,6 @@ const pages = pageRows([
 
 export const ucoz = {
   hosts,
-  feeds: defineFeedUrls('ucoz', feeds, {
-    hosts,
-    isWwwTenantPrefix: true,
-    checks,
-  }),
-  pages: definePageUrls(pages, {
-    hosts,
-    isWwwTenantPrefix: true,
-    checks,
-  }),
+  feeds: defineFeedUrls('ucoz', feeds, { hosts, isWwwTenantPrefix: true, checks }),
+  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
 } satisfies Platform

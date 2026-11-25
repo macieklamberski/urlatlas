@@ -91,12 +91,6 @@ const pages = pageRows([
 
 export const goope = {
   hosts,
-  feeds: defineFeedUrls('goope', feeds, {
-    hosts: { exact: hosts.exact },
-    checks,
-  }),
-  pages: definePageUrls(pages, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-  }),
+  feeds: defineFeedUrls('goope', feeds, { hosts: { exact: hosts.exact }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

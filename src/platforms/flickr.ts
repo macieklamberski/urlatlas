@@ -386,12 +386,6 @@ const pages = pageRows([
 
 export const flickr = {
   hosts,
-  feeds: defineFeedUrls('flickr', feeds, {
-    hosts: { exact: feedHosts },
-    checks,
-  }),
-  pages: definePageUrls(pages, {
-    hosts: { exact: feedHosts },
-    checks,
-  }),
+  feeds: defineFeedUrls('flickr', feeds, { hosts: { exact: feedHosts }, checks }),
+  pages: definePageUrls(pages, { hosts: { exact: feedHosts }, checks }),
 } satisfies Platform

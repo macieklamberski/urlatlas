@@ -44,12 +44,6 @@ const pages = pageRows([
 
 export const bloggang = {
   hosts,
-  feeds: defineFeedUrls('bloggang', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-  }),
-  pages: definePageUrls(pages, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-  }),
+  feeds: defineFeedUrls('bloggang', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform
