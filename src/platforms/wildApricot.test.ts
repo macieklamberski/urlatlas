@@ -327,6 +327,18 @@ describe('wildApricot', () => {
 
       expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
     })
+
+    it('should build no spelling under a path given as a list of segments', () => {
+      const value = 'https://alice.wildapricot.org/events/RSS'
+      const params = { path: ['events', 'RSS'] }
+      const expected: FeedEntry = {
+        uri: ['https://alice.wildapricot.org/RSS', 'https://alice.wildapricot.org/widget/RSS'],
+        hint: { key: 'wild-apricot:page' },
+      }
+      const pageFeeds = wildApricot.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
