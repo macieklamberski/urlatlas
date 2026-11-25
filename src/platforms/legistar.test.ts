@@ -326,7 +326,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=LD'
+        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
       const pageFeeds = legistar.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
@@ -340,7 +340,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=CalendarDetail'
+        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail'
       const pageFeeds = legistar.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
@@ -353,7 +353,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'http://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=CalendarDetail'
+        'http://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail'
       const pageFeeds = legistar.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
@@ -366,7 +366,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'https://example.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=LD'
+        'https://example.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
       const pageFeeds = legistar.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
@@ -420,7 +420,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=CalendarDetail',
+        uri: 'https://example.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail',
         hint: { key: 'legistar:meeting' },
       }
       const pageFeeds = legistar.feeds.forUrl(value)
@@ -483,14 +483,23 @@ describe('legistar', () => {
       const value =
         'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=1234567&amp;GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
       const expected =
+        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
+
+      expect(getMainFeedUrl(value, [legistar])).toBe(expected)
+    })
+
+    it('should write the GUID of a feed in lowercase', () => {
+      const value =
         'https://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=LD'
+      const expected =
+        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
 
       expect(getMainFeedUrl(value, [legistar])).toBe(expected)
     })
 
     it('should return undefined for a legislation feed already on its main URL', () => {
       const value =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=LD'
+        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
 
       expect(getMainFeedUrl(value, [legistar])).toBeUndefined()
     })

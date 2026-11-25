@@ -9,6 +9,7 @@ const hosts = { exact: ['blog.aladin.co.kr'] }
 // A username carries no dot: a dotted segment such as ScriptResource.axd is a file of the site.
 const checks = { username: dotlessRegex, categoryId: digitsRegex }
 
+// Aladin answers a username in any case, as `/HBooks/rss` and `/hbooks/rss`, with the same entries.
 const feeds = feedRows([
   {
     key: 'category',
@@ -24,6 +25,9 @@ const pages = pageRows([
 
 export const aladin = {
   hosts,
-  feeds: defineFeedUrls('aladin', feeds, { checks }),
+  feeds: defineFeedUrls('aladin', feeds, {
+    lenient: { case: ['username'] },
+    checks,
+  }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform
