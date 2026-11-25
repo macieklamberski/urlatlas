@@ -373,6 +373,7 @@ const compileRowTemplate = (
   rowChecks: Record<string, RowCheckFunction>,
   lenient: UrlLenient | undefined,
   hasAmpersandMark: boolean,
+  isFallThrough: boolean,
 ): RowTemplate => {
   const built = parseTemplate(template)
   const hasBase = built.path.startsWith(basePlaceholder)
@@ -481,7 +482,7 @@ const compileRowTemplate = (
     const normalize = (value: string): string => (isWwwOptional ? stripWww(value) : value)
     // In a page table `www` is read in front of an apex host, and in front of a subdomain host
     // only where `hosts` lists it, since a subdomain serves no `www` of its own.
-    const listedHosts = options.isFallThrough ? hosts.filter(isString) : []
+    const listedHosts = isFallThrough ? hosts.filter(isString) : []
     const toPageHostSource = (value: string): string => {
       const bare = stripWww(value)
 
@@ -489,7 +490,7 @@ const compileRowTemplate = (
     }
     const hostSources = [
       ...hosts.map((value) => {
-        if (options.isFallThrough && isString(value)) {
+        if (isFallThrough && isString(value)) {
           return toPageHostSource(value)
         }
 
@@ -500,7 +501,7 @@ const compileRowTemplate = (
     const isFixedHost = !host.startsWith('{') || host.startsWith('{domain}')
     const bareHost = stripWww(host)
     const listedForms = [bareHost, `www.${bareHost}`].filter((form) => listedHosts.includes(form))
-    const isPageFixedHost = Boolean(options.isFallThrough) && isFixedHost && !host.includes('{')
+    const isPageFixedHost = isFallThrough && isFixedHost && !host.includes('{')
     const fixedPrefixSource = isFixedHost && !isPageFixedHost ? wwwSource : ''
     const isTenantHost = !isFixedHost && !host.startsWith('{host}')
     const tenantPrefixSource = isTenantHost ? tenantWwwSource : ''
@@ -860,6 +861,11 @@ const compileRowTemplate = (
 export const defineUrls = <const Row extends UrlRow>(
   givenRows: Array<Row>,
   options: UrlTableOptions = {},
+  // Whether a row that refuses a URL, by a check or by a parameter that tells rows apart, passes it
+  // to the next row that fits in the order rows are read, of any shape. Only `definePageUrls` sets
+  // it: a feed table tries only rows of the same shape, since a looser row would claim a feed
+  // another row refused.
+  isFallThrough = false,
 ): UrlTable<Row['key'], Row> => {
   type Key = Row['key']
   type Select = (row: Row) => boolean
@@ -887,6 +893,7 @@ export const defineUrls = <const Row extends UrlRow>(
         rowChecks[rowIndex],
         lenient,
         hasAmpersandMark,
+        isFallThrough,
       )
     })
   })
@@ -904,7 +911,7 @@ export const defineUrls = <const Row extends UrlRow>(
     return b.ownNames.length - a.ownNames.length
   })
   // A table that passes a refused URL on reads its rows in the order written.
-  const inReadOrder = options.isFallThrough ? claimed : bySpecificity
+  const inReadOrder = isFallThrough ? claimed : bySpecificity
   // A URL whose host and path no template takes is none of the rows, whatever its query.
   const asGivenRegex = joinRegexes(claimed.map((candidate) => candidate.asGivenRegex))
   const optionalWwwRegex = joinRegexes(claimed.map((candidate) => candidate.optionalWwwRegex))
@@ -1044,7 +1051,7 @@ export const defineUrls = <const Row extends UrlRow>(
     let refused: TakenTemplate | undefined
 
     for (const template of inReadOrder) {
-      if (refused && !options.isFallThrough && refused.template.shape !== template.shape) {
+      if (refused && !isFallThrough && refused.template.shape !== template.shape) {
         continue
       }
 
@@ -1064,7 +1071,7 @@ export const defineUrls = <const Row extends UrlRow>(
 
       // A parameter that names a feed no row knows ends the read of a table that tries only rows
       // of the same shape.
-      if (isSelectorRefused && !options.isFallThrough) {
+      if (isSelectorRefused && !isFallThrough) {
         return { template, tableUrl, isWwwOptional }
       }
 
@@ -1192,10 +1199,7 @@ export const defineUrls = <const Row extends UrlRow>(
       }
     }
 
-    return defineUrls(rootRows, {
-      ...options,
-      hosts: undefined,
-    })
+    return defineUrls(rootRows, { ...options, hosts: undefined }, isFallThrough)
   }
 
   // Defined on the first any-host read, so a table never read that way compiles no pattern.

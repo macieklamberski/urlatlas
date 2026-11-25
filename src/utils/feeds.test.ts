@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
-import type {
-  FeedEntry,
-  FeedHint,
-  FeedUrlRow,
-  Platform,
-  UrlTableOptions,
-  UrlValue,
-} from '../types.js'
+import type { FeedEntry, FeedHint, FeedUrlRow, Platform, UrlValue } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl } from './feeds.js'
 import { defineUrls } from './tables.js'
 
@@ -194,7 +187,7 @@ describe('defineFeedUrls', () => {
 
   describe('rows', () => {
     it('should return the rows it was given', () => {
-      const expected: Array<FeedUrlRow<'page'>> = [
+      const expected: typeof directoryFeeds.rows = [
         { key: 'page', main: 'https://www.example.com/feed{/directory*}/' },
         { key: 'page', main: 'https://www.example.com/feed{/path*}' },
       ]
@@ -216,7 +209,7 @@ describe('defineFeedUrls', () => {
     })
 
     it('should name a URL as the same feed after the key of a returned row is edited', () => {
-      const feeds = defineFeedUrls('example', [
+      const feeds = defineFeedUrls<FeedUrlRow>('example', [
         { key: 'posts', main: 'https://example.com/feed', format: 'rss' },
         { key: 'comments', main: 'https://example.com/comments/feed' },
       ])
@@ -229,7 +222,7 @@ describe('defineFeedUrls', () => {
     })
 
     it('should name the format of a feed after the format of a returned row is edited', () => {
-      const feeds = defineFeedUrls('example', [
+      const feeds = defineFeedUrls<FeedUrlRow>('example', [
         { key: 'posts', main: 'https://example.com/feed', format: 'rss' },
         { key: 'comments', main: 'https://example.com/comments/feed' },
       ])
@@ -2128,36 +2121,6 @@ describe('defineFeedUrls', () => {
       const value = { id: 'alice' }
 
       expect(rowCheckedFeeds.getFeedUrl('item', value)).toBeUndefined()
-    })
-  })
-
-  describe('with fall-through', () => {
-    it('should throw for a table that sets the option', () => {
-      const throwing = () => {
-        return defineFeedUrls('example', [{ key: 'posts', main: 'https://example.com/feed' }], {
-          // @ts-expect-error: This is for testing purposes.
-          isFallThrough: true,
-        })
-      }
-
-      expect(throwing).toThrow(
-        'The example feed table sets isFallThrough, which only a page table takes',
-      )
-    })
-
-    it('should throw for options of a page table that set the option', () => {
-      const options: UrlTableOptions = { isFallThrough: true }
-      const throwing = () => {
-        return defineFeedUrls(
-          'example',
-          [{ key: 'posts', main: 'https://example.com/feed' }],
-          options,
-        )
-      }
-
-      expect(throwing).toThrow(
-        'The example feed table sets isFallThrough, which only a page table takes',
-      )
     })
   })
 

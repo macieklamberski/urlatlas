@@ -653,7 +653,7 @@ const profileChecks = {
   channel: isChannel,
 }
 
-const fallThroughProfiles = defineUrls(profileRows, { checks: profileChecks, isFallThrough: true })
+const fallThroughProfiles = defineUrls(profileRows, { checks: profileChecks }, true)
 
 const sameShapeProfiles = defineUrls(profileRows, { checks: profileChecks })
 
@@ -666,7 +666,8 @@ const fallThroughRowChecked = defineUrls(
     },
     { key: 'view', main: 'https://example.com/{username}{/view*}' },
   ],
-  { isFallThrough: true },
+  {},
+  true,
 )
 
 const fallThroughIssues = defineUrls(
@@ -674,7 +675,8 @@ const fallThroughIssues = defineUrls(
     { key: 'issue', main: 'https://example.com/issues/{id}{/tail*}' },
     { key: 'home', main: 'https://example.com' },
   ],
-  { checks: { id: digitsRegex }, isFallThrough: true },
+  { checks: { id: digitsRegex } },
+  true,
 )
 
 const fallThroughBlocks = defineUrls(
@@ -687,7 +689,8 @@ const fallThroughBlocks = defineUrls(
       checks: { block: digitsRegex },
     },
   ],
-  { isFallThrough: true },
+  {},
+  true,
 )
 
 const selectedRows: Array<UrlRow> = [
@@ -698,7 +701,7 @@ const selectedRows: Array<UrlRow> = [
 
 const sameShapeSelected = defineUrls(selectedRows)
 
-const fallThroughSites = defineUrls(selectedRows.slice(0, 3), { isFallThrough: true })
+const fallThroughSites = defineUrls(selectedRows.slice(0, 3), {}, true)
 
 const rootProfileRows: Array<UrlRow> = [
   {
@@ -709,7 +712,7 @@ const rootProfileRows: Array<UrlRow> = [
   { key: 'profile', main: '{scheme}://{host}{/base*}/{username}{/tail*}' },
 ]
 
-const fallThroughRootProfiles = defineUrls(rootProfileRows, { isFallThrough: true })
+const fallThroughRootProfiles = defineUrls(rootProfileRows, {}, true)
 
 const sameShapeRootProfiles = defineUrls(rootProfileRows)
 
@@ -3981,7 +3984,7 @@ describe('defineUrls', () => {
       const rows = Array.from({ length: 300 }, (_, index) => {
         return { key: 'item', main: `https://example.com/{username}?id${index}={id}` }
       })
-      const table = defineUrls(rows, { checks: { id: digitsRegex }, isFallThrough: true })
+      const table = defineUrls(rows, { checks: { id: digitsRegex } }, true)
       const query = Array.from({ length: 300 }, (_, index) => `id${index}=alice`).join('&')
       const value = `https://example.com/alice?${query}`
       const startedAt = performance.now()
@@ -3997,7 +4000,8 @@ describe('defineUrls', () => {
       })
       const table = defineUrls(
         [{ key: 'feed', main: 'https://example.com/{username}?view=feed' }, ...rows],
-        { isFallThrough: true },
+        {},
+        true,
       )
       const value = 'https://example.com/alice?view=other'
       const startedAt = performance.now()
@@ -4018,7 +4022,7 @@ describe('defineUrls', () => {
 
       it('should return undefined for www in front of a listed subdomain host', () => {
         const value = 'https://www.blog.example.com/alice'
-        const table = defineUrls(hostRows, { hosts: subdomainHosts, isFallThrough: true })
+        const table = defineUrls(hostRows, { hosts: subdomainHosts }, true)
 
         expect(table.read(value)).toBeUndefined()
       })
@@ -4030,7 +4034,7 @@ describe('defineUrls', () => {
           username: 'alice',
           scheme: 'https',
         }
-        const table = defineUrls(hostRows, { hosts: bothSubdomainHosts, isFallThrough: true })
+        const table = defineUrls(hostRows, { hosts: bothSubdomainHosts }, true)
         const match = table.read(value)
 
         expect(match?.params).toEqual(expected)
@@ -4043,10 +4047,7 @@ describe('defineUrls', () => {
           username: 'alice',
           scheme: 'https',
         }
-        const table = defineUrls(hostRows, {
-          hosts: { exact: ['example.com'] },
-          isFallThrough: true,
-        })
+        const table = defineUrls(hostRows, { hosts: { exact: ['example.com'] } }, true)
         const match = table.read(value)
 
         expect(match?.params).toEqual(expected)
@@ -4054,7 +4055,7 @@ describe('defineUrls', () => {
 
       it('should return undefined for www in front of the subdomain host a row writes', () => {
         const value = 'https://www.blog.example.com/alice'
-        const table = defineUrls(subdomainRows, { isFallThrough: true })
+        const table = defineUrls(subdomainRows, {}, true)
 
         expect(table.read(value)).toBeUndefined()
       })
@@ -4062,7 +4063,7 @@ describe('defineUrls', () => {
       it('should read www in front of the apex host a row writes', () => {
         const value = 'https://www.example.com/alice'
         const expected = 'https://example.com/alice'
-        const table = defineUrls(apexRows, { isFallThrough: true })
+        const table = defineUrls(apexRows, {}, true)
 
         expect(table.getMainUrl(value)).toBe(expected)
       })
@@ -4083,7 +4084,7 @@ describe('defineUrls', () => {
 
     describe('two values in one segment', () => {
       const rows: Array<UrlRow> = [{ key: 'post', main: 'https://example.com/posts/{id}-{slug}' }]
-      const table = defineUrls(rows, { checks: { id: digitsRegex }, isFallThrough: true })
+      const table = defineUrls(rows, { checks: { id: digitsRegex } }, true)
 
       it('should end a value at the end of its check pattern', () => {
         const value = 'https://example.com/posts/123-my-first-post'
@@ -4104,7 +4105,8 @@ describe('defineUrls', () => {
         }
         const slugFirst = defineUrls(
           [{ key: 'post', main: 'https://example.com/posts/{slug}-{id}' }],
-          { checks: { id: digitsRegex }, isFallThrough: true },
+          { checks: { id: digitsRegex } },
+          true,
         )
         const match = slugFirst.read(value)
 
@@ -4125,7 +4127,8 @@ describe('defineUrls', () => {
               checks: { id: digitsRegex },
             },
           ],
-          { isFallThrough: true },
+          {},
+          true,
         )
         const match = rowChecked.read(value)
 
@@ -4140,10 +4143,11 @@ describe('defineUrls', () => {
 
       it('should cut at the last fixed text where the check is a function', () => {
         const value = 'https://example.com/posts/123-my-first-post'
-        const functionChecked = defineUrls(rows, {
-          checks: { id: (id) => digitsRegex.test(id) },
-          isFallThrough: true,
-        })
+        const functionChecked = defineUrls(
+          rows,
+          { checks: { id: (id) => digitsRegex.test(id) } },
+          true,
+        )
 
         expect(functionChecked.read(value)).toBeUndefined()
       })

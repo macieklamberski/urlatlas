@@ -89,15 +89,10 @@ export type UrlTableOptions = {
   keptParams?: Array<string>
   // The marks of every row.
   lenient?: UrlLenient
-  // Whether a row that refuses a URL, by a check or by a parameter that tells rows apart, passes
-  // it to the next row that fits in the order rows are read, of any shape. For page tables: a
-  // feed table tries only rows of the same shape.
-  isFallThrough?: boolean
 }
 
-// A feed table takes no `isFallThrough`, since a looser row would claim a feed another row
-// refused. A page table always passes a refused URL on.
-export type PlatformTableOptions = Omit<UrlTableOptions, 'isFallThrough'>
+// The options of a feed table or a page table.
+export type PlatformTableOptions = UrlTableOptions
 
 // How the `{host}` rows read a URL on any host. With either option only those rows are read,
 // `hosts` is left aside, the URL is never exact, and `scheme`, `host` and a `base` that is not
@@ -165,7 +160,9 @@ type KeyRows<Key, Row> = [Extract<Row, { key: Key }>] extends [never]
 
 type KeyValues<Key, Row> = TemplateValues<RowTemplates<KeyRows<Key, Row>>>
 
-export type UrlMatch<Key extends string, Row> = Key extends Key ? UrlKeyMatch<Key, Row> : never
+export type UrlMatch<Key extends string = string, Row = UrlRow<Key>> = Key extends Key
+  ? UrlKeyMatch<Key, Row>
+  : never
 
 export type UrlKeyMatch<Key extends string, Row> = {
   key: Key
@@ -183,7 +180,7 @@ export type UrlKeyMatch<Key extends string, Row> = {
 // A table's methods take only the keys of its rows, so a key the table does not hold fails the
 // typecheck. `select` narrows the key's rows by their fields, as to one format: it gets a copy of
 // each row, never the object given. A built URL and a main URL write their query sorted by name.
-export type UrlTable<Key extends string, Row> = {
+export type UrlTable<Key extends string = string, Row = UrlRow<Key>> = {
   // A copy of each row given, for a caller that walks every row of a table.
   rows: Array<Row>
   build: (key: Key, params?: UrlParams, select?: (row: Row) => boolean) => string | undefined
@@ -196,7 +193,7 @@ export type UrlTable<Key extends string, Row> = {
 export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   // The platform's name, the part of a hint key before the colon.
   platform: string
-  rows: Array<FeedUrlRow<Key>>
+  rows: Array<Row>
   getFeedUrl: (
     key: Key,
     params?: UrlParams,
