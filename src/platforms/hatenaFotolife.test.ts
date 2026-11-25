@@ -1,0 +1,346 @@
+import { describe, expect, it } from 'bun:test'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import { hatenaFotolife } from './hatenaFotolife.js'
+
+const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
+  ['https://f.hatena.ne.jp/bob%2Dcam/rss', { key: 'hatena-fotolife:photos' }],
+  ['http://f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
+  ['https://www.f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
+  ['https://f.hatena.ne.jp/carolshots/rss?model=SC%2D04F', { key: 'hatena-fotolife:model' }],
+  [
+    'https://f.hatena.ne.jp/erin%2Drope%2Dworks/%E3%83%AD%E3%83%BC%E3%83%97%E3%82%AC%E3%83%BC%E3%83%89/rss',
+    { key: 'hatena-fotolife:folder' },
+  ],
+  [
+    'https://f.hatena.ne.jp/dave%2Dlens/%E3%83%96%E3%83%AD%E6%B4%BB/rss',
+    { key: 'hatena-fotolife:folder' },
+  ],
+  [
+    'https://f.hatena.ne.jp/dave%2Dlens/t/%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB?mode=rss',
+    { key: 'hatena-fotolife:tag' },
+  ],
+  ['https://f.hatena.ne.jp/alice_photos/favorite?mode=rss', { key: 'hatena-fotolife:stars' }],
+  [
+    'https://f.hatena.ne.jp/alice_photos/starfriends?mode=rss',
+    { key: 'hatena-fotolife:star-friends' },
+  ],
+  ['https://f.hatena.ne.jp/userlist?mode=rss', { key: 'hatena-fotolife:recent' }],
+  ['http://f.hatena.ne.jp/userlist?mode=rss', { key: 'hatena-fotolife:recent' }],
+  ['https://f.hatena.ne.jp/model/Example%20Camera?mode=rss', { key: 'hatena-fotolife:site-model' }],
+  ['https://f.hatena.ne.jp/focallength/14.30?mode=rss', { key: 'hatena-fotolife:focal-length' }],
+  ['https://f.hatena.ne.jp/fotocolor/wg?mode=rss', { key: 'hatena-fotolife:color' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
+  ['https://www.f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
+  ['http://f.hatena.ne.jp/userlist?mode=rss', 'https://f.hatena.ne.jp/userlist?mode=rss'],
+  [
+    'http://f.hatena.ne.jp/model/Example%20Camera?mode=rss',
+    'https://f.hatena.ne.jp/model/Example%20Camera?mode=rss',
+  ],
+  [
+    'http://f.hatena.ne.jp/focallength/14.30?mode=rss',
+    'https://f.hatena.ne.jp/focallength/14.30?mode=rss',
+  ],
+  ['http://f.hatena.ne.jp/fotocolor/wg?mode=rss', 'https://f.hatena.ne.jp/fotocolor/wg?mode=rss'],
+]
+
+describe('hatenaFotolife', () => {
+  describe('getFeedHint', () => {
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a user page', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a camera model page', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/?model=DMC%2DGX7MK2'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag page', () => {
+      const value = 'https://f.hatena.ne.jp/dave%2Dlens/t/%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a stars page', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/favorite'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the userlist page', () => {
+      const value = 'https://f.hatena.ne.jp/userlist'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a site-wide camera model page', () => {
+      const value = 'https://f.hatena.ne.jp/model/Example%20Camera'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a stars page in a mode no row names', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/favorite?mode=atom'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed without a tag', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/t/?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path without a user', () => {
+      const value = 'https://f.hatena.ne.jp/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another Hatena host', () => {
+      const value = 'https://d.hatena.ne.jp/alice_photos/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for another host', () => {
+      const value = 'https://example.com/alice_photos/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a username that starts with a digit', () => {
+      const value = 'https://f.hatena.ne.jp/123abc/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the userlist route in place of the username', () => {
+      const value = 'https://f.hatena.ne.jp/userlist/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a photo id in place of the folder', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/20240101120000/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for rss in place of the folder', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/rss/rss'
+
+      expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the photos feed of a user', () => {
+      const value = { username: 'alice_photos' }
+      const expected = 'https://f.hatena.ne.jp/alice_photos/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+    })
+
+    it('should write an escaped hyphen in the user of the photos feed as a hyphen', () => {
+      const value = { username: 'bob%2Dcam' }
+      const expected = 'https://f.hatena.ne.jp/bob-cam/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+    })
+
+    it('should return undefined for the photos feed of a username that starts with a digit', () => {
+      const value = { username: '123abc' }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the photos feed of the userlist route as the username', () => {
+      const value = { username: 'userlist' }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the folder feed of a photo id in place of the folder', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: '20240101120000',
+      }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the folder feed of rss in place of the folder', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: 'rss',
+      }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBeUndefined()
+    })
+
+    it('should return undefined for the photos feed without a username', () => {
+      const value = {}
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+    })
+
+    it('should build the camera model feed of a user with a space in the model', () => {
+      const value = {
+        username: 'carolshots',
+        model: 'Example Camera',
+      }
+      const expected = 'https://f.hatena.ne.jp/carolshots/rss?model=Example%20Camera'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('model', value)).toBe(expected)
+    })
+
+    it('should return undefined for the camera model feed without a model', () => {
+      const value = { username: 'carolshots' }
+
+      expect(hatenaFotolife.feeds.getFeedUrl('model', value)).toBeUndefined()
+    })
+
+    it('should build the feed of a folder', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: 'holiday',
+      }
+      const expected = 'https://f.hatena.ne.jp/alice_photos/holiday/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+    })
+
+    it('should encode a non-ASCII folder', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: 'ブロ活',
+      }
+      const expected = 'https://f.hatena.ne.jp/alice_photos/%E3%83%96%E3%83%AD%E6%B4%BB/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+    })
+
+    it('should keep an escaped folder escaped once', () => {
+      const value = {
+        username: 'alice_photos',
+        folder: '%E3%83%96%E3%83%AD%E6%B4%BB',
+      }
+      const expected = 'https://f.hatena.ne.jp/alice_photos/%E3%83%96%E3%83%AD%E6%B4%BB/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+    })
+
+    it('should build the feed of a non-ASCII tag', () => {
+      const value = {
+        username: 'alice_photos',
+        tag: 'タイトル',
+      }
+      const expected =
+        'https://f.hatena.ne.jp/alice_photos/t/%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should build the stars feed of a user', () => {
+      const value = { username: 'alice_photos' }
+      const expected = 'https://f.hatena.ne.jp/alice_photos/favorite?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('stars', value)).toBe(expected)
+    })
+
+    it('should build the Star Friends feed of a user', () => {
+      const value = { username: 'alice_photos' }
+      const expected = 'https://f.hatena.ne.jp/alice_photos/starfriends?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('star-friends', value)).toBe(expected)
+    })
+
+    it('should build the newest photos feed', () => {
+      const expected = 'https://f.hatena.ne.jp/userlist?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('recent')).toBe(expected)
+    })
+
+    it('should build the site-wide feed of a camera model with a space', () => {
+      const value = { model: 'Example Camera' }
+      const expected = 'https://f.hatena.ne.jp/model/Example%20Camera?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('site-model', value)).toBe(expected)
+    })
+
+    it('should keep an escaped percent sign and non-ASCII escapes in a camera model', () => {
+      const value = { model: '100%25%20%E6%A9%9F' }
+      const expected = 'https://f.hatena.ne.jp/model/100%25%20%E6%A9%9F?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('site-model', value)).toBe(expected)
+    })
+
+    it('should build the feed of a focal length', () => {
+      const value = { focalLength: '14.30' }
+      const expected = 'https://f.hatena.ne.jp/focallength/14.30?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('focal-length', value)).toBe(expected)
+    })
+
+    it('should build the feed of a color', () => {
+      const value = { color: 'wg' }
+      const expected = 'https://f.hatena.ne.jp/fotocolor/wg?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('color', value)).toBe(expected)
+    })
+
+    it('should return undefined for the color feed without a color', () => {
+      const value = {}
+
+      expect(hatenaFotolife.feeds.getFeedUrl('color', value)).toBeUndefined()
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(expected)
+    })
+
+    it('should return undefined for a photos feed already on its main URL', () => {
+      const value = 'https://f.hatena.ne.jp/alice_photos/rss'
+
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+
+    it('should return undefined for the newest photos feed already on its main URL', () => {
+      const value = 'https://f.hatena.ne.jp/userlist?mode=rss'
+
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+
+    it('should return undefined for a user page over http', () => {
+      const value = 'http://f.hatena.ne.jp/alice_photos/'
+
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on another Hatena host', () => {
+      const value = 'http://d.hatena.ne.jp/alice_photos/rss'
+
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+
+    it('should return undefined for a username that starts with a digit over http', () => {
+      const value = 'http://f.hatena.ne.jp/123abc/rss'
+
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+  })
+})
