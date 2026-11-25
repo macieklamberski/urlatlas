@@ -259,6 +259,9 @@ const sites = pageRows([
 // A blog's host names it in its label. A blog on its own domain serves the same label and post
 // paths, so those read on any host.
 const pages = pageRows([
+  // Blogger loads its widget script from this path on blogspot.com and custom domains alike,
+  // whatever the theme.
+  { key: 'asset', main: '{scheme}://www.blogger.com/static/v1/widgets{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
   { key: 'label', main: '{scheme}://{host}/search/label/{label}{/tail*}' },
   { key: 'post', main: '{scheme}://{host}/{year}/{month}/{slug}.html' },

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { civicplus } from './civicplus.js'
 
 type CivicplusKey = Parameters<typeof civicplus.feeds.getFeedUrl>[0]
@@ -16,6 +17,25 @@ const feedBuiltCases: Array<[CivicplusKey, string]> = [
   ['jobs', 'https://example.com/RSSFeed.aspx?CID=All-0&CommunityJobs=False&ModID=66'],
   ['media-center', 'https://example.com/RSSFeed.aspx?CID=All-civicmedia.xml&ModID=92'],
   ['pages', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'],
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/Areas/Layout/Assets/Scripts/Search.js',
+    'asset',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'http://www.example.org/areas/layout/assets/scripts/search.js',
+    'asset',
+    { scheme: 'http', host: 'www.example.org' },
+  ],
+]
+
+const refusedAnyHostPageValues: Array<string> = [
+  'https://example.com/Areas/Layout/Scripts/Search.js',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('civicplus', () => {
@@ -96,6 +116,22 @@ describe('civicplus', () => {
       const value = 'https://example.com/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml'
 
       expect(getMainFeedUrl(value, [civicplus])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = civicplus.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(civicplus.pages.read(value, options)).toBeUndefined()
     })
   })
 })
