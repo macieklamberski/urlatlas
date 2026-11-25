@@ -7,9 +7,9 @@ import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['substack.com'] }
 
-// The app host names a publication in the path and the API host serves podcast feeds, so neither
-// is a publication and `/feed` answers 404 on both.
-const appHosts = ['open.substack.com', 'api.substack.com']
+// The apex runs Substack itself, the app host names a publication in the path and the API host
+// serves podcast feeds, so none is a publication and `/feed` answers 404 on each.
+const appHosts = ['substack.com', 'open.substack.com', 'api.substack.com']
 
 const isPublicationHost = (host: string): boolean => {
   return !isAnyOf(host, appHosts)
