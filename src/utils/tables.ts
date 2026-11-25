@@ -855,17 +855,12 @@ const compileRowTemplate = (
   }
 }
 
-// One table of URLs, keyed by what each row is. `build` writes a row's URL from the values a page
-// gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
-// `getMainUrl` writes a URL in its row's main spelling.
-export const defineUrls = <const Row extends UrlRow>(
+// With `isFallThrough`, a row that refuses a URL passes it to the next row of any shape. Only a
+// page table sets it: in a feed table a looser row would claim a feed another row refused.
+export const defineTable = <const Row extends UrlRow>(
   givenRows: Array<Row>,
-  options: UrlTableOptions = {},
-  // Whether a row that refuses a URL, by a check or by a parameter that tells rows apart, passes it
-  // to the next row that fits in the order rows are read, of any shape. Only `definePageUrls` sets
-  // it: a feed table tries only rows of the same shape, since a looser row would claim a feed
-  // another row refused.
-  isFallThrough = false,
+  options: UrlTableOptions,
+  isFallThrough: boolean,
 ): UrlTable<Row['key'], Row> => {
   type Key = Row['key']
   type Select = (row: Row) => boolean
@@ -1199,7 +1194,7 @@ export const defineUrls = <const Row extends UrlRow>(
       }
     }
 
-    return defineUrls(rootRows, { ...options, hosts: undefined }, isFallThrough)
+    return defineTable(rootRows, { ...options, hosts: undefined }, isFallThrough)
   }
 
   // Defined on the first any-host read, so a table never read that way compiles no pattern.
@@ -1501,4 +1496,14 @@ export const defineUrls = <const Row extends UrlRow>(
   }
 
   return { rows: rows.map(copyRow), build, buildAll, read, getMainUrl, forUrl }
+}
+
+// One table of URLs, keyed by what each row is. `build` writes a row's URL from the values a page
+// gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
+// `getMainUrl` writes a URL in its row's main spelling.
+export const defineUrls = <const Row extends UrlRow>(
+  rows: Array<Row>,
+  options: UrlTableOptions = {},
+): UrlTable<Row['key'], Row> => {
+  return defineTable(rows, options, false)
 }
