@@ -10,7 +10,9 @@ const hosts = { exact: ['greasyfork.org', 'sleazyfork.org'] }
 const feedHosts = ['api.greasyfork.org', 'api.sleazyfork.org']
 
 // The first path segment is a locale, as `en` or `zh-CN`.
-const checks = { locale: isLocale, userId: digitsRegex }
+const feedChecks = { locale: isLocale, userId: digitsRegex }
+
+const pageChecks = { locale: isLocale, userId: digitsRegex, scriptId: digitsRegex }
 
 // The feeds answer with a redirect to an HTML page without a locale in the path. A user feed lists
 // only the scripts in the locale's language unless `filter_locale=0` is set, while the user page
@@ -27,10 +29,26 @@ const feeds = feedRows([
   { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
 ])
 
-const pages = pageRows([])
+// A page path may open with a locale, and a user or script segment is `{id}-{slug}`, the slug
+// optional.
+const pages = pageRows([
+  { key: 'user', main: '{scheme}://{host}/{locale}/users/{userId}-{name}{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{locale}/users/{userId}{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/users/{userId}-{name}{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/users/{userId}{/tail*}' },
+  { key: 'script', main: '{scheme}://{host}/{locale}/scripts/{scriptId}-{slug}{/tail*}' },
+  { key: 'script', main: '{scheme}://{host}/{locale}/scripts/{scriptId}{/tail*}' },
+  { key: 'script', main: '{scheme}://{host}/scripts/{scriptId}-{slug}{/tail*}' },
+  { key: 'script', main: '{scheme}://{host}/scripts/{scriptId}{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}/{locale}{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}{/tail*}' },
+])
 
 export const greasyFork = {
   hosts,
-  feeds: defineFeedUrls('greasy-fork', feeds, { hosts: { exact: feedHosts }, checks }),
-  pages: definePageUrls(pages, { hosts: { exact: feedHosts }, checks }),
+  feeds: defineFeedUrls('greasy-fork', feeds, {
+    hosts: { exact: feedHosts },
+    checks: feedChecks,
+  }),
+  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
 } satisfies Platform

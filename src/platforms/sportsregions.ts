@@ -6,6 +6,11 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenants: ['sportsregions.fr'] }
 
+// The apex, its www host and a host nested under it are the platform's own.
+const portalHostRegex = /^(?:www\.|(?:[a-z0-9-]+\.){2,})?sportsregions\.fr$/
+
+const pageHosts = { exact: [portalHostRegex], tenants: hosts.tenants }
+
 // An event type id and a group id are digits.
 const checks = { typeId: digitsRegex, groupId: digitsRegex }
 
@@ -62,11 +67,11 @@ const feeds = feedRows([
   },
 ])
 
-// The apex is the platform's own portal. The events page of a club, on its own domain too, filters
+// The events page of a club, on its own domain too, filters
 // by event type or group as its feed does. Any other page is a club's only on Sportsregions' own
 // domain, so a read on any host takes no page the filters refuse.
 const pages = pageRows([
-  { key: 'portal', main: 'https://sportsregions.fr{/tail*}' },
+  { key: 'portal', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
   {
     key: 'filtered-events',
     main: '{scheme}://{host}/evenements?type_id={typeId}&groupe_id={groupId}',
@@ -79,5 +84,5 @@ const pages = pageRows([
 export const sportsregions = {
   hosts,
   feeds: defineFeedUrls('sportsregions', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
 } satisfies Platform

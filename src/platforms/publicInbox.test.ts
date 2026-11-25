@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint } from '../types.js'
+import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { publicInbox } from './publicInbox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -32,6 +32,23 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
     'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
   ],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://lore.kernel.org/linux-pci/', 'inbox', { inbox: 'linux-pci' }],
+  ['https://lore.kernel.org/linux-pci/?q=x', 'inbox', { inbox: 'linux-pci' }],
+  [
+    'https://lore.kernel.org/all/20200511194017.313c2881@xps13/T/',
+    'message',
+    { inbox: 'all', messageId: '20200511194017.313c2881@xps13' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://lore.kernel.org/',
+  'https://lore.kernel.org/lists.html',
+  'https://list.orgmode.org/',
+  'not-a-url',
 ]
 
 describe('publicInbox', () => {
@@ -206,6 +223,58 @@ describe('publicInbox', () => {
       const value = 'http://lore.example.org/example/new.atom'
 
       expect(getMainFeedUrl(value, [publicInbox])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = publicInbox.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(publicInbox.pages.read(value)).toBeUndefined()
+    })
+
+    it('should read the inbox of a self-hosted page under the folder given', () => {
+      const value = 'https://mirror.b10c.me/lists/bitcoindev/'
+      const expected = {
+        scheme: 'https',
+        host: 'mirror.b10c.me',
+        base: ['lists', 'bitcoindev'],
+      }
+      const page = publicInbox.pages.read(value, { base: ['lists', 'bitcoindev'] })
+
+      expect(page?.key).toBe('inbox')
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should read the message of an inbox at the root of a host', () => {
+      const value = 'https://list.orgmode.org/87bj9ct0ci.fsf@icloud.com/'
+      const expected = {
+        scheme: 'https',
+        host: 'list.orgmode.org',
+        messageId: '87bj9ct0ci.fsf@icloud.com',
+      }
+      const page = publicInbox.pages.read(value, { base: [] })
+
+      expect(page?.key).toBe('message')
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should read a segment without an @ after the folder as the inbox', () => {
+      const value = 'https://lore.barebox.org/barebox/_/text/help/'
+      const page = publicInbox.pages.read(value, { base: ['barebox'] })
+
+      expect(page?.key).toBe('inbox')
+    })
+
+    it('should return undefined for a file as the folder', () => {
+      const value = 'https://list.orgmode.org/lists.html'
+
+      expect(publicInbox.pages.read(value, { base: ['lists.html'] })).toBeUndefined()
     })
   })
 })

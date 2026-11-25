@@ -5,7 +5,7 @@ import { defineWordpressFeeds } from './wordpress.js'
 
 const hosts = { tenants: ['wpenginepowered.com', 'wpengine.com'] }
 
-const pages = pageRows([])
+const pages = pageRows([{ key: 'site', main: '{scheme}://{host}{/tail*}' }])
 
 // A WP Engine site is a WordPress site on a WP Engine domain, so it serves WordPress's feeds.
 export const wpengine = {

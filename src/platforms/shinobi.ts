@@ -5,6 +5,11 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenants: ['blog.shinobi.jp'] }
 
+// The branded domain, its www host and a host nested under it are the platform's own.
+const portalHostRegex = /^(?:www\.|(?:[a-z0-9-]+\.){2,})?blog\.shinobi\.jp$/
+
+const pageHosts = { exact: [portalHostRegex], tenants: hosts.tenants }
+
 // A blog serves one feed under every path below: RSS 2.0 at /RSS/, /RSS/200/ and /OPML, RSS 0.91 at
 // /RSS/091/, RSS 1.0 at /RSS/100/ and Atom at /ATOM/. The server ignores what follows a feed path,
 // so /RSS/200/RSS is the RSS 2.0 feed too.
@@ -31,14 +36,14 @@ const feeds = feedRows([
   },
 ])
 
-// The branded domain is the platform's own portal, and a blog is a label under it.
+// A blog is a label under the branded domain.
 const pages = pageRows([
-  { key: 'portal', main: 'https://blog.shinobi.jp{/tail*}' },
+  { key: 'portal', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
   { key: 'blog', main: 'https://{blog}.blog.shinobi.jp{/tail*}' },
 ])
 
 export const shinobi = {
   hosts,
   feeds: defineFeedUrls('shinobi', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts: pageHosts }),
 } satisfies Platform

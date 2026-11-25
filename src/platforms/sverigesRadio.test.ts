@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sverigesRadio } from './sverigesRadio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -22,6 +23,41 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://api.sr.se/api/rss/program/12345', 'https://api.sr.se/api/rss/program/12345'],
   ['http://api.sr.se/api/rss/pod/itunes/12345', 'https://api.sr.se/api/rss/pod/itunes/12345'],
   ['http://api.sr.se/api/rss/traffic/12345', 'https://api.sr.se/api/rss/traffic/12345'],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://sverigesradio.se/sida/default.aspx?programid=2519',
+    'legacy-program',
+    { scheme: 'https', host: 'sverigesradio.se', programId: '2519' },
+  ],
+  [
+    'https://sverigesradio.se/avsnitt?programid=1234',
+    'legacy-program',
+    { scheme: 'https', host: 'sverigesradio.se', programId: '1234' },
+  ],
+  [
+    'https://www.sverigesradio.se/poddar/p3-dokumentar',
+    'program',
+    { scheme: 'https', host: 'www.sverigesradio.se', slug: 'p3-dokumentar' },
+  ],
+  [
+    'https://sverigesradio.se/morgonpodden/textarkiv',
+    'program',
+    { scheme: 'https', host: 'sverigesradio.se', slug: 'morgonpodden' },
+  ],
+  [
+    'https://sverigesradio.se/morgonpodden?programid=abc',
+    'program',
+    { scheme: 'https', host: 'sverigesradio.se', slug: 'morgonpodden' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://sverigesradio.se/',
+  'https://sverigesradio.se/ettan.aspx',
+  'https://example.com/ekot',
+  'not-a-url',
 ]
 
 describe('sverigesRadio', () => {
@@ -274,6 +310,19 @@ describe('sverigesRadio', () => {
       const value = 'http://public-api.sr.se/rss/robots.txt'
 
       expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = sverigesRadio.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(sverigesRadio.pages.read(value)).toBeUndefined()
     })
   })
 })

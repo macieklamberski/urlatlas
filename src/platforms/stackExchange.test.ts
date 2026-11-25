@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { stackExchange } from './stackExchange.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -39,6 +39,55 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://apple.stackexchange.com/feeds/week', { key: 'stackexchange:newest' }],
   ['http://apple.stackexchange.com/feeds/week/', { key: 'stackexchange:newest' }],
   ['https://apple.stackexchange.com/feeds/month', { key: 'stackexchange:newest' }],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://stackoverflow.com/questions/tagged/javascript?tab=Newest',
+    'tag',
+    { scheme: 'https', host: 'stackoverflow.com', tag: 'javascript', sort: 'Newest' },
+  ],
+  [
+    'https://stackoverflow.com/questions/tagged/javascript?sort=votes&tab=active',
+    'tag',
+    { scheme: 'https', host: 'stackoverflow.com', tag: 'javascript', sort: 'votes' },
+  ],
+  [
+    'https://stackoverflow.com/questions/tagged/c%23',
+    'tag',
+    { scheme: 'https', host: 'stackoverflow.com', tag: 'c#' },
+  ],
+  [
+    'https://www.stackoverflow.com/questions/123/title',
+    'question',
+    { scheme: 'https', host: 'www.stackoverflow.com', questionId: '123' },
+  ],
+  [
+    'https://ru.stackoverflow.com/users/1/alice',
+    'user',
+    { scheme: 'https', host: 'ru.stackoverflow.com', userId: '1' },
+  ],
+  [
+    'https://stackoverflow.com/collectives/google-cloud',
+    'collective',
+    { scheme: 'https', host: 'stackoverflow.com', collective: 'google-cloud' },
+  ],
+  [
+    'https://music.meta.stackexchange.com/',
+    'home',
+    { scheme: 'https', host: 'music.meta.stackexchange.com' },
+  ],
+  ['https://stackexchange.com/', 'home', { scheme: 'https' }],
+  ['https://www.stackexchange.com/', 'home', { scheme: 'https' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://stackoverflow.com/questions/abc',
+  'https://stackoverflow.com/about',
+  'https://stackexchange.com/users/1',
+  'https://a.b.stackoverflow.com/',
+  'https://example.com/',
+  'not-a-url',
 ]
 
 describe('stackExchange', () => {
@@ -349,6 +398,19 @@ describe('stackExchange', () => {
       const value = 'https://stackexchange.com/feeds/tag?tagnames=javascript'
 
       expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = stackExchange.pages.read(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(stackExchange.pages.read(value)).toBeUndefined()
     })
   })
 })

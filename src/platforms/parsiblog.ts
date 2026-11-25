@@ -6,19 +6,31 @@ import { feedRows, pageRows } from '../utils/rows.js'
 const hosts = { tenants: ['parsiblog.com', 'parsiblog.ir'] }
 
 // Parsiblog serves no HTTPS, and a blog serves the same feeds on either domain and on its older
-// .aspx paths.
+// .aspx paths. A build takes the parsiblog.com rows, the domain every page links its feeds on.
 const feeds = feedRows([
   {
     key: 'posts',
-    main: '{scheme}://{host}/rss/',
+    main: 'http://{blog}.parsiblog.com/rss/',
     format: 'rss',
-    aliases: ['{scheme}://{host}/RSS.aspx', '{scheme}://{host}/Mag/RSS.aspx'],
+    aliases: ['http://{blog}.parsiblog.com/RSS.aspx', 'http://{blog}.parsiblog.com/Mag/RSS.aspx'],
   },
   {
     key: 'posts',
-    main: '{scheme}://{host}/atom/',
+    main: 'http://{blog}.parsiblog.com/atom/',
     format: 'atom',
-    aliases: ['{scheme}://{host}/ATOM.aspx'],
+    aliases: ['http://{blog}.parsiblog.com/ATOM.aspx'],
+  },
+  {
+    key: 'posts',
+    main: 'http://{blog}.parsiblog.ir/rss/',
+    format: 'rss',
+    aliases: ['http://{blog}.parsiblog.ir/RSS.aspx', 'http://{blog}.parsiblog.ir/Mag/RSS.aspx'],
+  },
+  {
+    key: 'posts',
+    main: 'http://{blog}.parsiblog.ir/atom/',
+    format: 'atom',
+    aliases: ['http://{blog}.parsiblog.ir/ATOM.aspx'],
   },
 ])
 
