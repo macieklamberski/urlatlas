@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { ghost } from './ghost.js'
@@ -185,7 +186,7 @@ describe('ghost', () => {
     it('should build the blog feed of the site a tag page is on', () => {
       const value = 'https://alice.ghost.io/tag/getting-started/'
       const expected = 'https://alice.ghost.io/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -194,7 +195,7 @@ describe('ghost', () => {
       const value = 'https://alice.ghost.io/tag/getting-started/'
       const params = { tag: 'getting-started' }
       const expected = 'https://alice.ghost.io/tag/getting-started/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -203,7 +204,7 @@ describe('ghost', () => {
       const value = 'https://alice.ghost.io/'
       const params = { tag: 'getting started' }
       const expected = 'https://alice.ghost.io/tag/getting%20started/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -212,7 +213,7 @@ describe('ghost', () => {
       const value = 'https://alice.ghost.io/author/jane/'
       const params = { author: 'jane' }
       const expected = 'https://alice.ghost.io/author/jane/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('author', params)).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('ghost', () => {
       const value = 'https://alice.ghost.io/'
       const params = { collection: 'archive' }
       const expected = 'https://alice.ghost.io/archive/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('collection', params)).toBe(expected)
     })
@@ -230,7 +231,7 @@ describe('ghost', () => {
       const value = 'https://alice.ghost.io/'
       const params = { token: '0123456789abcdef0123456789abcd' }
       const expected = 'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('private', params)).toBe(expected)
     })
@@ -238,7 +239,7 @@ describe('ghost', () => {
     it('should return undefined for the private feed of a collection name', () => {
       const value = 'https://alice.ghost.io/'
       const params = { token: 'archive' }
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('private', params)).toBeUndefined()
     })
@@ -246,7 +247,7 @@ describe('ghost', () => {
     it('should keep the scheme of an http site', () => {
       const value = 'http://alice.ghost.io/'
       const expected = 'http://alice.ghost.io/rss/'
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -254,7 +255,7 @@ describe('ghost', () => {
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.ghost.io/'
       const params = {}
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
     })
@@ -271,7 +272,7 @@ describe('ghost', () => {
         uri: 'https://alice.ghost.io/rss/',
         hint: { key: 'ghost:blog' },
       }
-      const pageFeeds = ghost.feeds.forUrl(value)
+      const pageFeeds = ghost.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('blog')).toEqual(expected)
     })
@@ -285,14 +286,14 @@ describe('ghost', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ghost.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = ghost.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(ghost.pages.read(value)).toBeUndefined()
+      expect(ghost.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

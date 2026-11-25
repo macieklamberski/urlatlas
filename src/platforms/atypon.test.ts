@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atypon } from './atypon.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -341,12 +342,12 @@ describe('atypon', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the RSS 1.0 journal feed on the host of a page', () => {
       const value = 'https://www.tandfonline.com/toc/example/current'
       const params = { code: 'example' }
       const expected = 'https://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc'
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('journal', params, 'rdf')
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -355,7 +356,7 @@ describe('atypon', () => {
       const value = 'http://www.tandfonline.com/toc/example/current'
       const params = { code: 'example' }
       const expected = 'http://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc'
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('journal', params, 'rdf')
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -365,7 +366,7 @@ describe('atypon', () => {
       const params = { code: '12345678' }
       const expected =
         'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc'
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('journal', params, 'rss')
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rss')
 
       expect(feedUrl).toBe(expected)
     })
@@ -377,7 +378,9 @@ describe('atypon', () => {
         uri: 'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
         hint: { key: 'atypon:ahead-of-print', format: 'rdf' },
       }
-      const aheadOfPrint = atypon.feeds.forUrl(value)?.getFeedEntry('ahead-of-print', params, 'rdf')
+      const aheadOfPrint = atypon.feeds
+        .forSite(value)
+        ?.getFeedEntry('ahead-of-print', params, 'rdf')
 
       expect(aheadOfPrint).toEqual(expected)
     })
@@ -387,7 +390,7 @@ describe('atypon', () => {
       const params = { code: '12345678' }
       const expected =
         'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=axatoc'
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('ahead-of-print', params, 'rdf')
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('ahead-of-print', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -397,7 +400,7 @@ describe('atypon', () => {
       const params = { query: '&AllField=example search' }
       const expected =
         'https://dl.acm.org/action/showFeed?feed=rss&query=%26AllField=example%20search&type=search'
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('search', params, 'rdf')
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('search', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -410,7 +413,7 @@ describe('atypon', () => {
       }
       const expected =
         'https://epubs.siam.org/action/showFeed?tagCode=topic-example&taxonomyCode=topics&type=searchTopic'
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('topic', params)
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -418,7 +421,7 @@ describe('atypon', () => {
     it('should return undefined for the topic feed without a tag', () => {
       const value = 'https://epubs.siam.org/journal/example'
       const params = { taxonomy: 'topics' }
-      const feedUrl = atypon.feeds.forUrl(value)?.getFeedUrl('topic', params)
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', params)
 
       expect(feedUrl).toBeUndefined()
     })
@@ -426,7 +429,7 @@ describe('atypon', () => {
     it('should return undefined for an invalid URL', () => {
       const value = 'not a url'
 
-      expect(atypon.feeds.forUrl(value)).toBeUndefined()
+      expect(atypon.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -468,14 +471,14 @@ describe('atypon', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = atypon.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = atypon.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(atypon.pages.read(value)).toBeUndefined()
+      expect(atypon.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -68,11 +68,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 describe('blogger', () => {
-  describe('read', () => {
+  describe('readUrl', () => {
     it('should read the atom row when a parameter is named with a leading question mark', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&?alt=rss'
       const expected: FeedFormat = 'atom'
-      const format = blogger.feeds.read(value)?.row.format
+      const format = blogger.feeds.readUrl(value)?.row.format
 
       expect(format).toBe(expected)
     })
@@ -80,7 +80,7 @@ describe('blogger', () => {
     it('should read the rss row when a default alt stands beside alt=rss', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
       const expected: FeedFormat = 'rss'
-      const format = blogger.feeds.read(value)?.row.format
+      const format = blogger.feeds.readUrl(value)?.row.format
 
       expect(format).toBe(expected)
     })

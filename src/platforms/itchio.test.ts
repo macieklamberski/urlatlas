@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { itchio } from './itchio.js'
@@ -277,7 +278,7 @@ describe('itchio', () => {
     it('should build the devlog feed of a game', () => {
       const value = { game: 'x-moon' }
       const expected = 'https://alice.itch.io/x-moon/devlog.rss'
-      const pageFeeds = itchio.feeds.forUrl('https://alice.itch.io/x-moon')
+      const pageFeeds = itchio.feeds.forSite('https://alice.itch.io/x-moon')
 
       expect(pageFeeds?.getFeedUrl('devlog', value)).toBe(expected)
     })
@@ -285,7 +286,7 @@ describe('itchio', () => {
     it('should keep the scheme of an http game page', () => {
       const value = { game: 'x-moon' }
       const expected = 'http://alice.itch.io/x-moon/devlog.rss'
-      const pageFeeds = itchio.feeds.forUrl('http://alice.itch.io/x-moon')
+      const pageFeeds = itchio.feeds.forSite('http://alice.itch.io/x-moon')
 
       expect(pageFeeds?.getFeedUrl('devlog', value)).toBe(expected)
     })
@@ -483,14 +484,14 @@ describe('itchio', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = itchio.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = itchio.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(itchio.pages.read(value)).toBeUndefined()
+      expect(itchio.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

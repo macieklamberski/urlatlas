@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { stackExchange } from './stackExchange.js'
@@ -326,7 +327,7 @@ describe('stackExchange', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the tag feed on the host of a tag page', () => {
       const value = 'https://stackoverflow.com/questions/tagged/javascript?sort=active'
       const params = {
@@ -334,7 +335,7 @@ describe('stackExchange', () => {
         sort: 'active',
       }
       const expected = 'https://stackoverflow.com/feeds/tag/javascript?sort=active'
-      const pageFeeds = stackExchange.feeds.forUrl(value)
+      const pageFeeds = stackExchange.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -342,7 +343,7 @@ describe('stackExchange', () => {
     it('should build the newest questions feed under the scheme of an http page', () => {
       const value = 'http://apple.stackexchange.com/questions/12345'
       const expected = 'http://apple.stackexchange.com/feeds'
-      const pageFeeds = stackExchange.feeds.forUrl(value)
+      const pageFeeds = stackExchange.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newest')).toBe(expected)
     })
@@ -350,7 +351,7 @@ describe('stackExchange', () => {
     it('should build the newest questions feed on the network host', () => {
       const value = 'https://www.stackexchange.com/'
       const expected = 'https://www.stackexchange.com/feeds'
-      const pageFeeds = stackExchange.feeds.forUrl(value)
+      const pageFeeds = stackExchange.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newest')).toBe(expected)
     })
@@ -403,14 +404,14 @@ describe('stackExchange', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = stackExchange.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = stackExchange.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(stackExchange.pages.read(value)).toBeUndefined()
+      expect(stackExchange.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

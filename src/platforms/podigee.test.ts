@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { podigee } from './podigee.js'
@@ -112,7 +113,7 @@ describe('podigee', () => {
     it('should build the podcast feed of a show', () => {
       const value = 'https://alice.podigee.io/episodes'
       const expected = 'https://alice.podigee.io/feed/mp3'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -120,7 +121,7 @@ describe('podigee', () => {
     it('should keep the scheme of a show opened over http', () => {
       const value = 'http://alice.podigee.io/'
       const expected = 'http://alice.podigee.io/feed/mp3'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -128,7 +129,7 @@ describe('podigee', () => {
     it('should build the podcast feed of a show on its own domain', () => {
       const value = 'https://example.com/episodes'
       const expected = 'https://example.com/feed/mp3'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -136,7 +137,7 @@ describe('podigee', () => {
     it('should build the aac feed for the podcast in another encoding', () => {
       const value = 'https://alice.podigee.io/episodes'
       const expected = 'https://alice.podigee.io/feed/aac'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast-encoding')).toBe(expected)
     })
@@ -145,7 +146,7 @@ describe('podigee', () => {
       const value = 'https://alice.podigee.io/episodes'
       const params = { feed: 'new_feed_12345' }
       const expected = 'https://alice.podigee.io/feeds/new_feed_12345/mp3'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feed', params)).toBe(expected)
     })
@@ -154,14 +155,14 @@ describe('podigee', () => {
       const value = 'https://alice.podigee.io/episodes'
       const params = { feed: 'new feed/1' }
       const expected = 'https://alice.podigee.io/feeds/new%20feed%2F1/mp3'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feed', params)).toBe(expected)
     })
 
     it('should return undefined for a further feed without its name', () => {
       const value = 'https://alice.podigee.io/episodes'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feed')).toBeUndefined()
     })
@@ -170,7 +171,7 @@ describe('podigee', () => {
       const value = 'https://alice.podigee.io/episodes'
       const params = { feed: 'new_feed_12345' }
       const expected = 'https://alice.podigee.io/feeds/new_feed_12345/aac'
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feed-encoding', params)).toBe(expected)
     })
@@ -189,7 +190,7 @@ describe('podigee', () => {
         uri: 'https://alice.podigee.io/feed/mp3',
         hint: { key: 'podigee:podcast' },
       }
-      const pageFeeds = podigee.feeds.forUrl(value)
+      const pageFeeds = podigee.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('podcast')).toEqual(expected)
     })
@@ -203,14 +204,14 @@ describe('podigee', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = podigee.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = podigee.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(podigee.pages.read(value)).toBeUndefined()
+      expect(podigee.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

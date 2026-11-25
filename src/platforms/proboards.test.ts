@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { proboards } from './proboards.js'
@@ -143,7 +143,7 @@ describe('proboards', () => {
     it('should build the posts feed of the forum a board page is on', () => {
       const value = 'https://example.proboards.com/board/15/general-board'
       const expected = 'https://example.proboards.com/rss/public'
-      const pageFeeds = proboards.feeds.forUrl(value)
+      const pageFeeds = proboards.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -151,7 +151,7 @@ describe('proboards', () => {
     it('should build the posts feed of a forum on boards.net', () => {
       const value = 'https://example.boards.net/'
       const expected = 'https://example.boards.net/rss/public'
-      const pageFeeds = proboards.feeds.forUrl(value)
+      const pageFeeds = proboards.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -159,7 +159,7 @@ describe('proboards', () => {
     it('should keep the scheme of an http forum', () => {
       const value = 'http://example.freeforums.net/'
       const expected = 'http://example.freeforums.net/rss/public'
-      const pageFeeds = proboards.feeds.forUrl(value)
+      const pageFeeds = proboards.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -167,7 +167,7 @@ describe('proboards', () => {
     it('should build the posts feed of a forum on a custom domain', () => {
       const value = 'https://forum.example.com/thread/71771/introductions'
       const expected = 'https://forum.example.com/rss/public'
-      const pageFeeds = proboards.feeds.forUrl(value)
+      const pageFeeds = proboards.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -177,11 +177,11 @@ describe('proboards', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(proboards.feeds.forUrl(value)).toBeUndefined()
+      expect(proboards.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -193,14 +193,14 @@ describe('proboards', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = proboards.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = proboards.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(proboards.pages.read(value)).toBeUndefined()
+      expect(proboards.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

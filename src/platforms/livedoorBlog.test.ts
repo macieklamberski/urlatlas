@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { livedoorBlog } from './livedoorBlog.js'
@@ -154,7 +154,7 @@ describe('livedoorBlog', () => {
       const value = 'https://example.blog.jp/archives/cat_184845.html'
       const params = { category: '184845' }
       const expected = 'https://example.blog.jp/archives/cat_184845.xml'
-      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBe(expected)
     })
@@ -163,7 +163,7 @@ describe('livedoorBlog', () => {
       const value = 'https://example.blog.jp/'
       const params = {}
       const expected = 'https://example.blog.jp/index.rdf'
-      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
     })
@@ -172,7 +172,7 @@ describe('livedoorBlog', () => {
       const value = 'https://example.blog.jp/'
       const params = {}
       const expected = 'https://example.blog.jp/atom.xml'
-      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -181,7 +181,7 @@ describe('livedoorBlog', () => {
       const value = 'http://example.livedoor.biz/'
       const params = {}
       const expected = 'http://example.livedoor.biz/index.rdf'
-      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
     })
@@ -189,7 +189,7 @@ describe('livedoorBlog', () => {
     it('should return undefined for the category feed without a category', () => {
       const value = 'https://example.blog.jp/'
       const params = {}
-      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()
     })
@@ -197,7 +197,7 @@ describe('livedoorBlog', () => {
     it('should return undefined for a category id that is not digits', () => {
       const value = 'https://example.blog.jp/'
       const params = { category: 'news' }
-      const pageFeeds = livedoorBlog.feeds.forUrl(value)
+      const pageFeeds = livedoorBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()
     })
@@ -217,14 +217,14 @@ describe('livedoorBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = livedoorBlog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = livedoorBlog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(livedoorBlog.pages.read(value)).toBeUndefined()
+      expect(livedoorBlog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { castos } from './castos.js'
@@ -125,7 +126,7 @@ describe('castos', () => {
       const value = 'https://my-show.castos.com/'
       const params = { feedId: 'x8k2p' }
       const expected = 'https://feeds.castos.com/x8k2p'
-      const pageFeeds = castos.feeds.forUrl(value)
+      const pageFeeds = castos.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
     })
@@ -133,7 +134,7 @@ describe('castos', () => {
     it('should build the show site feed from a show page without a feed id', () => {
       const value = 'https://my-show.castos.com/'
       const expected = 'https://my-show.castos.com/feed'
-      const pageFeeds = castos.feeds.forUrl(value)
+      const pageFeeds = castos.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -141,7 +142,7 @@ describe('castos', () => {
     it('should keep the scheme of an http show page', () => {
       const value = 'http://my-show.castos.com/'
       const expected = 'http://my-show.castos.com/feed'
-      const pageFeeds = castos.feeds.forUrl(value)
+      const pageFeeds = castos.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -167,7 +168,7 @@ describe('castos', () => {
         uri: ['https://feeds.castos.com/x8k2p', 'https://my-show.castos.com/feed'],
         hint: { key: 'castos:podcast' },
       }
-      const pageFeeds = castos.feeds.forUrl(value)
+      const pageFeeds = castos.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
     })
@@ -217,14 +218,14 @@ describe('castos', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = castos.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = castos.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(castos.pages.read(value)).toBeUndefined()
+      expect(castos.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

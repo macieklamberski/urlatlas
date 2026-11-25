@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { gitea } from './gitea.js'
@@ -861,12 +862,12 @@ describe('gitea', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the activity feed of an owner at the origin of a page', () => {
       const value = 'https://codeberg.org/alice/project'
       const params = { owner: 'alice' }
       const expected = 'https://codeberg.org/alice.atom'
-      const pageFeeds = gitea.feeds.forUrl(value)
+      const pageFeeds = gitea.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params, 'atom')).toBe(expected)
     })
@@ -878,7 +879,7 @@ describe('gitea', () => {
         repo: 'project',
       }
       const expected = 'https://git.example.org/alice/project/releases.rss'
-      const pageFeeds = gitea.feeds.forUrl(value)
+      const pageFeeds = gitea.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('releases', params, 'rss')).toBe(expected)
     })
@@ -893,7 +894,7 @@ describe('gitea', () => {
         repo: 'project',
       }
       const expected = 'https://example.org/gitea/alice/project/releases.rss'
-      const pageFeeds = gitea.feeds.forUrl(value)
+      const pageFeeds = gitea.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('releases', params, 'rss')).toBe(expected)
     })
@@ -927,24 +928,24 @@ describe('gitea', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(gitea.pages.read(value)).toBeUndefined()
+      expect(gitea.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

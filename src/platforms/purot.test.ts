@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { purot } from './purot.js'
@@ -169,7 +170,7 @@ describe('purot', () => {
     it('should build the recent changes feed of the wiki a page is on', () => {
       const value = 'https://example.purot.net/examplewiki'
       const expected = 'https://example.purot.net/changes/all?mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('recent-changes')).toBe(expected)
     })
@@ -177,7 +178,7 @@ describe('purot', () => {
     it('should build the recent page changes feed of a wiki', () => {
       const value = 'https://example.purot.net/'
       const expected = 'https://example.purot.net/changes/all?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('recent-page-changes')).toBe(expected)
     })
@@ -185,7 +186,7 @@ describe('purot', () => {
     it('should build the recent discussions feed of a wiki', () => {
       const value = 'https://example.purot.net/'
       const expected = 'https://example.purot.net/changes/all?mode=rss&pages=0'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('recent-discussions')).toBe(expected)
     })
@@ -194,7 +195,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/examplewiki'
       const params = { page: 'examplewiki' }
       const expected = 'https://example.purot.net/changes/examplewiki?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
     })
@@ -203,7 +204,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/examplewiki'
       const params = { page: 'examplewiki' }
       const expected = 'https://example.purot.net/changes/examplewiki?mode=rss&pages=0'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-discussions', params)).toBe(expected)
     })
@@ -212,7 +213,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/examplewiki'
       const params = { page: 'examplewiki' }
       const expected = 'https://example.purot.net/changes/examplewiki?mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-activity', params)).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { page: 'pääsivu' }
       const expected = 'https://example.purot.net/changes/p%C3%A4%C3%A4sivu?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
     })
@@ -230,7 +231,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { page: 'kevat juhla' }
       const expected = 'https://example.purot.net/changes/kevat%20juhla?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
     })
@@ -239,7 +240,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { page: 'a/b' }
       const expected = 'https://example.purot.net/changes/a%2Fb?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
     })
@@ -248,7 +249,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { page: 'p%C3%A4%C3%A4sivu' }
       const expected = 'https://example.purot.net/changes/p%C3%A4%C3%A4sivu?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
     })
@@ -257,7 +258,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { user: 'alice' }
       const expected = 'https://example.purot.net/changes/profile/alice?messages=0&mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('user-changes', params)).toBe(expected)
     })
@@ -266,7 +267,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { user: 'alice' }
       const expected = 'https://example.purot.net/changes/profile/alice?mode=rss&pages=0'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('user-discussions', params)).toBe(expected)
     })
@@ -275,7 +276,7 @@ describe('purot', () => {
       const value = 'https://example.purot.net/'
       const params = { user: 'alice' }
       const expected = 'https://example.purot.net/changes/profile/alice?mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('user-activity', params)).toBe(expected)
     })
@@ -283,7 +284,7 @@ describe('purot', () => {
     it('should keep the scheme of an http wiki', () => {
       const value = 'http://example.purot.net/'
       const expected = 'http://example.purot.net/changes/all?mode=rss'
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('recent-changes')).toBe(expected)
     })
@@ -291,7 +292,7 @@ describe('purot', () => {
     it('should return undefined for the page changes feed without a page', () => {
       const value = 'https://example.purot.net/'
       const params = {}
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page-changes', params)).toBeUndefined()
     })
@@ -299,7 +300,7 @@ describe('purot', () => {
     it('should return undefined for the user activity feed without a user', () => {
       const value = 'https://example.purot.net/'
       const params = {}
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('user-activity', params)).toBeUndefined()
     })
@@ -317,7 +318,7 @@ describe('purot', () => {
         uri: 'https://example.purot.net/changes/examplewiki?mode=rss',
         hint: { key: 'purot:page-activity' },
       }
-      const pageFeeds = purot.feeds.forUrl(value)
+      const pageFeeds = purot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('page-activity', params)).toEqual(expected)
     })
@@ -335,14 +336,14 @@ describe('purot', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = purot.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = purot.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(purot.pages.read(value)).toBeUndefined()
+      expect(purot.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

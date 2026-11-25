@@ -1,4 +1,5 @@
-import type { FeedUrlRow, UrlRow } from '../types.js'
+import type { UrlRow } from 'urlmason'
+import type { FeedUrlRow } from '../types.js'
 
 // A row with no field its type does not name.
 type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, never>

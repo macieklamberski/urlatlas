@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { kktix } from './kktix.js'
@@ -179,11 +180,11 @@ describe('kktix', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the events feed on the host of an organizer page', () => {
       const value = 'https://example.kktix.cc/'
       const expected = 'https://example.kktix.cc/events.atom'
-      const pageFeeds = kktix.feeds.forUrl(value)
+      const pageFeeds = kktix.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('events')).toBe(expected)
     })
@@ -191,7 +192,7 @@ describe('kktix', () => {
     it('should keep the http scheme of an organizer page', () => {
       const value = 'http://example.kktix.cc/events/meetup'
       const expected = 'http://example.kktix.cc/events.atom'
-      const pageFeeds = kktix.feeds.forUrl(value)
+      const pageFeeds = kktix.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('events')).toBe(expected)
     })
@@ -217,14 +218,14 @@ describe('kktix', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = kktix.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = kktix.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(kktix.pages.read(value)).toBeUndefined()
+      expect(kktix.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

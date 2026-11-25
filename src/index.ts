@@ -1,3 +1,14 @@
+// The table types feedintel's own types are built on, so a caller of a platform's table needs no
+// import of urlmason for them.
+export type {
+  UrlHosts,
+  UrlMatch,
+  UrlReadOptions,
+  UrlRow,
+  UrlTable,
+  UrlTableOptions,
+  UrlValues,
+} from 'urlmason'
 export { defaultPlatforms } from './defaults.js'
 export { acast } from './platforms/acast.js'
 export { acomics } from './platforms/acomics.js'
@@ -194,14 +205,6 @@ export type {
   FeedUrlTable,
   Platform,
   PlatformTableOptions,
-  UrlHosts,
-  UrlMatch,
-  UrlParams,
-  UrlReadOptions,
-  UrlRow,
-  UrlTable,
-  UrlTableOptions,
 } from './types.js'
 export { defineFeedUrls, getMainFeedUrl, getMainSiteUrl } from './utils/feeds.js'
 export { definePageUrls } from './utils/pages.js'
-export { defineUrls } from './utils/tables.js'

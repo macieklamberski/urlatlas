@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { reformal } from './reformal.js'
@@ -128,7 +128,7 @@ describe('reformal', () => {
     it('should build the feedback feed of the project an idea page is on', () => {
       const value = 'https://example.reformal.ru/proj/?ia=123456'
       const expected = 'https://example.reformal.ru/proj/rss'
-      const pageFeeds = reformal.feeds.forUrl(value)
+      const pageFeeds = reformal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
     })
@@ -136,7 +136,7 @@ describe('reformal', () => {
     it('should build the feedback feed of a project on idea.informer.com', () => {
       const value = 'https://example.idea.informer.com/'
       const expected = 'https://example.idea.informer.com/proj/rss'
-      const pageFeeds = reformal.feeds.forUrl(value)
+      const pageFeeds = reformal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
     })
@@ -144,7 +144,7 @@ describe('reformal', () => {
     it('should keep the scheme of an http project page', () => {
       const value = 'http://example.reformal.ru/'
       const expected = 'http://example.reformal.ru/proj/rss'
-      const pageFeeds = reformal.feeds.forUrl(value)
+      const pageFeeds = reformal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('feedback')).toBe(expected)
     })
@@ -154,11 +154,11 @@ describe('reformal', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(reformal.feeds.forUrl(value)).toBeUndefined()
+      expect(reformal.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -170,14 +170,14 @@ describe('reformal', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = reformal.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = reformal.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(reformal.pages.read(value)).toBeUndefined()
+      expect(reformal.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

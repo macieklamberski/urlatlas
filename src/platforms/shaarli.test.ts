@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { shaarli } from './shaarli.js'
@@ -140,14 +141,14 @@ describe('shaarli', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the atom feed with its hint at the origin of a page', () => {
       const value = 'https://example.com/?searchtags=web'
       const expected: FeedEntry = {
         uri: 'https://example.com/feed/atom',
         hint: { key: 'shaarli:posts', format: 'atom' },
       }
-      const pageFeeds = shaarli.feeds.forUrl(value)
+      const pageFeeds = shaarli.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts', {}, 'atom')).toEqual(expected)
     })
@@ -158,7 +159,7 @@ describe('shaarli', () => {
         uri: ['http://example.com/feed/rss', 'http://example.com/?do=rss'],
         hint: { key: 'shaarli:posts', format: 'rss' },
       }
-      const pageFeeds = shaarli.feeds.forUrl(value)
+      const pageFeeds = shaarli.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
     })
@@ -166,7 +167,7 @@ describe('shaarli', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(shaarli.feeds.forUrl(value)).toBeUndefined()
+      expect(shaarli.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -181,16 +182,16 @@ describe('shaarli', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = shaarli.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = shaarli.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(shaarli.pages.read(value, options)).toBeUndefined()
+      expect(shaarli.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

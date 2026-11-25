@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { smf } from './smf.js'
@@ -193,7 +194,7 @@ describe('smf', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build under the forum URL given over the origin of the page', () => {
       const value = 'https://example.com/forum/index.php?board=11.0'
       const params = {
@@ -203,7 +204,7 @@ describe('smf', () => {
         board: '11',
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=11'
-      const pageFeeds = smf.feeds.forUrl(value)
+      const pageFeeds = smf.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('board', params, 'rss')).toBe(expected)
     })
@@ -211,7 +212,7 @@ describe('smf', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(smf.feeds.forUrl(value)).toBeUndefined()
+      expect(smf.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -229,26 +230,26 @@ describe('smf', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its script',
       (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
 
     it.each(refusedRootPageValues)('should return undefined for %s', (value) => {
-      expect(smf.pages.read(value, options)).toBeUndefined()
+      expect(smf.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it.each(anyHostPageCases)(
       'should read the script url %s as the %s page',
       (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.read(value, {
+        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.readUrl(value, {
           isAnyHost: true,
         })
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

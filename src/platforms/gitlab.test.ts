@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { gitlab } from './gitlab.js'
@@ -541,7 +542,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice'
       const params = { path: 'alice' }
       const expected = 'https://gitlab.com/alice.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
     })
@@ -550,7 +551,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alicegroup/software/alice-sdk'
       const params = { path: 'alicegroup/software/alice-sdk' }
       const expected = 'https://gitlab.com/alicegroup/software/alice-sdk.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
     })
@@ -558,7 +559,7 @@ describe('gitlab', () => {
     it('should return undefined for the activity feed without a path', () => {
       const value = 'https://gitlab.com/alice'
       const params = {}
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params)).toBeUndefined()
     })
@@ -567,7 +568,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }
       const expected = 'https://gitlab.com/alice/project/-/releases.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
     })
@@ -576,7 +577,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alicegroup/software/alice-sdk'
       const params = { project: 'alicegroup/software/alice-sdk' }
       const expected = 'https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
     })
@@ -585,7 +586,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }
       const expected = 'https://gitlab.com/alice/project/-/tags?format=atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tags', params)).toBe(expected)
     })
@@ -594,7 +595,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }
       const expected = 'https://gitlab.com/alice/project/-/issues.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('issues', params)).toBe(expected)
     })
@@ -603,7 +604,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }
       const expected = 'https://gitlab.com/alice/project/-/merge_requests.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('merge-requests', params)).toBe(expected)
     })
@@ -615,7 +616,7 @@ describe('gitlab', () => {
         branch: 'main',
       }
       const expected = 'https://gitlab.com/alice/project/-/commits/main?format=atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBe(expected)
     })
@@ -627,7 +628,7 @@ describe('gitlab', () => {
         branch: 'release#1',
       }
       const expected = 'https://gitlab.com/alice/project/-/commits/release%231?format=atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBe(expected)
     })
@@ -635,7 +636,7 @@ describe('gitlab', () => {
     it('should return undefined for the commits feed without a branch', () => {
       const value = 'https://gitlab.com/alice/project'
       const params = { project: 'alice/project' }
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBeUndefined()
     })
@@ -644,7 +645,7 @@ describe('gitlab', () => {
       const value = 'https://gitlab.example.com/team/project'
       const params = { project: 'team/project' }
       const expected = 'https://gitlab.example.com/team/project/-/releases.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
     })
@@ -653,7 +654,7 @@ describe('gitlab', () => {
       const value = 'http://gitlab.example.com:8080/team'
       const params = { path: 'team' }
       const expected = 'http://gitlab.example.com:8080/team.atom'
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
     })
@@ -667,7 +668,7 @@ describe('gitlab', () => {
     it('should return undefined for the activity feed of a path under /groups', () => {
       const value = 'https://gitlab.com/groups/alicegroup'
       const params = { path: 'groups/alicegroup' }
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params)).toBeUndefined()
     })
@@ -675,7 +676,7 @@ describe('gitlab', () => {
     it('should return undefined for the releases feed of a project of one segment', () => {
       const value = 'https://gitlab.com/alice'
       const params = { project: 'alice' }
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('releases', params)).toBeUndefined()
     })
@@ -695,17 +696,17 @@ describe('gitlab', () => {
         ],
         hint: { key: 'gitlab:branch-commits' },
       }
-      const pageFeeds = gitlab.feeds.forUrl(value)
+      const pageFeeds = gitlab.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('branch-commits', params)).toEqual(expected)
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a page that is no URL', () => {
       const value = 'not-a-url'
 
-      expect(gitlab.feeds.forUrl(value)).toBeUndefined()
+      expect(gitlab.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -756,24 +757,24 @@ describe('gitlab', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(gitlab.pages.read(value)).toBeUndefined()
+      expect(gitlab.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

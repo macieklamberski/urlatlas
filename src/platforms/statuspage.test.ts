@@ -78,7 +78,7 @@ describe('statuspage', () => {
       const value = 'https://example.statuspage.io/incidents/abc123def456'
       const params = {}
       const expected = 'https://example.statuspage.io/history.rss'
-      const pageFeeds = statuspage.feeds.forUrl(value)
+      const pageFeeds = statuspage.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', params, 'rss')).toBe(expected)
     })
@@ -87,7 +87,7 @@ describe('statuspage', () => {
       const value = 'https://example.statuspage.io/incidents/abc123def456'
       const params = {}
       const expected = 'https://example.statuspage.io/history.atom'
-      const pageFeeds = statuspage.feeds.forUrl(value)
+      const pageFeeds = statuspage.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', params, 'atom')).toBe(expected)
     })
@@ -96,7 +96,7 @@ describe('statuspage', () => {
       const value = 'https://status.example.com/incidents/abc123def456'
       const params = {}
       const expected = 'https://status.example.com/history.rss'
-      const pageFeeds = statuspage.feeds.forUrl(value)
+      const pageFeeds = statuspage.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', params, 'rss')).toBe(expected)
     })
@@ -105,7 +105,7 @@ describe('statuspage', () => {
       const value = 'http://example.org/'
       const params = {}
       const expected = 'http://example.org/history.atom'
-      const pageFeeds = statuspage.feeds.forUrl(value)
+      const pageFeeds = statuspage.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', params, 'atom')).toBe(expected)
     })
@@ -125,7 +125,7 @@ describe('statuspage', () => {
         uri: 'https://status.example.com/history.atom',
         hint: { key: 'statuspage:history', format: 'atom' },
       }
-      const pageFeeds = statuspage.feeds.forUrl(value)
+      const pageFeeds = statuspage.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('history', params, 'atom')).toEqual(expected)
     })

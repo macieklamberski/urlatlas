@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { medium } from './medium.js'
@@ -337,11 +338,11 @@ describe('medium', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the publication feed on the subdomain of a page', () => {
       const value = 'https://example-press.medium.com/some-article'
       const expected = 'https://example-press.medium.com/feed'
-      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('publication')
+      const feedUrl = medium.feeds.forSite(value)?.getFeedUrl('publication')
 
       expect(feedUrl).toBe(expected)
     })
@@ -349,7 +350,7 @@ describe('medium', () => {
     it('should build the publication feed under the scheme of an http page', () => {
       const value = 'http://example-press.medium.com/some-article'
       const expected = 'http://example-press.medium.com/feed'
-      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('publication')
+      const feedUrl = medium.feeds.forSite(value)?.getFeedUrl('publication')
 
       expect(feedUrl).toBe(expected)
     })
@@ -357,7 +358,7 @@ describe('medium', () => {
     it('should build the tagged feed on the subdomain of a page', () => {
       const value = 'https://example-press.medium.com/tagged/poetry'
       const expected = 'https://example-press.medium.com/feed/tagged/poetry'
-      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('tagged', { tag: 'poetry' })
+      const feedUrl = medium.feeds.forSite(value)?.getFeedUrl('tagged', { tag: 'poetry' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -368,7 +369,7 @@ describe('medium', () => {
         uri: 'https://example-press.medium.com/feed',
         hint: { key: 'medium:publication' },
       }
-      const feedEntry = medium.feeds.forUrl(value)?.getFeedEntry('publication')
+      const feedEntry = medium.feeds.forSite(value)?.getFeedEntry('publication')
 
       expect(feedEntry).toEqual(expected)
     })
@@ -376,7 +377,7 @@ describe('medium', () => {
     it('should build the feed of a user on medium.com from a subdomain page', () => {
       const value = 'https://example-press.medium.com/some-article'
       const expected = 'https://medium.com/@carol/feed'
-      const feedUrl = medium.feeds.forUrl(value)?.getFeedUrl('posts', { username: 'carol' })
+      const feedUrl = medium.feeds.forSite(value)?.getFeedUrl('posts', { username: 'carol' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -424,14 +425,14 @@ describe('medium', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = medium.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = medium.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(medium.pages.read(value)).toBeUndefined()
+      expect(medium.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

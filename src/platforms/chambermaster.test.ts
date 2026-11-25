@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { chambermaster } from './chambermaster.js'
@@ -235,7 +236,7 @@ describe('chambermaster', () => {
   describe('getFeedUrl', () => {
     it.each(feedBuiltCases)('should build the %s feed of a custom domain', (key, expected) => {
       const value = 'https://business.example.com/events/calendar'
-      const pageFeeds = chambermaster.feeds.forUrl(value)
+      const pageFeeds = chambermaster.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl(key)).toBe(expected)
     })
@@ -243,7 +244,7 @@ describe('chambermaster', () => {
     it('should keep the origin of a page on a preview host', () => {
       const value = 'https://examplechamber.preview.gochambermaster.com/jobs'
       const expected = 'https://examplechamber.preview.gochambermaster.com/Feed/rss/NewJobs.rss'
-      const pageFeeds = chambermaster.feeds.forUrl(value)
+      const pageFeeds = chambermaster.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('new-jobs')).toBe(expected)
     })
@@ -251,7 +252,7 @@ describe('chambermaster', () => {
     it('should keep the scheme of an http page', () => {
       const value = 'http://members.example.com/jobs'
       const expected = 'http://members.example.com/Feed/rss/NewJobs.rss'
-      const pageFeeds = chambermaster.feeds.forUrl(value)
+      const pageFeeds = chambermaster.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('new-jobs')).toBe(expected)
     })
@@ -270,7 +271,7 @@ describe('chambermaster', () => {
         uri: 'https://members.example.com/Feed/rss/NewJobs.rss',
         hint: { key: 'chambermaster:new-jobs' },
       }
-      const pageFeeds = chambermaster.feeds.forUrl(value)
+      const pageFeeds = chambermaster.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('new-jobs')).toEqual(expected)
     })
@@ -313,16 +314,16 @@ describe('chambermaster', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = chambermaster.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = chambermaster.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(chambermaster.pages.read(value, options)).toBeUndefined()
+      expect(chambermaster.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

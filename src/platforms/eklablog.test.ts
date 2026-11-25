@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { eklablog } from './eklablog.js'
@@ -112,7 +112,7 @@ describe('eklablog', () => {
     it('should build the posts feed of the blog a page is on', () => {
       const value = 'https://alice.eklablog.com/critique-en-serie-a129920826'
       const expected = 'https://alice.eklablog.com/rss'
-      const pageFeeds = eklablog.feeds.forUrl(value)
+      const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -120,7 +120,7 @@ describe('eklablog', () => {
     it('should build the comments feed of the blog a page is on', () => {
       const value = 'https://alice.eklablog.com/'
       const expected = 'https://alice.eklablog.com/rss/comments'
-      const pageFeeds = eklablog.feeds.forUrl(value)
+      const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
@@ -128,7 +128,7 @@ describe('eklablog', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alice.eklablog.com/'
       const expected = 'http://alice.eklablog.com/rss'
-      const pageFeeds = eklablog.feeds.forUrl(value)
+      const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -136,7 +136,7 @@ describe('eklablog', () => {
     it('should build the posts feed of a blog on an Eklablog domain off the list', () => {
       const value = 'https://alice.kazeo.com/critique-en-serie-a129920826'
       const expected = 'https://alice.kazeo.com/rss'
-      const pageFeeds = eklablog.feeds.forUrl(value)
+      const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -144,7 +144,7 @@ describe('eklablog', () => {
     it('should build the comments feed of a blog on an Eklablog domain off the list', () => {
       const value = 'https://alice.kazeo.com/'
       const expected = 'https://alice.kazeo.com/rss/comments'
-      const pageFeeds = eklablog.feeds.forUrl(value)
+      const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
@@ -152,7 +152,7 @@ describe('eklablog', () => {
     it('should build the posts feed of a blog on a custom domain', () => {
       const value = 'https://www.example.com/'
       const expected = 'https://www.example.com/rss'
-      const pageFeeds = eklablog.feeds.forUrl(value)
+      const pageFeeds = eklablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -170,14 +170,14 @@ describe('eklablog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = eklablog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = eklablog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(eklablog.pages.read(value)).toBeUndefined()
+      expect(eklablog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

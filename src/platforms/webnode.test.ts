@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { webnode } from './webnode.js'
@@ -141,11 +142,11 @@ describe('webnode', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the site feed of a page', () => {
       const value = 'https://example.webnode.page/blog/'
       const expected = 'https://example.webnode.page/rss/all.xml'
-      const feedUrl = webnode.feeds.forUrl(value)?.getFeedUrl('articles')
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('articles')
 
       expect(feedUrl).toBe(expected)
     })
@@ -154,7 +155,7 @@ describe('webnode', () => {
       const value = 'https://example.webnode.page/blog/'
       const params = { section: 'blog' }
       const expected = 'https://example.webnode.page/rss/blog.xml'
-      const feedUrl = webnode.feeds.forUrl(value)?.getFeedUrl('section', params)
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -163,14 +164,14 @@ describe('webnode', () => {
       const value = 'https://example.webnode.page/'
       const params = { section: 'my news' }
       const expected = 'https://example.webnode.page/rss/my%20news.xml'
-      const feedUrl = webnode.feeds.forUrl(value)?.getFeedUrl('section', params)
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', params)
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the section feed without a section', () => {
       const value = 'https://example.webnode.page/blog/'
-      const feedUrl = webnode.feeds.forUrl(value)?.getFeedUrl('section')
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section')
 
       expect(feedUrl).toBeUndefined()
     })
@@ -178,7 +179,7 @@ describe('webnode', () => {
     it('should keep the http scheme of a page', () => {
       const value = 'http://example.org/'
       const expected = 'http://example.org/rss/all.xml'
-      const feedUrl = webnode.feeds.forUrl(value)?.getFeedUrl('articles')
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('articles')
 
       expect(feedUrl).toBe(expected)
     })
@@ -189,7 +190,7 @@ describe('webnode', () => {
         uri: 'https://example.com/rss/all.xml',
         hint: { key: 'webnode:articles' },
       }
-      const articles = webnode.feeds.forUrl(value)?.getFeedEntry('articles')
+      const articles = webnode.feeds.forSite(value)?.getFeedEntry('articles')
 
       expect(articles).toEqual(expected)
     })
@@ -201,7 +202,7 @@ describe('webnode', () => {
         uri: 'https://example.com/rss/blog.xml',
         hint: { key: 'webnode:section' },
       }
-      const section = webnode.feeds.forUrl(value)?.getFeedEntry('section', params)
+      const section = webnode.feeds.forSite(value)?.getFeedEntry('section', params)
 
       expect(section).toEqual(expected)
     })
@@ -209,7 +210,7 @@ describe('webnode', () => {
     it('should return undefined for an invalid URL', () => {
       const value = 'not a url'
 
-      expect(webnode.feeds.forUrl(value)).toBeUndefined()
+      expect(webnode.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -221,20 +222,20 @@ describe('webnode', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

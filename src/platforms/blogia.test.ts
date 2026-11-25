@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogia } from './blogia.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -92,11 +93,11 @@ describe('blogia', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed of the blog a page is on', () => {
       const value = 'https://alice.blogia.com/temas/reflexiones/'
       const expected = 'https://alice.blogia.com/feed.xml'
-      const feedUrl = blogia.feeds.forUrl(value)?.getFeedUrl('posts')
+      const feedUrl = blogia.feeds.forSite(value)?.getFeedUrl('posts')
 
       expect(feedUrl).toBe(expected)
     })
@@ -104,7 +105,7 @@ describe('blogia', () => {
     it('should build the comments feed of the blog a page is on', () => {
       const value = 'https://alice.blogia.com/temas/reflexiones/'
       const expected = 'https://alice.blogia.com/comentarios.xml'
-      const feedUrl = blogia.feeds.forUrl(value)?.getFeedUrl('comments')
+      const feedUrl = blogia.feeds.forSite(value)?.getFeedUrl('comments')
 
       expect(feedUrl).toBe(expected)
     })
@@ -112,7 +113,7 @@ describe('blogia', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://alice.blogia.com/'
       const expected = 'http://alice.blogia.com/feed.xml'
-      const feedUrl = blogia.feeds.forUrl(value)?.getFeedUrl('posts')
+      const feedUrl = blogia.feeds.forSite(value)?.getFeedUrl('posts')
 
       expect(feedUrl).toBe(expected)
     })
@@ -123,7 +124,7 @@ describe('blogia', () => {
         uri: 'https://alice.blogia.com/feed.xml',
         hint: { key: 'blogia:posts' },
       }
-      const feed = blogia.feeds.forUrl(value)?.getFeedEntry('posts')
+      const feed = blogia.feeds.forSite(value)?.getFeedEntry('posts')
 
       expect(feed).toEqual(expected)
     })
@@ -134,7 +135,7 @@ describe('blogia', () => {
         uri: 'https://alice.blogia.com/comentarios.xml',
         hint: { key: 'blogia:comments' },
       }
-      const feed = blogia.feeds.forUrl(value)?.getFeedEntry('comments')
+      const feed = blogia.feeds.forSite(value)?.getFeedEntry('comments')
 
       expect(feed).toEqual(expected)
     })
@@ -168,14 +169,14 @@ describe('blogia', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogia.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = blogia.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(blogia.pages.read(value)).toBeUndefined()
+      expect(blogia.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

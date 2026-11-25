@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { noticeable } from './noticeable.js'
@@ -197,7 +198,7 @@ describe('noticeable', () => {
       (format, expected) => {
         const value = 'https://example.noticeable.news/labels/bug-fix'
         const params = {}
-        const pageFeeds = noticeable.feeds.forUrl(value)
+        const pageFeeds = noticeable.feeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl('posts', params, format)).toBe(expected)
       },
@@ -206,7 +207,7 @@ describe('noticeable', () => {
     it.each(feedLabelCases)('should build the %s feed of a label', (format, expected) => {
       const value = 'https://example.noticeable.news/labels/bug-fix'
       const params = { label: 'bug-fix' }
-      const pageFeeds = noticeable.feeds.forUrl(value)
+      const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('label', params, format)).toBe(expected)
     })
@@ -216,7 +217,7 @@ describe('noticeable', () => {
       (format, expected) => {
         const value = 'https://changelog.example.com/'
         const params = {}
-        const pageFeeds = noticeable.feeds.forUrl(value)
+        const pageFeeds = noticeable.feeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl('posts', params, format)).toBe(expected)
       },
@@ -226,7 +227,7 @@ describe('noticeable', () => {
       const value = 'https://example.noticeable.news/'
       const params = { label: 'new features' }
       const expected = 'https://example.noticeable.news/new%20features.rss'
-      const pageFeeds = noticeable.feeds.forUrl(value)
+      const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBe(expected)
     })
@@ -235,7 +236,7 @@ describe('noticeable', () => {
       const value = 'http://example.noticeable.news/'
       const params = {}
       const expected = 'http://example.noticeable.news/feed.atom'
-      const pageFeeds = noticeable.feeds.forUrl(value)
+      const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -243,7 +244,7 @@ describe('noticeable', () => {
     it('should return undefined for the label feed without a label', () => {
       const value = 'https://example.noticeable.news/'
       const params = {}
-      const pageFeeds = noticeable.feeds.forUrl(value)
+      const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBeUndefined()
     })
@@ -257,13 +258,13 @@ describe('noticeable', () => {
     it('should return no page for an invalid URL', () => {
       const value = 'not-a-url'
 
-      expect(noticeable.feeds.forUrl(value)).toBeUndefined()
+      expect(noticeable.feeds.forSite(value)).toBeUndefined()
     })
 
     it('should return undefined for the label feed of labels joined by a comma', () => {
       const value = 'https://example.noticeable.news/'
       const params = { label: 'releases,fixes' }
-      const pageFeeds = noticeable.feeds.forUrl(value)
+      const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBeUndefined()
     })
@@ -277,7 +278,7 @@ describe('noticeable', () => {
         uri: 'https://example.noticeable.news/bug-fix.atom',
         hint: { key: 'noticeable:label', format: 'atom' },
       }
-      const pageFeeds = noticeable.feeds.forUrl(value)
+      const pageFeeds = noticeable.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('label', params, 'atom')).toEqual(expected)
     })
@@ -291,24 +292,24 @@ describe('noticeable', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(noticeable.pages.read(value)).toBeUndefined()
+      expect(noticeable.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

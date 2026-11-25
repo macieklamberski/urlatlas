@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { publicInbox } from './publicInbox.js'
@@ -178,7 +179,7 @@ describe('publicInbox', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the messages feed under the inbox root of a message page', () => {
       const value = 'https://lore.example.org/example/20260101000000.12345-1-alice@example.com/'
       const params = {
@@ -187,7 +188,7 @@ describe('publicInbox', () => {
         base: ['example'],
       }
       const expected = 'https://lore.example.org/example/new.atom'
-      const pageFeeds = publicInbox.feeds.forUrl(value)
+      const pageFeeds = publicInbox.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('messages', params)).toBe(expected)
     })
@@ -202,7 +203,7 @@ describe('publicInbox', () => {
       }
       const expected =
         'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom'
-      const pageFeeds = publicInbox.feeds.forUrl(value)
+      const pageFeeds = publicInbox.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('thread', params)).toBe(expected)
     })
@@ -228,14 +229,14 @@ describe('publicInbox', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = publicInbox.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = publicInbox.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(publicInbox.pages.read(value)).toBeUndefined()
+      expect(publicInbox.pages.readUrl(value)).toBeUndefined()
     })
 
     it('should read the inbox of a self-hosted page under the folder given', () => {
@@ -245,10 +246,10 @@ describe('publicInbox', () => {
         host: 'mirror.b10c.me',
         base: ['lists', 'bitcoindev'],
       }
-      const page = publicInbox.pages.read(value, { base: ['lists', 'bitcoindev'] })
+      const page = publicInbox.pages.readUrl(value, { base: ['lists', 'bitcoindev'] })
 
       expect(page?.key).toBe('inbox')
-      expect(page?.params).toEqual(expected)
+      expect(page?.values).toEqual(expected)
     })
 
     it('should read the message of an inbox at the root of a host', () => {
@@ -258,15 +259,15 @@ describe('publicInbox', () => {
         host: 'list.orgmode.org',
         messageId: '87bj9ct0ci.fsf@icloud.com',
       }
-      const page = publicInbox.pages.read(value, { base: [] })
+      const page = publicInbox.pages.readUrl(value, { base: [] })
 
       expect(page?.key).toBe('message')
-      expect(page?.params).toEqual(expected)
+      expect(page?.values).toEqual(expected)
     })
 
     it('should read a segment without an @ after the folder as the inbox', () => {
       const value = 'https://lore.barebox.org/barebox/_/text/color/'
-      const page = publicInbox.pages.read(value, { base: ['barebox'] })
+      const page = publicInbox.pages.readUrl(value, { base: ['barebox'] })
 
       expect(page?.key).toBe('inbox')
     })
@@ -278,10 +279,10 @@ describe('publicInbox', () => {
         host: 'example.org',
         base: ['lists', 'emacs'],
       }
-      const page = publicInbox.pages.read(value, { isAnyHost: true })
+      const page = publicInbox.pages.readUrl(value, { isAnyHost: true })
 
       expect(page?.key).toBe('help')
-      expect(page?.params).toEqual(expected)
+      expect(page?.values).toEqual(expected)
     })
 
     it('should read the help page of an inbox at the root of a host on any host', () => {
@@ -290,16 +291,16 @@ describe('publicInbox', () => {
         scheme: 'https',
         host: 'example.org',
       }
-      const page = publicInbox.pages.read(value, { isAnyHost: true })
+      const page = publicInbox.pages.readUrl(value, { isAnyHost: true })
 
       expect(page?.key).toBe('help')
-      expect(page?.params).toEqual(expected)
+      expect(page?.values).toEqual(expected)
     })
 
     it('should return undefined for a file as the folder', () => {
       const value = 'https://list.orgmode.org/lists.html'
 
-      expect(publicInbox.pages.read(value, { base: ['lists.html'] })).toBeUndefined()
+      expect(publicInbox.pages.readUrl(value, { base: ['lists.html'] })).toBeUndefined()
     })
   })
 })

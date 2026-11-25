@@ -1,12 +1,6 @@
 import { isSubdomainOf } from 'trousse'
-import type {
-  FeedFormat,
-  FeedUrlRow,
-  FeedUrlTable,
-  Platform,
-  UrlHosts,
-  UrlRowCheck,
-} from '../types.js'
+import type { UrlHosts, UrlRowCheck } from 'urlmason'
+import type { FeedFormat, FeedUrlRow, FeedUrlTable, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'

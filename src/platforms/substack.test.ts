@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { substack } from './substack.js'
@@ -317,7 +318,7 @@ describe('substack', () => {
       const value = 'https://substack.com/@alice'
       const params = { username: 'alice' }
       const expected = 'https://alice.substack.com/feed'
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsletter', params)).toBe(expected)
     })
@@ -469,11 +470,11 @@ describe('substack', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the newsletter feed at the origin of a post', () => {
       const value = 'https://example.substack.com/p/some-article'
       const expected = 'https://example.substack.com/feed'
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsletter')).toBe(expected)
     })
@@ -481,7 +482,7 @@ describe('substack', () => {
     it('should keep the http scheme of a post', () => {
       const value = 'http://example.substack.com/p/some-article'
       const expected = 'http://example.substack.com/feed'
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsletter')).toBe(expected)
     })
@@ -489,7 +490,7 @@ describe('substack', () => {
     it('should build the newsletter feed at the origin of a custom domain', () => {
       const value = 'https://www.example.com/p/some-article'
       const expected = 'https://www.example.com/feed'
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsletter')).toBe(expected)
     })
@@ -498,7 +499,7 @@ describe('substack', () => {
       const value = 'https://www.example.com/s/essays'
       const params = { section: '12345' }
       const expected = 'https://www.example.com/feed?sectionId=12345'
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsletter-section', params)).toBe(expected)
     })
@@ -507,7 +508,7 @@ describe('substack', () => {
       const value = 'https://example.substack.com/podcast'
       const params = { publication: '12345' }
       const expected = 'https://api.substack.com/feed/podcast/12345.rss'
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
     })
@@ -522,7 +523,7 @@ describe('substack', () => {
         ],
         hint: { key: 'substack:podcast' },
       }
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
     })
@@ -540,7 +541,7 @@ describe('substack', () => {
         ],
         hint: { key: 'substack:podcast-section' },
       }
-      const pageFeeds = substack.feeds.forUrl(value)
+      const pageFeeds = substack.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast-section', params)).toEqual(expected)
     })
@@ -548,7 +549,7 @@ describe('substack', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(substack.feeds.forUrl(value)).toBeUndefined()
+      expect(substack.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -608,14 +609,14 @@ describe('substack', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = substack.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = substack.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(substack.pages.read(value)).toBeUndefined()
+      expect(substack.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

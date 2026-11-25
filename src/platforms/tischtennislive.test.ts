@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { tischtennislive } from './tischtennislive.js'
@@ -336,11 +336,11 @@ describe('tischtennislive', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the news feed on the host of an association page', () => {
       const value = 'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln'
       const expected = 'https://musterkreis.tischtennislive.de/Export/RSS.aspx'
-      const pageFeeds = tischtennislive.feeds.forUrl(value)
+      const pageFeeds = tischtennislive.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -348,7 +348,7 @@ describe('tischtennislive', () => {
     it('should keep the http scheme of an association page', () => {
       const value = 'http://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln'
       const expected = 'http://musterkreis.tischtennislive.de/Export/RSS.aspx'
-      const pageFeeds = tischtennislive.feeds.forUrl(value)
+      const pageFeeds = tischtennislive.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -358,7 +358,7 @@ describe('tischtennislive', () => {
       const params = { group: '1234' }
       const expected =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?ID=1234&Next=0&Typ=Gruppe'
-      const pageFeeds = tischtennislive.feeds.forUrl(value)
+      const pageFeeds = tischtennislive.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('group-results', params)).toBe(expected)
     })
@@ -368,14 +368,14 @@ describe('tischtennislive', () => {
       const params = { league: '56789' }
       const expected =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?ID=56789&Next=1&Typ=Wett'
-      const pageFeeds = tischtennislive.feeds.forUrl(value)
+      const pageFeeds = tischtennislive.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('league-fixtures', params)).toBe(expected)
     })
 
     it('should return undefined for the group results feed of a page without a group', () => {
       const value = 'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln'
-      const pageFeeds = tischtennislive.feeds.forUrl(value)
+      const pageFeeds = tischtennislive.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('group-results')).toBeUndefined()
     })
@@ -383,7 +383,7 @@ describe('tischtennislive', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(tischtennislive.feeds.forUrl(value)).toBeUndefined()
+      expect(tischtennislive.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -434,14 +434,14 @@ describe('tischtennislive', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = tischtennislive.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = tischtennislive.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(tischtennislive.pages.read(value)).toBeUndefined()
+      expect(tischtennislive.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

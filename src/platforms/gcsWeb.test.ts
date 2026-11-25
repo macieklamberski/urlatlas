@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { gcsWeb } from './gcsWeb.js'
@@ -185,7 +186,7 @@ describe('gcsWeb', () => {
   describe('getFeedUrl', () => {
     it.each(feedBuiltCases)('should build the %s feed of a company subdomain', (key, expected) => {
       const value = 'https://example.gcs-web.com/news-releases'
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl(key)).toBe(expected)
     })
@@ -194,7 +195,7 @@ describe('gcsWeb', () => {
       'should build the %s feed from the origin of a company domain',
       (key, expected) => {
         const value = 'https://www.example.com/investors/'
-        const pageFeeds = gcsWeb.feeds.forUrl(value)
+        const pageFeeds = gcsWeb.feeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl(key)).toBe(expected)
       },
@@ -203,7 +204,7 @@ describe('gcsWeb', () => {
     it('should keep the scheme of an http page', () => {
       const value = 'http://example.gcs-web.com/news-releases'
       const expected = 'http://example.gcs-web.com/rss/news-releases.xml'
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-releases')).toBe(expected)
     })
@@ -212,7 +213,7 @@ describe('gcsWeb', () => {
       const value = 'https://example.gcs-web.com/news-releases'
       const params = { category: 'Earnings' }
       const expected = 'https://example.gcs-web.com/rss/news-releases.xml?category=Earnings'
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-releases-category', params)).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('gcsWeb', () => {
       const value = 'https://example.gcs-web.com/news-releases'
       const params = { category: 'Student Loans' }
       const expected = 'https://example.gcs-web.com/rss/news-releases.xml?category=Student%20Loans'
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-releases-category', params)).toBe(expected)
     })
@@ -230,7 +231,7 @@ describe('gcsWeb', () => {
       const value = 'https://example.gcs-web.com/sec-filings'
       const params = { group: '4' }
       const expected = 'https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4'
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('sec-filings-group', params)).toBe(expected)
     })
@@ -238,7 +239,7 @@ describe('gcsWeb', () => {
     it('should return undefined for a category feed without a category', () => {
       const value = 'https://example.gcs-web.com/news-releases'
       const params = {}
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-releases-category', params)).toBeUndefined()
     })
@@ -246,7 +247,7 @@ describe('gcsWeb', () => {
     it('should return undefined for a group feed without a group', () => {
       const value = 'https://example.gcs-web.com/sec-filings'
       const params = {}
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('sec-filings-group', params)).toBeUndefined()
     })
@@ -265,7 +266,7 @@ describe('gcsWeb', () => {
         uri: 'https://example.gcs-web.com/rss/sec-filings.xml',
         hint: { key: 'gcs-web:sec-filings' },
       }
-      const pageFeeds = gcsWeb.feeds.forUrl(value)
+      const pageFeeds = gcsWeb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('sec-filings')).toEqual(expected)
     })
@@ -301,28 +302,28 @@ describe('gcsWeb', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(gcsWeb.pages.read(value)).toBeUndefined()
+      expect(gcsWeb.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)('should read %s as the %s page under its base', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedRootPageValues)('should return undefined for %s under its base', (value) => {
       const options = { base: [] }
 
-      expect(gcsWeb.pages.read(value, options)).toBeUndefined()
+      expect(gcsWeb.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

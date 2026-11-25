@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { fc2 } from './fc2.js'
@@ -25,7 +26,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.blog26.fc2.com/?xml&utag=travel', { key: 'fc2:tag' }],
 ]
 
-const feedBuildCases: Array<[Fc2Key, UrlParams, string]> = [
+const feedBuildCases: Array<[Fc2Key, UrlValues, string]> = [
   ['posts', {}, 'https://alice.blog.fc2.com/?xml'],
   ['comments', {}, 'https://alice.blog.fc2.com/?comment&xml'],
   ['trackbacks', {}, 'https://alice.blog.fc2.com/?trackback&xml'],
@@ -181,7 +182,7 @@ describe('fc2', () => {
 
   describe('getFeedUrl', () => {
     it.each(feedBuildCases)('should build the %s feed of a blog', (key, value, expected) => {
-      const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/blog-entry-1.html')
+      const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/blog-entry-1.html')
 
       expect(pageFeeds?.getFeedUrl(key, value)).toBe(expected)
     })
@@ -189,7 +190,7 @@ describe('fc2', () => {
     it('should keep the http scheme of a numbered blog host', () => {
       const value = 'http://alice.blog26.fc2.com/'
       const expected = 'http://alice.blog26.fc2.com/?xml'
-      const pageFeeds = fc2.feeds.forUrl(value)
+      const pageFeeds = fc2.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -197,7 +198,7 @@ describe('fc2', () => {
     it('should build the feed on an fc2.net host', () => {
       const value = 'https://alice.fc2.net/'
       const expected = 'https://alice.fc2.net/?comment&xml'
-      const pageFeeds = fc2.feeds.forUrl(value)
+      const pageFeeds = fc2.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
@@ -205,14 +206,14 @@ describe('fc2', () => {
     it('should encode a space and an & in a tag', () => {
       const value = { tag: 'black cats&dogs' }
       const expected = 'https://alice.blog.fc2.com/?utag=black%20cats%26dogs&xml'
-      const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/')
+      const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
       expect(pageFeeds?.getFeedUrl('tag', value)).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
       const value = {}
-      const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/')
+      const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
       expect(pageFeeds?.getFeedUrl('category', value)).toBeUndefined()
     })
@@ -225,7 +226,7 @@ describe('fc2', () => {
 
     it('should return undefined for the category feed of a category that is not digits', () => {
       const value = { category: 'news' }
-      const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/')
+      const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
       expect(pageFeeds?.getFeedUrl('category', value)).toBeUndefined()
     })
@@ -238,7 +239,7 @@ describe('fc2', () => {
         uri: 'https://alice.blog.fc2.com/?category=12&xml',
         hint: { key: 'fc2:category' },
       }
-      const pageFeeds = fc2.feeds.forUrl('https://alice.blog.fc2.com/blog-category-12.html')
+      const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/blog-category-12.html')
 
       expect(pageFeeds?.getFeedEntry('category', value)).toEqual(expected)
     })
@@ -288,14 +289,14 @@ describe('fc2', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = fc2.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = fc2.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(fc2.pages.read(value)).toBeUndefined()
+      expect(fc2.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

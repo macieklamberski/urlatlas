@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { misskey } from './misskey.js'
@@ -125,14 +126,16 @@ describe('misskey', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the atom feed with its hint at the origin of a profile subpage', () => {
       const value = 'https://example.com/@alice/notes'
       const expected: FeedEntry = {
         uri: 'https://example.com/@alice.atom',
         hint: { key: 'misskey:posts', format: 'atom' },
       }
-      const feed = misskey.feeds.forUrl(value)?.getFeedEntry('posts', { username: 'alice' }, 'atom')
+      const feed = misskey.feeds
+        .forSite(value)
+        ?.getFeedEntry('posts', { username: 'alice' }, 'atom')
 
       expect(feed).toEqual(expected)
     })
@@ -143,7 +146,7 @@ describe('misskey', () => {
         uri: 'https://example.com/@alice.rss',
         hint: { key: 'misskey:posts', format: 'rss' },
       }
-      const feed = misskey.feeds.forUrl(value)?.getFeedEntry('posts', { username: 'alice' }, 'rss')
+      const feed = misskey.feeds.forSite(value)?.getFeedEntry('posts', { username: 'alice' }, 'rss')
 
       expect(feed).toEqual(expected)
     })
@@ -154,7 +157,9 @@ describe('misskey', () => {
         uri: 'https://example.com/@alice.json',
         hint: { key: 'misskey:posts', format: 'json' },
       }
-      const feed = misskey.feeds.forUrl(value)?.getFeedEntry('posts', { username: 'alice' }, 'json')
+      const feed = misskey.feeds
+        .forSite(value)
+        ?.getFeedEntry('posts', { username: 'alice' }, 'json')
 
       expect(feed).toEqual(expected)
     })
@@ -163,7 +168,7 @@ describe('misskey', () => {
       const value = 'http://example.com/@alice'
       const params = { username: 'alice' }
       const expected = 'http://example.com/@alice.atom'
-      const feedUrl = misskey.feeds.forUrl(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
 
       expect(feedUrl).toBe(expected)
     })
@@ -172,7 +177,7 @@ describe('misskey', () => {
       const value = 'https://example.com/@alice@social.example.org'
       const params = { username: 'alice@social.example.org' }
       const expected = 'https://example.com/@alice@social.example.org.atom'
-      const feedUrl = misskey.feeds.forUrl(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
 
       expect(feedUrl).toBe(expected)
     })
@@ -181,7 +186,7 @@ describe('misskey', () => {
       const value = 'https://example.com/@first.last@social.example.org'
       const params = { username: 'first.last@social.example.org' }
       const expected = 'https://example.com/@first.last@social.example.org.rss'
-      const feedUrl = misskey.feeds.forUrl(value)?.getFeedUrl('posts', params, 'rss')
+      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'rss')
 
       expect(feedUrl).toBe(expected)
     })
@@ -190,14 +195,14 @@ describe('misskey', () => {
       const value = 'https://example.com/@alice'
       const params = { username: 'alice example' }
       const expected = 'https://example.com/@alice%20example.atom'
-      const feedUrl = misskey.feeds.forUrl(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for a profile feed without a username', () => {
       const value = 'https://example.com/explore'
-      const feedUrl = misskey.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'atom')
+      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', {}, 'atom')
 
       expect(feedUrl).toBeUndefined()
     })
@@ -206,16 +211,16 @@ describe('misskey', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(misskey.pages.read(value, options)).toBeUndefined()
+      expect(misskey.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

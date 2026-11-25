@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { overblog } from './overblog.js'
@@ -108,11 +109,11 @@ describe('overblog', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed of the blog of a page', () => {
       const value = 'https://alice.over-blog.com/2014/02/example-post.html'
       const expected = 'https://alice.over-blog.com/rss'
-      const feedUrl = overblog.feeds.forUrl(value)?.getFeedUrl('posts')
+      const feedUrl = overblog.feeds.forSite(value)?.getFeedUrl('posts')
 
       expect(feedUrl).toBe(expected)
     })
@@ -120,7 +121,7 @@ describe('overblog', () => {
     it('should keep the http scheme of a page', () => {
       const value = 'http://alice.over-blog.fr/'
       const expected = 'http://alice.over-blog.fr/rss'
-      const feedUrl = overblog.feeds.forUrl(value)?.getFeedUrl('posts')
+      const feedUrl = overblog.feeds.forSite(value)?.getFeedUrl('posts')
 
       expect(feedUrl).toBe(expected)
     })
@@ -131,7 +132,7 @@ describe('overblog', () => {
         uri: 'https://alice.over.blog/rss',
         hint: { key: 'overblog:posts' },
       }
-      const posts = overblog.feeds.forUrl(value)?.getFeedEntry('posts')
+      const posts = overblog.feeds.forSite(value)?.getFeedEntry('posts')
 
       expect(posts).toEqual(expected)
     })
@@ -139,7 +140,7 @@ describe('overblog', () => {
     it('should return undefined for an invalid URL', () => {
       const value = 'not a url'
 
-      expect(overblog.feeds.forUrl(value)).toBeUndefined()
+      expect(overblog.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -151,14 +152,14 @@ describe('overblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = overblog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = overblog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(overblog.pages.read(value)).toBeUndefined()
+      expect(overblog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

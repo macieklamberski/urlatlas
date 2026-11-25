@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { wpengine } from './wpengine.js'
@@ -102,11 +103,11 @@ describe('wpengine', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed at the origin of a page', () => {
       const value = 'https://example.wpengine.com/2024/06/hello-world/'
       const expected = 'https://example.wpengine.com/feed/'
-      const pageFeeds = wpengine.feeds.forUrl(value)
+      const pageFeeds = wpengine.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -142,14 +143,14 @@ describe('wpengine', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wpengine.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = wpengine.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(wpengine.pages.read(value)).toBeUndefined()
+      expect(wpengine.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

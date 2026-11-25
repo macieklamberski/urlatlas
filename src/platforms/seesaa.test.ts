@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { seesaa } from './seesaa.js'
@@ -172,11 +173,11 @@ describe('seesaa', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed on the host of an article page', () => {
       const value = 'https://alice.seesaa.net/article/123.html'
       const expected = 'https://alice.seesaa.net/index20.rdf'
-      const pageFeeds = seesaa.feeds.forUrl(value)
+      const pageFeeds = seesaa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -184,7 +185,7 @@ describe('seesaa', () => {
     it('should build the posts feed over http for an https stablo.jp page', () => {
       const value = 'https://alice.stablo.jp/'
       const expected = 'http://alice.stablo.jp/index20.rdf'
-      const pageFeeds = seesaa.feeds.forUrl(value)
+      const pageFeeds = seesaa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -193,7 +194,7 @@ describe('seesaa', () => {
       const value = 'http://alice.xblog.jp/'
       const params = { scheme: 'https' }
       const expected = 'https://alice.xblog.jp/index_custom.rdf'
-      const pageFeeds = seesaa.feeds.forUrl(value)
+      const pageFeeds = seesaa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', params, 'rss')).toBe(expected)
     })
@@ -202,7 +203,7 @@ describe('seesaa', () => {
       const value = 'https://alice.stablo.jp/'
       const params = { scheme: 'https' }
       const expected = 'http://alice.stablo.jp/index20.rdf'
-      const pageFeeds = seesaa.feeds.forUrl(value)
+      const pageFeeds = seesaa.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -236,14 +237,14 @@ describe('seesaa', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = seesaa.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = seesaa.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(seesaa.pages.read(value)).toBeUndefined()
+      expect(seesaa.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { drupal } from './drupal.js'
@@ -89,11 +90,11 @@ describe('drupal', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the feed at the origin of a page', () => {
       const value = 'https://example.com/node/1'
       const expected = 'https://example.com/rss.xml'
-      const feedUrl = drupal.feeds.forUrl(value)?.getFeedUrl('site')
+      const feedUrl = drupal.feeds.forSite(value)?.getFeedUrl('site')
 
       expect(feedUrl).toBe(expected)
     })
@@ -101,7 +102,7 @@ describe('drupal', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.org/'
       const expected = 'http://example.org/rss.xml'
-      const feedUrl = drupal.feeds.forUrl(value)?.getFeedUrl('site')
+      const feedUrl = drupal.feeds.forSite(value)?.getFeedUrl('site')
 
       expect(feedUrl).toBe(expected)
     })
@@ -114,7 +115,7 @@ describe('drupal', () => {
         base: ['site'],
       }
       const expected = 'https://example.com/site/rss.xml'
-      const feedUrl = drupal.feeds.forUrl(value)?.getFeedUrl('site', params)
+      const feedUrl = drupal.feeds.forSite(value)?.getFeedUrl('site', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -131,16 +132,16 @@ describe('drupal', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = drupal.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = drupal.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(drupal.pages.read(value, options)).toBeUndefined()
+      expect(drupal.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

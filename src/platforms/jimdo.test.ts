@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { jimdo } from './jimdo.js'
@@ -86,7 +86,7 @@ describe('jimdo', () => {
     it('should build the blog feed of the site a page is on', () => {
       const value = 'https://example.jimdofree.com/blog/'
       const expected = 'https://example.jimdofree.com/rss/blog'
-      const pageFeeds = jimdo.feeds.forUrl(value)
+      const pageFeeds = jimdo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -94,7 +94,7 @@ describe('jimdo', () => {
     it('should keep the scheme of an http site', () => {
       const value = 'http://example.jimdofree.com/'
       const expected = 'http://example.jimdofree.com/rss/blog'
-      const pageFeeds = jimdo.feeds.forUrl(value)
+      const pageFeeds = jimdo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -102,7 +102,7 @@ describe('jimdo', () => {
     it('should build the blog feed of a site on a custom domain', () => {
       const value = 'https://www.example.com/blog/'
       const expected = 'https://www.example.com/rss/blog'
-      const pageFeeds = jimdo.feeds.forUrl(value)
+      const pageFeeds = jimdo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -111,7 +111,7 @@ describe('jimdo', () => {
       const value = 'https://example.jimdofree.com/?tag=news'
       const params = { tag: 'news' }
       const expected = 'https://example.jimdofree.com/rss/blog/news'
-      const pageFeeds = jimdo.feeds.forUrl(value)
+      const pageFeeds = jimdo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
     })
@@ -120,7 +120,7 @@ describe('jimdo', () => {
       const value = 'https://example.jimdofree.com/'
       const params = { tag: 'café au lait' }
       const expected = 'https://example.jimdofree.com/rss/blog/caf%C3%A9%20au%20lait'
-      const pageFeeds = jimdo.feeds.forUrl(value)
+      const pageFeeds = jimdo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
     })
@@ -128,7 +128,7 @@ describe('jimdo', () => {
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://example.jimdofree.com/'
       const params = {}
-      const pageFeeds = jimdo.feeds.forUrl(value)
+      const pageFeeds = jimdo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBeUndefined()
     })
@@ -154,16 +154,16 @@ describe('jimdo', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jimdo.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = jimdo.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(jimdo.pages.read(value, options)).toBeUndefined()
+      expect(jimdo.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedFormat, FeedHint, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -102,7 +103,7 @@ const feedRefusedUrls = [
 
 type FeedKey = Parameters<typeof blogspot.feeds.getFeedUrl>[0]
 
-type HostCase = [string, FeedKey, FeedFormat, UrlParams]
+type HostCase = [string, FeedKey, FeedFormat, UrlValues]
 
 const feedHostCases: Array<HostCase> = [
   ['http://www.example.org/feeds/posts/default', 'posts', 'atom', {}],
@@ -363,7 +364,7 @@ describe('blogspot', () => {
     it.each(feedHostCases)(
       'should write %s for a page on its own domain',
       (expected, key, format, value) => {
-        const pageFeeds = blogspot.feeds.forUrl(customDomainPage)
+        const pageFeeds = blogspot.feeds.forSite(customDomainPage)
 
         expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
       },
@@ -372,7 +373,7 @@ describe('blogspot', () => {
     it('should write the labels of a page on its own domain with a space escaped', () => {
       const value = { labels: 'Call of Cthulhu' }
       const expected = 'http://www.example.org/feeds/posts/default/-/Call%20of%20Cthulhu'
-      const pageFeeds = blogspot.feeds.forUrl(customDomainPage)
+      const pageFeeds = blogspot.feeds.forSite(customDomainPage)
 
       expect(pageFeeds?.getFeedUrl('label', value, 'atom')).toBe(expected)
     })
@@ -380,7 +381,7 @@ describe('blogspot', () => {
     it('should write the feed on blogspot.com over https for a blog name', () => {
       const value = { blog: 'example' }
       const expected = 'https://example.blogspot.com/feeds/posts/default?alt=rss'
-      const pageFeeds = blogspot.feeds.forUrl(countryDomainPage)
+      const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
       expect(pageFeeds?.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
@@ -391,7 +392,7 @@ describe('blogspot', () => {
         labels: 'Call of Cthulhu',
       }
       const expected = 'https://example.blogspot.com/feeds/posts/default/-/Call%20of%20Cthulhu'
-      const pageFeeds = blogspot.feeds.forUrl(countryDomainPage)
+      const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
       expect(pageFeeds?.getFeedUrl('label', value, 'atom')).toBe(expected)
     })
@@ -399,7 +400,7 @@ describe('blogspot', () => {
     it('should write the feed on the page host for a Blogspot page without a blog name', () => {
       const value = {}
       const expected = 'http://example.blogspot.de/feeds/posts/default'
-      const pageFeeds = blogspot.feeds.forUrl(countryDomainPage)
+      const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
       expect(pageFeeds?.getFeedUrl('posts', value, 'atom')).toBe(expected)
     })
@@ -411,30 +412,30 @@ describe('blogspot', () => {
     })
   })
 
-  describe('read', () => {
+  describe('readUrl', () => {
     it('should read the post comments feed of a custom domain on any host', () => {
       const value = 'https://www.example.com/feeds/1234567/comments/default'
       const options = { isAnyHost: true }
       const expected = {
         key: 'post-comments',
-        params: { postId: '1234567', scheme: 'https', host: 'www.example.com' },
+        values: { postId: '1234567', scheme: 'https', host: 'www.example.com' },
       }
 
-      expect(blogspot.feeds.read(value, options)).toMatchObject(expected)
+      expect(blogspot.feeds.readUrl(value, options)).toMatchObject(expected)
     })
 
     it('should return undefined for a word in place of the post id on any host', () => {
       const value = 'https://www.example.com/feeds/posts/comments/default'
       const options = { isAnyHost: true }
 
-      expect(blogspot.feeds.read(value, options)).toBeUndefined()
+      expect(blogspot.feeds.readUrl(value, options)).toBeUndefined()
     })
 
     it('should read the RSS post comments feed of a custom domain on any host', () => {
       const value = 'https://www.example.com/feeds/1234567/comments/default?alt=rss'
       const options = { isAnyHost: true }
       const expected: FeedFormat = 'rss'
-      const feed = blogspot.feeds.read(value, options)
+      const feed = blogspot.feeds.readUrl(value, options)
 
       expect(feed?.row.format).toBe(expected)
     })
@@ -443,7 +444,7 @@ describe('blogspot', () => {
       const value = 'https://www.example.com/feeds/1234567/comments/default?alt=atom'
       const options = { base: [] }
       const expected: FeedFormat = 'atom'
-      const feed = blogspot.feeds.read(value, options)
+      const feed = blogspot.feeds.readUrl(value, options)
 
       expect(feed?.row.format).toBe(expected)
     })
@@ -451,7 +452,7 @@ describe('blogspot', () => {
     it('should return undefined for the post comments feed of a custom domain without options', () => {
       const value = 'https://www.example.com/feeds/1234567/comments/default'
 
-      expect(blogspot.feeds.read(value)).toBeUndefined()
+      expect(blogspot.feeds.readUrl(value)).toBeUndefined()
     })
   })
 
@@ -572,28 +573,28 @@ describe('blogspot', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(blogspot.pages.read(value)).toBeUndefined()
+      expect(blogspot.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(blogspot.pages.read(value, options)).toBeUndefined()
+      expect(blogspot.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

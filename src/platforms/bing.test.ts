@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bing } from './bing.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -130,7 +130,7 @@ describe('bing', () => {
       const value = 'https://www.bing.com/search?q=feedscout&form=QBLH'
       const params = { query: 'rss' }
       const expected = 'https://www.bing.com/search?format=rss&q=rss'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
     })
@@ -139,7 +139,7 @@ describe('bing', () => {
       const value = 'https://www.bing.com/'
       const params = { query: 'rss' }
       const expected = 'https://www.bing.com/news/search?format=rss&q=rss'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
     })
@@ -148,7 +148,7 @@ describe('bing', () => {
       const value = 'https://bing.com/search?q=feedscout'
       const params = { query: 'rss' }
       const expected = 'https://bing.com/search?format=rss&q=rss'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
     })
@@ -157,7 +157,7 @@ describe('bing', () => {
       const value = 'https://cn.bing.com/news/search?q=rss'
       const params = { query: 'rss' }
       const expected = 'https://cn.bing.com/news/search?format=rss&q=rss'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
     })
@@ -166,7 +166,7 @@ describe('bing', () => {
       const value = 'http://www.bing.com/search?q=feedscout'
       const params = { query: 'rss' }
       const expected = 'http://www.bing.com/search?format=rss&q=rss'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
     })
@@ -175,7 +175,7 @@ describe('bing', () => {
       const value = 'https://www.bing.com/search?q=feedscout'
       const params = { query: 'site:github.io c++' }
       const expected = 'https://www.bing.com/search?format=rss&q=site:github.io%20c%2B%2B'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
     })
@@ -184,7 +184,7 @@ describe('bing', () => {
       const value = 'https://www.bing.com/search?q=feedscout'
       const params = { query: 'a&b=c#d' }
       const expected = 'https://www.bing.com/search?format=rss&q=a%26b=c%23d'
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
     })
@@ -192,7 +192,7 @@ describe('bing', () => {
     it('should return undefined for the news search feed without a query', () => {
       const value = 'https://www.bing.com/'
       const params = {}
-      const pageFeeds = bing.feeds.forUrl(value)
+      const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', params)).toBeUndefined()
     })
@@ -230,14 +230,14 @@ describe('bing', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bing.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bing.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bing.pages.read(value)).toBeUndefined()
+      expect(bing.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

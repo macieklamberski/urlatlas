@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { libsyn } from './libsyn.js'
@@ -186,7 +187,7 @@ describe('libsyn', () => {
     it('should build the podcast feed on the host of a podcast page', () => {
       const value = 'https://alice.libsyn.com/website'
       const expected = 'https://alice.libsyn.com/rss'
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -194,7 +195,7 @@ describe('libsyn', () => {
     it('should keep the scheme of an http podcast page', () => {
       const value = 'http://alice.libsyn.com/website'
       const expected = 'http://alice.libsyn.com/rss'
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -203,7 +204,7 @@ describe('libsyn', () => {
       const value = 'https://sites.libsyn.com/12345/example-episode'
       const params = { showId: '12345' }
       const expected = 'https://feeds.libsyn.com/12345/rss'
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
     })
@@ -212,7 +213,7 @@ describe('libsyn', () => {
       const value = 'https://alice.libsyn.com/website'
       const params = { category: 'example_category' }
       const expected = 'https://alice.libsyn.com/rss/category/example_category'
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('libsyn', () => {
       const value = 'https://alice.libsyn.com/website'
       const params = { category: 'Example Category' }
       const expected = 'https://alice.libsyn.com/rss/category/Example%20Category'
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
     })
@@ -250,7 +251,7 @@ describe('libsyn', () => {
 
     it('should return undefined for the podcast feed on the feeds host without a show id', () => {
       const value = 'https://feeds.libsyn.com/12345'
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBeUndefined()
     })
@@ -273,7 +274,7 @@ describe('libsyn', () => {
         uri: 'https://alice.libsyn.com/rss',
         hint: { key: 'libsyn:podcast' },
       }
-      const pageFeeds = libsyn.feeds.forUrl(value)
+      const pageFeeds = libsyn.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast')).toEqual(expected)
     })
@@ -329,14 +330,14 @@ describe('libsyn', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = libsyn.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = libsyn.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(libsyn.pages.read(value)).toBeUndefined()
+      expect(libsyn.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

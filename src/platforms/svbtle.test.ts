@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { svbtle } from './svbtle.js'
@@ -82,7 +83,7 @@ describe('svbtle', () => {
     it('should build the posts feed of the blog a post is on', () => {
       const value = 'https://alice.svbtle.com/a-post'
       const expected = 'https://alice.svbtle.com/feed'
-      const pageFeeds = svbtle.feeds.forUrl(value)
+      const pageFeeds = svbtle.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -90,7 +91,7 @@ describe('svbtle', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alice.svbtle.com/'
       const expected = 'http://alice.svbtle.com/feed'
-      const pageFeeds = svbtle.feeds.forUrl(value)
+      const pageFeeds = svbtle.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -98,7 +99,7 @@ describe('svbtle', () => {
     it('should build the posts feed of a blog on a custom domain', () => {
       const value = 'https://example.com/a-post'
       const expected = 'https://example.com/feed'
-      const pageFeeds = svbtle.feeds.forUrl(value)
+      const pageFeeds = svbtle.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -117,7 +118,7 @@ describe('svbtle', () => {
         uri: 'https://alice.svbtle.com/feed',
         hint: { key: 'svbtle:posts' },
       }
-      const pageFeeds = svbtle.feeds.forUrl(value)
+      const pageFeeds = svbtle.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
     })
@@ -131,14 +132,14 @@ describe('svbtle', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = svbtle.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = svbtle.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(svbtle.pages.read(value)).toBeUndefined()
+      expect(svbtle.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

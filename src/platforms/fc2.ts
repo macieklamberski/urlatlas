@@ -1,4 +1,5 @@
-import type { Platform, UrlTableOptions } from '../types.js'
+import type { UrlTableOptions } from 'urlmason'
+import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'

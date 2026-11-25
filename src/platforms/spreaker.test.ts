@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { spreaker } from './spreaker.js'
@@ -147,14 +147,14 @@ describe('spreaker', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = spreaker.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = spreaker.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(spreaker.pages.read(value)).toBeUndefined()
+      expect(spreaker.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

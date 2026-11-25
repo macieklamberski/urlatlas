@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { mybb } from './mybb.js'
@@ -207,12 +208,12 @@ describe('mybb', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the threads feed at the origin of a page', () => {
       const value = 'https://example.org/index.php'
       const params = {}
       const expected = 'https://example.org/syndication.php'
-      const pageFeeds = mybb.feeds.forUrl(value)
+      const pageFeeds = mybb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('threads', params, 'rss')).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('mybb', () => {
       const value = 'http://example.org/index.php'
       const params = { forumId: '12' }
       const expected = 'http://example.org/syndication.php?fid=12&type=atom1.0'
-      const pageFeeds = mybb.feeds.forUrl(value)
+      const pageFeeds = mybb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params, 'atom')).toBe(expected)
     })
@@ -235,7 +236,7 @@ describe('mybb', () => {
         forumId: '12',
       }
       const expected = 'https://example.com/community/syndication.php?fid=12'
-      const pageFeeds = mybb.feeds.forUrl(value)
+      const pageFeeds = mybb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params, 'rss')).toBe(expected)
     })
@@ -243,7 +244,7 @@ describe('mybb', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(mybb.feeds.forUrl(value)).toBeUndefined()
+      expect(mybb.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -258,16 +259,16 @@ describe('mybb', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = mybb.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = mybb.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(mybb.pages.read(value, options)).toBeUndefined()
+      expect(mybb.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

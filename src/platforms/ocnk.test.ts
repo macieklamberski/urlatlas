@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { ocnk } from './ocnk.js'
@@ -104,11 +105,11 @@ describe('ocnk', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the feed of the shop a product page is on', () => {
       const value = 'https://example.ocnk.net/product/24'
       const expected = 'https://example.ocnk.net/rss/rss.php'
-      const feedUrl = ocnk.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -116,7 +117,7 @@ describe('ocnk', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.ocnk.net/'
       const expected = 'http://example.ocnk.net/rss/rss.php'
-      const feedUrl = ocnk.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -124,7 +125,7 @@ describe('ocnk', () => {
     it('should build the feed of a shop on its own domain', () => {
       const value = 'https://www.example.com/product/24'
       const expected = 'https://www.example.com/rss/rss.php'
-      const feedUrl = ocnk.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -135,7 +136,7 @@ describe('ocnk', () => {
         uri: 'https://example.ocnk.net/rss/rss.php',
         hint: { key: 'ocnk:products', format: 'rdf' },
       }
-      const feed = ocnk.feeds.forUrl(value)?.getFeedEntry('products', {}, 'rdf')
+      const feed = ocnk.feeds.forSite(value)?.getFeedEntry('products', {}, 'rdf')
 
       expect(feed).toEqual(expected)
     })
@@ -149,22 +150,22 @@ describe('ocnk', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(ocnk.pages.read(value)).toBeUndefined()
+      expect(ocnk.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
   })
 })

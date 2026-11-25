@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggang } from './bloggang.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -118,7 +119,7 @@ describe('bloggang', () => {
     it('should build the posts feed of a blog', () => {
       const value = 'https://alice.bloggang.com/'
       const expected = 'https://alice.bloggang.com/rss'
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -126,7 +127,7 @@ describe('bloggang', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alice.bloggang.com/'
       const expected = 'http://alice.bloggang.com/rss'
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -135,7 +136,7 @@ describe('bloggang', () => {
       const value = 'https://www.bloggang.com/mainblog.php?id=alice'
       const params = { host: 'alice.bloggang.com' }
       const expected = 'https://alice.bloggang.com/rss'
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -144,7 +145,7 @@ describe('bloggang', () => {
       const value = 'https://www.bloggang.com/mainblog.php?id=alice'
       const params = { username: 'alice' }
       const expected = 'https://alice.bloggang.com/rss'
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -153,7 +154,7 @@ describe('bloggang', () => {
       const value = 'http://www.bloggang.com/viewblog.php?id=alice'
       const params = { username: 'alice' }
       const expected = 'http://alice.bloggang.com/rss'
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -162,7 +163,7 @@ describe('bloggang', () => {
       const value = 'http://www.bloggang.com/mainblog.php?id=alice'
       const params = { host: 'alice.bloggang.com' }
       const expected = 'http://alice.bloggang.com/rss'
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -181,7 +182,7 @@ describe('bloggang', () => {
         uri: 'https://alice.bloggang.com/rss',
         hint: { key: 'bloggang:posts' },
       }
-      const pageFeeds = bloggang.feeds.forUrl(value)
+      const pageFeeds = bloggang.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
     })
@@ -209,14 +210,14 @@ describe('bloggang', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bloggang.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bloggang.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bloggang.pages.read(value)).toBeUndefined()
+      expect(bloggang.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

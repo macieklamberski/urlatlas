@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { tumblr } from './tumblr.js'
@@ -168,11 +169,11 @@ describe('tumblr', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed of a blog under the scheme of the page', () => {
       const value = 'https://example.tumblr.com/post/123'
       const expected = 'https://example.tumblr.com/rss'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'example' })).toBe(expected)
     })
@@ -180,7 +181,7 @@ describe('tumblr', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://example.tumblr.com/'
       const expected = 'http://example.tumblr.com/rss'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'example' })).toBe(expected)
     })
@@ -192,7 +193,7 @@ describe('tumblr', () => {
         tag: 'updates',
       }
       const expected = 'https://example.tumblr.com/tagged/updates/rss'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -204,7 +205,7 @@ describe('tumblr', () => {
         tag: 'café',
       }
       const expected = 'https://example.tumblr.com/tagged/caf%C3%A9/rss'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -212,7 +213,7 @@ describe('tumblr', () => {
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://example.tumblr.com/'
       const params = { blog: 'example' }
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
     })
@@ -220,7 +221,7 @@ describe('tumblr', () => {
     it('should build the theme posts feed of a blog', () => {
       const value = 'https://example.tumblr.com/'
       const expected = 'https://example.tumblr.com/?format=rss'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('theme-posts', { blog: 'example' })).toBe(expected)
     })
@@ -228,7 +229,7 @@ describe('tumblr', () => {
     it('should build the podcast feed of a blog', () => {
       const value = 'https://example.tumblr.com/'
       const expected = 'https://example.tumblr.com/podcast'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', { blog: 'example' })).toBe(expected)
     })
@@ -236,7 +237,7 @@ describe('tumblr', () => {
     it('should build the posts feed on the blog host for a www.tumblr.com page', () => {
       const value = 'https://www.tumblr.com/example'
       const expected = 'https://example.tumblr.com/rss'
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'example' })).toBe(expected)
     })
@@ -247,7 +248,7 @@ describe('tumblr', () => {
         uri: 'https://example.tumblr.com/rss',
         hint: { key: 'tumblr:posts' },
       }
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts', { blog: 'example' })).toEqual(expected)
     })
@@ -258,7 +259,7 @@ describe('tumblr', () => {
         uri: ['https://example.tumblr.com/podcast', 'https://example.tumblr.com/podcast/rss'],
         hint: { key: 'tumblr:podcast' },
       }
-      const pageFeeds = tumblr.feeds.forUrl(value)
+      const pageFeeds = tumblr.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast', { blog: 'example' })).toEqual(expected)
     })
@@ -299,14 +300,14 @@ describe('tumblr', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = tumblr.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = tumblr.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(tumblr.pages.read(value)).toBeUndefined()
+      expect(tumblr.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

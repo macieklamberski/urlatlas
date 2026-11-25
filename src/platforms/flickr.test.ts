@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { flickr, isFlickrNsid } from './flickr.js'
@@ -399,7 +400,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlParams, string]> = [
+const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
   ['forum', 'atom', {}, 'https://www.flickr.com/services/feeds/forums.gne'],
   ['forum', 'rss', {}, 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200'],
   ['recent', 'atom', {}, 'https://www.flickr.com/services/feeds/photos_public.gne'],
@@ -895,7 +896,7 @@ describe('flickr', () => {
         ],
         hint: { key: 'flickr:forum', format: 'atom' },
       }
-      const spellings = flickr.feeds.forUrl(value)?.getFeedSpellings('forum', {}, 'atom')
+      const spellings = flickr.feeds.forSite(value)?.getFeedSpellings('forum', {}, 'atom')
 
       expect(spellings).toEqual(expected)
     })
@@ -909,7 +910,7 @@ describe('flickr', () => {
         ],
         hint: { key: 'flickr:forum', format: 'rss' },
       }
-      const spellings = flickr.feeds.forUrl(value)?.getFeedSpellings('forum', {}, 'rss')
+      const spellings = flickr.feeds.forSite(value)?.getFeedSpellings('forum', {}, 'rss')
 
       expect(spellings).toEqual(expected)
     })
@@ -965,14 +966,14 @@ describe('flickr', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = flickr.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = flickr.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(flickr.pages.read(value)).toBeUndefined()
+      expect(flickr.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

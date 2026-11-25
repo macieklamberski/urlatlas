@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { shopify } from './shopify.js'
@@ -235,12 +235,12 @@ describe('shopify', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the blog feed on the host of a post page', () => {
       const value = 'https://example.com/blogs/journal/a-post'
       const params = { handle: 'journal' }
       const expected = 'https://example.com/blogs/journal.atom'
-      const pageFeeds = shopify.feeds.forUrl(value)
+      const pageFeeds = shopify.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -252,7 +252,7 @@ describe('shopify', () => {
         tag: 'travel',
       }
       const expected = 'http://example.com/blogs/news/tagged/travel.atom'
-      const pageFeeds = shopify.feeds.forUrl(value)
+      const pageFeeds = shopify.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
     })
@@ -283,17 +283,17 @@ describe('shopify', () => {
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = shopify.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = shopify.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(shopify.pages.read(value, options)).toBeUndefined()
+      expect(shopify.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })
