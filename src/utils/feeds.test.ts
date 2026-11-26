@@ -1,13 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
-import type {
-  FeedEntry,
-  FeedHint,
-  FeedUrlRow,
-  Platform,
-  UrlTableOptions,
-  UrlValue,
-} from '../types.js'
+import type { FeedEntry, FeedHint, FeedUrlRow, Platform, UrlValue } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl } from './feeds.js'
 import { defineUrls } from './tables.js'
 
@@ -34,7 +27,7 @@ const feeds = defineFeedUrls(
     { key: 'handle', main: 'https://www.example.com/rss/@{username}' },
     { key: 'topic', main: 'https://www.example.com/topics/tag:{tag}/feed' },
   ],
-  { hosts: { exact: ['example.com', 'www.example.com'], tenants: ['example.net', 'example.edu'] } },
+  { hosts: { exact: ['example.com', 'www.example.com'], tenant: ['example.net', 'example.edu'] } },
 )
 
 const encodedFeeds = defineFeedUrls('example', [
@@ -72,7 +65,7 @@ const wwwPrefixDomainFeeds = defineFeedUrls(
     { key: 'blog', main: '{scheme}://{username}.{domain}/feed' },
     { key: 'site', main: 'https://{host}/feeds/site' },
   ],
-  { hosts: { tenants: ['example.net'] }, isWwwTenantPrefix: true },
+  { hosts: { tenant: ['example.net'] }, isWwwTenantPrefix: true },
 )
 
 const domainPatternTemplates = [
@@ -81,7 +74,7 @@ const domainPatternTemplates = [
 ]
 
 const domainPatternOptions = {
-  hosts: { tenants: ['example.net', /^example\.(?:com|co\.[a-z]{2}|[a-z]{2})$/] },
+  hosts: { tenant: ['example.net', /^example\.(?:com|co\.[a-z]{2}|[a-z]{2})$/] },
 }
 
 const domainPatternFeeds = defineFeedUrls('example', domainPatternTemplates, domainPatternOptions)
@@ -98,7 +91,7 @@ const rootTemplates = [
 ]
 
 const rootFeeds = defineFeedUrls('example', rootTemplates, {
-  hosts: { exact: ['example.com'], tenants: ['example.net'] },
+  hosts: { exact: ['example.com'], tenant: ['example.net'] },
 })
 
 const selfHostedRootFeeds = defineFeedUrls('example', rootTemplates)
@@ -194,7 +187,7 @@ describe('defineFeedUrls', () => {
 
   describe('rows', () => {
     it('should return the rows it was given', () => {
-      const expected: Array<FeedUrlRow<'page'>> = [
+      const expected: typeof directoryFeeds.rows = [
         { key: 'page', main: 'https://www.example.com/feed{/directory*}/' },
         { key: 'page', main: 'https://www.example.com/feed{/path*}' },
       ]
@@ -216,7 +209,7 @@ describe('defineFeedUrls', () => {
     })
 
     it('should name a URL as the same feed after the key of a returned row is edited', () => {
-      const feeds = defineFeedUrls('example', [
+      const feeds = defineFeedUrls<FeedUrlRow>('example', [
         { key: 'posts', main: 'https://example.com/feed', format: 'rss' },
         { key: 'comments', main: 'https://example.com/comments/feed' },
       ])
@@ -229,7 +222,7 @@ describe('defineFeedUrls', () => {
     })
 
     it('should name the format of a feed after the format of a returned row is edited', () => {
-      const feeds = defineFeedUrls('example', [
+      const feeds = defineFeedUrls<FeedUrlRow>('example', [
         { key: 'posts', main: 'https://example.com/feed', format: 'rss' },
         { key: 'comments', main: 'https://example.com/comments/feed' },
       ])
@@ -939,7 +932,7 @@ describe('defineFeedUrls', () => {
       const wwwTenantHostFeeds = defineFeedUrls(
         'example',
         [{ key: 'site', main: 'https://{host}/feeds/site' }],
-        { hosts: { tenants: ['example.net'] }, isWwwTenant: true },
+        { hosts: { tenant: ['example.net'] }, isWwwTenant: true },
       )
       const value = 'https://www.example.net/feeds/site'
       const expected = 'example:site'
@@ -958,7 +951,7 @@ describe('defineFeedUrls', () => {
       const hostFeeds = defineFeedUrls(
         'example',
         [{ key: 'site', main: 'https://{host}/feeds/site' }],
-        { hosts: { exact: ['example.net'], tenants: ['example.net'] } },
+        { hosts: { exact: ['example.net'], tenant: ['example.net'] } },
       )
       const value = 'https://example.net/feeds/site'
       const expected = 'example:site'
@@ -1508,7 +1501,7 @@ describe('defineFeedUrls', () => {
         { key: 'posts', main: '{scheme}://{blog}.{domain}/feed' },
         { key: 'products', main: '{scheme}://{host}/feed' },
       ],
-      { hosts: { tenants: ['example.net', 'example.org'] } },
+      { hosts: { tenant: ['example.net', 'example.org'] } },
     )
 
     it('should fill the scheme of an http page', () => {
@@ -2128,36 +2121,6 @@ describe('defineFeedUrls', () => {
       const value = { id: 'alice' }
 
       expect(rowCheckedFeeds.getFeedUrl('item', value)).toBeUndefined()
-    })
-  })
-
-  describe('with fall-through', () => {
-    it('should throw for a table that sets the option', () => {
-      const throwing = () => {
-        return defineFeedUrls('example', [{ key: 'posts', main: 'https://example.com/feed' }], {
-          // @ts-expect-error: This is for testing purposes.
-          isFallThrough: true,
-        })
-      }
-
-      expect(throwing).toThrow(
-        'The example feed table sets isFallThrough, which only a page table takes',
-      )
-    })
-
-    it('should throw for options of a page table that set the option', () => {
-      const options: UrlTableOptions = { isFallThrough: true }
-      const throwing = () => {
-        return defineFeedUrls(
-          'example',
-          [{ key: 'posts', main: 'https://example.com/feed' }],
-          options,
-        )
-      }
-
-      expect(throwing).toThrow(
-        'The example feed table sets isFallThrough, which only a page table takes',
-      )
     })
   })
 

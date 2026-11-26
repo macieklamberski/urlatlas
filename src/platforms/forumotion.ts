@@ -60,7 +60,7 @@ const brands = [
 ]
 
 // The `forum` brand is too generic to match under any domain, so it keeps its one domain.
-const hosts = { tenants: ['forum.co.ee', getBrandDomainCheck(brands)] }
+const hosts = { tenant: ['forum.co.ee', getBrandDomainCheck(brands)] }
 
 // A forum on its own domain is known only by its marker, so its feeds are built here but not
 // claimed.

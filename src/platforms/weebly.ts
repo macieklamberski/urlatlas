@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['weebly.com'] }
+const hosts = { tenant: ['weebly.com'] }
 
 // A file extension is letters.
 const extensionRegex = /^[a-z]+$/i

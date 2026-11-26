@@ -7,7 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 // Business blogs sit under blog.blogspirit-business.com, which comes before its parent so their
 // name reads as one label.
 const hosts = {
-  tenants: [
+  tenant: [
     'hautetfort.com',
     'blogspirit.com',
     'blog.blogspirit-business.com',

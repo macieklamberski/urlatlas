@@ -3,7 +3,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { pageRows } from '../utils/rows.js'
 import { defineWordpressFeeds } from './wordpress.js'
 
-const hosts = { tenants: ['wpenginepowered.com', 'wpengine.com'] }
+const hosts = { tenant: ['wpenginepowered.com', 'wpengine.com'] }
 
 const pages = pageRows([{ key: 'site', main: '{scheme}://{host}{/tail*}' }])
 

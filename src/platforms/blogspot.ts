@@ -9,7 +9,7 @@ import { blogger, feedParams, withDefaultAltDropped } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
-const hosts = { tenants: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
+const hosts = { tenant: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
 
 // Every host a row of the feeds table is on.
 const feedHostRegex = /\.blogspot\.[a-z.]+$/

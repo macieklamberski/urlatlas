@@ -6,16 +6,16 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 // A chamber's feeds on its chambermaster.com or memberzone.com subdomain redirect to the sign-in
 // page over http and https alike, so the table only claims them there.
-const hosts = { tenants: ['chambermaster.com', 'memberzone.com'] }
+const hosts = { tenant: ['chambermaster.com', 'memberzone.com'] }
 // A preview host keeps the page's own scheme, and serves the feeds over both. It is one label
 // under gochambermaster.com or under its preview subdomain.
 const previewDomains = ['gochambermaster.com', 'preview.gochambermaster.com']
 
-const options: UrlTableOptions = { hosts: { tenants: [...hosts.tenants, ...previewDomains] } }
+const options: UrlTableOptions = { hosts: { tenant: [...hosts.tenant, ...previewDomains] } }
 
 // A page on a platform subdomain gets no feeds, so it goes on to the other methods.
 const isChamberHost = (host: string): boolean => {
-  return !isSubdomainOf(`https://${host}`, hosts.tenants)
+  return !isSubdomainOf(`https://${host}`, hosts.tenant)
 }
 
 const checks = { host: isChamberHost }

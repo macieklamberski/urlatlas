@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['svbtle.com'] }
+const hosts = { tenant: ['svbtle.com'] }
 
 // A blog on a custom domain is known only by its marker, so its feed is built here but claimed
 // only on Svbtle's own domain.

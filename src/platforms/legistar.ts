@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, hexOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['legistar.com'] }
+const hosts = { tenant: ['legistar.com'] }
 
 // A record id is digits, and its GUID is hex digits and hyphens.
 const checks = { id: digitsRegex, guid: hexOrHyphenRegex }

@@ -116,7 +116,7 @@ export const gitlab = {
   hosts,
   feeds: defineFeedUrls('gitlab', feeds, { hosts, checks }),
   pages: definePageUrls(pages, {
-    hosts: { exact: hosts.exact, tenants: ['gitlab.com'] },
+    hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
     checks,
   }),
 } satisfies Platform

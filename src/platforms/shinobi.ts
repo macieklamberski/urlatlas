@@ -3,12 +3,12 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['blog.shinobi.jp'] }
+const hosts = { tenant: ['blog.shinobi.jp'] }
 
 // The branded domain, its www host and a host nested under it are the platform's own.
 const portalHostRegex = /^(?:www\.|(?:[a-z0-9-]+\.){2,})?blog\.shinobi\.jp$/
 
-const pageHosts = { exact: [portalHostRegex], tenants: hosts.tenants }
+const pageHosts = { exact: [portalHostRegex], tenant: hosts.tenant }
 
 // A blog serves one feed under every path below: RSS 2.0 at /RSS/, /RSS/200/ and /OPML, RSS 0.91 at
 // /RSS/091/, RSS 1.0 at /RSS/100/ and Atom at /ATOM/. The server ignores what follows a feed path,

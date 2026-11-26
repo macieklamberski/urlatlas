@@ -5,7 +5,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['myshopify.com'] }
+const hosts = { tenant: ['myshopify.com'] }
 
 const checks = { locale: isLocale }
 

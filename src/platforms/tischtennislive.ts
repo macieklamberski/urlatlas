@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['tischtennislive.de'] }
+const hosts = { tenant: ['tischtennislive.de'] }
 
 const checks = { group: digitsRegex, league: digitsRegex }
 

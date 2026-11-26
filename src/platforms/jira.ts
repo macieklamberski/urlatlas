@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['atlassian.net'] }
+const hosts = { tenant: ['atlassian.net'] }
 
 // A project key opens with a letter, as ABC.
 const projectKeyRegex = /^[a-z][a-z0-9_]+$/i

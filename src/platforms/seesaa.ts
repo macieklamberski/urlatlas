@@ -5,7 +5,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
 const hosts = {
-  tenants: [getBrandDomainCheck('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
+  tenant: [getBrandDomainCheck('seesaa'), 'iiblog.jp', 'sokuho.org', 'stablo.jp', 'xblog.jp'],
 }
 
 // The certificate the blogs share leaves out stablo.jp, so its blogs serve feeds over http.

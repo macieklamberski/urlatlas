@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['podbean.com'] }
+const hosts = { tenant: ['podbean.com'] }
 
 const feeds = feedRows([
   {

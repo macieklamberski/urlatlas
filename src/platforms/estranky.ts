@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['estranky.cz', 'estranky.sk'] }
+const hosts = { tenant: ['estranky.cz', 'estranky.sk'] }
 
 // Every template loads its stylesheet and `ui.js` from an asset host such as `s3b.estranky.cz`, on
 // a custom domain too.
@@ -13,7 +13,7 @@ const assetHostRegex = /^s3[a-z]\.(?:estranky\.(?:cz|sk)|eoldal\.hu)$/i
 // The apex and `www` run Estranky itself.
 const pageHosts = {
   exact: ['estranky.cz', 'estranky.sk', 'www.estranky.cz', 'www.estranky.sk', assetHostRegex],
-  tenants: hosts.tenants,
+  tenant: hosts.tenant,
 }
 
 const checks = { language: isLocale }

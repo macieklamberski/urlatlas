@@ -344,14 +344,14 @@ const isListedHost = (host: string, options: UrlTableOptions): boolean => {
   return (
     isListedIn(host, options.hosts?.exact) ||
     isListedIn(bareHost, options.hosts?.exact) ||
-    parentDomains.some((domain) => isListedIn(domain, options.hosts?.tenants))
+    parentDomains.some((domain) => isListedIn(domain, options.hosts?.tenant))
   )
 }
 
-// The nearest parent domain of a host that `tenants` lists.
-const getTenantDomain = (host: string, tenants: Array<HostEntry> = []): string | undefined => {
+// The nearest parent domain of a host that `tenant` lists.
+const getTenantDomain = (host: string, domains: Array<HostEntry> = []): string | undefined => {
   for (let index = host.indexOf('.'); index !== -1; index = host.indexOf('.', index + 1)) {
-    if (isListedIn(host.slice(index + 1), tenants)) {
+    if (isListedIn(host.slice(index + 1), domains)) {
       return host.slice(index + 1)
     }
   }
@@ -373,6 +373,7 @@ const compileRowTemplate = (
   rowChecks: Record<string, RowCheckFunction>,
   lenient: UrlLenient | undefined,
   hasAmpersandMark: boolean,
+  isFallThrough: boolean,
 ): RowTemplate => {
   const built = parseTemplate(template)
   const hasBase = built.path.startsWith(basePlaceholder)
@@ -404,13 +405,13 @@ const compileRowTemplate = (
   }
 
   const hosts = options.hosts?.exact ?? []
-  const tenantDomains = (options.hosts?.tenants ?? []).map((domain) => toEntrySource(domain))
+  const tenantDomains = (options.hosts?.tenant ?? []).map((domain) => toEntrySource(domain))
   const domainSource = `(?:${tenantDomains.join('|')})`
   // One host label other than `www` unless `www` is a tenant.
   const tenantSource = options.isWwwTenant ? '[^./]+' : '(?!www\\.)[^./]+'
 
   const hasHosts = hosts.length > 0 || tenantDomains.length > 0
-  const hasHostCheck = [...hosts, ...(options.hosts?.tenants ?? [])].some(isFunction)
+  const hasHostCheck = [...hosts, ...(options.hosts?.tenant ?? [])].some(isFunction)
 
   if (host.includes('{domain}') && tenantDomains.length === 0) {
     throw new Error(t(locales.errors.missingFeedHosts, { key }))
@@ -481,7 +482,7 @@ const compileRowTemplate = (
     const normalize = (value: string): string => (isWwwOptional ? stripWww(value) : value)
     // In a page table `www` is read in front of an apex host, and in front of a subdomain host
     // only where `hosts` lists it, since a subdomain serves no `www` of its own.
-    const listedHosts = options.isFallThrough ? hosts.filter(isString) : []
+    const listedHosts = isFallThrough ? hosts.filter(isString) : []
     const toPageHostSource = (value: string): string => {
       const bare = stripWww(value)
 
@@ -489,7 +490,7 @@ const compileRowTemplate = (
     }
     const hostSources = [
       ...hosts.map((value) => {
-        if (options.isFallThrough && isString(value)) {
+        if (isFallThrough && isString(value)) {
           return toPageHostSource(value)
         }
 
@@ -500,7 +501,7 @@ const compileRowTemplate = (
     const isFixedHost = !host.startsWith('{') || host.startsWith('{domain}')
     const bareHost = stripWww(host)
     const listedForms = [bareHost, `www.${bareHost}`].filter((form) => listedHosts.includes(form))
-    const isPageFixedHost = Boolean(options.isFallThrough) && isFixedHost && !host.includes('{')
+    const isPageFixedHost = isFallThrough && isFixedHost && !host.includes('{')
     const fixedPrefixSource = isFixedHost && !isPageFixedHost ? wwwSource : ''
     const isTenantHost = !isFixedHost && !host.startsWith('{host}')
     const tenantPrefixSource = isTenantHost ? tenantWwwSource : ''
@@ -563,7 +564,7 @@ const compileRowTemplate = (
     // A function among the hosts matched any domain, so the host read is checked by it.
     if (hasHostCheck && ('host' in params || 'domain' in params)) {
       const isListed = isString(params.domain)
-        ? isListedIn(params.domain, options.hosts?.tenants)
+        ? isListedIn(params.domain, options.hosts?.tenant)
         : isListedHost(url.hostname, options)
 
       if (!isListed) {
@@ -854,12 +855,12 @@ const compileRowTemplate = (
   }
 }
 
-// One table of URLs, keyed by what each row is. `build` writes a row's URL from the values a page
-// gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
-// `getMainUrl` writes a URL in its row's main spelling.
-export const defineUrls = <const Row extends UrlRow>(
+// With `isFallThrough`, a row that refuses a URL passes it to the next row of any shape. Only a
+// page table sets it: in a feed table a looser row would claim a feed another row refused.
+export const defineTable = <const Row extends UrlRow>(
   givenRows: Array<Row>,
-  options: UrlTableOptions = {},
+  options: UrlTableOptions,
+  isFallThrough: boolean,
 ): UrlTable<Row['key'], Row> => {
   type Key = Row['key']
   type Select = (row: Row) => boolean
@@ -887,6 +888,7 @@ export const defineUrls = <const Row extends UrlRow>(
         rowChecks[rowIndex],
         lenient,
         hasAmpersandMark,
+        isFallThrough,
       )
     })
   })
@@ -904,7 +906,7 @@ export const defineUrls = <const Row extends UrlRow>(
     return b.ownNames.length - a.ownNames.length
   })
   // A table that passes a refused URL on reads its rows in the order written.
-  const inReadOrder = options.isFallThrough ? claimed : bySpecificity
+  const inReadOrder = isFallThrough ? claimed : bySpecificity
   // A URL whose host and path no template takes is none of the rows, whatever its query.
   const asGivenRegex = joinRegexes(claimed.map((candidate) => candidate.asGivenRegex))
   const optionalWwwRegex = joinRegexes(claimed.map((candidate) => candidate.optionalWwwRegex))
@@ -1044,7 +1046,7 @@ export const defineUrls = <const Row extends UrlRow>(
     let refused: TakenTemplate | undefined
 
     for (const template of inReadOrder) {
-      if (refused && !options.isFallThrough && refused.template.shape !== template.shape) {
+      if (refused && !isFallThrough && refused.template.shape !== template.shape) {
         continue
       }
 
@@ -1064,7 +1066,7 @@ export const defineUrls = <const Row extends UrlRow>(
 
       // A parameter that names a feed no row knows ends the read of a table that tries only rows
       // of the same shape.
-      if (isSelectorRefused && !options.isFallThrough) {
+      if (isSelectorRefused && !isFallThrough) {
         return { template, tableUrl, isWwwOptional }
       }
 
@@ -1192,10 +1194,7 @@ export const defineUrls = <const Row extends UrlRow>(
       }
     }
 
-    return defineUrls(rootRows, {
-      ...options,
-      hosts: undefined,
-    })
+    return defineTable(rootRows, { ...options, hosts: undefined }, isFallThrough)
   }
 
   // Defined on the first any-host read, so a table never read that way compiles no pattern.
@@ -1471,7 +1470,7 @@ export const defineUrls = <const Row extends UrlRow>(
   }
 
   // The table for one page: `{scheme}` and `{host}` come from the page URL, `{domain}` is its host
-  // without the tenant under `hosts.tenants`, `example.co.uk` for `alice.example.co.uk`. A value
+  // without the tenant under `hosts.tenant`, `example.co.uk` for `alice.example.co.uk`. A value
   // the caller passes wins, so a caller passes the `base` the page names.
   const forUrl: UrlTable<Key, Row>['forUrl'] = (url) => {
     const parsedUrl = parseUrl(url)
@@ -1483,7 +1482,7 @@ export const defineUrls = <const Row extends UrlRow>(
     const urlParams: UrlParams = {
       scheme: parsedUrl.protocol.slice(0, -1),
       host: parsedUrl.host,
-      domain: getTenantDomain(parsedUrl.hostname, options.hosts?.tenants),
+      domain: getTenantDomain(parsedUrl.hostname, options.hosts?.tenant),
     }
     // An undefined value the caller passes leaves the one of the page in place.
     const withUrlParams = (params: UrlParams = {}): UrlParams => {
@@ -1497,4 +1496,14 @@ export const defineUrls = <const Row extends UrlRow>(
   }
 
   return { rows: rows.map(copyRow), build, buildAll, read, getMainUrl, forUrl }
+}
+
+// One table of URLs, keyed by what each row is. `build` writes a row's URL from the values a page
+// gave, `buildAll` lists every spelling of it, `read` takes a URL back to its row and values, and
+// `getMainUrl` writes a URL in its row's main spelling.
+export const defineUrls = <const Row extends UrlRow>(
+  rows: Array<Row>,
+  options: UrlTableOptions = {},
+): UrlTable<Row['key'], Row> => {
+  return defineTable(rows, options, false)
 }

@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['r.goope.jp'], tenants: ['goope.jp'] }
+const hosts = { exact: ['r.goope.jp'], tenant: ['goope.jp'] }
 
 const checks = { templateId: digitsRegex }
 
@@ -92,5 +92,5 @@ const pages = pageRows([
 export const goope = {
   hosts,
   feeds: defineFeedUrls('goope', feeds, { hosts: { exact: hosts.exact }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

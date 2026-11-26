@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['wikidot.com'] }
+const hosts = { tenant: ['wikidot.com'] }
 
 // A site on its own domain is known only by its marker, so `{host}` claims only a wikidot.com site.
 // A page comments feed takes the page's internal id, a front forum feed its module's name and a

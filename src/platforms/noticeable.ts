@@ -4,9 +4,9 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['noticeable.news'] }
+const hosts = { tenant: ['noticeable.news'] }
 
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*noticeable\.news$/], tenants: hosts.tenants }
+const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*noticeable\.news$/], tenant: hosts.tenant }
 
 // A comma joins labels on a page, and `/{a},{b}.rss` answers 404.
 const labelRegex = /^[^,]+$/
@@ -14,7 +14,7 @@ const labelRegex = /^[^,]+$/
 const checks = { label: labelRegex }
 
 const isPlatformHost = (host: string): boolean => {
-  return isHostOrSubdomainOf(`https://${host}`, hosts.tenants)
+  return isHostOrSubdomainOf(`https://${host}`, hosts.tenant)
 }
 
 // A newspage serves its feeds on its own host, custom domains too. The `feed.*` rows read before

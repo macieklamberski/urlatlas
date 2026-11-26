@@ -54,7 +54,7 @@ export { fc2 } from './platforms/fc2.js'
 export { feedburner } from './platforms/feedburner.js'
 export { fireside } from './platforms/fireside.js'
 export { firstory } from './platforms/firstory.js'
-export { flickr } from './platforms/flickr.js'
+export { flickr, isFlickrNsid } from './platforms/flickr.js'
 export { fluxbb } from './platforms/fluxbb.js'
 export { forumotion } from './platforms/forumotion.js'
 export { friendica } from './platforms/friendica.js'
@@ -194,15 +194,13 @@ export type {
   FeedUrlTable,
   Platform,
   PlatformTableOptions,
-  UrlCheck,
   UrlHosts,
-  UrlLenient,
   UrlMatch,
   UrlParams,
+  UrlReadOptions,
   UrlRow,
   UrlTable,
   UrlTableOptions,
-  UrlValue,
 } from './types.js'
 export { defineFeedUrls, getMainFeedUrl, getMainSiteUrl } from './utils/feeds.js'
 export { definePageUrls } from './utils/pages.js'

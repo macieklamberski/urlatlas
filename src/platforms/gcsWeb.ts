@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['gcs-web.com'] }
+const hosts = { tenant: ['gcs-web.com'] }
 
 // A site on its own domain loads its assets from its own bucket under /sites/g/files.
 const bucketRegex = /^knoqqb\d+$/i
@@ -33,7 +33,7 @@ const feeds = feedRows([
 ])
 
 const isTenantHost = (host: string): boolean => {
-  return isSubdomainOf(`https://${host}`, hosts.tenants)
+  return isSubdomainOf(`https://${host}`, hosts.tenant)
 }
 
 // The apex and `www` are the vendor's own site.

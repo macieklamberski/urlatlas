@@ -6,7 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 // Odoo's own site runs on www.odoo.com, and a database on its own domain is known only by its
 // cookies, so feeds on either are built here but not claimed.
-const hosts = { tenants: ['odoo.com'] }
+const hosts = { tenant: ['odoo.com'] }
 
 const blogRegex = /^.+-\d+$/
 

@@ -5,7 +5,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Webnode's country domains, with `webnode.page` and `webnode.cat`.
-const hosts = { tenants: [getBrandDomainCheck('webnode')] }
+const hosts = { tenant: [getBrandDomainCheck('webnode')] }
 
 // Webnode serves no feed for a slug outside printable ASCII on any spelling.
 const asciiSlugRegex = /^[!-~]+$/
