@@ -8,6 +8,7 @@ import {
   isHttpUrl,
   isSameText,
   isString,
+  omit,
   parseUrl,
   startsWithAnyOf,
   stripWww,
@@ -1327,9 +1328,7 @@ export const defineTable = <const Row extends UrlRow>(
 
     const row = rows[found.template.rowIndex]
     // The tail is read for the checks alone: no feed is built from it.
-    const params = { ...found.params }
-
-    delete params[openTailName]
+    const params = omit(found.params, [openTailName])
 
     return toMatch({
       key: row.key,
