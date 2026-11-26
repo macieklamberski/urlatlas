@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['purot.net'] }
+const hosts = { tenant: ['purot.net'] }
 
 // The wiki's changes come first, so its feeds are not read as the feeds of a page named all.
 const feeds = feedRows([

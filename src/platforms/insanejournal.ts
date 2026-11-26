@@ -8,7 +8,7 @@ import { dotlessRegex, wordOrHyphenRegex } from '../utils/urls.js'
 // The hosts that name a journal by the first path segment, so a feed there sits under that name.
 const hosts = {
   exact: ['asylums.insanejournal.com', 'feeds.insanejournal.com', 'users.insanejournal.com'],
-  tenants: ['insanejournal.com'],
+  tenant: ['insanejournal.com'],
 }
 
 const isPathHost = (host: string): boolean => {
@@ -239,6 +239,6 @@ const pages = pageRows([
 
 export const insanejournal = {
   hosts,
-  feeds: defineFeedUrls('insanejournal', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  feeds: defineFeedUrls('insanejournal', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

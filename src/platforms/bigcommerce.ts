@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { positiveIntegerRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['mybigcommerce.com'] }
+const hosts = { tenant: ['mybigcommerce.com'] }
 
 // A category id is a number above zero: rss.php answers a made-up one with an empty feed.
 const checks = { categoryId: positiveIntegerRegex }

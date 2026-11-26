@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = {
-  tenants: [
+  tenant: [
     'hatenablog.com',
     'hatenablog.jp',
     'hateblo.jp',

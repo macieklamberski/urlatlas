@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['captivate.fm'] }
+const hosts = { tenant: ['captivate.fm'] }
 
 // The feed URL without the trailing slash answers 301.
 const feeds = feedRows([

@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['statuspage.io'] }
+const hosts = { tenant: ['statuspage.io'] }
 
 // A status page on its own domain is known only by its markers, so its feeds are built here but
 // not claimed.

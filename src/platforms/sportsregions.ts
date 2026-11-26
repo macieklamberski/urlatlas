@@ -4,12 +4,12 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['sportsregions.fr'] }
+const hosts = { tenant: ['sportsregions.fr'] }
 
 // The apex, its www host and a host nested under it are the platform's own.
 const portalHostRegex = /^(?:www\.|(?:[a-z0-9-]+\.){2,})?sportsregions\.fr$/
 
-const pageHosts = { exact: [portalHostRegex], tenants: hosts.tenants }
+const pageHosts = { exact: [portalHostRegex], tenant: hosts.tenant }
 
 // An event type id and a group id are digits.
 const checks = { typeId: digitsRegex, groupId: digitsRegex }

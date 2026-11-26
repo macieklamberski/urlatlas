@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['sermon.net'] }
+const hosts = { tenant: ['sermon.net'] }
 
 // A channel serves four feeds: its audio, all its media, its video, and its audio with its PDFs.
 const feeds = feedRows([

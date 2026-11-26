@@ -6,7 +6,7 @@ import { getBrandDomainCheck, positiveIntegerRegex } from '../utils/urls.js'
 
 // uCoz's own `ucoz.*` domains. A site on uCoz's free domains, such as at.ua or narod.ru, or on its
 // own domain is known only by its marker, so its feeds are built but not claimed.
-const hosts = { tenants: [getBrandDomainCheck('ucoz')] }
+const hosts = { tenant: [getBrandDomainCheck('ucoz')] }
 
 // A forum section id is a number from 1 up: section 0 is the forum index.
 const checks = { sectionId: positiveIntegerRegex }

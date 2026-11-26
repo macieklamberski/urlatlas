@@ -5,7 +5,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = {
   exact: ['comicfury.com', 'www.comicfury.com'],
-  tenants: ['thecomicseries.com', 'thecomicstrip.org', 'the-comic.org', 'webcomic.ws', 'cfw.me'],
+  tenant: ['thecomicseries.com', 'thecomicstrip.org', 'the-comic.org', 'webcomic.ws', 'cfw.me'],
 }
 
 // A comic name is letters, digits and hyphens.
@@ -34,6 +34,6 @@ const pages = pageRows([
 
 export const comicfury = {
   hosts,
-  feeds: defineFeedUrls('comicfury', feeds, { hosts: { tenants: hosts.tenants }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenants: hosts.tenants }, checks }),
+  feeds: defineFeedUrls('comicfury', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

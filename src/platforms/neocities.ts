@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { exact: ['neocities.org', 'www.neocities.org'], tenants: ['neocities.org'] }
+const hosts = { exact: ['neocities.org', 'www.neocities.org'], tenant: ['neocities.org'] }
 
 const feeds = feedRows([{ key: 'updates', main: 'https://neocities.org/site/{username}.rss' }])
 

@@ -1,5 +1,4 @@
-import { parseUrl, t } from 'trousse'
-import locales from '../locales.json' with { type: 'json' }
+import { parseUrl } from 'trousse'
 import type {
   FeedFormat,
   FeedHint,
@@ -23,11 +22,6 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
   options: PlatformTableOptions = {},
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
-
-  // A looser row would claim a feed URL another row refused, as a file under a refused branch.
-  if ('isFallThrough' in options && options.isFallThrough) {
-    throw new Error(t(locales.errors.feedFallThrough, { platform }))
-  }
 
   const urls = defineUrls(rows, options)
 

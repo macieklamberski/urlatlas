@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['jimdofree.com'] }
+const hosts = { tenant: ['jimdofree.com'] }
 
 // Jimdo serves its own domain over https and redirects http there. A site on its own domain is
 // known only by its header, so its feeds are built here but not claimed. A post's tag links the

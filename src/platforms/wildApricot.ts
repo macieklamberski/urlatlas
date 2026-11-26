@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['wildapricot.org'] }
+const hosts = { tenant: ['wildapricot.org'] }
 
 // Wild Apricot serves its own domain over https and redirects http there. A site on a custom
 // domain is known only by its load balancer header, so its feeds are built on its host and claimed

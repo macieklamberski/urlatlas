@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { exact: ['open.firstory.me', 'open.firstory.fm'], tenants: ['firstory.cc'] }
+const hosts = { exact: ['open.firstory.me', 'open.firstory.fm'], tenant: ['firstory.cc'] }
 
 const feeds = feedRows([
   {

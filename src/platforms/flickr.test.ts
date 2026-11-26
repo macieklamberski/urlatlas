@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { flickr } from './flickr.js'
+import { flickr, isFlickrNsid } from './flickr.js'
 
 type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
 
@@ -719,6 +719,20 @@ const refusedPageValues: Array<string> = [
   'https://flickr.com.example.com/photos/alice',
   'not-a-url',
 ]
+
+const nsids: Array<string> = ['12345678@N00', '98765432@N07']
+
+const pathAliases: Array<string> = ['alice', '12345678', '12345678@n00']
+
+describe('isFlickrNsid', () => {
+  it.each(nsids)('should return true for %s', (value) => {
+    expect(isFlickrNsid(value)).toBe(true)
+  })
+
+  it.each(pathAliases)('should return false for %s', (value) => {
+    expect(isFlickrNsid(value)).toBe(false)
+  })
+})
 
 describe('flickr', () => {
   describe('getFeedHint', () => {

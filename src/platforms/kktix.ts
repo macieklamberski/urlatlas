@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['kktix.cc'] }
+const hosts = { tenant: ['kktix.cc'] }
 
 const checks = { locale: isLocale }
 

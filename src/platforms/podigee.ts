@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['podigee.io'] }
+const hosts = { tenant: ['podigee.io'] }
 
 // The aac, opus and vorbis feeds list the mp3 feed's episodes with other enclosures, so each
 // encoding is a feed of its own. A show's further feeds live under /feeds/{feed} and can list

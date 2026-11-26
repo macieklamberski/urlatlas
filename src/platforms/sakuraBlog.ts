@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['sblo.jp'] }
+const hosts = { tenant: ['sblo.jp'] }
 
 const feeds = feedRows([
   {

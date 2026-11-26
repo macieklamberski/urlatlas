@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { endsWithAnyOf, isAnyOf, isLocale } from 'trousse'
 import type { UrlMatch, UrlRow, UrlValue } from '../types.js'
+import { definePageUrls } from './pages.js'
 import { defineUrls } from './tables.js'
 
 type PlayerRow = UrlRow & { ratio?: string }
@@ -27,7 +28,7 @@ const playerRows: Array<PlayerRow> = [
 ]
 
 const players = defineUrls(playerRows, {
-  hosts: { tenants: ['example.org'] },
+  hosts: { tenant: ['example.org'] },
   checks: { locale: isLocale },
 })
 
@@ -96,7 +97,7 @@ const rooted = defineUrls(
     },
   ],
   {
-    hosts: { tenants: ['example.net'] },
+    hosts: { tenant: ['example.net'] },
   },
 )
 
@@ -105,12 +106,12 @@ const wwwTenants = defineUrls(
     { key: 'site', main: 'https://example.org/rss', aliases: ['https://example.org/rss.atom'] },
     { key: 'blog', main: '{scheme}://{host}/rss' },
   ],
-  { hosts: { tenants: ['example.org'] }, isWwwTenant: true },
+  { hosts: { tenant: ['example.org'] }, isWwwTenant: true },
 )
 
 const hosted = defineUrls(
   [{ key: 'site', main: '{scheme}://{host}/feed.xml', aliases: ['{scheme}://{host}/rss.xml'] }],
-  { hosts: { tenants: ['example.net'] } },
+  { hosts: { tenant: ['example.net'] } },
 )
 
 const paged = defineUrls(
@@ -585,7 +586,7 @@ const newsletters = defineUrls(
       main: '{scheme}://{host}/feed/podcast/{publication}/private/{token}.rss',
     },
   ],
-  { hosts: { tenants: ['example.com'] } },
+  { hosts: { tenant: ['example.com'] } },
 )
 
 const playlists = defineUrls([
@@ -606,7 +607,7 @@ const journals = defineUrls(
       checks: { host: (host) => host !== 'asylums.example.com' },
     },
   ],
-  { hosts: { exact: ['asylums.example.com'], tenants: ['example.com'] } },
+  { hosts: { exact: ['asylums.example.com'], tenant: ['example.com'] } },
 )
 
 const archives = defineUrls(
@@ -620,7 +621,7 @@ const archives = defineUrls(
     },
     { key: 'post-comments', main: '{scheme}://{host}{/post*}/feed' },
   ],
-  { hosts: { tenants: ['example.com', 'example.org'] }, checks: { date: dateRegex } },
+  { hosts: { tenant: ['example.com', 'example.org'] }, checks: { date: dateRegex } },
 )
 
 const rootChecked = defineUrls([
@@ -653,42 +654,36 @@ const profileChecks = {
   channel: isChannel,
 }
 
-const fallThroughProfiles = defineUrls(profileRows, { checks: profileChecks, isFallThrough: true })
+const fallThroughProfiles = definePageUrls(profileRows, { checks: profileChecks })
 
 const sameShapeProfiles = defineUrls(profileRows, { checks: profileChecks })
 
-const fallThroughRowChecked = defineUrls(
-  [
-    {
-      key: 'channel',
-      main: 'https://example.com/{username}/{channel}',
-      checks: { channel: isChannel },
-    },
-    { key: 'view', main: 'https://example.com/{username}{/view*}' },
-  ],
-  { isFallThrough: true },
-)
+const fallThroughRowChecked = definePageUrls([
+  {
+    key: 'channel',
+    main: 'https://example.com/{username}/{channel}',
+    checks: { channel: isChannel },
+  },
+  { key: 'view', main: 'https://example.com/{username}{/view*}' },
+])
 
-const fallThroughIssues = defineUrls(
+const fallThroughIssues = definePageUrls(
   [
     { key: 'issue', main: 'https://example.com/issues/{id}{/tail*}' },
     { key: 'home', main: 'https://example.com' },
   ],
-  { checks: { id: digitsRegex }, isFallThrough: true },
+  { checks: { id: digitsRegex } },
 )
 
-const fallThroughBlocks = defineUrls(
-  [
-    { key: 'profile', main: 'https://example.com/{username}{/tail*}' },
-    { key: 'channel', main: 'https://example.com/{username}/{channel}{/tail*}' },
-    {
-      key: 'block',
-      main: 'https://example.com/{username}/{channel}/{block}',
-      checks: { block: digitsRegex },
-    },
-  ],
-  { isFallThrough: true },
-)
+const fallThroughBlocks = definePageUrls([
+  { key: 'profile', main: 'https://example.com/{username}{/tail*}' },
+  { key: 'channel', main: 'https://example.com/{username}/{channel}{/tail*}' },
+  {
+    key: 'block',
+    main: 'https://example.com/{username}/{channel}/{block}',
+    checks: { block: digitsRegex },
+  },
+])
 
 const selectedRows: Array<UrlRow> = [
   { key: 'feed', main: 'https://example.com/feed?alt=rss' },
@@ -698,7 +693,7 @@ const selectedRows: Array<UrlRow> = [
 
 const sameShapeSelected = defineUrls(selectedRows)
 
-const fallThroughSites = defineUrls(selectedRows.slice(0, 3), { isFallThrough: true })
+const fallThroughSites = definePageUrls(selectedRows.slice(0, 3))
 
 const rootProfileRows: Array<UrlRow> = [
   {
@@ -709,7 +704,7 @@ const rootProfileRows: Array<UrlRow> = [
   { key: 'profile', main: '{scheme}://{host}{/base*}/{username}{/tail*}' },
 ]
 
-const fallThroughRootProfiles = defineUrls(rootProfileRows, { isFallThrough: true })
+const fallThroughRootProfiles = definePageUrls(rootProfileRows)
 
 const sameShapeRootProfiles = defineUrls(rootProfileRows)
 
@@ -724,7 +719,7 @@ const checkedTenants = defineUrls(
     { key: 'posts', main: '{scheme}://{host}/rss' },
     { key: 'about', main: '{scheme}://{domain}/about' },
   ],
-  { hosts: { tenants: [isCheckedDomain] }, isWwwTenantPrefix: true },
+  { hosts: { tenant: [isCheckedDomain] }, isWwwTenantPrefix: true },
 )
 
 const checkedExact = defineUrls([{ key: 'jobs', main: '{scheme}://{host}/jobs/feed' }], {
@@ -3981,7 +3976,7 @@ describe('defineUrls', () => {
       const rows = Array.from({ length: 300 }, (_, index) => {
         return { key: 'item', main: `https://example.com/{username}?id${index}={id}` }
       })
-      const table = defineUrls(rows, { checks: { id: digitsRegex }, isFallThrough: true })
+      const table = definePageUrls(rows, { checks: { id: digitsRegex } })
       const query = Array.from({ length: 300 }, (_, index) => `id${index}=alice`).join('&')
       const value = `https://example.com/alice?${query}`
       const startedAt = performance.now()
@@ -3995,10 +3990,10 @@ describe('defineUrls', () => {
       const rows = Array.from({ length: 300 }, () => {
         return { key: 'page', main: 'https://example.com/{username}' }
       })
-      const table = defineUrls(
-        [{ key: 'feed', main: 'https://example.com/{username}?view=feed' }, ...rows],
-        { isFallThrough: true },
-      )
+      const table = definePageUrls([
+        { key: 'feed', main: 'https://example.com/{username}?view=feed' },
+        ...rows,
+      ])
       const value = 'https://example.com/alice?view=other'
       const startedAt = performance.now()
 
@@ -4018,7 +4013,7 @@ describe('defineUrls', () => {
 
       it('should return undefined for www in front of a listed subdomain host', () => {
         const value = 'https://www.blog.example.com/alice'
-        const table = defineUrls(hostRows, { hosts: subdomainHosts, isFallThrough: true })
+        const table = definePageUrls(hostRows, { hosts: subdomainHosts })
 
         expect(table.read(value)).toBeUndefined()
       })
@@ -4030,7 +4025,7 @@ describe('defineUrls', () => {
           username: 'alice',
           scheme: 'https',
         }
-        const table = defineUrls(hostRows, { hosts: bothSubdomainHosts, isFallThrough: true })
+        const table = definePageUrls(hostRows, { hosts: bothSubdomainHosts })
         const match = table.read(value)
 
         expect(match?.params).toEqual(expected)
@@ -4043,10 +4038,7 @@ describe('defineUrls', () => {
           username: 'alice',
           scheme: 'https',
         }
-        const table = defineUrls(hostRows, {
-          hosts: { exact: ['example.com'] },
-          isFallThrough: true,
-        })
+        const table = definePageUrls(hostRows, { hosts: { exact: ['example.com'] } })
         const match = table.read(value)
 
         expect(match?.params).toEqual(expected)
@@ -4054,7 +4046,7 @@ describe('defineUrls', () => {
 
       it('should return undefined for www in front of the subdomain host a row writes', () => {
         const value = 'https://www.blog.example.com/alice'
-        const table = defineUrls(subdomainRows, { isFallThrough: true })
+        const table = definePageUrls(subdomainRows)
 
         expect(table.read(value)).toBeUndefined()
       })
@@ -4062,7 +4054,7 @@ describe('defineUrls', () => {
       it('should read www in front of the apex host a row writes', () => {
         const value = 'https://www.example.com/alice'
         const expected = 'https://example.com/alice'
-        const table = defineUrls(apexRows, { isFallThrough: true })
+        const table = definePageUrls(apexRows)
 
         expect(table.getMainUrl(value)).toBe(expected)
       })
@@ -4083,7 +4075,7 @@ describe('defineUrls', () => {
 
     describe('two values in one segment', () => {
       const rows: Array<UrlRow> = [{ key: 'post', main: 'https://example.com/posts/{id}-{slug}' }]
-      const table = defineUrls(rows, { checks: { id: digitsRegex }, isFallThrough: true })
+      const table = definePageUrls(rows, { checks: { id: digitsRegex } })
 
       it('should end a value at the end of its check pattern', () => {
         const value = 'https://example.com/posts/123-my-first-post'
@@ -4102,9 +4094,9 @@ describe('defineUrls', () => {
           slug: 'my-first-post',
           id: '123',
         }
-        const slugFirst = defineUrls(
+        const slugFirst = definePageUrls(
           [{ key: 'post', main: 'https://example.com/posts/{slug}-{id}' }],
-          { checks: { id: digitsRegex }, isFallThrough: true },
+          { checks: { id: digitsRegex } },
         )
         const match = slugFirst.read(value)
 
@@ -4117,16 +4109,13 @@ describe('defineUrls', () => {
           id: '123',
           slug: 'my-first-post',
         }
-        const rowChecked = defineUrls(
-          [
-            {
-              key: 'post',
-              main: 'https://example.com/posts/{id}-{slug}',
-              checks: { id: digitsRegex },
-            },
-          ],
-          { isFallThrough: true },
-        )
+        const rowChecked = definePageUrls([
+          {
+            key: 'post',
+            main: 'https://example.com/posts/{id}-{slug}',
+            checks: { id: digitsRegex },
+          },
+        ])
         const match = rowChecked.read(value)
 
         expect(match?.params).toEqual(expected)
@@ -4140,9 +4129,8 @@ describe('defineUrls', () => {
 
       it('should cut at the last fixed text where the check is a function', () => {
         const value = 'https://example.com/posts/123-my-first-post'
-        const functionChecked = defineUrls(rows, {
+        const functionChecked = definePageUrls(rows, {
           checks: { id: (id) => digitsRegex.test(id) },
-          isFallThrough: true,
         })
 
         expect(functionChecked.read(value)).toBeUndefined()

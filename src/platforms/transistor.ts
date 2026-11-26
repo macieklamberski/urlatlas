@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['transistor.fm'] }
+const hosts = { tenant: ['transistor.fm'] }
 
 const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.transistor.fm/{slug}' }])
 

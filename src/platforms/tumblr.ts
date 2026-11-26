@@ -4,12 +4,10 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenants: ['tumblr.com'] }
+const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenant: ['tumblr.com'] }
 
 // A blog name is one host label of letters, digits and hyphens.
-const feedChecks = { blog: alphanumericOrHyphenRegex }
-
-const pageChecks = { blog: alphanumericOrHyphenRegex }
+const checks = { blog: alphanumericOrHyphenRegex }
 
 // `?format=rss` holds the posts as the theme renders them, `/podcast` the audio posts. Both
 // answer a plain request with a browser check. `/podcast/rss` is a spelling of the podcast.
@@ -37,11 +35,11 @@ const pages = pageRows([
 export const tumblr = {
   hosts,
   feeds: defineFeedUrls('tumblr', feeds, {
-    hosts: { tenants: hosts.tenants },
-    checks: feedChecks,
+    hosts: { tenant: hosts.tenant },
+    checks,
   }),
   pages: definePageUrls(pages, {
-    hosts: { tenants: hosts.tenants },
-    checks: pageChecks,
+    hosts: { tenant: hosts.tenant },
+    checks,
   }),
 } satisfies Platform

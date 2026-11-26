@@ -5,7 +5,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-const hosts = { tenants: ['libsyn.com'] }
+const hosts = { tenant: ['libsyn.com'] }
 // The feeds and sites hosts name a show by its id in the path and are no show's own host:
 // feeds.libsyn.com/rss answers 404.
 const showIdHosts = ['feeds.libsyn.com', 'sites.libsyn.com']

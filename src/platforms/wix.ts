@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Wix Studio serves its free sites the same way, under a path on `{account}.wixstudio.com`.
-const hosts = { tenants: ['wixsite.com', 'wixstudio.com'] }
+const hosts = { tenant: ['wixsite.com', 'wixstudio.com'] }
 
 // Wix answers a free site's feed under any one segment after the site path, such as a language.
 const feeds = feedRows([

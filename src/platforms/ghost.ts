@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { tenants: ['ghost.io'] }
+const hosts = { tenant: ['ghost.io'] }
 
 // A private site serves its feed under a 30-character hex token in place of a collection name.
 const privateTokenRegex = /^[\da-f]{30}$/i
