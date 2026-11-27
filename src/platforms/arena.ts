@@ -1,34 +1,9 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['are.na', 'www.are.na'] }
-
-// Views of a profile. The profile feed sits at /{username}/feed/rss, so `feed` names no channel.
-const profilePaths = [
-  'all',
-  'blocks',
-  'channels',
-  'feed',
-  'followers',
-  'following',
-  'groups',
-  'index',
-  'table',
-]
-
-// Article pages under /editorial have no feed of their own, so /editorial names no profile.
-const isUsername = (value: string): boolean => {
-  return !isAnyOf(value, 'editorial')
-}
-
-const isChannel = (value: string): boolean => {
-  return !isAnyOf(value, profilePaths)
-}
-
-const checks = { username: isUsername, channel: isChannel }
 
 // `/editorial/feed/rss` reads before `/{username}/feed/rss`, so it reads as the editorial feed.
 const feeds = feedRows([
@@ -37,15 +12,17 @@ const feeds = feedRows([
   { key: 'channel', main: 'https://www.are.na/{username}/{channel}/feed/rss' },
 ])
 
-// A profile view such as `/alice/followers` is no channel, so it reads as the profile row.
+// The profile feed sits at /{username}/feed/rss, so `/alice/feed` reads as the profile above the
+// channel row. Any other profile view, such as `/alice/followers`, reads as a channel.
 const pages = pageRows([
   { key: 'editorial', main: 'https://www.are.na/editorial{/tail*}' },
+  { key: 'profile', main: 'https://www.are.na/{username}/feed{/tail*}' },
   { key: 'channel', main: 'https://www.are.na/{username}/{channel}{/tail*}' },
   { key: 'profile', main: 'https://www.are.na/{username}{/tail*}' },
 ])
 
 export const arena = {
   hosts,
-  feeds: defineFeedUrls('arena', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('arena', feeds),
+  pages: definePageUrls(pages),
 } satisfies Platform

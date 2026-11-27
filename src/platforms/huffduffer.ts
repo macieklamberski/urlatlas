@@ -1,4 +1,3 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -7,12 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['huffduffer.com', 'www.huffduffer.com'] }
 
-// `/search/rss` answers the search feed with no query, so it is no user's feed.
-const isUsername = (value: string): boolean => {
-  return !isAnyOf(value, 'search')
-}
-
-const checks = { username: isUsername, id: digitsRegex }
+const checks = { id: digitsRegex }
 
 // `/new/{format}` and `/popular/{format}` read before `/{username}/{format}`, so the site-wide
 // feeds keep their own keys.

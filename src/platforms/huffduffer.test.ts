@@ -180,12 +180,6 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a search feed without a query', () => {
-      const value = 'https://huffduffer.com/search/rss'
-
-      expect(huffduffer.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a related feed of an id that is not digits', () => {
       const value = 'https://huffduffer.com/alice/latest/related/rss'
 
@@ -306,12 +300,6 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedUrl('collective', value, 'rss')).toBeUndefined()
     })
 
-    it('should return undefined for the huffduffs feed of a user named as the search page', () => {
-      const value = { username: 'search' }
-
-      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBeUndefined()
-    })
-
     it('should return undefined for the related feed of an id that is not digits', () => {
       const value = {
         username: 'alice',
@@ -343,12 +331,6 @@ describe('huffduffer', () => {
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [huffduffer])).toBeUndefined()
-    })
-
-    it('should return undefined for a search feed without a query', () => {
-      const value = 'http://www.huffduffer.com/search/rss'
-
       expect(getMainFeedUrl(value, [huffduffer])).toBeUndefined()
     })
 
