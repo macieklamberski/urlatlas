@@ -26,7 +26,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.blogger.com/feeds/123/posts/default?alt=rss',
   ],
   [
-    'https://www.blogger.com/feeds/123/posts/default?alt=json&max-results=5#top',
+    'https://www.blogger.com/feeds/123/posts/default?alt=atom&max-results=5#top',
     'https://www.blogger.com/feeds/123/posts/default?max-results=5#top',
   ],
   [
@@ -52,10 +52,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.blogger.com/feeds/123/posts/default?updated-min=2024-01-01&published-min=2024-01-01&updated-max=2024-12-31&published-max=2024-12-31',
     'https://www.blogger.com/feeds/123/posts/default?published-max=2024-12-31&published-min=2024-01-01&updated-max=2024-12-31&updated-min=2024-01-01',
-  ],
-  [
-    'https://www.blogger.com/feeds/123/posts/default?alt=',
-    'https://www.blogger.com/feeds/123/posts/default',
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default/-/tech',
@@ -142,6 +138,18 @@ describe('blogger', () => {
 
     it('should return undefined for an alt no row lists under an escaped name', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?%61lt=rss2'
+
+      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
+    it('should return undefined for the JSON output of a feed', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?alt=json'
+
+      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
+    it('should return undefined for an empty alt', () => {
+      const value = 'https://www.blogger.com/feeds/123/posts/default?alt='
 
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
     })

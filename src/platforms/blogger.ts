@@ -33,9 +33,10 @@ export const feedQuery = `{?${feedParams.join()}}`
 // The same parameters behind the `alt` a row writes itself.
 export const altFeedQuery = `{&${feedParams.join()}}`
 
-// `alt=atom`, `alt=json` and an empty `alt` name the default feed. A URL can carry one beside
-// another `alt`, as `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=json`.
-const defaultAltValues = ['atom', 'json', '']
+// `alt=atom` names the default feed. A URL can carry it beside another `alt`, as
+// `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=atom`. `alt=json` gives
+// the entries as JSON, not a feed, and an empty `alt` gives an error, so no row reads either.
+const defaultAltValue = 'atom'
 
 const pairSeparatorRegex = /=(.*)/s
 
@@ -55,9 +56,7 @@ const toPair = (text: string): QueryPair => {
 
 // A `+` is read as written here, so `alt+=atom` and `alt=+atom` stay for the table to refuse.
 const isDefaultAlt = ({ rawName, rawValue = '' }: QueryPair): boolean => {
-  return (
-    isAnyOf(decodePercent(rawName), 'alt') && isAnyOf(decodePercent(rawValue), defaultAltValues)
-  )
+  return isAnyOf(decodePercent(rawName), 'alt') && isAnyOf(decodePercent(rawValue), defaultAltValue)
 }
 
 // The URL without the pairs that give the default `alt`, and as it is where it gives none. The
