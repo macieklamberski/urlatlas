@@ -6,7 +6,7 @@ import {
   isFunction,
   isHostOf,
   isHttpUrl,
-  isSameText,
+  isLooseMatch,
   isString,
   omit,
   parseUrl,
@@ -1280,7 +1280,7 @@ export const defineTable = <const Row extends UrlRow>(
       const isUnder =
         urlBase.length === basePath.length &&
         urlBase.every((segment, index) => {
-          return isSameText(decodePath(segment), decodePath(basePath[index]))
+          return isLooseMatch(decodePath(segment), decodePath(basePath[index]))
         })
 
       if (!isUnder) {
@@ -1455,7 +1455,7 @@ export const defineTable = <const Row extends UrlRow>(
       const sourceValue = found.params[name]
 
       if (caseNames.includes(name)) {
-        return isSameValue(value, sourceValue, isSameText)
+        return isSameValue(value, sourceValue, isLooseMatch)
       }
 
       return isSameValue(value, sourceValue, (left, right) => left === right)
