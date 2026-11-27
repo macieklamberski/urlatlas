@@ -1,19 +1,9 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['zenn.dev', 'www.zenn.dev'] }
-
-// The routes of topics and publications, so /topics/feed is the page of a topic named feed.
-const reservedUsernames = ['topics', 'p']
-
-const isUsername = (value: string): boolean => {
-  return !isAnyOf(value, reservedUsernames)
-}
-
-const checks = { username: isUsername }
 
 // A user's feed lists only the posts on their own page. With `all=1` it adds their posts in
 // publications.
@@ -36,6 +26,6 @@ const pages = pageRows([
 
 export const zenn = {
   hosts,
-  feeds: defineFeedUrls('zenn', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('zenn', feeds),
+  pages: definePageUrls(pages),
 } satisfies Platform

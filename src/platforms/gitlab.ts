@@ -6,9 +6,6 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
 
-// The first path segments that are routes of the site, which name no namespace when more
-// segments follow: /groups/{group}, /users/{user} and /dashboard/{list}.
-const reservedRoots = ['groups', 'users', 'dashboard']
 // Legacy project URLs put the feature straight after the project path, with no `-` separator. A
 // project can itself be named `tree`, so only a segment past the second is one.
 const legacyFeaturePaths = ['tree', 'commits']
@@ -18,19 +15,15 @@ const legacyFeaturePaths = ['tree', 'commits']
 const isProjectPath = (value: string): boolean => {
   const [namespace, project] = value.split('/')
 
-  if (!project || namespace === '-' || project === '-') {
-    return false
-  }
-
-  return !isAnyOf(namespace, reservedRoots)
+  return Boolean(project) && namespace !== '-' && project !== '-'
 }
 
 // The segments before the last are the groups a namespace or project sits in: none is a `-`
-// separator or a legacy feature path, and the first is no route of the site.
+// separator or a legacy feature path.
 const isActivityPath = (value: string): boolean => {
   const parents = value.split('/').slice(0, -1)
 
-  if (isAnyOf(parents[0], reservedRoots) || parents.includes('-')) {
+  if (parents.includes('-')) {
     return false
   }
 

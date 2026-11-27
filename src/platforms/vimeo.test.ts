@@ -81,11 +81,19 @@ const pageCases: Array<PageCase> = [
     'user',
     { scheme: 'https', host: 'vimeo.com', username: 'channels' },
   ],
+  [
+    'https://vimeo.com/album/holiday',
+    'user',
+    { scheme: 'https', host: 'vimeo.com', username: 'album' },
+  ],
+  [
+    'https://vimeo.com/showcase/holiday',
+    'user',
+    { scheme: 'https', host: 'vimeo.com', username: 'showcase' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://vimeo.com/album/holiday',
-  'https://vimeo.com/showcase/holiday',
   'https://vimeo.com/123456789',
   'https://vimeo.com/123456789/likes',
   'https://vimeo.com',

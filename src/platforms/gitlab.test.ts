@@ -487,24 +487,6 @@ describe('gitlab', () => {
       expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for an activity feed path under /groups', () => {
-      const value = 'https://gitlab.com/groups/alicegroup.atom'
-
-      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for an activity feed path under /users', () => {
-      const value = 'https://gitlab.com/users/alice.atom'
-
-      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a dashboard feed no row lists', () => {
-      const value = 'https://gitlab.com/dashboard/todos.atom'
-
-      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a route after the separator that no row lists', () => {
       const value = 'https://gitlab.com/alice/project/-/pipelines.atom'
 
@@ -519,12 +501,6 @@ describe('gitlab', () => {
 
     it('should return undefined for a project feed under a project of one segment', () => {
       const value = 'https://gitlab.com/alice/-/releases.atom'
-
-      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a project feed under /groups', () => {
-      const value = 'https://gitlab.com/groups/alicegroup/-/issues.atom'
 
       expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -663,14 +639,6 @@ describe('gitlab', () => {
       const value = { project: 'alice/project' }
 
       expect(gitlab.feeds.getFeedUrl('releases', value)).toBeUndefined()
-    })
-
-    it('should return undefined for the activity feed of a path under /groups', () => {
-      const value = 'https://gitlab.com/groups/alicegroup'
-      const params = { path: 'groups/alicegroup' }
-      const pageFeeds = gitlab.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBeUndefined()
     })
 
     it('should return undefined for the releases feed of a project of one segment', () => {
