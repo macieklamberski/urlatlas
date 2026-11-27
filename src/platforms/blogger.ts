@@ -13,13 +13,25 @@ const feedHostRegex = /(?:^|\.)blogger\.com$/
 
 // The parameters of Blogger's feed API that select or order entries. `category` gives the posts
 // under a label, as the `/-/{label}` path does, and `path` the one post at a permalink.
-// `redirect=false` stops a blog with FeedBurner set up from redirecting its feed there. A feed URL
-// keeps these and drops every other parameter.
-export const feedQuery =
-  '{?category,path,max-results,start-index,orderby,redirect,published-min,published-max,updated-min,updated-max,q}'
+// `redirect=false` stops a blog with FeedBurner set up from redirecting its feed there.
+export const feedParams = [
+  'category',
+  'path',
+  'max-results',
+  'start-index',
+  'orderby',
+  'redirect',
+  'published-min',
+  'published-max',
+  'updated-min',
+  'updated-max',
+  'q',
+]
+
+// A feed URL keeps these and drops every other parameter.
+export const feedQuery = `{?${feedParams.join()}}`
 // The same parameters behind the `alt` a row writes itself.
-export const altFeedQuery =
-  '{&category,path,max-results,start-index,orderby,redirect,published-min,published-max,updated-min,updated-max,q}'
+export const altFeedQuery = `{&${feedParams.join()}}`
 
 // `alt=atom`, `alt=json` and an empty `alt` name the default feed. A URL can carry one beside
 // another `alt`, as `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=json`.
