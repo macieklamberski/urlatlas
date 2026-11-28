@@ -47,5 +47,8 @@
   },
   "workspaces": [
     "check"
-  ]
+  ],
+  "dependencies": {
+    "urlmason": "1.0.0"
+  }
 }

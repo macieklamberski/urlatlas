@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { megaphone } from './megaphone.js'
@@ -149,14 +150,14 @@ describe('megaphone', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = megaphone.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = megaphone.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(megaphone.pages.read(value)).toBeUndefined()
+      expect(megaphone.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

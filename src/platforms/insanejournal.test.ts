@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { insanejournal } from './insanejournal.js'
@@ -188,7 +189,7 @@ const refusedPageValues: Array<string> = [
 ]
 
 // A page on www names an asylum or a journal, whose feeds live on their own hosts.
-const feedBuildCases: Array<[InsanejournalKey, FeedFormat, UrlParams, string]> = [
+const feedBuildCases: Array<[InsanejournalKey, FeedFormat, UrlValues, string]> = [
   [
     'posts-tag',
     'rss',
@@ -374,7 +375,7 @@ describe('insanejournal', () => {
     })
   })
 
-  describe('read', () => {
+  describe('readUrl', () => {
     it('should read the journal of a feed under a path', () => {
       const value = 'https://asylums.insanejournal.com/example/data/rss'
       const expected = {
@@ -382,9 +383,9 @@ describe('insanejournal', () => {
         host: 'asylums.insanejournal.com',
         journal: 'example',
       }
-      const match = insanejournal.feeds.read(value)
+      const match = insanejournal.feeds.readUrl(value)
 
-      expect(match?.params).toEqual(expected)
+      expect(match?.values).toEqual(expected)
     })
 
     it('should read no journal for a feed of a journal subdomain', () => {
@@ -393,9 +394,9 @@ describe('insanejournal', () => {
         scheme: 'https',
         host: 'alice.insanejournal.com',
       }
-      const match = insanejournal.feeds.read(value)
+      const match = insanejournal.feeds.readUrl(value)
 
-      expect(match?.params).toEqual(expected)
+      expect(match?.values).toEqual(expected)
     })
   })
 
@@ -426,7 +427,7 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/tag/photography'
       const params = {}
       const expected = 'https://alice.insanejournal.com/data/rss'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -435,7 +436,7 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/'
       const params = {}
       const expected = 'https://alice.insanejournal.com/data/atom'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -444,7 +445,7 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/'
       const params = {}
       const expected = 'https://alice.insanejournal.com/data/userpics'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
     })
@@ -453,7 +454,7 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/tag/photography'
       const params = { tag: 'photography' }
       const expected = 'https://alice.insanejournal.com/data/rss?tag=photography'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
     })
@@ -462,7 +463,7 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/'
       const params = { tag: 'dvd sets' }
       const expected = 'https://alice.insanejournal.com/data/atom?tag=dvd%20sets'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
     })
@@ -471,7 +472,7 @@ describe('insanejournal', () => {
       const value = 'https://alice.insanejournal.com/'
       const params = { tag: 'café' }
       const expected = 'https://alice.insanejournal.com/data/rss?tag=caf%C3%A9'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
     })
@@ -480,7 +481,7 @@ describe('insanejournal', () => {
       const value = 'http://alice.insanejournal.com/'
       const params = {}
       const expected = 'http://alice.insanejournal.com/data/rss'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -489,7 +490,7 @@ describe('insanejournal', () => {
       const value = 'http://feeds.insanejournal.com/example_feed'
       const params = { journal: 'example_feed' }
       const expected = 'http://feeds.insanejournal.com/example_feed/data/rss'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -498,7 +499,7 @@ describe('insanejournal', () => {
       const value = 'https://users.insanejournal.com/_alice_/'
       const params = { journal: '_alice_' }
       const expected = 'https://users.insanejournal.com/_alice_/data/userpics'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
     })
@@ -507,7 +508,7 @@ describe('insanejournal', () => {
       const value = 'https://www.insanejournal.com/users/alice'
       const params = { journal: 'alice' }
       const expected = 'https://alice.insanejournal.com/data/rss'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -519,7 +520,7 @@ describe('insanejournal', () => {
         tag: 'books',
       }
       const expected = 'https://alice.insanejournal.com/data/atom?tag=books'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
     })
@@ -528,7 +529,7 @@ describe('insanejournal', () => {
       const value = 'https://insanejournal.com/~alice'
       const params = { journal: 'alice' }
       const expected = 'https://alice.insanejournal.com/data/userpics'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
     })
@@ -537,7 +538,7 @@ describe('insanejournal', () => {
       const value = 'https://www.insanejournal.com/asylum/carol'
       const params = { asylum: 'carol' }
       const expected = 'https://asylums.insanejournal.com/carol/data/rss'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -545,7 +546,7 @@ describe('insanejournal', () => {
     it('should return undefined for the posts feed of the www root', () => {
       const value = 'https://www.insanejournal.com/'
       const params = {}
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBeUndefined()
     })
@@ -557,7 +558,7 @@ describe('insanejournal', () => {
         tag: 'books',
       }
       const expected = 'https://users.insanejournal.com/_alice_/data/atom?tag=books'
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
     })
@@ -576,7 +577,7 @@ describe('insanejournal', () => {
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.insanejournal.com/'
       const params = {}
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBeUndefined()
     })
@@ -584,7 +585,7 @@ describe('insanejournal', () => {
     it('should return undefined for the posts feed at the root of the asylums host', () => {
       const value = 'https://asylums.insanejournal.com/'
       const params = {}
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBeUndefined()
     })
@@ -604,7 +605,7 @@ describe('insanejournal', () => {
         uri: 'https://alice.insanejournal.com/data/userpics',
         hint: { key: 'insanejournal:userpics', format: 'atom' },
       }
-      const pageFeeds = insanejournal.feeds.forUrl(value)
+      const pageFeeds = insanejournal.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('userpics', params, 'atom')).toEqual(expected)
     })
@@ -618,14 +619,14 @@ describe('insanejournal', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = insanejournal.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = insanejournal.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(insanejournal.pages.read(value)).toBeUndefined()
+      expect(insanejournal.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

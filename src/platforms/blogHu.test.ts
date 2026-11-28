@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogHu } from './blogHu.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -197,7 +198,7 @@ describe('blogHu', () => {
     it('should build the RSS posts feed of a blog', () => {
       const value = 'https://example.blog.hu/2013/06/30/example_post'
       const expected = 'https://example.blog.hu/rss2'
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -205,7 +206,7 @@ describe('blogHu', () => {
     it('should build the Atom posts feed of a blog', () => {
       const value = 'https://example.blog.hu/2013/06/30/example_post'
       const expected = 'https://example.blog.hu/atom'
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
     })
@@ -213,7 +214,7 @@ describe('blogHu', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://example.blog.hu/'
       const expected = 'http://example.blog.hu/rss2'
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('blogHu', () => {
     it('should build the RSS comments feed of a blog', () => {
       const value = 'https://example.blog.hu/'
       const expected = 'https://example.blog.hu/comments/rss2'
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments', {}, 'rss')).toBe(expected)
     })
@@ -229,7 +230,7 @@ describe('blogHu', () => {
     it('should build the Atom comments feed of a blog', () => {
       const value = 'https://example.blog.hu/'
       const expected = 'https://example.blog.hu/comments/atom'
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments', {}, 'atom')).toBe(expected)
     })
@@ -242,7 +243,7 @@ describe('blogHu', () => {
         slug: 'example_post',
       }
       const expected = 'https://example.blog.hu/2013/06/30/example_post/rss2'
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('post-comments', value, 'rss')).toBe(expected)
     })
@@ -255,7 +256,7 @@ describe('blogHu', () => {
         slug: 'example_post',
       }
       const expected = 'https://example.blog.hu/2013/06/30/example_post/atom'
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('post-comments', value, 'atom')).toBe(expected)
     })
@@ -263,7 +264,7 @@ describe('blogHu', () => {
     it('should build the RSS feed of a tag', () => {
       const value = { tag: 'example' }
       const expected = 'https://example.blog.hu/rss/tags/example'
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('tag', value, 'rss')).toBe(expected)
     })
@@ -271,7 +272,7 @@ describe('blogHu', () => {
     it('should build the Atom feed of a tag', () => {
       const value = { tag: 'example' }
       const expected = 'https://example.blog.hu/atom/tags/example'
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('tag', value, 'atom')).toBe(expected)
     })
@@ -279,7 +280,7 @@ describe('blogHu', () => {
     it('should encode a space in a tag', () => {
       const value = { tag: 'example tag' }
       const expected = 'https://example.blog.hu/rss/tags/example%20tag'
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('tag', value, 'rss')).toBe(expected)
     })
@@ -299,7 +300,7 @@ describe('blogHu', () => {
 
     it('should return undefined for the tag feed without a tag', () => {
       const value = {}
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('tag', value, 'rss')).toBeUndefined()
     })
@@ -317,7 +318,7 @@ describe('blogHu', () => {
         day: '30',
         slug: 'example_post',
       }
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('post-comments', value, 'rss')).toBeUndefined()
     })
@@ -329,7 +330,7 @@ describe('blogHu', () => {
         day: '30',
         slug: 'example_post',
       }
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('post-comments', value, 'rss')).toBeUndefined()
     })
@@ -341,7 +342,7 @@ describe('blogHu', () => {
         day: '3',
         slug: 'example_post',
       }
-      const pageFeeds = blogHu.feeds.forUrl('https://example.blog.hu/')
+      const pageFeeds = blogHu.feeds.forSite('https://example.blog.hu/')
 
       expect(pageFeeds?.getFeedUrl('post-comments', value, 'atom')).toBeUndefined()
     })
@@ -364,7 +365,7 @@ describe('blogHu', () => {
         ],
         hint: { key: 'blog-hu:posts', format: 'rss' },
       }
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
     })
@@ -380,7 +381,7 @@ describe('blogHu', () => {
         ],
         hint: { key: 'blog-hu:comments', format: 'rss' },
       }
-      const pageFeeds = blogHu.feeds.forUrl(value)
+      const pageFeeds = blogHu.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('comments', {}, 'rss')).toEqual(expected)
     })
@@ -436,14 +437,14 @@ describe('blogHu', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogHu.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = blogHu.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(blogHu.pages.read(value)).toBeUndefined()
+      expect(blogHu.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { newswire } from './newswire.js'
@@ -205,7 +205,7 @@ describe('newswire', () => {
     it('should build the feed of a beat', () => {
       const value = { beat: 'industries-travel' }
       const expected = 'https://acme.newswire.com/browse/rss/beat/industries-travel'
-      const pageFeeds = newswire.feeds.forUrl('https://acme.newswire.com/')
+      const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
       expect(pageFeeds?.getFeedUrl('beat', value)).toBe(expected)
     })
@@ -213,7 +213,7 @@ describe('newswire', () => {
     it('should build the newsroom feed', () => {
       const value = 'https://acme.newswire.com/browse/beat/industries-travel'
       const expected = 'https://acme.newswire.com/browse/rss'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsroom')).toBe(expected)
     })
@@ -221,7 +221,7 @@ describe('newswire', () => {
     it('should keep the scheme of an http newsroom', () => {
       const value = 'http://acme.newswire.com/'
       const expected = 'http://acme.newswire.com/browse/rss'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('newsroom')).toBe(expected)
     })
@@ -229,7 +229,7 @@ describe('newswire', () => {
     it('should build the news feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/news'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -237,7 +237,7 @@ describe('newswire', () => {
     it('should build the press releases feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/pr'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('press-releases')).toBe(expected)
     })
@@ -245,7 +245,7 @@ describe('newswire', () => {
     it('should build the social feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/social'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('social')).toBe(expected)
     })
@@ -253,7 +253,7 @@ describe('newswire', () => {
     it('should build the images feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/image'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('images')).toBe(expected)
     })
@@ -261,7 +261,7 @@ describe('newswire', () => {
     it('should build the videos feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/video'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('videos')).toBe(expected)
     })
@@ -269,7 +269,7 @@ describe('newswire', () => {
     it('should build the audio feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/audio'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('audio')).toBe(expected)
     })
@@ -277,7 +277,7 @@ describe('newswire', () => {
     it('should build the events feed', () => {
       const value = 'https://acme.newswire.com/'
       const expected = 'https://acme.newswire.com/browse/rss/event'
-      const pageFeeds = newswire.feeds.forUrl(value)
+      const pageFeeds = newswire.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('events')).toBe(expected)
     })
@@ -285,7 +285,7 @@ describe('newswire', () => {
     it('should build the feed of a social network', () => {
       const value = { network: 'twitter' }
       const expected = 'https://acme.newswire.com/browse/rss/social/twitter'
-      const pageFeeds = newswire.feeds.forUrl('https://acme.newswire.com/')
+      const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
       expect(pageFeeds?.getFeedUrl('social-network', value)).toBe(expected)
     })
@@ -298,7 +298,7 @@ describe('newswire', () => {
 
     it('should return undefined for the beat feed without a beat', () => {
       const value = {}
-      const pageFeeds = newswire.feeds.forUrl('https://acme.newswire.com/')
+      const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
       expect(pageFeeds?.getFeedUrl('beat', value)).toBeUndefined()
     })
@@ -332,14 +332,14 @@ describe('newswire', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = newswire.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = newswire.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(newswire.pages.read(value)).toBeUndefined()
+      expect(newswire.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

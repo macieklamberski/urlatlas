@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { comicfury } from './comicfury.js'
@@ -178,7 +179,7 @@ describe('comicfury', () => {
     it('should build the comic feed of a comic site', () => {
       const value = 'https://alice.webcomic.ws/comics/1'
       const expected = 'https://alice.webcomic.ws/rss'
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic')).toBe(expected)
     })
@@ -186,7 +187,7 @@ describe('comicfury', () => {
     it('should keep the scheme of an http comic site', () => {
       const value = 'http://alice.webcomic.ws/comics/1'
       const expected = 'http://alice.webcomic.ws/rss'
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic')).toBe(expected)
     })
@@ -195,7 +196,7 @@ describe('comicfury', () => {
       const value = 'https://comicfury.com/comicprofile.php?url=alice'
       const params = { host: 'alice.thecomicseries.com' }
       const expected = 'https://alice.thecomicseries.com/rss'
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
@@ -204,7 +205,7 @@ describe('comicfury', () => {
       const value = 'https://comicfury.com/comicprofile.php?url=alice'
       const params = { comic: 'alice' }
       const expected = 'https://alice.thecomicseries.com/rss'
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
@@ -213,7 +214,7 @@ describe('comicfury', () => {
       const value = 'http://comicfury.com/comicprofile.php?url=alice'
       const params = { comic: 'alice' }
       const expected = 'http://alice.thecomicseries.com/rss'
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
@@ -235,7 +236,7 @@ describe('comicfury', () => {
       const value = 'http://www.comicfury.com/read/alice'
       const params = { comic: 'alice' }
       const expected = 'https://comicfury.com/read/alice/rss'
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('reader', params)).toBe(expected)
     })
@@ -255,7 +256,7 @@ describe('comicfury', () => {
     it('should return undefined for the comic feed on a comic host with an underscore', () => {
       const value = 'https://comicfury.com/comicprofile.php?url=alice_comic'
       const params = { host: 'alice_comic.thecomicseries.com' }
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBeUndefined()
     })
@@ -268,7 +269,7 @@ describe('comicfury', () => {
         uri: 'https://alice.thecomicseries.com/rss',
         hint: { key: 'comicfury:comic' },
       }
-      const pageFeeds = comicfury.feeds.forUrl(value)
+      const pageFeeds = comicfury.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('comic')).toEqual(expected)
     })
@@ -318,14 +319,14 @@ describe('comicfury', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = comicfury.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = comicfury.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(comicfury.pages.read(value)).toBeUndefined()
+      expect(comicfury.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

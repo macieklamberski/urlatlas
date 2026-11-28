@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bubblelife } from './bubblelife.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -239,7 +240,7 @@ describe('bubblelife', () => {
       const value = 'https://example.bubblelife.com/community/superplotter'
       const params = { id: '12345' }
       const expected = 'https://example.bubblelife.com/rss?c=12345'
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -248,7 +249,7 @@ describe('bubblelife', () => {
       const value = 'https://example.bubblelife.com/community/superplotter/library/12345'
       const params = { id: '12345' }
       const expected = 'https://example.bubblelife.com/rss?c=12345'
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('library', params)).toBe(expected)
     })
@@ -257,7 +258,7 @@ describe('bubblelife', () => {
       const value = 'https://example.bubblelife.com/community/example_news/type/rssinfo'
       const params = { id: '12345' }
       const expected = 'https://example.bubblelife.com/rss?c=12345,nofriends'
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news-alerts', params)).toBe(expected)
     })
@@ -269,7 +270,7 @@ describe('bubblelife', () => {
         topic: '67890',
       }
       const expected = 'https://example.bubblelife.com/rss?c=12345&t=67890'
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
     })
@@ -278,7 +279,7 @@ describe('bubblelife', () => {
       const value = 'http://example.bubblelife.com/community/superplotter'
       const params = { id: '12345' }
       const expected = 'http://example.bubblelife.com/rss?c=12345'
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -286,7 +287,7 @@ describe('bubblelife', () => {
     it('should return undefined for a word in place of a library id', () => {
       const value = 'https://example.bubblelife.com/community/superplotter'
       const params = { id: 'news' }
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('library', params)).toBeUndefined()
     })
@@ -294,7 +295,7 @@ describe('bubblelife', () => {
     it('should return undefined for a topic feed without a topic', () => {
       const value = 'https://example.bubblelife.com/community/superplotter'
       const params = { id: '12345' }
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
     })
@@ -314,7 +315,7 @@ describe('bubblelife', () => {
         uri: 'https://example.bubblelife.com/rss?c=12345',
         hint: { key: 'bubblelife:posts' },
       }
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts', params)).toEqual(expected)
     })
@@ -326,7 +327,7 @@ describe('bubblelife', () => {
         uri: 'https://example.bubblelife.com/rss?c=12345',
         hint: { key: 'bubblelife:library' },
       }
-      const pageFeeds = bubblelife.feeds.forUrl(value)
+      const pageFeeds = bubblelife.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('library', params)).toEqual(expected)
     })
@@ -355,14 +356,14 @@ describe('bubblelife', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bubblelife.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bubblelife.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bubblelife.pages.read(value)).toBeUndefined()
+      expect(bubblelife.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

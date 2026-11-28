@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigCartel } from './bigCartel.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -104,7 +105,7 @@ describe('bigCartel', () => {
     it('should build the products feed of a store', () => {
       const value = 'https://alice.bigcartel.com/product/a-print'
       const expected = 'https://alice.bigcartel.com/products.rss'
-      const pageFeeds = bigCartel.feeds.forUrl(value)
+      const pageFeeds = bigCartel.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('products')).toBe(expected)
     })
@@ -112,7 +113,7 @@ describe('bigCartel', () => {
     it('should keep the scheme of an http store', () => {
       const value = 'http://alice.bigcartel.com/'
       const expected = 'http://alice.bigcartel.com/products.rss'
-      const pageFeeds = bigCartel.feeds.forUrl(value)
+      const pageFeeds = bigCartel.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('products')).toBe(expected)
     })
@@ -120,7 +121,7 @@ describe('bigCartel', () => {
     it('should build the products feed of a store on its own domain', () => {
       const value = 'https://shop.example.com/product/a-print'
       const expected = 'https://shop.example.com/products.rss'
-      const pageFeeds = bigCartel.feeds.forUrl(value)
+      const pageFeeds = bigCartel.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('products')).toBe(expected)
     })
@@ -139,7 +140,7 @@ describe('bigCartel', () => {
         uri: 'https://alice.bigcartel.com/products.rss',
         hint: { key: 'big-cartel:products' },
       }
-      const pageFeeds = bigCartel.feeds.forUrl(value)
+      const pageFeeds = bigCartel.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('products')).toEqual(expected)
     })
@@ -173,22 +174,22 @@ describe('bigCartel', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bigCartel.pages.read(value)).toBeUndefined()
+      expect(bigCartel.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
   })
 })

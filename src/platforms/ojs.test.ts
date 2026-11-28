@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { ojs } from './ojs.js'
@@ -187,11 +188,11 @@ describe('ojs', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the articles feed at the origin of a journal on its own domain', () => {
       const value = 'https://example.com/issue/current'
       const expected = 'https://example.com/gateway/plugin/WebFeedGatewayPlugin/atom'
-      const feedUrl = ojs.feeds.forUrl(value)?.getFeedUrl('articles', {}, 'atom')
+      const feedUrl = ojs.feeds.forSite(value)?.getFeedUrl('articles', {}, 'atom')
 
       expect(feedUrl).toBe(expected)
     })
@@ -208,16 +209,16 @@ describe('ojs', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = ojs.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = ojs.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(ojs.pages.read(value, options)).toBeUndefined()
+      expect(ojs.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { travellerspoint } from './travellerspoint.js'
@@ -120,7 +121,7 @@ describe('travellerspoint', () => {
     it('should build the posts feed of the blog a page is on', () => {
       const value = 'https://alicetravels.travellerspoint.com/426/'
       const expected = 'https://alicetravels.travellerspoint.com/atom.xml'
-      const pageFeeds = travellerspoint.feeds.forUrl(value)
+      const pageFeeds = travellerspoint.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -128,7 +129,7 @@ describe('travellerspoint', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alicetravels.travellerspoint.com/'
       const expected = 'http://alicetravels.travellerspoint.com/atom.xml'
-      const pageFeeds = travellerspoint.feeds.forUrl(value)
+      const pageFeeds = travellerspoint.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -148,7 +149,7 @@ describe('travellerspoint', () => {
         ],
         hint: { key: 'travellerspoint:posts' },
       }
-      const pageFeeds = travellerspoint.feeds.forUrl(value)
+      const pageFeeds = travellerspoint.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
     })
@@ -166,14 +167,14 @@ describe('travellerspoint', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = travellerspoint.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = travellerspoint.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(travellerspoint.pages.read(value)).toBeUndefined()
+      expect(travellerspoint.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

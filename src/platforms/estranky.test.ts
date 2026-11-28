@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { estranky } from './estranky.js'
@@ -267,11 +268,11 @@ describe('estranky', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed on the host of a site page', () => {
       const value = 'https://example.estranky.cz/clanky/'
       const expected = 'https://example.estranky.cz/rss/articles/data.xml'
-      const pageFeeds = estranky.feeds.forUrl(value)
+      const pageFeeds = estranky.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -279,7 +280,7 @@ describe('estranky', () => {
     it('should keep the scheme and host of an http www site page', () => {
       const value = 'http://www.example.estranky.sk/'
       const expected = 'http://www.example.estranky.sk/rss/slices/l/homepage/data.xml'
-      const pageFeeds = estranky.feeds.forUrl(value)
+      const pageFeeds = estranky.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('homepage-slice')).toBe(expected)
     })
@@ -287,7 +288,7 @@ describe('estranky', () => {
     it('should build the photos feed on a custom domain', () => {
       const value = 'https://www.example.com/fotoalbum/'
       const expected = 'https://www.example.com/rss/photos/data.xml'
-      const pageFeeds = estranky.feeds.forUrl(value)
+      const pageFeeds = estranky.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('photos')).toBe(expected)
     })
@@ -319,14 +320,14 @@ describe('estranky', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(estranky.pages.read(value)).toBeUndefined()
+      expect(estranky.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

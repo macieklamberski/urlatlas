@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { friendica } from './friendica.js'
@@ -69,7 +70,7 @@ describe('friendica', () => {
       const value = 'https://example.com/profile/admin'
       const params = { username: 'admin' }
       const expected = 'https://example.com/feed/admin'
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -78,7 +79,7 @@ describe('friendica', () => {
       const value = 'https://example.com/profile/admin'
       const params = { username: 'admin' }
       const expected = 'https://example.com/feed/admin/comments'
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments', params)).toBe(expected)
     })
@@ -87,7 +88,7 @@ describe('friendica', () => {
       const value = 'https://example.com/profile/admin'
       const params = { username: 'admin' }
       const expected = 'https://example.com/feed/admin/replies'
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('replies', params)).toBe(expected)
     })
@@ -96,7 +97,7 @@ describe('friendica', () => {
       const value = 'https://example.com/profile/admin'
       const params = { username: 'admin' }
       const expected = 'https://example.com/feed/admin/activity'
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
     })
@@ -105,7 +106,7 @@ describe('friendica', () => {
       const value = 'http://example.org/profile/admin/photos'
       const params = { username: 'admin' }
       const expected = 'http://example.org/feed/admin'
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -114,7 +115,7 @@ describe('friendica', () => {
       const value = 'https://example.com/profile/admin'
       const params = { username: 'a b/c' }
       const expected = 'https://example.com/feed/a%20b%2Fc'
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -122,7 +123,7 @@ describe('friendica', () => {
     it('should return undefined for the posts feed without a username', () => {
       const value = 'https://example.com/profile/admin'
       const params = {}
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
     })
@@ -142,17 +143,17 @@ describe('friendica', () => {
         uri: 'https://example.com/feed/admin/replies',
         hint: { key: 'friendica:replies' },
       }
-      const pageFeeds = friendica.feeds.forUrl(value)
+      const pageFeeds = friendica.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('replies', params)).toEqual(expected)
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(friendica.feeds.forUrl(value)).toBeUndefined()
+      expect(friendica.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -169,17 +170,17 @@ describe('friendica', () => {
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = friendica.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = friendica.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(friendica.pages.read(value, options)).toBeUndefined()
+      expect(friendica.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

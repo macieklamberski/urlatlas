@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { peertube } from './peertube.js'
@@ -78,7 +79,7 @@ describe('peertube', () => {
       const value = 'https://example.org/c/channel/videos'
       const params = { name: 'channel' }
       const expected = 'https://example.org/feeds/videos.xml?videoChannelName=channel'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -88,7 +89,7 @@ describe('peertube', () => {
       const params = { name: 'news&accountName=alice' }
       const expected =
         'https://example.com/feeds/videos.xml?videoChannelName=news%26accountName=alice'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -97,7 +98,7 @@ describe('peertube', () => {
       const value = 'https://example.com/c/a%2Bb'
       const params = { name: 'a+b' }
       const expected = 'https://example.com/feeds/videos.xml?videoChannelName=a%2Bb'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -106,7 +107,7 @@ describe('peertube', () => {
       const value = 'https://example.com/c/caf%C3%A9'
       const params = { name: 'café' }
       const expected = 'https://example.com/feeds/videos.xml?videoChannelName=caf%C3%A9'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -115,7 +116,7 @@ describe('peertube', () => {
       const value = 'https://example.org/c/channel'
       const params = { name: 'my channel' }
       const expected = 'https://example.org/feeds/videos.xml?videoChannelName=my%20channel'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -123,7 +124,7 @@ describe('peertube', () => {
     it('should return undefined for the channel feed without a name', () => {
       const value = 'https://example.org/c/channel'
       const params = {}
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBeUndefined()
     })
@@ -135,7 +136,7 @@ describe('peertube', () => {
         channelId: '42',
       }
       const expected = 'https://example.org/feeds/podcast/videos.xml?videoChannelId=42'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel-podcast', params)).toBe(expected)
     })
@@ -143,7 +144,7 @@ describe('peertube', () => {
     it('should return undefined for the podcast feed without a channel id', () => {
       const value = 'https://example.org/c/channel'
       const params = { name: 'channel' }
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel-podcast', params)).toBeUndefined()
     })
@@ -152,7 +153,7 @@ describe('peertube', () => {
       const value = 'https://example.org/a/alice'
       const params = { name: 'alice' }
       const expected = 'https://example.org/feeds/videos.xml?accountName=alice'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
     })
@@ -161,7 +162,7 @@ describe('peertube', () => {
       const value = 'https://example.com/a/bob&x=1'
       const params = { name: 'bob&x=1' }
       const expected = 'https://example.com/feeds/videos.xml?accountName=bob%26x=1'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
     })
@@ -170,7 +171,7 @@ describe('peertube', () => {
       const value = 'https://example.org/a/alice@example.com'
       const params = { name: 'alice@example.com' }
       const expected = 'https://example.org/feeds/videos.xml?accountName=alice@example.com'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
     })
@@ -178,7 +179,7 @@ describe('peertube', () => {
     it('should return undefined for the account feed without a name', () => {
       const value = 'https://example.org/a/alice'
       const params = {}
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('account', params)).toBeUndefined()
     })
@@ -186,7 +187,7 @@ describe('peertube', () => {
     it('should build the instance feed on the instance of a page', () => {
       const value = 'https://example.org/videos/trending'
       const expected = 'https://example.org/feeds/videos.xml'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('instance')).toBe(expected)
     })
@@ -195,7 +196,7 @@ describe('peertube', () => {
       const value = 'http://example.com/a/alice'
       const params = { name: 'alice' }
       const expected = 'http://example.com/feeds/videos.xml?accountName=alice'
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('account', params)).toBe(expected)
     })
@@ -223,17 +224,17 @@ describe('peertube', () => {
         uri: 'https://example.org/feeds/podcast/videos.xml?videoChannelId=42',
         hint: { key: 'peertube:channel-podcast' },
       }
-      const pageFeeds = peertube.feeds.forUrl(value)
+      const pageFeeds = peertube.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('channel-podcast', params)).toEqual(expected)
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(peertube.feeds.forUrl(value)).toBeUndefined()
+      expect(peertube.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -248,16 +249,16 @@ describe('peertube', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(peertube.pages.read(value, options)).toBeUndefined()
+      expect(peertube.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

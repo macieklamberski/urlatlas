@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { applePodcasts } from './applePodcasts.js'
 import type { PageCase } from './cases.js'
 
@@ -44,14 +44,14 @@ const refusedPageValues: Array<string> = [
 describe('applePodcasts', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = applePodcasts.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = applePodcasts.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(applePodcasts.pages.read(value)).toBeUndefined()
+      expect(applePodcasts.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

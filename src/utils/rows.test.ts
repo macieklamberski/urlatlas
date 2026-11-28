@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedUrlRow, UrlRow } from '../types.js'
+import { defineTable, type UrlRow } from 'urlmason'
+import type { FeedUrlRow } from '../types.js'
 import { defineFeedUrls } from './feeds.js'
 import { feedRows, pageRows } from './rows.js'
-import { defineUrls } from './tables.js'
 import { digitsRegex, wordRegex } from './urls.js'
 
 describe('feedRows', () => {
@@ -20,7 +20,7 @@ describe('feedRows', () => {
     // @ts-expect-error: A key the list does not hold fails the typecheck too.
     const throwing = () => feeds.getFeedUrl('comments')
 
-    expect(throwing).toThrow('No feed template for comments')
+    expect(throwing).toThrow('No row for comments')
   })
 })
 
@@ -33,11 +33,11 @@ describe('pageRows', () => {
 
   it('should give a table that throws for a key the list does not hold', () => {
     const value = pageRows([{ key: 'blog', main: 'https://example.com/{blog}' }])
-    const pages = defineUrls(value)
+    const pages = defineTable(value)
     // @ts-expect-error: A key the list does not hold fails the typecheck too.
-    const throwing = () => pages.build('profile')
+    const throwing = () => pages.buildUrl('profile')
 
-    expect(throwing).toThrow('No feed template for profile')
+    expect(throwing).toThrow('No row for profile')
   })
 
   it('should type the values of rows that check different names', () => {
@@ -49,9 +49,9 @@ describe('pageRows', () => {
         checks: { user: wordRegex, post: digitsRegex },
       },
     ])
-    const match = defineUrls(value).read('https://example.com/alice/42')
+    const match = defineTable(value).readUrl('https://example.com/alice/42')
     // The annotation fails the typecheck where the values read as any value of any key.
-    const post: string | undefined = match?.key === 'post' ? match.params.post : undefined
+    const post: string | undefined = match?.key === 'post' ? match.values.post : undefined
     const expected = '42'
 
     expect(post).toBe(expected)

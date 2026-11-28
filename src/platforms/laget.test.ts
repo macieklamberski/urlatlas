@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { laget } from './laget.js'
@@ -167,14 +168,14 @@ describe('laget', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the news feed at the root of a club on its own domain', () => {
       const value = 'https://www.example.com/News/1234567/Valkomna-till-traningen'
       const expected: FeedEntry = {
         uri: 'https://www.example.com/Home/NewsRss',
         hint: { key: 'laget:news' },
       }
-      const feed = laget.feeds.forUrl(value)?.getFeedEntry('news')
+      const feed = laget.feeds.forSite(value)?.getFeedEntry('news')
 
       expect(feed).toEqual(expected)
     })
@@ -182,7 +183,7 @@ describe('laget', () => {
     it('should keep the http scheme of a club on its own domain', () => {
       const value = 'http://example.com/News/1234567/Valkomna-till-traningen'
       const expected = 'http://example.com/Home/NewsRss'
-      const feedUrl = laget.feeds.forUrl(value)?.getFeedUrl('news')
+      const feedUrl = laget.feeds.forSite(value)?.getFeedUrl('news')
 
       expect(feedUrl).toBe(expected)
     })
@@ -190,7 +191,7 @@ describe('laget', () => {
     it('should build the team feed on www.laget.se for a team given on any page', () => {
       const value = 'https://www.example.com/News/1234567/Valkomna-till-traningen'
       const expected = 'https://www.laget.se/ExempelIF/Home/NewsRss'
-      const feedUrl = laget.feeds.forUrl(value)?.getFeedUrl('news', { team: 'ExempelIF' })
+      const feedUrl = laget.feeds.forSite(value)?.getFeedUrl('news', { team: 'ExempelIF' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -198,14 +199,14 @@ describe('laget', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = laget.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = laget.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(laget.pages.read(value)).toBeUndefined()
+      expect(laget.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

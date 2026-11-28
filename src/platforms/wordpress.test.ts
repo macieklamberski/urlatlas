@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { wordpress } from './wordpress.js'
@@ -968,7 +969,7 @@ describe('wordpress', () => {
       'should build the %s feed of a tenant from %o as %s',
       (key, params, format, expected) => {
         const value = 'https://example.wordpress.com/about/'
-        const pageFeeds = wordpress.feeds.forUrl(value)
+        const pageFeeds = wordpress.feeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl(key, params, format)).toBe(expected)
       },
@@ -977,7 +978,7 @@ describe('wordpress', () => {
     it('should return undefined for the date archive of a year on hypotheses.org', () => {
       const value = 'https://example.hypotheses.org/about/'
       const params = { date: '2024' }
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('date-archive', params, 'rss')).toBeUndefined()
     })
@@ -986,7 +987,7 @@ describe('wordpress', () => {
       const value = 'https://example.hypotheses.org/about/'
       const params = { date: 'date/2024' }
       const expected = 'https://example.hypotheses.org/date/2024/feed/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('date-archive', params, 'rss')).toBe(expected)
     })
@@ -995,7 +996,7 @@ describe('wordpress', () => {
       const value = 'https://example.hypotheses.org/about/'
       const params = { post: '1009' }
       const expected = 'https://example.hypotheses.org/1009/feed/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params, 'rss')).toBe(expected)
     })
@@ -1004,7 +1005,7 @@ describe('wordpress', () => {
       const value = 'http://example.unblog.fr/2010/11/14/hello-world/'
       const params = { tag: 'news' }
       const expected = 'http://example.unblog.fr/tag/news/feed/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
     })
@@ -1013,7 +1014,7 @@ describe('wordpress', () => {
       'should return undefined for the %s feed of a tenant from the refused %o',
       (key, params) => {
         const value = 'https://example.wordpress.com/about/'
-        const pageFeeds = wordpress.feeds.forUrl(value)
+        const pageFeeds = wordpress.feeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl(key, params, 'rss')).toBeUndefined()
       },
@@ -1023,7 +1024,7 @@ describe('wordpress', () => {
       const value = 'https://example.wordpress.com/about/'
       const params = { category: 'feed' }
       const expected = 'https://example.wordpress.com/category/feed/feed/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
     })
@@ -1036,7 +1037,7 @@ describe('wordpress', () => {
         path: '/category/news',
       }
       const expected = 'https://example.wordpress.com/category/news/feed/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss', 'site')).toBe(expected)
     })
@@ -1104,11 +1105,11 @@ describe('wordpress', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed at the origin of a page', () => {
       const value = 'https://example.wordpress.com/2024/06/hello-world/'
       const expected = 'https://example.wordpress.com/feed/atom/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
     })
@@ -1122,7 +1123,7 @@ describe('wordpress', () => {
         path: '/category/news',
       }
       const expected = 'https://example.com/blog/category/news/feed/'
-      const pageFeeds = wordpress.feeds.forUrl(value)
+      const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss', 'site')).toBe(expected)
     })
@@ -1179,14 +1180,14 @@ describe('wordpress', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wordpress.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = wordpress.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(wordpress.pages.read(value)).toBeUndefined()
+      expect(wordpress.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

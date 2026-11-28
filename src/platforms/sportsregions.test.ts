@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { sportsregions } from './sportsregions.js'
@@ -191,11 +192,11 @@ describe('sportsregions', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the news feed on the host of a club page', () => {
       const value = 'https://example-club.sportsregions.fr/saison-2026-2027/actualites-du-club'
       const expected = 'https://example-club.sportsregions.fr/rss/news'
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('news')
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('news')
 
       expect(feedUrl).toBe(expected)
     })
@@ -203,7 +204,7 @@ describe('sportsregions', () => {
     it('should build the events feed on a custom domain', () => {
       const value = 'https://www.example.org/evenements'
       const expected = 'https://www.example.org/rss/evenement'
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('events')
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('events')
 
       expect(feedUrl).toBe(expected)
     })
@@ -211,7 +212,7 @@ describe('sportsregions', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example-club.sportsregions.fr/'
       const expected = 'http://example-club.sportsregions.fr/rss/news'
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('news')
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('news')
 
       expect(feedUrl).toBe(expected)
     })
@@ -223,7 +224,7 @@ describe('sportsregions', () => {
         groupId: '12345',
       }
       const expected = 'https://example.com/rss/evenement?groupe_id=12345&type_id=2'
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -232,7 +233,7 @@ describe('sportsregions', () => {
       const value = 'https://example.com/evenements?type_id=2'
       const params = { typeId: '2' }
       const expected = 'https://example.com/rss/evenement?type_id=2'
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -241,7 +242,7 @@ describe('sportsregions', () => {
       const value = 'https://example.com/evenements?groupe_id=12345'
       const params = { groupId: '12345' }
       const expected = 'https://example.com/rss/evenement?groupe_id=12345'
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -249,7 +250,7 @@ describe('sportsregions', () => {
     it('should return undefined for the filtered events feed without a filter', () => {
       const value = 'https://example.com/evenements'
       const params = {}
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBeUndefined()
     })
@@ -257,7 +258,7 @@ describe('sportsregions', () => {
     it('should return undefined for the events feed filtered by a type id that is not digits', () => {
       const value = 'https://example.com/evenements?type_id=match'
       const params = { typeId: 'match' }
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBeUndefined()
     })
@@ -265,7 +266,7 @@ describe('sportsregions', () => {
     it('should return undefined for the events feed filtered by a group id that is not digits', () => {
       const value = 'https://example.com/evenements?groupe_id=seniors'
       const params = { groupId: 'seniors' }
-      const feedUrl = sportsregions.feeds.forUrl(value)?.getFeedUrl('filtered-events', params)
+      const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBeUndefined()
     })
@@ -277,7 +278,7 @@ describe('sportsregions', () => {
         uri: 'https://example.com/rss/evenement?type_id=2',
         hint: { key: 'sportsregions:filtered-events' },
       }
-      const feedEntry = sportsregions.feeds.forUrl(value)?.getFeedEntry('filtered-events', params)
+      const feedEntry = sportsregions.feeds.forSite(value)?.getFeedEntry('filtered-events', params)
 
       expect(feedEntry).toEqual(expected)
     })
@@ -285,7 +286,7 @@ describe('sportsregions', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(sportsregions.feeds.forUrl(value)).toBeUndefined()
+      expect(sportsregions.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -327,31 +328,34 @@ describe('sportsregions', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(sportsregions.pages.read(value)).toBeUndefined()
+      expect(sportsregions.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(eventsPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.readUrl(
+          value,
+          options,
+        )
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
 
     it.each(refusedEventsPageValues)('should return undefined for %s under its origin', (value) => {
       const options = { base: [] }
 
-      expect(sportsregions.pages.read(value, options)).toBeUndefined()
+      expect(sportsregions.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

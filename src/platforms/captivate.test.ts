@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -153,7 +154,7 @@ describe('captivate', () => {
       const value = 'https://bobcast.captivate.fm/'
       const params = { slug: 'bobcast' }
       const expected = 'https://feeds.captivate.fm/bobcast/'
-      const pageFeeds = captivate.feeds.forUrl(value)
+      const pageFeeds = captivate.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
     })
@@ -189,7 +190,7 @@ describe('captivate', () => {
         uri: ['https://feeds.captivate.fm/bobcast/', 'https://bobcast.captivate.fm/feed'],
         hint: { key: 'captivate:podcast' },
       }
-      const pageFeeds = captivate.feeds.forUrl(value)
+      const pageFeeds = captivate.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
     })
@@ -221,14 +222,14 @@ describe('captivate', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = captivate.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = captivate.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(captivate.pages.read(value)).toBeUndefined()
+      expect(captivate.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

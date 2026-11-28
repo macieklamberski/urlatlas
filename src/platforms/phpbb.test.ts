@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { phpbb } from './phpbb.js'
@@ -266,11 +267,11 @@ describe('phpbb', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the site feed at the origin of a page', () => {
       const value = 'https://example.com/viewtopic.php?f=7&t=42'
       const expected = 'https://example.com/feed.php'
-      const pageFeeds = phpbb.feeds.forUrl(value)
+      const pageFeeds = phpbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
     })
@@ -279,7 +280,7 @@ describe('phpbb', () => {
       const value = 'https://example.com/viewtopic.php?f=7&t=42'
       const params = { topicId: '42' }
       const expected = 'https://example.com/feed.php?t=42'
-      const pageFeeds = phpbb.feeds.forUrl(value)
+      const pageFeeds = phpbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
     })
@@ -293,7 +294,7 @@ describe('phpbb', () => {
         forumId: '7',
       }
       const expected = 'https://example.com/community/feed.php?f=7'
-      const pageFeeds = phpbb.feeds.forUrl(value)
+      const pageFeeds = phpbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
     })
@@ -310,10 +311,10 @@ describe('phpbb', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = phpbb.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = phpbb.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it('should read a topic page under the base given', () => {
@@ -325,22 +326,22 @@ describe('phpbb', () => {
         base: ['community'],
         topicId: '345',
       }
-      const page = phpbb.pages.read(value, options)
+      const page = phpbb.pages.readUrl(value, options)
 
-      expect(page?.params).toEqual(expected)
+      expect(page?.values).toEqual(expected)
     })
 
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
       const options = { isAnyHost: true }
 
-      expect(phpbb.pages.read(value, options)).toBeUndefined()
+      expect(phpbb.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should return undefined for a page read on no host', () => {
       const value = 'https://example.com/community/viewtopic.php?t=345'
 
-      expect(phpbb.pages.read(value)).toBeUndefined()
+      expect(phpbb.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

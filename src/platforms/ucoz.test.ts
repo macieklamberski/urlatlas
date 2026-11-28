@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { ucoz } from './ucoz.js'
@@ -200,18 +201,18 @@ describe('ucoz', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the news feed of the site of a page', () => {
       const value = 'https://example.ucoz.ru/blog/'
       const expected = 'https://example.ucoz.ru/news/rss'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('news')
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('news')
 
       expect(feedUrl).toBe(expected)
     })
 
     it.each(feedBuiltCases)('should build the %s feed of the site of a page', (key, expected) => {
       const value = 'https://example.ucoz.ru/'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl(key)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl(key)
 
       expect(feedUrl).toBe(expected)
     })
@@ -219,7 +220,7 @@ describe('ucoz', () => {
     it('should build the forum feed of the site of a page', () => {
       const value = 'https://example.ucoz.ru/forum/'
       const expected = 'https://example.ucoz.ru/forum/rss'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum')
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum')
 
       expect(feedUrl).toBe(expected)
     })
@@ -230,7 +231,7 @@ describe('ucoz', () => {
         uri: ['https://example.ucoz.ru/forum/rss', 'https://example.ucoz.ru/forum/0-0-0-37'],
         hint: { key: 'ucoz:forum' },
       }
-      const forum = ucoz.feeds.forUrl(value)?.getFeedSpellings('forum')
+      const forum = ucoz.feeds.forSite(value)?.getFeedSpellings('forum')
 
       expect(forum).toEqual(expected)
     })
@@ -239,14 +240,14 @@ describe('ucoz', () => {
       const value = 'https://example.ucoz.ru/forum/12-345-1'
       const params = { sectionId: '12' }
       const expected = 'https://example.ucoz.ru/forum/12-0-0-37'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the forum section feed without a section', () => {
       const value = 'https://example.ucoz.ru/forum/'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section')
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section')
 
       expect(feedUrl).toBeUndefined()
     })
@@ -254,7 +255,7 @@ describe('ucoz', () => {
     it('should return undefined for a forum section id that is not a number', () => {
       const value = 'https://example.ucoz.ru/forum/'
       const params = { sectionId: 'general' }
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
 
       expect(feedUrl).toBeUndefined()
     })
@@ -262,7 +263,7 @@ describe('ucoz', () => {
     it('should return undefined for section 0, which is the forum index', () => {
       const value = 'https://example.ucoz.ru/forum/'
       const params = { sectionId: '0' }
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
 
       expect(feedUrl).toBeUndefined()
     })
@@ -273,7 +274,7 @@ describe('ucoz', () => {
         uri: 'https://example.ucoz.ru/publ/rss',
         hint: { key: 'ucoz:publ' },
       }
-      const articles = ucoz.feeds.forUrl(value)?.getFeedEntry('publ')
+      const articles = ucoz.feeds.forSite(value)?.getFeedEntry('publ')
 
       expect(articles).toEqual(expected)
     })
@@ -281,7 +282,7 @@ describe('ucoz', () => {
     it('should keep the http scheme of a page', () => {
       const value = 'http://example.ucoz.ru/'
       const expected = 'http://example.ucoz.ru/load/rss'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('load')
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('load')
 
       expect(feedUrl).toBe(expected)
     })
@@ -289,7 +290,7 @@ describe('ucoz', () => {
     it('should build the news feed of a site on its own domain', () => {
       const value = 'http://example.com/'
       const expected = 'http://example.com/news/rss'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('news')
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('news')
 
       expect(feedUrl).toBe(expected)
     })
@@ -298,7 +299,7 @@ describe('ucoz', () => {
       const value = 'https://example.at.ua/forum/12'
       const params = { sectionId: '12' }
       const expected = 'https://example.at.ua/forum/12-0-0-37'
-      const feedUrl = ucoz.feeds.forUrl(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -306,7 +307,7 @@ describe('ucoz', () => {
     it('should return undefined for an invalid URL', () => {
       const value = 'not a url'
 
-      expect(ucoz.feeds.forUrl(value)).toBeUndefined()
+      expect(ucoz.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -345,24 +346,24 @@ describe('ucoz', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(ucoz.pages.read(value)).toBeUndefined()
+      expect(ucoz.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

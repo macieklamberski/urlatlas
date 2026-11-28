@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { shinobi } from './shinobi.js'
@@ -122,7 +123,7 @@ describe('shinobi', () => {
       const value = 'https://example.blog.shinobi.jp/Entry/1/'
       const params = {}
       const expected = 'https://example.blog.shinobi.jp/RSS/'
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -131,7 +132,7 @@ describe('shinobi', () => {
       const value = 'https://example.blog.shinobi.jp/Entry/1/'
       const params = {}
       const expected = 'https://example.blog.shinobi.jp/ATOM/'
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -140,7 +141,7 @@ describe('shinobi', () => {
       const value = 'https://example.blog.shinobi.jp/Entry/1/'
       const params = {}
       const expected = 'https://example.blog.shinobi.jp/RSS/100/'
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
     })
@@ -149,7 +150,7 @@ describe('shinobi', () => {
       const value = 'http://example.blog.shinobi.jp/'
       const params = {}
       const expected = 'http://example.blog.shinobi.jp/RSS/'
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -158,7 +159,7 @@ describe('shinobi', () => {
       const value = 'https://example.3rin.net/Entry/1/'
       const params = {}
       const expected = 'https://example.3rin.net/RSS/'
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -178,7 +179,7 @@ describe('shinobi', () => {
         uri: 'https://example.blog.shinobi.jp/RSS/100/',
         hint: { key: 'shinobi:posts', format: 'rdf' },
       }
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts', params, 'rdf')).toEqual(expected)
     })
@@ -200,7 +201,7 @@ describe('shinobi', () => {
         ],
         hint: { key: 'shinobi:posts', format: 'rss' },
       }
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
@@ -215,7 +216,7 @@ describe('shinobi', () => {
         ],
         hint: { key: 'shinobi:posts', format: 'rdf' },
       }
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rdf')).toEqual(expected)
     })
@@ -227,7 +228,7 @@ describe('shinobi', () => {
         uri: 'https://example.blog.shinobi.jp/ATOM/',
         hint: { key: 'shinobi:posts', format: 'atom' },
       }
-      const pageFeeds = shinobi.feeds.forUrl(value)
+      const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
     })
@@ -251,14 +252,14 @@ describe('shinobi', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = shinobi.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = shinobi.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(shinobi.pages.read(value)).toBeUndefined()
+      expect(shinobi.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
-import type { FeedEntry, FeedHint, FeedUrlRow, Platform, UrlValue } from '../types.js'
+import { defineTable, type UrlValue } from 'urlmason'
+import type { FeedEntry, FeedHint, FeedUrlRow, Platform } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl } from './feeds.js'
-import { defineUrls } from './tables.js'
 
 const feeds = defineFeedUrls(
   'example',
@@ -156,15 +156,15 @@ describe('defineFeedUrls', () => {
   it('should throw for a template without an http scheme', () => {
     const throwing = () => defineFeedUrls('example', [{ key: 'posts', main: 'example.com/feed' }])
 
-    expect(throwing).toThrow('Not a feed URL template: example.com/feed')
+    expect(throwing).toThrow('Not a URL template: example.com/feed')
   })
 
   it('should read a host placeholder without hosts only on any host', () => {
     const feeds = defineFeedUrls('example', [{ key: 'site', main: 'https://{host}/feed' }])
     const value = 'https://example.com/feed'
 
-    const plainMatch = feeds.read(value)
-    const anyHostMatch = feeds.read(value, { isAnyHost: true })
+    const plainMatch = feeds.readUrl(value)
+    const anyHostMatch = feeds.readUrl(value, { isAnyHost: true })
 
     expect(plainMatch).toBeUndefined()
     expect(anyHostMatch?.key).toBe('site')
@@ -174,7 +174,7 @@ describe('defineFeedUrls', () => {
     const throwing = () =>
       defineFeedUrls('example', [{ key: 'blog', main: 'https://{username}.{domain}/feed' }])
 
-    expect(throwing).toThrow('No hosts for the blog feed')
+    expect(throwing).toThrow('No hosts for the blog row')
   })
 
   describe('platform', () => {
@@ -264,9 +264,9 @@ describe('defineFeedUrls', () => {
       expect(value).toBe(expected)
     })
 
-    it('should write a percent-encoded path value as given', () => {
+    it('should write a percent-encoded path value with uppercase escapes', () => {
       const value = feeds.getFeedUrl('posts', { username: '%e6%8a%80%e8%a1%93' })
-      const expected = 'https://www.example.com/%e6%8a%80%e8%a1%93/feed.rss'
+      const expected = 'https://www.example.com/%E6%8A%80%E8%A1%93/feed.rss'
 
       expect(value).toBe(expected)
     })
@@ -386,7 +386,7 @@ describe('defineFeedUrls', () => {
       // @ts-expect-error: A key the table does not hold fails the typecheck too.
       const throwing = () => feeds.getFeedUrl('unknown')
 
-      expect(throwing).toThrow('No feed template for unknown')
+      expect(throwing).toThrow('No row for unknown')
     })
 
     it('should throw for an unknown key with a format', () => {
@@ -394,7 +394,7 @@ describe('defineFeedUrls', () => {
       // @ts-expect-error: A key the table does not hold fails the typecheck too.
       const throwing = () => feeds.getFeedUrl('unknown', value, 'atom')
 
-      expect(throwing).toThrow('No feed template for unknown')
+      expect(throwing).toThrow('No row for unknown')
     })
 
     it('should write a reserved character of the template as written', () => {
@@ -759,7 +759,7 @@ describe('defineFeedUrls', () => {
       // @ts-expect-error: A key the table does not hold fails the typecheck too.
       const throwing = () => spellingFeeds.getFeedSpellings('unknown')
 
-      expect(throwing).toThrow('No feed template for unknown')
+      expect(throwing).toThrow('No row for unknown')
     })
   })
 
@@ -1494,7 +1494,7 @@ describe('defineFeedUrls', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     const siteFeeds = defineFeedUrls(
       'example',
       [
@@ -1507,7 +1507,7 @@ describe('defineFeedUrls', () => {
     it('should fill the scheme of an http page', () => {
       const value = 'http://alice.example.net/about'
       const expected = 'http://alice.example.net/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
     })
@@ -1515,7 +1515,7 @@ describe('defineFeedUrls', () => {
     it('should fill the scheme of an https page', () => {
       const value = 'https://alice.example.net/about'
       const expected = 'https://alice.example.net/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
     })
@@ -1523,7 +1523,7 @@ describe('defineFeedUrls', () => {
     it('should fill the host of the page', () => {
       const value = 'https://www.example.com/about'
       const expected = 'https://www.example.com/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('products')).toBe(expected)
     })
@@ -1531,7 +1531,7 @@ describe('defineFeedUrls', () => {
     it('should keep the port in the host of the page', () => {
       const value = 'http://example.com:8080/about'
       const expected = 'http://example.com:8080/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('products')).toBe(expected)
     })
@@ -1539,7 +1539,7 @@ describe('defineFeedUrls', () => {
     it('should fill the domain the host of the page is under', () => {
       const value = 'https://alice.example.org/about'
       const expected = 'https://alice.example.org/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
     })
@@ -1548,7 +1548,7 @@ describe('defineFeedUrls', () => {
       const value = 'https://my.blog.example.org/'
       const params = { blog: 'my.blog' }
       const expected = 'https://my.blog.example.org/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -1557,7 +1557,7 @@ describe('defineFeedUrls', () => {
       const value = 'https://alice.example.co.uk/about'
       const params = { username: 'alice' }
       const expected = 'https://alice.example.co.uk/feed'
-      const pageFeeds = domainPatternFeeds.forUrl(value)
+      const pageFeeds = domainPatternFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -1566,7 +1566,7 @@ describe('defineFeedUrls', () => {
       const value = 'https://my.blog.example.de/'
       const params = { username: 'my.blog' }
       const expected = 'https://my.blog.example.de/feed'
-      const pageFeeds = domainPatternFeeds.forUrl(value)
+      const pageFeeds = domainPatternFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -1574,7 +1574,7 @@ describe('defineFeedUrls', () => {
     it('should return undefined for the domain placeholder on the apex of a pattern', () => {
       const value = 'https://example.de/'
       const params = { username: 'alice' }
-      const pageFeeds = domainPatternFeeds.forUrl(value)
+      const pageFeeds = domainPatternFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBeUndefined()
     })
@@ -1582,7 +1582,7 @@ describe('defineFeedUrls', () => {
     it('should return undefined for the domain placeholder on a host under no domain', () => {
       const value = 'https://alice.example.com/'
       const params = { blog: 'alice' }
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
     })
@@ -1594,7 +1594,7 @@ describe('defineFeedUrls', () => {
         blog: 'alice',
       }
       const expected = 'http://alice.example.net/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -1606,7 +1606,7 @@ describe('defineFeedUrls', () => {
         blog: 'alice',
       }
       const expected = 'http://alice.example.net/feed'
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -1617,7 +1617,7 @@ describe('defineFeedUrls', () => {
         uri: 'https://www.example.com/feed',
         hint: { key: 'example:products' },
       }
-      const pageFeeds = siteFeeds.forUrl(value)
+      const pageFeeds = siteFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('products')).toEqual(expected)
     })
@@ -1635,7 +1635,7 @@ describe('defineFeedUrls', () => {
         uri: ['https://example.com/feed/', 'https://example.com/index.php/feed/'],
         hint: { key: 'example:posts' },
       }
-      const pageFeeds = spellingFeeds.forUrl(value)
+      const pageFeeds = spellingFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
     })
@@ -1643,7 +1643,7 @@ describe('defineFeedUrls', () => {
     it('should fill the root with the origin of the page', () => {
       const value = 'https://example.com/forum/t/1'
       const expected = 'https://example.com/latest.rss'
-      const pageFeeds = rootFeeds.forUrl(value)
+      const pageFeeds = rootFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest')).toBe(expected)
     })
@@ -1651,7 +1651,7 @@ describe('defineFeedUrls', () => {
     it('should keep the port in the root of the page', () => {
       const value = 'http://example.com:8080/about'
       const expected = 'http://example.com:8080/latest.rss'
-      const pageFeeds = rootFeeds.forUrl(value)
+      const pageFeeds = rootFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest')).toBe(expected)
     })
@@ -1664,7 +1664,7 @@ describe('defineFeedUrls', () => {
         base: ['forum'],
       }
       const expected = 'https://example.com/forum/latest.rss'
-      const pageFeeds = rootFeeds.forUrl(value)
+      const pageFeeds = rootFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest', params)).toBe(expected)
     })
@@ -1672,14 +1672,14 @@ describe('defineFeedUrls', () => {
     it('should write a slash before the query of a root filled from the page', () => {
       const value = 'https://example.com/news'
       const expected = 'https://example.com/?format=feed&type=rss'
-      const pageFeeds = pathlessFeeds.forUrl(value)
+      const pageFeeds = pathlessFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('view')).toBe(expected)
     })
 
     it('should return undefined for a format no row of the key has', () => {
       const value = 'https://example.com/forum/t/1'
-      const pageFeeds = rootFeeds.forUrl(value)
+      const pageFeeds = rootFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest', {}, 'atom')).toBeUndefined()
     })
@@ -1687,7 +1687,7 @@ describe('defineFeedUrls', () => {
     it('should fill the root on a table without hosts', () => {
       const value = 'https://example.org/forum/t/1'
       const expected = 'https://example.org/latest.rss'
-      const pageFeeds = selfHostedRootFeeds.forUrl(value)
+      const pageFeeds = selfHostedRootFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest')).toBe(expected)
     })
@@ -1695,13 +1695,13 @@ describe('defineFeedUrls', () => {
     it('should return undefined for an unparsable URL', () => {
       const value = 'not a url'
 
-      expect(siteFeeds.forUrl(value)).toBeUndefined()
+      expect(siteFeeds.forSite(value)).toBeUndefined()
     })
 
     it('should return undefined for a URL without an http origin', () => {
       const value = 'ftp://www.example.com/'
 
-      expect(siteFeeds.forUrl(value)).toBeUndefined()
+      expect(siteFeeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -1735,9 +1735,9 @@ describe('defineFeedUrls', () => {
         expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
       })
 
-      it('should write a percent-encoded segment as given', () => {
+      it('should decode the escape of a character a segment allows', () => {
         const value = { path: 'docs/%40alice' }
-        const expected = 'https://www.example.com/docs/%40alice/feed'
+        const expected = 'https://www.example.com/docs/@alice/feed'
 
         expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
       })
@@ -1884,12 +1884,12 @@ describe('defineFeedUrls', () => {
       })
     })
 
-    describe('forUrl', () => {
+    describe('forSite', () => {
       it('should write the segments under the root of the page', () => {
         const value = 'https://example.com/site/docs/api'
         const params = { path: 'docs/api' }
         const expected = 'https://example.com/site/docs/api.rss'
-        const pageFeeds = pathFeeds.forUrl(value)
+        const pageFeeds = pathFeeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl('site', params)).toBe(expected)
       })
@@ -1898,7 +1898,7 @@ describe('defineFeedUrls', () => {
         const value = 'http://example.com:8080/site/docs/api'
         const params = { path: 'docs/api' }
         const expected = 'http://example.com:8080/site/docs/api.rss'
-        const pageFeeds = pathFeeds.forUrl(value)
+        const pageFeeds = pathFeeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl('site', params)).toBe(expected)
       })
@@ -1919,7 +1919,7 @@ describe('defineFeedUrls', () => {
       it('should write the build-only row when the values fill no other row', () => {
         const value = 'https://example.org/about'
         const expected = 'https://example.org/news.rss'
-        const pageFeeds = buildOnlyFeeds.forUrl(value)
+        const pageFeeds = buildOnlyFeeds.forSite(value)
 
         expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
       })
@@ -2133,9 +2133,9 @@ describe('defineFeedUrls', () => {
         host: 'example.org',
         base: ['forum'],
       }
-      const match = selfHostedRootFeeds.read(value, options)
+      const match = selfHostedRootFeeds.readUrl(value, options)
 
-      expect(match?.params).toEqual(expected)
+      expect(match?.values).toEqual(expected)
     })
 
     it('should read the feed under the base given', () => {
@@ -2147,9 +2147,9 @@ describe('defineFeedUrls', () => {
         host: 'example.org',
         base: ['forum'],
       }
-      const match = selfHostedRootFeeds.read(value, options)
+      const match = selfHostedRootFeeds.readUrl(value, options)
 
-      expect(match?.params).toEqual(expected)
+      expect(match?.values).toEqual(expected)
     })
 
     it('should return no hint for a feed only a read under a base takes', () => {
@@ -2178,11 +2178,11 @@ describe('getMainFeedUrl', () => {
     feeds: defineFeedUrls('example', rows, {
       checks: { userId: (value) => includesAnyOf(value, 'example:users:') },
     }),
-    pages: defineUrls([]),
+    pages: defineTable([]),
   }
   const unchecked: Platform = {
     feeds: defineFeedUrls('example', rows),
-    pages: defineUrls([]),
+    pages: defineTable([]),
   }
 
   it('should write an alias a platform claims as its main URL', () => {

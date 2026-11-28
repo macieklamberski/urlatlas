@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { hashnode } from './hashnode.js'
@@ -111,7 +111,7 @@ describe('hashnode', () => {
     it('should build the feed of the blog a page is on', () => {
       const value = 'https://example.hashnode.dev/some-article-slug'
       const expected = 'https://example.hashnode.dev/rss.xml'
-      const pageFeeds = hashnode.feeds.forUrl(value)
+      const pageFeeds = hashnode.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -119,7 +119,7 @@ describe('hashnode', () => {
     it('should build the feed of a blog on hashnode.com', () => {
       const value = 'https://example.hashnode.com/'
       const expected = 'https://example.hashnode.com/rss.xml'
-      const pageFeeds = hashnode.feeds.forUrl(value)
+      const pageFeeds = hashnode.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -127,7 +127,7 @@ describe('hashnode', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://example.hashnode.dev/'
       const expected = 'http://example.hashnode.dev/rss.xml'
-      const pageFeeds = hashnode.feeds.forUrl(value)
+      const pageFeeds = hashnode.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -145,14 +145,14 @@ describe('hashnode', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hashnode.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = hashnode.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(hashnode.pages.read(value)).toBeUndefined()
+      expect(hashnode.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

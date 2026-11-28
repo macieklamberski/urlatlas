@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import { isString } from 'trousse'
+import { defineTable, type UrlTable, type UrlValues } from 'urlmason'
 import { defaultPlatforms } from './defaults.js'
-import type { FeedUrlRow, Platform, UrlParams, UrlTable } from './types.js'
-import { defineUrls } from './utils/tables.js'
+import type { FeedUrlRow, Platform } from './types.js'
 
 const placeholderRegex = /\{\/?(\w+)\*?\}/g
 
-const valuesPassingChecks: UrlParams = {
+const valuesPassingChecks: UrlValues = {
   id: '42',
   userId: '42',
   playlistId: '42',
@@ -57,15 +57,15 @@ const buildOnOneRowTable = (platform: Platform, row: FeedUrlRow): BuiltRow => {
   const names = [...row.main.matchAll(placeholderRegex)]
     .map(([, name]) => name)
     .filter((name) => name !== 'base')
-  const params: UrlParams = {
+  const params: UrlValues = {
     ...Object.fromEntries(names.map((name) => [name, valuesPassingChecks[name] ?? 'alice'])),
     scheme: 'https',
     host,
   }
   // The row is built from made-up values, which its own checks need not take.
   const mainRow: FeedUrlRow = { ...row, aliases: [], checks: undefined }
-  const table = defineUrls([mainRow], { hosts: { exact: [host] } })
-  const value = table.build(row.key, params)
+  const table = defineTable([mainRow], { hosts: { exact: [host] } })
+  const value = table.buildUrl(row.key, params)
 
   if (!value) {
     throw new Error(`No URL built for ${row.main}`)
@@ -88,7 +88,7 @@ const claimedRowCases = rowCases.filter(({ row }) => !row.isBuildOnly)
 describe('defaultPlatforms', () => {
   it.each(claimedRowCases)('should build $row.main as a URL its table reads', (rowCase) => {
     const { table, value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
-    const match = table.read(value)
+    const match = table.readUrl(value)
 
     expect(match?.isExact).toBe(true)
   })

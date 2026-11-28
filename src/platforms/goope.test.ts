@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { goope } from './goope.js'
@@ -250,12 +251,12 @@ describe('goope', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the news feed of a free site over https for a page over http', () => {
       const value = 'http://r.goope.jp/example/'
       const params = { site: 'example' }
       const expected = 'https://r.goope.jp/example/feed.rss'
-      const pageFeeds = goope.feeds.forUrl(value)
+      const pageFeeds = goope.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', params, 'rdf')).toBe(expected)
     })
@@ -263,7 +264,7 @@ describe('goope', () => {
     it('should build the news feed under the scheme of a custom domain page over http', () => {
       const value = 'http://example.com/info/1234567'
       const expected = 'http://example.com/feed.rss'
-      const pageFeeds = goope.feeds.forUrl(value)
+      const pageFeeds = goope.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', {}, 'rdf')).toBe(expected)
     })
@@ -271,7 +272,7 @@ describe('goope', () => {
     it('should build the plain member news feed for a template page of a custom domain', () => {
       const value = 'https://example.com/t_123456/shokokai/member/'
       const expected = 'https://example.com/shokokai/member/feed.rss'
-      const pageFeeds = goope.feeds.forUrl(value)
+      const pageFeeds = goope.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('member-news', {}, 'rdf')).toBe(expected)
     })
@@ -303,24 +304,24 @@ describe('goope', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = goope.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = goope.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(goope.pages.read(value)).toBeUndefined()
+      expect(goope.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = goope.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = goope.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

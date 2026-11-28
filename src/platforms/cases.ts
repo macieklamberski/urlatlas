@@ -1,4 +1,5 @@
-import type { FeedHint, UrlValue } from '../types.js'
+import type { UrlValue } from 'urlmason'
+import type { FeedHint } from '../types.js'
 
 // A feed URL and the hint its table gives it.
 export type FeedClaimCase = [url: string, hint: FeedHint]

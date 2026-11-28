@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogalia } from './blogalia.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -89,11 +90,11 @@ describe('blogalia', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the rdf feed of the blog a story page is on', () => {
       const value = 'https://example.blogalia.com/historias/12345'
       const expected = 'https://example.blogalia.com/rdf.xml'
-      const feedUrl = blogalia.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'rdf')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -101,7 +102,7 @@ describe('blogalia', () => {
     it('should build the rss feed of the blog a story page is on', () => {
       const value = 'https://example.blogalia.com/historias/12345'
       const expected = 'https://example.blogalia.com/rss20.xml'
-      const feedUrl = blogalia.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'rss')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rss')
 
       expect(feedUrl).toBe(expected)
     })
@@ -109,7 +110,7 @@ describe('blogalia', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.blogalia.com/'
       const expected = 'http://example.blogalia.com/rdf.xml'
-      const feedUrl = blogalia.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'rdf')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -117,7 +118,7 @@ describe('blogalia', () => {
     it('should build the feed of the blog on www', () => {
       const value = 'https://www.blogalia.com/'
       const expected = 'https://www.blogalia.com/rdf.xml'
-      const feedUrl = blogalia.feeds.forUrl(value)?.getFeedUrl('posts', {}, 'rdf')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -128,7 +129,7 @@ describe('blogalia', () => {
         uri: 'https://example.blogalia.com/rdf.xml',
         hint: { key: 'blogalia:posts', format: 'rdf' },
       }
-      const feed = blogalia.feeds.forUrl(value)?.getFeedEntry('posts', {}, 'rdf')
+      const feed = blogalia.feeds.forSite(value)?.getFeedEntry('posts', {}, 'rdf')
 
       expect(feed).toEqual(expected)
     })
@@ -139,7 +140,7 @@ describe('blogalia', () => {
         uri: 'https://example.blogalia.com/rss20.xml',
         hint: { key: 'blogalia:posts', format: 'rss' },
       }
-      const feed = blogalia.feeds.forUrl(value)?.getFeedEntry('posts', {}, 'rss')
+      const feed = blogalia.feeds.forSite(value)?.getFeedEntry('posts', {}, 'rss')
 
       expect(feed).toEqual(expected)
     })
@@ -167,14 +168,14 @@ describe('blogalia', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogalia.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = blogalia.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(blogalia.pages.read(value)).toBeUndefined()
+      expect(blogalia.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

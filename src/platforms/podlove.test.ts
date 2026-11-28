@@ -12,21 +12,21 @@ describe('podlove', () => {
     })
   })
 
-  describe('read', () => {
+  describe('readUrl', () => {
     it('should read a feed of a site at the top of its domain on any host', () => {
       const value = 'https://freakshow.fm/feed/mp3'
-      const feed = podlove.feeds.read(value, { isAnyHost: true })
+      const feed = podlove.feeds.readUrl(value, { isAnyHost: true })
 
       expect(feed?.key).toBe('podcast')
-      expect(feed?.params).toEqual({ scheme: 'https', host: 'freakshow.fm', slug: 'mp3' })
+      expect(feed?.values).toEqual({ scheme: 'https', host: 'freakshow.fm', slug: 'mp3' })
     })
 
     it('should read a feed of a site in a folder', () => {
       const value = 'https://example.com/podcast/feed/m4a/'
-      const feed = podlove.feeds.read(value, { isAnyHost: true })
+      const feed = podlove.feeds.readUrl(value, { isAnyHost: true })
 
       expect(feed?.key).toBe('podcast')
-      expect(feed?.params).toEqual({
+      expect(feed?.values).toEqual({
         scheme: 'https',
         host: 'example.com',
         base: ['podcast'],
@@ -36,16 +36,16 @@ describe('podlove', () => {
 
     it('should read the query spelling of a feed', () => {
       const value = 'https://einschlafen-podcast.de/?feed=mp3'
-      const feed = podlove.feeds.read(value, { isAnyHost: true })
+      const feed = podlove.feeds.readUrl(value, { isAnyHost: true })
 
       expect(feed?.key).toBe('podcast')
-      expect(feed?.params).toEqual({ scheme: 'https', host: 'einschlafen-podcast.de', slug: 'mp3' })
+      expect(feed?.values).toEqual({ scheme: 'https', host: 'einschlafen-podcast.de', slug: 'mp3' })
     })
 
     it('should return undefined for an episode page', () => {
       const value = 'https://example.com/2024/05/an-episode/'
 
-      expect(podlove.feeds.read(value, { isAnyHost: true })).toBeUndefined()
+      expect(podlove.feeds.readUrl(value, { isAnyHost: true })).toBeUndefined()
     })
   })
 

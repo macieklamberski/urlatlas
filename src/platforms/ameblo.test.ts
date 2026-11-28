@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ameblo } from './ameblo.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -149,7 +150,7 @@ describe('ameblo', () => {
       const value = 'https://ameblo.jp/bob6262/'
       const params = { username: 'bob6262' }
       const expected = 'https://rssblog.ameba.jp/bob6262/rss20.xml'
-      const pageFeeds = ameblo.feeds.forUrl(value)
+      const pageFeeds = ameblo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -172,7 +173,7 @@ describe('ameblo', () => {
           format: 'rss',
         },
       }
-      const pageFeeds = ameblo.feeds.forUrl(value)
+      const pageFeeds = ameblo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
@@ -190,7 +191,7 @@ describe('ameblo', () => {
           format: 'rss',
         },
       }
-      const pageFeeds = ameblo.feeds.forUrl(value)
+      const pageFeeds = ameblo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
@@ -208,14 +209,14 @@ describe('ameblo', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ameblo.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = ameblo.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(ameblo.pages.read(value)).toBeUndefined()
+      expect(ameblo.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

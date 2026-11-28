@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { civicplus } from './civicplus.js'
@@ -42,7 +43,7 @@ describe('civicplus', () => {
   describe('getFeedUrl', () => {
     it.each(feedBuiltCases)('should build the %s feed of a site', (key, expected) => {
       const value = 'https://example.com/CivicAlerts.aspx'
-      const pageFeeds = civicplus.feeds.forUrl(value)
+      const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl(key)).toBe(expected)
     })
@@ -50,7 +51,7 @@ describe('civicplus', () => {
     it('should keep the scheme and the host of the page', () => {
       const value = 'http://www.example.org/Jobs.aspx'
       const expected = 'http://www.example.org/RSSFeed.aspx?CID=All-0&CommunityJobs=False&ModID=66'
-      const pageFeeds = civicplus.feeds.forUrl(value)
+      const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('jobs')).toBe(expected)
     })
@@ -58,7 +59,7 @@ describe('civicplus', () => {
     it('should leave out the query of the page', () => {
       const value = 'https://example.com/QuickLinks.aspx?CID=5'
       const expected = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
-      const pageFeeds = civicplus.feeds.forUrl(value)
+      const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
     })
@@ -66,7 +67,7 @@ describe('civicplus', () => {
     it('should build the feed at the root for a page in a folder', () => {
       const value = 'https://example.com/departments/parks/index.php'
       const expected = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
-      const pageFeeds = civicplus.feeds.forUrl(value)
+      const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
     })
@@ -85,7 +86,7 @@ describe('civicplus', () => {
         uri: 'https://example.com/RSSFeed.aspx?CID=All-newsflash.xml&ModID=1',
         hint: { key: 'civicplus:news-flash' },
       }
-      const pageFeeds = civicplus.feeds.forUrl(value)
+      const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('news-flash')).toEqual(expected)
     })
@@ -122,16 +123,16 @@ describe('civicplus', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = civicplus.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = civicplus.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(civicplus.pages.read(value, options)).toBeUndefined()
+      expect(civicplus.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

@@ -1,10 +1,10 @@
 import { decodePercent, isAnyOf, parseUrl } from 'trousse'
-import type { FeedFormat, FeedHint, Platform, UrlReadOptions } from '../types.js'
+import type { UrlReadOptions } from 'urlmason'
+import { defineTable } from 'urlmason'
+import type { FeedFormat, FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
-import { cutHref, parseQuery, type QueryPair, writeQuery } from '../utils/queries.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
 
@@ -28,34 +28,64 @@ export const feedParams = [
   'q',
 ]
 
-// `alt=atom`, `alt=json` and an empty `alt` name the default feed. A URL can carry one beside
-// another `alt`, as `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=json`.
-const defaultAltValues = ['atom', 'json', '']
+// A feed URL keeps these and drops every other parameter.
+export const feedQuery = `{?${feedParams.join()}}`
+// The same parameters behind the `alt` a row writes itself.
+export const altFeedQuery = `{&${feedParams.join()}}`
+
+// `alt=atom` names the default feed. A URL can carry it beside another `alt`, as
+// `?alt=atom&alt=rss`, or on a path that names a format, as `/rss.xml?alt=atom`. `alt=json` gives
+// the entries as JSON, not a feed, and an empty `alt` gives an error, so no row reads either.
+const defaultAltValue = 'atom'
+
+const pairSeparatorRegex = /=(.*)/s
+
+// One pair of a query: the text between two `&`, and the text before its first `=` and behind
+// it, undefined for a bare name such as `rss`.
+type QueryPair = {
+  text: string
+  rawName: string
+  rawValue?: string
+}
+
+const toPair = (text: string): QueryPair => {
+  const [rawName, rawValue] = text.split(pairSeparatorRegex)
+
+  return { text, rawName, rawValue }
+}
 
 // A `+` is read as written here, so `alt+=atom` and `alt=+atom` stay for the table to refuse.
 const isDefaultAlt = ({ rawName, rawValue = '' }: QueryPair): boolean => {
-  return (
-    isAnyOf(decodePercent(rawName), 'alt') && isAnyOf(decodePercent(rawValue), defaultAltValues)
-  )
+  return isAnyOf(decodePercent(rawName), 'alt') && isAnyOf(decodePercent(rawValue), defaultAltValue)
 }
 
-// The URL without the pairs that give the default `alt`, and as it is where it gives none.
+// The URL without the pairs that give the default `alt`, and as it is where it gives none. The
+// href is cut by hand, since `search` and `hash` leave out a bare `?` and `#`.
 const dropDefaultAlt = (url: URL): string => {
   if (!url.search) {
     return url.href
   }
 
-  const parts = cutHref(url)
-  const pairs = parseQuery(parts.search)
+  const [beforeHash] = url.href.split('#', 1)
+  const [base] = beforeHash.split('?', 1)
+  const hash = url.href.slice(beforeHash.length)
+  const pairs = beforeHash
+    .slice(base.length + 1)
+    .split('&')
+    .map(toPair)
   const otherPairs = pairs.filter((pair) => !isDefaultAlt(pair))
 
   if (otherPairs.length === pairs.length) {
     return url.href
   }
 
-  const keptPairs = otherPairs.filter((pair) => pair.text)
+  const keptTexts = otherPairs.map((pair) => pair.text).filter(Boolean)
 
-  return `${parts.base}${writeQuery(keptPairs)}${parts.hash}`
+  if (keptTexts.length === 0) {
+    return `${base}${hash}`
+  }
+
+  return `${base}?${keptTexts.join('&')}${hash}`
 }
 
 type AltMatch = {
@@ -67,7 +97,7 @@ type AltMatch = {
 type AltTable<Match extends AltMatch> = {
   getFeedHint: (url: string) => FeedHint | undefined
   getMainFeedUrl: (url: string) => string | undefined
-  read: (url: string, options?: UrlReadOptions) => Match | undefined
+  readUrl: (url: string, options?: UrlReadOptions) => Match | undefined
 }
 
 type CleanedUrl<Match extends AltMatch> = {
@@ -97,7 +127,7 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
     }
 
     const cleanedHref = dropDefaultAlt(cleanedUrl)
-    const match = table.read(cleanedHref, options)
+    const match = table.readUrl(cleanedHref, options)
 
     if (!match) {
       return
@@ -108,7 +138,7 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
 
   return {
     ...table,
-    read: (url: string, options?: UrlReadOptions) => readCleaned(url, options)?.match,
+    readUrl: (url: string, options?: UrlReadOptions) => readCleaned(url, options)?.match,
     getFeedHint: (url: string) => {
       const cleaned = readCleaned(url)
 
@@ -150,15 +180,15 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
 const feeds = feedRows([
   {
     key: 'feed',
-    main: 'https://www.blogger.com/feeds{/path*}',
+    main: `https://www.blogger.com/feeds{/feedPath*}${feedQuery}`,
     format: 'atom',
-    aliases: ['https://beta.blogger.com/feeds{/path*}'],
+    aliases: [`https://beta.blogger.com/feeds{/feedPath*}${feedQuery}`],
   },
   {
     key: 'feed',
-    main: 'https://www.blogger.com/feeds{/path*}?alt=rss',
+    main: `https://www.blogger.com/feeds{/feedPath*}?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['https://beta.blogger.com/feeds{/path*}?alt=rss'],
+    aliases: [`https://beta.blogger.com/feeds{/feedPath*}?alt=rss${altFeedQuery}`],
   },
 ])
 
@@ -171,9 +201,9 @@ const pages = pageRows([])
 export const blogger = {
   hosts,
   feeds: withDefaultAltDropped(
-    defineFeedUrls('blogger', feeds, { keptParams: feedParams }),
+    defineFeedUrls('blogger', feeds, { isQueryKept: false }),
     feedHostRegex,
   ),
-  sites: defineUrls(sites),
+  sites: defineTable(sites),
   pages: definePageUrls(pages),
 } satisfies Platform

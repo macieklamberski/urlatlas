@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { colorMeShop } from './colorMeShop.js'
@@ -107,11 +108,11 @@ describe('colorMeShop', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the rdf feed of the shop a product page is on', () => {
       const value = 'https://example.shop-pro.jp/?pid=12345'
       const expected = 'https://example.shop-pro.jp/?mode=rss'
-      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -119,7 +120,7 @@ describe('colorMeShop', () => {
     it('should build the atom feed of the shop a product page is on', () => {
       const value = 'https://example.shop-pro.jp/?pid=12345'
       const expected = 'https://example.shop-pro.jp/?mode=atom'
-      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'atom')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'atom')
 
       expect(feedUrl).toBe(expected)
     })
@@ -127,7 +128,7 @@ describe('colorMeShop', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.shop-pro.jp/'
       const expected = 'http://example.shop-pro.jp/?mode=rss'
-      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -135,7 +136,7 @@ describe('colorMeShop', () => {
     it('should build the feed of a shop on its own domain', () => {
       const value = 'https://www.example.com/'
       const expected = 'https://www.example.com/?mode=rss'
-      const feedUrl = colorMeShop.feeds.forUrl(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
 
       expect(feedUrl).toBe(expected)
     })
@@ -146,7 +147,7 @@ describe('colorMeShop', () => {
         uri: 'https://example.shop-pro.jp/?mode=rss',
         hint: { key: 'color-me-shop:products', format: 'rdf' },
       }
-      const feed = colorMeShop.feeds.forUrl(value)?.getFeedEntry('products', {}, 'rdf')
+      const feed = colorMeShop.feeds.forSite(value)?.getFeedEntry('products', {}, 'rdf')
 
       expect(feed).toEqual(expected)
     })
@@ -157,7 +158,7 @@ describe('colorMeShop', () => {
         uri: 'https://example.shop-pro.jp/?mode=atom',
         hint: { key: 'color-me-shop:products', format: 'atom' },
       }
-      const feed = colorMeShop.feeds.forUrl(value)?.getFeedEntry('products', {}, 'atom')
+      const feed = colorMeShop.feeds.forSite(value)?.getFeedEntry('products', {}, 'atom')
 
       expect(feed).toEqual(expected)
     })
@@ -185,14 +186,14 @@ describe('colorMeShop', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = colorMeShop.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = colorMeShop.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(colorMeShop.pages.read(value)).toBeUndefined()
+      expect(colorMeShop.pages.readUrl(value)).toBeUndefined()
     })
   })
 })
