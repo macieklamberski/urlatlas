@@ -25,9 +25,21 @@
   "applePodcasts": {
     "apple-podcasts:podcast": "https://feeds.simplecast.com/Sl5CSM3S"
   },
+  "arena": {
+    "arena:channel": "https://www.are.na/meg-miller/good-sign-offs/feed/rss",
+    "arena:editorial": "https://www.are.na/editorial/feed/rss",
+    "arena:profile": "https://www.are.na/cab/feed/rss"
+  },
   "art19": {
     "art19:private": false, // The feed is private to its listener.
     "art19:show": "https://rss.art19.com/american-scandal"
+  },
+  "artstation": {
+    "artstation:artwork": [
+      "https://www.artstation.com/artwork.rss",
+      "https://www.artstation.com/artwork.rss?sorting=latest"
+    ],
+    "artstation:portfolio": "https://www.artstation.com/rossdraws.rss"
   },
   "atwiki": {
     "atwiki:new-pages": "https://w.atwiki.jp/aniwotawiki/rss10_new.xml",
@@ -166,6 +178,11 @@
   "blogger": {
     "blogger:feed": false // No sample picked yet.
   },
+  "bloggerDe": {
+    "blogger-de:posts": "https://kid37.blogger.de/rss",
+    "blogger-de:posts-comments": "https://kenny.blogger.de/rss?show=all",
+    "blogger-de:topic": "https://radiohoerer.blogger.de/rss?topic=mitschnitte"
+  },
   "bloggo": {
     "bloggo:post-comments": "https://larswesterberg.bloggo.nu/Mer-om-Lindqvist/feed/",
     "bloggo:posts": "https://larswesterberg.bloggo.nu/feed/"
@@ -203,6 +220,16 @@
       "https://googleblog.blogspot.com/feeds/posts/summary",
       "https://googleblog.blogspot.com/feeds/posts/summary?alt=rss"
     ]
+  },
+  "bluesky": {
+    "bluesky:posts": "https://bsky.app/profile/jay.bsky.team/rss"
+  },
+  "bookwyrm": {
+    "bookwyrm:activity": "https://bookwyrm.social/user/mouse/rss",
+    "bookwyrm:comments": "https://bookwyrm.social/user/mouse/rss-comments",
+    "bookwyrm:quotes": "https://bookwyrm.social/user/mouse/rss-quotes",
+    "bookwyrm:reviews": "https://bookwyrm.social/user/mouse/rss-reviews",
+    "bookwyrm:shelf": "https://bookwyrm.social/user/mouse/books/read/rss"
   },
   "bubblelife": {
     "bubblelife:library": "https://denver.bubblelife.com/rss?c=35828711",
@@ -274,6 +301,24 @@
   },
   "cnblogs": {
     "cnblogs:posts": "https://www.cnblogs.com/vamei/rss"
+  },
+  "cocolog": {
+    "cocolog:comments": [
+      "https://jrf.cocolog-nifty.com/column/comment-index.rdf",
+      "https://kage3.cocolog-nifty.com/blog/comments.xml"
+    ],
+    "cocolog:posts": [
+      "http://dolphin-kaji.cocolog-nifty.com/blog/atom.xml",
+      "http://dolphin-kaji.cocolog-nifty.com/blog/index.rdf",
+      "http://dolphin-kaji.cocolog-nifty.com/blog/rss.xml",
+      "http://eikosora.air-nifty.com/blog/index.rdf",
+      "http://jf2sqb.cocolog-tnc.com/jf2sqbs_weblog/index.rdf",
+      "http://ideshika.cocolog-wbs.com/coach/index.rdf",
+      "http://kabu-rambling-life.moe-nifty.com/rambling_life/index.rdf",
+      "http://da-taka.tea-nifty.com/dataka/index.rdf",
+      "http://kibikibi.txt-nifty.com/diary/index.rdf",
+      "http://toyohara.way-nifty.com/toyohara/index.rdf"
+    ]
   },
   "colorMeShop": {
     "color-me-shop:products": [
@@ -349,6 +394,42 @@
     "devto:posts": "https://dev.to/feed/ben",
     "devto:tag": "https://dev.to/feed/tag/javascript"
   },
+  "diaspora": {
+    "diaspora:posts": [
+      "https://despora.de/public/guenter.atom",
+      "https://pod.geraspora.de/public/bbauer.atom",
+      "https://pod.diaspora.software/public/hq.atom"
+    ]
+  },
+  "discourse": {
+    "discourse:activity": "https://users.rust-lang.org/u/steveklabnik/activity.rss",
+    "discourse:category": "https://users.rust-lang.org/c/help.rss",
+    "discourse:latest": "https://users.rust-lang.org/latest.rss",
+    "discourse:posts": "https://meta.discourse.org/posts.rss",
+    "discourse:tag": "https://swi-prolog.discourse.group/tag/bug/1.rss",
+    "discourse:top": [
+      "https://meta.discourse.org/top.rss",
+      "https://meta.discourse.org/top.rss?period=weekly"
+    ],
+    "discourse:topic": "https://users.rust-lang.org/t/welcome-to-the-rust-users-forum/2.rss"
+  },
+  "discuz": {
+    "discuz:board": [
+      "https://bbs.kafan.cn/forum.php?mod=rss&fid=22&auth=0",
+      "http://myq.joinbbs.net/rss.php?fid=113&auth=0",
+      "https://www.pdawiki.com/forum/forum.php?mod=rss&fid=32&auth=0"
+    ],
+    "discuz:site": [
+      "https://bbs.kafan.cn/forum.php?mod=rss",
+      "http://myq.joinbbs.net/rss.php?auth=0",
+      "https://www.pdawiki.com/forum/forum.php?mod=rss"
+    ]
+  },
+  "dokuwiki": {
+    "dokuwiki:namespace": "https://wiki.php.net/feed.php?ns=rfc",
+    "dokuwiki:namespace-pages": "https://wiki.php.net/feed.php?mode=list&ns=rfc",
+    "dokuwiki:recent-changes": "https://wiki.php.net/feed.php"
+  },
   "douban": {
     "douban:book-reviews": "https://www.douban.com/feed/review/book",
     "douban:drama-reviews": "https://www.douban.com/feed/review/drama",
@@ -361,14 +442,50 @@
     "douban:reviews": "https://www.douban.com/feed/people/ahbei/reviews",
     "douban:subject-reviews": "https://www.douban.com/feed/subject/1084336/reviews"
   },
+  "dreamwidth": {
+    "dreamwidth:posts": [
+      "https://dw-news.dreamwidth.org/data/rss",
+      "https://dw-news.dreamwidth.org/data/atom"
+    ],
+    "dreamwidth:posts-tag": [
+      "https://terriko.dreamwidth.org/data/rss?tag=ghc09",
+      "https://terriko.dreamwidth.org/data/atom?tag=ghc09"
+    ],
+    "dreamwidth:userpics": "https://dw-news.dreamwidth.org/data/userpics"
+  },
   "drupal": {
     "drupal:site": ["https://dri.es/rss.xml", "https://www.acquia.com/rss.xml"]
+  },
+  "dspace": {
+    "dspace:collection": [
+      "https://ecommons.cornell.edu/server/opensearch/search?format=atom&scope=d8d8414c-b9e1-443b-a7d6-03ff5a729517&query=*",
+      "https://ecommons.cornell.edu/server/opensearch/search?format=rss&scope=d8d8414c-b9e1-443b-a7d6-03ff5a729517&query=*",
+      "https://riull.ull.es/xmlui/feed/atom_1.0/915/19539"
+    ],
+    "dspace:community": [
+      "https://ecommons.cornell.edu/server/opensearch/search?format=atom&scope=01ee67c0-5eb6-4138-955a-a8c2322d4f9b&query=*",
+      "https://ecommons.cornell.edu/server/opensearch/search?format=rss&scope=01ee67c0-5eb6-4138-955a-a8c2322d4f9b&query=*",
+      "https://riull.ull.es/xmlui/feed/atom_1.0/915/4828"
+    ],
+    "dspace:site": [
+      "https://ecommons.cornell.edu/server/opensearch/search?format=atom&query=*",
+      "https://ecommons.cornell.edu/server/opensearch/search?format=rss&query=*",
+      "https://riull.ull.es/xmlui/feed/rss_2.0/site"
+    ]
   },
   "duckWebcomics": {
     "duck-webcomics:comic": [
       "https://theduckwebcomics.com/Mangaijin/rss/",
       "https://www.theduckwebcomics.com/Girl_Love/rss/"
     ]
+  },
+  "edlio": {
+    "edlio:assignments": [
+      "https://dbhs.wvusd.org/apps/classes/assignment_rss.jsp?classREC_ID=690635",
+      "https://www.edhs.org/apps/classes/assignment_rss.jsp?classREC_ID=1054871"
+    ],
+    "edlio:news": "https://ochre.mvsd.ca/apps/news/rss",
+    "edlio:news-category": "https://west.vallivue.org/apps/news/rss?categoryid=10874"
   },
   "eklablog": {
     "eklablog:comments": "https://enaelyork.eklablog.com/rss/comments",
@@ -468,6 +585,11 @@
     "flickr:tag": "https://www.flickr.com/services/feeds/photos_public.gne?tags=cats",
     "flickr:tag-geo": "https://api.flickr.com/services/feeds/geo?tags=astronomy"
   },
+  "flipboard": {
+    "flipboard:magazine": "https://flipboard.com/@theverge/business-arsskhdiz.rss",
+    "flipboard:profile": "https://flipboard.com/@theverge.rss",
+    "flipboard:topic": "https://flipboard.com/topic/technology.rss"
+  },
   "fluxbb": {
     "fluxbb:forum": "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom",
     "fluxbb:posts": [
@@ -496,6 +618,15 @@
     "friendica:posts": "https://libranet.de/feed/admin",
     "friendica:replies": "https://libranet.de/feed/clacke/replies"
   },
+  "funkwhale": {
+    "funkwhale:channel": "https://open.audio/api/v1/channels/stralci/rss"
+  },
+  "gancio": {
+    "gancio:collection": "https://calndr.de/feed/rss/collection/Linux",
+    "gancio:place": "https://berlin.askapunk.de/feed/rss/place/27",
+    "gancio:site": "https://gancio.cisti.org/feed/rss",
+    "gancio:tag": "https://balotta.org/feed/rss/tag/antirazzismo"
+  },
   "gcsWeb": {
     "gcs-web:events": [
       "https://upwork.gcs-web.com/rss/events.xml",
@@ -511,6 +642,9 @@
       "https://ir.labcorp.com/rss/sec-filings.xml"
     ],
     "gcs-web:sec-filings-group": "https://www.cmcsa.com/rss/sec-filings.xml?items=15&sub_group=4"
+  },
+  "geoblog": {
+    "geoblog:trip": "http://zielonagora.geoblog.pl/podroz/rss/27449.xml"
   },
   "ghost": {
     "ghost:author": "https://demo.ghost.io/author/ghost/rss/",
@@ -561,6 +695,12 @@
     "github:tags": "https://github.com/macieklamberski/feedscout/tags.atom",
     "github:wiki": "https://github.com/microsoft/vscode/wiki.atom"
   },
+  "githubGist": {
+    "github-gist:discover": "https://gist.github.com/discover.atom",
+    "github-gist:forks": "https://gist.github.com/defunkt/forked.atom",
+    "github-gist:gists": "https://gist.github.com/macieklamberski.atom",
+    "github-gist:starred": "https://gist.github.com/macieklamberski/starred.atom"
+  },
   "gitlab": {
     "gitlab:activity": [
       "https://gitlab.com/gitlab-org.atom",
@@ -576,6 +716,23 @@
     "gitlab:releases": "https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/releases.atom",
     "gitlab:tags": "https://gitlab.com/gitlab-org/gitlab/-/tags?format=atom"
   },
+  "gnuboard": {
+    "gnuboard:board": [
+      "https://dete035.kr/bbs/rss.php?bo_table=business",
+      "http://dokdonetwork.or.kr/gnuboard4/bbs/rss.php?bo_table=dokdo_data"
+    ]
+  },
+  "goodreads": {
+    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
+    "goodreads:private-reviews": false,
+    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
+    "goodreads:private-shelf": false,
+    // The feeds are private to their owner, and Goodreads removed RSS in October 2026.
+    "goodreads:private-updates": false,
+    "goodreads:reviews": false, // Goodreads removed RSS in October 2026, so every feed answers 404.
+    "goodreads:shelf": false, // Goodreads removed RSS in October 2026, so every feed answers 404.
+    "goodreads:updates": false // Goodreads removed RSS in October 2026, so every feed answers 404.
+  },
   "goope": {
     "goope:association-news": "https://r.goope.jp/srp-45/shokokai/feed.rss",
     "goope:member-news": [
@@ -583,6 +740,9 @@
       "https://yazu.tori-skr.jp/shokokai/member/feed.rss"
     ],
     "goope:news": ["https://r.goope.jp/mizukami/feed.rss", "https://mameya.coffee/feed.rss"]
+  },
+  "grav": {
+    "grav:page": ["https://getgrav.org/blog.rss", "https://getgrav.org/blog.atom"]
   },
   "greasyFork": {
     "greasy-fork:new": "https://api.greasyfork.org/en/scripts.atom?sort=created",
@@ -602,12 +762,29 @@
     "habr:tag": "https://habr.com/ru/rss/tag/haskell/",
     "habr:user": "https://habr.com/ru/rss/users/alizar/publications/articles/"
   },
+  "hackernews": {
+    "hackernews:front": "https://news.ycombinator.com/rss",
+    "hackernews:front-full": "https://news.ycombinator.com/bigrss",
+    "hackernews:show": "https://news.ycombinator.com/showrss"
+  },
   "hashnode": {
     "hashnode:blog": "https://townhall.hashnode.com/rss.xml"
   },
   "hatenaAntenna": {
     "hatena-antenna:antenna": "http://a.hatena.ne.jp/ronarona/rss",
     "hatena-antenna:group": "http://a.hatena.ne.jp/mahounofuefuki/rss?gid=390986"
+  },
+  "hatenaFotolife": {
+    "hatena-fotolife:color": "https://f.hatena.ne.jp/fotocolor/wg?mode=rss",
+    "hatena-fotolife:focal-length": "https://f.hatena.ne.jp/focallength/14.30?mode=rss",
+    "hatena-fotolife:folder": "https://f.hatena.ne.jp/silver_dragon/anime/rss",
+    "hatena-fotolife:model": "https://f.hatena.ne.jp/silver_dragon/rss?model=FinePixViewer%20Lite%20Ver%2E4%2E2",
+    "hatena-fotolife:photos": "https://f.hatena.ne.jp/silver_dragon/rss",
+    "hatena-fotolife:recent": "https://f.hatena.ne.jp/userlist?mode=rss",
+    "hatena-fotolife:site-model": "https://f.hatena.ne.jp/model/Canon%20MG3600%20series?mode=rss",
+    "hatena-fotolife:star-friends": "https://f.hatena.ne.jp/pikao/starfriends?mode=rss",
+    "hatena-fotolife:stars": "https://f.hatena.ne.jp/mei-teer/favorite?mode=rss",
+    "hatena-fotolife:tag": "https://f.hatena.ne.jp/silver_dragon/t/%E3%82%A4%E3%83%A9%E3%82%B9%E3%83%88?mode=rss"
   },
   "hatenablog": {
     "hatenablog:author": [
@@ -636,6 +813,54 @@
     "hearthis:set": "https://hearthis.at/set/79712-8940590/podcast/",
     "hearthis:track-list": "https://hearthis.at/respectmusic/rss/",
     "hearthis:tracks": "https://hearthis.at/james-monty-montgomery/podcast/"
+  },
+  "heyWorld": {
+    "hey-world:blog": "https://world.hey.com/dhh/feed.atom"
+  },
+  "homeland": {
+    "homeland:node": "https://ruby-china.org/topics/node41/feed",
+    "homeland:topics": "https://ruby-china.org/topics/feed"
+  },
+  "hubspot": {
+    "hubspot:author": "https://weidert.com/blog/author/frank-isca/rss.xml",
+    "hubspot:blog": "https://www.smartbugmedia.com/blog/rss.xml",
+    "hubspot:podcast": "https://39665558.hs-sites.com/podcasts/191524826249/rss.xml",
+    "hubspot:tag": "https://bluleadz.com/blog/topic/hubspot/rss.xml"
+  },
+  "hubzilla": {
+    "hubzilla:channel": "https://zotum.net/feed/hub"
+  },
+  "huffduffer": {
+    "huffduffer:collective": [
+      "https://huffduffer.com/iamdanw/collective/rss",
+      "https://huffduffer.com/iamdanw/collective/atom",
+      "https://huffduffer.com/iamdanw/collective/json"
+    ],
+    "huffduffer:huffduffs": [
+      "https://huffduffer.com/wjt/rss",
+      "https://huffduffer.com/wjt/atom",
+      "https://huffduffer.com/wjt/json"
+    ],
+    "huffduffer:new": [
+      "https://huffduffer.com/new/rss",
+      "https://huffduffer.com/new/atom",
+      "https://huffduffer.com/new/json"
+    ],
+    "huffduffer:popular": [
+      "https://huffduffer.com/popular/rss",
+      "https://huffduffer.com/popular/atom",
+      "https://huffduffer.com/popular/json"
+    ],
+    "huffduffer:related": [
+      "https://huffduffer.com/robby/56876/related/rss",
+      "https://huffduffer.com/robby/56876/related/atom",
+      "https://huffduffer.com/robby/56876/related/json"
+    ],
+    "huffduffer:search": [
+      "https://huffduffer.com/search/rss?q=Edward+Dutton",
+      "https://huffduffer.com/search/atom?q=Edward+Dutton",
+      "https://huffduffer.com/search/json?q=podcast"
+    ]
   },
   "insanejournal": {
     "insanejournal:posts": [
@@ -738,8 +963,28 @@
     "jira:project": "https://jira.atlassian.com/activity?key=JRASERVER",
     "jira:site": "https://ecosystem.atlassian.net/activity"
   },
+  "jugem": {
+    "jugem:posts": [
+      "https://info.jugem.jp/?mode=rss",
+      "https://info.jugem.jp/?mode=atom",
+      "https://dos.jugem.cc/?mode=atom",
+      "http://blog.marbely.com/?mode=atom"
+    ],
+    "jugem:theme": "http://jugem.jp/theme/c189/7233/rss"
+  },
+  "kickstarter": {
+    "kickstarter:page": "https://www.kickstarter.com/pages/tees.atom",
+    "kickstarter:projects": "https://www.kickstarter.com/projects/feed.atom",
+    "kickstarter:updates": "https://www.kickstarter.com/projects/elanlee/exploding-kittens/posts.atom"
+  },
   "kktix": {
     "kktix:events": "https://kafka.kktix.cc/events.atom?locale=zh-TW"
+  },
+  "koha": {
+    "koha:comments": "https://library.hekima.ac.ke/cgi-bin/koha/opac-showreviews.pl?format=rss",
+    "koha:list": "https://koha.ffzg.hr/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=6649",
+    "koha:news": "https://library.imar.ro/cgi-bin/koha/opac-news-rss.pl",
+    "koha:search": "https://biblioteca.unach.edu.ec/cgi-bin/koha/opac-search.pl?q=agua&count=50&sort_by=acqdate_dsc&format=rss"
   },
   "laget": {
     "laget:news": [
@@ -763,6 +1008,10 @@
     "launchpad:project-bugs": "http://feeds.launchpad.net/launchpad/latest-bugs.atom",
     "launchpad:project-revisions": "http://feeds.launchpad.net/launchpad/revisions.atom"
   },
+  "learnku": {
+    "learnku:community": "https://learnku.com/laravel/feed",
+    "learnku:site": "https://learnku.com/feed"
+  },
   "legistar": {
     "legistar:legislation": [
       "https://madison.legistar.com/Feed.ashx?M=LD&ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217",
@@ -772,6 +1021,12 @@
       "https://a2gov.legistar.com/Feed.ashx?M=CalendarDetail&ID=1373416&GUID=351F7891-35DC-4AE5-BCED-DA4B7A00E804",
       "https://mkcclegisearch.kingcounty.gov/Feed.ashx?M=CalendarDetail&ID=997186&GUID=4F8E7931-0C0A-4196-8E24-0A531B361848"
     ]
+  },
+  "lemmy": {
+    "lemmy:all": "https://lemmy.ml/feeds/all.xml",
+    "lemmy:community": "https://lemmy.ml/feeds/c/lemmy.xml",
+    "lemmy:local": "https://lemmy.ml/feeds/local.xml",
+    "lemmy:user": "https://lemmy.ml/feeds/u/dessalines.xml"
   },
   "letterboxd": {
     "letterboxd:diary": ["https://letterboxd.com/dave/rss/", "https://letterboxd.com/lynch/rss/"],
@@ -787,6 +1042,16 @@
       "https://sites.libsyn.com/36312/rss/category/the_haunted_artist"
     ],
     "libsyn:podcast": "https://thefeed.libsyn.com/rss"
+  },
+  "lichess": {
+    "lichess:blog": [
+      "https://lichess.org/@/Lichess/blog.atom",
+      "https://lichess.org/@/thibault/blog.atom"
+    ],
+    "lichess:community": [
+      "https://lichess.org/blog/community.atom",
+      "https://lichess.org/blog/community.atom?lang=fr"
+    ]
   },
   "listed": {
     "listed:blog": "https://listed.to/@Listed/feed.rss"
@@ -809,6 +1074,27 @@
       "https://pachwalker.doorblog.jp/atom.xml"
     ]
   },
+  "livejournal": {
+    "livejournal:posts": [
+      "https://news.livejournal.com/data/rss",
+      "https://news.livejournal.com/data/atom"
+    ],
+    "livejournal:posts-tag": [
+      "https://vintage-ads.livejournal.com/data/rss?tag=food",
+      "https://vintage-ads.livejournal.com/data/atom?tag=food"
+    ],
+    "livejournal:userpics": "https://news.livejournal.com/data/userpics"
+  },
+  "lobsters": {
+    "lobsters:comments": "https://lobste.rs/comments.rss",
+    "lobsters:domain": "https://lobste.rs/domains/github.com.rss",
+    "lobsters:newest": "https://lobste.rs/newest.rss",
+    "lobsters:private": false, // The feed is private to its owner.
+    "lobsters:stories": "https://lobste.rs/rss",
+    "lobsters:tag": "https://lobste.rs/t/programming.rss",
+    "lobsters:top": ["https://lobste.rs/top/rss", "https://lobste.rs/top/1w/rss"],
+    "lobsters:user-stories": "https://lobste.rs/~pushcx/stories.rss"
+  },
   "mailArchive": {
     "mail-archive:list": [
       "https://www.mail-archive.com/gnupg-users@gnupg.org/maillist.xml",
@@ -825,6 +1111,9 @@
     "mastodon:replies": "https://mastodon.social/@Mastodon/with_replies.rss",
     "mastodon:tag": "https://mastodon.social/tags/mastodon.rss",
     "mastodon:tagged": "https://mastodon.social/@Gargron/tagged/mastodev.rss"
+  },
+  "mataroa": {
+    "mataroa:blog": "https://hey.mataroa.blog/rss/"
   },
   "medium": {
     "medium:posts": "https://medium.com/@ev/feed",
@@ -856,6 +1145,10 @@
       "https://blahaj.zone/@ada.atom"
     ]
   },
+  "mobilizon": {
+    "mobilizon:group": "https://events.graz.social/@business_news/feed/atom",
+    "mobilizon:instance": "https://events.graz.social/feed/instance/atom"
+  },
   "myanimelist": {
     "myanimelist:anime": "https://myanimelist.net/rss.php?type=rw&u=Xinil",
     "myanimelist:blog": "https://myanimelist.net/rss.php?type=blog&u=Xinil",
@@ -878,8 +1171,24 @@
   "naverBlog": {
     "naver-blog:blog": "https://rss.blog.naver.com/naverofficial.xml"
   },
+  "nebula": {
+    "nebula:category": "https://rss.nebula.app/video/categories/technology.rss",
+    "nebula:category-plus": "https://rss.nebula.app/video/categories/technology.rss?plus=true",
+    "nebula:channels": "https://rss.nebula.app/video/channels.rss",
+    "nebula:originals": "https://rss.nebula.app/video/categories/originals.rss",
+    "nebula:videos": "https://rss.nebula.app/video/channels/realengineering.rss",
+    "nebula:videos-all": "https://rss.nebula.app/video.rss",
+    "nebula:videos-all-plus": "https://rss.nebula.app/video.rss?plus=true",
+    "nebula:videos-plus": "https://rss.nebula.app/video/channels/realengineering.rss?plus=true"
+  },
   "neocities": {
     "neocities:updates": "https://neocities.org/site/lazer-bunny.rss"
+  },
+  "netcrew": {
+    "netcrew:updates": [
+      "https://www.pref.hiroshima.lg.jp/rss/10/list1.xml",
+      "https://www.pref.ehime.jp/rss/20/list1.xml"
+    ]
   },
   "nethouse": {
     "nethouse:articles": [
@@ -963,6 +1272,12 @@
     "ning:videos-member": "https://6364cadillac.ning.com/video/video/listForContributor?rss=yes&screenName=2voutbeyhyvqg&xn_auth=no",
     "ning:videos-tag": "https://lovevideoplayhouse.ning.com/video/video/listTagged?rss=yes&tag=west&xn_auth=no"
   },
+  "nodebb": {
+    "nodebb:category": "https://community.nodebb.org/category/2.rss",
+    "nodebb:popular": "https://community.nodebb.org/popular.rss",
+    "nodebb:recent": "https://community.nodebb.org/recent.rss",
+    "nodebb:topic": "https://community.nodebb.org/topic/180.rss"
+  },
   "note": {
     "note:blog": "https://note.com/info/rss",
     "note:featured": "https://note.com/rss",
@@ -1011,9 +1326,27 @@
       "https://revistas.uned.es/index.php/rif/gateway/plugin/WebFeedGatewayPlugin/rss2"
     ]
   },
+  "omeka": {
+    "omeka:filtered-items": [
+      "https://digitalsc.lib.vt.edu/items/browse?collection=10&output=rss2",
+      "https://digitalsc.lib.vt.edu/items/browse?collection=10&output=atom"
+    ],
+    "omeka:item": "https://digitalsc.lib.vt.edu/items/show/53238?output=atom",
+    "omeka:items": [
+      "https://digitalsc.lib.vt.edu/items/browse?output=rss2",
+      "https://digitalsc.lib.vt.edu/items/browse?output=atom"
+    ]
+  },
   "omnystudio": {
     "omnystudio:playlist": "https://omny.fm/shows/capetalk-breakfast/playlists/money-on-a-monday.rss",
     "omnystudio:show": "https://omny.fm/shows/stuff-you-should-know/playlists/podcast.rss"
+  },
+  "opencartJournal": {
+    "opencart-journal:blog": [
+      "https://www.photorig.eu/index.php?route=journal2/blog/feed",
+      "https://espressimo.bg/index.php?route=journal3/blog/feed",
+      "https://lovelylionshop.com/index.php?route=journal3/blog.feed"
+    ]
   },
   "openedition": {
     "openedition:documents": [
@@ -1029,6 +1362,12 @@
     "openedition:reviews": [
       "https://journals.openedition.org/cal/backend?format=rssdocuments&type=review",
       "https://journals.openedition.org/palimpsestes/backend?format=rssdocuments&type=review"
+    ]
+  },
+  "openstatus": {
+    "openstatus:updates": [
+      "https://status.openstatus.dev/feed/rss",
+      "https://status.openstatus.dev/feed/atom"
     ]
   },
   "opus": {
@@ -1048,6 +1387,36 @@
       "https://e-e-jane.overblog.com/rss",
       "https://etoileinfos.overblog.fr/rss"
     ]
+  },
+  "packagist": {
+    "packagist:extension-releases": [
+      "https://packagist.org/feeds/extension-releases.rss",
+      "https://packagist.org/feeds/extension-releases.atom"
+    ],
+    "packagist:new-extensions": [
+      "https://packagist.org/feeds/extensions.rss",
+      "https://packagist.org/feeds/extensions.atom"
+    ],
+    "packagist:new-packages": [
+      "https://packagist.org/feeds/packages.rss",
+      "https://packagist.org/feeds/packages.atom"
+    ],
+    "packagist:new-releases": [
+      "https://packagist.org/feeds/releases.rss",
+      "https://packagist.org/feeds/releases.atom"
+    ],
+    "packagist:releases": [
+      "https://packagist.org/feeds/package.monolog/monolog.rss",
+      "https://packagist.org/feeds/package.monolog/monolog.atom"
+    ],
+    "packagist:vendor": [
+      "https://packagist.org/feeds/vendor.monolog.rss",
+      "https://packagist.org/feeds/vendor.monolog.atom"
+    ]
+  },
+  "pagecord": {
+    "pagecord:blog": "https://blog.pagecord.com/feed.xml",
+    "pagecord:tag": "https://blog.pagecord.com/feed.xml?tag=maintenance"
   },
   "paragraph": {
     "paragraph:blog": [
@@ -1081,9 +1450,39 @@
     "phpbb:site": "https://forums.gentoo.org/feed.php",
     "phpbb:topic": "https://forums.gentoo.org/feed.php?t=410444"
   },
+  "pika": {
+    "pika:posts": ["https://pika.pika.page/posts_feed", "https://pika.pika.page/posts_feed.rss"],
+    "pika:tag": [
+      "https://discardpile.pika.page/tag/tech/feed",
+      "https://discardpile.pika.page/tag/tech/feed.rss"
+    ]
+  },
   "pinterest": {
     "pinterest:board": "https://www.pinterest.com/nasa/hubble-space-telescope.rss",
     "pinterest:pins": "https://www.pinterest.com/pinterest/feed.rss"
+  },
+  "pixelfed": {
+    "pixelfed:posts": "https://pixelfed.social/users/dansup.atom"
+  },
+  "pleroma": {
+    "pleroma:posts": [
+      "https://lain.com/users/lain/feed.atom",
+      "https://lain.com/users/lain/feed.rss"
+    ]
+  },
+  "plurk": {
+    "plurk:plurks": "https://www.plurk.com/plurkoffice.xml",
+    "plurk:responses": "https://www.plurk.com/p/3j6p8yayds.xml"
+  },
+  "pmwiki": {
+    "pmwiki:group-changes": [
+      "https://www.pmwiki.org/wiki?n=PmWiki.RecentChanges&action=rss",
+      "https://www.pmwiki.org/wiki?n=PmWiki.RecentChanges&action=atom"
+    ],
+    "pmwiki:site-changes": [
+      "https://www.pmwiki.org/wiki?n=Site.AllRecentChanges&action=rss",
+      "https://www.pmwiki.org/wiki?n=Site.AllRecentChanges&action=atom"
+    ]
   },
   "podbean": {
     "podbean:latest": "https://feed.podbean.com/matthewndg/last1/feed.xml",
@@ -1091,6 +1490,9 @@
   },
   "podcloud": {
     "podcloud:podcast": "https://nintendo-chronicles.lepodcast.fr/rss"
+  },
+  "podhome": {
+    "podhome:podcast": "https://serve.podhome.fm/rss/6d610788-42f7-4cc8-9184-7e651cf101e2"
   },
   "podigee": {
     "podigee:feed": "https://lorenz-lauscht.podigee.io/feeds/neuer_feed_1696850635/mp3",
@@ -1101,12 +1503,18 @@
   "podlove": {
     "podlove:podcast": ["https://freakshow.fm/feed/mp3", "https://cre.fm/feed/opus"]
   },
+  "podomatic": {
+    "podomatic:show": "https://0282.podomatic.com/rss2.xml"
+  },
   "postachio": {
     "postachio:posts": "https://help.postach.io/feed.xml"
   },
   "posthaven": {
     "posthaven:posts": "https://blog.posthaven.com/posts.atom",
     "posthaven:tag": "https://blog.posthaven.com/tag/Feature%20Releases.atom"
+  },
+  "postype": {
+    "postype:posts": ["https://www.postype.com/@blog/rss", "https://blog.postype.com/rss"]
   },
   "powerpress": {
     "powerpress:podcast": [
@@ -1125,12 +1533,21 @@
       "https://forum.obdeleven.com/rss/public"
     ]
   },
+  "producthunt": {
+    "producthunt:category": "https://www.producthunt.com/feed?category=developer-tools",
+    "producthunt:products": "https://www.producthunt.com/feed"
+  },
   "promodj": {
     "promodj:blog": "https://promodj.com/maxigroove/blog.xml",
     "promodj:content": "https://promodj.com/maxigroove/rss.xml",
     "promodj:events": "https://promodj.com/maxigroove/avisha.xml",
     "promodj:favorites": "https://promodj.com/maxigroove/bookmarks.xml",
     "promodj:podcast": "https://promodj.com/maxigroove/podcast.xml"
+  },
+  "prose": {
+    "prose:blog": "https://hey.prose.sh/rss",
+    "prose:discovery": "https://prose.sh/rss",
+    "prose:tag": "https://hey.prose.sh/rss?tag=feature"
   },
   "publicInbox": {
     "public-inbox:messages": [
@@ -1140,6 +1557,15 @@
     "public-inbox:thread": [
       "https://lore.kernel.org/all/20200511194017.313c2881@xps13/t.atom",
       "https://list.orgmode.org/87k561tkba.fsf@kassiopeya.MSHEIMNETZ/t.atom"
+    ]
+  },
+  "publii": {
+    "publii:posts": ["https://getpublii.com/feed.xml", "https://falk.plus/feed.json"]
+  },
+  "pukiwiki": {
+    "pukiwiki:recent-changes": [
+      "https://pukiwiki.sourceforge.io/?cmd=rss",
+      "http://office-kitatani.jp/index.php?cmd=rss"
     ]
   },
   "purot": {
@@ -1221,11 +1647,41 @@
     "reddit:user-submitted": "https://www.reddit.com/user/spez/submitted/.rss",
     "reddit:wiki": false // empty feed on every subreddit tried.
   },
+  "redmine": {
+    "redmine:activity": "https://www.redmine.org/activity.atom",
+    "redmine:board": "https://www.redmine.org/projects/redmine/boards/1.atom",
+    "redmine:boards": "https://kinggemeenten.plan.io/projects/vragen-discussieforum/boards.atom",
+    "redmine:changes": "https://saxonica.plan.io/projects/saxon/repository/he/changes.atom",
+    "redmine:filtered-issues": "https://hostedredmine.plan.io/issues.atom?set_filter=1&tracker_id=1",
+    "redmine:issue": [
+      "https://www.redmine.org/issues/1.atom",
+      "https://bugs.ruby-lang.org/issues/20000.atom"
+    ],
+    "redmine:issues": "https://www.redmine.org/issues.atom",
+    "redmine:news": "https://www.redmine.org/news.atom",
+    "redmine:project-activity": [
+      "https://www.redmine.org/projects/redmine/activity.atom",
+      "https://redmine.lighttpd.net/projects/lighttpd/activity.atom"
+    ],
+    "redmine:project-filtered-issues": "https://pulp.plan.io/projects/ansible_plugin/issues.atom?set_filter=1&status_id=c",
+    "redmine:project-issues": [
+      "https://bugs.ruby-lang.org/projects/ruby-master/issues.atom",
+      "https://pulp.plan.io/projects/pulp/issues.atom"
+    ],
+    "redmine:project-news": "https://www.redmine.org/projects/redmine/news.atom",
+    "redmine:project-user-activity": "https://www.redmine.org/projects/redmine/activity.atom?user_id=1",
+    "redmine:projects": "https://www.redmine.org/projects.atom",
+    "redmine:revisions": "https://www.redmine.org/projects/redmine/repository/svn/revisions.atom",
+    "redmine:user-activity": "https://www.redmine.org/activity.atom?user_id=1"
+  },
   "reformal": {
     "reformal:feedback": [
       "https://sitereport.reformal.ru/proj/rss",
       "https://watchmaker-bugs.idea.informer.com/proj/rss"
     ]
+  },
+  "royalroad": {
+    "royalroad:fiction": "https://www.royalroad.com/syndication/21220"
   },
   "rssCom": {
     "rss-com:podcast": "https://media.rss.com/podcasting101/feed.xml"
@@ -1240,6 +1696,26 @@
       "http://cwtokyo.sblo.jp/index20.rdf",
       "http://cwtokyo.sblo.jp/index.rdf",
       "https://irorimura2026.sblo.jp/rss.xml"
+    ]
+  },
+  "sapoBlogs": {
+    "sapo-blogs:comments": [
+      "https://blogs.sapo.pt/commentsrss.bml?blog=estadosentido",
+      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa"
+    ],
+    "sapo-blogs:post-comments": [
+      "https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534",
+      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa&ditemid=26117"
+    ],
+    "sapo-blogs:posts": [
+      "https://estadosentido.blogs.sapo.pt/data/rss",
+      "https://estadosentido.blogs.sapo.pt/data/atom",
+      "https://camaroteleonino.blogs.sapo.pt/data/rss",
+      "https://camaroteleonino.blogs.sapo.pt/data/atom"
+    ],
+    "sapo-blogs:tag": [
+      "https://estadosentido.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa",
+      "https://streetart.blogs.sapo.pt/data/rss?tag=gotos"
     ]
   },
   "seesaa": {
@@ -1287,6 +1763,12 @@
     "shopify:collection": "https://theme336-tile-stone.myshopify.com/collections/all.atom",
     "shopify:collection-tag": "https://theme651-basketball-store.myshopify.com/collections/tops-t-shirts/essentials.atom"
   },
+  "shopserve": {
+    "shopserve:news": [
+      "https://www.gmtjapan.com/hpgen/HPB/rss.xml",
+      "https://nishioka-soy.com/hpgen/HPB/rss.xml"
+    ]
+  },
   "skycms": {
     "skycms:page": [
       "https://bip.krapkowice.pl/rss/2503/miasto-i-gmina-krapkowice.html",
@@ -1307,6 +1789,9 @@
       "https://forum.opnsense.org/index.php?action=.xml;type=atom"
     ]
   },
+  "snac": {
+    "snac:posts": "https://comam.es/snac/grunfink.rss"
+  },
   "soundcloud": {
     "soundcloud:playlist": "https://feeds.soundcloud.com/playlists/soundcloud:sets:90883409/sounds.rss",
     "soundcloud:tracks": "https://feeds.soundcloud.com/users/soundcloud:users:1613713/sounds.rss"
@@ -1314,11 +1799,45 @@
   "soundon": {
     "soundon:podcast": "https://feeds.soundon.fm/podcasts/954689a5-3096-43a4-a80b-7810b219cef3.xml"
   },
+  "sourceforge": {
+    "sourceforge:activity": [
+      "https://sourceforge.net/p/filezilla/activity/feed",
+      "https://sourceforge.net/p/nmap/activity/feed"
+    ],
+    "sourceforge:bugs": "https://sourceforge.net/p/sevenzip/bugs/feed.rss",
+    "sourceforge:discussion": [
+      "https://sourceforge.net/p/sevenzip/discussion/feed",
+      "https://sourceforge.net/p/sevenzip/discussion/feed.atom"
+    ],
+    "sourceforge:discussion-forum": "https://sourceforge.net/p/lzmautils/discussion/708858/feed.rss",
+    "sourceforge:discussion-thread": "https://sourceforge.net/p/lzmautils/discussion/708858/thread/96520b67/feed.rss",
+    "sourceforge:files": [
+      "https://sourceforge.net/projects/filezilla/rss",
+      "https://sourceforge.net/projects/nmap/rss"
+    ],
+    "sourceforge:files-folder": "https://sourceforge.net/projects/mingw-w64/rss?path=/Toolchains%20targetting%20Win64",
+    "sourceforge:news": [
+      "https://sourceforge.net/p/sevenzip/news/feed.rss",
+      "https://sourceforge.net/p/sevenzip/news/feed.atom"
+    ],
+    "sourceforge:project-feed": "https://sourceforge.net/p/filezilla/feed",
+    "sourceforge:tool": "https://sourceforge.net/p/openlte/wiki/feed.rss",
+    "sourceforge:tool-page": "https://sourceforge.net/p/openlte/wiki/Home/feed.atom",
+    "sourceforge:user": "https://sourceforge.net/u/boruch-baum/feed.rss",
+    "sourceforge:user-tool": "https://sourceforge.net/u/boruch-baum/blog/feed.rss"
+  },
   "sourcehut": {
     "sourcehut:commit-history": "https://git.sr.ht/~amavect/makeu/log/b6f6785f804b8f37745fdeff16f2e707c3a25664/rss.xml",
     "sourcehut:commits": "https://git.sr.ht/~sircmpwn/hare/log/rss.xml",
     "sourcehut:project": "https://sr.ht/~sircmpwn/hare/feed.rss",
     "sourcehut:refs": "https://git.sr.ht/~sircmpwn/hare/refs/rss.xml"
+  },
+  "spip": {
+    "spip:article-comments": "https://www.comitecerezo.org/spip.php?page=comments-rss&id_article=25",
+    "spip:articles": "https://www.comitecerezo.org/spip.php?page=backend",
+    "spip:author": "https://trektic.org/spip.php?page=backend&id_auteur=75",
+    "spip:keyword": "https://www.lestaxinomes.org/spip.php?page=backend&id_mot=430",
+    "spip:section": "https://www.comitecerezo.org/spip.php?page=backend&id_rubrique=17"
   },
   "sportadmin": {
     "sportadmin:news": [
@@ -1340,6 +1859,12 @@
   },
   "spreaker": {
     "spreaker:podcast": "https://www.spreaker.com/show/1433865/episodes/feed"
+  },
+  "squarespace": {
+    "squarespace:category": "https://tierra-youngbloodfield-3ytp.squarespace.com/blog?category=Talks+With+T&format=rss",
+    "squarespace:collection": "https://www.squarespace.com/blog?format=rss",
+    "squarespace:comments": "http://steveboese.squarespace.com/journal/rss-comments.xml",
+    "squarespace:tag": "https://pittsfordpres.squarespace.com/blog?format=rss&tag=podcast"
   },
   "stackExchange": {
     "stackexchange:chat-starred": "https://chat.stackexchange.com/feeds/rooms/starred/23970",
@@ -1409,8 +1934,29 @@
     "sveriges-radio:program-format": "https://api.sr.se/api/rss/program/83?format=145",
     "sveriges-radio:traffic": "https://api.sr.se/api/rss/traffic/2863"
   },
+  "syosetu": {
+    "syosetu:activity": "https://api.syosetu.com/writer/372556.Atom",
+    "syosetu:all-novels": "https://api.syosetu.com/allnovel.Atom",
+    "syosetu:author": "https://api.syosetu.com/writernovel/372556.Atom"
+  },
   "teletype": {
     "teletype:posts": ["https://teletype.in/rss/durov", "https://teletype.in/atom/durov"]
+  },
+  "tender": {
+    "tender:comments": [
+      "https://robotlegs.tenderapp.com/comments/recent.atom",
+      "https://scrivener.tenderapp.com/help/comments/recent.atom",
+      "https://help.appveyor.com/comments/recent.atom"
+    ],
+    "tender:discussion": [
+      "https://robotlegs.tenderapp.com/discussions/robotlegs-2/4196-slow-performance-when-dispatching-a-large-number-of-events.atom?discussion_id=4196-slow-performance-when-dispatching-a-large-number-of-events",
+      "https://help.appveyor.com/discussions/problems/960-postsharp-build-stopped-working.atom?discussion_id=960-postsharp-build-stopped-working"
+    ],
+    "tender:discussions": [
+      "https://robotlegs.tenderapp.com/discussions.atom",
+      "https://scrivener.tenderapp.com/help/discussions.atom",
+      "https://help.appveyor.com/discussions.atom"
+    ]
   },
   "textpattern": {
     "textpattern:category": [
@@ -1422,6 +1968,21 @@
       "https://textpattern.com/rss?section=weblog",
       "https://textpattern.com/atom?section=weblog"
     ]
+  },
+  "tildes": {
+    "tildes:group": [
+      "https://tildes.net/~tildes/topics.rss",
+      "https://tildes.net/~tildes/topics.atom"
+    ],
+    "tildes:group-tag": [
+      "https://tildes.net/~arts/topics.rss?tag=architecture",
+      "https://tildes.net/~arts/topics.atom?tag=architecture"
+    ],
+    "tildes:tag": [
+      "https://tildes.net/topics.rss?tag=ask.recommendations",
+      "https://tildes.net/topics.atom?tag=ask.recommendations"
+    ],
+    "tildes:topics": ["https://tildes.net/topics.rss", "https://tildes.net/topics.atom"]
   },
   "tischtennislive": {
     "tischtennislive:dates": "https://bettv.tischtennislive.de/Export/RSS_Termine.aspx",
@@ -1440,6 +2001,12 @@
   },
   "tistory": {
     "tistory:blog": "https://notice.tistory.com/rss"
+  },
+  "togetter": {
+    "togetter:curator": "https://posfie.com/@tarareba722/rss",
+    "togetter:hot": "https://togetter.com/rss/hot",
+    "togetter:news": "https://togetter.com/rss/news",
+    "togetter:recent": "https://togetter.com/rss/recent"
   },
   "transistor": {
     "transistor:podcast": "https://feeds.transistor.fm/build-your-saas"
@@ -1460,6 +2027,23 @@
     "twoday:posts": "https://changes.twoday.net/rss",
     "twoday:summary": "https://hotelmama.twoday.net/summary.rdf",
     "twoday:topic": "https://schmollfisch.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf"
+  },
+  "typecho": {
+    "typecho:comments": [
+      "https://lightless.me/feed/comments/",
+      "https://lightless.me/feed/rss/comments/",
+      "https://lightless.me/feed/atom/comments/"
+    ],
+    "typecho:page": [
+      "https://lightless.me/feed/category/SecurityResearch/",
+      "https://lightless.me/feed/rss/category/SecurityResearch/",
+      "https://lightless.me/feed/atom/category/SecurityResearch/"
+    ],
+    "typecho:posts": [
+      "https://lightless.me/feed/",
+      "https://lightless.me/feed/rss/",
+      "https://lightless.me/feed/atom/"
+    ]
   },
   // ucoz.co.uk, ucoz.com.br, ucoz.es, ucoz.hu and ucoz.lv serve an expired or mismatched certificate
   // on https, and ucoz.pl redirects https to http, checked 2026-10-04.
@@ -1500,6 +2084,22 @@
     "ucoz:publ": "https://arxuv.ucoz.ru/publ/rss",
     "ucoz:stuff": "https://lugaveles.ucoz.ru/stuff/rss"
   },
+  "v2ex": {
+    "v2ex:index": "https://www.v2ex.com/index.xml",
+    "v2ex:member": "https://www.v2ex.com/feed/member/livid.xml",
+    "v2ex:node": "https://www.v2ex.com/feed/programmer.xml",
+    "v2ex:tab": "https://www.v2ex.com/feed/tab/tech.xml"
+  },
+  "vbulletin": {
+    "vbulletin:forum": [
+      "https://rangeroverclub.com/external.php?type=RSS2&forumids=28",
+      "https://megomuseum.com/community/external?type=rss2&nodeid=19"
+    ],
+    "vbulletin:site": [
+      "https://www.vbforums.com/external.php?type=RSS2",
+      "https://apolyton.net/external?type=rss2"
+    ]
+  },
   "velog": {
     "velog:posts": "https://v2.velog.io/rss/velopert",
     "velog:trending": "https://v2.velog.io/rss"
@@ -1516,6 +2116,13 @@
     "vimeo:group": "https://vimeo.com/groups/animation/videos/rss",
     "vimeo:likes": "https://vimeo.com/casey/likes/rss",
     "vimeo:videos": "https://vimeo.com/casey/videos/rss"
+  },
+  "weblogLol": {
+    "weblog-lol:posts": [
+      "https://adam.weblog.lol/rss.xml",
+      "https://adam.weblog.lol/atom.xml",
+      "https://adam.weblog.lol/feed.json"
+    ]
   },
   "webnode": {
     "webnode:articles": "https://crcesteslu.webnode.es/rss/all.xml",
@@ -1755,8 +2362,26 @@
       "https://developer.wpengine.com/tag/blocks/?feed=rdf"
     ]
   },
+  "writeas": {
+    "writeas:blog": "https://write.as/matt/feed/",
+    "writeas:tag": "https://write.as/matt/tag:reading/feed/"
+  },
+  "writefreely": {
+    "writefreely:blog": "https://blog.kaisbettaieb.dev/feed/",
+    "writefreely:reader": "https://people.kernel.org/read/feed/",
+    "writefreely:tag": "https://blog.kaisbettaieb.dev/tag:coolify/feed/"
+  },
+  "xenforo": {
+    "xenforo:forum": "https://voz.vn/f/diem-bao.33/index.rss",
+    "xenforo:site": "https://voz.vn/f/-/index.rss"
+  },
   "ximalaya": {
     "ximalaya:album": "https://www.ximalaya.com/album/203355.xml"
+  },
+  "yeswiki": {
+    "yeswiki:entries": "https://yeswiki.net/?BazaR/rss",
+    "yeswiki:form-entries": "https://yeswiki.net/?BazaR/rss&id=3",
+    "yeswiki:recent-changes": "https://yeswiki.net/?DerniersChangementsRSS/xml"
   },
   "youtube": {
     "youtube:all": [
@@ -1773,6 +2398,20 @@
     "youtube:popular-videos": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULPXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:shorts": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:videos": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULFXuqSBlHAE6Xw-yeJA0Tunw"
+  },
+  "zenfolio": {
+    "zenfolio:blog": [
+      "https://ctcphotography.zenfolio.com/blog.rss",
+      "https://www.gswar.com/blog.atom"
+    ],
+    "zenfolio:featured": [
+      "https://www.gswar.com/featured.atom",
+      "https://www.davidkellyphoto.com/featured.rss"
+    ],
+    "zenfolio:recent": [
+      "https://ctcphotography.zenfolio.com/recent.atom",
+      "https://www.jennypodesta.com/recent.rss"
+    ]
   },
   "zenn": {
     "zenn:all-posts": "https://zenn.dev/manase/feed?all=1",

@@ -1,0 +1,42 @@
+import { isLocale } from 'trousse'
+import type { Platform } from '../types.js'
+import { defineFeedUrls } from '../utils/feeds.js'
+import { definePageUrls } from '../utils/pages.js'
+import { feedRows, pageRows } from '../utils/rows.js'
+import { wordOrHyphenRegex } from '../utils/urls.js'
+
+const hosts = { exact: ['lichess.org'] }
+
+const checks = { language: isLocale }
+
+const feeds = feedRows([
+  {
+    key: 'blog',
+    main: 'https://lichess.org/@/{username}/blog.atom',
+    aliases: ['https://lichess.org/blog.atom'],
+  },
+  // Removal candidate: a feed of one setting the reader picks.
+  { key: 'community', main: 'https://lichess.org/blog/community.atom?lang={language}' },
+  { key: 'community', main: 'https://lichess.org/blog/community.atom' },
+])
+
+// Lichess redirects `/blog` and its old `/blog/{id}/{slug}` posts to the blog of the user Lichess.
+// A topic page lists posts of every user.
+const pages = pageRows([
+  {
+    key: 'blog',
+    main: 'https://lichess.org/@/{username}/blog{/tail*}',
+    checks: { username: wordOrHyphenRegex },
+  },
+  { key: 'community', main: 'https://lichess.org/blog/community' },
+  { key: 'community', main: 'https://lichess.org/{language}/blog/community' },
+  { key: 'topic', main: 'https://lichess.org/blog/topic/{topic}{/tail*}' },
+  { key: 'officialBlog', main: 'https://lichess.org/blog/{id}/{slug}' },
+  { key: 'officialBlog', main: 'https://lichess.org/blog' },
+])
+
+export const lichess = {
+  hosts,
+  feeds: defineFeedUrls('lichess', feeds, { checks }),
+  pages: definePageUrls(pages, { checks }),
+} satisfies Platform

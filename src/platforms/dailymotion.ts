@@ -1,17 +1,33 @@
-import { isLocale } from 'trousse'
+import { isLocale, isLocaleOrRegion } from 'trousse'
+import { defineTable } from 'urlmason'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, pageRows, playerRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
+
+// The embed route serves on each country host. Listed one by one: dailymotion.de is no
+// Dailymotion host.
+const playerHosts = {
+  exact: [
+    'dailymotion.com',
+    'dailymotion.co.uk',
+    'dailymotion.es',
+    'dailymotion.fr',
+    'dailymotion.it',
+  ],
+}
 
 // A username is three or more letters, digits, underscores or hyphens.
 const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 
 // A channel outside [\w-], such as news.tv, has no /rss/channel/ feed: it answers 404.
 const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
+
+// A share URL appends `_` and a title slug to an id, and an id has no `_`.
+const playerChecks = { language: isLocaleOrRegion, id: /^[^_]+$/ }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = feedRows([
@@ -60,8 +76,54 @@ const pages = pageRows([
   },
 ])
 
+// The parameters a video player keeps: where it starts, whether it loops, and the playlist it
+// plays in.
+const videoQuery = '{?startTime,loop,playlist}'
+// The same parameters behind the `video` a row writes itself.
+const videoAltQuery = '{&startTime,loop,playlist}'
+
+// The embed route answers 302 to geo.dailymotion.com/player.html, which answers 403 off
+// Dailymotion's allowlist. The player id `xpiw2`, the one in Dailymotion's documentation, plays
+// anywhere. The video rows sit above the playlist rows, so a video inside a playlist is a video.
+const players = playerRows([
+  {
+    key: 'video',
+    main: `https://geo.dailymotion.com/player/xpiw2.html?video={id}${videoAltQuery}`,
+    aliases: [
+      `https://geo.dailymotion.com/player.html?video={id}${videoAltQuery}`,
+      `https://geo.dailymotion.com/player/{player}.html?video={id}${videoAltQuery}`,
+      `{scheme}://{host}/embed/video/{id}_{slug}${videoQuery}`,
+      `{scheme}://{host}/embed/video/{id}${videoQuery}`,
+      `{scheme}://{host}/embed/{language}/video/{id}${videoQuery}`,
+      `{scheme}://{host}/swf/{id}${videoQuery}`,
+      `{scheme}://{host}/swf/video/{id}${videoQuery}`,
+    ],
+  },
+  {
+    key: 'playlist',
+    main: 'https://geo.dailymotion.com/player/xpiw2.html?playlist={id}',
+    aliases: [
+      'https://geo.dailymotion.com/player.html?playlist={id}_{slug}',
+      'https://geo.dailymotion.com/player.html?playlist={id}',
+      'https://geo.dailymotion.com/player/{player}.html?playlist={id}',
+      '{scheme}://{host}/embed/playlist/{id}_{slug}',
+      '{scheme}://{host}/embed/playlist/{id}',
+      '{scheme}://{host}/embed/{language}/playlist/{id}_{slug}',
+      '{scheme}://{host}/embed/{language}/playlist/{id}',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const playerOptions = {
+  hosts: playerHosts,
+  checks: playerChecks,
+  isQueryKept: false,
+}
+
 export const dailymotion = {
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
+  players: defineTable(players, playerOptions),
 } satisfies Platform
