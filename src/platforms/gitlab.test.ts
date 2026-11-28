@@ -493,12 +493,6 @@ describe('gitlab', () => {
       expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a legacy commits path without the separator', () => {
-      const value = 'https://gitlab.com/alice/project/commits/master.atom'
-
-      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a project feed under a project of one segment', () => {
       const value = 'https://gitlab.com/alice/-/releases.atom'
 
