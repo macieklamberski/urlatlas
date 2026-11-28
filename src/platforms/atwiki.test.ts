@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atwiki } from './atwiki.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -155,14 +156,14 @@ describe('atwiki', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = atwiki.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = atwiki.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(atwiki.pages.read(value)).toBeUndefined()
+      expect(atwiki.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { dasauge } from './dasauge.js'
@@ -120,11 +120,11 @@ describe('dasauge', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the jobs feed on the host of a profile page', () => {
       const value = 'https://dasauge.at/-carol-jones'
       const expected = 'https://dasauge.at/jobs/feed'
-      const pageFeeds = dasauge.feeds.forUrl(value)
+      const pageFeeds = dasauge.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('jobs', {}, 'atom')).toBe(expected)
     })
@@ -132,7 +132,7 @@ describe('dasauge', () => {
     it('should build the workspaces feed under the scheme of an http page', () => {
       const value = 'http://dasauge.de/'
       const expected = 'http://dasauge.de/workspaces/feed'
-      const pageFeeds = dasauge.feeds.forUrl(value)
+      const pageFeeds = dasauge.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('workspaces', {}, 'atom')).toBe(expected)
     })
@@ -167,14 +167,14 @@ describe('dasauge', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = dasauge.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = dasauge.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(dasauge.pages.read(value)).toBeUndefined()
+      expect(dasauge.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

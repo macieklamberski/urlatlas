@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { sermonNet } from './sermonNet.js'
@@ -149,7 +150,7 @@ describe('sermonNet', () => {
       const value = 'https://example.sermon.net/main/sermons'
       const params = { channel: 'sermons' }
       const expected = 'https://example.sermon.net/rss/sermons/audio'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -158,7 +159,7 @@ describe('sermonNet', () => {
       const value = 'https://example.sermon.net/main/sermons'
       const params = { channel: 'sermons' }
       const expected = 'https://example.sermon.net/rss/sermons'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel-media', params)).toBe(expected)
     })
@@ -167,7 +168,7 @@ describe('sermonNet', () => {
       const value = 'https://example.sermon.net/main/sermons'
       const params = { channel: 'sermons' }
       const expected = 'https://example.sermon.net/rss/sermons/video'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel-video', params)).toBe(expected)
     })
@@ -176,7 +177,7 @@ describe('sermonNet', () => {
       const value = 'https://example.sermon.net/main/sermons'
       const params = { channel: 'sermons' }
       const expected = 'https://example.sermon.net/rss/sermons/audio_pdf'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel-audio-pdf', params)).toBe(expected)
     })
@@ -184,7 +185,7 @@ describe('sermonNet', () => {
     it('should build the church feed', () => {
       const value = 'https://example.sermon.net/main/sermons'
       const expected = 'https://example.sermon.net/rss'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('church')).toBe(expected)
     })
@@ -193,7 +194,7 @@ describe('sermonNet', () => {
       const value = 'https://example.sermon.net/'
       const params = { channel: 'main/extra' }
       const expected = 'https://example.sermon.net/rss/main%2Fextra/audio'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
     })
@@ -201,7 +202,7 @@ describe('sermonNet', () => {
     it('should keep the scheme of an http church page', () => {
       const value = 'http://example.sermon.net/'
       const expected = 'http://example.sermon.net/rss'
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('church')).toBe(expected)
     })
@@ -209,7 +210,7 @@ describe('sermonNet', () => {
     it('should return undefined for the channel feed without a channel', () => {
       const value = 'https://example.sermon.net/'
       const params = {}
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('channel', params)).toBeUndefined()
     })
@@ -226,7 +227,7 @@ describe('sermonNet', () => {
         uri: 'https://example.sermon.net/rss',
         hint: { key: 'sermon-net:church' },
       }
-      const pageFeeds = sermonNet.feeds.forUrl(value)
+      const pageFeeds = sermonNet.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('church')).toEqual(expected)
     })
@@ -240,14 +241,14 @@ describe('sermonNet', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sermonNet.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = sermonNet.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(sermonNet.pages.read(value)).toBeUndefined()
+      expect(sermonNet.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

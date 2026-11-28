@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { castopod } from './castopod.js'
@@ -130,11 +131,11 @@ describe('castopod', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the feed at the origin of a podcast page', () => {
       const value = 'https://example.com/@alice/episodes'
       const expected = 'https://example.com/@alice/feed.xml'
-      const feedUrl = castopod.feeds.forUrl(value)?.getFeedUrl('podcast', { handle: 'alice' })
+      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast', { handle: 'alice' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -142,14 +143,14 @@ describe('castopod', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.org/@alice'
       const expected = 'http://example.org/@alice/feed.xml'
-      const feedUrl = castopod.feeds.forUrl(value)?.getFeedUrl('podcast', { handle: 'alice' })
+      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast', { handle: 'alice' })
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a handle', () => {
       const value = 'https://example.com/@alice'
-      const feedUrl = castopod.feeds.forUrl(value)?.getFeedUrl('podcast', {})
+      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast', {})
 
       expect(feedUrl).toBeUndefined()
     })
@@ -166,16 +167,16 @@ describe('castopod', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = castopod.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = castopod.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(castopod.pages.read(value, options)).toBeUndefined()
+      expect(castopod.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

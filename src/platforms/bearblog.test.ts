@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bearblog } from './bearblog.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -190,7 +191,7 @@ describe('bearblog', () => {
       const value = 'https://alice.bearblog.dev/blog/'
       const params = {}
       const expected = 'https://alice.bearblog.dev/feed/'
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -199,7 +200,7 @@ describe('bearblog', () => {
       const value = 'https://alice.bearblog.dev/blog/'
       const params = {}
       const expected = 'https://alice.bearblog.dev/feed/?type=rss'
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -208,7 +209,7 @@ describe('bearblog', () => {
       const value = 'https://alice.bearblog.dev/blog/?q=psychology'
       const params = { tag: 'psychology' }
       const expected = 'https://alice.bearblog.dev/feed/?q=psychology'
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
     })
@@ -217,7 +218,7 @@ describe('bearblog', () => {
       const value = 'https://alice.bearblog.dev/blog/?q=psychology'
       const params = { tag: 'psychology' }
       const expected = 'https://alice.bearblog.dev/feed/?q=psychology&type=rss'
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
     })
@@ -226,7 +227,7 @@ describe('bearblog', () => {
       const value = 'https://alice.bearblog.dev/blog/'
       const params = { tag: 'c++ & rust' }
       const expected = 'https://alice.bearblog.dev/feed/?q=c%2B%2B%20%26%20rust'
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
     })
@@ -235,7 +236,7 @@ describe('bearblog', () => {
       const value = 'http://alice.bearblog.dev/'
       const params = {}
       const expected = 'http://alice.bearblog.dev/feed/'
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -243,7 +244,7 @@ describe('bearblog', () => {
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.bearblog.dev/'
       const params = {}
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBeUndefined()
     })
@@ -269,7 +270,7 @@ describe('bearblog', () => {
         ],
         hint: { key: 'bearblog:posts', format: 'atom' },
       }
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
     })
@@ -285,7 +286,7 @@ describe('bearblog', () => {
         ],
         hint: { key: 'bearblog:posts', format: 'rss' },
       }
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
@@ -301,7 +302,7 @@ describe('bearblog', () => {
         ],
         hint: { key: 'bearblog:tag', format: 'rss' },
       }
-      const pageFeeds = bearblog.feeds.forUrl(value)
+      const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('tag', params, 'rss')).toEqual(expected)
     })
@@ -319,14 +320,14 @@ describe('bearblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bearblog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bearblog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bearblog.pages.read(value)).toBeUndefined()
+      expect(bearblog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

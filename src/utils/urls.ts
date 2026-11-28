@@ -1,5 +1,5 @@
 import { getRegistrableDomain, isBrandDomainOf } from 'trousse'
-import type { UrlHostCheck } from '../types.js'
+import type { UrlHostCheck } from 'urlmason'
 
 export const digitsRegex = /^\d+$/
 // One or more characters, none of them a dot.

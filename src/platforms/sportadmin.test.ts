@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { sportadmin } from './sportadmin.js'
@@ -136,7 +136,7 @@ describe('sportadmin', () => {
       const value = 'https://exampleclub.web.sportadmin.se/start/?ID=2000'
       const params = { sectionId: '12345' }
       const expected = 'https://exampleclub.web.sportadmin.se/rss/?SID=12345'
-      const pageFeeds = sportadmin.feeds.forUrl(value)
+      const pageFeeds = sportadmin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('team', params)).toBe(expected)
     })
@@ -144,7 +144,7 @@ describe('sportadmin', () => {
     it('should build the news feed of the club a page is on', () => {
       const value = 'https://exampleclub.web.sportadmin.se/start/?ID=2000'
       const expected = 'https://exampleclub.web.sportadmin.se/rss/'
-      const pageFeeds = sportadmin.feeds.forUrl(value)
+      const pageFeeds = sportadmin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -152,7 +152,7 @@ describe('sportadmin', () => {
     it('should keep the scheme of an http club', () => {
       const value = 'http://exampleclub.web.sportadmin.se/'
       const expected = 'http://exampleclub.web.sportadmin.se/rss/'
-      const pageFeeds = sportadmin.feeds.forUrl(value)
+      const pageFeeds = sportadmin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -160,7 +160,7 @@ describe('sportadmin', () => {
     it('should return undefined for the team feed without a section', () => {
       const value = 'https://exampleclub.web.sportadmin.se/'
       const params = {}
-      const pageFeeds = sportadmin.feeds.forUrl(value)
+      const pageFeeds = sportadmin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('team', params)).toBeUndefined()
     })
@@ -168,7 +168,7 @@ describe('sportadmin', () => {
     it('should return undefined for a word in place of the section id', () => {
       const value = 'https://exampleclub.web.sportadmin.se/'
       const params = { sectionId: 'herrlag' }
-      const pageFeeds = sportadmin.feeds.forUrl(value)
+      const pageFeeds = sportadmin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('team', params)).toBeUndefined()
     })
@@ -186,14 +186,14 @@ describe('sportadmin', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sportadmin.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = sportadmin.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(sportadmin.pages.read(value)).toBeUndefined()
+      expect(sportadmin.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

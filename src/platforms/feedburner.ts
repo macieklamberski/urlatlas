@@ -22,12 +22,12 @@ const feeds = feedRows([
 const pages = pageRows([])
 
 // FeedBurner reads no parameter of a feed URL, so every one is dropped.
-const table = defineFeedUrls('feedburner', feeds, { keptParams: [] })
+const table = defineFeedUrls('feedburner', feeds, { isQueryKept: false })
 
 // A path that starts with `~` is a click-through link to a post, as `/~r/{feed}/~3/{id}`. It is
 // no feed, and it still moves to the main host as every FeedBurner URL does.
 const getFeedHint = (url: string): FeedHint | undefined => {
-  const [segment] = table.read(url)?.params.path ?? []
+  const [segment] = table.readUrl(url)?.values.path ?? []
 
   if (!segment || startsWithAnyOf(segment, '~')) {
     return

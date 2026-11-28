@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { postachio } from './postachio.js'
@@ -96,7 +97,7 @@ describe('postachio', () => {
     it('should build the posts feed of a site', () => {
       const value = 'https://alice.postach.io/post/some-post'
       const expected = 'https://alice.postach.io/feed.xml'
-      const pageFeeds = postachio.feeds.forUrl(value)
+      const pageFeeds = postachio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -104,7 +105,7 @@ describe('postachio', () => {
     it('should keep the scheme of an http site', () => {
       const value = 'http://alice.postach.io/'
       const expected = 'http://alice.postach.io/feed.xml'
-      const pageFeeds = postachio.feeds.forUrl(value)
+      const pageFeeds = postachio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -123,7 +124,7 @@ describe('postachio', () => {
         uri: 'https://alice.postach.io/feed.xml',
         hint: { key: 'postachio:posts' },
       }
-      const pageFeeds = postachio.feeds.forUrl(value)
+      const pageFeeds = postachio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
     })
@@ -136,7 +137,7 @@ describe('postachio', () => {
         uri: ['https://alice.postach.io/feed.xml', 'https://alice.postach.io/feed'],
         hint: { key: 'postachio:posts' },
       }
-      const pageFeeds = postachio.feeds.forUrl(value)
+      const pageFeeds = postachio.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
     })
@@ -174,14 +175,14 @@ describe('postachio', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = postachio.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = postachio.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(postachio.pages.read(value)).toBeUndefined()
+      expect(postachio.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

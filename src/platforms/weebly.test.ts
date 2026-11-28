@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { weebly } from './weebly.js'
@@ -134,7 +134,7 @@ describe('weebly', () => {
       const value = 'https://example.weebly.com/'
       const params = { page: 'blog' }
       const expected = 'https://example.weebly.com/blog/feed'
-      const pageFeeds = weebly.feeds.forUrl(value)
+      const pageFeeds = weebly.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -143,7 +143,7 @@ describe('weebly', () => {
       const value = 'http://alice.weebly.com/5'
       const params = { page: '5' }
       const expected = 'http://alice.weebly.com/5/feed'
-      const pageFeeds = weebly.feeds.forUrl(value)
+      const pageFeeds = weebly.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -152,7 +152,7 @@ describe('weebly', () => {
       const value = 'https://example.weebly.com/'
       const params = { page: 'wish you were here' }
       const expected = 'https://example.weebly.com/wish%20you%20were%20here/feed'
-      const pageFeeds = weebly.feeds.forUrl(value)
+      const pageFeeds = weebly.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -161,7 +161,7 @@ describe('weebly', () => {
       const value = 'https://example.weebly.com/'
       const params = {}
       const expected = 'https://example.weebly.com/blog/feed'
-      const pageFeeds = weebly.feeds.forUrl(value)
+      const pageFeeds = weebly.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -181,14 +181,14 @@ describe('weebly', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = weebly.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = weebly.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(weebly.pages.read(value)).toBeUndefined()
+      expect(weebly.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

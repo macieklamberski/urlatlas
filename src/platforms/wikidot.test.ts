@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { wikidot } from './wikidot.js'
@@ -148,7 +148,7 @@ describe('wikidot', () => {
     it('should build the site changes feed of a site on wikidot.com', () => {
       const value = 'https://alice.wikidot.com/page'
       const expected = 'https://alice.wikidot.com/feed/site-changes.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site-changes')).toBe(expected)
     })
@@ -156,7 +156,7 @@ describe('wikidot', () => {
     it('should build the forum threads feed of a site on wikidot.com', () => {
       const value = 'https://alice.wikidot.com/page'
       const expected = 'https://alice.wikidot.com/feed/forum/threads.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-threads')).toBe(expected)
     })
@@ -164,7 +164,7 @@ describe('wikidot', () => {
     it('should build the forum posts feed of a site on wikidot.com', () => {
       const value = 'https://alice.wikidot.com/page'
       const expected = 'https://alice.wikidot.com/feed/forum/posts.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-posts')).toBe(expected)
     })
@@ -172,7 +172,7 @@ describe('wikidot', () => {
     it('should keep the http scheme of a site on wikidot.com', () => {
       const value = 'http://alice.wikidot.com/page'
       const expected = 'http://alice.wikidot.com/feed/site-changes.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site-changes')).toBe(expected)
     })
@@ -180,7 +180,7 @@ describe('wikidot', () => {
     it('should build the site changes feed of a site on a custom domain', () => {
       const value = 'https://example.com/page'
       const expected = 'https://example.com/feed/site-changes.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site-changes')).toBe(expected)
     })
@@ -189,7 +189,7 @@ describe('wikidot', () => {
       const value = 'https://alice.wikidot.com/forum/t-12345/a-title'
       const params = { threadId: '12345' }
       const expected = 'https://alice.wikidot.com/feed/forum/t-12345.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-thread', params)).toBe(expected)
     })
@@ -197,7 +197,7 @@ describe('wikidot', () => {
     it('should return undefined for the forum thread feed without a thread id', () => {
       const value = 'https://alice.wikidot.com/page'
       const params = {}
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-thread', params)).toBeUndefined()
     })
@@ -206,7 +206,7 @@ describe('wikidot', () => {
       const value = 'https://example.com/forum/c-678/general'
       const params = { categoryId: '678' }
       const expected = 'https://example.com/feed/forum/ct-678.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-category-threads', params)).toBe(expected)
     })
@@ -215,7 +215,7 @@ describe('wikidot', () => {
       const value = 'https://example.com/forum/c-678/general'
       const params = { categoryId: '678' }
       const expected = 'https://example.com/feed/forum/cp-678.xml'
-      const pageFeeds = wikidot.feeds.forUrl(value)
+      const pageFeeds = wikidot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum-category-posts', params)).toBe(expected)
     })
@@ -238,17 +238,17 @@ describe('wikidot', () => {
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = wikidot.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = wikidot.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(wikidot.pages.read(value, options)).toBeUndefined()
+      expect(wikidot.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

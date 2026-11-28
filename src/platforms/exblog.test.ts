@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { exblog } from './exblog.js'
@@ -148,7 +149,7 @@ describe('exblog', () => {
       const value = 'https://example.exblog.jp/30123456/'
       const params = {}
       const expected = 'https://example.exblog.jp/index.xml'
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -157,7 +158,7 @@ describe('exblog', () => {
       const value = 'https://example.exblog.jp/30123456/'
       const params = {}
       const expected = 'https://example.exblog.jp/atom.xml'
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -166,7 +167,7 @@ describe('exblog', () => {
       const value = 'https://example.exblog.jp/i12/'
       const params = { category: '12' }
       const expected = 'https://example.exblog.jp/i12/index.xml'
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
     })
@@ -175,7 +176,7 @@ describe('exblog', () => {
       const value = 'https://example.exblog.jp/i12/'
       const params = { category: '12' }
       const expected = 'https://example.exblog.jp/i12/atom.xml'
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
     })
@@ -184,7 +185,7 @@ describe('exblog', () => {
       const value = 'http://example.exblog.jp/'
       const params = { category: '12' }
       const expected = 'http://example.exblog.jp/i12/atom.xml'
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
     })
@@ -193,7 +194,7 @@ describe('exblog', () => {
       const value = 'https://example.exblog.jp/'
       const params = { scheme: 'http' }
       const expected = 'http://example.exblog.jp/index.xml'
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -201,7 +202,7 @@ describe('exblog', () => {
     it('should return undefined for the category feed of a word in place of the category id', () => {
       const value = 'https://example.exblog.jp/'
       const params = { category: 'ndex' }
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
     })
@@ -209,7 +210,7 @@ describe('exblog', () => {
     it('should return undefined for the category feed without a category', () => {
       const value = 'https://example.exblog.jp/'
       const params = {}
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
     })
@@ -229,7 +230,7 @@ describe('exblog', () => {
         uri: 'https://example.exblog.jp/i12/atom.xml',
         hint: { key: 'exblog:category', format: 'atom' },
       }
-      const pageFeeds = exblog.feeds.forUrl(value)
+      const pageFeeds = exblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('category', params, 'atom')).toEqual(expected)
     })
@@ -243,14 +244,14 @@ describe('exblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = exblog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = exblog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(exblog.pages.read(value)).toBeUndefined()
+      expect(exblog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

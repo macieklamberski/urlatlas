@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { podcloud } from './podcloud.js'
@@ -89,7 +90,7 @@ describe('podcloud', () => {
     it('should build the podcast feed of a show', () => {
       const value = 'https://alice-podcast.lepodcast.fr/first-episode'
       const expected = 'https://alice-podcast.lepodcast.fr/rss'
-      const pageFeeds = podcloud.feeds.forUrl(value)
+      const pageFeeds = podcloud.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -97,7 +98,7 @@ describe('podcloud', () => {
     it('should keep the scheme of an http show', () => {
       const value = 'http://alice-podcast.lepodcast.fr/'
       const expected = 'http://alice-podcast.lepodcast.fr/rss'
-      const pageFeeds = podcloud.feeds.forUrl(value)
+      const pageFeeds = podcloud.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -116,7 +117,7 @@ describe('podcloud', () => {
         uri: 'https://alice-podcast.lepodcast.fr/rss',
         hint: { key: 'podcloud:podcast' },
       }
-      const pageFeeds = podcloud.feeds.forUrl(value)
+      const pageFeeds = podcloud.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('podcast')).toEqual(expected)
     })
@@ -129,7 +130,7 @@ describe('podcloud', () => {
         uri: ['https://alice-podcast.lepodcast.fr/rss', 'https://alice-podcast.lepodcast.fr/feed'],
         hint: { key: 'podcloud:podcast' },
       }
-      const pageFeeds = podcloud.feeds.forUrl(value)
+      const pageFeeds = podcloud.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('podcast')).toEqual(expected)
     })
@@ -167,14 +168,14 @@ describe('podcloud', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = podcloud.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = podcloud.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(podcloud.pages.read(value)).toBeUndefined()
+      expect(podcloud.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

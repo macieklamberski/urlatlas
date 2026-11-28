@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ning } from './ning.js'
@@ -244,7 +245,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedBuildCases: Array<[NingKey, UrlParams, string]> = [
+const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'topic',
     { topic: 'a-trail', group: 'hikers' },
@@ -630,7 +631,7 @@ describe('ning', () => {
 
   describe('getFeedUrl', () => {
     it.each(feedBuildCases)('should build the %s feed', (key, value, expected) => {
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl(key, value)).toBe(expected)
     })
@@ -638,21 +639,21 @@ describe('ning', () => {
     it('should build the topic feed without groupUrl for a topic outside a group', () => {
       const value = { topic: 'a-trail' }
       const expected = 'https://example.com/forum/topics/a-trail?feed=yes&xn_auth=no'
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('topic', value)).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic', () => {
       const value = {}
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('topic', value)).toBeUndefined()
     })
 
     it('should return undefined for the group forum feed when the group is undefined', () => {
       const value = { group: undefined }
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('forum-group', value)).toBeUndefined()
     })
@@ -661,7 +662,7 @@ describe('ning', () => {
       const value = { tag: 'road trips & hikes' }
       const expected =
         'https://example.com/profiles/blog/feed?tag=road%20trips%20%26%20hikes&xn_auth=no'
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('blog-tag', value)).toBe(expected)
     })
@@ -670,7 +671,7 @@ describe('ning', () => {
       const value = { location: 'New York' }
       const expected =
         'https://example.com/video/video/listForLocation?location=New%20York&rss=yes&xn_auth=no'
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('videos-location', value)).toBe(expected)
     })
@@ -681,7 +682,7 @@ describe('ning', () => {
         tag: 'road trips',
       }
       const expected = 'https://example.com/blog/feed/tag/road%20trips'
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('section-tag', value)).toBe(expected)
     })
@@ -689,7 +690,7 @@ describe('ning', () => {
     it('should build a feed on the host of a network subdomain', () => {
       const value = 'https://example.ning.com/group/hikers'
       const expected = 'https://example.ning.com/profiles/blog/feed?xn_auth=no'
-      const pageFeeds = ning.feeds.forUrl(value)
+      const pageFeeds = ning.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -697,7 +698,7 @@ describe('ning', () => {
     it('should keep the scheme of an http network', () => {
       const value = 'http://example.ning.com/group/hikers'
       const expected = 'http://example.ning.com/activity/log/list?fmt=rss'
-      const pageFeeds = ning.feeds.forUrl(value)
+      const pageFeeds = ning.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('activity')).toBe(expected)
     })
@@ -721,7 +722,7 @@ describe('ning', () => {
         ],
         hint: { key: 'ning:topic' },
       }
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedSpellings('topic', value)).toEqual(expected)
     })
@@ -735,7 +736,7 @@ describe('ning', () => {
         ],
         hint: { key: 'ning:forum' },
       }
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedSpellings('forum')).toEqual(expected)
     })
@@ -751,7 +752,7 @@ describe('ning', () => {
         ],
         hint: { key: 'ning:forum-group' },
       }
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedSpellings('forum-group', value)).toEqual(expected)
     })
@@ -764,7 +765,7 @@ describe('ning', () => {
         ],
         hint: { key: 'ning:videos' },
       }
-      const pageFeeds = ning.feeds.forUrl(networkUrl)
+      const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedSpellings('videos')).toEqual(expected)
     })
@@ -810,16 +811,16 @@ describe('ning', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = ning.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = ning.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(ning.pages.read(value, options)).toBeUndefined()
+      expect(ning.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

@@ -13,18 +13,18 @@ describe('definePageUrls', () => {
   it('should read a URL by the row that takes it', () => {
     const value = 'https://example.com/issues/42'
     const expected = { issueId: '42' }
-    const match = pages.read(value)
+    const match = pages.readUrl(value)
 
     expect(match?.key).toBe('issue')
-    expect(match?.params).toEqual(expected)
+    expect(match?.values).toEqual(expected)
   })
 
   it('should pass a URL a row check refuses to a looser row', () => {
     const value = 'https://example.com/issues/open'
     const expected = { username: 'issues' }
-    const match = pages.read(value)
+    const match = pages.readUrl(value)
 
     expect(match?.key).toBe('user')
-    expect(match?.params).toEqual(expected)
+    expect(match?.values).toEqual(expected)
   })
 })

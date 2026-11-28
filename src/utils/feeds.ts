@@ -1,4 +1,5 @@
 import { parseUrl } from 'trousse'
+import { defineTable } from 'urlmason'
 import type {
   FeedFormat,
   FeedHint,
@@ -7,7 +8,6 @@ import type {
   Platform,
   PlatformTableOptions,
 } from '../types.js'
-import { defineUrls } from './tables.js'
 
 type FeedPage<Key extends string> = Pick<
   FeedUrlTable<Key>,
@@ -23,7 +23,7 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  const urls = defineUrls(rows, options)
+  const urls = defineTable(rows, options)
 
   const composeHint = (key: string, format?: FeedFormat): FeedHint => {
     const hintKey = `${platform}:${key}`
@@ -48,13 +48,13 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
   }
 
   // The feed methods on a table or on the table of one page.
-  const onPage = (page: Pick<typeof urls, 'build' | 'buildAll'>): FeedPage<Key> => {
+  const onPage = (page: Pick<typeof urls, 'buildUrl' | 'buildUrls'>): FeedPage<Key> => {
     return {
-      getFeedUrl: (key, params, format, variant) => {
-        return page.build(key, params, selectRow(format, variant))
+      getFeedUrl: (key, values, format, variant) => {
+        return page.buildUrl(key, values, { select: selectRow(format, variant) })
       },
-      getFeedEntry: (key, params, format, variant) => {
-        const uri = page.build(key, params, selectRow(format, variant))
+      getFeedEntry: (key, values, format, variant) => {
+        const uri = page.buildUrl(key, values, { select: selectRow(format, variant) })
 
         if (!uri) {
           return
@@ -62,8 +62,8 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 
         return { uri, hint: composeHint(key, format) }
       },
-      getFeedSpellings: (key, params, format, variant) => {
-        const uris = page.buildAll(key, params, selectRow(format, variant))
+      getFeedSpellings: (key, values, format, variant) => {
+        const uris = page.buildUrls(key, values, { select: selectRow(format, variant) })
 
         if (uris.length === 0) {
           return
@@ -79,7 +79,7 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
     rows: urls.rows,
     ...onPage(urls),
     getFeedHint: (url) => {
-      const match = urls.read(url)
+      const match = urls.readUrl(url)
 
       if (!match) {
         return
@@ -88,9 +88,9 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
       return composeHint(match.key, match.row.format)
     },
     getMainFeedUrl: urls.getMainUrl,
-    read: urls.read,
-    forUrl: (url) => {
-      const page = urls.forUrl(url)
+    readUrl: urls.readUrl,
+    forSite: (url) => {
+      const page = urls.forSite(url)
 
       if (!page) {
         return
@@ -106,7 +106,7 @@ const trailingSlashRegex = /\/$/
 // The main URL of a feed, from the first platform whose table reads the URL.
 export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string | undefined => {
   for (const platform of platforms) {
-    if (platform.feeds.read(url)) {
+    if (platform.feeds.readUrl(url)) {
       return platform.feeds.getMainFeedUrl(url)
     }
   }

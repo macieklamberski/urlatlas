@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canalblog } from './canalblog.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -75,7 +76,7 @@ describe('canalblog', () => {
     it('should build the posts feed of a blog', () => {
       const value = 'https://alice.canalblog.com/archives/2024/05/19/12345678.html'
       const expected = 'https://alice.canalblog.com/rss'
-      const pageFeeds = canalblog.feeds.forUrl(value)
+      const pageFeeds = canalblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -83,7 +84,7 @@ describe('canalblog', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://alice.canalblog.com/'
       const expected = 'http://alice.canalblog.com/rss'
-      const pageFeeds = canalblog.feeds.forUrl(value)
+      const pageFeeds = canalblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -102,7 +103,7 @@ describe('canalblog', () => {
         uri: 'https://alice.canalblog.com/rss',
         hint: { key: 'canalblog:posts' },
       }
-      const pageFeeds = canalblog.feeds.forUrl(value)
+      const pageFeeds = canalblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('posts')).toEqual(expected)
     })
@@ -130,14 +131,14 @@ describe('canalblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = canalblog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = canalblog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(canalblog.pages.read(value)).toBeUndefined()
+      expect(canalblog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

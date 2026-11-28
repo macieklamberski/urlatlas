@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { legistar } from './legistar.js'
@@ -327,7 +328,7 @@ describe('legistar', () => {
       }
       const expected =
         'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
     })
@@ -341,7 +342,7 @@ describe('legistar', () => {
       }
       const expected =
         'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail'
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
     })
@@ -354,7 +355,7 @@ describe('legistar', () => {
       }
       const expected =
         'http://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail'
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
     })
@@ -367,7 +368,7 @@ describe('legistar', () => {
       }
       const expected =
         'https://example.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
     })
@@ -375,7 +376,7 @@ describe('legistar', () => {
     it('should return undefined for the legislation feed without a GUID', () => {
       const value = 'https://springfield.legistar.com/LegislationDetail.aspx'
       const params = { id: '1234567' }
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBeUndefined()
     })
@@ -386,7 +387,7 @@ describe('legistar', () => {
         id: 'agenda',
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBeUndefined()
     })
@@ -397,7 +398,7 @@ describe('legistar', () => {
         id: '1234567',
         guid: 'not-a-guid',
       }
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBeUndefined()
     })
@@ -423,21 +424,21 @@ describe('legistar', () => {
         uri: 'https://example.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail',
         hint: { key: 'legistar:meeting' },
       }
-      const pageFeeds = legistar.feeds.forUrl(value)
+      const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('meeting', params)).toEqual(expected)
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(legistar.feeds.forUrl(value)).toBeUndefined()
+      expect(legistar.feeds.forSite(value)).toBeUndefined()
     })
   })
 
-  describe('read', () => {
+  describe('readUrl', () => {
     it('should read a legislation feed under the root of a custom domain', () => {
       const value =
         'https://example.com/Feed.ashx?M=LD&ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217'
@@ -448,10 +449,10 @@ describe('legistar', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const feed = legistar.feeds.read(value, options)
+      const feed = legistar.feeds.readUrl(value, options)
 
       expect(feed?.key).toBe('legislation')
-      expect(feed?.params).toEqual(expected)
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should read a meeting feed with a title under the root of a custom domain', () => {
@@ -464,17 +465,17 @@ describe('legistar', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const feed = legistar.feeds.read(value, options)
+      const feed = legistar.feeds.readUrl(value, options)
 
       expect(feed?.key).toBe('meeting')
-      expect(feed?.params).toEqual(expected)
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should return undefined for a meeting feed on a custom domain without a host', () => {
       const value =
         'https://example.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
 
-      expect(legistar.feeds.read(value)).toBeUndefined()
+      expect(legistar.feeds.readUrl(value)).toBeUndefined()
     })
   })
 
@@ -535,24 +536,24 @@ describe('legistar', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(legistar.pages.read(value)).toBeUndefined()
+      expect(legistar.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

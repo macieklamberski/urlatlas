@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { powerpress } from './powerpress.js'
@@ -75,14 +76,14 @@ describe('powerpress', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the podcast feed with its hint at the origin of an episode page', () => {
       const value = 'https://example.com/an-episode/'
       const expected: FeedEntry = {
         uri: 'https://example.com/feed/podcast/',
         hint: { key: 'powerpress:podcast' },
       }
-      const pageFeeds = powerpress.feeds.forUrl(value)
+      const pageFeeds = powerpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('podcast')).toEqual(expected)
     })
@@ -95,7 +96,7 @@ describe('powerpress', () => {
         base: ['blog'],
       }
       const expected = 'https://example.com/blog/feed/podcast/'
-      const pageFeeds = powerpress.feeds.forUrl(value)
+      const pageFeeds = powerpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
     })
@@ -103,7 +104,7 @@ describe('powerpress', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.com/an-episode/'
       const expected = 'http://example.com/feed/podcast/'
-      const pageFeeds = powerpress.feeds.forUrl(value)
+      const pageFeeds = powerpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('podcast')).toBe(expected)
     })
@@ -111,7 +112,7 @@ describe('powerpress', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(powerpress.feeds.forUrl(value)).toBeUndefined()
+      expect(powerpress.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -126,16 +127,16 @@ describe('powerpress', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = powerpress.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = powerpress.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(powerpress.pages.read(value, options)).toBeUndefined()
+      expect(powerpress.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

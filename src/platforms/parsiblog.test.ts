@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { parsiblog } from './parsiblog.js'
@@ -109,7 +110,7 @@ describe('parsiblog', () => {
     it('should build the feed on parsiblog.com from an https page on parsiblog.ir', () => {
       const value = 'https://alice.parsiblog.ir/Posts/12/'
       const expected = 'http://alice.parsiblog.com/rss/'
-      const pageFeeds = parsiblog.feeds.forUrl(value)
+      const pageFeeds = parsiblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' }, 'rss')).toBe(expected)
     })
@@ -197,14 +198,14 @@ describe('parsiblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = parsiblog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = parsiblog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(parsiblog.pages.read(value)).toBeUndefined()
+      expect(parsiblog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

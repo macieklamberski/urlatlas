@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { isProgrammer } from './isProgrammer.js'
@@ -152,11 +153,11 @@ describe('isProgrammer', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed of the blog a page is on', () => {
       const value = 'http://joe.is-programmer.com/'
       const expected = 'http://joe.is-programmer.com/feed'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -164,7 +165,7 @@ describe('isProgrammer', () => {
     it('should build the posts feed over http for an https page', () => {
       const value = 'https://joe.is-programmer.com/'
       const expected = 'http://joe.is-programmer.com/feed'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -172,7 +173,7 @@ describe('isProgrammer', () => {
     it('should write a mixed-case host in lowercase', () => {
       const value = 'http://Joe.is-programmer.com/'
       const expected = 'http://joe.is-programmer.com/feed'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -181,7 +182,7 @@ describe('isProgrammer', () => {
       const value = 'http://joe.is-programmer.com/posts/17753.html'
       const params = { postId: '17753' }
       const expected = 'http://joe.is-programmer.com/posts/17753.rss'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
     })
@@ -189,7 +190,7 @@ describe('isProgrammer', () => {
     it('should return undefined for the post comments feed without a post id', () => {
       const value = 'http://joe.is-programmer.com/'
       const params = {}
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
     })
@@ -197,7 +198,7 @@ describe('isProgrammer', () => {
     it('should return undefined for a word in place of the post id', () => {
       const value = 'http://joe.is-programmer.com/'
       const params = { postId: 'first-post' }
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
     })
@@ -205,7 +206,7 @@ describe('isProgrammer', () => {
     it('should build the comments feed of a blog', () => {
       const value = 'http://joe.is-programmer.com/'
       const expected = 'http://joe.is-programmer.com/comments.rss'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
@@ -213,7 +214,7 @@ describe('isProgrammer', () => {
     it('should build the messages feed of a blog', () => {
       const value = 'http://joe.is-programmer.com/'
       const expected = 'http://joe.is-programmer.com/messages.rss'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('messages')).toBe(expected)
     })
@@ -221,7 +222,7 @@ describe('isProgrammer', () => {
     it('should build the site feed of a blog', () => {
       const value = 'http://joe.is-programmer.com/'
       const expected = 'http://joe.is-programmer.com/site.rss'
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
     })
@@ -238,7 +239,7 @@ describe('isProgrammer', () => {
         ],
         hint: { key: 'is-programmer:posts' },
       }
-      const pageFeeds = isProgrammer.feeds.forUrl(value)
+      const pageFeeds = isProgrammer.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
     })
@@ -270,14 +271,14 @@ describe('isProgrammer', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = isProgrammer.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = isProgrammer.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(isProgrammer.pages.read(value)).toBeUndefined()
+      expect(isProgrammer.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

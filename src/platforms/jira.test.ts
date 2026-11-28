@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jira } from './jira.js'
@@ -521,11 +522,11 @@ describe('jira', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the site feed at the origin of a Cloud page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/activity'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('site')
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site')
 
       expect(feedUrl).toBe(expected)
     })
@@ -533,7 +534,7 @@ describe('jira', () => {
     it('should build the project feed at the origin of a Cloud page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/activity?key=ABC'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('project', { key: 'ABC' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { key: 'ABC' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -541,7 +542,7 @@ describe('jira', () => {
     it('should build the issue feed at the origin of a Cloud page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC-1/ABC-1.xml'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('issue', { key: 'ABC', number: '1' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('issue', { key: 'ABC', number: '1' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -549,7 +550,7 @@ describe('jira', () => {
     it('should build under the scheme of an http Cloud page', () => {
       const value = 'http://acme.atlassian.net/browse/ABC-1'
       const expected = 'http://acme.atlassian.net/activity?key=ABC'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('project', { key: 'ABC' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { key: 'ABC' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -557,7 +558,7 @@ describe('jira', () => {
     it('should build at the origin of a Data Center page', () => {
       const value = 'https://jira.example.org/browse/ABC-1'
       const expected = 'https://jira.example.org/activity?key=ABC'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('project', { key: 'ABC' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { key: 'ABC' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -570,7 +571,7 @@ describe('jira', () => {
         base: ['jira'],
       }
       const expected = 'https://example.org/jira/activity'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('site', params)
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -578,7 +579,7 @@ describe('jira', () => {
     it('should build at the origin of the page for a base left undefined', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/activity'
-      const feedUrl = jira.feeds.forUrl(value)?.getFeedUrl('site', { base: undefined })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site', { base: undefined })
 
       expect(feedUrl).toBe(expected)
     })
@@ -586,32 +587,32 @@ describe('jira', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(jira.pages.read(value)).toBeUndefined()
+      expect(jira.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = jira.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

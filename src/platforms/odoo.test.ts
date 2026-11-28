@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { odoo } from './odoo.js'
@@ -125,7 +126,7 @@ describe('odoo', () => {
     it('should build the blog feed on a database subdomain', () => {
       const value = { blog: 'news-1' }
       const expected = 'https://acme.odoo.com/blog/news-1/feed'
-      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/blog/news-1/a-post-12')
+      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/blog/news-1/a-post-12')
 
       expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
     })
@@ -133,7 +134,7 @@ describe('odoo', () => {
     it('should keep the http scheme and drop the language prefix of the page', () => {
       const value = { blog: 'news-1' }
       const expected = 'http://acme.odoo.com/blog/news-1/feed'
-      const pageFeeds = odoo.feeds.forUrl('http://acme.odoo.com/fr/blog/news-1')
+      const pageFeeds = odoo.feeds.forSite('http://acme.odoo.com/fr/blog/news-1')
 
       expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
     })
@@ -141,7 +142,7 @@ describe('odoo', () => {
     it('should build the blog feed on a custom domain', () => {
       const value = { blog: 'news-1' }
       const expected = 'https://www.example.com/blog/news-1/feed'
-      const pageFeeds = odoo.feeds.forUrl('https://www.example.com/blog/news-1')
+      const pageFeeds = odoo.feeds.forSite('https://www.example.com/blog/news-1')
 
       expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
     })
@@ -149,14 +150,14 @@ describe('odoo', () => {
     it('should encode a space in a blog', () => {
       const value = { blog: 'our news-1' }
       const expected = 'https://acme.odoo.com/blog/our%20news-1/feed'
-      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/')
+      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
 
       expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a blog', () => {
       const value = {}
-      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/')
+      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
 
       expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBeUndefined()
     })
@@ -175,7 +176,7 @@ describe('odoo', () => {
         uri: 'https://acme.odoo.com/blog/news-1/feed',
         hint: { key: 'odoo:blog', format: 'atom' },
       }
-      const pageFeeds = odoo.feeds.forUrl('https://acme.odoo.com/blog/news-1')
+      const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/blog/news-1')
 
       expect(pageFeeds?.getFeedEntry('blog', value, 'atom')).toEqual(expected)
     })
@@ -216,16 +217,16 @@ describe('odoo', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = odoo.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = odoo.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(odoo.pages.read(value, options)).toBeUndefined()
+      expect(odoo.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

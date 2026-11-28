@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { skycms } from './skycms.js'
@@ -68,7 +69,7 @@ describe('skycms', () => {
         slug: 'miasto-i-gmina',
       }
       const expected = 'https://example.com/rss/2503/miasto-i-gmina.html'
-      const pageFeeds = skycms.feeds.forUrl(value)
+      const pageFeeds = skycms.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
     })
@@ -80,7 +81,7 @@ describe('skycms', () => {
         slug: 'ogloszenia',
       }
       const expected = 'http://bip.example.org/rss/2571/ogloszenia.html'
-      const pageFeeds = skycms.feeds.forUrl(value)
+      const pageFeeds = skycms.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
     })
@@ -92,7 +93,7 @@ describe('skycms', () => {
         slug: 'zażółć',
       }
       const expected = 'https://example.com/rss/2503/za%C5%BC%C3%B3%C5%82%C4%87.html'
-      const pageFeeds = skycms.feeds.forUrl(value)
+      const pageFeeds = skycms.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
     })
@@ -100,7 +101,7 @@ describe('skycms', () => {
     it('should return undefined for a page without a slug', () => {
       const value = 'https://example.com/'
       const params = { pageId: '2503' }
-      const pageFeeds = skycms.feeds.forUrl(value)
+      const pageFeeds = skycms.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBeUndefined()
     })
@@ -126,7 +127,7 @@ describe('skycms', () => {
         uri: 'https://example.com/rss/2503/miasto-i-gmina.html',
         hint: { key: 'skycms:page', format: 'rss' },
       }
-      const pageFeeds = skycms.feeds.forUrl(value)
+      const pageFeeds = skycms.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('page', params, 'rss')).toEqual(expected)
     })
@@ -145,17 +146,17 @@ describe('skycms', () => {
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = skycms.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = skycms.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(skycms.pages.read(value, options)).toBeUndefined()
+      expect(skycms.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

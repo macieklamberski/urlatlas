@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { instatus } from './instatus.js'
@@ -177,11 +178,11 @@ describe('instatus', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the history feed on the host of a status page', () => {
       const value = 'https://status.example.com/default/cmsg8106700fq1aoau4cl0ddt'
       const expected = 'https://status.example.com/history.rss'
-      const pageFeeds = instatus.feeds.forUrl(value)
+      const pageFeeds = instatus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', {}, 'rss')).toBe(expected)
     })
@@ -189,7 +190,7 @@ describe('instatus', () => {
     it('should build the history feed without the language of a translated page', () => {
       const value = 'https://status.example.com/zh-tw/history/1'
       const expected = 'https://status.example.com/history.atom'
-      const pageFeeds = instatus.feeds.forUrl(value)
+      const pageFeeds = instatus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('history', {}, 'atom')).toBe(expected)
     })
@@ -227,14 +228,14 @@ describe('instatus', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = instatus.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = instatus.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(instatus.pages.read(value)).toBeUndefined()
+      expect(instatus.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

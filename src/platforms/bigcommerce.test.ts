@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedFormat, UrlMatch, UrlParams, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigcommerce } from './bigcommerce.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -104,7 +105,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedBuildCases: Array<[BigcommerceKey, FeedFormat, UrlParams, string]> = [
+const feedBuildCases: Array<[BigcommerceKey, FeedFormat, UrlValues, string]> = [
   [
     'category-new-products',
     'rss',
@@ -312,7 +313,7 @@ describe('bigcommerce', () => {
 
   describe('getFeedUrl', () => {
     it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
     })
@@ -320,7 +321,7 @@ describe('bigcommerce', () => {
     it('should keep the scheme of an http store', () => {
       const value = 'http://alice.mybigcommerce.com/'
       const expected = 'http://alice.mybigcommerce.com/rss.php?type=rss'
-      const pageFeeds = bigcommerce.feeds.forUrl(value)
+      const pageFeeds = bigcommerce.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('new-products', undefined, 'rss')).toBe(expected)
     })
@@ -329,7 +330,7 @@ describe('bigcommerce', () => {
       const value = { query: 'red hat' }
       const expected =
         'https://www.example.com/rss.php?action=searchproducts&search_query=red%20hat&type=rss'
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedUrl('search', value, 'rss')).toBe(expected)
     })
@@ -338,21 +339,21 @@ describe('bigcommerce', () => {
       const value = { query: 'hats & caps' }
       const expected =
         'https://www.example.com/rss.php?action=searchproducts&search_query=hats%20%26%20caps&type=atom'
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedUrl('search', value, 'atom')).toBe(expected)
     })
 
     it('should return undefined for a category feed without a category id', () => {
       const value = {}
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the category id', () => {
       const value = { categoryId: 'shoes' }
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
     })
@@ -371,7 +372,7 @@ describe('bigcommerce', () => {
         uri: ['https://www.example.com/rss.php?type=rss', 'https://www.example.com/rss.php'],
         hint: { key: 'bigcommerce:new-products', format: 'rss' },
       }
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedSpellings('new-products', value, 'rss')).toEqual(expected)
     })
@@ -382,13 +383,13 @@ describe('bigcommerce', () => {
         uri: 'https://www.example.com/rss.php?type=atom',
         hint: { key: 'bigcommerce:new-products', format: 'atom' },
       }
-      const pageFeeds = bigcommerce.feeds.forUrl(storeUrl)
+      const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
       expect(pageFeeds?.getFeedSpellings('new-products', value, 'atom')).toEqual(expected)
     })
   })
 
-  describe('read', () => {
+  describe('readUrl', () => {
     it('should read a category new products RSS feed on a store domain', () => {
       const value = 'https://www.example.com/rss.php?categoryid=153033&type=rss'
       const options = { isAnyHost: true }
@@ -397,11 +398,11 @@ describe('bigcommerce', () => {
         scheme: 'https',
         host: 'www.example.com',
       }
-      const feed = bigcommerce.feeds.read(value, options)
+      const feed = bigcommerce.feeds.readUrl(value, options)
 
       expect(feed?.key).toBe('category-new-products')
       expect(feed?.row.format).toBe('rss')
-      expect(feed?.params).toEqual(expected)
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should read a category new products Atom feed on a store domain', () => {
@@ -412,11 +413,11 @@ describe('bigcommerce', () => {
         scheme: 'https',
         host: 'www.example.com',
       }
-      const feed = bigcommerce.feeds.read(value, options)
+      const feed = bigcommerce.feeds.readUrl(value, options)
 
       expect(feed?.key).toBe('category-new-products')
       expect(feed?.row.format).toBe('atom')
-      expect(feed?.params).toEqual(expected)
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should read a category popular products RSS feed on a store domain', () => {
@@ -428,11 +429,11 @@ describe('bigcommerce', () => {
         scheme: 'https',
         host: 'www.example.com',
       }
-      const feed = bigcommerce.feeds.read(value, options)
+      const feed = bigcommerce.feeds.readUrl(value, options)
 
       expect(feed?.key).toBe('category-popular-products')
       expect(feed?.row.format).toBe('rss')
-      expect(feed?.params).toEqual(expected)
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should read a category popular products Atom feed on a store domain', () => {
@@ -444,18 +445,18 @@ describe('bigcommerce', () => {
         scheme: 'https',
         host: 'www.example.com',
       }
-      const feed = bigcommerce.feeds.read(value, options)
+      const feed = bigcommerce.feeds.readUrl(value, options)
 
       expect(feed?.key).toBe('category-popular-products')
       expect(feed?.row.format).toBe('atom')
-      expect(feed?.params).toEqual(expected)
+      expect(feed?.values).toEqual(expected)
     })
 
     it('should return undefined for category 0 on a store domain', () => {
       const value = 'https://www.example.com/rss.php?categoryid=0&type=rss'
       const options = { isAnyHost: true }
 
-      expect(bigcommerce.feeds.read(value, options)).toBeUndefined()
+      expect(bigcommerce.feeds.readUrl(value, options)).toBeUndefined()
     })
   })
 
@@ -505,16 +506,16 @@ describe('bigcommerce', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = bigcommerce.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = bigcommerce.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(bigcommerce.pages.read(value, options)).toBeUndefined()
+      expect(bigcommerce.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

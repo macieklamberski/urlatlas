@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { hautetfort } from './hautetfort.js'
@@ -173,7 +173,7 @@ describe('hautetfort', () => {
       const value = 'http://alice.hautetfort.com/'
       const params = {}
       const expected = 'http://alice.hautetfort.com/atom.xml'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -182,7 +182,7 @@ describe('hautetfort', () => {
       const value = 'http://alice.hautetfort.com/'
       const params = {}
       const expected = 'http://alice.hautetfort.com/index.rss'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -191,7 +191,7 @@ describe('hautetfort', () => {
       const value = 'https://alice.hautetfort.com/'
       const params = {}
       const expected = 'http://alice.hautetfort.com/atom.xml'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -200,7 +200,7 @@ describe('hautetfort', () => {
       const value = 'https://alice.hautetfort.com/histoire/'
       const params = { category: 'histoire' }
       const expected = 'http://alice.hautetfort.com/histoire/index.rss'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
     })
@@ -209,7 +209,7 @@ describe('hautetfort', () => {
       const value = 'http://grace.blogspirit.com/'
       const params = { category: 'dans le 18eme' }
       const expected = 'http://grace.blogspirit.com/dans%20le%2018eme/index.rss'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
     })
@@ -218,7 +218,7 @@ describe('hautetfort', () => {
       const value = 'http://dave.blog.blogspirit-business.com/'
       const params = {}
       const expected = 'http://dave.blog.blogspirit-business.com/index.rss'
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -226,7 +226,7 @@ describe('hautetfort', () => {
     it('should return undefined for the category feed without a category', () => {
       const value = 'http://grace.blogspirit.com/'
       const params = {}
-      const pageFeeds = hautetfort.feeds.forUrl(value)
+      const pageFeeds = hautetfort.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBeUndefined()
     })
@@ -246,14 +246,14 @@ describe('hautetfort', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hautetfort.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = hautetfort.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(hautetfort.pages.read(value)).toBeUndefined()
+      expect(hautetfort.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

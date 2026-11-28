@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { wildApricot } from './wildApricot.js'
@@ -261,7 +262,7 @@ describe('wildApricot', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the feed of a blog module at the origin of a page', () => {
       const value = 'https://alice.wildapricot.org/news'
       const params = {
@@ -269,7 +270,7 @@ describe('wildApricot', () => {
         id: '67890',
       }
       const expected = 'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS'
-      const pageFeeds = wildApricot.feeds.forUrl(value)
+      const pageFeeds = wildApricot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -281,7 +282,7 @@ describe('wildApricot', () => {
         id: '67890',
       }
       const expected = 'http://example.org/page-12345/EventModule/67890/RSS'
-      const pageFeeds = wildApricot.feeds.forUrl(value)
+      const pageFeeds = wildApricot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('events', params)).toBe(expected)
     })
@@ -290,7 +291,7 @@ describe('wildApricot', () => {
       const value = 'https://alice.wildapricot.org/news'
       const params = { page: '12345' }
       const expected = 'https://alice.wildapricot.org/page-12345/RSS'
-      const pageFeeds = wildApricot.feeds.forUrl(value)
+      const pageFeeds = wildApricot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', params)).toBe(expected)
     })
@@ -299,7 +300,7 @@ describe('wildApricot', () => {
       const value = 'http://example.org/news'
       const params = { page: '12345' }
       const expected = 'http://example.org/page-12345/RSS'
-      const pageFeeds = wildApricot.feeds.forUrl(value)
+      const pageFeeds = wildApricot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('page', params)).toBe(expected)
     })
@@ -310,7 +311,7 @@ describe('wildApricot', () => {
       const value = 'https://alice.wildapricot.org/news'
       const params = {
         page: '12345',
-        path: 'news',
+        name: 'news',
       }
       const expected: FeedEntry = {
         uri: [
@@ -322,7 +323,19 @@ describe('wildApricot', () => {
         ],
         hint: { key: 'wild-apricot:page' },
       }
-      const pageFeeds = wildApricot.feeds.forUrl(value)
+      const pageFeeds = wildApricot.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+    })
+
+    it('should build no spelling under a path given as a list of segments', () => {
+      const value = 'https://alice.wildapricot.org/events/RSS'
+      const params = { path: ['events', 'RSS'] }
+      const expected: FeedEntry = {
+        uri: ['https://alice.wildapricot.org/RSS', 'https://alice.wildapricot.org/widget/RSS'],
+        hint: { key: 'wild-apricot:page' },
+      }
+      const pageFeeds = wildApricot.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
     })
@@ -344,16 +357,16 @@ describe('wildApricot', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = wildApricot.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = wildApricot.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(wildApricot.pages.read(value, options)).toBeUndefined()
+      expect(wildApricot.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

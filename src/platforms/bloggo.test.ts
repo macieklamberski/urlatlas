@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggo } from './bloggo.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -115,7 +115,7 @@ describe('bloggo', () => {
     it('should build the posts feed of the blog a post page is on', () => {
       const value = 'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/'
       const expected = 'https://dave.bloggo.nu/feed/'
-      const pageFeeds = bloggo.feeds.forUrl(value)
+      const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -123,7 +123,7 @@ describe('bloggo', () => {
     it('should keep the scheme of an http blog', () => {
       const value = 'http://dave.bloggo.nu/'
       const expected = 'http://dave.bloggo.nu/feed/'
-      const pageFeeds = bloggo.feeds.forUrl(value)
+      const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -132,7 +132,7 @@ describe('bloggo', () => {
       const value = 'https://dave.bloggo.nu/'
       const params = { slug: 'Vitsippan-ute-i-backarna-star-' }
       const expected = 'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/'
-      const pageFeeds = bloggo.feeds.forUrl(value)
+      const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
     })
@@ -141,7 +141,7 @@ describe('bloggo', () => {
       const value = 'https://dave.bloggo.nu/'
       const params = { slug: 'Mörkbladiga fläder' }
       const expected = 'https://dave.bloggo.nu/M%C3%B6rkbladiga%20fl%C3%A4der/feed/'
-      const pageFeeds = bloggo.feeds.forUrl(value)
+      const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
     })
@@ -149,7 +149,7 @@ describe('bloggo', () => {
     it('should return undefined for the post comments feed without a slug', () => {
       const value = 'https://dave.bloggo.nu/'
       const params = {}
-      const pageFeeds = bloggo.feeds.forUrl(value)
+      const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
     })
@@ -157,7 +157,7 @@ describe('bloggo', () => {
     it('should return undefined for the post comments feed of the about page', () => {
       const value = 'https://dave.bloggo.nu/'
       const params = { slug: 'about' }
-      const pageFeeds = bloggo.feeds.forUrl(value)
+      const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
     })
@@ -175,14 +175,14 @@ describe('bloggo', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bloggo.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bloggo.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bloggo.pages.read(value)).toBeUndefined()
+      expect(bloggo.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

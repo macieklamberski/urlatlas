@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { sakuraBlog } from './sakuraBlog.js'
@@ -107,7 +108,7 @@ describe('sakuraBlog', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
       const expected = 'http://alice.sblo.jp/index20.rdf'
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+      const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -116,7 +117,7 @@ describe('sakuraBlog', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
       const expected = 'http://alice.sblo.jp/index.rdf'
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+      const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
     })
@@ -134,7 +135,7 @@ describe('sakuraBlog', () => {
         uri: ['http://alice.sblo.jp/index20.rdf', 'https://alice.sblo.jp/rss.xml'],
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+      const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
@@ -146,7 +147,7 @@ describe('sakuraBlog', () => {
         uri: ['http://alice.sblo.jp/index20.rdf', 'https://alice.sblo.jp/rss.xml'],
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+      const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
@@ -158,17 +159,17 @@ describe('sakuraBlog', () => {
         uri: 'http://alice.sblo.jp/index.rdf',
         hint: { key: 'sakura-blog:posts', format: 'rdf' },
       }
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
+      const pageFeeds = sakuraBlog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rdf')).toEqual(expected)
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(sakuraBlog.feeds.forUrl(value)).toBeUndefined()
+      expect(sakuraBlog.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -180,14 +181,14 @@ describe('sakuraBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sakuraBlog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = sakuraBlog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(sakuraBlog.pages.read(value)).toBeUndefined()
+      expect(sakuraBlog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

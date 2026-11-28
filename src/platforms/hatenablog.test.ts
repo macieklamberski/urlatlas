@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { hatenablog } from './hatenablog.js'
@@ -198,7 +199,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/entry/2024/01/01/hello'
       const params = {}
       const expected = 'https://alice.hatenablog.com/rss'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -207,7 +208,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = {}
       const expected = 'https://alice.hatenablog.com/feed'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -216,7 +217,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { category: 'お米' }
       const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
     })
@@ -225,7 +226,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { category: '%E3%81%8A%E7%B1%B3' }
       const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
     })
@@ -234,7 +235,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { category: 'Newtonsoft.Json' }
       const expected = 'https://alice.hatenablog.com/feed/category/Newtonsoft.Json'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
     })
@@ -243,7 +244,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { author: 'dave' }
       const expected = 'https://alice.hatenablog.com/rss/author/dave'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('author', params, 'rss')).toBe(expected)
     })
@@ -252,7 +253,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = { author: 'erin-editors' }
       const expected = 'https://alice.hatenablog.com/feed/author/erin-editors'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('author', params, 'atom')).toBe(expected)
     })
@@ -261,7 +262,7 @@ describe('hatenablog', () => {
       const value = 'http://alice.hatenablog.com/'
       const params = {}
       const expected = 'http://alice.hatenablog.com/rss'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -270,7 +271,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hateblo.jp/'
       const params = {}
       const expected = 'https://alice.hateblo.jp/feed'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -279,7 +280,7 @@ describe('hatenablog', () => {
       const value = 'https://alice.hatenadiary.org/'
       const params = {}
       const expected = 'https://alice.hatenadiary.org/rss'
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
@@ -287,7 +288,7 @@ describe('hatenablog', () => {
     it('should return undefined for the category feed without a category', () => {
       const value = 'https://alice.hatenablog.com/'
       const params = {}
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
     })
@@ -307,7 +308,7 @@ describe('hatenablog', () => {
         uri: 'https://alice.hatenablog.com/rss/author/dave',
         hint: { key: 'hatenablog:author', format: 'rss' },
       }
-      const pageFeeds = hatenablog.feeds.forUrl(value)
+      const pageFeeds = hatenablog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('author', params, 'rss')).toEqual(expected)
     })
@@ -321,14 +322,14 @@ describe('hatenablog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hatenablog.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = hatenablog.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(hatenablog.pages.read(value)).toBeUndefined()
+      expect(hatenablog.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

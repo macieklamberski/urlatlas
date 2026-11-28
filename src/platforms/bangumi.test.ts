@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bangumi } from './bangumi.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -102,12 +103,12 @@ describe('bangumi', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the collections feed on the host of a user page', () => {
       const value = 'https://bgm.tv/user/alice'
       const params = { username: 'alice' }
       const expected = 'https://bgm.tv/feed/user/alice/interests'
-      const feedUrl = bangumi.feeds.forUrl(value)?.getFeedUrl('collections', params)
+      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('collections', params)
 
       expect(feedUrl).toBe(expected)
     })
@@ -116,14 +117,14 @@ describe('bangumi', () => {
       const value = 'https://bangumi.tv/user/alice'
       const params = { username: 'alice' }
       const expected = 'https://bgm.tv/feed/user/alice/timeline'
-      const feedUrl = bangumi.feeds.forUrl(value)?.getFeedUrl('timeline', params)
+      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('timeline', params)
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the timeline feed without a username', () => {
       const value = 'https://bgm.tv/'
-      const feedUrl = bangumi.feeds.forUrl(value)?.getFeedUrl('timeline')
+      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('timeline')
 
       expect(feedUrl).toBeUndefined()
     })
@@ -131,7 +132,7 @@ describe('bangumi', () => {
     it('should build the blog feed over https for a page over http', () => {
       const value = 'http://bangumi.tv/'
       const expected = 'https://bgm.tv/feed/blog/all'
-      const feedUrl = bangumi.feeds.forUrl(value)?.getFeedUrl('blog')
+      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('blog')
 
       expect(feedUrl).toBe(expected)
     })
@@ -142,7 +143,7 @@ describe('bangumi', () => {
         uri: 'https://bgm.tv/feed/blog/all',
         hint: { key: 'bangumi:blog' },
       }
-      const feedEntry = bangumi.feeds.forUrl(value)?.getFeedEntry('blog')
+      const feedEntry = bangumi.feeds.forSite(value)?.getFeedEntry('blog')
 
       expect(feedEntry).toEqual(expected)
     })
@@ -150,7 +151,7 @@ describe('bangumi', () => {
     it('should return undefined for a value that is no URL', () => {
       const value = 'not a url'
 
-      expect(bangumi.feeds.forUrl(value)).toBeUndefined()
+      expect(bangumi.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -184,14 +185,14 @@ describe('bangumi', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bangumi.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = bangumi.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(bangumi.pages.read(value)).toBeUndefined()
+      expect(bangumi.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

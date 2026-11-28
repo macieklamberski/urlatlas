@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { forumotion } from './forumotion.js'
@@ -324,12 +325,12 @@ describe('forumotion', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the forum feed on the host of a forum page', () => {
       const value = 'https://alice.forumotion.com/f12-general'
       const params = { forumId: '12' }
       const expected = 'https://alice.forumotion.com/feed/?f=12&type=atom'
-      const pageFeeds = forumotion.feeds.forUrl(value)
+      const pageFeeds = forumotion.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params, 'atom')).toBe(expected)
     })
@@ -337,7 +338,7 @@ describe('forumotion', () => {
     it('should build the latest topics feed under the scheme of a page on its own domain', () => {
       const value = 'http://forum.example.org/t5-welcome'
       const expected = 'http://forum.example.org/feed/'
-      const pageFeeds = forumotion.feeds.forUrl(value)
+      const pageFeeds = forumotion.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest-topics', {}, 'rss')).toBe(expected)
     })
@@ -375,24 +376,24 @@ describe('forumotion', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(forumotion.pages.read(value)).toBeUndefined()
+      expect(forumotion.pages.readUrl(value)).toBeUndefined()
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.read(value, options)
+        const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.readUrl(value, options)
 
         expect(page?.key).toBe(key)
-        expect(page?.params).toEqual(params)
+        expect(page?.values).toEqual(params)
       },
     )
   })

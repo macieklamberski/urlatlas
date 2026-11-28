@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { alloforum } from './alloforum.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -163,7 +164,7 @@ describe('alloforum', () => {
     it('should build the latest topics feed of a forum', () => {
       const value = 'https://example.alloforum.com/'
       const expected = 'https://example.alloforum.com/derniers-sujets.xml'
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest-topics')).toBe(expected)
     })
@@ -171,7 +172,7 @@ describe('alloforum', () => {
     it('should keep the scheme of an http forum', () => {
       const value = 'http://1234.alloforum.com/'
       const expected = 'http://1234.alloforum.com/derniers-sujets.xml'
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('latest-topics')).toBe(expected)
     })
@@ -183,7 +184,7 @@ describe('alloforum', () => {
         categoryId: '12',
       }
       const expected = 'https://example.alloforum.com/derniers-sujets-sample-category-c12.xml'
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
     })
@@ -198,7 +199,7 @@ describe('alloforum', () => {
       }
       const expected =
         'https://example.alloforum.com/derniers-sujets-sample-category-c12-sample-board-s34.xml'
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('subcategory', params)).toBe(expected)
     })
@@ -206,7 +207,7 @@ describe('alloforum', () => {
     it('should return undefined for a category without its id', () => {
       const value = 'https://example.alloforum.com/'
       const params = { slug: 'sample-category' }
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params)).toBeUndefined()
     })
@@ -217,7 +218,7 @@ describe('alloforum', () => {
         slug: 'sample-category',
         categoryId: '12',
       }
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('subcategory', params)).toBeUndefined()
     })
@@ -230,7 +231,7 @@ describe('alloforum', () => {
         subcategorySlug: 'sample-board',
         subcategoryId: 'abc',
       }
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('subcategory', params)).toBeUndefined()
     })
@@ -253,7 +254,7 @@ describe('alloforum', () => {
         uri: 'https://example.alloforum.com/derniers-sujets-sample-category-c12.xml',
         hint: { key: 'alloforum:category' },
       }
-      const pageFeeds = alloforum.feeds.forUrl(value)
+      const pageFeeds = alloforum.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('category', params)).toEqual(expected)
     })
@@ -275,14 +276,14 @@ describe('alloforum', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = alloforum.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = alloforum.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(alloforum.pages.read(value)).toBeUndefined()
+      expect(alloforum.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

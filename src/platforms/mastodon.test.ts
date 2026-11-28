@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { mastodon } from './mastodon.js'
@@ -173,7 +174,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/@Bob'
       const params = { username: 'Bob' }
       const expected = 'https://example.com/@Bob.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -182,7 +183,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/@bob@example.org'
       const params = { username: 'bob@example.org' }
       const expected = 'https://example.com/@bob@example.org.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -191,7 +192,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/@Bob'
       const params = { username: 'a b' }
       const expected = 'https://example.com/@a%20b.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
     })
@@ -199,7 +200,7 @@ describe('mastodon', () => {
     it('should return undefined for the posts feed without a username', () => {
       const value = 'https://example.com/@Bob'
       const params = {}
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
     })
@@ -208,7 +209,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/@Bob/with_replies'
       const params = { username: 'Bob' }
       const expected = 'https://example.com/@Bob/with_replies.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('replies', params)).toBe(expected)
     })
@@ -216,7 +217,7 @@ describe('mastodon', () => {
     it('should return undefined for the replies feed without a username', () => {
       const value = 'https://example.com/@Bob/with_replies'
       const params = {}
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('replies', params)).toBeUndefined()
     })
@@ -225,7 +226,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/@Bob/media'
       const params = { username: 'Bob' }
       const expected = 'https://example.com/@Bob/media.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('media', params)).toBe(expected)
     })
@@ -233,7 +234,7 @@ describe('mastodon', () => {
     it('should return undefined for the media feed without a username', () => {
       const value = 'https://example.com/@Bob/media'
       const params = {}
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('media', params)).toBeUndefined()
     })
@@ -245,7 +246,7 @@ describe('mastodon', () => {
         tag: 'mastodev',
       }
       const expected = 'https://example.com/@Bob/tagged/mastodev.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tagged', params)).toBe(expected)
     })
@@ -253,7 +254,7 @@ describe('mastodon', () => {
     it('should return undefined for the tagged feed without a tag', () => {
       const value = 'https://example.com/@Bob'
       const params = { username: 'Bob' }
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tagged', params)).toBeUndefined()
     })
@@ -261,7 +262,7 @@ describe('mastodon', () => {
     it('should return undefined for the tagged feed without a username', () => {
       const value = 'https://example.com/tags/mastodev'
       const params = { tag: 'mastodev' }
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tagged', params)).toBeUndefined()
     })
@@ -270,7 +271,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/tags/javascript'
       const params = { tag: 'javascript' }
       const expected = 'https://example.com/tags/javascript.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -279,7 +280,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/tags/caf%C3%A9'
       const params = { tag: 'café' }
       const expected = 'https://example.com/tags/caf%C3%A9.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -288,7 +289,7 @@ describe('mastodon', () => {
       const value = 'https://example.com/tags/javascript'
       const params = { tag: 'a/b' }
       const expected = 'https://example.com/tags/a%2Fb.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -296,7 +297,7 @@ describe('mastodon', () => {
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://example.com/tags/javascript'
       const params = {}
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
     })
@@ -305,7 +306,7 @@ describe('mastodon', () => {
       const value = 'http://example.org/tags/hugo/'
       const params = { tag: 'hugo' }
       const expected = 'http://example.org/tags/hugo.rss'
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
     })
@@ -339,17 +340,17 @@ describe('mastodon', () => {
         uri: 'https://example.com/@Bob/tagged/mastodev.rss',
         hint: { key: 'mastodon:tagged' },
       }
-      const pageFeeds = mastodon.feeds.forUrl(value)
+      const pageFeeds = mastodon.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('tagged', params)).toEqual(expected)
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should return undefined for a URL that does not parse', () => {
       const value = 'not-a-url'
 
-      expect(mastodon.feeds.forUrl(value)).toBeUndefined()
+      expect(mastodon.feeds.forSite(value)).toBeUndefined()
     })
   })
 
@@ -364,16 +365,16 @@ describe('mastodon', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = mastodon.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = mastodon.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
-      expect(mastodon.pages.read(value, options)).toBeUndefined()
+      expect(mastodon.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

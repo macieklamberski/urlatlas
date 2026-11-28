@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { wix } from './wix.js'
@@ -188,12 +189,12 @@ describe('wix', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the blog feed under the site path of a free site page', () => {
       const value = 'https://alice.wixsite.com/mysite/post/hello'
       const params = { site: 'mysite' }
       const expected = 'https://alice.wixsite.com/mysite/blog-feed.xml'
-      const pageFeeds = wix.feeds.forUrl(value)
+      const pageFeeds = wix.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -202,7 +203,7 @@ describe('wix', () => {
       const value = 'https://alice.wixstudio.com/mysite/post/hello'
       const params = { site: 'mysite' }
       const expected = 'https://alice.wixstudio.com/mysite/blog-feed.xml'
-      const pageFeeds = wix.feeds.forUrl(value)
+      const pageFeeds = wix.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
@@ -210,7 +211,7 @@ describe('wix', () => {
     it('should build the blog feed at the root of a page on its own domain', () => {
       const value = 'https://www.example.com/post/a-post'
       const expected = 'https://www.example.com/blog-feed.xml'
-      const pageFeeds = wix.feeds.forUrl(value)
+      const pageFeeds = wix.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -218,7 +219,7 @@ describe('wix', () => {
     it('should keep the http scheme of a page on its own domain', () => {
       const value = 'http://www.example.com/post/a-post'
       const expected = 'http://www.example.com/blog-feed.xml'
-      const pageFeeds = wix.feeds.forUrl(value)
+      const pageFeeds = wix.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog')).toBe(expected)
     })
@@ -256,14 +257,14 @@ describe('wix', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(wix.pages.read(value)).toBeUndefined()
+      expect(wix.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { twoday } from './twoday.js'
@@ -194,7 +195,7 @@ describe('twoday', () => {
     it('should build the posts feed of the blog a page is on', () => {
       const value = 'https://alice.twoday.net/stories/1022710479/'
       const expected = 'https://alice.twoday.net/rss'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -202,7 +203,7 @@ describe('twoday', () => {
     it('should build the summary feed of the blog a page is on', () => {
       const value = 'https://alice.twoday.net/'
       const expected = 'https://alice.twoday.net/summary.rdf'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('summary')).toBe(expected)
     })
@@ -211,7 +212,7 @@ describe('twoday', () => {
       const value = 'https://alice.twoday.net/topics/Reisen/'
       const params = { topic: 'Reisen' }
       const expected = 'https://alice.twoday.net/topics/Reisen/index.rdf'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
     })
@@ -220,7 +221,7 @@ describe('twoday', () => {
       const value = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/'
       const params = { topic: 'Wo+der+Hase+hinlief' }
       const expected = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
     })
@@ -229,7 +230,7 @@ describe('twoday', () => {
       const value = 'https://alice.twoday.net/'
       const params = { topic: 'Wo der Hase hinlief' }
       const expected = 'https://alice.twoday.net/topics/Wo%20der%20Hase%20hinlief/index.rdf'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
     })
@@ -237,7 +238,7 @@ describe('twoday', () => {
     it('should return undefined for the topic feed without a topic', () => {
       const value = 'https://alice.twoday.net/'
       const params = {}
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
     })
@@ -245,7 +246,7 @@ describe('twoday', () => {
     it('should build the comments feed of the blog a page is on', () => {
       const value = 'https://alice.twoday.net/'
       const expected = 'https://alice.twoday.net/latestcomments.rdf'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
     })
@@ -253,7 +254,7 @@ describe('twoday', () => {
     it('should build the commented stories feed of the blog a page is on', () => {
       const value = 'https://alice.twoday.net/'
       const expected = 'https://alice.twoday.net/comments.rdf'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('commented')).toBe(expected)
     })
@@ -261,7 +262,7 @@ describe('twoday', () => {
     it('should keep the scheme of an http page', () => {
       const value = 'http://alice.twoday.net/'
       const expected = 'http://alice.twoday.net/rss'
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts')).toBe(expected)
     })
@@ -282,7 +283,7 @@ describe('twoday', () => {
         ],
         hint: { key: 'twoday:posts' },
       }
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('posts')).toEqual(expected)
     })
@@ -297,7 +298,7 @@ describe('twoday', () => {
         ],
         hint: { key: 'twoday:topic' },
       }
-      const pageFeeds = twoday.feeds.forUrl(value)
+      const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedSpellings('topic', params)).toEqual(expected)
     })
@@ -315,14 +316,14 @@ describe('twoday', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = twoday.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = twoday.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(twoday.pages.read(value)).toBeUndefined()
+      expect(twoday.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

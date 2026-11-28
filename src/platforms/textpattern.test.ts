@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { textpattern } from './textpattern.js'
@@ -271,11 +272,11 @@ describe('textpattern', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed at the origin of a page', () => {
       const value = 'https://example.com/articles/1/welcome'
       const expected = 'https://example.com/rss'
-      const pageFeeds = textpattern.feeds.forUrl(value)
+      const pageFeeds = textpattern.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -284,7 +285,7 @@ describe('textpattern', () => {
       const value = 'https://example.com/articles/1/welcome'
       const params = { section: 'articles' }
       const expected = 'https://example.com/atom?section=articles'
-      const pageFeeds = textpattern.feeds.forUrl(value)
+      const pageFeeds = textpattern.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('section', params, 'atom')).toBe(expected)
     })
@@ -297,7 +298,7 @@ describe('textpattern', () => {
         base: ['blog'],
       }
       const expected = 'https://example.com/blog/atom'
-      const pageFeeds = textpattern.feeds.forUrl(value)
+      const pageFeeds = textpattern.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -314,19 +315,19 @@ describe('textpattern', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it('should read a page under a site root on a sub-path', () => {
       const value = 'https://example.com/blog/articles/1/hello'
       const options = { base: '/blog' }
-      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.readUrl(value, options)
 
       expect(page?.key).toBe('section')
-      expect(page?.params).toEqual({
+      expect(page?.values).toEqual({
         scheme: 'https',
         host: 'example.com',
         base: ['blog'],
@@ -338,11 +339,11 @@ describe('textpattern', () => {
       const value = 'https://example.com/articles/1/hello'
       const options = { base: '/blog' }
 
-      expect(textpattern.pages.read(value, options)).toBeUndefined()
+      expect(textpattern.pages.readUrl(value, options)).toBeUndefined()
     })
 
     it('should return undefined for a page read without a host', () => {
-      expect(textpattern.pages.read('https://example.com/articles/1/hello')).toBeUndefined()
+      expect(textpattern.pages.readUrl('https://example.com/articles/1/hello')).toBeUndefined()
     })
   })
 })

@@ -1,11 +1,12 @@
 import { parseUrl } from 'trousse'
-import type { FeedHint, Platform, UrlTableOptions } from '../types.js'
+import type { UrlTableOptions } from 'urlmason'
+import { defineTable } from 'urlmason'
+import type { FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { defineUrls } from '../utils/tables.js'
 import { digitsRegex } from '../utils/urls.js'
-import { blogger, feedParams, withDefaultAltDropped } from './blogger.js'
+import { altFeedQuery, blogger, feedQuery, withDefaultAltDropped } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
@@ -30,7 +31,7 @@ const withBloggerFeedHint = <Table extends HintTable>(table: Table): Table => {
         return hint
       }
 
-      if (!parsedUrl || !blogger.feeds.read(url)) {
+      if (!parsedUrl || !blogger.feeds.readUrl(url)) {
         return
       }
 
@@ -44,7 +45,7 @@ const withBloggerFeedHint = <Table extends HintTable>(table: Table): Table => {
 const options: UrlTableOptions = {
   hosts,
   isWwwTenantPrefix: true,
-  keptParams: feedParams,
+  isQueryKept: false,
 }
 
 // A post path names its year and month in digits.
@@ -56,158 +57,158 @@ const checks = { year: digitsRegex, month: digitsRegex }
 const feeds = feedRows([
   {
     key: 'posts',
-    main: 'https://{blog}.blogspot.com/feeds/posts/default',
+    main: `https://{blog}.blogspot.com/feeds/posts/default${feedQuery}`,
     format: 'atom',
     aliases: [
-      '{scheme}://{blog}.{domain}/feeds/posts/default',
-      '{scheme}://{blog}.{domain}/feeds/posts/full',
-      '{scheme}://{blog}.{domain}/atom.xml',
+      `{scheme}://{blog}.{domain}/feeds/posts/default${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/full${feedQuery}`,
+      `{scheme}://{blog}.{domain}/atom.xml${feedQuery}`,
     ],
   },
   {
     key: 'posts',
-    main: 'https://{blog}.blogspot.com/feeds/posts/default?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/posts/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     aliases: [
-      '{scheme}://{blog}.{domain}/feeds/posts/default?alt=rss',
-      '{scheme}://{blog}.{domain}/feeds/posts/full?alt=rss',
-      '{scheme}://{blog}.{domain}/rss.xml',
+      `{scheme}://{blog}.{domain}/feeds/posts/default?alt=rss${altFeedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/full?alt=rss${altFeedQuery}`,
+      `{scheme}://{blog}.{domain}/rss.xml${feedQuery}`,
     ],
   },
   {
     key: 'posts-summary',
-    main: 'https://{blog}.blogspot.com/feeds/posts/summary',
+    main: `https://{blog}.blogspot.com/feeds/posts/summary${feedQuery}`,
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary${feedQuery}`],
   },
   {
     key: 'posts-summary',
-    main: 'https://{blog}.blogspot.com/feeds/posts/summary?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/posts/summary?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary?alt=rss'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary?alt=rss${altFeedQuery}`],
   },
   {
     key: 'comments',
-    main: 'https://{blog}.blogspot.com/feeds/comments/default',
+    main: `https://{blog}.blogspot.com/feeds/comments/default${feedQuery}`,
     format: 'atom',
     aliases: [
-      '{scheme}://{blog}.{domain}/feeds/comments/default',
-      '{scheme}://{blog}.{domain}/feeds/comments/full',
+      `{scheme}://{blog}.{domain}/feeds/comments/default${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/comments/full${feedQuery}`,
     ],
   },
   {
     key: 'comments',
-    main: 'https://{blog}.blogspot.com/feeds/comments/default?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/comments/default?alt=rss'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/comments/default?alt=rss${altFeedQuery}`],
   },
   {
     key: 'comments-summary',
-    main: 'https://{blog}.blogspot.com/feeds/comments/summary',
+    main: `https://{blog}.blogspot.com/feeds/comments/summary${feedQuery}`,
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/comments/summary'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/comments/summary${feedQuery}`],
   },
   {
     key: 'comments-summary',
-    main: 'https://{blog}.blogspot.com/feeds/comments/summary?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/comments/summary?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/comments/summary?alt=rss'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/comments/summary?alt=rss${altFeedQuery}`],
   },
   {
     key: 'post-comments',
-    main: 'https://{blog}.blogspot.com/feeds/{postId}/comments/default',
+    main: `https://{blog}.blogspot.com/feeds/{postId}/comments/default${feedQuery}`,
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/{postId}/comments/default'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/{postId}/comments/default${feedQuery}`],
   },
   {
     key: 'post-comments',
-    main: 'https://{blog}.blogspot.com/feeds/{postId}/comments/default?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/{postId}/comments/default?alt=rss'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`],
   },
   // Several labels, as `/-/{a}/{b}`, give the posts carrying all of them.
   {
     key: 'label',
-    main: 'https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}',
+    main: `https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}${feedQuery}`,
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}${feedQuery}`],
   },
   {
     key: 'label',
-    main: 'https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}?alt=rss'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}?alt=rss${altFeedQuery}`],
   },
   {
     key: 'label-summary',
-    main: 'https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}',
+    main: `https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}${feedQuery}`,
     format: 'atom',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}${feedQuery}`],
   },
   {
     key: 'label-summary',
-    main: 'https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}?alt=rss',
+    main: `https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}?alt=rss${altFeedQuery}`,
     format: 'rss',
-    aliases: ['{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}?alt=rss'],
+    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}?alt=rss${altFeedQuery}`],
   },
   // A blog on its own domain has no blog name and is known only by its page's markup.
   {
     key: 'posts',
-    main: '{scheme}://{host}/feeds/posts/default',
+    main: `{scheme}://{host}/feeds/posts/default${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'posts',
-    main: '{scheme}://{host}/feeds/posts/default?alt=rss',
+    main: `{scheme}://{host}/feeds/posts/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'posts-summary',
-    main: '{scheme}://{host}/feeds/posts/summary',
+    main: `{scheme}://{host}/feeds/posts/summary${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'posts-summary',
-    main: '{scheme}://{host}/feeds/posts/summary?alt=rss',
+    main: `{scheme}://{host}/feeds/posts/summary?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'comments',
-    main: '{scheme}://{host}/feeds/comments/default',
+    main: `{scheme}://{host}/feeds/comments/default${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'comments',
-    main: '{scheme}://{host}/feeds/comments/default?alt=rss',
+    main: `{scheme}://{host}/feeds/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'comments-summary',
-    main: '{scheme}://{host}/feeds/comments/summary',
+    main: `{scheme}://{host}/feeds/comments/summary${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'comments-summary',
-    main: '{scheme}://{host}/feeds/comments/summary?alt=rss',
+    main: `{scheme}://{host}/feeds/comments/summary?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'post-comments',
-    main: '{scheme}://{host}/feeds/{postId}/comments/default',
+    main: `{scheme}://{host}/feeds/{postId}/comments/default${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'post-comments',
-    main: '{scheme}://{host}/feeds/{postId}/comments/default?alt=rss',
+    main: `{scheme}://{host}/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
@@ -215,37 +216,37 @@ const feeds = feedRows([
   // id is digits, so `/feeds/posts/comments/default` is no post.
   {
     key: 'post-comments',
-    main: '{scheme}://{host}/feeds/{postId}/comments/default',
+    main: `{scheme}://{host}/feeds/{postId}/comments/default${feedQuery}`,
     format: 'atom',
     checks: { postId: digitsRegex },
   },
   {
     key: 'post-comments',
-    main: '{scheme}://{host}/feeds/{postId}/comments/default?alt=rss',
+    main: `{scheme}://{host}/feeds/{postId}/comments/default?alt=rss${altFeedQuery}`,
     format: 'rss',
     checks: { postId: digitsRegex },
   },
   {
     key: 'label',
-    main: '{scheme}://{host}/feeds/posts/default/-{/labels*}',
+    main: `{scheme}://{host}/feeds/posts/default/-{/labels*}${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'label',
-    main: '{scheme}://{host}/feeds/posts/default/-{/labels*}?alt=rss',
+    main: `{scheme}://{host}/feeds/posts/default/-{/labels*}?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
   {
     key: 'label-summary',
-    main: '{scheme}://{host}/feeds/posts/summary/-{/labels*}',
+    main: `{scheme}://{host}/feeds/posts/summary/-{/labels*}${feedQuery}`,
     format: 'atom',
     isBuildOnly: true,
   },
   {
     key: 'label-summary',
-    main: '{scheme}://{host}/feeds/posts/summary/-{/labels*}?alt=rss',
+    main: `{scheme}://{host}/feeds/posts/summary/-{/labels*}?alt=rss${altFeedQuery}`,
     format: 'rss',
     isBuildOnly: true,
   },
@@ -273,7 +274,7 @@ export const blogspot = {
   feeds: withBloggerFeedHint(
     withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
   ),
-  sites: defineUrls(sites, { hosts, isWwwTenantPrefix: true }),
+  sites: defineTable(sites, { hosts, isWwwTenantPrefix: true }),
   pages: definePageUrls(pages, {
     hosts,
     isWwwTenantPrefix: true,

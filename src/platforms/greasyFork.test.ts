@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { greasyFork } from './greasyFork.js'
@@ -255,7 +256,7 @@ describe('greasyFork', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the user feed on the api host passed for a user page', () => {
       const value = 'https://greasyfork.org/en/users/1-alice'
       const params = {
@@ -265,7 +266,7 @@ describe('greasyFork', () => {
         userId: '1',
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
-      const pageFeeds = greasyFork.feeds.forUrl(value)
+      const pageFeeds = greasyFork.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('user', params)).toBe(expected)
     })
@@ -278,7 +279,7 @@ describe('greasyFork', () => {
         locale: 'en',
       }
       const expected = 'https://api.sleazyfork.org/en/scripts.atom?sort=updated'
-      const pageFeeds = greasyFork.feeds.forUrl(value)
+      const pageFeeds = greasyFork.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('updated', params)).toBe(expected)
     })
@@ -325,14 +326,14 @@ describe('greasyFork', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = greasyFork.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = greasyFork.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(greasyFork.pages.read(value)).toBeUndefined()
+      expect(greasyFork.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

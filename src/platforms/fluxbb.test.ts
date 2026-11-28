@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { fluxbb } from './fluxbb.js'
@@ -218,11 +219,11 @@ describe('fluxbb', () => {
     })
   })
 
-  describe('forUrl', () => {
+  describe('forSite', () => {
     it('should build the posts feed at the origin of a page', () => {
       const value = 'https://example.com/viewforum.php?id=3'
       const expected = 'https://example.com/extern.php?action=feed&type=RSS'
-      const pageFeeds = fluxbb.feeds.forUrl(value)
+      const pageFeeds = fluxbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
     })
@@ -231,7 +232,7 @@ describe('fluxbb', () => {
       const value = 'https://example.com/viewforum.php?id=3'
       const params = { forumId: '3' }
       const expected = 'https://example.com/extern.php?action=feed&fid=3&type=atom'
-      const pageFeeds = fluxbb.feeds.forUrl(value)
+      const pageFeeds = fluxbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
     })
@@ -244,7 +245,7 @@ describe('fluxbb', () => {
         base: ['forum'],
       }
       const expected = 'https://example.com/forum/extern.php?action=feed&type=atom'
-      const pageFeeds = fluxbb.feeds.forUrl(value)
+      const pageFeeds = fluxbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
     })
@@ -261,16 +262,16 @@ describe('fluxbb', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = fluxbb.pages.read(value, options)
+      const page: UrlMatch<string, UrlRow> | undefined = fluxbb.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
 
-      expect(fluxbb.pages.read(value, options)).toBeUndefined()
+      expect(fluxbb.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

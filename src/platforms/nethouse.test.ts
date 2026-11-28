@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { nethouse } from './nethouse.js'
@@ -103,7 +104,7 @@ describe('nethouse', () => {
     it('should build the news feed of a site', () => {
       const value = 'https://alice.nethouse.ru/articles/223023'
       const expected = 'https://alice.nethouse.ru/posts/rss'
-      const pageFeeds = nethouse.feeds.forUrl(value)
+      const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -111,7 +112,7 @@ describe('nethouse', () => {
     it('should build the articles feed of a site', () => {
       const value = 'https://alice.nethouse.ru/articles/223023'
       const expected = 'https://alice.nethouse.ru/articles/rss'
-      const pageFeeds = nethouse.feeds.forUrl(value)
+      const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('articles')).toBe(expected)
     })
@@ -119,7 +120,7 @@ describe('nethouse', () => {
     it('should keep the scheme of an http site on nethouse.me', () => {
       const value = 'http://alice.nethouse.me/'
       const expected = 'http://alice.nethouse.me/posts/rss'
-      const pageFeeds = nethouse.feeds.forUrl(value)
+      const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news')).toBe(expected)
     })
@@ -127,7 +128,7 @@ describe('nethouse', () => {
     it('should build the articles feed of a site on its own domain', () => {
       const value = 'http://example.com/articles'
       const expected = 'http://example.com/articles/rss'
-      const pageFeeds = nethouse.feeds.forUrl(value)
+      const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('articles')).toBe(expected)
     })
@@ -146,7 +147,7 @@ describe('nethouse', () => {
         uri: 'https://alice.nethouse.ru/posts/rss',
         hint: { key: 'nethouse:news' },
       }
-      const pageFeeds = nethouse.feeds.forUrl(value)
+      const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('news')).toEqual(expected)
     })
@@ -157,7 +158,7 @@ describe('nethouse', () => {
         uri: 'https://alice.nethouse.ru/articles/rss',
         hint: { key: 'nethouse:articles' },
       }
-      const pageFeeds = nethouse.feeds.forUrl(value)
+      const pageFeeds = nethouse.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('articles')).toEqual(expected)
     })
@@ -171,14 +172,14 @@ describe('nethouse', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = nethouse.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = nethouse.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(nethouse.pages.read(value)).toBeUndefined()
+      expect(nethouse.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, UrlMatch, UrlRow } from '../types.js'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { duckWebcomics } from './duckWebcomics.js'
@@ -112,7 +113,7 @@ describe('duckWebcomics', () => {
       const value = 'https://theduckwebcomics.com/Alice_Tales/1234567/'
       const params = { comic: 'Alice_Tales' }
       const expected = 'https://theduckwebcomics.com/alice_tales/rss/'
-      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+      const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
@@ -121,7 +122,7 @@ describe('duckWebcomics', () => {
       const value = 'http://www.theduckwebcomics.com/Alice_Tales/'
       const params = { comic: 'Alice_Tales' }
       const expected = 'http://www.theduckwebcomics.com/alice_tales/rss/'
-      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+      const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
@@ -130,14 +131,14 @@ describe('duckWebcomics', () => {
       const value = 'https://www.theduckwebcomics.com/Alice_Tales/'
       const params = { comic: 'Alice_Tales' }
       const expected = 'https://www.theduckwebcomics.com/alice_tales/rss/'
-      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+      const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
 
     it('should return undefined for a page without a comic', () => {
       const value = 'https://www.theduckwebcomics.com/'
-      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+      const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic')).toBeUndefined()
     })
@@ -145,7 +146,7 @@ describe('duckWebcomics', () => {
     it('should return undefined for a comic name with a dot', () => {
       const value = 'https://www.theduckwebcomics.com/favicon.ico'
       const params = { comic: 'favicon.ico' }
-      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+      const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBeUndefined()
     })
@@ -165,7 +166,7 @@ describe('duckWebcomics', () => {
         uri: 'https://www.theduckwebcomics.com/alice_tales/rss/',
         hint: { key: 'duck-webcomics:comic' },
       }
-      const pageFeeds = duckWebcomics.feeds.forUrl(value)
+      const pageFeeds = duckWebcomics.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedEntry('comic', params)).toEqual(expected)
     })
@@ -200,14 +201,14 @@ describe('duckWebcomics', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = duckWebcomics.pages.read(value)
+      const page: UrlMatch<string, UrlRow> | undefined = duckWebcomics.pages.readUrl(value)
 
       expect(page?.key).toBe(key)
-      expect(page?.params).toEqual(params)
+      expect(page?.values).toEqual(params)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
-      expect(duckWebcomics.pages.read(value)).toBeUndefined()
+      expect(duckWebcomics.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

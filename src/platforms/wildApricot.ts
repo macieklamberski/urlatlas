@@ -28,8 +28,8 @@ const feeds = feedRows([
       '{scheme}://{site}.wildapricot.org/page-{page}/RSS',
       '{scheme}://{site}.wildapricot.org/RSS',
       '{scheme}://{site}.wildapricot.org/widget/RSS',
-      '{scheme}://{site}.wildapricot.org/{path}/RSS',
-      '{scheme}://{site}.wildapricot.org/widget/{path}/RSS',
+      '{scheme}://{site}.wildapricot.org/{name}/RSS',
+      '{scheme}://{site}.wildapricot.org/widget/{name}/RSS',
     ],
   },
   { key: 'blog', main: '{scheme}://{host}/page-{page}/BlogPost/{id}/RSS' },
@@ -45,11 +45,12 @@ const feeds = feedRows([
     main: '{scheme}://{host}/page-{page}/RSS',
     aliases: [
       // A page's feed answers under its friendly path too, and in its widget view, as `/news/RSS`
-      // and `/widget/Events/RSS`. Each names its module feed as its self link.
+      // and `/widget/Events/RSS`. Each names its module feed as its self link. The friendly path
+      // is one segment, named apart from a module's `{/path*}`, so a module's path never fills it.
       '{scheme}://{host}/RSS',
       '{scheme}://{host}/widget/RSS',
-      '{scheme}://{host}/{path}/RSS',
-      '{scheme}://{host}/widget/{path}/RSS',
+      '{scheme}://{host}/{name}/RSS',
+      '{scheme}://{host}/widget/{name}/RSS',
     ],
   },
 ])
