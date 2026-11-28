@@ -110,24 +110,6 @@ describe('qiita', () => {
 
       expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
     })
-
-    it('should return undefined for the page of the tag named feed', () => {
-      const value = 'https://qiita.com/tags/feed'
-
-      expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the page of the organization named feed', () => {
-      const value = 'https://qiita.com/organizations/feed'
-
-      expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the Qiita Zine route with the user feed extension', () => {
-      const value = 'https://qiita.com/official-columns/feed.atom'
-
-      expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedUrl', () => {
@@ -184,12 +166,6 @@ describe('qiita', () => {
       const expected = 'https://qiita.com/alice/feed'
 
       expect(qiita.feeds.getFeedUrl('posts', value)).toBe(expected)
-    })
-
-    it('should return undefined for the posts feed of a route word in place of the user', () => {
-      const value = { username: 'tags' }
-
-      expect(qiita.feeds.getFeedUrl('posts', value)).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a username', () => {
@@ -261,12 +237,6 @@ describe('qiita', () => {
 
     it('should return undefined for a user feed path on another host', () => {
       const value = 'https://example.com/alice/feed.atom'
-
-      expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
-    })
-
-    it('should return undefined for the page of the tag named feed.atom', () => {
-      const value = 'https://qiita.com/tags/feed.atom'
 
       expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
     })

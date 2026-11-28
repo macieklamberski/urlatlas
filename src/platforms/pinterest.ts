@@ -1,4 +1,4 @@
-import { getSubdomain, isAnyOf, isHostOf, isRegion, parseUrl } from 'trousse'
+import { getSubdomain, isHostOf, isRegion, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -19,14 +19,7 @@ const isPinterestHost = (host: string): boolean => {
   return isHostOf(parsedUrl, hosts.exact) || isRegion(getSubdomain(parsedUrl, hosts.tenant) ?? '')
 }
 
-// Profile tabs of a user, which name the user, not a board.
-const userSubpaths = ['pins', 'boards', '_saved', '_created', 'followers', 'following']
-
-const isBoard = (value: string): boolean => {
-  return !isAnyOf(value, userSubpaths)
-}
-
-const checks = { host: isPinterestHost, board: isBoard }
+const checks = { host: isPinterestHost }
 
 const feeds = feedRows([
   // Before the board rows, so a pins feed never reads as a board named feed.
@@ -43,7 +36,6 @@ const feeds = feedRows([
 ])
 
 // A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-// A profile tab fails the board check and reads as a tab of its user.
 const pages = pageRows([
   {
     key: 'board',
@@ -51,7 +43,6 @@ const pages = pageRows([
     checks: { username: dotlessRegex },
   },
   { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
-  { key: 'tab', main: '{scheme}://{host}/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
 export const pinterest = {

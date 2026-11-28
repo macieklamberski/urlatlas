@@ -1,19 +1,9 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['qiita.com', 'www.qiita.com'] }
-
-// The route words of the site, which name no user: qiita.com/tags/feed is the page of the tag feed.
-const routeWords = ['tags', 'organizations', 'popular-items', 'official-columns']
-
-const isUsername = (value: string): boolean => {
-  return !isAnyOf(value, routeWords)
-}
-
-const checks = { username: isUsername }
 
 // Qiita serves the user, tag and popular feeds at `/feed.atom` too. The literal rows read before
 // `/{username}/feed`, so a user named popular-items or official-columns reads as the site feed.
@@ -52,6 +42,6 @@ const pages = pageRows([
 
 export const qiita = {
   hosts,
-  feeds: defineFeedUrls('qiita', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('qiita', feeds),
+  pages: definePageUrls(pages),
 } satisfies Platform

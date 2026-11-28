@@ -1,4 +1,3 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -39,18 +38,12 @@ const feeds = feedRows([
   },
 ])
 
-// The site-wide pages of a multi-journal install sit under the reserved `index` path.
-const isJournalBase = (base: string): boolean => {
-  return !isAnyOf(base.split('/').at(-1), 'index')
-}
-
 // OJS loads its theme stylesheets through the component router under the journal's folder.
 const pages = pageRows([
   {
     key: 'component',
     // biome-ignore lint/suspicious/noTemplateCurlyInString: The `$` is OJS's path text before the tail.
     main: '{scheme}://{host}{/base*}/$$$call$$${/tail*}',
-    checks: { base: isJournalBase },
   },
 ])
 

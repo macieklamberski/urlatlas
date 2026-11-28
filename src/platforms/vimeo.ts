@@ -1,4 +1,3 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -12,16 +11,7 @@ const isUsername = (value: string): boolean => {
   return !digitsRegex.test(value)
 }
 
-// `/album/{id}` and `/showcase/{id}` name an album, so neither route word is a user.
-const albumRoutes = ['album', 'showcase']
-
-const isUserPage = (value: string): boolean => {
-  return isUsername(value) && !isAnyOf(value, albumRoutes)
-}
-
-const feedChecks = { albumId: digitsRegex, username: isUsername }
-
-const pageChecks = { albumId: digitsRegex, username: isUserPage }
+const checks = { albumId: digitsRegex, username: isUsername }
 
 const feeds = feedRows([
   { key: 'channel', main: 'https://vimeo.com/channels/{channel}/videos/rss' },
@@ -51,6 +41,6 @@ const pages = pageRows([
 
 export const vimeo = {
   hosts,
-  feeds: defineFeedUrls('vimeo', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: defineFeedUrls('vimeo', feeds, { checks }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

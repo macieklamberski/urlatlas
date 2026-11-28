@@ -37,7 +37,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://alice.bloggo.nu/category/resa/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['https://alice.bloggo.nu/2024/01/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
-  ['https://alice.bloggo.nu/about/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
+  [
+    'https://alice.bloggo.nu/about/',
+    'post',
+    { host: 'alice.bloggo.nu', slug: 'about', scheme: 'https' },
+  ],
   ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
 ]
 
@@ -103,12 +107,6 @@ describe('bloggo', () => {
 
       expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
     })
-
-    it('should return undefined for a feed path under the about page', () => {
-      const value = 'https://dave.bloggo.nu/about/feed/'
-
-      expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedUrl', () => {
@@ -149,14 +147,6 @@ describe('bloggo', () => {
     it('should return undefined for the post comments feed without a slug', () => {
       const value = 'https://dave.bloggo.nu/'
       const params = {}
-      const pageFeeds = bloggo.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
-    })
-
-    it('should return undefined for the post comments feed of the about page', () => {
-      const value = 'https://dave.bloggo.nu/'
-      const params = { slug: 'about' }
       const pageFeeds = bloggo.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()

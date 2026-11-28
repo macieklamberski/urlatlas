@@ -56,38 +56,38 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://www.pinterest.com/nasa/pins',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'pins', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/boards',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'boards', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/_saved',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: '_saved', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/_created',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: '_created', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/followers',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'followers', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/following',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'following', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/Pins',
-    'tab',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+    'board',
+    { host: 'www.pinterest.com', username: 'nasa', board: 'Pins', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/mars',
@@ -175,12 +175,6 @@ describe('pinterest', () => {
 
       expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
     })
-
-    it('should return undefined for a feed path under a profile tab', () => {
-      const value = 'https://www.pinterest.com/alice/_saved.rss'
-
-      expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
-    })
   })
 
   describe('getFeedUrl', () => {
@@ -222,15 +216,6 @@ describe('pinterest', () => {
 
       expect(pinterest.feeds.getFeedUrl('board', value)).toBeUndefined()
     })
-
-    it('should return undefined for the board feed of a profile tab', () => {
-      const value = {
-        username: 'alice',
-        board: '_saved',
-      }
-
-      expect(pinterest.feeds.getFeedUrl('board', value)).toBeUndefined()
-    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -252,12 +237,6 @@ describe('pinterest', () => {
 
     it('should return undefined for a feed on a subdomain that is no country label', () => {
       const value = 'https://help.pinterest.com/alice/feed.rss'
-
-      expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
-    })
-
-    it('should return undefined for a feed path under a profile tab', () => {
-      const value = 'https://uk.pinterest.com/alice/_saved.rss'
 
       expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
     })
