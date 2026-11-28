@@ -40,6 +40,10 @@ const feeds = feedRows([
     key: 'branch-commits',
     main: '{scheme}://{host}{/project*}/-/commits/{branch}{/file*}?format=atom',
   },
+  // A group's issues and merge requests, above the project rows that would read `groups` as a
+  // namespace. Fetched on fdroid, inkscape and gitlab-org/security-products on 2026-11-28.
+  { key: 'group-issues', main: '{scheme}://{host}/groups{/group*}/-/issues.atom' },
+  { key: 'group-merge-requests', main: '{scheme}://{host}/groups{/group*}/-/merge_requests.atom' },
   { key: 'releases', main: '{scheme}://{host}{/project*}/-/releases.atom' },
   { key: 'tags', main: '{scheme}://{host}{/project*}/-/tags?format=atom' },
   { key: 'issues', main: '{scheme}://{host}{/project*}/-/issues.atom' },

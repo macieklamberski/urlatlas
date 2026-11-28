@@ -33,6 +33,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/alice/project/-/issues.atom', { key: 'gitlab:issues' }],
   ['https://gitlab.com/alice/project/-/Issues.atom', { key: 'gitlab:issues' }],
   ['https://gitlab.com/alice/project/-/merge_requests.atom', { key: 'gitlab:merge-requests' }],
+  ['https://gitlab.com/groups/alicegroup/-/issues.atom', { key: 'gitlab:group-issues' }],
+  [
+    'https://gitlab.com/groups/alicegroup/subgroup/-/merge_requests.atom',
+    { key: 'gitlab:group-merge-requests' },
+  ],
+  ['https://gitlab.com/groups/alicegroup.atom', { key: 'gitlab:activity' }],
   [
     'https://gitlab.com/alice/project/-/commits/master?format=atom',
     { key: 'gitlab:branch-commits' },
@@ -633,6 +639,24 @@ describe('gitlab', () => {
       const value = { project: 'alice/project' }
 
       expect(gitlab.feeds.getFeedUrl('releases', value)).toBeUndefined()
+    })
+
+    it('should build the issues feed of a group', () => {
+      const value = 'https://gitlab.com/groups/alicegroup'
+      const params = { group: 'alicegroup' }
+      const expected = 'https://gitlab.com/groups/alicegroup/-/issues.atom'
+      const pageFeeds = gitlab.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('group-issues', params)).toBe(expected)
+    })
+
+    it('should build the merge requests feed of a subgroup', () => {
+      const value = 'https://gitlab.com/groups/alicegroup/subgroup'
+      const params = { group: 'alicegroup/subgroup' }
+      const expected = 'https://gitlab.com/groups/alicegroup/subgroup/-/merge_requests.atom'
+      const pageFeeds = gitlab.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('group-merge-requests', params)).toBe(expected)
     })
 
     it('should return undefined for the releases feed of a project of one segment', () => {
