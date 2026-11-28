@@ -9,3 +9,9 @@ export type FeedMainUrlCase = [url: string, mainUrl: string]
 
 // A page URL, the key of the row that reads it and the values the row reads.
 export type PageCase = [url: string, key: string, params: Record<string, UrlValue>]
+
+// A player URL, the key of the row that reads it and the values the row reads.
+export type PlayerCase = [url: string, key: string, params: Record<string, UrlValue>]
+
+// A player URL and the main URL it is rewritten to.
+export type PlayerMainUrlCase = [url: string, mainUrl: string]
