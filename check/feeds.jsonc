@@ -711,6 +711,8 @@
     "gitlab:dashboard": false, // The feeds are private to their owner.
     "gitlab:dashboard-issues": false, // The feeds are private to their owner.
     "gitlab:dashboard-merge-requests": false, // The feeds are private to their owner.
+    "gitlab:group-issues": "https://gitlab.com/groups/fdroid/-/issues.atom",
+    "gitlab:group-merge-requests": "https://gitlab.com/groups/fdroid/-/merge_requests.atom",
     "gitlab:issues": "https://gitlab.com/gitlab-org/gitlab/-/issues.atom",
     "gitlab:merge-requests": "https://gitlab.com/gitlab-org/gitlab/-/merge_requests.atom",
     "gitlab:releases": "https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/releases.atom",
