@@ -11,9 +11,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/en/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
+  ['https://www.ivoox.com/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['https://www.ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['http://www.ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['https://ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
+  ['https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
   ['https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
   ['https://ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
 ]
@@ -45,18 +47,23 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
     'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   ],
-  ['http://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/en/feed_fl_12345_1.xml'],
-  ['https://ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/en/feed_fl_12345_1.xml'],
+  ['https://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
+  ['http://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
+  ['https://ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
+  [
+    'https://www.ivoox.com/es/itunes-feed_fp_12345-_24062013_1.xml',
+    'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
+  ],
   [
     'https://ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml',
-    'https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml',
+    'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
   ],
 ]
 
 const feedMainValues: Array<string> = [
   'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
-  'https://www.ivoox.com/en/feed_fl_12345_1.xml',
-  'https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml',
+  'https://www.ivoox.com/feed_fl_12345_1.xml',
+  'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -110,12 +117,6 @@ describe('ivoox', () => {
       expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a group feed without a locale', () => {
-      const value = 'https://www.ivoox.com/feed_fl_12345_1.xml'
-
-      expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a group feed on the feed host', () => {
       const value = 'https://feeds.ivoox.com/en/feed_fl_12345_1.xml'
 
@@ -165,55 +166,30 @@ describe('ivoox', () => {
       expect(value).toBe(expected)
     })
 
-    it('should build the group feed under its locale', () => {
+    it('should build the group feed without a locale', () => {
       const value = ivoox.feeds.getFeedUrl('group', {
-        locale: 'en',
         groupId: '12345',
         page: '1',
       })
-      const expected = 'https://www.ivoox.com/en/feed_fl_12345_1.xml'
+      const expected = 'https://www.ivoox.com/feed_fl_12345_1.xml'
 
       expect(value).toBe(expected)
     })
 
-    it('should build the playlist feed under its locale', () => {
+    it('should build the playlist feed without the locale given', () => {
       const value = ivoox.feeds.getFeedUrl('playlist', {
         locale: 'es',
         playlistId: '12345',
         date: '24062013',
         page: '1',
       })
-      const expected = 'https://www.ivoox.com/es/itunes-feed_fp_12345-_24062013_1.xml'
+      const expected = 'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml'
 
       expect(value).toBe(expected)
     })
 
-    it('should return undefined for a group feed under a code that names no locale', () => {
-      const value = ivoox.feeds.getFeedUrl('group', {
-        locale: 'xx',
-        groupId: '12345',
-        page: '1',
-      })
-
-      expect(value).toBeUndefined()
-    })
-
-    it('should return undefined for a playlist feed under a code that names no locale', () => {
-      const value = ivoox.feeds.getFeedUrl('playlist', {
-        locale: 'xx',
-        playlistId: '12345',
-        date: '24062013',
-        page: '1',
-      })
-
-      expect(value).toBeUndefined()
-    })
-
     it('should return undefined for a group feed without a page', () => {
-      const value = ivoox.feeds.getFeedUrl('group', {
-        locale: 'en',
-        groupId: '12345',
-      })
+      const value = ivoox.feeds.getFeedUrl('group', { groupId: '12345' })
 
       expect(value).toBeUndefined()
     })

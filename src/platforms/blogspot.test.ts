@@ -227,6 +227,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  ['https://www.blogger.com/static/v1/widgets/2975350028-widgets.js', 'asset', { scheme: 'https' }],
+  ['http://www.blogger.com/static/v1/widgets/2975350028-widgets.js', 'asset', { scheme: 'http' }],
   [
     'https://example.blogspot.com',
     'blog',
@@ -250,6 +252,7 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.blogger.com/static/v1/jsbin/2975350028-ieretrofit.js',
   'https://blog.example.blogspot.com',
   'https://www.blogspot.com',
   'https://blogspot.com',

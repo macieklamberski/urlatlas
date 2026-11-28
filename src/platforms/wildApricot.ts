@@ -54,7 +54,11 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A module page sits under its path, and a blog on the home page at the root.
+const pages = pageRows([
+  { key: 'module', main: '{scheme}://{host}{/path*}' },
+  { key: 'home', main: '{scheme}://{host}' },
+])
 
 export const wildApricot = {
   hosts,

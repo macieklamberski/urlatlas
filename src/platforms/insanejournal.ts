@@ -15,8 +15,11 @@ const isPathHost = (host: string): boolean => {
   return isAnyOf(host, hosts.exact)
 }
 
+// The apex and www name a journal in the path too, and serve no journal's feeds.
+const siteHosts = ['insanejournal.com', 'www.insanejournal.com']
+
 const isJournalHost = (host: string): boolean => {
-  return !isPathHost(host)
+  return !isPathHost(host) && !isAnyOf(host, siteHosts)
 }
 
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
@@ -32,36 +35,42 @@ const rootChecks = { host: isJournalHost }
 const labelChecks = { journal: wordOrHyphenRegex }
 
 // A feed under a journal's path is built on the host of its page, so the build rows come first:
-// a page fills the `{host}` of a subdomain row too.
+// a page fills the `{host}` of a subdomain row too. A page on www or the apex fills a `{host}` no
+// feed sits on, so every `{host}` row checks it, and the journal falls to its own subdomain.
 const feeds = feedRows([
   {
     key: 'posts-tag',
     main: '{scheme}://{host}/{journal}/data/rss?tag={tag}',
     format: 'rss',
+    checks: pathChecks,
     isBuildOnly: true,
   },
   {
     key: 'posts-tag',
     main: '{scheme}://{host}/{journal}/data/atom?tag={tag}',
     format: 'atom',
+    checks: pathChecks,
     isBuildOnly: true,
   },
   {
     key: 'posts',
     main: '{scheme}://{host}/{journal}/data/rss',
     format: 'rss',
+    checks: pathChecks,
     isBuildOnly: true,
   },
   {
     key: 'posts',
     main: '{scheme}://{host}/{journal}/data/atom',
     format: 'atom',
+    checks: pathChecks,
     isBuildOnly: true,
   },
   {
     key: 'userpics',
     main: '{scheme}://{host}/{journal}/data/userpics',
     format: 'atom',
+    checks: pathChecks,
     isBuildOnly: true,
   },
   {

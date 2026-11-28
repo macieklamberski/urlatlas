@@ -183,14 +183,15 @@ describe('greasyFork', () => {
       expect(greasyFork.feeds.getFeedUrl('user', value)).toBeUndefined()
     })
 
-    it('should return undefined for the updated scripts feed of a route word as the locale', () => {
+    it('should build the updated scripts feed under en for a route word as the locale', () => {
       const value = {
         scheme: 'https',
         host: 'api.greasyfork.org',
         locale: 'scripts',
       }
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=updated'
 
-      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBeUndefined()
+      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBe(expected)
     })
 
     it('should build the new scripts feed', () => {
@@ -215,13 +216,25 @@ describe('greasyFork', () => {
       expect(greasyFork.feeds.getFeedUrl('updated', value)).toBe(expected)
     })
 
-    it('should return undefined for the updated scripts feed without a locale', () => {
+    it('should build the updated scripts feed under en without a locale', () => {
       const value = {
         scheme: 'https',
         host: 'api.greasyfork.org',
       }
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=updated'
 
-      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBeUndefined()
+      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBe(expected)
+    })
+
+    it('should build the user feed of every locale under en without a locale', () => {
+      const value = {
+        scheme: 'https',
+        host: 'api.greasyfork.org',
+        userId: '12345',
+      }
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=12345&filter_locale=0'
+
+      expect(greasyFork.feeds.getFeedUrl('user', value)).toBe(expected)
     })
   })
 

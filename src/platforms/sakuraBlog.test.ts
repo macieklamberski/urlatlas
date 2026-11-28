@@ -103,36 +103,18 @@ describe('sakuraBlog', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the RSS 2.0 feed of the blog an article page is on', () => {
+    it('should build the RSS 2.0 feed over http for a page opened over https', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
-      const expected = 'https://alice.sblo.jp/index20.rdf'
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
-    })
-
-    it('should build the RDF feed of the blog an article page is on', () => {
-      const value = 'https://alice.sblo.jp/article/123456.html'
-      const params = {}
-      const expected = 'https://alice.sblo.jp/index.rdf'
-      const pageFeeds = sakuraBlog.feeds.forUrl(value)
-
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
-    })
-
-    it('should build the RSS 2.0 feed under a given scheme', () => {
-      const value = 'https://alice.sblo.jp/article/123456.html'
-      const params = { scheme: 'http' }
       const expected = 'http://alice.sblo.jp/index20.rdf'
       const pageFeeds = sakuraBlog.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
 
-    it('should build the RDF feed under a given scheme', () => {
+    it('should build the RDF feed over http for a page opened over https', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
-      const params = { scheme: 'http' }
+      const params = {}
       const expected = 'http://alice.sblo.jp/index.rdf'
       const pageFeeds = sakuraBlog.feeds.forUrl(value)
 
@@ -145,9 +127,9 @@ describe('sakuraBlog', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the RSS 2.0 feed under a given scheme and rss.xml on the page scheme', () => {
+    it('should return the RSS 2.0 feed over http and rss.xml over https', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
-      const params = { scheme: 'http' }
+      const params = {}
       const expected: FeedEntry = {
         uri: ['http://alice.sblo.jp/index20.rdf', 'https://alice.sblo.jp/rss.xml'],
         hint: { key: 'sakura-blog:posts', format: 'rss' },

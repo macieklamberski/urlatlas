@@ -19,7 +19,8 @@ const feeds = feedRows([
   { key: 'pages', main: '{scheme}://{host}/RSSFeed.aspx?ModID=76&CID=All-0' },
 ])
 
-const pages = pageRows([])
+// Every site loads its layout scripts from this folder.
+const pages = pageRows([{ key: 'asset', main: '{scheme}://{host}/Areas/Layout/Assets{/tail*}' }])
 
 export const civicplus = {
   feeds: defineFeedUrls('civicplus', feeds),

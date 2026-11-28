@@ -30,6 +30,24 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = ['https://example.com/', 'not-a-url']
 
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://www.example.com/res/touch018/js/pack/ocnk-min.js?1613362012',
+    'asset',
+    { template: 'touch018', scheme: 'https', host: 'www.example.com' },
+  ],
+  [
+    'https://www.example.com/res/layout001/js/ocnk.js',
+    'asset',
+    { template: 'layout001', scheme: 'https', host: 'www.example.com' },
+  ],
+  [
+    'https://www.example.com/res/layout001/js/jquery.js',
+    'platform',
+    { scheme: 'https', host: 'www.example.com' },
+  ],
+]
+
 describe('ocnk', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the products hint of %s', (value) => {
@@ -139,6 +157,14 @@ describe('ocnk', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ocnk.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
     })
   })
 })

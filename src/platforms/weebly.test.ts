@@ -157,12 +157,13 @@ describe('weebly', () => {
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
 
-    it('should return undefined for the blog feed without a page slug', () => {
+    it('should build the feed of the default blog without a page slug', () => {
       const value = 'https://example.weebly.com/'
       const params = {}
+      const expected = 'https://example.weebly.com/blog/feed'
       const pageFeeds = weebly.feeds.forUrl(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a site', () => {
