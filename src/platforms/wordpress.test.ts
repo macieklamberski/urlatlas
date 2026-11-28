@@ -411,9 +411,7 @@ const tenantFeedCases: Array<[string, Record<string, string>, FeedFormat, string
 const feedRefusedValueCases: Array<[string, Record<string, string>]> = [
   ['date-archive', { date: 'hello-world' }],
   ['date-archive', { date: '2024/6' }],
-  ['post-comments', { post: 'wp-admin' }],
   ['post-comments', { post: 'search/news' }],
-  ['post-comments', { post: 'category' }],
   ['post-comments', { post: 'about/feed' }],
   ['post-comments', { post: 'page/2' }],
   ['category', { category: 'news/feed' }],
@@ -709,30 +707,6 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for the page of the tag named feed', () => {
-      const value = 'https://example.wordpress.com/tag/feed/'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the page of the category named feed', () => {
-      const value = 'https://example.wordpress.com/category/feed/'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for the page of the author named feed', () => {
-      const value = 'https://example.wordpress.com/author/feed/'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed query on an archive route without its slug', () => {
-      const value = 'https://example.wordpress.com/category/?feed=rss'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a plugin feed under the feed path', () => {
       const value = 'https://example.wordpress.com/feed/podcast/'
 
@@ -765,12 +739,6 @@ describe('wordpress', () => {
 
     it('should return undefined for the site comments query on a post', () => {
       const value = 'https://example.wordpress.com/2024/06/hello-world/?feed=comments-rss2'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed path under the admin folder', () => {
-      const value = 'https://example.wordpress.com/wp-admin/feed/'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })

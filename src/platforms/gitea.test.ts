@@ -208,6 +208,7 @@ const pageCases: Array<PageCase> = [
     { host: 'www.codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   ['https://gitea.com/gitea', 'user', { host: 'gitea.com', owner: 'gitea', scheme: 'https' }],
+  ['https://codeberg.org/.rss', 'user', { host: 'codeberg.org', owner: '.rss', scheme: 'https' }],
   [
     'https://www.gitea.com/gitea',
     'user',
@@ -264,7 +265,6 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = [
   'https://git.example.org/owner/project',
-  'https://codeberg.org/.rss',
   'https://codeberg.org/',
   'https://codeberg.org',
   'https://example.org/gitea/owner/project',

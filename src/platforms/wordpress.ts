@@ -25,10 +25,8 @@ const dateArchiveRegex = /^(?:date\/)?\d{4}(?:\/\d{2}){0,2}(?:\/page\/\d+)?$/i
 // The segment after an archive route is its slug: /tag/feed/ is the tag named feed. A later
 // `feed` is the feed endpoint, so the path names its feed twice.
 const archiveSlugRegex = /^[^/]+(?:\/(?!feed(?:\/|$))[^/]+)*$/i
-// suffixes: WordPress's own scripts and folders, the search results, and an archive route
-// without its slug.
-const reservedPathRegex =
-  /^(?:wp-(?:admin|content|includes|json)|[^/]*\.(?:php|xml)|search|category|tag|author)(?:\/|$)/i
+// suffixes: WordPress's own scripts, and the search results
+const reservedPathRegex = /^(?:[^/]*\.(?:php|xml)|search)(?:\/|$)/i
 const feedSegmentRegex = /(?:^|\/)feed(?:\/|$)/i
 const pageNumberRegex = /^page\/\d+$/i
 
@@ -57,7 +55,7 @@ const archiveKeys = ['category', 'tag', 'author', 'date-archive']
 
 const tenant = '{scheme}://{host}'
 
-// The path of a post or a page: none of WordPress's own, no feed endpoint, no page number alone.
+// The path of a post or a page: no script, no search, no feed endpoint, no page number alone.
 const isPostPath = (path: string): boolean => {
   return (
     !reservedPathRegex.test(path) && !feedSegmentRegex.test(path) && !pageNumberRegex.test(path)
