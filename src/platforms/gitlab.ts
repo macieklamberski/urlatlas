@@ -1,14 +1,9 @@
-import { isAnyOf } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
-
-// Legacy project URLs put the feature straight after the project path, with no `-` separator. A
-// project can itself be named `tree`, so only a segment past the second is one.
-const legacyFeaturePaths = ['tree', 'commits']
 
 // A project is a namespace and a project at least, so its `/-/` separator comes after two
 // segments or more.
@@ -18,16 +13,10 @@ const isProjectPath = (value: string): boolean => {
   return Boolean(project) && namespace !== '-' && project !== '-'
 }
 
-// The segments before the last are the groups a namespace or project sits in: none is a `-`
-// separator or a legacy feature path.
+// The segments before the last are the groups a namespace or project sits in, and none is a `-`
+// separator.
 const isActivityPath = (value: string): boolean => {
-  const parents = value.split('/').slice(0, -1)
-
-  if (parents.includes('-')) {
-    return false
-  }
-
-  return !parents.slice(2).some((segment) => isAnyOf(segment, legacyFeaturePaths))
+  return !value.split('/').slice(0, -1).includes('-')
 }
 
 const checks = { project: isProjectPath, path: isActivityPath }

@@ -45,13 +45,6 @@ const feeds = feedRows([
   },
 ])
 
-// suffixes: Gitea's own user routes, such as /{owner}.rss, so no owner name ends with one
-const userRouteSuffixRegex = /\.(?:atom|gpg|keys|png|rss)$/i
-
-const isOwnerName = (value: string): boolean => {
-  return !userRouteSuffixRegex.test(value)
-}
-
 // A branch name can contain a slash, as in v11.0/forgejo, and only Gitea knows where it ends, so
 // the branch and the file path behind it are read as one value.
 const pages = pageRows([
@@ -63,7 +56,7 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.keys' },
   { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.png' },
   { key: 'user', main: '{scheme}://{host}{/base*}/{owner}.rss' },
-  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}', checks: { owner: isOwnerName } },
+  { key: 'user', main: '{scheme}://{host}{/base*}/{owner}' },
 ])
 
 export const gitea = {
