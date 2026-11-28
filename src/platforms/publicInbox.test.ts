@@ -265,10 +265,35 @@ describe('publicInbox', () => {
     })
 
     it('should read a segment without an @ after the folder as the inbox', () => {
-      const value = 'https://lore.barebox.org/barebox/_/text/help/'
+      const value = 'https://lore.barebox.org/barebox/_/text/color/'
       const page = publicInbox.pages.read(value, { base: ['barebox'] })
 
       expect(page?.key).toBe('inbox')
+    })
+
+    it('should read the folder of an inbox from its help page on any host', () => {
+      const value = 'https://example.org/lists/emacs/_/text/help/'
+      const expected = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['lists', 'emacs'],
+      }
+      const page = publicInbox.pages.read(value, { isAnyHost: true })
+
+      expect(page?.key).toBe('help')
+      expect(page?.params).toEqual(expected)
+    })
+
+    it('should read the help page of an inbox at the root of a host on any host', () => {
+      const value = 'https://example.org/_/text/help'
+      const expected = {
+        scheme: 'https',
+        host: 'example.org',
+      }
+      const page = publicInbox.pages.read(value, { isAnyHost: true })
+
+      expect(page?.key).toBe('help')
+      expect(page?.params).toEqual(expected)
     })
 
     it('should return undefined for a file as the folder', () => {

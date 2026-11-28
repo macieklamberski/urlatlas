@@ -14,6 +14,10 @@ const feeds = feedRows([{ key: 'products', main: '{scheme}://{host}/rss/rss.php'
 // own.
 const pages = pageRows([
   { key: 'shop', main: '{scheme}://{shop}.{domain}{/tail*}' },
+  // Every shop template loads the cart script from its `/res/{template}/js/` folder, on its own
+  // domain too: `ocnk.js` in the PC templates, `pack/ocnk-min.js` in the responsive ones.
+  { key: 'asset', main: '{scheme}://{host}/res/{template}/js/ocnk.js' },
+  { key: 'asset', main: '{scheme}://{host}/res/{template}/js/pack/ocnk-min.js' },
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 

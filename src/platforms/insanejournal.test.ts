@@ -503,6 +503,53 @@ describe('insanejournal', () => {
       expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
     })
 
+    it('should build the posts feed of a journal named on www on its own subdomain', () => {
+      const value = 'https://www.insanejournal.com/users/alice'
+      const params = { journal: 'alice' }
+      const expected = 'https://alice.insanejournal.com/data/rss'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the tag feed of a journal named on www on its own subdomain', () => {
+      const value = 'https://www.insanejournal.com/users/alice/tag/books'
+      const params = {
+        journal: 'alice',
+        tag: 'books',
+      }
+      const expected = 'https://alice.insanejournal.com/data/atom?tag=books'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the userpics feed of a journal named on the apex on its own subdomain', () => {
+      const value = 'https://insanejournal.com/~alice'
+      const params = { journal: 'alice' }
+      const expected = 'https://alice.insanejournal.com/data/userpics'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the posts feed of an asylum named on www on the asylums host', () => {
+      const value = 'https://www.insanejournal.com/asylum/carol'
+      const params = { asylum: 'carol' }
+      const expected = 'https://asylums.insanejournal.com/carol/data/rss'
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the posts feed of the www root', () => {
+      const value = 'https://www.insanejournal.com/'
+      const params = {}
+      const pageFeeds = insanejournal.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBeUndefined()
+    })
+
     it('should build the tag feed under a journal on the users host', () => {
       const value = 'https://users.insanejournal.com/_alice_/tag/books'
       const params = {

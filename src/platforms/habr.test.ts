@@ -5,6 +5,7 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { habr } from './habr.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
+  ['https://habr.com/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/ru/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/de/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/RU/RSS/Articles/', { key: 'habr:articles' }],
@@ -37,6 +38,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://habr.com/ru/rss/feed/0123456789abcdef0123456789abcdef/?types%5B%5D=post',
     { key: 'habr:subscriptions' },
   ],
+  ['https://habr.com/rss/hubs/python/articles/', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hubs/python/articles/', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hubs/python/articles/?fl=ru', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hubs/python/articles/all/', { key: 'habr:hub' }],
@@ -55,42 +57,42 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://habr.com/ru/rss/post/123456/', 'https://habr.com/ru/rss/publications/123456/'],
-  [
-    'https://habr.com/ru/rss/post/123456/?fl=ru',
-    'https://habr.com/ru/rss/publications/123456/?fl=ru',
-  ],
+  ['https://habr.com/ru/rss/articles/', 'https://habr.com/rss/articles/'],
+  ['https://habr.com/en/rss/news/', 'https://habr.com/rss/news/'],
+  ['https://habr.com/ru/rss/tag/haskell/', 'https://habr.com/rss/tag/haskell/'],
+  ['https://habr.com/ru/rss/post/123456/', 'https://habr.com/rss/publications/123456/'],
+  ['https://habr.com/ru/rss/post/123456/?fl=ru', 'https://habr.com/rss/publications/123456/?fl=ru'],
   [
     'https://habr.com/ru/rss/hubs/python/articles/all/',
-    'https://habr.com/ru/rss/hubs/python/articles/',
+    'https://habr.com/rss/hubs/python/articles/',
   ],
-  ['https://habr.com/ru/rss/hub/example/', 'https://habr.com/ru/rss/hubs/example/articles/'],
+  ['https://habr.com/ru/rss/hub/example/', 'https://habr.com/rss/hubs/example/articles/'],
   [
     'https://habr.com/en/rss/users/alice/articles/?fl=en',
-    'https://habr.com/en/rss/users/alice/publications/articles/?fl=en',
+    'https://habr.com/rss/users/alice/publications/articles/?fl=en',
   ],
   [
     'https://habr.com/en/rss/users/alice/posts/',
-    'https://habr.com/en/rss/users/alice/publications/articles/',
+    'https://habr.com/rss/users/alice/publications/articles/',
   ],
   [
     'https://habr.com/ru/rss/users/carol/publications/posts/',
-    'https://habr.com/ru/rss/users/carol/publications/articles/',
+    'https://habr.com/rss/users/carol/publications/articles/',
   ],
   [
     'https://habr.com/ru/rss/companies/example/articles/all/',
-    'https://habr.com/ru/rss/companies/example/articles/',
+    'https://habr.com/rss/companies/example/articles/',
   ],
   [
     'https://habr.com/ru/rss/company/example/blog/',
-    'https://habr.com/ru/rss/companies/example/articles/',
+    'https://habr.com/rss/companies/example/articles/',
   ],
   [
     'https://www.habr.com/en/rss/users/bob/posts/',
-    'https://habr.com/en/rss/users/bob/publications/articles/',
+    'https://habr.com/rss/users/bob/publications/articles/',
   ],
-  ['https://www.habr.com/ru/rss/articles/', 'https://habr.com/ru/rss/articles/'],
-  ['http://habr.com/ru/rss/articles/', 'https://habr.com/ru/rss/articles/'],
+  ['https://www.habr.com/ru/rss/articles/', 'https://habr.com/rss/articles/'],
+  ['http://habr.com/rss/articles/', 'https://habr.com/rss/articles/'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -165,12 +167,6 @@ describe('habr', () => {
       expect(habr.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for the articles feed without a language', () => {
-      const value = 'https://habr.com/rss/articles/'
-
-      expect(habr.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
     it('should return undefined for a word in place of the article id', () => {
       const value = 'https://habr.com/ru/rss/publications/top/'
 
@@ -221,63 +217,40 @@ describe('habr', () => {
   })
 
   describe('getFeedUrl', () => {
-    it('should build the articles feed of a language', () => {
-      const value = { language: 'ru' }
-      const expected = 'https://habr.com/ru/rss/articles/'
+    it('should build the articles feed without a language', () => {
+      const expected = 'https://habr.com/rss/articles/'
+
+      expect(habr.feeds.getFeedUrl('articles')).toBe(expected)
+    })
+
+    it('should build the articles feed without the language given', () => {
+      const value = { language: 'en' }
+      const expected = 'https://habr.com/rss/articles/'
 
       expect(habr.feeds.getFeedUrl('articles', value)).toBe(expected)
     })
 
-    it('should return undefined for the articles feed of a value that is no language', () => {
-      const value = { language: 'xx' }
+    it('should build the news feed without a language', () => {
+      const expected = 'https://habr.com/rss/news/'
 
-      expect(habr.feeds.getFeedUrl('articles', value)).toBeUndefined()
-    })
-
-    it('should return undefined for the articles feed without a language', () => {
-      const value = {}
-
-      expect(habr.feeds.getFeedUrl('articles', value)).toBeUndefined()
-    })
-
-    it('should build the news feed of a language', () => {
-      const value = { language: 'en' }
-      const expected = 'https://habr.com/en/rss/news/'
-
-      expect(habr.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(habr.feeds.getFeedUrl('news')).toBe(expected)
     })
 
     it('should build the posts feed of a hub', () => {
-      const value = {
-        language: 'en',
-        hub: 'javascript',
-      }
-      const expected = 'https://habr.com/en/rss/hubs/javascript/posts/'
+      const value = { hub: 'javascript' }
+      const expected = 'https://habr.com/rss/hubs/javascript/posts/'
 
       expect(habr.feeds.getFeedUrl('hub-posts', value)).toBe(expected)
     })
 
     it('should build the feed of a flow', () => {
-      const value = {
-        language: 'ru',
-        flow: 'example',
-      }
-      const expected = 'https://habr.com/ru/rss/flows/example/articles/'
+      const value = { flow: 'example' }
+      const expected = 'https://habr.com/rss/flows/example/articles/'
 
       expect(habr.feeds.getFeedUrl('flow', value)).toBe(expected)
     })
 
-    it('should build the feed of a tag under a language', () => {
-      const value = {
-        language: 'ru',
-        tag: 'haskell',
-      }
-      const expected = 'https://habr.com/ru/rss/tag/haskell/'
-
-      expect(habr.feeds.getFeedUrl('tag', value)).toBe(expected)
-    })
-
-    it('should build the feed of a tag without a language', () => {
+    it('should build the feed of a tag', () => {
       const value = { tag: 'emacs' }
       const expected = 'https://habr.com/rss/tag/emacs/'
 
@@ -285,82 +258,52 @@ describe('habr', () => {
     })
 
     it('should build the feed of a search', () => {
-      const value = {
-        language: 'ru',
-        query: 'example',
-      }
-      const expected = 'https://habr.com/ru/rss/search/?q=example&target_type=posts'
+      const value = { query: 'example' }
+      const expected = 'https://habr.com/rss/search/?q=example&target_type=posts'
 
       expect(habr.feeds.getFeedUrl('search', value)).toBe(expected)
     })
 
     it('should build the comments feed of an article', () => {
-      const value = {
-        language: 'ru',
-        post: '123456',
-      }
-      const expected = 'https://habr.com/ru/rss/publications/123456/'
+      const value = { post: '123456' }
+      const expected = 'https://habr.com/rss/publications/123456/'
 
       expect(habr.feeds.getFeedUrl('comments', value)).toBe(expected)
     })
 
     it('should return undefined for the comments feed of a word in place of the article id', () => {
-      const value = {
-        language: 'ru',
-        post: 'top',
-      }
+      const value = { post: 'top' }
 
       expect(habr.feeds.getFeedUrl('comments', value)).toBeUndefined()
     })
 
     it('should build the feed of a hub', () => {
-      const value = {
-        language: 'ru',
-        hub: 'python',
-      }
-      const expected = 'https://habr.com/ru/rss/hubs/python/articles/'
+      const value = { hub: 'python' }
+      const expected = 'https://habr.com/rss/hubs/python/articles/'
 
       expect(habr.feeds.getFeedUrl('hub', value)).toBe(expected)
     })
 
     it('should build the feed of a user', () => {
-      const value = {
-        language: 'en',
-        username: 'alice',
-      }
-      const expected = 'https://habr.com/en/rss/users/alice/publications/articles/'
+      const value = { username: 'alice' }
+      const expected = 'https://habr.com/rss/users/alice/publications/articles/'
 
       expect(habr.feeds.getFeedUrl('user', value)).toBe(expected)
     })
 
     it('should build the feed of a company', () => {
-      const value = {
-        language: 'en',
-        company: 'acme',
-      }
-      const expected = 'https://habr.com/en/rss/companies/acme/articles/'
+      const value = { company: 'acme' }
+      const expected = 'https://habr.com/rss/companies/acme/articles/'
 
       expect(habr.feeds.getFeedUrl('company', value)).toBe(expected)
-    })
-
-    it('should return undefined for the company feed of a value that is no language', () => {
-      const value = {
-        language: 'xx',
-        company: 'acme',
-      }
-
-      expect(habr.feeds.getFeedUrl('company', value)).toBeUndefined()
     })
   })
 
   describe('getFeedEntry', () => {
     it('should return the hub feed with its hint', () => {
-      const value = {
-        language: 'ru',
-        hub: 'python',
-      }
+      const value = { hub: 'python' }
       const expected: FeedEntry = {
-        uri: 'https://habr.com/ru/rss/hubs/python/articles/',
+        uri: 'https://habr.com/rss/hubs/python/articles/',
         hint: { key: 'habr:hub' },
       }
 
@@ -374,7 +317,7 @@ describe('habr', () => {
     })
 
     it('should return undefined for a user feed already on its main URL', () => {
-      const value = 'https://habr.com/ru/rss/users/bob/publications/articles/'
+      const value = 'https://habr.com/rss/users/bob/publications/articles/'
 
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()
     })
@@ -386,18 +329,18 @@ describe('habr', () => {
     })
 
     it('should return undefined for a top articles feed, which is no alias of the articles feed', () => {
-      const value = 'https://habr.com/ru/rss/articles/top/'
+      const value = 'https://habr.com/rss/articles/top/'
 
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()
     })
 
     it('should return undefined for a hub posts feed, which is no alias of the hub feed', () => {
-      const value = 'https://habr.com/en/rss/hubs/javascript/posts/'
+      const value = 'https://habr.com/rss/hubs/javascript/posts/'
 
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()
     })
 
-    it('should return undefined for a tag feed without a language', () => {
+    it('should return undefined for a tag feed already on its main URL', () => {
       const value = 'https://habr.com/rss/tag/emacs/'
 
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()

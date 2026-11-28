@@ -9,12 +9,18 @@ const hosts = { exact: ['theduckwebcomics.com', 'www.theduckwebcomics.com'] }
 // A comic name is letters, digits and underscores, so favicon.ico is no comic.
 const checks = { comic: wordRegex }
 
+// The site answers a comic in any case, as `/Mangaijin/rss/` and `/mangaijin/rss/`, with the same
+// entries.
 const feeds = feedRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }])
 
 const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}' }])
 
 export const duckWebcomics = {
   hosts,
-  feeds: defineFeedUrls('duck-webcomics', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('duck-webcomics', feeds, {
+    hosts,
+    lenient: { case: ['comic'] },
+    checks,
+  }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

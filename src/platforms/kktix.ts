@@ -8,14 +8,13 @@ const hosts = { tenant: ['kktix.cc'] }
 
 const checks = { locale: isLocale }
 
-// The page links the feed with the locale its request negotiated, zh-TW without an
-// Accept-Language header, and only that spelling dedupes against the page's own link. The feed
-// is also stored without the locale or with another one.
+// The page links the feed with the locale its request negotiated, which changes only the feed's
+// title: the entries are the same with any locale or none.
 const feeds = feedRows([
   {
     key: 'events',
-    main: '{scheme}://{host}/events.atom?locale=zh-TW',
-    aliases: ['{scheme}://{host}/events.atom', '{scheme}://{host}/events.atom?locale={locale}'],
+    main: '{scheme}://{host}/events.atom',
+    aliases: ['{scheme}://{host}/events.atom?locale={locale}'],
   },
 ])
 

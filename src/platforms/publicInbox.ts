@@ -30,10 +30,12 @@ const feeds = feedRows([
 ])
 
 // An inbox on lore.kernel.org is its first segment. Elsewhere an inbox can sit at any depth, and
-// the caller passes its path as the folder.
+// the caller passes its path as the folder. Every page links the inbox's help page, which names
+// that folder.
 const pages = pageRows([
   { key: 'message', main: 'https://lore.kernel.org/{inbox}/{messageId}{/tail*}' },
   { key: 'inbox', main: 'https://lore.kernel.org/{inbox}{/tail*}' },
+  { key: 'help', main: '{scheme}://{host}{/base*}/_/text/help{/tail*}' },
   { key: 'message', main: '{scheme}://{host}{/base*}/{messageId}{/tail*}' },
   { key: 'inbox', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])

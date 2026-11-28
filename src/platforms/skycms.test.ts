@@ -20,12 +20,28 @@ const rootPageCases: Array<PageCase> = [
     'page',
     { pageId: '13206', slug: 'strefa-przedsiebiorcy', scheme: 'https', host: 'example.com' },
   ],
+  [
+    'https://example.com/3467/lista-kanalow-rss.html',
+    'rss-list',
+    { pageId: '3467', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/cms/public/image/default/bip_v4/favicon/favicon-32x32.png',
+    'template',
+    { template: 'bip_v4', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/clients/cms_example/image/default/bip/logo.png',
+    'template',
+    { client: 'example', template: 'bip', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com/xml/2503/miasto-i-gmina.html',
   'https://example.com/rss/2503/miasto-i-gmina.html',
+  'https://example.com/cms/public/image/default/portal/logo.png',
   'not-a-url',
 ]
 

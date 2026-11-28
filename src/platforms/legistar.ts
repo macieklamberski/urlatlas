@@ -31,7 +31,11 @@ const pages = pageRows([
 
 export const legistar = {
   hosts,
-  // Legistar's server reads `&amp;` between parameters as `&`.
-  feeds: defineFeedUrls('legistar', feeds, { hosts, lenient: { ampersandEntity: true }, checks }),
+  // Legistar's server reads `&amp;` between parameters as `&`, and a GUID in any case.
+  feeds: defineFeedUrls('legistar', feeds, {
+    hosts,
+    lenient: { case: ['guid'], ampersandEntity: true },
+    checks,
+  }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

@@ -39,6 +39,24 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = ['https://shop.example.com/category/prints', 'not-a-url']
 
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://shop.example.com/theme_stylesheets/217471873/1704246899/theme.css',
+    'asset',
+    { theme: '217471873', version: '1704246899', scheme: 'https', host: 'shop.example.com' },
+  ],
+  [
+    'https://shop.example.com/theme_stylesheets/theme/1704246899/theme.css',
+    'platform',
+    { scheme: 'https', host: 'shop.example.com' },
+  ],
+  [
+    'https://shop.example.com/theme_stylesheets/217471873/1704246899/custom.css',
+    'platform',
+    { scheme: 'https', host: 'shop.example.com' },
+  ],
+]
+
 describe('bigCartel', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -163,6 +181,14 @@ describe('bigCartel', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bigCartel.pages.read(value)).toBeUndefined()
+    })
+
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.read(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.params).toEqual(params)
     })
   })
 })

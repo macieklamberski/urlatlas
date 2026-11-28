@@ -288,13 +288,38 @@ describe('substack', () => {
     })
 
     it('should build the newsletter feed of a publication from its label', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://alice.substack.com/feed'
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should build the newsletter feed of a publication over https for an http page', () => {
       const value = {
-        scheme: 'https',
+        scheme: 'http',
         username: 'alice',
       }
       const expected = 'https://alice.substack.com/feed'
 
       expect(substack.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+    })
+
+    it('should return undefined for the newsletter feed of the apex host', () => {
+      const value = {
+        scheme: 'https',
+        host: 'substack.com',
+      }
+
+      expect(substack.feeds.getFeedUrl('newsletter', value)).toBeUndefined()
+    })
+
+    it('should build the publication feed of a profile on the apex host', () => {
+      const value = 'https://substack.com/@alice'
+      const params = { username: 'alice' }
+      const expected = 'https://alice.substack.com/feed'
+      const pageFeeds = substack.feeds.forUrl(value)
+
+      expect(pageFeeds?.getFeedUrl('newsletter', params)).toBe(expected)
     })
 
     it('should return undefined for the newsletter feed of the API host', () => {

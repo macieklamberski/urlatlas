@@ -11,7 +11,11 @@ const extensionRegex = /^[a-z]+$/i
 
 const checks = { extension: extensionRegex }
 
-const feeds = feedRows([{ key: 'blog', main: '{scheme}://{host}/{page}/feed' }])
+// A site's default blog sits under /blog.
+const feeds = feedRows([
+  { key: 'blog', main: '{scheme}://{host}/{page}/feed' },
+  { key: 'blog', main: '{scheme}://{host}/blog/feed', isBuildOnly: true },
+])
 
 // A blog sits under its page slug, as /articles/feed, and the default one under /blog. A page
 // address ends in an extension, as /articles.html, which redirects to the bare slug. A site's own

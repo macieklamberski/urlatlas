@@ -5,10 +5,12 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['sblo.jp'] }
 
+// A blog on the classic engine answers its feeds over http only: https fails the TLS handshake with
+// a certificate that names blog.sakura.ne.jp.
 const feeds = feedRows([
   {
     key: 'posts',
-    main: '{scheme}://{host}/index20.rdf',
+    main: 'http://{host}/index20.rdf',
     format: 'rss',
     aliases: [
       // A blog made since the platform's redesign serves its posts at `/rss.xml` alone, and an
@@ -16,7 +18,7 @@ const feeds = feedRows([
       'https://{host}/rss.xml',
     ],
   },
-  { key: 'posts', main: '{scheme}://{host}/index.rdf', format: 'rdf' },
+  { key: 'posts', main: 'http://{host}/index.rdf', format: 'rdf' },
 ])
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])

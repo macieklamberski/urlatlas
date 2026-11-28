@@ -111,7 +111,7 @@ describe('duckWebcomics', () => {
     it('should build the comic feed on the host of a strip page', () => {
       const value = 'https://theduckwebcomics.com/Alice_Tales/1234567/'
       const params = { comic: 'Alice_Tales' }
-      const expected = 'https://theduckwebcomics.com/Alice_Tales/rss/'
+      const expected = 'https://theduckwebcomics.com/alice_tales/rss/'
       const pageFeeds = duckWebcomics.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
@@ -120,16 +120,16 @@ describe('duckWebcomics', () => {
     it('should keep the scheme and the www host of an http page', () => {
       const value = 'http://www.theduckwebcomics.com/Alice_Tales/'
       const params = { comic: 'Alice_Tales' }
-      const expected = 'http://www.theduckwebcomics.com/Alice_Tales/rss/'
+      const expected = 'http://www.theduckwebcomics.com/alice_tales/rss/'
       const pageFeeds = duckWebcomics.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
     })
 
-    it('should spell the comic as given, not as the page URL does', () => {
-      const value = 'https://www.theduckwebcomics.com/alice_tales/'
+    it('should write the comic in lowercase', () => {
+      const value = 'https://www.theduckwebcomics.com/Alice_Tales/'
       const params = { comic: 'Alice_Tales' }
-      const expected = 'https://www.theduckwebcomics.com/Alice_Tales/rss/'
+      const expected = 'https://www.theduckwebcomics.com/alice_tales/rss/'
       const pageFeeds = duckWebcomics.feeds.forUrl(value)
 
       expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
@@ -162,7 +162,7 @@ describe('duckWebcomics', () => {
       const value = 'https://www.theduckwebcomics.com/Alice_Tales/'
       const params = { comic: 'Alice_Tales' }
       const expected: FeedEntry = {
-        uri: 'https://www.theduckwebcomics.com/Alice_Tales/rss/',
+        uri: 'https://www.theduckwebcomics.com/alice_tales/rss/',
         hint: { key: 'duck-webcomics:comic' },
       }
       const pageFeeds = duckWebcomics.feeds.forUrl(value)
@@ -172,6 +172,13 @@ describe('duckWebcomics', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it('should write the comic of a feed in lowercase', () => {
+      const value = 'https://www.theduckwebcomics.com/Alice_Tales/rss/'
+      const expected = 'https://www.theduckwebcomics.com/alice_tales/rss/'
+
+      expect(getMainFeedUrl(value, [duckWebcomics])).toBe(expected)
+    })
+
     it('should return undefined for a comic feed on the www host over https', () => {
       const value = 'https://www.theduckwebcomics.com/hats/rss/'
 

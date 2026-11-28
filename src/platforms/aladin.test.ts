@@ -18,6 +18,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://blog.aladin.co.kr/712345678/category/12345678/rss',
     'https://blog.aladin.co.kr/712345678/category/12345678/rss',
   ],
+  ['https://blog.aladin.co.kr/Alice/rss', 'https://blog.aladin.co.kr/alice/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -144,6 +145,13 @@ describe('aladin', () => {
   describe('getFeedUrl', () => {
     it('should build the posts feed of a blog', () => {
       const value = { username: 'alice' }
+      const expected = 'https://blog.aladin.co.kr/alice/rss'
+
+      expect(aladin.feeds.getFeedUrl('posts', value)).toBe(expected)
+    })
+
+    it('should write the username in lowercase', () => {
+      const value = { username: 'Alice' }
       const expected = 'https://blog.aladin.co.kr/alice/rss'
 
       expect(aladin.feeds.getFeedUrl('posts', value)).toBe(expected)
