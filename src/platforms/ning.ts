@@ -53,7 +53,7 @@ const feeds = feedRows([
   },
   {
     key: 'forum-group',
-    main: '{scheme}://{host}/groups/group/forum?feed=yes&groupUrl={group}&xn_auth=no',
+    main: '{scheme}://{host}/groups/group/forum?groupUrl={group}&feed=yes&xn_auth=no',
     aliases: [
       '{scheme}://{host}/forum/topic/list?feed=yes&groupUrl={group}&xn_auth=no',
       '{scheme}://{host}/group/{group}/forum?feed=yes&xn_auth=no',
@@ -71,22 +71,22 @@ const feeds = feedRows([
   },
   {
     key: 'forum-member',
-    main: '{scheme}://{host}/forum/topic/listForContributor?feed=yes&user={user}&xn_auth=no',
+    main: '{scheme}://{host}/forum/topic/listForContributor?user={user}&feed=yes&xn_auth=no',
   },
   {
     key: 'forum-group-member',
-    main: '{scheme}://{host}/group/{group}/forum/topic/listForContributor?feed=yes&user={user}&xn_auth=no',
+    main: '{scheme}://{host}/group/{group}/forum/topic/listForContributor?user={user}&feed=yes&xn_auth=no',
     aliases: [
       '{scheme}://{host}/forum/topic/listForContributor?feed=yes&groupUrl={group}&user={user}&xn_auth=no',
     ],
   },
   {
     key: 'forum-tag',
-    main: '{scheme}://{host}/forum/topic/listForTag?feed=yes&tag={tag}&xn_auth=no',
+    main: '{scheme}://{host}/forum/topic/listForTag?tag={tag}&feed=yes&xn_auth=no',
   },
   {
     key: 'forum-group-tag',
-    main: '{scheme}://{host}/group/{group}/forum/topic/listForTag?feed=yes&tag={tag}&xn_auth=no',
+    main: '{scheme}://{host}/group/{group}/forum/topic/listForTag?tag={tag}&feed=yes&xn_auth=no',
     aliases: [
       '{scheme}://{host}/forum/topic/listForTag?feed=yes&groupUrl={group}&tag={tag}&xn_auth=no',
     ],
@@ -105,15 +105,15 @@ const feeds = feedRows([
   },
   {
     key: 'photos-member',
-    main: '{scheme}://{host}/photo/photo/listForContributor?rss=yes&screenName={member}&xn_auth=no',
+    main: '{scheme}://{host}/photo/photo/listForContributor?screenName={member}&rss=yes&xn_auth=no',
   },
   {
     key: 'videos-member',
-    main: '{scheme}://{host}/video/video/listForContributor?rss=yes&screenName={member}&xn_auth=no',
+    main: '{scheme}://{host}/video/video/listForContributor?screenName={member}&rss=yes&xn_auth=no',
   },
   {
     key: 'videos-tag',
-    main: '{scheme}://{host}/video/video/listTagged?rss=yes&tag={tag}&xn_auth=no',
+    main: '{scheme}://{host}/video/video/listTagged?tag={tag}&rss=yes&xn_auth=no',
   },
   {
     key: 'event-comments',
@@ -123,7 +123,7 @@ const feeds = feedRows([
   { key: 'members', main: '{scheme}://{host}/profiles/friend/feed?xn_auth=no' },
   {
     key: 'members-featured',
-    main: '{scheme}://{host}/profiles/friend/feed?featured=1&xn_auth=no',
+    main: '{scheme}://{host}/profiles/friend/feed?xn_auth=no&featured=1',
   },
   {
     key: 'members-category',
@@ -136,7 +136,7 @@ const feeds = feedRows([
   },
   {
     key: 'photos-tag',
-    main: '{scheme}://{host}/photo/photo/listTagged?rss=yes&tag={tag}&xn_auth=no',
+    main: '{scheme}://{host}/photo/photo/listTagged?tag={tag}&rss=yes&xn_auth=no',
   },
   {
     key: 'videos',
@@ -145,11 +145,11 @@ const feeds = feedRows([
   },
   {
     key: 'videos-featured',
-    main: '{scheme}://{host}/video/video/rss?featured=1&xn_auth=no',
+    main: '{scheme}://{host}/video/video/rss?xn_auth=no&featured=1',
   },
   {
     key: 'videos-location',
-    main: '{scheme}://{host}/video/video/listForLocation?location={location}&rss=yes&xn_auth=no',
+    main: '{scheme}://{host}/video/video/listForLocation?rss=yes&xn_auth=no&location={location}',
   },
   { key: 'events', main: '{scheme}://{host}/events/event/feed?xn_auth=no' },
   {
@@ -159,12 +159,12 @@ const feeds = feedRows([
   { key: 'groups', main: '{scheme}://{host}/groups/group/feed?xn_auth=no' },
   {
     key: 'groups-featured',
-    main: '{scheme}://{host}/groups/group/feed?featured=1&xn_auth=no',
+    main: '{scheme}://{host}/groups/group/feed?xn_auth=no&featured=1',
   },
   { key: 'pages', main: '{scheme}://{host}/page/page/list?feed=yes&xn_auth=no' },
   {
     key: 'pages-group',
-    main: '{scheme}://{host}/page/page/list?feed=yes&groupUrl={group}&xn_auth=no',
+    main: '{scheme}://{host}/page/page/list?groupUrl={group}&feed=yes&xn_auth=no',
     aliases: ['{scheme}://{host}/group/{group}/page/page/list?feed=yes&xn_auth=no'],
   },
   {

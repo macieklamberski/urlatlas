@@ -20,7 +20,7 @@ const feeds = feedRows([
   // Removal candidate: a feed of the reader's own search.
   // A row of its own: the advanced search reads `rows` and `fl[]`, which the search feed ignores,
   // so the two serve the same items only without them.
-  { key: 'search', main: 'https://archive.org/advancedsearch.php?output=rss&q={query}' },
+  { key: 'search', main: 'https://archive.org/advancedsearch.php?q={query}&output=rss' },
   // A collection's forum is named by the collection identifier, so `resolve` builds it on the
   // collection page.
   {
