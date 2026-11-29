@@ -21,6 +21,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.xblog.jp/index_custom.rdf', { key: 'seesaa:podcast', format: 'rss' }],
 ]
 
+const stabloMainFeedUrls: Array<string> = [
+  'http://alice.stablo.jp/index20.rdf',
+  'http://alice.stablo.jp/index.rdf',
+  'http://alice.stablo.jp/index_custom.rdf',
+]
+
 const pageCases: Array<PageCase> = [
   [
     'https://example.seesaa.net/',
@@ -216,10 +222,8 @@ describe('seesaa', () => {
       expect(getMainFeedUrl(value, [seesaa])).toBe(value)
     })
 
-    it('should return undefined for a stablo.jp posts feed over http', () => {
-      const value = 'http://alice.stablo.jp/index20.rdf'
-
-      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+    it.each(stabloMainFeedUrls)('should keep %s, a stablo.jp feed over http', (value) => {
+      expect(getMainFeedUrl(value, [seesaa])).toBe(value)
     })
 
     it('should keep an RDF posts feed, which is no alias of the RSS feed', () => {
