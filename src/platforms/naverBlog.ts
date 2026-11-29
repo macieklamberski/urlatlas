@@ -57,5 +57,5 @@ const pages = pageRows([
 export const naverBlog = {
   hosts,
   feeds: defineFeedUrls('naver-blog', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

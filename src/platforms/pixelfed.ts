@@ -15,5 +15,5 @@ const pages = pageRows([
 
 export const pixelfed = {
   feeds: defineFeedUrls('pixelfed', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages),
 } satisfies Platform

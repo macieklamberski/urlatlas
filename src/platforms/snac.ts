@@ -17,5 +17,5 @@ const pages = pageRows([
 
 export const snac = {
   feeds: defineFeedUrls('snac', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages),
 } satisfies Platform

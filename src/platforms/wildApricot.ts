@@ -67,5 +67,5 @@ export const wildApricot = {
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

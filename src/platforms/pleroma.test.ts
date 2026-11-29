@@ -31,17 +31,13 @@ const pageCases: Array<PageCase> = [
     'profile',
     { username: 'alice', scheme: 'https', host: 'pleroma.example' },
   ],
-  [
-    'https://pleroma.example/alice/',
-    'profile',
-    { username: 'alice', scheme: 'https', host: 'pleroma.example' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://pleroma.example/',
   'https://pleroma.example/main/all',
   'not-a-url',
+  'https://pleroma.example/alice/',
 ]
 
 describe('pleroma', () => {

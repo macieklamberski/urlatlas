@@ -226,16 +226,6 @@ const pageCases: Array<PageCase> = [
     'namespace',
     { host: 'gitlab.com', namespace: '0xa', scheme: 'https' },
   ],
-  [
-    'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
-    'project',
-    {
-      host: 'gitlab.com',
-      project: ['bobgroup', 'bobapp'],
-      feature: ['tags'],
-      scheme: 'https',
-    },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -251,6 +241,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/group/project',
   'http://gitlab.example.com:8080/team',
   'not-a-url',
+  'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -379,23 +370,9 @@ const rootPageCases: Array<PageCase> = [
     { project: ['group', 'tree'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
-    'https://about.gitlab.com/blog/2024/05/01/some-post/',
-    'project',
-    {
-      project: ['blog', '2024', '05', '01', 'some-post'],
-      scheme: 'https',
-      host: 'about.gitlab.com',
-    },
-  ],
-  [
     'https://gitlab.com/0xa.atom',
     'namespace',
     { namespace: '0xa', scheme: 'https', host: 'gitlab.com' },
-  ],
-  [
-    'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
-    'project',
-    { project: ['bobgroup', 'bobapp'], feature: ['tags'], scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.example.com/team',
@@ -437,6 +414,11 @@ const rootPageCases: Array<PageCase> = [
     'namespace',
     { namespace: 'team', scheme: 'http', host: 'gitlab.example.com:8080' },
   ],
+]
+
+const refusedRootPageValues: Array<string> = [
+  'https://about.gitlab.com/blog/2024/05/01/some-post/',
+  'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
 ]
 
 describe('gitlab', () => {
@@ -767,5 +749,11 @@ describe('gitlab', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it.each(refusedRootPageValues)('should return undefined under its origin for %s', (value) => {
+      const options = { base: [] }
+
+      expect(gitlab.pages.readUrl(value, options)).toBeUndefined()
+    })
   })
 })

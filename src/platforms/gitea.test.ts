@@ -417,7 +417,6 @@ const rootPageCases: Array<PageCase> = [
     'repo',
     { owner: 'gitea', repo: 'owner', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/gitea2/owner',
     'repo',
@@ -483,6 +482,8 @@ const rootPageCases: Array<PageCase> = [
     },
   ],
 ]
+
+const refusedRootPageValues: Array<string> = ['https://example.org/gitea/']
 
 describe('gitea', () => {
   describe('getFeedHint', () => {
@@ -949,5 +950,11 @@ describe('gitea', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it.each(refusedRootPageValues)('should return undefined under its origin for %s', (value) => {
+      const options = { base: [] }
+
+      expect(gitea.pages.readUrl(value, options)).toBeUndefined()
+    })
   })
 })

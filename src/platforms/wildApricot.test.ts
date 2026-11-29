@@ -39,7 +39,6 @@ const feedLeftAloneUrls = [
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/news', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
-  ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/Club-News?skip=10',
     'module',
@@ -53,7 +52,7 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
 ]
 
-const refusedAnyHostPageValues: Array<string> = ['not-a-url']
+const refusedAnyHostPageValues: Array<string> = ['not-a-url', 'https://example.org/news/']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {

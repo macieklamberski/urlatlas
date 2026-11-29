@@ -11,11 +11,6 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/alice/',
-    'user',
-    { username: 'alice', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/users/alice',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
@@ -42,6 +37,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/p/alice/123',
   'https://example.com/',
   'not-a-url',
+  'https://example.com/alice/',
 ]
 
 describe('pixelfed', () => {
