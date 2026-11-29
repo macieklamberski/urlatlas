@@ -36,5 +36,5 @@ const pages = pageRows([
 export const hautetfort = {
   hosts,
   feeds: defineFeedUrls('hautetfort', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
 } satisfies Platform

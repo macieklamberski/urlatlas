@@ -19,5 +19,5 @@ const pages = pageRows([
 
 export const pleroma = {
   feeds: defineFeedUrls('pleroma', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

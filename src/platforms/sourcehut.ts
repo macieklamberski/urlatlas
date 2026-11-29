@@ -34,5 +34,5 @@ const pages = pageRows([
 export const sourcehut = {
   hosts,
   feeds: defineFeedUrls('sourcehut', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

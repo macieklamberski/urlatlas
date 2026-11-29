@@ -61,8 +61,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.noticeable.news/labels/bug-fix/',
-    'label',
-    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+    'newspage',
+    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
   ],
   [
     'https://example.noticeable.news/Labels/bug-fix',

@@ -41,5 +41,5 @@ const pages = pageRows([
 export const myanimelist = {
   hosts,
   feeds: defineFeedUrls('myanimelist', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

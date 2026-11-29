@@ -69,8 +69,8 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://alice-smith.webnode.cz/about',
-    'section',
-    { section: 'about', scheme: 'https', host: 'alice-smith.webnode.cz' },
+    'site',
+    { scheme: 'https', host: 'alice-smith.webnode.cz' },
   ],
 ]
 

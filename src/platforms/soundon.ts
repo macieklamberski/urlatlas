@@ -23,5 +23,5 @@ const pages = pageRows([
 export const soundon = {
   hosts,
   feeds: defineFeedUrls('soundon', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

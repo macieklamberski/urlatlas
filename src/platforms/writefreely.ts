@@ -33,5 +33,5 @@ const pages = pageRows([
 
 export const writefreely = {
   feeds: defineFeedUrls('writefreely', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

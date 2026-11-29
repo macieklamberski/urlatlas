@@ -25,5 +25,5 @@ const pages = pageRows([
 
 export const grav = {
   feeds: defineFeedUrls('grav', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

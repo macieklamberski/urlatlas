@@ -396,5 +396,9 @@ export const flickr = {
     checks,
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { hosts: { exact: feedHosts }, checks }),
+  pages: definePageUrls(pages, {
+    hosts: { exact: feedHosts },
+    checks,
+    lenient: { trailingSlash: true },
+  }),
 } satisfies Platform

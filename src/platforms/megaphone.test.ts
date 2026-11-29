@@ -19,13 +19,13 @@ const pageCases: Array<PageCase> = [
   ['https://playlist.megaphone.fm/?p=ABC1234567890', 'playlist', { showId: 'ABC1234567890' }],
   ['https://playlist.megaphone.fm/?p=my-show', 'playlist', { showId: 'my-show' }],
   ['https://player.megaphone.fm/ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
-  ['https://player.megaphone.fm/ABC9876543210/', 'episode', { episodeId: 'ABC9876543210' }],
   ['https://player.megaphone.fm/?e=ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://playlist.megaphone.fm/',
   'https://player.megaphone.fm/about',
+  'https://player.megaphone.fm/ABC9876543210/',
   'https://example.com/?p=ADL1234567890',
   'https://playlist.megaphone.fm/?p=bad%20id',
   'https://player.megaphone.fm/',

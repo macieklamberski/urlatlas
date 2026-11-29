@@ -565,7 +565,6 @@ const feedPageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
 
 const pageCases: Array<PageCase> = [
   ['https://home.blog/feed/', 'platform-feed', {}],
-  ['https://Home.blog/feed', 'platform-feed', {}],
   ['https://dave.hypotheses.org/1009', 'post', { scheme: 'https', blog: 'dave', postId: '1009' }],
   [
     'https://dave.hypotheses.org/1009/comments',
@@ -582,6 +581,7 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = [
   'https://home.blog/',
+  'https://Home.blog/feed',
   'https://hypotheses.org/',
   'https://www.example.wordpress.com/',
   'https://a.b.wordpress.com/',

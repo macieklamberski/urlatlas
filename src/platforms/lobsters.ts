@@ -66,5 +66,5 @@ const pages = pageRows([
 export const lobsters = {
   hosts,
   feeds: defineFeedUrls('lobsters', feeds),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
 } satisfies Platform

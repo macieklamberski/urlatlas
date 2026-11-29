@@ -48,5 +48,5 @@ const pages = pageRows([
 export const pinterest = {
   hosts,
   feeds: defineFeedUrls('pinterest', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
 } satisfies Platform
