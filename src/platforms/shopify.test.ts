@@ -8,7 +8,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.myshopify.com/blogs/news.atom', { key: 'shopify:blog' }],
   ['https://example.myshopify.com/en-us/blogs/news.atom', { key: 'shopify:blog' }],
   ['http://example.myshopify.com/fr/blogs/news.atom', { key: 'shopify:blog' }],
-  ['http://example.myshopify.com/blogs/journal.atom/', { key: 'shopify:blog' }],
   ['https://example.myshopify.com/blogs/news/tagged/travel.atom', { key: 'shopify:blog-tag' }],
   ['https://example.myshopify.com/fr/blogs/news/tagged/travel.atom', { key: 'shopify:blog-tag' }],
   ['https://example.myshopify.com/collections/shirts.atom', { key: 'shopify:collection' }],
@@ -27,6 +26,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'shopify:collection-tag' },
   ],
 ]
+
+const feedLeftAloneUrls = ['http://example.myshopify.com/blogs/journal.atom/']
 
 const rootPageCases: Array<PageCase> = [
   [
@@ -259,16 +260,20 @@ describe('shopify', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a blog feed already on its main URL', () => {
-      const value = 'https://example.myshopify.com/blogs/news.atom'
-
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [shopify])).toBeUndefined()
     })
 
-    it('should return undefined for a market blog feed, which is its own main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
+      const value = 'https://example.myshopify.com/blogs/news.atom'
+
+      expect(getMainFeedUrl(value, [shopify])).toBe(value)
+    })
+
+    it('should keep a market blog feed, which is its own main URL', () => {
       const value = 'https://example.myshopify.com/en-us/blogs/news.atom'
 
-      expect(getMainFeedUrl(value, [shopify])).toBeUndefined()
+      expect(getMainFeedUrl(value, [shopify])).toBe(value)
     })
 
     it('should return undefined for a feed on a custom domain', () => {

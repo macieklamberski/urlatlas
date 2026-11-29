@@ -7,7 +7,6 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cas
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bsky.app/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
   ['http://bsky.app/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
-  ['https://bsky.app/profile/alice.bsky.social/rss/', { key: 'bluesky:posts' }],
   ['https://bsky.app/profile/did:plc:abcdefghijklmnopqrstuvwx/rss', { key: 'bluesky:posts' }],
   ['https://bsky.app/profile/bob.bsky.social%20%20/rss', { key: 'bluesky:posts' }],
   ['https://web-cdn.bsky.app/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
@@ -44,6 +43,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://main.bsky.dev/profile/alice.bsky.social/rss',
   ],
 ]
+
+const feedLeftAloneUrls = ['https://bsky.app/profile/alice.bsky.social/rss/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -186,20 +187,24 @@ describe('bluesky', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [bluesky])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bluesky])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on bsky.app over https', () => {
+    it('should keep a feed already on bsky.app over https', () => {
       const value = 'https://bsky.app/profile/alice.bsky.social/rss'
 
-      expect(getMainFeedUrl(value, [bluesky])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bluesky])).toBe(value)
     })
 
-    it('should return undefined for a feed on main.bsky.dev, which is no alias of bsky.app', () => {
+    it('should keep a feed on main.bsky.dev, which is no alias of bsky.app', () => {
       const value = 'https://main.bsky.dev/profile/alice.bsky.social/rss'
 
-      expect(getMainFeedUrl(value, [bluesky])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bluesky])).toBe(value)
     })
 
     it('should return undefined for a web-cdn.bsky.app feed with a trailing slash', () => {

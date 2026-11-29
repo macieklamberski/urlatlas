@@ -299,16 +299,16 @@ describe('estranky', () => {
       expect(getMainFeedUrl(value, [estranky])).toBe(expected)
     })
 
-    it('should return undefined for the main posts feed', () => {
+    it('should keep the main posts feed', () => {
       const value = 'https://example.estranky.cz/rss/articles/data.xml'
 
-      expect(getMainFeedUrl(value, [estranky])).toBeUndefined()
+      expect(getMainFeedUrl(value, [estranky])).toBe(value)
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should keep a posts feed over http', () => {
       const value = 'http://example.estranky.cz/rss/articles/data.xml'
 
-      expect(getMainFeedUrl(value, [estranky])).toBeUndefined()
+      expect(getMainFeedUrl(value, [estranky])).toBe(value)
     })
 
     it('should return undefined for a posts feed on a custom domain', () => {

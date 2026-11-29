@@ -123,7 +123,7 @@ const playerOptions = {
 
 export const dailymotion = {
   hosts,
-  feeds: defineFeedUrls('dailymotion', feeds, { checks }),
+  feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks }),
   players: defineTable(players, playerOptions),
 } satisfies Platform

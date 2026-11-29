@@ -20,11 +20,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.blogger.de/topics/Best+of+2006/rss', 'https://alice.blogger.de/rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.blogger.de/rss',
   'http://alice.blogger.de/rss',
   'https://alice.blogger.de/rss?show=all',
   'https://alice.blogger.de/rss?topic=cooking',
+]
+
+const feedLeftAloneUrls = [
   'https://alice.blogger.de/topics/cooking/',
   'https://example.com/topics/cooking/rss',
 ]
@@ -186,6 +189,10 @@ describe('bloggerDe', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bloggerDe])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [bloggerDe])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

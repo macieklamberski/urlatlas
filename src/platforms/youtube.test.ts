@@ -470,10 +470,10 @@ describe('youtube', () => {
       expect(getMainFeedUrl(value, [youtube])).toBe(expected)
     })
 
-    it('should return undefined for a channel feed already on its main URL', () => {
+    it('should keep a channel feed already on its main URL', () => {
       const value = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
+      expect(getMainFeedUrl(value, [youtube])).toBe(value)
     })
 
     it('should return undefined for a legacy user feed, which names no channel ID', () => {

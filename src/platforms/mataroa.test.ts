@@ -6,15 +6,15 @@ import { mataroa } from './mataroa.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
-  ['https://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
-  ['http://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
 ]
 
+const feedMainUrls = ['https://alice.mataroa.blog/rss/', 'http://alice.mataroa.blog/rss/']
+
 const feedLeftAloneUrls = [
-  'https://alice.mataroa.blog/rss/',
   'https://alice.mataroa.blog/rss',
-  'http://alice.mataroa.blog/rss/',
+  'http://alice.mataroa.blog/rss',
+  'https://alice.mataroa.blog/rss',
   'https://alice.mataroa.blog/blog/hello-world/',
   'https://example.com/rss/',
 ]
@@ -118,6 +118,10 @@ describe('mataroa', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [mataroa])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [mataroa])).toBeUndefined()
     })

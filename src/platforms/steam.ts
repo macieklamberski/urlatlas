@@ -90,6 +90,6 @@ const pages = pageRows([
 
 export const steam = {
   hosts,
-  feeds: defineFeedUrls('steam', feeds, { checks }),
+  feeds: defineFeedUrls('steam', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

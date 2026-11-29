@@ -149,16 +149,17 @@ describe('cnblogs', () => {
       expect(getMainFeedUrl(value, [cnblogs])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://www.cnblogs.com/example/rss'
 
-      expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
+      expect(getMainFeedUrl(value, [cnblogs])).toBe(value)
     })
 
-    it('should return undefined for a posts feed with a trailing slash', () => {
+    it('should write a posts feed with a trailing slash as its main URL', () => {
       const value = 'https://www.cnblogs.com/example/rss/'
+      const expected = 'https://www.cnblogs.com/example/rss'
 
-      expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
+      expect(getMainFeedUrl(value, [cnblogs])).toBe(expected)
     })
 
     it('should return undefined for a feed on the feed host, which names no username', () => {

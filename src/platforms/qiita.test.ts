@@ -211,22 +211,22 @@ describe('qiita', () => {
       expect(getMainFeedUrl(value, [qiita])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://qiita.com/alice/feed'
 
-      expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
+      expect(getMainFeedUrl(value, [qiita])).toBe(value)
     })
 
-    it('should return undefined for an organization feed already on its main URL', () => {
+    it('should keep an organization feed already on its main URL', () => {
       const value = 'https://qiita.com/organizations/example/activities.atom'
 
-      expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
+      expect(getMainFeedUrl(value, [qiita])).toBe(value)
     })
 
-    it('should return undefined for the Qiita Zine RSS feed already on its main URL', () => {
+    it('should keep the Qiita Zine RSS feed already on its main URL', () => {
       const value = 'https://qiita.com/official-columns/feed/'
 
-      expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
+      expect(getMainFeedUrl(value, [qiita])).toBe(value)
     })
 
     it('should return undefined for a user page', () => {

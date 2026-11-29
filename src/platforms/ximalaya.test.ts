@@ -111,10 +111,10 @@ describe('ximalaya', () => {
       expect(getMainFeedUrl(value, [ximalaya])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on www over https', () => {
+    it('should keep a feed already on www over https', () => {
       const value = 'https://www.ximalaya.com/album/12345.xml'
 
-      expect(getMainFeedUrl(value, [ximalaya])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ximalaya])).toBe(value)
     })
 
     it('should return undefined for an album page', () => {

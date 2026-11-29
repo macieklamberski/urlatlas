@@ -37,7 +37,7 @@ const feedCustomDomainCases: Array<[FeedFormat, string]> = [
   ['json', 'https://changelog.example.com/feed.json'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.noticeable.news/feed.rss',
   'https://acme.noticeable.news/feed.atom',
   'https://example.noticeable.news/feed.json',
@@ -46,6 +46,9 @@ const feedLeftAloneUrls = [
   'https://example.noticeable.news/releases.rss',
   'https://acme.noticeable.news/templates.atom',
   'https://example.noticeable.news/releases.json',
+]
+
+const feedLeftAloneUrls = [
   'https://example.noticeable.news/labels/releases',
   'https://changelog.example.com/feed.rss',
 ]
@@ -285,6 +288,10 @@ describe('noticeable', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [noticeable])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [noticeable])).toBeUndefined()
     })

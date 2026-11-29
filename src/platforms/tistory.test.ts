@@ -7,7 +7,6 @@ import { tistory } from './tistory.js'
 
 const feedClaimUrls = [
   'https://alice.tistory.com/rss',
-  'https://alice.tistory.com/rss/',
   'http://alice.tistory.com/rss',
   'https://alice.tistory.com/feed',
   'https://alice.tistory.com/index.xml',
@@ -19,9 +18,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.tistory.com/index.xml', 'https://alice.tistory.com/rss'],
 ]
 
+const feedMainUrls = ['https://alice.tistory.com/rss', 'http://alice.tistory.com/rss']
+
 const feedLeftAloneUrls = [
-  'https://alice.tistory.com/rss',
-  'http://alice.tistory.com/rss',
   'https://alice.tistory.com/rss/',
   'https://alice.tistory.com/123',
   'https://tistory.com/feed',
@@ -139,6 +138,10 @@ describe('tistory', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [tistory])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [tistory])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

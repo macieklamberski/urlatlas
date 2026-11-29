@@ -7,8 +7,9 @@ import type { FeedClaimCase, PageCase } from './cases.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feed.ausha.co/abc123', { key: 'ausha:podcast' }],
   ['http://feed.ausha.co/abc123', { key: 'ausha:podcast' }],
-  ['https://feed.ausha.co/abc123/', { key: 'ausha:podcast' }],
 ]
+
+const feedLeftAloneUrls = ['https://feed.ausha.co/abc123/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -103,6 +104,10 @@ describe('ausha', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [ausha])).toBeUndefined()
+    })
+
     it('should write a podcast feed over http as its main URL', () => {
       const value = 'http://feed.ausha.co/abc123'
       const expected = 'https://feed.ausha.co/abc123'
@@ -110,10 +115,10 @@ describe('ausha', () => {
       expect(getMainFeedUrl(value, [ausha])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://feed.ausha.co/abc123'
 
-      expect(getMainFeedUrl(value, [ausha])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ausha])).toBe(value)
     })
 
     it('should return undefined for a podcast feed with a trailing slash', () => {

@@ -17,6 +17,6 @@ const pages = pageRows([
 
 export const prlog = {
   hosts,
-  feeds: defineFeedUrls('prlog', feeds, { lenient: { case: ['pressroomId'] } }),
+  feeds: defineFeedUrls('prlog', feeds, { lenient: { valueCase: ['pressroomId'] } }),
   pages: definePageUrls(pages),
 } satisfies Platform

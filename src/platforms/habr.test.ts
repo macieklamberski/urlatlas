@@ -317,10 +317,10 @@ describe('habr', () => {
       expect(getMainFeedUrl(value, [habr])).toBe(expected)
     })
 
-    it('should return undefined for a user feed already on its main URL', () => {
+    it('should keep a user feed already on its main URL', () => {
       const value = 'https://habr.com/rss/users/bob/publications/articles/'
 
-      expect(getMainFeedUrl(value, [habr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [habr])).toBe(value)
     })
 
     it('should return undefined for a word in place of the article id', () => {
@@ -329,22 +329,22 @@ describe('habr', () => {
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()
     })
 
-    it('should return undefined for a top articles feed, which is no alias of the articles feed', () => {
+    it('should keep a top articles feed, which is no alias of the articles feed', () => {
       const value = 'https://habr.com/rss/articles/top/'
 
-      expect(getMainFeedUrl(value, [habr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [habr])).toBe(value)
     })
 
-    it('should return undefined for a hub posts feed, which is no alias of the hub feed', () => {
+    it('should keep a hub posts feed, which is no alias of the hub feed', () => {
       const value = 'https://habr.com/rss/hubs/javascript/posts/'
 
-      expect(getMainFeedUrl(value, [habr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [habr])).toBe(value)
     })
 
-    it('should return undefined for a tag feed already on its main URL', () => {
+    it('should keep a tag feed already on its main URL', () => {
       const value = 'https://habr.com/rss/tag/emacs/'
 
-      expect(getMainFeedUrl(value, [habr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [habr])).toBe(value)
     })
 
     it('should return undefined for a user feed under a prefix that is no language', () => {

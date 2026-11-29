@@ -29,6 +29,6 @@ const pages = pageRows([
 
 export const devto = {
   hosts,
-  feeds: defineFeedUrls('devto', feeds, { checks }),
+  feeds: defineFeedUrls('devto', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform

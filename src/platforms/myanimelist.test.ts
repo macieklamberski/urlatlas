@@ -186,16 +186,16 @@ describe('myanimelist', () => {
       expect(getMainFeedUrl(value, [myanimelist])).toBe(expected)
     })
 
-    it('should return undefined for the news feed already on its main URL', () => {
+    it('should keep the news feed already on its main URL', () => {
       const value = 'https://myanimelist.net/rss/news.xml'
 
-      expect(getMainFeedUrl(value, [myanimelist])).toBeUndefined()
+      expect(getMainFeedUrl(value, [myanimelist])).toBe(value)
     })
 
-    it('should return undefined for an anime list feed already on its main URL', () => {
+    it('should keep an anime list feed already on its main URL', () => {
       const value = 'https://myanimelist.net/rss.php?type=rw&u=AliceFox'
 
-      expect(getMainFeedUrl(value, [myanimelist])).toBeUndefined()
+      expect(getMainFeedUrl(value, [myanimelist])).toBe(value)
     })
 
     it('should return undefined for a feed URL without a list type', () => {

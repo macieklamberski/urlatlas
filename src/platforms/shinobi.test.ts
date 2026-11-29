@@ -34,11 +34,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.shinobi.jp/RSS/100/RSS/', 'https://example.blog.shinobi.jp/RSS/100/'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.blog.shinobi.jp/RSS/',
   'http://example.blog.shinobi.jp/RSS/',
   'https://example.blog.shinobi.jp/ATOM/',
   'https://example.blog.shinobi.jp/RSS/100/',
+]
+
+const feedLeftAloneUrls = [
   'https://example.blog.shinobi.jp/Entry/1/',
   'https://example.3rin.net/RSS/200/',
 ]
@@ -239,14 +242,19 @@ describe('shinobi', () => {
       expect(getMainFeedUrl(value, [shinobi])).toBe(expected)
     })
 
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [shinobi])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [shinobi])).toBeUndefined()
     })
 
-    it('should return undefined for an alias path without its trailing slash', () => {
+    it('should write an alias path without its trailing slash as its main URL', () => {
       const value = 'https://example.blog.shinobi.jp/RSS/200'
+      const expected = 'https://example.blog.shinobi.jp/RSS/'
 
-      expect(getMainFeedUrl(value, [shinobi])).toBeUndefined()
+      expect(getMainFeedUrl(value, [shinobi])).toBe(expected)
     })
   })
 

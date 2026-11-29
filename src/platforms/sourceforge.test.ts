@@ -132,6 +132,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const feedMainUrls = [
+  'https://sourceforge.net/p/example/activity/feed',
+  'https://sourceforge.net/p/example/activity/feed.atom',
+  'https://sourceforge.net/p/example/feed.atom',
+  'https://sourceforge.net/projects/example/rss',
+  'https://sourceforge.net/projects/example/rss?path=/Expect',
+  'https://sourceforge.net/p/example/news/feed.rss',
+  'https://sourceforge.net/p/example/bugs/feed.rss',
+  'https://sourceforge.net/p/example/wiki/feed.rss',
+  'https://sourceforge.net/u/alice/feed',
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://sourceforge.net/p/example/activity/feed.rss',
@@ -190,18 +202,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://sourceforge.net/p/example/activity/feed',
-  'https://sourceforge.net/p/example/activity/feed.atom',
-  'https://sourceforge.net/p/example/feed.atom',
-  'https://sourceforge.net/projects/example/rss',
-  'https://sourceforge.net/projects/example/rss?path=/Expect',
-  'https://sourceforge.net/p/example/news/feed.rss',
-  'https://sourceforge.net/p/example/bugs/feed.rss',
-  'https://sourceforge.net/p/example/wiki/feed.rss',
-  'https://sourceforge.net/u/alice/feed',
-  'https://sourceforge.net/projects/example',
-]
+const feedUnchangedValues: Array<string> = ['https://sourceforge.net/projects/example']
 
 const pageCases: Array<PageCase> = [
   [
@@ -745,6 +746,10 @@ describe('sourceforge', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [sourceforge])).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sourceforge])).toBe(expected)
     })

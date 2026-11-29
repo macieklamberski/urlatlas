@@ -49,9 +49,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedUnchangedValues: Array<string> = [
-  'https://www.douban.com/feed/people/alicebean/interests',
-  'https://www.douban.com/feed/subject/1092183/reviews',
-  'https://www.douban.com/feed/review/book',
   'https://book.douban.com/feed/review/book',
   'https://movie.douban.com/subject/1092183/',
 ]
@@ -115,6 +112,12 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://www.douban.com/group/explore',
   'not-a-url',
+]
+
+const feedMainUrls = [
+  'https://www.douban.com/feed/people/alicebean/interests',
+  'https://www.douban.com/feed/subject/1092183/reviews',
+  'https://www.douban.com/feed/review/book',
 ]
 
 describe('douban', () => {
@@ -321,6 +324,10 @@ describe('douban', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [douban])).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [douban])).toBe(expected)
     })

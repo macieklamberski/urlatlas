@@ -26,13 +26,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://flipboard.com/@BobWrites.rss',
   'https://flipboard.com/@carol3abc/cocina-espa%C3%B1ola-de-invierno-q4v8kz2mw.rss',
   'https://flipboard.com/topic/africanculture.rss',
-  'https://flipboard.com/@BobWrites',
-  'https://example.com/@BobWrites.rss',
 ]
+
+const feedLeftAloneUrls = ['https://flipboard.com/@BobWrites', 'https://example.com/@BobWrites.rss']
 
 const pageCases: Array<PageCase> = [
   ['https://flipboard.com/@example', 'profile', { username: 'example' }],
@@ -184,6 +184,10 @@ describe('flipboard', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [flipboard])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

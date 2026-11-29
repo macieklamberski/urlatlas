@@ -118,10 +118,10 @@ describe('rssCom', () => {
       expect(getMainFeedUrl(value, [rssCom])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://media.rss.com/alice-show/feed.xml'
 
-      expect(getMainFeedUrl(value, [rssCom])).toBeUndefined()
+      expect(getMainFeedUrl(value, [rssCom])).toBe(value)
     })
 
     it('should return undefined for a feed path on another host', () => {

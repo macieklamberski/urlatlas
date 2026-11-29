@@ -165,16 +165,16 @@ describe('colorMeShop', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed over https', () => {
+    it('should keep a feed over https', () => {
       const value = 'https://example.shop-pro.jp/?mode=rss'
 
-      expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
+      expect(getMainFeedUrl(value, [colorMeShop])).toBe(value)
     })
 
-    it('should return undefined for a feed over http', () => {
+    it('should keep a feed over http', () => {
       const value = 'http://example.shop-pro.jp/?mode=atom'
 
-      expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
+      expect(getMainFeedUrl(value, [colorMeShop])).toBe(value)
     })
 
     it('should return undefined for a feed on a shop domain', () => {

@@ -24,14 +24,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.jugem.jp/atom.xml', 'http://alice.jugem.jp/?mode=atom'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.jugem.jp/?mode=rss',
   'http://alice.jugem.cc/?mode=rss',
   'https://alice.jugem.jp/?mode=atom',
   'http://jugem.jp/theme/c12/3456/rss',
-  'https://alice.jugem.jp/?eid=123',
-  'http://blog.example.com/index.rdf',
 ]
+
+const feedLeftAloneUrls = ['https://alice.jugem.jp/?eid=123', 'http://blog.example.com/index.rdf']
 
 const pageCases: Array<PageCase> = [
   ['https://myblog.jugem.jp/', 'blog', { blog: 'myblog', domain: 'jugem.jp', scheme: 'https' }],
@@ -274,6 +274,10 @@ describe('jugem', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [jugem])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [jugem])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -12,7 +12,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.pika.page/feed', { key: 'pika:posts', format: 'atom' }],
   ['https://alice.pika.page/posts_feed.rss', { key: 'pika:posts', format: 'rss' }],
   ['https://alice.pika.page/tag/tech/feed', { key: 'pika:tag', format: 'atom' }],
-  ['https://alice.pika.page/tag/tech/feed/', { key: 'pika:tag', format: 'atom' }],
   ['https://alice.pika.page/tag/tech/feed.atom', { key: 'pika:tag', format: 'atom' }],
   ['https://alice.pika.page/tag/tech/feed.rss', { key: 'pika:tag', format: 'rss' }],
 ]
@@ -25,13 +24,17 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.pika.page/tag/tech/feed.atom', 'http://alice.pika.page/tag/tech/feed'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.pika.page/posts_feed',
   'http://alice.pika.page/posts_feed',
   'https://alice.pika.page/posts_feed.rss',
   'https://alice.pika.page/tag/tech/feed',
-  'https://alice.pika.page/tag/tech/feed/',
   'https://alice.pika.page/tag/tech/feed.rss',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.pika.page/tag/tech/feed/',
+  'https://alice.pika.page/tag/tech/feed/',
   'https://alice.pika.page/tag/tech',
   'https://example.com/posts_feed',
 ]
@@ -247,6 +250,10 @@ describe('pika', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pika])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [pika])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -29,7 +29,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://github.com/acme/app/commits/main/docs/spec.level-3.version-1.md.atom',
     { key: 'github:file-history' },
   ],
-  ['https://github.com/acme/app/commits/main/LICENSE.atom/', { key: 'github:file-history' }],
   ['https://www.github.com/acme/app/commits/main/LICENSE.atom', { key: 'github:file-history' }],
   ['https://www.github.com/acme/app/wiki.atom', { key: 'github:wiki' }],
   ['http://github.com/alice.atom', { key: 'github:activity' }],
@@ -58,6 +57,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://github.com/acme/app/commits/main/LICENSE.atom',
   ],
 ]
+
+const feedLeftAloneUrls = ['https://github.com/acme/app/commits/main/LICENSE.atom/']
 
 const pageCases: Array<PageCase> = [
   ['https://github.com/microsoft', 'user', { owner: 'microsoft' }],
@@ -143,14 +144,18 @@ describe('github', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [github])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [github])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on github.com over https', () => {
+    it('should keep a feed already on github.com over https', () => {
       const value = 'https://github.com/acme/app/releases.atom'
 
-      expect(getMainFeedUrl(value, [github])).toBeUndefined()
+      expect(getMainFeedUrl(value, [github])).toBe(value)
     })
 
     it('should return undefined for a repository page', () => {

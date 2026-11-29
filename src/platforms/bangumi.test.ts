@@ -156,10 +156,10 @@ describe('bangumi', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://bgm.tv/feed/blog/all'
 
-      expect(getMainFeedUrl(value, [bangumi])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bangumi])).toBe(value)
     })
 
     it('should return the bgm.tv URL for a timeline feed on bangumi.tv', () => {

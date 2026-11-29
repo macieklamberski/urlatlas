@@ -11,7 +11,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://laget.se/ExempelIF/Home/NewsRss', { key: 'laget:news' }],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', { key: 'laget:news' }],
   ['https://www.laget.se/exempelif/home/newsrss', { key: 'laget:news' }],
-  ['https://www.laget.se/exempelif/home/newsrss/', { key: 'laget:news' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -19,6 +18,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'https://www.laget.se/ExempelIF-P14/Home/NewsRss'],
 ]
+
+const feedLeftAloneUrls = ['https://www.laget.se/exempelif/home/newsrss/']
 
 const pageCases: Array<PageCase> = [
   ['https://www.laget.se/ExempelIF', 'team', { team: 'ExempelIF', scheme: 'https' }],
@@ -117,14 +118,18 @@ describe('laget', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [laget])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [laget])).toBe(expected)
     })
 
-    it('should return undefined for a team feed already on www.laget.se over https', () => {
+    it('should keep a team feed already on www.laget.se over https', () => {
       const value = 'https://www.laget.se/ExempelIF/Home/NewsRss'
 
-      expect(getMainFeedUrl(value, [laget])).toBeUndefined()
+      expect(getMainFeedUrl(value, [laget])).toBe(value)
     })
 
     it('should return undefined for a club feed on its own domain', () => {

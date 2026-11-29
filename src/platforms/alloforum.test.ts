@@ -261,16 +261,16 @@ describe('alloforum', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed over https', () => {
+    it('should keep a feed over https', () => {
       const value = 'https://example.alloforum.com/derniers-sujets.xml'
 
-      expect(getMainFeedUrl(value, [alloforum])).toBeUndefined()
+      expect(getMainFeedUrl(value, [alloforum])).toBe(value)
     })
 
-    it('should return undefined for a feed over http', () => {
+    it('should keep a feed over http', () => {
       const value = 'http://example.alloforum.com/derniers-sujets-sample-category-c12.xml'
 
-      expect(getMainFeedUrl(value, [alloforum])).toBeUndefined()
+      expect(getMainFeedUrl(value, [alloforum])).toBe(value)
     })
   })
 

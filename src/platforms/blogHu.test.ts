@@ -392,34 +392,34 @@ describe('blogHu', () => {
       expect(getMainFeedUrl(value, [blogHu])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://example.blog.hu/rss2'
 
-      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
-    it('should return undefined for a posts feed on its main URL over http', () => {
+    it('should keep a posts feed on its main URL over http', () => {
       const value = 'http://example.blog.hu/rss2'
 
-      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
-    it('should return undefined for an Atom posts feed', () => {
+    it('should keep an Atom posts feed', () => {
       const value = 'https://example.blog.hu/atom'
 
-      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
-    it('should return undefined for a post comments feed', () => {
+    it('should keep a post comments feed', () => {
       const value = 'https://example.blog.hu/2013/06/30/example_post/rss2'
 
-      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
-    it('should return undefined for a user feed with a token', () => {
+    it('should keep a user feed with a token', () => {
       const value = 'https://blog.hu/user/12345/rss?token=0123456789abcdef'
 
-      expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogHu])).toBe(value)
     })
 
     it('should return undefined for a feed path on the apex', () => {

@@ -89,7 +89,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://archive.org/advancedsearch.php?output=rss&q=creator%3Aalice',
-    'https://archive.org/advancedsearch.php?output=rss&q=creator%3Aalice',
+    'https://archive.org/advancedsearch.php?q=creator%3Aalice&output=rss',
   ],
   [
     'https://cors.archive.org/services/collection-rss.php?mediatype=movies',
@@ -235,17 +235,17 @@ describe('internetArchive', () => {
       expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on archive.org over https', () => {
+    it('should keep a feed already on archive.org over https', () => {
       const value = 'https://archive.org/services/collection-rss.php?collection=example-collection'
 
-      expect(getMainFeedUrl(value, [internetArchive])).toBeUndefined()
+      expect(getMainFeedUrl(value, [internetArchive])).toBe(value)
     })
 
     it('should keep an advanced search feed with a row count on its own endpoint', () => {
       const value =
-        'https://archive.org/advancedsearch.php?fl%5B%5D=identifier&output=rss&q=creator%3Aalice&rows=50'
+        'https://archive.org/advancedsearch.php?q=creator%3Aalice&output=rss&fl%5B%5D=identifier&rows=50'
 
-      expect(getMainFeedUrl(value, [internetArchive])).toBeUndefined()
+      expect(getMainFeedUrl(value, [internetArchive])).toBe(value)
     })
 
     it('should return undefined for a collection page', () => {
@@ -288,12 +288,12 @@ describe('internetArchive', () => {
       expect(value).toBe(expected)
     })
 
-    it('should write the quotes of a search query as is', () => {
+    it('should escape the quotes of a search query', () => {
       const value = internetArchive.feeds.getFeedUrl('search', {
         query: 'creator:"Alice Example and Bob Example"',
       })
       const expected =
-        'https://archive.org/services/collection-rss.php?query=creator:"Alice%20Example%20and%20Bob%20Example"'
+        'https://archive.org/services/collection-rss.php?query=creator:%22Alice%20Example%20and%20Bob%20Example%22'
 
       expect(value).toBe(expected)
     })

@@ -175,10 +175,10 @@ describe('lichess', () => {
       expect(getMainFeedUrl(value, [lichess])).toBe(expected)
     })
 
-    it('should return undefined for a user blog feed already on its main URL', () => {
+    it('should keep a user blog feed already on its main URL', () => {
       const value = 'https://lichess.org/@/alice/blog.atom'
 
-      expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lichess])).toBe(value)
     })
 
     it('should return undefined for the official blog feed at its short path, which names no user', () => {
@@ -187,10 +187,10 @@ describe('lichess', () => {
       expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
     })
 
-    it('should return undefined for a language community feed already on its main URL', () => {
+    it('should keep a language community feed already on its main URL', () => {
       const value = 'https://lichess.org/blog/community.atom?lang=de'
 
-      expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lichess])).toBe(value)
     })
 
     it('should return undefined for a community feed under a code that names no language', () => {

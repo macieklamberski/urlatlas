@@ -1,3 +1,4 @@
+import { stripWww } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -59,8 +60,21 @@ const brands = [
   'yetkinforum',
 ]
 
-// The `forum` brand is too generic to match under any domain, so it keeps its one domain.
-const hosts = { tenant: ['forum.co.ee', getBrandDomainCheck(brands)] }
+const brandCheck = getBrandDomainCheck(brands)
+
+// The `forum` brand is too generic to match under any domain, so it keeps its one domain. The apex
+// and `www` of each run Forumotion's own site, and a board lives under one.
+const ownDomains = ['forum.co.ee', brandCheck]
+const hosts = { exact: ownDomains, tenant: ownDomains }
+
+// Forumotion's own site is no board, so only the platform row reads it.
+const isBoardHost = (host: string): boolean => {
+  const domain = stripWww(host)
+
+  return domain !== 'forum.co.ee' && !brandCheck(domain)
+}
+
+const checks = { host: isBoardHost }
 
 // A forum on its own domain is known only by its marker, so its feeds are built here but not
 // claimed.
@@ -122,6 +136,7 @@ const pages = pageRows([
 
 export const forumotion = {
   hosts,
-  feeds: defineFeedUrls('forumotion', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  // Forumotion's own site serves no board feed, so the feed table reads a board's host alone.
+  feeds: defineFeedUrls('forumotion', feeds, { hosts: { tenant: hosts.tenant } }),
+  pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

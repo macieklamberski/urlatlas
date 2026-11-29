@@ -26,10 +26,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://rssblog.ameba.jp/carol-retro/rss.html', 'https://rssblog.ameba.jp/carol-retro/rss.html'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://rssblog.ameba.jp/bob6262/rss20.xml',
   'https://rssblog.ameba.jp/bob6262/atom.xml',
   'https://rssblog.ameba.jp/bob6262/rss.html',
+]
+
+const feedLeftAloneUrls = [
   'https://ameblo.jp/bob6262/entry-12345678901.html',
   'https://example.com/bob6262/rss.html',
 ]
@@ -200,6 +203,10 @@ describe('ameblo', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [ameblo])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [ameblo])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

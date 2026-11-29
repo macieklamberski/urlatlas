@@ -154,16 +154,16 @@ describe('behance', () => {
       expect(getMainFeedUrl(value, [behance])).toBe(expected)
     })
 
-    it('should return undefined for a portfolio feed already on its main URL', () => {
+    it('should keep a portfolio feed already on its main URL', () => {
       const value = 'https://www.behance.net/feeds/user?username=alice'
 
-      expect(getMainFeedUrl(value, [behance])).toBeUndefined()
+      expect(getMainFeedUrl(value, [behance])).toBe(value)
     })
 
-    it('should return undefined for the projects feed already on its main URL', () => {
+    it('should keep the projects feed already on its main URL', () => {
       const value = 'https://www.behance.net/feeds/projects'
 
-      expect(getMainFeedUrl(value, [behance])).toBeUndefined()
+      expect(getMainFeedUrl(value, [behance])).toBe(value)
     })
 
     it('should return undefined for a profile page', () => {

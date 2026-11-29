@@ -148,16 +148,16 @@ describe('postachio', () => {
       expect(getMainFeedUrl(value, [postachio])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://alice.postach.io/feed.xml'
 
-      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [postachio])).toBe(value)
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should keep a posts feed over http', () => {
       const value = 'http://alice.postach.io/feed.xml'
 
-      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [postachio])).toBe(value)
     })
 
     it('should return undefined for the extensionless path with a trailing slash', () => {

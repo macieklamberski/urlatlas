@@ -120,10 +120,10 @@ describe('observable', () => {
       expect(getMainFeedUrl(value, [observable])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on the api host over https', () => {
+    it('should keep a feed already on the api host over https', () => {
       const value = 'https://api.observablehq.com/documents/@alice.rss'
 
-      expect(getMainFeedUrl(value, [observable])).toBeUndefined()
+      expect(getMainFeedUrl(value, [observable])).toBe(value)
     })
 
     it('should return undefined for a user feed path on the page host', () => {

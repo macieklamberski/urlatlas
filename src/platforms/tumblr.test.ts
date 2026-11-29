@@ -273,22 +273,22 @@ describe('tumblr', () => {
       expect(getMainFeedUrl(value, [tumblr])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed over https', () => {
+    it('should keep a posts feed over https', () => {
       const value = 'https://example.tumblr.com/rss'
 
-      expect(getMainFeedUrl(value, [tumblr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tumblr])).toBe(value)
     })
 
-    it('should return undefined for a posts feed over http, whose scheme the table keeps', () => {
+    it('should keep a posts feed over http, whose scheme the table keeps', () => {
       const value = 'http://example.tumblr.com/rss'
 
-      expect(getMainFeedUrl(value, [tumblr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tumblr])).toBe(value)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://example.tumblr.com/podcast'
 
-      expect(getMainFeedUrl(value, [tumblr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tumblr])).toBe(value)
     })
 
     it('should return undefined for a blog feed on a www subdomain', () => {

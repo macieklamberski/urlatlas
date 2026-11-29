@@ -160,21 +160,14 @@ describe('instatus', () => {
       expect(instatus.feeds.getFeedSpellings('history', value, 'rss')).toEqual(expected)
     })
 
-    it('should return only the bare feed for a code that names no language', () => {
+    it('should return undefined for a code that names no language', () => {
       const value = {
         scheme: 'https',
         host: 'example.instatus.com',
         language: 'xx',
       }
-      const expected: FeedEntry = {
-        uri: 'https://example.instatus.com/history.atom',
-        hint: {
-          key: 'instatus:history',
-          format: 'atom',
-        },
-      }
 
-      expect(instatus.feeds.getFeedSpellings('history', value, 'atom')).toEqual(expected)
+      expect(instatus.feeds.getFeedSpellings('history', value, 'atom')).toBeUndefined()
     })
   })
 
@@ -201,16 +194,16 @@ describe('instatus', () => {
       expect(getMainFeedUrl(value, [instatus])).toBe(expected)
     })
 
-    it('should return undefined for a history feed already on its main URL', () => {
+    it('should keep a history feed already on its main URL', () => {
       const value = 'https://example.instatus.com/history.rss'
 
-      expect(getMainFeedUrl(value, [instatus])).toBeUndefined()
+      expect(getMainFeedUrl(value, [instatus])).toBe(value)
     })
 
-    it('should return undefined for a history feed over http', () => {
+    it('should keep a history feed over http', () => {
       const value = 'http://example.instatus.com/history.atom'
 
-      expect(getMainFeedUrl(value, [instatus])).toBeUndefined()
+      expect(getMainFeedUrl(value, [instatus])).toBe(value)
     })
 
     it('should return undefined for a feed under a code that names no language', () => {

@@ -8,9 +8,10 @@ import type { FeedClaimCase, PageCase } from './cases.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
   ['http://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
-  ['https://alice.bloggang.com/rss/', { key: 'bloggang:posts' }],
   ['https://alice_example.bloggang.com/rss', { key: 'bloggang:posts' }],
 ]
+
+const feedLeftAloneUrls = ['https://alice.bloggang.com/rss/']
 
 const pageCases: Array<PageCase> = [
   ['https://www.bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
@@ -189,16 +190,20 @@ describe('bloggang', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a posts feed over https', () => {
-      const value = 'https://alice.bloggang.com/rss'
-
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggang])).toBeUndefined()
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should keep a posts feed over https', () => {
+      const value = 'https://alice.bloggang.com/rss'
+
+      expect(getMainFeedUrl(value, [bloggang])).toBe(value)
+    })
+
+    it('should keep a posts feed over http', () => {
       const value = 'http://alice.bloggang.com/rss'
 
-      expect(getMainFeedUrl(value, [bloggang])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bloggang])).toBe(value)
     })
 
     it('should return undefined for the rss path on www', () => {

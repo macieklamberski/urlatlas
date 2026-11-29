@@ -184,15 +184,14 @@ describe('greasyFork', () => {
       expect(greasyFork.feeds.getFeedUrl('user', value)).toBeUndefined()
     })
 
-    it('should build the updated scripts feed under en for a route word as the locale', () => {
+    it('should return undefined for a route word as the locale', () => {
       const value = {
         scheme: 'https',
         host: 'api.greasyfork.org',
         locale: 'scripts',
       }
-      const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=updated'
 
-      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBe(expected)
+      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBeUndefined()
     })
 
     it('should build the new scripts feed', () => {
@@ -293,22 +292,22 @@ describe('greasyFork', () => {
       expect(getMainFeedUrl(value, [greasyFork])).toBe(expected)
     })
 
-    it('should return undefined for a user feed already on its main URL', () => {
+    it('should keep a user feed already on its main URL', () => {
       const value = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
 
-      expect(getMainFeedUrl(value, [greasyFork])).toBeUndefined()
+      expect(getMainFeedUrl(value, [greasyFork])).toBe(value)
     })
 
-    it('should return undefined for a user feed in the locale language', () => {
+    it('should keep a user feed in the locale language', () => {
       const value = 'https://api.greasyfork.org/en/scripts.atom?by=1'
 
-      expect(getMainFeedUrl(value, [greasyFork])).toBeUndefined()
+      expect(getMainFeedUrl(value, [greasyFork])).toBe(value)
     })
 
-    it('should return undefined for the updated scripts feed on Sleazy Fork', () => {
+    it('should keep the updated scripts feed on Sleazy Fork', () => {
       const value = 'https://api.sleazyfork.org/zh-CN/scripts.atom?sort=updated'
 
-      expect(getMainFeedUrl(value, [greasyFork])).toBeUndefined()
+      expect(getMainFeedUrl(value, [greasyFork])).toBe(value)
     })
 
     it('should return undefined for a feed path on the page host', () => {

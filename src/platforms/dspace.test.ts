@@ -92,7 +92,7 @@ describe('dspace', () => {
         uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
       }
       const expected =
-        'https://example.com/server/opensearch/search?format=atom&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b'
+        'https://example.com/server/opensearch/search?format=atom&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
       expect(dspace.feeds.getFeedUrl('collection', value, 'atom')).toBe(expected)
     })
@@ -105,7 +105,7 @@ describe('dspace', () => {
         uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
       }
       const expected =
-        'https://example.com/server/opensearch/search?format=rss&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b'
+        'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
       expect(dspace.feeds.getFeedUrl('collection', value, 'rss')).toBe(expected)
     })
@@ -118,7 +118,7 @@ describe('dspace', () => {
         uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
       }
       const expected =
-        'https://example.com/server/opensearch/search?format=atom&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b'
+        'https://example.com/server/opensearch/search?format=atom&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
       expect(dspace.feeds.getFeedUrl('community', value, 'atom')).toBe(expected)
     })
@@ -131,7 +131,7 @@ describe('dspace', () => {
         uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
       }
       const expected =
-        'https://example.com/server/opensearch/search?format=rss&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b'
+        'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
       expect(dspace.feeds.getFeedUrl('community', value, 'rss')).toBe(expected)
     })
@@ -169,7 +169,7 @@ describe('dspace', () => {
         uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
       }
       const expected =
-        'https://example.com/server/opensearch/search?format=rss&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b'
+        'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
       expect(dspace.feeds.getFeedUrl('collection', value, 'rss', 'server')).toBe(expected)
     })
@@ -208,7 +208,7 @@ describe('dspace', () => {
         uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/server/opensearch/search?format=rss&query=*&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b',
+        uri: 'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*',
         hint: {
           key: 'dspace:collection',
           format: 'rss',

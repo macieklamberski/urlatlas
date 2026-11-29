@@ -123,16 +123,16 @@ describe('megaphone', () => {
       expect(getMainFeedUrl(value, [megaphone])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.megaphone.fm/ABC1234567890'
 
-      expect(getMainFeedUrl(value, [megaphone])).toBeUndefined()
+      expect(getMainFeedUrl(value, [megaphone])).toBe(value)
     })
 
-    it('should return undefined for a show feed with a limit parameter', () => {
+    it('should keep a show feed with a limit parameter', () => {
       const value = 'https://feeds.megaphone.fm/ABC1234567890?limit=300'
 
-      expect(getMainFeedUrl(value, [megaphone])).toBeUndefined()
+      expect(getMainFeedUrl(value, [megaphone])).toBe(value)
     })
 
     it('should return undefined for a show path on another host', () => {

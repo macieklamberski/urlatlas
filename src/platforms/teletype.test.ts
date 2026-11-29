@@ -9,7 +9,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://teletype.in/rss/bob', { key: 'teletype:posts', format: 'rss' }],
   ['https://teletype.in/atom/bob', { key: 'teletype:posts', format: 'atom' }],
   ['http://teletype.in/rss/bob', { key: 'teletype:posts', format: 'rss' }],
-  ['https://teletype.in/atom/bob/', { key: 'teletype:posts', format: 'atom' }],
   [
     'https://teletype.in/rss/%D0%B0%D0%BB%D0%B8%D1%81%D0%B0',
     { key: 'teletype:posts', format: 'rss' },
@@ -21,9 +20,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://teletype.in/atom/bob', 'https://teletype.in/atom/bob'],
 ]
 
+const feedMainUrls = ['https://teletype.in/rss/bob', 'https://teletype.in/atom/bob']
+
 const feedLeftAloneUrls = [
-  'https://teletype.in/rss/bob',
-  'https://teletype.in/atom/bob',
+  'https://teletype.in/atom/bob/',
   'https://teletype.in/atom/bob/',
   'https://teletype.in/@bob',
   'https://example.com/rss/bob',
@@ -130,6 +130,10 @@ describe('teletype', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [teletype])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [teletype])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

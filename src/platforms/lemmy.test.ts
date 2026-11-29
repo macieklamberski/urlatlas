@@ -6,7 +6,7 @@ import { lemmy } from './lemmy.js'
 const feedValues: Array<string> = [
   'https://example.com/feeds/c/technology.xml',
   'https://example.com/feeds/c/technology.xml?sort=Hot',
-  'https://example.com/feeds/u/alice.xml?limit=20&sort=New',
+  'https://example.com/feeds/u/alice.xml?sort=New&limit=20',
   'https://example.com/feeds/all.xml',
   'https://example.com/feeds/local.xml?limit=10',
 ]
@@ -27,7 +27,7 @@ describe('lemmy', () => {
         sort: 'Hot',
         limit: '20',
       }
-      const expected = 'https://example.com/feeds/c/technology.xml?limit=20&sort=Hot'
+      const expected = 'https://example.com/feeds/c/technology.xml?sort=Hot&limit=20'
 
       expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
     })
@@ -102,7 +102,7 @@ describe('lemmy', () => {
         sort: 'New',
         limit: '20',
       }
-      const expected = 'https://example.com/feeds/u/alice.xml?limit=20&sort=New'
+      const expected = 'https://example.com/feeds/u/alice.xml?sort=New&limit=20'
 
       expect(lemmy.feeds.getFeedUrl('user', value)).toBe(expected)
     })
@@ -169,7 +169,7 @@ describe('lemmy', () => {
         sort: 'TopDay',
         limit: '50',
       }
-      const expected = 'https://example.com/feeds/all.xml?limit=50&sort=TopDay'
+      const expected = 'https://example.com/feeds/all.xml?sort=TopDay&limit=50'
 
       expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
     })
@@ -230,7 +230,7 @@ describe('lemmy', () => {
         sort: 'TopDay',
         limit: '50',
       }
-      const expected = 'https://example.com/feeds/local.xml?limit=50&sort=TopDay'
+      const expected = 'https://example.com/feeds/local.xml?sort=TopDay&limit=50'
 
       expect(lemmy.feeds.getFeedUrl('local', value)).toBe(expected)
     })
@@ -339,7 +339,7 @@ describe('lemmy', () => {
         sort: 'New',
         limit: '10',
       }
-      const expected = 'https://example.com/feeds/local.xml?limit=10&sort=New'
+      const expected = 'https://example.com/feeds/local.xml?sort=New&limit=10'
       const pageFeeds = lemmy.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('local', params)).toBe(expected)

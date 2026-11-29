@@ -7,14 +7,14 @@ import { svbtle } from './svbtle.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
-  ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
-  ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
 ]
 
+const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/feed']
+
 const feedLeftAloneUrls = [
-  'https://alice.svbtle.com/feed',
-  'http://alice.svbtle.com/feed',
+  'https://alice.svbtle.com/feed/',
+  'http://alice.svbtle.com/feed/',
   'https://alice.svbtle.com/a-post',
   'http://example.com/feed',
 ]
@@ -125,6 +125,10 @@ describe('svbtle', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [svbtle])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [svbtle])).toBeUndefined()
     })

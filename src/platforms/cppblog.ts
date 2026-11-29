@@ -10,18 +10,19 @@ const hosts = { exact: ['cppblog.com', 'www.cppblog.com'] }
 // A blog name carries no dot, so a dotted first segment is a file of the site.
 const checks = { username: dotlessRegex, categoryId: digitsRegex, favoriteId: digitsRegex }
 
-// The https certificate has expired, and every page links its feeds at this origin, the apex too.
+// The https certificate has expired, and every page links its feeds on http at this host, the apex
+// too. A rewrite keeps the scheme it is given, since it never writes https down to http.
 const feeds = feedRows([
   {
     key: 'category',
-    main: 'http://www.cppblog.com/{username}/category/{categoryId}.html/rss',
+    main: '{scheme}://www.cppblog.com/{username}/category/{categoryId}.html/rss',
   },
   {
     key: 'favorites',
-    main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html/rss',
+    main: '{scheme}://www.cppblog.com/{username}/favorite/{favoriteId}.html/rss',
   },
-  { key: 'posts', main: 'http://www.cppblog.com/{username}/rss.aspx' },
-  { key: 'comments', main: 'http://www.cppblog.com/{username}/CommentsRSS.aspx' },
+  { key: 'posts', main: '{scheme}://www.cppblog.com/{username}/rss.aspx' },
+  { key: 'comments', main: '{scheme}://www.cppblog.com/{username}/CommentsRSS.aspx' },
 ])
 
 // A category or favorites list page names its list before `.html`. Any other page under a blog
@@ -34,6 +35,6 @@ const pages = pageRows([
 
 export const cppblog = {
   hosts,
-  feeds: defineFeedUrls('cppblog', feeds, { checks }),
+  feeds: defineFeedUrls('cppblog', feeds, { checks, lenient: { fixedCase: true } }),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform

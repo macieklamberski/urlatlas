@@ -25,6 +25,6 @@ const pages = pageRows([
 
 export const art19 = {
   hosts,
-  feeds: defineFeedUrls('art19', feeds),
+  feeds: defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

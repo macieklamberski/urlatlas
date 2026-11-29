@@ -51,7 +51,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default?updated-min=2024-01-01&published-min=2024-01-01&updated-max=2024-12-31&published-max=2024-12-31',
-    'https://www.blogger.com/feeds/123/posts/default?published-max=2024-12-31&published-min=2024-01-01&updated-max=2024-12-31&updated-min=2024-01-01',
+    'https://www.blogger.com/feeds/123/posts/default?published-min=2024-01-01&published-max=2024-12-31&updated-min=2024-01-01&updated-max=2024-12-31',
   ],
   [
     'http://www.blogger.com/feeds/123/posts/default/-/tech',
@@ -174,10 +174,10 @@ describe('blogger', () => {
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
     })
 
-    it('should leave a question mark in the fragment alone', () => {
+    it('should keep  in the fragment alone', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default#?alt=atom'
 
-      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogger])).toBe(value)
     })
 
     it('should drop the empty pairs a default alt leaves behind', () => {

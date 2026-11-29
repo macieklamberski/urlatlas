@@ -180,6 +180,7 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
   return defineFeedUrls('wordpress', feeds, {
     hosts: tenantHosts,
     checks: feedChecks,
+    lenient: { trailingSlash: true },
   })
 }
 

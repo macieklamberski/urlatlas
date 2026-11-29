@@ -128,10 +128,10 @@ describe('wpengine', () => {
       expect(getMainFeedUrl(value, [wpengine])).toBe(expected)
     })
 
-    it('should return undefined for the main spelling of the posts feed', () => {
+    it('should keep the main spelling of the posts feed', () => {
       const value = 'https://example.wpengine.com/feed/'
 
-      expect(getMainFeedUrl(value, [wpengine])).toBeUndefined()
+      expect(getMainFeedUrl(value, [wpengine])).toBe(value)
     })
 
     it('should return undefined for an alias spelling on a WordPress.com domain', () => {

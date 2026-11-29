@@ -10,8 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://ch.nicovideo.jp/examplechannel/live?rss=2.0', { key: 'niconico:live' }],
   ['https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed', { key: 'niconico:blog' }],
   ['http://ch.nicovideo.jp/examplechannel/video?rss=2.0', { key: 'niconico:videos' }],
-  ['https://ch.nicovideo.jp/examplechannel/live/?rss=2.0', { key: 'niconico:live' }],
-  ['https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed/', { key: 'niconico:blog' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -29,10 +27,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://ch.nicovideo.jp/examplechannel/video?rss=2.0',
   'https://ch.nicovideo.jp/examplechannel/live?rss=2.0',
   'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed',
+]
+
+const feedLeftAloneUrls = [
+  'https://ch.nicovideo.jp/examplechannel/live/?rss=2.0',
+  'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed/',
   'http://ch.nicovideo.jp/examplechannel/video',
   'http://ch.nicovideo.jp/examplechannel/video?rss=atom',
 ]
@@ -165,6 +168,10 @@ describe('niconico', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [niconico])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [niconico])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

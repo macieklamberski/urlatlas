@@ -207,16 +207,16 @@ describe('pchome', () => {
       expect(getMainFeedUrl(value, [pchome])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123/rss'
 
-      expect(getMainFeedUrl(value, [pchome])).toBeUndefined()
+      expect(getMainFeedUrl(value, [pchome])).toBe(value)
     })
 
-    it('should return undefined for a category feed already on its main URL', () => {
+    it('should keep a category feed already on its main URL', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123/rss?cid=31'
 
-      expect(getMainFeedUrl(value, [pchome])).toBeUndefined()
+      expect(getMainFeedUrl(value, [pchome])).toBe(value)
     })
 
     it('should return undefined for another host', () => {

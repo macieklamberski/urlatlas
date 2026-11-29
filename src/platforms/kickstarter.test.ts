@@ -34,12 +34,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://kickstarter.com/pages/example.atom', 'https://www.kickstarter.com/pages/example.atom'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.kickstarter.com/projects/alice/example/posts.atom',
   'https://www.kickstarter.com/projects/feed.atom',
   'https://www.kickstarter.com/pages/example.atom',
-  'https://kickstarter.com/projects/alice/example',
 ]
+
+const feedLeftAloneUrls = ['https://kickstarter.com/projects/alice/example']
 
 const pageCases: Array<PageCase> = [
   [
@@ -201,6 +202,10 @@ describe('kickstarter', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [kickstarter])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [kickstarter])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

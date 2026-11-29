@@ -14,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://gist.github.com/alice/forked.atom', { key: 'github-gist:forks' }],
   ['https://gist.github.com/alice.atom', { key: 'github-gist:gists' }],
   ['http://gist.github.com/alice.atom', { key: 'github-gist:gists' }],
-  ['https://gist.github.com/alice.atom/', { key: 'github-gist:gists' }],
   ['https://gist.github.com/alice/forks.atom', { key: 'github-gist:gists' }],
 ]
 
@@ -23,6 +22,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://gist.github.com/alice.atom', 'https://gist.github.com/alice.atom'],
   ['http://gist.github.com/discover.atom', 'https://gist.github.com/discover.atom'],
 ]
+
+const feedLeftAloneUrls = ['https://gist.github.com/alice.atom/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -238,20 +239,24 @@ describe('githubGist', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [githubGist])).toBe(expected)
     })
 
-    it('should return undefined for a gists feed already on its main URL', () => {
+    it('should keep a gists feed already on its main URL', () => {
       const value = 'https://gist.github.com/alice.atom'
 
-      expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
+      expect(getMainFeedUrl(value, [githubGist])).toBe(value)
     })
 
-    it('should return undefined for a forked feed, which is no alias of the gists feed', () => {
+    it('should keep a forked feed, which is no alias of the gists feed', () => {
       const value = 'https://gist.github.com/alice/forked.atom'
 
-      expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
+      expect(getMainFeedUrl(value, [githubGist])).toBe(value)
     })
 
     it('should return undefined for a user page', () => {

@@ -17,12 +17,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.webnode.sk/rss/aktualne.xml', { key: 'webnode:section' }],
 ]
 
-const feedMainUrlCases = [
-  'https://example.webnode.page/rss/all.xml',
-  'http://example.webnode.page/rss/all.xml',
-  'https://example.webnode.sk/rss/aktualne.xml',
-  'https://example.com/rss/all.xml',
-]
+const feedMainUrlCases = ['https://example.com/rss/all.xml']
 
 const pageCases: Array<PageCase> = [
   [
@@ -77,6 +72,12 @@ const rootPageCases: Array<PageCase> = [
     'section',
     { section: 'about', scheme: 'https', host: 'alice-smith.webnode.cz' },
   ],
+]
+
+const feedMainUrls = [
+  'https://example.webnode.page/rss/all.xml',
+  'http://example.webnode.page/rss/all.xml',
+  'https://example.webnode.sk/rss/aktualne.xml',
 ]
 
 describe('webnode', () => {
@@ -215,6 +216,10 @@ describe('webnode', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [webnode])).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [webnode])).toBeUndefined()
     })

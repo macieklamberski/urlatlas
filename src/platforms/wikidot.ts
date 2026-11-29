@@ -45,6 +45,6 @@ const pages = pageRows([
 
 export const wikidot = {
   hosts,
-  feeds: defineFeedUrls('wikidot', feeds, { hosts }),
+  feeds: defineFeedUrls('wikidot', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

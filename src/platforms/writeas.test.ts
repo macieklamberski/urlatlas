@@ -6,7 +6,6 @@ import { writeas } from './writeas.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://write.as/quietquill/feed/', { key: 'writeas:blog' }],
-  ['https://write.as/quietquill/feed', { key: 'writeas:blog' }],
   ['http://write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['https://www.write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['https://write.as/carol/tag:mindset/feed/', { key: 'writeas:tag' }],
@@ -18,10 +17,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://write.as/quietquill/feed/',
-  'https://write.as/quietquill/feed',
   'https://write.as/carol/tag:mindset/feed/',
+]
+
+const feedLeftAloneUrls = [
+  'https://write.as/quietquill/feed',
+  'https://write.as/quietquill/feed',
   'https://write.as/quietquill',
   'https://example.com/quietquill/feed/',
 ]
@@ -154,6 +157,10 @@ describe('writeas', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [writeas])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [writeas])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

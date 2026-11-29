@@ -27,9 +27,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+]
+
+const feedLeftAloneUrls = [
   'https://www.spreaker.com/show/12345/episodes',
   'https://example.com/show/12345/episodes/feed',
 ]
@@ -132,6 +135,10 @@ describe('spreaker', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [spreaker])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [spreaker])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

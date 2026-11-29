@@ -9,7 +9,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
   ['https://royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
   ['http://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
-  ['http://royalroad.com/syndication/12345/', { key: 'royalroad:fiction' }],
   ['https://www.royalroad.com/syndication/12345?count=1', { key: 'royalroad:fiction' }],
   ['https://www.royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
   ['https://royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
@@ -31,6 +30,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.royalroad.com/syndication/12345?count=1',
   ],
 ]
+
+const feedLeftAloneUrls = ['http://royalroad.com/syndication/12345/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -145,20 +146,24 @@ describe('royalroad', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [royalroad])).toBe(expected)
     })
 
-    it('should return undefined for a fiction feed already on its main URL', () => {
+    it('should keep a fiction feed already on its main URL', () => {
       const value = 'https://www.royalroad.com/syndication/12345'
 
-      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+      expect(getMainFeedUrl(value, [royalroad])).toBe(value)
     })
 
-    it('should return undefined for a fiction feed with a count already on its main URL', () => {
+    it('should keep a fiction feed with a count already on its main URL', () => {
       const value = 'https://www.royalroad.com/syndication/12345?count=1'
 
-      expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
+      expect(getMainFeedUrl(value, [royalroad])).toBe(value)
     })
 
     it('should return undefined for a fiction feed with a trailing slash', () => {

@@ -165,28 +165,30 @@ describe('parsiblog', () => {
       expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
     })
 
-    it('should return undefined for an rss feed already on its main URL', () => {
+    it('should keep an rss feed already on its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(value)
     })
 
-    it('should return undefined for an atom feed already on its main URL', () => {
+    it('should keep an atom feed already on its main URL', () => {
       const value = 'http://alice.parsiblog.ir/atom/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(value)
     })
 
-    it('should return undefined for an rss feed without the trailing slash', () => {
+    it('should write an rss feed without the trailing slash as its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss'
+      const expected = 'http://alice.parsiblog.com/rss/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
     })
 
-    it('should return undefined for the .aspx path in lowercase', () => {
+    it('should write the .aspx path in lowercase as its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss.aspx'
+      const expected = 'http://alice.parsiblog.com/rss/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
     })
 
     it('should return undefined for a feed path on the portal', () => {

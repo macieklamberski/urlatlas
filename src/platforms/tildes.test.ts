@@ -8,7 +8,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://tildes.net/~example/topics.rss', { key: 'tildes:group', format: 'rss' }],
   ['https://tildes.net/~example/topics.atom', { key: 'tildes:group', format: 'atom' }],
   ['http://tildes.net/~example/topics.rss', { key: 'tildes:group', format: 'rss' }],
-  ['https://www.tildes.net/~example/topics.atom/', { key: 'tildes:group', format: 'atom' }],
   ['https://tildes.net/~example.sub/topics.atom', { key: 'tildes:group', format: 'atom' }],
   [
     'https://tildes.net/~example/topics.atom?order=activity&period=30d',
@@ -29,7 +28,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://tildes.net/topics.rss', { key: 'tildes:topics', format: 'rss' }],
   ['https://tildes.net/topics.atom', { key: 'tildes:topics', format: 'atom' }],
   ['http://www.tildes.net/topics.rss', { key: 'tildes:topics', format: 'rss' }],
-  ['https://tildes.net/topics.atom/', { key: 'tildes:topics', format: 'atom' }],
   ['https://tildes.net/topics.rss?tag=example', { key: 'tildes:tag', format: 'rss' }],
   ['https://tildes.net/topics.atom?tag=example', { key: 'tildes:tag', format: 'atom' }],
   ['http://www.tildes.net/topics.atom?tag=example', { key: 'tildes:tag', format: 'atom' }],
@@ -43,6 +41,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   ['http://www.tildes.net/topics.rss', 'https://tildes.net/topics.rss'],
   ['http://www.tildes.net/topics.atom?tag=example', 'https://tildes.net/topics.atom?tag=example'],
+]
+
+const feedLeftAloneUrls = [
+  'https://www.tildes.net/~example/topics.atom/',
+  'https://tildes.net/topics.atom/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -209,20 +212,24 @@ describe('tildes', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [tildes])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [tildes])).toBe(expected)
     })
 
-    it('should return undefined for a group feed already on its main URL', () => {
+    it('should keep a group feed already on its main URL', () => {
       const value = 'https://tildes.net/~example/topics.rss'
 
-      expect(getMainFeedUrl(value, [tildes])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tildes])).toBe(value)
     })
 
-    it('should return undefined for a tag feed already on its main URL', () => {
+    it('should keep a tag feed already on its main URL', () => {
       const value = 'https://tildes.net/topics.atom?tag=example'
 
-      expect(getMainFeedUrl(value, [tildes])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tildes])).toBe(value)
     })
 
     it('should return undefined for a group feed on the www host with a trailing slash', () => {

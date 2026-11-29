@@ -19,7 +19,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:topic' },
   ],
   [
-    'https://example.ning.com/forum/topics/a-trail?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.ning.com/forum/topics/a-trail?groupUrl=hikers&feed=yes&xn_auth=no',
     { key: 'ning:topic' },
   ],
   [
@@ -89,7 +89,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:forum-member' },
   ],
   [
-    'https://example.ning.com/group/hikers/forum/topic/listForContributor?feed=yes&user=1abcdefghij2k&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum/topic/listForContributor?user=1abcdefghij2k&feed=yes&xn_auth=no',
     { key: 'ning:forum-group-member' },
   ],
   [
@@ -101,7 +101,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:forum-tag' },
   ],
   [
-    'https://example.ning.com/group/hikers/forum/topic/listForTag?feed=yes&tag=travel&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum/topic/listForTag?tag=travel&feed=yes&xn_auth=no',
     { key: 'ning:forum-group-tag' },
   ],
   [
@@ -249,7 +249,7 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'topic',
     { topic: 'a-trail', group: 'hikers' },
-    'https://example.com/forum/topics/a-trail?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.com/forum/topics/a-trail?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   ['activity', {}, 'https://example.com/activity/log/list?fmt=rss'],
   [
@@ -270,7 +270,7 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'forum-group',
     { group: 'hikers' },
-    'https://example.com/groups/group/forum?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   [
     'forum-group-featured',
@@ -285,22 +285,22 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'forum-member',
     { user: '1abcdefghij2k' },
-    'https://example.com/forum/topic/listForContributor?feed=yes&user=1abcdefghij2k&xn_auth=no',
+    'https://example.com/forum/topic/listForContributor?user=1abcdefghij2k&feed=yes&xn_auth=no',
   ],
   [
     'forum-group-member',
     { group: 'hikers', user: '1abcdefghij2k' },
-    'https://example.com/group/hikers/forum/topic/listForContributor?feed=yes&user=1abcdefghij2k&xn_auth=no',
+    'https://example.com/group/hikers/forum/topic/listForContributor?user=1abcdefghij2k&feed=yes&xn_auth=no',
   ],
   [
     'forum-tag',
     { tag: 'travel' },
-    'https://example.com/forum/topic/listForTag?feed=yes&tag=travel&xn_auth=no',
+    'https://example.com/forum/topic/listForTag?tag=travel&feed=yes&xn_auth=no',
   ],
   [
     'forum-group-tag',
     { group: 'hikers', tag: 'travel' },
-    'https://example.com/group/hikers/forum/topic/listForTag?feed=yes&tag=travel&xn_auth=no',
+    'https://example.com/group/hikers/forum/topic/listForTag?tag=travel&feed=yes&xn_auth=no',
   ],
   [
     'blog-post-comments',
@@ -320,17 +320,17 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'photos-member',
     { member: '1abcdefghij2k' },
-    'https://example.com/photo/photo/listForContributor?rss=yes&screenName=1abcdefghij2k&xn_auth=no',
+    'https://example.com/photo/photo/listForContributor?screenName=1abcdefghij2k&rss=yes&xn_auth=no',
   ],
   [
     'videos-member',
     { member: '1abcdefghij2k' },
-    'https://example.com/video/video/listForContributor?rss=yes&screenName=1abcdefghij2k&xn_auth=no',
+    'https://example.com/video/video/listForContributor?screenName=1abcdefghij2k&rss=yes&xn_auth=no',
   ],
   [
     'videos-tag',
     { tag: 'travel' },
-    'https://example.com/video/video/listTagged?rss=yes&tag=travel&xn_auth=no',
+    'https://example.com/video/video/listTagged?tag=travel&rss=yes&xn_auth=no',
   ],
   [
     'event-comments',
@@ -343,7 +343,7 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
     'https://example.com/activity/log/rss?sitePageId=1234567:SitePage:89',
   ],
   ['members', {}, 'https://example.com/profiles/friend/feed?xn_auth=no'],
-  ['members-featured', {}, 'https://example.com/profiles/friend/feed?featured=1&xn_auth=no'],
+  ['members-featured', {}, 'https://example.com/profiles/friend/feed?xn_auth=no&featured=1'],
   [
     'members-category',
     { category: '1234567:MemberCategory:89' },
@@ -354,14 +354,14 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'photos-tag',
     { tag: 'travel' },
-    'https://example.com/photo/photo/listTagged?rss=yes&tag=travel&xn_auth=no',
+    'https://example.com/photo/photo/listTagged?tag=travel&rss=yes&xn_auth=no',
   ],
   ['videos', {}, 'https://example.com/video/video/rss?xn_auth=no'],
-  ['videos-featured', {}, 'https://example.com/video/video/rss?featured=1&xn_auth=no'],
+  ['videos-featured', {}, 'https://example.com/video/video/rss?xn_auth=no&featured=1'],
   [
     'videos-location',
     { location: 'Rome' },
-    'https://example.com/video/video/listForLocation?location=Rome&rss=yes&xn_auth=no',
+    'https://example.com/video/video/listForLocation?rss=yes&xn_auth=no&location=Rome',
   ],
   ['events', {}, 'https://example.com/events/event/feed?xn_auth=no'],
   [
@@ -370,12 +370,12 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
     'https://example.com/events/event/feed?user=1abcdefghij2k&xn_auth=no',
   ],
   ['groups', {}, 'https://example.com/groups/group/feed?xn_auth=no'],
-  ['groups-featured', {}, 'https://example.com/groups/group/feed?featured=1&xn_auth=no'],
+  ['groups-featured', {}, 'https://example.com/groups/group/feed?xn_auth=no&featured=1'],
   ['pages', {}, 'https://example.com/page/page/list?feed=yes&xn_auth=no'],
   [
     'pages-group',
     { group: 'hikers' },
-    'https://example.com/page/page/list?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.com/page/page/list?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   [
     'pages-member',
@@ -439,7 +439,7 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.ning.com/group/hikers/forum/topics/a-trail?feed=yes&xn_auth=no',
-    'https://example.ning.com/forum/topics/a-trail?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.ning.com/forum/topics/a-trail?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   [
     'https://example.ning.com/forum?feed=yes&xn_auth=no',
@@ -455,19 +455,19 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://example.ning.com/forum/index?feed=yes&page=2&xn_auth=no',
-    'https://example.ning.com/forum/topic/list?feed=yes&page=2&xn_auth=no',
+    'https://example.ning.com/forum/topic/list?feed=yes&xn_auth=no&page=2',
   ],
   [
     'https://example.ning.com/forum/topic/list?feed=yes&groupUrl=hikers&xn_auth=no',
-    'https://example.ning.com/groups/group/forum?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   [
     'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no',
-    'https://example.ning.com/groups/group/forum?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   [
     'https://example.ning.com/group/hikers/forum/topic/list?feed=yes&sort=mostRecent&xn_auth=no',
-    'https://example.ning.com/groups/group/forum?feed=yes&groupUrl=hikers&sort=mostRecent&xn_auth=no',
+    'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no&sort=mostRecent',
   ],
   [
     'https://example.ning.com/forum/topic/list?featured=1&feed=yes&groupUrl=hikers&xn_auth=no',
@@ -475,15 +475,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://example.ning.com/forum/topic/listForContributor?feed=yes&groupUrl=hikers&user=1abcdefghij2k&xn_auth=no',
-    'https://example.ning.com/group/hikers/forum/topic/listForContributor?feed=yes&user=1abcdefghij2k&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum/topic/listForContributor?user=1abcdefghij2k&feed=yes&xn_auth=no',
   ],
   [
     'https://example.ning.com/forum/topic/listForTag?feed=yes&groupUrl=hikers&tag=travel&xn_auth=no',
-    'https://example.ning.com/group/hikers/forum/topic/listForTag?feed=yes&tag=travel&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum/topic/listForTag?tag=travel&feed=yes&xn_auth=no',
   ],
   [
     'https://example.ning.com/group/hikers/page/page/list?feed=yes&xn_auth=no',
-    'https://example.ning.com/page/page/list?feed=yes&groupUrl=hikers&xn_auth=no',
+    'https://example.ning.com/page/page/list?groupUrl=hikers&feed=yes&xn_auth=no',
   ],
   [
     'https://example.ning.com/video/video/rss',
@@ -670,7 +670,7 @@ describe('ning', () => {
     it('should encode a space in a video location', () => {
       const value = { location: 'New York' }
       const expected =
-        'https://example.com/video/video/listForLocation?location=New%20York&rss=yes&xn_auth=no'
+        'https://example.com/video/video/listForLocation?rss=yes&xn_auth=no&location=New%20York'
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
       expect(pageFeeds?.getFeedUrl('videos-location', value)).toBe(expected)
@@ -716,7 +716,7 @@ describe('ning', () => {
       }
       const expected: FeedEntry = {
         uri: [
-          'https://example.com/forum/topics/a-trail?feed=yes&groupUrl=hikers&xn_auth=no',
+          'https://example.com/forum/topics/a-trail?groupUrl=hikers&feed=yes&xn_auth=no',
           'https://example.com/group/hikers/forum/topics/a-trail?feed=yes&xn_auth=no',
           'https://example.com/group/hikers/forum/topic/show?feed=yes&id=a-trail&xn_auth=no',
         ],
@@ -745,7 +745,7 @@ describe('ning', () => {
       const value = { group: 'hikers' }
       const expected: FeedEntry = {
         uri: [
-          'https://example.com/groups/group/forum?feed=yes&groupUrl=hikers&xn_auth=no',
+          'https://example.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
           'https://example.com/forum/topic/list?feed=yes&groupUrl=hikers&xn_auth=no',
           'https://example.com/group/hikers/forum?feed=yes&xn_auth=no',
           'https://example.com/group/hikers/forum/topic/list?feed=yes&xn_auth=no',
@@ -776,23 +776,23 @@ describe('ning', () => {
       expect(getMainFeedUrl(value, [ning])).toBe(expected)
     })
 
-    it('should return undefined for a topic feed already on its main URL', () => {
+    it('should keep a topic feed already on its main URL', () => {
       const value = 'https://example.ning.com/forum/topics/tour-and-travel?feed=yes&xn_auth=no'
 
-      expect(getMainFeedUrl(value, [ning])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ning])).toBe(value)
     })
 
-    it('should return undefined for a group forum feed already on its main URL', () => {
+    it('should keep a group forum feed already on its main URL', () => {
       const value =
-        'https://example.ning.com/groups/group/forum?feed=yes&groupUrl=hikers&xn_auth=no'
+        'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no'
 
-      expect(getMainFeedUrl(value, [ning])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ning])).toBe(value)
     })
 
-    it('should return undefined for the activity feed over http', () => {
+    it('should keep the activity feed over http', () => {
       const value = 'http://example.ning.com/activity/log/list?fmt=rss'
 
-      expect(getMainFeedUrl(value, [ning])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ning])).toBe(value)
     })
 
     it('should return undefined for a videos feed without xn_auth on a custom domain', () => {

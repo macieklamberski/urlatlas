@@ -285,16 +285,17 @@ describe('libsyn', () => {
       expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.libsyn.com/12345/rss'
 
-      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+      expect(getMainFeedUrl(value, [libsyn])).toBe(value)
     })
 
-    it('should return undefined for a show feed without the feed path and with a trailing slash', () => {
+    it('should write a show feed without the feed path and with a trailing slash as its main URL', () => {
       const value = 'https://feeds.libsyn.com/12345/'
+      const expected = 'https://feeds.libsyn.com/12345/rss'
 
-      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+      expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
     })
 
     it('should return undefined for a podcast feed on its own host, which names no show id', () => {
@@ -309,10 +310,10 @@ describe('libsyn', () => {
       expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
     })
 
-    it('should return undefined for a show feed on the sites host', () => {
+    it('should keep a show feed on the sites host', () => {
       const value = 'https://sites.libsyn.com/12345/rss'
 
-      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+      expect(getMainFeedUrl(value, [libsyn])).toBe(value)
     })
 
     it('should return undefined for a podcast page', () => {

@@ -31,6 +31,6 @@ const pages = pageRows([
 
 export const twoday = {
   hosts,
-  feeds: defineFeedUrls('twoday', feeds, { hosts }),
+  feeds: defineFeedUrls('twoday', feeds, { hosts, lenient: { fixedCase: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

@@ -8,9 +8,7 @@ import { goope } from './goope.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://r.goope.jp/example/feed.rss', { key: 'goope:news', format: 'rdf' }],
   ['http://r.goope.jp/example/feed.rss', { key: 'goope:news', format: 'rdf' }],
-  ['https://r.goope.jp/example/feed.rss/', { key: 'goope:news', format: 'rdf' }],
   ['https://r.goope.jp/example/t_123456/feed.rss', { key: 'goope:news', format: 'rdf' }],
-  ['https://r.goope.jp/example/t_123456/feed.rss/', { key: 'goope:news', format: 'rdf' }],
   [
     'https://r.goope.jp/example/shokokai/member/feed.rss',
     { key: 'goope:member-news', format: 'rdf' },
@@ -41,6 +39,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://r.goope.jp/example/t_123456/shokokai/feed.rss',
     'https://r.goope.jp/example/shokokai/feed.rss',
   ],
+]
+
+const feedLeftAloneUrls = [
+  'https://r.goope.jp/example/feed.rss/',
+  'https://r.goope.jp/example/t_123456/feed.rss/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -279,14 +282,18 @@ describe('goope', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [goope])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [goope])).toBe(expected)
     })
 
-    it('should return undefined for a news feed already on its main URL', () => {
+    it('should keep a news feed already on its main URL', () => {
       const value = 'https://r.goope.jp/example/feed.rss'
 
-      expect(getMainFeedUrl(value, [goope])).toBeUndefined()
+      expect(getMainFeedUrl(value, [goope])).toBe(value)
     })
 
     it('should return undefined for the news feed of a custom domain under a template', () => {

@@ -109,7 +109,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://www.reddit.com/r/examplesub/top/.rss?t=month&limit=5',
-    'https://www.reddit.com/r/examplesub/top/.rss?limit=5&t=month',
+    'https://www.reddit.com/r/examplesub/top/.rss?t=month&limit=5',
   ],
   [
     'https://old.reddit.com/r/examplesub/comments/.rss',
@@ -219,7 +219,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.reddit.com/top/.rss?t=week', 'https://www.reddit.com/top/.rss?t=week'],
   [
     'https://www.reddit.com/top/.rss?t=week&limit=5',
-    'https://www.reddit.com/top/.rss?limit=5&t=week',
+    'https://www.reddit.com/top/.rss?t=week&limit=5',
   ],
 ]
 
@@ -755,8 +755,8 @@ describe('reddit', () => {
       expect(getMainFeedUrl(value, [reddit])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should return undefined for %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [reddit])).toBeUndefined()
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [reddit])).toBe(value)
     })
 
     it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {

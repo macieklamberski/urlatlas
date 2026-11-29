@@ -341,16 +341,16 @@ describe('bubblelife', () => {
       expect(getMainFeedUrl(value, [bubblelife])).toBe(expected)
     })
 
-    it('should return undefined for a library feed over https', () => {
+    it('should keep a library feed over https', () => {
       const value = 'https://example.bubblelife.com/rss?c=12345'
 
-      expect(getMainFeedUrl(value, [bubblelife])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bubblelife])).toBe(value)
     })
 
-    it('should return undefined for a library feed over http', () => {
+    it('should keep a library feed over http', () => {
       const value = 'http://example.bubblelife.com/rss?c=12345'
 
-      expect(getMainFeedUrl(value, [bubblelife])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bubblelife])).toBe(value)
     })
   })
 

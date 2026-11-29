@@ -44,12 +44,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://sr.ht/~alice/project/feed.rss', 'https://sr.ht/~alice/project/feed.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://git.sr.ht/~alice/project/log/rss.xml',
   'https://git.sr.ht/~alice/project/log/master/rss.xml',
   'https://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml',
   'https://git.sr.ht/~alice/project/refs/rss.xml',
   'https://sr.ht/~alice/project/feed.rss',
+]
+
+const feedLeftAloneUrls = [
   'http://git.sr.ht/~alice/project',
   'http://example.com/~alice/project/log/rss.xml',
 ]
@@ -253,6 +256,10 @@ describe('sourcehut', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sourcehut])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [sourcehut])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

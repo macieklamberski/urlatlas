@@ -91,7 +91,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://alice.squarespace.com/podcast?format=rss&tag=example', { key: 'squarespace:tag' }],
   ['http://alice.squarespace.com/blog/?tag=example&format=rss', { key: 'squarespace:tag' }],
-  ['https://alice.squarespace.com/?format=rss&tag=podcast', { key: 'squarespace:tag' }],
+  ['https://alice.squarespace.com/?tag=podcast&format=rss', { key: 'squarespace:tag' }],
   ['https://alice.squarespace.com/blog/tag/podcast?format=rss', { key: 'squarespace:tag' }],
   ['http://alice.squarespace.com/blog/rss-comments.xml', { key: 'squarespace:comments' }],
   [
@@ -124,6 +124,10 @@ const feedCustomDomainValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://alice.squarespace.com/podcast?format=rss&tag=example',
+    'https://alice.squarespace.com/podcast?tag=example&format=rss',
+  ],
   [
     'https://alice.squarespace.com/blog?format=sqsp_rss_wceoq1kgqnmf2cn9czutlluofr44tazt',
     'https://alice.squarespace.com/blog?format=rss',
@@ -166,7 +170,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://alice.squarespace.com/blog/tag/podcast?format=rss',
-    'https://alice.squarespace.com/blog?format=rss&tag=podcast',
+    'https://alice.squarespace.com/blog?tag=podcast&format=rss',
   ],
   [
     'http://alice.squarespace.com/blog/rss-comments.xml;jsessionid=ABC123.v5-web001',
@@ -175,6 +179,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const feedUnchangedValues: Array<string> = [
+  'https://alice.squarespace.com/blog?format=sqsp_rss_abc123',
+  'https://example.com/blog/category/News?format=rss',
+]
+
+const feedMainUrls = [
   'https://alice.squarespace.com/blog?format=rss',
   'http://alice.squarespace.com/podcast?format=rss',
   'https://alice.squarespace.com/?format=rss',
@@ -185,10 +194,7 @@ const feedUnchangedValues: Array<string> = [
   'http://alice.squarespace.com/blog/rdf.xml',
   'https://alice.squarespace.com/blog?category=News&format=rss',
   'http://alice.squarespace.com/blog/rss.xml?categoryId=12345',
-  'https://alice.squarespace.com/podcast?format=rss&tag=example',
   'http://alice.squarespace.com/blog/rss-comments.xml',
-  'https://alice.squarespace.com/blog?format=sqsp_rss_abc123',
-  'https://example.com/blog/category/News?format=rss',
 ]
 
 describe('squarespace', () => {
@@ -419,7 +425,7 @@ describe('squarespace', () => {
         collection: 'blog',
         tag: 'example',
       }
-      const expected = 'https://alice.squarespace.com/blog?format=rss&tag=example'
+      const expected = 'https://alice.squarespace.com/blog?tag=example&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
@@ -431,7 +437,7 @@ describe('squarespace', () => {
         collection: 'blog',
         tag: 'c++ tips',
       }
-      const expected = 'https://alice.squarespace.com/blog?format=rss&tag=c%2B%2B%20tips'
+      const expected = 'https://alice.squarespace.com/blog?tag=c%2B%2B%20tips&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
@@ -440,7 +446,7 @@ describe('squarespace', () => {
     it('should build the feed of a tag of the site root', () => {
       const value = 'https://alice.squarespace.com/'
       const params = { tag: 'podcast' }
-      const expected = 'https://alice.squarespace.com/?format=rss&tag=podcast'
+      const expected = 'https://alice.squarespace.com/?tag=podcast&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
@@ -500,7 +506,7 @@ describe('squarespace', () => {
         tag: 'example',
       }
       const expected: FeedEntry = {
-        uri: 'https://alice.squarespace.com/blog?format=rss&tag=example',
+        uri: 'https://alice.squarespace.com/blog?tag=example&format=rss',
         hint: { key: 'squarespace:tag' },
       }
       const pageFeeds = squarespace.feeds.forSite(value)
@@ -536,7 +542,7 @@ describe('squarespace', () => {
       }
       const expected: FeedEntry = {
         uri: [
-          'https://alice.squarespace.com/blog?format=rss&tag=example',
+          'https://alice.squarespace.com/blog?tag=example&format=rss',
           'https://alice.squarespace.com/blog/tag/example?format=rss',
         ],
         hint: { key: 'squarespace:tag' },
@@ -548,6 +554,10 @@ describe('squarespace', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [squarespace])).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [squarespace])).toBe(expected)
     })

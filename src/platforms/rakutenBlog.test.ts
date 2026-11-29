@@ -157,10 +157,10 @@ describe('rakutenBlog', () => {
       expect(getMainFeedUrl(value, [rakutenBlog])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://api.plaza.rakuten.ne.jp/alicestaff/rss/'
 
-      expect(getMainFeedUrl(value, [rakutenBlog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [rakutenBlog])).toBe(value)
     })
 
     it('should return undefined for the home page of a blog', () => {

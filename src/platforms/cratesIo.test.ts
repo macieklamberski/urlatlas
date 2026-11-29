@@ -168,10 +168,10 @@ describe('cratesIo', () => {
       expect(getMainFeedUrl(value, [cratesIo])).toBe(expected)
     })
 
-    it('should return undefined for a releases feed over https', () => {
+    it('should keep a releases feed over https', () => {
       const value = 'https://static.crates.io/rss/crates/example.xml'
 
-      expect(getMainFeedUrl(value, [cratesIo])).toBeUndefined()
+      expect(getMainFeedUrl(value, [cratesIo])).toBe(value)
     })
 
     it('should return undefined for a feed path on the page host', () => {

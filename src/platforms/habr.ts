@@ -192,6 +192,6 @@ const pages = pageRows([
 
 export const habr = {
   hosts,
-  feeds: defineFeedUrls('habr', feeds, { checks }),
+  feeds: defineFeedUrls('habr', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform

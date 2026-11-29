@@ -210,10 +210,10 @@ describe('seesaa', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://alice.seesaa.net/index20.rdf'
 
-      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+      expect(getMainFeedUrl(value, [seesaa])).toBe(value)
     })
 
     it('should return undefined for a stablo.jp posts feed over http', () => {
@@ -222,10 +222,10 @@ describe('seesaa', () => {
       expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
     })
 
-    it('should return undefined for an RDF posts feed, which is no alias of the RSS feed', () => {
+    it('should keep an RDF posts feed, which is no alias of the RSS feed', () => {
       const value = 'https://alice.seesaa.net/index.rdf'
 
-      expect(getMainFeedUrl(value, [seesaa])).toBeUndefined()
+      expect(getMainFeedUrl(value, [seesaa])).toBe(value)
     })
 
     it('should return undefined for another host', () => {

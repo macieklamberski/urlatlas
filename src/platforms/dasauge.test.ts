@@ -9,12 +9,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://dasauge.ch/jobs/feed', { key: 'dasauge:jobs', format: 'atom' }],
   ['https://dasauge.co.uk/jobs/feed', { key: 'dasauge:jobs', format: 'atom' }],
   ['https://dasauge.com/workspaces/feed', { key: 'dasauge:workspaces', format: 'atom' }],
-  ['https://dasauge.es/workspaces/feed/', { key: 'dasauge:workspaces', format: 'atom' }],
   ['https://dasauge.de/-alice/?rss', { key: 'dasauge:profile' }],
   ['https://dasauge.de/-alice/?rss=', { key: 'dasauge:profile' }],
-  ['https://dasauge.de/-alice?rss', { key: 'dasauge:profile' }],
   ['https://dasauge.co.uk/-alice/?rss=', { key: 'dasauge:profile' }],
-  ['https://dasauge.co.uk/-alice?rss', { key: 'dasauge:profile' }],
+]
+
+const feedLeftAloneUrls = [
+  'https://dasauge.es/workspaces/feed/',
+  'https://dasauge.de/-alice?rss',
+  'https://dasauge.co.uk/-alice?rss',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -139,6 +142,10 @@ describe('dasauge', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [dasauge])).toBeUndefined()
+    })
+
     it('should write a profile feed with an empty rss value as its main URL', () => {
       const value = 'https://dasauge.de/-alice/?rss='
       const expected = 'https://dasauge.de/-alice/?rss'
@@ -146,16 +153,16 @@ describe('dasauge', () => {
       expect(getMainFeedUrl(value, [dasauge])).toBe(expected)
     })
 
-    it('should return undefined for a profile feed already on its main URL', () => {
+    it('should keep a profile feed already on its main URL', () => {
       const value = 'https://dasauge.de/-alice/?rss'
 
-      expect(getMainFeedUrl(value, [dasauge])).toBeUndefined()
+      expect(getMainFeedUrl(value, [dasauge])).toBe(value)
     })
 
-    it('should return undefined for the jobs feed over http', () => {
+    it('should keep the jobs feed over http', () => {
       const value = 'http://dasauge.ch/jobs/feed'
 
-      expect(getMainFeedUrl(value, [dasauge])).toBeUndefined()
+      expect(getMainFeedUrl(value, [dasauge])).toBe(value)
     })
 
     it('should return undefined for another host', () => {

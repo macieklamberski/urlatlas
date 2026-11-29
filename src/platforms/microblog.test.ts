@@ -357,22 +357,22 @@ describe('microblog', () => {
       expect(getMainFeedUrl(value, [microblog])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://alice.micro.blog/feed.xml'
 
-      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [microblog])).toBe(value)
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should keep a posts feed over http', () => {
       const value = 'http://alice.micro.blog/feed.xml'
 
-      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [microblog])).toBe(value)
     })
 
-    it('should return undefined for a JSON posts feed, which is no alias of the RSS feed', () => {
+    it('should keep a JSON posts feed, which is no alias of the RSS feed', () => {
       const value = 'https://alice.micro.blog/feed.json'
 
-      expect(getMainFeedUrl(value, [microblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [microblog])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

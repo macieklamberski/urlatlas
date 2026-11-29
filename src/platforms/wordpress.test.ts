@@ -1109,8 +1109,8 @@ describe('wordpress', () => {
       },
     )
 
-    it.each(feedMainSpellings)('should return undefined for the main spelling %s', (value) => {
-      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
+      expect(getMainFeedUrl(value, [wordpress])).toBe(value)
     })
 
     it('should keep the http scheme of a tenant', () => {
@@ -1127,10 +1127,11 @@ describe('wordpress', () => {
       expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
-    it('should return undefined for an alias without its trailing slash', () => {
+    it('should write an alias without its trailing slash as its main URL', () => {
       const value = 'https://example.wordpress.com/feed/rss2'
+      const expected = 'https://example.wordpress.com/feed/'
 
-      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
     it('should return undefined for an alias in another letter case', () => {

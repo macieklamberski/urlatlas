@@ -8,16 +8,19 @@ import { postype } from './postype.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.postype.com/@example/rss', { key: 'postype:posts' }],
   ['https://postype.com/@example/rss', { key: 'postype:posts' }],
-  ['https://www.postype.com/@example/rss/', { key: 'postype:posts' }],
   ['http://www.postype.com/@example/rss', { key: 'postype:posts' }],
   ['https://example.postype.com/rss', { key: 'postype:posts' }],
   ['http://example.postype.com/rss', { key: 'postype:posts' }],
-  ['https://example.postype.com/rss/', { key: 'postype:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
   ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+]
+
+const feedLeftAloneUrls = [
+  'https://www.postype.com/@example/rss/',
+  'https://example.postype.com/rss/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -171,14 +174,18 @@ describe('postype', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [postype])).toBe(expected)
     })
 
-    it('should return undefined for a channel feed already on its main URL', () => {
+    it('should keep a channel feed already on its main URL', () => {
       const value = 'https://www.postype.com/@example/rss'
 
-      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
+      expect(getMainFeedUrl(value, [postype])).toBe(value)
     })
 
     it('should return undefined for a channel feed with a trailing slash', () => {

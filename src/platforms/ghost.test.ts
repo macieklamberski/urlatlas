@@ -7,26 +7,29 @@ import { ghost } from './ghost.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/rss/', { key: 'ghost:blog' }],
-  ['https://alice.ghost.io/rss', { key: 'ghost:blog' }],
   ['http://alice.ghost.io/rss/', { key: 'ghost:blog' }],
   ['https://alice.ghost.io/tag/getting-started/rss/', { key: 'ghost:tag' }],
-  ['https://alice.ghost.io/tag/getting-started/rss', { key: 'ghost:tag' }],
   ['https://alice.ghost.io/author/jane/rss/', { key: 'ghost:author' }],
   ['https://alice.ghost.io/archive/rss/', { key: 'ghost:collection' }],
-  ['http://alice.ghost.io/archive/rss', { key: 'ghost:collection' }],
   ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
-  ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss', { key: 'ghost:private' }],
   ['http://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
   ['https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/', { key: 'ghost:private' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.ghost.io/rss/',
   'http://alice.ghost.io/rss/',
   'https://alice.ghost.io/tag/getting-started/rss/',
   'https://alice.ghost.io/author/jane/rss/',
   'https://alice.ghost.io/archive/rss/',
   'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.ghost.io/rss',
+  'https://alice.ghost.io/tag/getting-started/rss',
+  'http://alice.ghost.io/archive/rss',
+  'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss',
   'https://alice.ghost.io/some-post/',
   'https://example.com/rss/',
 ]
@@ -279,6 +282,10 @@ describe('ghost', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [ghost])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ghost])).toBeUndefined()
     })

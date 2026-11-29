@@ -7,7 +7,6 @@ import { note } from './note.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://note.com/rss', { key: 'note:featured' }],
-  ['https://note.com/rss/', { key: 'note:featured' }],
   ['https://note.mu/rss', { key: 'note:featured' }],
   ['https://note.com/hashtag/AI/rss', { key: 'note:hashtag' }],
   ['https://note.com/hashtag/%E6%9D%BE%E5%B1%8B/rss', { key: 'note:hashtag' }],
@@ -15,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://note.com/notemag/m/m7244518f06ae/rss', { key: 'note:magazine' }],
   ['https://note.mu/notemag/m/m7244518f06ae/rss', { key: 'note:magazine' }],
   ['https://note.com/bob_smith/rss', { key: 'note:blog' }],
-  ['https://note.com/bob_smith/rss/', { key: 'note:blog' }],
   ['https://note.com/alice%20/rss', { key: 'note:blog' }],
   ['http://note.com/bob_smith/rss', { key: 'note:blog' }],
   ['https://www.note.com/bob_smith/rss', { key: 'note:blog' }],
@@ -30,6 +28,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
   ['https://www.note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
 ]
+
+const feedLeftAloneUrls = ['https://note.com/rss/', 'https://note.com/bob_smith/rss/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -244,20 +244,24 @@ describe('note', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [note])).toBe(expected)
     })
 
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://note.com/bob_smith/rss'
 
-      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+      expect(getMainFeedUrl(value, [note])).toBe(value)
     })
 
-    it('should return undefined for the featured feed already on its main URL', () => {
+    it('should keep the featured feed already on its main URL', () => {
       const value = 'https://note.com/rss'
 
-      expect(getMainFeedUrl(value, [note])).toBeUndefined()
+      expect(getMainFeedUrl(value, [note])).toBe(value)
     })
 
     it('should return undefined for a file in place of the username on note.mu', () => {

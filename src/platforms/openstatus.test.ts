@@ -9,10 +9,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.openstatus.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
   ['http://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
-  ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
 ]
+
+const feedLeftAloneUrls = ['http://example.openstatus.dev/feed/rss/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -135,16 +136,20 @@ describe('openstatus', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed on openstatus.dev over https', () => {
-      const value = 'https://example.openstatus.dev/feed/rss'
-
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
     })
 
-    it('should return undefined for a feed on the short domain', () => {
+    it('should keep a feed on openstatus.dev over https', () => {
+      const value = 'https://example.openstatus.dev/feed/rss'
+
+      expect(getMainFeedUrl(value, [openstatus])).toBe(value)
+    })
+
+    it('should keep a feed on the short domain', () => {
       const value = 'https://example.stpg.dev/feed/atom'
 
-      expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
+      expect(getMainFeedUrl(value, [openstatus])).toBe(value)
     })
 
     it('should return undefined for a feed on a custom domain', () => {

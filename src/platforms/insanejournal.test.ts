@@ -9,7 +9,6 @@ type InsanejournalKey = Parameters<typeof insanejournal.feeds.getFeedUrl>[0]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
-  ['https://alice.insanejournal.com/data/rss/', { key: 'insanejournal:posts', format: 'rss' }],
   ['http://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
   ['https://alice-b.insanejournal.com/data/atom', { key: 'insanejournal:posts', format: 'atom' }],
   [
@@ -58,15 +57,19 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.insanejournal.com/data/rss',
   'http://alice.insanejournal.com/data/rss',
-  'https://alice.insanejournal.com/data/rss/',
   'https://alice.insanejournal.com/data/rss?tag=alice+bob',
   'https://alice.insanejournal.com/data/userpics',
   'https://asylums.insanejournal.com/example/data/rss',
   'http://feeds.insanejournal.com/example_feed/data/atom',
   'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.insanejournal.com/data/rss/',
+  'https://alice.insanejournal.com/data/rss/',
   'https://alice.insanejournal.com/tag/photography',
   'https://example.com/data/rss',
 ]
@@ -612,6 +615,10 @@ describe('insanejournal', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [insanejournal])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [insanejournal])).toBeUndefined()
     })

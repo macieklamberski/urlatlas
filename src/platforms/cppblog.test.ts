@@ -134,14 +134,20 @@ describe('cppblog', () => {
 
   describe('getFeedUrl', () => {
     it('should build the posts feed of a blog', () => {
-      const value = { username: 'alice' }
+      const value = {
+        scheme: 'http',
+        username: 'alice',
+      }
       const expected = 'http://www.cppblog.com/alice/rss.aspx'
 
       expect(cppblog.feeds.getFeedUrl('posts', value)).toBe(expected)
     })
 
     it('should build the comments feed of a blog', () => {
-      const value = { username: 'alice' }
+      const value = {
+        scheme: 'http',
+        username: 'alice',
+      }
       const expected = 'http://www.cppblog.com/alice/CommentsRSS.aspx'
 
       expect(cppblog.feeds.getFeedUrl('comments', value)).toBe(expected)
@@ -149,6 +155,7 @@ describe('cppblog', () => {
 
     it('should build the feed of a category', () => {
       const value = {
+        scheme: 'http',
         username: 'alice',
         categoryId: '5356',
       }
@@ -159,6 +166,7 @@ describe('cppblog', () => {
 
     it('should build the feed of a favorites list', () => {
       const value = {
+        scheme: 'http',
         username: 'alice',
         favoriteId: '1914',
       }
@@ -168,7 +176,10 @@ describe('cppblog', () => {
     })
 
     it('should encode a number sign in the username', () => {
-      const value = { username: 'c#dev' }
+      const value = {
+        scheme: 'http',
+        username: 'c#dev',
+      }
       const expected = 'http://www.cppblog.com/c%23dev/rss.aspx'
 
       expect(cppblog.feeds.getFeedUrl('posts', value)).toBe(expected)
@@ -181,7 +192,10 @@ describe('cppblog', () => {
     })
 
     it('should return undefined for the category feed without a category id', () => {
-      const value = { username: 'alice' }
+      const value = {
+        scheme: 'http',
+        username: 'alice',
+      }
 
       expect(cppblog.feeds.getFeedUrl('category', value)).toBeUndefined()
     })
@@ -194,6 +208,7 @@ describe('cppblog', () => {
 
     it('should return undefined for a word in place of the category id', () => {
       const value = {
+        scheme: 'http',
         username: 'alice',
         categoryId: 'boost',
       }
@@ -203,6 +218,7 @@ describe('cppblog', () => {
 
     it('should return undefined for a word in place of the favorites list id', () => {
       const value = {
+        scheme: 'http',
         username: 'alice',
         favoriteId: 'boost',
       }
@@ -213,7 +229,10 @@ describe('cppblog', () => {
 
   describe('getFeedEntry', () => {
     it('should return the comments feed of a blog with its hint', () => {
-      const value = { username: 'alice' }
+      const value = {
+        scheme: 'http',
+        username: 'alice',
+      }
       const expected: FeedEntry = {
         uri: 'http://www.cppblog.com/alice/CommentsRSS.aspx',
         hint: { key: 'cppblog:comments' },
@@ -224,10 +243,10 @@ describe('cppblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'http://www.cppblog.com/alice/rss.aspx'
 
-      expect(getMainFeedUrl(value, [cppblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [cppblog])).toBe(value)
     })
 
     it('should return undefined for a category page', () => {

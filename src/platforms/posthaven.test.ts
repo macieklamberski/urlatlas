@@ -18,12 +18,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dave.posthaven.com/tag/NEST%20U.S.A.atom', { key: 'posthaven:tag' }],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://erin.posthaven.com/posts.atom',
-  'http://erin.posthaven.com/posts.atom',
-  'https://bob.posthaven.com/tag/webapp.atom',
-  'http://example.com/posts.atom',
-]
+const feedUnchangedValues: Array<string> = ['http://example.com/posts.atom']
 
 const pageCases: Array<PageCase> = [
   [
@@ -64,6 +59,12 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://example.com/',
   'not-a-url',
+]
+
+const feedMainUrls = [
+  'https://erin.posthaven.com/posts.atom',
+  'http://erin.posthaven.com/posts.atom',
+  'https://bob.posthaven.com/tag/webapp.atom',
 ]
 
 describe('posthaven', () => {
@@ -201,6 +202,10 @@ describe('posthaven', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [posthaven])).toBe(value)
+    })
+
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [posthaven])).toBeUndefined()
     })

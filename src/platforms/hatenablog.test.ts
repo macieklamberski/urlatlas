@@ -8,7 +8,6 @@ import { hatenablog } from './hatenablog.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
   ['http://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
-  ['https://alice.hatenablog.com/rss/', { key: 'hatenablog:posts', format: 'rss' }],
   ['https://alice.hatenablog.com/feed', { key: 'hatenablog:posts', format: 'atom' }],
   ['https://alice.hateblo.jp/feed', { key: 'hatenablog:posts', format: 'atom' }],
   ['https://alice.hatenadiary.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
@@ -36,14 +35,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.hatenablog.com/rss',
   'http://alice.hatenablog.com/rss',
-  'https://alice.hatenablog.com/rss/',
   'https://alice.hatenablog.com/feed',
   'https://alice.hateblo.jp/feed',
   'https://bob.hatenablog.com/feed/category/%E3%81%8A%E7%B1%B3',
   'https://dave.hatenablog.com/rss/author/dave',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.hatenablog.com/rss/',
+  'https://alice.hatenablog.com/rss/',
   'https://grace.hatenablog.com/entry/category/css/collapse-list',
   'https://example.com/rss',
 ]
@@ -315,6 +318,10 @@ describe('hatenablog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [hatenablog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hatenablog])).toBeUndefined()
     })

@@ -305,22 +305,22 @@ describe('newswire', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a newsroom feed over https', () => {
+    it('should keep a newsroom feed over https', () => {
       const value = 'https://acme.newswire.com/browse/rss'
 
-      expect(getMainFeedUrl(value, [newswire])).toBeUndefined()
+      expect(getMainFeedUrl(value, [newswire])).toBe(value)
     })
 
-    it('should return undefined for a newsroom feed over http', () => {
+    it('should keep a newsroom feed over http', () => {
       const value = 'http://acme.newswire.com/browse/rss'
 
-      expect(getMainFeedUrl(value, [newswire])).toBeUndefined()
+      expect(getMainFeedUrl(value, [newswire])).toBe(value)
     })
 
-    it('should return undefined for a beat feed', () => {
+    it('should keep a beat feed', () => {
       const value = 'https://acme.newswire.com/browse/rss/beat/industries-travel'
 
-      expect(getMainFeedUrl(value, [newswire])).toBeUndefined()
+      expect(getMainFeedUrl(value, [newswire])).toBe(value)
     })
 
     it('should return undefined for a feed on the apex', () => {

@@ -14,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.prose.sh/atom.xml', { key: 'prose:blog' }],
   ['https://www.prose.sh/rss', { key: 'prose:blog' }],
   ['https://alice.prose.sh/rss?tag=go', { key: 'prose:tag' }],
-  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/atom?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/rss.xml?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/feed.xml?tag=go', { key: 'prose:tag' }],
@@ -39,11 +38,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.prose.sh/rss',
   'http://alice.prose.sh/rss',
   'https://alice.prose.sh/rss?tag=go',
   'https://prose.sh/rss',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.prose.sh/rss/?tag=go',
   'https://alice.prose.sh/some-article-slug',
   'https://alice.example.com/atom',
 ]
@@ -270,6 +273,10 @@ describe('prose', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [prose])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [prose])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

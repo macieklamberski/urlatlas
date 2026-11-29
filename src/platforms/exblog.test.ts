@@ -16,12 +16,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.exblog.jp/index.xml',
   'http://example.exblog.jp/index.xml',
   'https://example.exblog.jp/atom.xml',
   'https://example.exblog.jp/i12/index.xml',
   'http://example.exblog.jp/i12/atom.xml',
+]
+
+const feedLeftAloneUrls = [
   'https://example.exblog.jp/i12/',
   'https://www.exblog.jp/index.xml',
   'https://example.com/index.xml',
@@ -237,6 +240,10 @@ describe('exblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [exblog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [exblog])).toBeUndefined()
     })

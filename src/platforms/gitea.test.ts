@@ -51,18 +51,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitea.com/carol/tea/Atom/Branch/print-issue-label',
     { key: 'gitea:branch-commits', format: 'atom' },
   ],
-  ['https://codeberg.org/alice.atom/', { key: 'gitea:activity', format: 'atom' }],
-  ['https://gitea.com/alice/go-sdk.rss/', { key: 'gitea:activity', format: 'rss' }],
-  ['https://codeberg.org/alice/project/releases.rss/', { key: 'gitea:releases', format: 'rss' }],
-  ['https://gitea.com/alice/blog/tags.atom/', { key: 'gitea:tags', format: 'atom' }],
-  [
-    'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
-    { key: 'gitea:branch-commits', format: 'atom' },
-  ],
-  [
-    'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go/',
-    { key: 'gitea:file-history', format: 'atom' },
-  ],
+]
+
+const feedLeftAloneUrls = [
+  'https://codeberg.org/alice.atom/',
+  'https://gitea.com/alice/go-sdk.rss/',
+  'https://codeberg.org/alice/project/releases.rss/',
+  'https://gitea.com/alice/blog/tags.atom/',
+  'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
+  'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -901,10 +898,14 @@ describe('gitea', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an activity feed already on its main URL', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+    })
+
+    it('should keep an activity feed already on its main URL', () => {
       const value = 'https://codeberg.org/alice.atom'
 
-      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitea])).toBe(value)
     })
 
     it('should return undefined for a releases feed with a trailing slash', () => {
@@ -913,10 +914,10 @@ describe('gitea', () => {
       expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
     })
 
-    it('should return undefined for an RSS feed, which is no alias of the Atom feed', () => {
+    it('should keep an RSS feed, which is no alias of the Atom feed', () => {
       const value = 'https://codeberg.org/alice/project/releases.rss'
 
-      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitea])).toBe(value)
     })
 
     it('should return undefined for a self-hosted feed', () => {

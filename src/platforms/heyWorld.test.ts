@@ -7,8 +7,9 @@ import { heyWorld } from './heyWorld.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
   ['http://world.hey.com/alice/feed.atom', { key: 'hey-world:blog' }],
-  ['https://world.hey.com/alice/feed.atom/', { key: 'hey-world:blog' }],
 ]
+
+const feedLeftAloneUrls = ['https://world.hey.com/alice/feed.atom/']
 
 const pageCases: Array<PageCase> = [
   ['https://world.hey.com/bob', 'blog', { username: 'bob' }],
@@ -103,6 +104,10 @@ describe('heyWorld', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
+    })
+
     it('should write an http blog feed over https', () => {
       const value = 'http://world.hey.com/alice/feed.atom'
       const expected = 'https://world.hey.com/alice/feed.atom'
@@ -110,10 +115,10 @@ describe('heyWorld', () => {
       expect(getMainFeedUrl(value, [heyWorld])).toBe(expected)
     })
 
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://world.hey.com/alice/feed.atom'
 
-      expect(getMainFeedUrl(value, [heyWorld])).toBeUndefined()
+      expect(getMainFeedUrl(value, [heyWorld])).toBe(value)
     })
 
     it('should return undefined for a blog feed with a trailing slash', () => {

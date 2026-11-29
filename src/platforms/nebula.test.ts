@@ -31,7 +31,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://rss.nebula.app/video.rss', 'https://rss.nebula.app/video.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://rss.nebula.app/video/channels/alice-film-club.rss',
   'https://rss.nebula.app/video/channels/bob-explores.rss?plus=true',
   'https://rss.nebula.app/video/categories/originals.rss',
@@ -40,6 +40,9 @@ const feedLeftAloneUrls = [
   'https://rss.nebula.app/video.rss',
   'https://rss.nebula.app/video.rss?plus=true',
   'https://rss.nebula.app/video/channels.rss',
+]
+
+const feedLeftAloneUrls = [
   'https://nebula.tv/alice-film-club',
   'http://nebula.tv/video/channels/bob-explores.rss',
 ]
@@ -207,6 +210,10 @@ describe('nebula', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [nebula])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [nebula])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -7,7 +7,6 @@ import { forumotion } from './forumotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
-  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
   ['http://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
   [
     'https://example.forumactif.org/feed/?type=atom',
@@ -62,6 +61,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const feedLeftAloneUrls = ['https://example.forumotion.net/feed']
+
 const pageCases: Array<PageCase> = [
   [
     'https://alice.forumotion.com/f104-the-nexus',
@@ -110,7 +111,7 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.forumotion.com', scheme: 'https' },
   ],
   ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
-  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
+  ['https://www.forumotion.com/', 'platform', { domain: 'www.forumotion.com', scheme: 'https' }],
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'board',
@@ -345,26 +346,30 @@ describe('forumotion', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
     })
 
-    it('should return undefined for a latest topics feed already on its main URL', () => {
+    it('should keep a latest topics feed already on its main URL', () => {
       const value = 'https://example.forumotion.com/feed/'
 
-      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+      expect(getMainFeedUrl(value, [forumotion])).toBe(value)
     })
 
-    it('should return undefined for a latest topics feed over http', () => {
+    it('should keep a latest topics feed over http', () => {
       const value = 'http://example.forumotion.com/feed/'
 
-      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+      expect(getMainFeedUrl(value, [forumotion])).toBe(value)
     })
 
-    it('should return undefined for a forum feed already on its main URL', () => {
+    it('should keep a forum feed already on its main URL', () => {
       const value = 'https://example.forumotion.com/feed/?f=12'
 
-      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+      expect(getMainFeedUrl(value, [forumotion])).toBe(value)
     })
 
     it('should return undefined for an rss path on a custom domain', () => {

@@ -78,10 +78,10 @@ describe('neocities', () => {
       expect(getMainFeedUrl(value, [neocities])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on neocities.org over https', () => {
+    it('should keep a feed already on neocities.org over https', () => {
       const value = 'https://neocities.org/site/alice.rss'
 
-      expect(getMainFeedUrl(value, [neocities])).toBeUndefined()
+      expect(getMainFeedUrl(value, [neocities])).toBe(value)
     })
 
     it('should return undefined for a feed file on a site subdomain', () => {

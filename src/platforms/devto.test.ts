@@ -200,16 +200,16 @@ describe('devto', () => {
       expect(getMainFeedUrl(value, [devto])).toBe(expected)
     })
 
-    it('should return undefined for the community feed already on its main URL', () => {
+    it('should keep the community feed already on its main URL', () => {
       const value = 'https://dev.to/feed'
 
-      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+      expect(getMainFeedUrl(value, [devto])).toBe(value)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://dev.to/feed/carol'
 
-      expect(getMainFeedUrl(value, [devto])).toBeUndefined()
+      expect(getMainFeedUrl(value, [devto])).toBe(value)
     })
 
     it('should return undefined for a tag feed with a capitalized route', () => {

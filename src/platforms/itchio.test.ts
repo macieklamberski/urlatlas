@@ -14,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://www.itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/newest/tag-horror.xml', { key: 'itchio:tag' }],
-  ['https://itch.io/games/newest/tag-horror.xml/', { key: 'itchio:tag' }],
   ['https://itch.io/Games/newest/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/top-rated/tag-pixel-art.xml', { key: 'itchio:tag' }],
   ['http://www.itch.io/games/free/tag-anime.xml', { key: 'itchio:tag' }],
@@ -35,13 +34,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://itch.io/feed/new.xml', { key: 'itchio:new' }],
   ['https://itch.io/feed/sales.xml', { key: 'itchio:sales' }],
   ['https://itch.io/tools.xml', { key: 'itchio:section' }],
-  ['https://itch.io/tools.xml/', { key: 'itchio:section' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice.xml'],
   ['https://www.itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror.xml'],
   ['http://www.itch.io/games/free/tag-anime.xml', 'https://itch.io/games/free/tag-anime.xml'],
+]
+
+const feedLeftAloneUrls = [
+  'https://itch.io/games/newest/tag-horror.xml/',
+  'https://itch.io/tools.xml/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -433,26 +436,30 @@ describe('itchio', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })
 
-    it('should return undefined for a tag feed already on its main URL', () => {
+    it('should keep a tag feed already on its main URL', () => {
       const value = 'https://itch.io/games/tag-horror.xml'
 
-      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [itchio])).toBe(value)
     })
 
-    it('should return undefined for a devlog feed over https', () => {
+    it('should keep a devlog feed over https', () => {
       const value = 'https://alice.itch.io/x-moon/devlog.rss'
 
-      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [itchio])).toBe(value)
     })
 
-    it('should return undefined for a devlog feed over http', () => {
+    it('should keep a devlog feed over http', () => {
       const value = 'http://alice.itch.io/x-moon/devlog.rss'
 
-      expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [itchio])).toBe(value)
     })
 
     it('should return undefined for a listing feed path on another host', () => {

@@ -27,10 +27,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.artstation.com/bobpainter.rss', 'https://www.artstation.com/bobpainter.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.artstation.com/artwork.rss',
   'https://www.artstation.com/artwork.rss?sorting=latest',
   'https://www.artstation.com/alice3dvfx.rss',
+]
+
+const feedLeftAloneUrls = [
   'http://www.artstation.com/alice3dvfx',
   'http://alice3dvfx.artstation.com/alice3dvfx.rss',
 ]
@@ -173,6 +176,10 @@ describe('artstation', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [artstation])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [artstation])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

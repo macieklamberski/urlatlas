@@ -119,10 +119,10 @@ describe('transistor', () => {
       expect(getMainFeedUrl(value, [transistor])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://feeds.transistor.fm/bob-podcast'
 
-      expect(getMainFeedUrl(value, [transistor])).toBeUndefined()
+      expect(getMainFeedUrl(value, [transistor])).toBe(value)
     })
 
     it('should return undefined for a show page', () => {

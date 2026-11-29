@@ -11,6 +11,6 @@ const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}
 
 export const transistor = {
   hosts,
-  feeds: defineFeedUrls('transistor', feeds),
+  feeds: defineFeedUrls('transistor', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

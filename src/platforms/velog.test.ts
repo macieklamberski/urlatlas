@@ -9,12 +9,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://v2.velog.io/rss/alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss/@alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss/%EA%B9%80', { key: 'velog:posts' }],
-  ['https://v2.velog.io/rss/alice_dev/', { key: 'velog:posts' }],
   ['http://v2.velog.io/rss/alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/RSS/alice_dev', { key: 'velog:posts' }],
   ['https://api.velog.io/rss/alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss', { key: 'velog:trending' }],
-  ['https://v2.velog.io/rss/', { key: 'velog:trending' }],
   ['https://api.velog.io/rss', { key: 'velog:trending' }],
 ]
 
@@ -25,6 +23,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://v2.velog.io/rss/alice_dev', 'https://v2.velog.io/rss/alice_dev'],
   ['http://v2.velog.io/rss', 'https://v2.velog.io/rss'],
 ]
+
+const feedLeftAloneUrls = ['https://v2.velog.io/rss/alice_dev/', 'https://v2.velog.io/rss/']
 
 const pageCases: Array<PageCase> = [
   ['https://velog.io/@alice', 'user', { username: 'alice' }],
@@ -134,20 +134,24 @@ describe('velog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [velog])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://v2.velog.io/rss/alice_dev'
 
-      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [velog])).toBe(value)
     })
 
-    it('should return undefined for the trending feed already on its main URL', () => {
+    it('should keep the trending feed already on its main URL', () => {
       const value = 'https://v2.velog.io/rss'
 
-      expect(getMainFeedUrl(value, [velog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [velog])).toBe(value)
     })
 
     it('should return undefined for a posts feed with a trailing slash', () => {

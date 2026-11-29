@@ -29,11 +29,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://togetter.com/rss/recent', 'https://togetter.com/rss/recent'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://posfie.com/@example/rss',
   'https://togetter.com/rss/news',
   'https://togetter.com/rss/hot',
   'https://togetter.com/rss/recent',
+]
+
+const feedLeftAloneUrls = [
   'https://togetter.com/id/alice_blue',
   'https://example.com/rss/id/alice_blue',
 ]
@@ -163,6 +166,10 @@ describe('togetter', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [togetter])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [togetter])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

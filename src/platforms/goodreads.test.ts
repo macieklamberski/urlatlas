@@ -54,13 +54,16 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.goodreads.com/review/list_rss/12345',
   'https://www.goodreads.com/review/list_rss/12345?shelf=read',
   'https://www.goodreads.com/user/updates_rss/12345',
   'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read',
   'https://www.goodreads.com/review/list_rss/12345?key=abc123',
   'https://www.goodreads.com/user/updates_rss/12345?key=abc123',
+]
+
+const feedLeftAloneUrls = [
   'http://goodreads.com/review/list/1-alice-smith',
   'https://example.com/review/list_rss/12345',
 ]
@@ -261,6 +264,10 @@ describe('goodreads', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [goodreads])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [goodreads])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

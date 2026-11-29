@@ -6,10 +6,8 @@ import { tender } from './tender.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.tenderapp.com/discussions.atom', { key: 'tender:discussions' }],
-  ['https://alice.tenderapp.com/discussions.atom/', { key: 'tender:discussions' }],
   ['https://alice.tenderapp.com/help/discussions.atom', { key: 'tender:discussions' }],
   ['https://alice.tenderapp.com/comments/recent.atom', { key: 'tender:comments' }],
-  ['https://alice.tenderapp.com/comments/recent.atom/', { key: 'tender:comments' }],
   ['https://alice.tenderapp.com/help/comments/recent.atom', { key: 'tender:comments' }],
   [
     'https://alice.tenderapp.com/discussions/questions/123-printing.atom?discussion_id=123-printing',
@@ -20,10 +18,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'tender:discussion' },
   ],
   [
-    'https://alice.tenderapp.com/discussions/questions/123-printing.atom/',
-    { key: 'tender:discussion' },
-  ],
-  [
     'https://alice.tenderapp.com/help/discussions/questions/123-printing.atom',
     { key: 'tender:discussion' },
   ],
@@ -31,6 +25,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'http://alice.tenderapp.com/help/discussions/questions/123-printing.atom?discussion_id=123-printing',
     { key: 'tender:discussion' },
   ],
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.tenderapp.com/discussions.atom/',
+  'https://alice.tenderapp.com/comments/recent.atom/',
+  'https://alice.tenderapp.com/discussions/questions/123-printing.atom/',
 ]
 
 describe('tender', () => {
@@ -244,17 +244,21 @@ describe('tender', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for the discussions feed already on its main URL', () => {
-      const value = 'https://alice.tenderapp.com/discussions.atom'
-
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [tender])).toBeUndefined()
     })
 
-    it('should return undefined for a discussion feed already on its main URL', () => {
+    it('should keep the discussions feed already on its main URL', () => {
+      const value = 'https://alice.tenderapp.com/discussions.atom'
+
+      expect(getMainFeedUrl(value, [tender])).toBe(value)
+    })
+
+    it('should keep a discussion feed already on its main URL', () => {
       const value =
         'https://alice.tenderapp.com/discussions/questions/123-printing.atom?discussion_id=123-printing'
 
-      expect(getMainFeedUrl(value, [tender])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tender])).toBe(value)
     })
 
     it('should return undefined for a discussion feed without its id', () => {

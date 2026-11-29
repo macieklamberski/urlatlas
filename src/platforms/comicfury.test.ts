@@ -280,34 +280,35 @@ describe('comicfury', () => {
       expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
 
-    it('should return undefined for a reader feed already on its main URL', () => {
+    it('should keep a reader feed already on its main URL', () => {
       const value = 'https://comicfury.com/read/alice/rss'
 
-      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
     })
 
-    it('should return undefined for a reader feed with a trailing slash', () => {
+    it('should write a reader feed with a trailing slash as its main URL', () => {
       const value = 'http://www.comicfury.com/read/alice/rss/'
+      const expected = 'https://comicfury.com/read/alice/rss'
 
-      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+      expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
 
-    it('should return undefined for a comic feed over https', () => {
+    it('should keep a comic feed over https', () => {
       const value = 'https://alice.thecomicseries.com/rss'
 
-      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
     })
 
-    it('should return undefined for a comic feed over http', () => {
+    it('should keep a comic feed over http', () => {
       const value = 'http://alice.thecomicseries.com/rss'
 
-      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
     })
 
-    it('should return undefined for a comic feed on another comic domain', () => {
+    it('should keep a comic feed on another comic domain', () => {
       const value = 'https://alice.webcomic.ws/rss'
 
-      expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
+      expect(getMainFeedUrl(value, [comicfury])).toBe(value)
     })
 
     it('should return undefined for a reader feed of a comic name with an underscore', () => {

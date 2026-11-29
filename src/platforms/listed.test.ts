@@ -9,9 +9,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['http://listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['https://www.listed.to/@alice/feed.rss', { key: 'listed:blog' }],
-  ['https://listed.to/@alice/feed.rss/', { key: 'listed:blog' }],
   ['https://listed.to/@alice/feed', { key: 'listed:blog' }],
-  ['https://listed.to/@alice/feed/', { key: 'listed:blog' }],
   ['https://listed.to/authors/12345/feed', { key: 'listed:blog' }],
   ['https://www.listed.to/authors/12345/feed', { key: 'listed:blog' }],
 ]
@@ -21,6 +19,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
   ['https://www.listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
 ]
+
+const feedLeftAloneUrls = ['https://listed.to/@alice/feed.rss/', 'https://listed.to/@alice/feed/']
 
 const pageCases: Array<PageCase> = [
   ['https://listed.to/@writer', 'blog', { username: 'writer' }],
@@ -139,14 +139,18 @@ describe('listed', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [listed])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [listed])).toBe(expected)
     })
 
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://listed.to/@alice/feed.rss'
 
-      expect(getMainFeedUrl(value, [listed])).toBeUndefined()
+      expect(getMainFeedUrl(value, [listed])).toBe(value)
     })
 
     it('should return undefined for an author feed, which names no username', () => {

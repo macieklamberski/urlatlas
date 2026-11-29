@@ -13,9 +13,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://www.alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
 ]
 
+const feedMainUrls = ['http://alice.sblo.jp/index20.rdf', 'http://alice.sblo.jp/index.rdf']
+
 const feedLeftAloneUrls = [
-  'http://alice.sblo.jp/index20.rdf',
-  'http://alice.sblo.jp/index.rdf',
   'https://alice.sblo.jp/rss.xml',
   'http://alice.sblo.jp/article/123456.html',
   'http://example.com/index20.rdf',
@@ -174,6 +174,10 @@ describe('sakuraBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [sakuraBlog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sakuraBlog])).toBeUndefined()
     })

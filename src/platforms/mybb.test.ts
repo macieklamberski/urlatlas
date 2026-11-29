@@ -9,7 +9,7 @@ const feedValues: Array<string> = [
   'https://example.com/community/syndication.php',
   'https://example.com/community/syndication.php?type=atom1.0',
   'https://example.com/community/syndication.php?fid=12',
-  'https://example.com/community/syndication.php?fid=12&type=atom1.0',
+  'https://example.com/community/syndication.php?type=atom1.0&fid=12',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -140,7 +140,7 @@ describe('mybb', () => {
         base: ['community'],
         forumId: '12',
       }
-      const expected = 'https://example.com/community/syndication.php?fid=12&type=atom1.0'
+      const expected = 'https://example.com/community/syndication.php?type=atom1.0&fid=12'
 
       expect(mybb.feeds.getFeedUrl('forum', value, 'atom')).toBe(expected)
     })
@@ -200,7 +200,7 @@ describe('mybb', () => {
         forumId: '12',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/community/syndication.php?fid=12&type=atom1.0',
+        uri: 'https://example.com/community/syndication.php?type=atom1.0&fid=12',
         hint: { key: 'mybb:forum', format: 'atom' },
       }
 
@@ -221,7 +221,7 @@ describe('mybb', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.org/index.php'
       const params = { forumId: '12' }
-      const expected = 'http://example.org/syndication.php?fid=12&type=atom1.0'
+      const expected = 'http://example.org/syndication.php?type=atom1.0&fid=12'
       const pageFeeds = mybb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params, 'atom')).toBe(expected)

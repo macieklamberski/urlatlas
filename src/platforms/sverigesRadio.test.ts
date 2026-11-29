@@ -6,11 +6,8 @@ import { sverigesRadio } from './sverigesRadio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.sr.se/api/rss/program/12345', { key: 'sveriges-radio:program' }],
-  ['http://api.sr.se/api/rss/program/12345/', { key: 'sveriges-radio:program' }],
   ['https://api.sr.se/api/rss/program/12345?format=145', { key: 'sveriges-radio:program-format' }],
-  ['http://api.sr.se/api/rss/program/12345/?format=1', { key: 'sveriges-radio:program-format' }],
   ['https://public-api.sr.se/rss/example-program', { key: 'sveriges-radio:program' }],
-  ['http://public-api.sr.se/rss/example-program/', { key: 'sveriges-radio:program' }],
   ['https://api.sr.se/api/rss/pod/12345', { key: 'sveriges-radio:program' }],
   ['https://api.sr.se/api/rss/pod/itunes/12345', { key: 'sveriges-radio:program' }],
   ['http://api.sr.se/api/rss/pod/itunes/12345', { key: 'sveriges-radio:program' }],
@@ -23,6 +20,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://api.sr.se/api/rss/program/12345', 'https://api.sr.se/api/rss/program/12345'],
   ['http://api.sr.se/api/rss/pod/itunes/12345', 'https://api.sr.se/api/rss/pod/itunes/12345'],
   ['http://api.sr.se/api/rss/traffic/12345', 'https://api.sr.se/api/rss/traffic/12345'],
+]
+
+const feedLeftAloneUrls = [
+  'http://api.sr.se/api/rss/program/12345/',
+  'http://api.sr.se/api/rss/program/12345/?format=1',
+  'http://public-api.sr.se/rss/example-program/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -248,26 +251,30 @@ describe('sverigesRadio', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [sverigesRadio])).toBe(expected)
     })
 
-    it('should return undefined for a program feed already on its main URL', () => {
+    it('should keep a program feed already on its main URL', () => {
       const value = 'https://api.sr.se/api/rss/program/12345'
 
-      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBe(value)
     })
 
-    it('should return undefined for a program feed on public-api.sr.se', () => {
+    it('should keep a program feed on public-api.sr.se', () => {
       const value = 'https://public-api.sr.se/rss/example-program'
 
-      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBe(value)
     })
 
-    it('should return undefined for a podcast feed, which is no alias of the program feed', () => {
+    it('should keep a podcast feed, which is no alias of the program feed', () => {
       const value = 'https://api.sr.se/api/rss/pod/12345'
 
-      expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [sverigesRadio])).toBe(value)
     })
 
     it('should return undefined for a program feed over http with a trailing slash', () => {

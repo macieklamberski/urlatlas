@@ -12,10 +12,13 @@ const feedClaimUrls = [
   'https://example.weebly.com/1/FEED',
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.weebly.com/1/feed',
   'http://alice.weebly.com/5/feed',
   'https://dave.weebly.com/blog/feed',
+]
+
+const feedLeftAloneUrls = [
   'https://example.weebly.com/wish-you-were-here',
   'https://example.com/1/feed',
 ]
@@ -174,6 +177,10 @@ describe('weebly', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [weebly])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weebly])).toBeUndefined()
     })

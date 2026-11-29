@@ -144,22 +144,22 @@ describe('art19', () => {
       expect(getMainFeedUrl(value, [art19])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://rss.art19.com/alice-show'
 
-      expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+      expect(getMainFeedUrl(value, [art19])).toBe(value)
     })
 
-    it('should return undefined for a show feed with a capitalized slug', () => {
+    it('should keep a show feed with a capitalized slug', () => {
       const value = 'https://rss.art19.com/Bob-Health-Show'
 
-      expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+      expect(getMainFeedUrl(value, [art19])).toBe(value)
     })
 
-    it('should return undefined for a private feed already on its main URL', () => {
+    it('should keep a private feed already on its main URL', () => {
       const value = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
 
-      expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+      expect(getMainFeedUrl(value, [art19])).toBe(value)
     })
 
     it('should return undefined for a show page', () => {

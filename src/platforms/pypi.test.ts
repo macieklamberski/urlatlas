@@ -27,10 +27,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://pypi.org/rss/updates.xml', 'https://pypi.org/rss/updates.xml'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://pypi.org/rss/project/md5util/releases.xml',
   'https://pypi.org/rss/packages.xml',
   'https://pypi.org/rss/updates.xml',
+]
+
+const feedLeftAloneUrls = [
   'https://pypi.org/project/md5util/',
   'https://example.com/rss/updates.xml',
 ]
@@ -132,6 +135,10 @@ describe('pypi', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pypi])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [pypi])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

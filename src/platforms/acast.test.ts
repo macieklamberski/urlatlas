@@ -19,7 +19,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://feeds.acast.com/public/shows/0123456789abcdef01234567', { key: 'acast:podcast' }],
   ['http://feeds.acast.com/public/shows/alicetravels', { key: 'acast:podcast' }],
-  ['https://feeds.acast.com/public/shows/alicetravels/', { key: 'acast:podcast' }],
   ['https://rss.acast.com/bobseapodcast', { key: 'acast:podcast' }],
   ['http://rss.acast.com/bobseapodcast', { key: 'acast:podcast' }],
 ]
@@ -32,6 +31,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://feeds.acast.com/public/shows/alicetravels',
   ],
 ]
+
+const feedLeftAloneUrls = ['https://feeds.acast.com/public/shows/alicetravels/']
 
 const pageCases: Array<PageCase> = [
   ['https://shows.acast.com/my-show', 'show', { slug: 'my-show' }],
@@ -219,14 +220,18 @@ describe('acast', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [acast])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [acast])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.acast.com/public/shows/alicetravels'
 
-      expect(getMainFeedUrl(value, [acast])).toBeUndefined()
+      expect(getMainFeedUrl(value, [acast])).toBe(value)
     })
 
     it('should return undefined for a show feed with a trailing slash', () => {

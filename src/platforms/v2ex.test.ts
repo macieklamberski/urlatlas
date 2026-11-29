@@ -31,14 +31,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.v2ex.com/index.xml', 'https://www.v2ex.com/index.xml'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.v2ex.com/feed/markdown.xml',
   'https://www.v2ex.com/feed/member/bob1993.xml',
   'https://www.v2ex.com/feed/tab/qna.xml',
   'https://www.v2ex.com/index.xml',
-  'https://v2ex.com/member/alicelucky',
-  'https://example.com/index.xml',
 ]
+
+const feedLeftAloneUrls = ['https://v2ex.com/member/alicelucky', 'https://example.com/index.xml']
 
 const pageCases: Array<PageCase> = [
   ['https://www.v2ex.com/go/Python', 'node', { node: 'Python' }],
@@ -195,6 +195,10 @@ describe('v2ex', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [v2ex])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [v2ex])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

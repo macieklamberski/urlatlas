@@ -7,9 +7,7 @@ import { gitlab } from './gitlab.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/alice.atom', { key: 'gitlab:activity' }],
-  ['https://gitlab.com/alice.atom/', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alice/project.atom', { key: 'gitlab:activity' }],
-  ['https://gitlab.com/alice/project.atom/', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alicegroup/software/alice-sdk.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/dave/dave.net.atom', { key: 'gitlab:activity' }],
   ['https://gitlab.com/alicegroup/project/tree.atom', { key: 'gitlab:activity' }],
@@ -24,11 +22,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gitlab:dashboard-merge-requests' },
   ],
   ['https://gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
-  ['https://gitlab.com/alice/project/-/releases.atom/', { key: 'gitlab:releases' }],
   ['https://www.gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
   ['https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom', { key: 'gitlab:releases' }],
   ['https://gitlab.com/alice/project/-/tags?format=atom', { key: 'gitlab:tags' }],
-  ['https://gitlab.com/alice/project/-/tags/?format=atom', { key: 'gitlab:tags' }],
   ['https://gitlab.com/alice/project/-/tags?format=Atom', { key: 'gitlab:tags' }],
   ['https://gitlab.com/alice/project/-/issues.atom', { key: 'gitlab:issues' }],
   ['https://gitlab.com/alice/project/-/Issues.atom', { key: 'gitlab:issues' }],
@@ -41,10 +37,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://gitlab.com/groups/alicegroup.atom', { key: 'gitlab:activity' }],
   [
     'https://gitlab.com/alice/project/-/commits/master?format=atom',
-    { key: 'gitlab:branch-commits' },
-  ],
-  [
-    'https://gitlab.com/alice/project/-/commits/master/?format=atom',
     { key: 'gitlab:branch-commits' },
   ],
   ['https://gitlab.com/alice/project/-/commits/master.atom', { key: 'gitlab:branch-commits' }],
@@ -64,6 +56,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://gitlab.com/alice/project/-/commits/feature/x?format=atom',
     { key: 'gitlab:branch-commits' },
   ],
+]
+
+const feedLeftAloneUrls = [
+  'https://gitlab.com/alice.atom/',
+  'https://gitlab.com/alice/project.atom/',
+  'https://gitlab.com/alice/project/-/releases.atom/',
+  'https://gitlab.com/alice/project/-/tags/?format=atom',
+  'https://gitlab.com/alice/project/-/commits/master/?format=atom',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -697,6 +697,10 @@ describe('gitlab', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+    })
+
     it('should write a branch commits feed with an atom suffix as its main URL', () => {
       const value = 'https://gitlab.com/alice/project/-/commits/master.atom'
       const expected = 'https://gitlab.com/alice/project/-/commits/master?format=atom'
@@ -704,22 +708,22 @@ describe('gitlab', () => {
       expect(getMainFeedUrl(value, [gitlab])).toBe(expected)
     })
 
-    it('should return undefined for a branch commits feed already on its main URL', () => {
+    it('should keep a branch commits feed already on its main URL', () => {
       const value = 'https://gitlab.com/alice/project/-/commits/master?format=atom'
 
-      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitlab])).toBe(value)
     })
 
-    it('should return undefined for a releases feed already on its main URL', () => {
+    it('should keep a releases feed already on its main URL', () => {
       const value = 'https://gitlab.com/alice/project/-/releases.atom'
 
-      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitlab])).toBe(value)
     })
 
-    it('should return undefined for a dashboard feed with a token', () => {
+    it('should keep a dashboard feed with a token', () => {
       const value = 'https://gitlab.com/dashboard/projects.atom?feed_token=glft-12345'
 
-      expect(getMainFeedUrl(value, [gitlab])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitlab])).toBe(value)
     })
 
     it('should return undefined for a branch commits page', () => {

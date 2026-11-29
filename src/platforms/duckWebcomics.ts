@@ -19,7 +19,7 @@ export const duckWebcomics = {
   hosts,
   feeds: defineFeedUrls('duck-webcomics', feeds, {
     hosts,
-    lenient: { case: ['comic'] },
+    lenient: { valueCase: ['comic'], trailingSlash: true },
     checks,
   }),
   pages: definePageUrls(pages, { hosts, checks }),

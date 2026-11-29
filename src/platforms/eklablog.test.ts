@@ -7,15 +7,18 @@ import { eklablog } from './eklablog.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
   ['http://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
-  ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.eklablog.com/rss',
   'http://alice.eklablog.com/rss',
   'https://alice.eklablog.com/rss/comments',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.eklablog.com/rss/',
   'https://alice.kazeo.com/rss',
   'https://alice.eklablog.com/critique-en-serie-a129920826',
 ]
@@ -163,6 +166,10 @@ describe('eklablog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [eklablog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [eklablog])).toBeUndefined()
     })

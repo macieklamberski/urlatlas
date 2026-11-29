@@ -31,6 +31,6 @@ const pages = pageRows([
 
 export const sportadmin = {
   hosts,
-  feeds: defineFeedUrls('sportadmin', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('sportadmin', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

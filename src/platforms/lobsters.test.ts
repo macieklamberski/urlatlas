@@ -227,10 +227,10 @@ describe('lobsters', () => {
       expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
     })
 
-    it('should return undefined for a top feed already on its main URL', () => {
+    it('should keep a top feed already on its main URL', () => {
       const value = 'https://lobste.rs/top/1w.rss'
 
-      expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lobsters])).toBe(value)
     })
 
     it('should return undefined for the top feed without a period', () => {
@@ -245,10 +245,10 @@ describe('lobsters', () => {
       expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
     })
 
-    it('should return undefined for the stories feed already on its main URL', () => {
+    it('should keep the stories feed already on its main URL', () => {
       const value = 'https://lobste.rs/rss'
 
-      expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lobsters])).toBe(value)
     })
 
     it('should return undefined for a tag page', () => {

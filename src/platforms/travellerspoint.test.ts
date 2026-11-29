@@ -23,9 +23,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alicetravels.travellerspoint.com/atom.xml',
   'http://alicetravels.travellerspoint.com/atom.xml',
+]
+
+const feedLeftAloneUrls = [
   'https://alicetravels.travellerspoint.com/426/',
   'https://www.travellerspoint.com/rss.xml',
 ]
@@ -158,6 +161,10 @@ describe('travellerspoint', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [travellerspoint])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [travellerspoint])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

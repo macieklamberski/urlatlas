@@ -134,7 +134,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
   [
     'https://geo.dailymotion.com/player.html?video=x7tgad0&startTime=42&utm_source=feed',
-    'https://geo.dailymotion.com/player/xpiw2.html?startTime=42&video=x7tgad0',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0&startTime=42',
   ],
   [
     'https://geo.dailymotion.com/player.html?playlist=x6zqmk_some-playlist',
@@ -457,16 +457,16 @@ describe('dailymotion', () => {
       expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
     })
 
-    it('should return undefined for the videos feed itself', () => {
+    it('should keep the videos feed itself', () => {
       const value = 'https://www.dailymotion.com/rss/alicetv'
 
-      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+      expect(getMainFeedUrl(value, [dailymotion])).toBe(value)
     })
 
-    it('should return undefined for a legacy user feed with a page, which is its own feed', () => {
+    it('should keep a legacy user feed with a page, which is its own feed', () => {
       const value = 'https://www.dailymotion.com/rss/user/alice/1'
 
-      expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
+      expect(getMainFeedUrl(value, [dailymotion])).toBe(value)
     })
 
     it('should return undefined for a user page', () => {

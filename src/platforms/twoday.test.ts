@@ -34,13 +34,16 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.twoday.net/rss',
   'http://alice.twoday.net/rss',
   'https://alice.twoday.net/summary.rdf',
   'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf',
   'https://alice.twoday.net/latestcomments.rdf',
   'https://alice.twoday.net/comments.rdf',
+]
+
+const feedLeftAloneUrls = [
   'https://alice.twoday.net/stories/1022710479/',
   'https://www.twoday.net/index.rdf',
   'https://example.com/index.rdf',
@@ -307,6 +310,10 @@ describe('twoday', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [twoday])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [twoday])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

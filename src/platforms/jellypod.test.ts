@@ -7,9 +7,12 @@ import { jellypod } from './jellypod.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
-  ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
-  ['http://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
+]
+
+const feedLeftAloneUrls = [
+  'https://alice-podcast.jellypod.com/rss/',
+  'http://alice-podcast.jellypod.com/rss/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -141,16 +144,20 @@ describe('jellypod', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a podcast feed over https', () => {
-      const value = 'https://alice-podcast.jellypod.com/rss'
-
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jellypod])).toBeUndefined()
     })
 
-    it('should return undefined for a podcast feed over http', () => {
+    it('should keep a podcast feed over https', () => {
+      const value = 'https://alice-podcast.jellypod.com/rss'
+
+      expect(getMainFeedUrl(value, [jellypod])).toBe(value)
+    })
+
+    it('should keep a podcast feed over http', () => {
       const value = 'http://alice-podcast.jellypod.com/rss'
 
-      expect(getMainFeedUrl(value, [jellypod])).toBeUndefined()
+      expect(getMainFeedUrl(value, [jellypod])).toBe(value)
     })
 
     it('should return undefined for a feed path on the apex', () => {
