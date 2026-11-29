@@ -16,7 +16,7 @@ const feeds = feedRows([
   },
   {
     key: 'posts',
-    main: '{scheme}://{host}{/base*}/extern.php?action=feed&type=RSS',
+    main: '{scheme}://{host}{/base*}/extern.php?action=feed&type=rss',
     format: 'rss',
   },
   {

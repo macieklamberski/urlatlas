@@ -7,7 +7,7 @@ import { fluxbb } from './fluxbb.js'
 
 const feedValues: Array<string> = [
   'https://example.com/extern.php?action=feed&type=atom',
-  'https://example.com/extern.php?action=feed&type=RSS',
+  'https://example.com/extern.php?action=feed&type=rss',
   'https://example.com/forum/extern.php?action=feed&fid=3&type=atom',
   'https://example.com/extern.php?action=feed&tid=7&type=atom',
 ]
@@ -154,7 +154,7 @@ describe('fluxbb', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected = 'https://example.com/extern.php?action=feed&type=RSS'
+      const expected = 'https://example.com/extern.php?action=feed&type=rss'
 
       expect(fluxbb.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
@@ -194,7 +194,7 @@ describe('fluxbb', () => {
         host: 'example.com',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/extern.php?action=feed&type=RSS',
+        uri: 'https://example.com/extern.php?action=feed&type=rss',
         hint: {
           key: 'fluxbb:posts',
           format: 'rss',
@@ -222,7 +222,7 @@ describe('fluxbb', () => {
   describe('forSite', () => {
     it('should build the posts feed at the origin of a page', () => {
       const value = 'https://example.com/viewforum.php?id=3'
-      const expected = 'https://example.com/extern.php?action=feed&type=RSS'
+      const expected = 'https://example.com/extern.php?action=feed&type=rss'
       const pageFeeds = fluxbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
