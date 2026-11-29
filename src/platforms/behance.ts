@@ -42,5 +42,5 @@ const pages = pageRows([
 export const behance = {
   hosts,
   feeds: defineFeedUrls('behance', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

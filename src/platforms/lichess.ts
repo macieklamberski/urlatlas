@@ -38,5 +38,5 @@ const pages = pageRows([
 export const lichess = {
   hosts,
   feeds: defineFeedUrls('lichess', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
 } satisfies Platform
