@@ -160,13 +160,9 @@ const anyHostPageCases: Array<PageCase> = [
     'project',
     { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  [
-    'https://jira.example.org/Projects/ABC',
-    'project',
-    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
-  ],
+  ['https://jira.example.org/Projects/ABC', 'site', { scheme: 'https', host: 'jira.example.org' }],
   ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Jira', 'site', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
@@ -180,8 +176,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
-    'issue',
-    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
+    'site',
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -253,13 +249,9 @@ const rootPageCases: Array<PageCase> = [
     'project',
     { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  [
-    'https://jira.example.org/Projects/ABC',
-    'project',
-    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
-  ],
+  ['https://jira.example.org/Projects/ABC', 'site', { scheme: 'https', host: 'jira.example.org' }],
   ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Jira', 'site', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
@@ -273,8 +265,8 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
-    'issue',
-    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
+    'site',
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',

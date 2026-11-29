@@ -55,7 +55,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://misskey.io/@alice.ATOM',
     'profile',
-    { username: 'alice', scheme: 'https', host: 'misskey.io' },
+    { username: 'alice.ATOM', scheme: 'https', host: 'misskey.io' },
   ],
 ]
 

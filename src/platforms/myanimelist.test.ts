@@ -43,7 +43,7 @@ const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/history/Bob', 'user', { username: 'Bob' }],
   ['https://myanimelist.net/profile/Bob/reviews', 'user', { username: 'Bob' }],
   ['https://www.myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
-  ['https://myanimelist.net/Profile/Bob', 'profile', { username: 'Bob' }],
+  ['https://myanimelist.net/Profile/Bob', 'news', {}],
   ['https://myanimelist.net/news', 'news', {}],
   ['https://myanimelist.net/featured/', 'featured', {}],
   ['https://myanimelist.net/anime/1/Cowboy_Bebop', 'news', {}],
@@ -53,7 +53,7 @@ const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/News', 'news', {}],
   ['https://myanimelist.net/news/12345-some-anime-news', 'news', {}],
   ['https://myanimelist.net/featured', 'featured', {}],
-  ['https://myanimelist.net/Featured', 'featured', {}],
+  ['https://myanimelist.net/Featured', 'news', {}],
   ['https://myanimelist.net/featured/12345-some-feature', 'featured', {}],
 ]
 

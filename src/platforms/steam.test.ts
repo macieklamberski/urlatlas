@@ -99,7 +99,7 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/newshub/app/730', 'storeApp', { appId: '730' }],
-  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/news/App/730', 'news', {}],
   [
     'https://steamcommunity.com/app/730',
     'app',

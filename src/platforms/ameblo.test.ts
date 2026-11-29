@@ -61,7 +61,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://ameblo.jp/P/Embed/alice/Image-12345678901-12345678901.html',
     'blog',
-    { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
+    { host: 'ameblo.jp', username: 'P', scheme: 'https' },
   ],
   [
     'https://www.ameblo.jp/shibuya',

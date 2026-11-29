@@ -10,11 +10,6 @@ const pageCases: Array<PageCase> = [
     { locale: 'us', name: 'the-daily', id: '1200361736' },
   ],
   [
-    'https://podcasts.apple.com/US/Podcast/the-daily/id1200361736',
-    'podcast',
-    { locale: 'US', name: 'the-daily', id: '1200361736' },
-  ],
-  [
     'https://podcasts.apple.com/us/podcast/id1200361736',
     'podcast',
     { locale: 'us', id: '1200361736' },
@@ -39,6 +34,7 @@ const refusedPageValues: Array<string> = [
   'https://podcasts.apple.com/',
   'https://music.apple.com/us/album/something/id123',
   'not-a-url',
+  'https://podcasts.apple.com/US/Podcast/the-daily/id1200361736',
 ]
 
 describe('applePodcasts', () => {

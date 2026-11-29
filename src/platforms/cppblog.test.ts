@@ -28,11 +28,7 @@ const pageCases: Array<PageCase> = [
     'category',
     { username: 'alice', categoryId: '5356' },
   ],
-  [
-    'http://www.cppblog.com/alice/Category/5356.html',
-    'category',
-    { username: 'alice', categoryId: '5356' },
-  ],
+  ['http://www.cppblog.com/alice/Category/5356.html', 'blog', { username: 'alice' }],
   [
     'http://www.cppblog.com/alice/favorite/1914.html',
     'favorite',

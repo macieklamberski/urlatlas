@@ -32,7 +32,6 @@ const pageCases: Array<PageCase> = [
   ['https://dailymotion.com/nasa', 'user', { username: 'nasa' }],
   ['https://www.dailymotion.com/BFMTV', 'user', { username: 'BFMTV' }],
   ['https://www.dailymotion.com/playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
-  ['https://www.dailymotion.com/Playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
   [
     'https://www.dailymotion.com/playlist/X7VJJM_BFM-Story_bfm-story',
     'playlist',
@@ -40,15 +39,13 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.dailymotion.com/playlist/x', 'playlist', { id: 'x' }],
   ['https://www.dailymotion.com/channel/news', 'channel', { channel: 'news' }],
-  ['https://www.dailymotion.com/Channel/news', 'channel', { channel: 'news' }],
   ['https://www.dailymotion.com/channel/a', 'channel', { channel: 'a' }],
   ['https://www.dailymotion.com/search/cats', 'search', { query: 'cats' }],
-  ['https://www.dailymotion.com/Search/cats', 'search', { query: 'cats' }],
   ['https://www.dailymotion.com/bfmtv/', 'user', { username: 'bfmtv' }],
   ['https://www.dailymotion.com/', 'trending', {}],
-  ['https://www.dailymotion.com/Trending/', 'trending', {}],
+  ['https://www.dailymotion.com/Trending/', 'user', { username: 'Trending' }],
   ['https://www.dailymotion.com/trending', 'trending', {}],
-  ['https://www.dailymotion.com/Trending', 'trending', {}],
+  ['https://www.dailymotion.com/Trending', 'user', { username: 'Trending' }],
   ['https://www.dailymotion.com/trending/', 'trending', {}],
 ]
 
@@ -62,6 +59,9 @@ const refusedPageValues: Array<string> = [
   'https://example.com/bfmtv',
   'https://example.com/dailymotion',
   'not-a-url',
+  'https://www.dailymotion.com/Playlist/x7vjjm',
+  'https://www.dailymotion.com/Channel/news',
+  'https://www.dailymotion.com/Search/cats',
 ]
 
 const playerCases: Array<PlayerCase> = [
@@ -176,11 +176,10 @@ describe('dailymotion', () => {
       expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return the videos hint for a feed with a capitalized route', () => {
+    it('should return undefined for a videos feed with a capitalized route', () => {
       const value = 'https://www.dailymotion.com/RSS/alicetv'
-      const expected: FeedHint = { key: 'dailymotion:videos' }
 
-      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return the videos hint for a legacy user feed', () => {
@@ -211,11 +210,10 @@ describe('dailymotion', () => {
       expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return the playlist hint for a playlist feed with a capitalized route', () => {
+    it('should return undefined for a playlist feed with a capitalized route', () => {
       const value = 'https://www.dailymotion.com/rss/Playlist/x7buf3'
-      const expected: FeedHint = { key: 'dailymotion:playlist' }
 
-      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+      expect(dailymotion.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return the playlist hint for a playlist feed with a page', () => {

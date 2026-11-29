@@ -11,11 +11,6 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', scheme: 'https', host: 'example.org' },
   ],
   [
-    'https://example.org/U/alice',
-    'user',
-    { username: 'alice', scheme: 'https', host: 'example.org' },
-  ],
-  [
     'https://example.org/u/alice.atom',
     'user',
     { username: 'alice.atom', scheme: 'https', host: 'example.org' },
@@ -45,17 +40,14 @@ const pageCases: Array<PageCase> = [
     'people',
     { username: 'a6d160218ed02ee7', scheme: 'https', host: 'example.org' },
   ],
-  [
-    'https://example.org/People/a6d160218ed02ee7',
-    'people',
-    { username: 'a6d160218ed02ee7', scheme: 'https', host: 'example.org' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://example.org/stream',
   'https://example.org/',
   'not-a-url',
+  'https://example.org/U/alice',
+  'https://example.org/People/a6d160218ed02ee7',
 ]
 
 describe('diaspora', () => {

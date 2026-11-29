@@ -18,7 +18,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://neocities.org/site/example-site', 'site', { username: 'example-site' }],
-  ['https://neocities.org/Site/example-site', 'site', { username: 'example-site' }],
   ['https://www.neocities.org/site/example-site', 'site', { username: 'example-site' }],
   ['https://example-site.neocities.org/', 'site', { username: 'example-site' }],
   ['https://static.neocities.org/', 'site', { username: 'static' }],
@@ -34,6 +33,7 @@ const refusedPageValues: Array<string> = [
   'https://neocities.org/',
   'https://example.com/',
   'not-a-url',
+  'https://neocities.org/Site/example-site',
 ]
 
 describe('neocities', () => {

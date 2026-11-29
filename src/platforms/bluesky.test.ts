@@ -82,11 +82,6 @@ const pageCases: Array<PageCase> = [
     'profile',
     { host: 'main.bsky.dev', handle: 'user.bsky.social', scheme: 'https' },
   ],
-  [
-    'https://bsky.app/Profile/user.bsky.social',
-    'profile',
-    { host: 'bsky.app', handle: 'user.bsky.social', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -98,6 +93,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/profile/user',
   'https://example.com/user',
   'not-a-url',
+  'https://bsky.app/Profile/user.bsky.social',
 ]
 
 const playerCases: Array<PlayerCase> = [

@@ -34,7 +34,6 @@ const pageCases: Array<PageCase> = [
   ['https://lichess.org/FR/blog/community', 'community', { language: 'FR' }],
   ['https://lichess.org/blog/topic/Chess', 'topic', { topic: 'Chess' }],
   ['https://lichess.org/blog', 'officialBlog', {}],
-  ['https://lichess.org/Blog/', 'officialBlog', {}],
   [
     'https://lichess.org/blog/W3WeMyQAACQAdfAL/7-piece-syzygy-tablebases',
     'officialBlog',
@@ -51,6 +50,7 @@ const refusedPageValues: Array<string> = [
   'https://lichess.org/blog/a/b/c',
   'https://example.com/blog',
   'not-a-url',
+  'https://lichess.org/Blog/',
 ]
 
 describe('lichess', () => {

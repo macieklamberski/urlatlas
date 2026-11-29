@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://v2.velog.io/rss/@alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss/%EA%B9%80', { key: 'velog:posts' }],
   ['http://v2.velog.io/rss/alice_dev', { key: 'velog:posts' }],
-  ['https://v2.velog.io/RSS/alice_dev', { key: 'velog:posts' }],
   ['https://api.velog.io/rss/alice_dev', { key: 'velog:posts' }],
   ['https://v2.velog.io/rss', { key: 'velog:trending' }],
   ['https://api.velog.io/rss', { key: 'velog:trending' }],
@@ -79,6 +78,12 @@ describe('velog', () => {
 
     it('should return undefined for another host', () => {
       const value = 'https://example.com/rss/alice_dev'
+
+      expect(velog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed with its route in another letter case', () => {
+      const value = 'https://v2.velog.io/RSS/alice_dev'
 
       expect(velog.feeds.getFeedHint(value)).toBeUndefined()
     })

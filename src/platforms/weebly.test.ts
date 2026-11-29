@@ -9,7 +9,6 @@ const feedClaimUrls = [
   'http://alice.weebly.com/5/feed',
   'https://example.weebly.com/wish-you-were-here/feed',
   'https://dave.weebly.com/blog/feed',
-  'https://example.weebly.com/1/FEED',
 ]
 
 const feedMainUrls = [
@@ -31,8 +30,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://mysite.weebly.com/About.HTML',
-    'page',
-    { host: 'mysite.weebly.com', page: 'About', scheme: 'https' },
+    'blog',
+    { host: 'mysite.weebly.com', page: 'About', scheme: 'https', extension: 'HTML' },
   ],
   [
     'https://mysite.weebly.com/about.php',
@@ -51,8 +50,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.weebly.com/Blog.html',
-    'blog',
-    { host: 'example.weebly.com', extension: 'html', scheme: 'https' },
+    'page',
+    { host: 'example.weebly.com', scheme: 'https', page: 'Blog' },
   ],
   ['https://example.weebly.com/blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['https://example.weebly.com/', 'home', { host: 'example.weebly.com', scheme: 'https' }],
@@ -62,7 +61,11 @@ const pageCases: Array<PageCase> = [
     'blog',
     { host: 'example.weebly.com', page: '1', scheme: 'https' },
   ],
-  ['https://example.weebly.com/Blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
+  [
+    'https://example.weebly.com/Blog',
+    'page',
+    { host: 'example.weebly.com', scheme: 'https', page: 'Blog' },
+  ],
   ['http://alice.weebly.com/5', 'page', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],
 ]
 
@@ -127,6 +130,12 @@ describe('weebly', () => {
 
     it('should return undefined for another host', () => {
       const value = 'https://example.com/1/feed'
+
+      expect(weebly.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a blog feed with its route in another letter case', () => {
+      const value = 'https://example.weebly.com/1/FEED'
 
       expect(weebly.feeds.getFeedHint(value)).toBeUndefined()
     })

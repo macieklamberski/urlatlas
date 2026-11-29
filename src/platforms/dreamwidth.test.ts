@@ -80,7 +80,6 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'bob.dreamwidth.org', tag: 'café', scheme: 'https' },
   ],
-  ['https://www.dreamwidth.org/Users/carol_jones', 'journal', { username: 'carol_jones' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -95,6 +94,7 @@ const refusedPageValues: Array<string> = [
   'https://www.dreamwidth.org/~..',
   'https://www.dreamwidth.org/random',
   'not-a-url',
+  'https://www.dreamwidth.org/Users/carol_jones',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [

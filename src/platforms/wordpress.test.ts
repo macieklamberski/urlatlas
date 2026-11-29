@@ -17,12 +17,10 @@ const feedSiteValues: Array<string> = [
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
-  ['https://example.wordpress.com/Feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['http://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/?feed=rss', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/rss2/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/?feed=rss2', { key: 'wordpress:posts', format: 'rss' }],
-  ['https://example.wordpress.com/?feed=RSS2', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/rss/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/atom/', { key: 'wordpress:posts', format: 'atom' }],
   ['https://example.wordpress.com/?feed=atom', { key: 'wordpress:posts', format: 'atom' }],
@@ -60,7 +58,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   [
     'https://example.wordpress.com/Category/news/feed/',
-    { key: 'wordpress:category', format: 'rss' },
+    { key: 'wordpress:post-comments', format: 'rss' },
   ],
   [
     'https://example.wordpress.com/category/news/local/feed/',
@@ -805,6 +803,18 @@ describe('wordpress', () => {
 
     it('should return undefined for a feed on a WP Engine domain', () => {
       const value = 'https://example.wpengine.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed with its path in another letter case', () => {
+      const value = 'https://example.wordpress.com/Feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed with its query value in another letter case', () => {
+      const value = 'https://example.wordpress.com/?feed=RSS2'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })

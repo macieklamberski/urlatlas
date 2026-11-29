@@ -42,8 +42,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://acme.newswire.com/Browse/Beat/business-marketing',
-    'beat',
-    { newsroom: 'acme', domain: 'newswire.com', beat: 'business-marketing', scheme: 'https' },
+    'newsroom',
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [
     'https://acme.newswire.com/browse/beat/business-marketing/extra',
@@ -71,7 +71,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://acme.newswire.com/browse/PR',
-    'pr',
+    'newsroom',
     { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [

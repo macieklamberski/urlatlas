@@ -35,8 +35,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://greasyfork.org/en/Users/1-jasonbarnabe',
-    'user',
-    { scheme: 'https', host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe' },
+    'home',
+    { scheme: 'https', host: 'greasyfork.org', locale: 'en' },
   ],
   [
     'https://greasyfork.org/en/users/1',

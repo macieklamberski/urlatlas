@@ -37,11 +37,6 @@ const pageCases: Array<PageCase> = [
     { host: 'bing.com', query: 'feedscout', scheme: 'https' },
   ],
   [
-    'https://www.bing.com/Search?q=feedscout',
-    'search',
-    { host: 'www.bing.com', query: 'feedscout', scheme: 'https' },
-  ],
-  [
     'https://www.bing.com/search?q=site%3Agithub.io+rss',
     'search',
     { host: 'www.bing.com', query: 'site:github.io rss', scheme: 'https' },
@@ -74,6 +69,7 @@ const refusedPageValues: Array<string> = [
   'https://www.bing.com/',
   'https://example.com/search?q=feedscout',
   'not-a-url',
+  'https://www.bing.com/Search?q=feedscout',
 ]
 
 describe('bing', () => {

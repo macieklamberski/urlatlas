@@ -7,10 +7,8 @@ import { syosetu } from './syosetu.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.syosetu.com/writernovel/12345.Atom', { key: 'syosetu:author' }],
-  ['http://api.syosetu.com/writernovel/12345.atom', { key: 'syosetu:author' }],
   ['https://api.syosetu.com/writer/12345.Atom', { key: 'syosetu:activity' }],
   ['https://api.syosetu.com/allnovel.Atom', { key: 'syosetu:all-novels' }],
-  ['http://api.syosetu.com/allnovel.atom', { key: 'syosetu:all-novels' }],
 ]
 
 const feedMainUrls = [
@@ -91,6 +89,18 @@ describe('syosetu', () => {
 
     it('should return undefined for an activity feed with letters in the writer id', () => {
       const value = 'https://api.syosetu.com/writer/x1234a.Atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an author feed with its format in lowercase', () => {
+      const value = 'http://api.syosetu.com/writernovel/12345.atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the all-novels feed with its format in lowercase', () => {
+      const value = 'http://api.syosetu.com/allnovel.atom'
 
       expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
     })

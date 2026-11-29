@@ -64,19 +64,15 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.ghost.io/Tag/getting-started',
-    'tag',
-    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
+    'blog',
+    { host: 'alice.ghost.io', scheme: 'https' },
   ],
   [
     'https://alice.ghost.io/author/ghost',
     'author',
     { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
   ],
-  [
-    'https://alice.ghost.io/Author/ghost',
-    'author',
-    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
-  ],
+  ['https://alice.ghost.io/Author/ghost', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
   [
     'http://alice.ghost.io/tag/news/',
     'tag',

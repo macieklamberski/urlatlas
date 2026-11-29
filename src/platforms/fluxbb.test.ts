@@ -41,8 +41,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/Viewforum.php?id=3',
-    'forum',
-    { forumId: '3', scheme: 'https', host: 'example.org' },
+    'board',
+    { scheme: 'https', host: 'example.org', script: 'Viewforum.php' },
   ],
   [
     'https://example.org/index.php',
@@ -61,8 +61,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/Viewtopic.php?id=7520',
-    'topic',
-    { topicId: '7520', scheme: 'https', host: 'example.org' },
+    'board',
+    { scheme: 'https', host: 'example.org', script: 'Viewtopic.php' },
   ],
   [
     'https://example.org/forums/index.php',

@@ -46,8 +46,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.posthaven.com/Tag/Feature%20Releases',
-    'tag',
-    { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
+    'blog',
+    { host: 'alice.posthaven.com', scheme: 'https' },
   ],
 ]
 

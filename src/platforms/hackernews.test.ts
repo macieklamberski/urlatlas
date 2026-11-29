@@ -39,7 +39,7 @@ const pageCases: Array<PageCase> = [
   ['https://news.ycombinator.com/show/', 'home', {}],
   ['https://news.ycombinator.com/shownew', 'show', {}],
   ['https://news.ycombinator.com/shownew/', 'home', {}],
-  ['https://news.ycombinator.com/Show', 'show', {}],
+  ['https://news.ycombinator.com/Show', 'home', {}],
 ]
 
 const refusedPageValues: Array<string> = [

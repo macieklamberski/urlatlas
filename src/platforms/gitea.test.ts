@@ -47,10 +47,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gitea:releases', format: 'atom' },
   ],
   ['https://www.gitea.com/alice/project/releases.atom', { key: 'gitea:releases', format: 'atom' }],
-  [
-    'https://gitea.com/carol/tea/Atom/Branch/print-issue-label',
-    { key: 'gitea:branch-commits', format: 'atom' },
-  ],
 ]
 
 const feedLeftAloneUrls = [
@@ -141,13 +137,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    {
-      host: 'codeberg.org',
-      owner: 'forgejo',
-      repo: 'forgejo',
-      branchPath: ['main'],
-      scheme: 'https',
-    },
+    { host: 'codeberg.org', owner: 'forgejo', repo: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
@@ -187,7 +177,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
+    { host: 'codeberg.org', owner: 'forgejo.RSS', scheme: 'https' },
   ],
   [
     'https://codeberg.org/a.smith',
@@ -348,13 +338,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    {
-      owner: 'forgejo',
-      repo: 'forgejo',
-      branchPath: ['main'],
-      scheme: 'https',
-      host: 'codeberg.org',
-    },
+    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
@@ -394,7 +378,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+    { owner: 'forgejo.RSS', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/a.smith',
@@ -559,6 +543,12 @@ describe('gitea', () => {
 
     it('should return undefined for a self-hosted feed', () => {
       const value = 'https://git.example.org/owner/project/releases.atom'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a branch feed with its route in another letter case', () => {
+      const value = 'https://gitea.com/carol/tea/Atom/Branch/print-issue-label'
 
       expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
     })

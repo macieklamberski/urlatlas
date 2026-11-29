@@ -82,11 +82,6 @@ const eventsPageCases: Array<PageCase> = [
     'filtered-events',
     { scheme: 'http', host: 'example.com', typeId: '2' },
   ],
-  [
-    'https://example.com/Evenements?type_id=abc&groupe_id=5',
-    'filtered-events',
-    { scheme: 'https', host: 'example.com', groupId: '5' },
-  ],
 ]
 
 const refusedEventsPageValues: Array<string> = [
@@ -95,6 +90,7 @@ const refusedEventsPageValues: Array<string> = [
   'https://example-club.sportsregions.fr/evenements?type_evenement_id=1',
   'https://example-club.sportsregions.fr/evenements?type_id=abc',
   'https://example.com/club/evenements?type_id=1',
+  'https://example.com/Evenements?type_id=abc&groupe_id=5',
 ]
 
 describe('sportsregions', () => {

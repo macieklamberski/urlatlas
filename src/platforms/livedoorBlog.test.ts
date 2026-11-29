@@ -64,8 +64,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.blog.jp/Archives/Cat_184845.html',
-    'category',
-    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
+    'blog',
+    { blog: 'example', domain: 'blog.jp', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/cat_184845x.html',

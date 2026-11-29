@@ -12,7 +12,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://qiita.com/tags/iac/feed', { key: 'qiita:tag' }],
   ['https://qiita.com/tags/cloudformation/feed.atom', { key: 'qiita:tag' }],
   ['https://qiita.com/tags/green%E9%96%A2%E6%95%B0/feed', { key: 'qiita:tag' }],
-  ['https://qiita.com/Tags/iac/Feed', { key: 'qiita:tag' }],
   ['https://qiita.com/organizations/example/activities.atom', { key: 'qiita:organization' }],
   ['https://qiita.com/popular-items/feed', { key: 'qiita:popular' }],
   ['https://qiita.com/popular-items/feed.atom', { key: 'qiita:popular' }],
@@ -41,11 +40,11 @@ const pageCases: Array<PageCase> = [
   ['https://qiita.com/Qiita/items/some-article', 'user', { username: 'Qiita' }],
   ['https://qiita.com/tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/tags/feed', 'tag', { tag: 'feed' }],
-  ['https://qiita.com/Tags/javascript', 'tag', { tag: 'javascript' }],
+  ['https://qiita.com/Tags/javascript', 'user', { username: 'Tags' }],
   ['https://qiita.com/organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
-  ['https://qiita.com/Organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
-  ['https://qiita.com/Popular-Items', 'popularItems', {}],
-  ['https://qiita.com/Official-Columns', 'officialColumns', {}],
+  ['https://qiita.com/Organizations/qiita-inc', 'user', { username: 'Organizations' }],
+  ['https://qiita.com/Popular-Items', 'user', { username: 'Popular-Items' }],
+  ['https://qiita.com/Official-Columns', 'user', { username: 'Official-Columns' }],
   ['https://qiita.com/official-columns/some-article', 'officialColumns', {}],
 ]
 
@@ -107,6 +106,12 @@ describe('qiita', () => {
 
     it('should return undefined for a user feed path on another host', () => {
       const value = 'https://example.com/alice/feed'
+
+      expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed with its route in another letter case', () => {
+      const value = 'https://qiita.com/Tags/iac/Feed'
 
       expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
     })

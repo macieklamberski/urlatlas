@@ -43,7 +43,7 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://ch.nicovideo.jp/examplechannel', 'channel', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/examplechannel/live', 'live', { channel: 'examplechannel' }],
-  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'blomaga', { channel: 'examplechannel' }],
+  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'channel', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/examplechannel/blomaga', 'blomaga', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/live', 'channel', { channel: 'live' }],
   ['https://ch.nicovideo.jp/ExampleChannel/video', 'channel', { channel: 'ExampleChannel' }],

@@ -54,8 +54,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://blog.aladin.co.kr/alice/Category/12345678?CommunityType=AllView&page=2',
-    'category',
-    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.aladin.co.kr/alice/category/abc',

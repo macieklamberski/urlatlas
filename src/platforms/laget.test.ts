@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://www.laget.se/ExempelIF/Home/NewsRss', { key: 'laget:news' }],
   ['https://laget.se/ExempelIF/Home/NewsRss', { key: 'laget:news' }],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', { key: 'laget:news' }],
-  ['https://www.laget.se/exempelif/home/newsrss', { key: 'laget:news' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -112,6 +111,12 @@ describe('laget', () => {
 
     it('should return undefined for a dot in the team name', () => {
       const value = 'https://www.laget.se/robots.txt/Home/NewsRss'
+
+      expect(laget.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a news feed with its path in lowercase', () => {
+      const value = 'https://www.laget.se/exempelif/home/newsrss'
 
       expect(laget.feeds.getFeedHint(value)).toBeUndefined()
     })

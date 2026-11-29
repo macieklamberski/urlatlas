@@ -29,7 +29,7 @@ const pageCases: Array<PageCase> = [
     { host: 'bgm.tv', username: 'sai', scheme: 'https' },
   ],
   ['https://bgm.tv/user/Sai', 'user', { host: 'bgm.tv', username: 'Sai', scheme: 'https' }],
-  ['https://bgm.tv/User/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
+  ['https://bgm.tv/User/sai', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://bgm.tv/subject/253', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://bgm.tv/user/', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://chii.in/user/sai', 'user', { host: 'chii.in', username: 'sai', scheme: 'https' }],

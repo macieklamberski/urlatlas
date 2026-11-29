@@ -49,11 +49,6 @@ const pageCases: Array<PageCase> = [
     'blog',
     { language: 'es_419', blog: 'noticias-5', scheme: 'https', host: 'example.com' },
   ],
-  [
-    'https://example.odoo.com/Blog/news-1',
-    'blog',
-    { blog: 'news-1', scheme: 'https', host: 'example.odoo.com' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -63,6 +58,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/blog/news',
   'https://example.com/a/b/blog/news-1',
   'not-a-url',
+  'https://example.odoo.com/Blog/news-1',
 ]
 
 describe('odoo', () => {

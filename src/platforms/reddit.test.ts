@@ -328,7 +328,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://reddit.com/r/programming/Wiki',
-    'wiki',
+    'subreddit',
     { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
   ],
   [
@@ -367,19 +367,14 @@ const pageCases: Array<PageCase> = [
     { host: 'old.reddit.com', subreddit: 'programming', scheme: 'https' },
   ],
   [
-    'https://reddit.com/R/programming+javascript',
-    'subreddit',
-    { host: 'reddit.com', subreddit: 'programming+javascript', scheme: 'https' },
-  ],
-  [
     'https://www.reddit.com/r/programming.rss',
     'subreddit',
     { host: 'www.reddit.com', subreddit: 'programming', extension: 'rss', scheme: 'https' },
   ],
   [
     'https://reddit.com/User/bob/M/sfwpornnetwork',
-    'multireddit',
-    { host: 'reddit.com', username: 'bob', multireddit: 'sfwpornnetwork', scheme: 'https' },
+    'user',
+    { host: 'reddit.com', username: 'bob', scheme: 'https' },
   ],
   [
     'https://www.reddit.com/u/bob/m/sfwpornnetwork.rss',
@@ -394,7 +389,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://reddit.com/U/alice/Submitted',
-    'submitted',
+    'user',
     { host: 'reddit.com', username: 'alice', scheme: 'https' },
   ],
   [
@@ -409,7 +404,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://reddit.com/user/alice/Comments',
-    'comments',
+    'user',
     { host: 'reddit.com', username: 'alice', scheme: 'https' },
   ],
   [
@@ -434,6 +429,7 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
   'not-a-url',
+  'https://reddit.com/R/programming+javascript',
 ]
 
 describe('reddit', () => {

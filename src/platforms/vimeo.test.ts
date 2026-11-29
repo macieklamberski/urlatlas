@@ -71,7 +71,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://vimeo.com/alice/Likes',
-    'likes',
+    'user',
     { scheme: 'https', host: 'vimeo.com', username: 'alice' },
   ],
   [

@@ -46,8 +46,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/community/Forum-12.html',
-    'forum',
-    { forumId: '12', scheme: 'https', host: 'example.com', base: ['community'] },
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['community'], script: 'Forum-12.html' },
   ],
   [
     'https://example.com/community/showthread.php?tid=345',

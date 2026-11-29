@@ -63,7 +63,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gist.github.com/alice/Starred',
-    'starred',
+    'user',
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
@@ -83,12 +83,20 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gist.github.com/alice/Forks',
-    'forks',
+    'user',
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
-  ['https://gist.github.com/Discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+  [
+    'https://gist.github.com/Discover/',
+    'user',
+    { host: 'gist.github.com', scheme: 'https', username: 'Discover' },
+  ],
   ['https://gist.github.com/discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
-  ['https://gist.github.com/Discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+  [
+    'https://gist.github.com/Discover',
+    'user',
+    { host: 'gist.github.com', scheme: 'https', username: 'Discover' },
+  ],
   ['https://gist.github.com/discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
 ]
 

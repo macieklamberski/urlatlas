@@ -120,14 +120,14 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', folderId: '123456' },
   ],
   ['https://deviantart.com/alice/favourites', 'favourites', { username: 'alice' }],
-  ['https://deviantart.com/alice/Favourites', 'favourites', { username: 'alice' }],
+  ['https://deviantart.com/alice/Favourites', 'profile', { username: 'alice' }],
   ['https://deviantart.com/alice/journal', 'journal', { username: 'alice' }],
-  ['https://deviantart.com/alice/Journal', 'journal', { username: 'alice' }],
+  ['https://deviantart.com/alice/Journal', 'profile', { username: 'alice' }],
   ['https://deviantart.com/alice/journal/some-post-slug', 'journal', { username: 'alice' }],
   ['https://deviantart.com/tag/photography', 'tag', { tag: 'photography' }],
-  ['https://deviantart.com/Tag/photography', 'tag', { tag: 'photography' }],
+  ['https://deviantart.com/Tag/photography', 'profile', { username: 'Tag' }],
   ['https://deviantart.com/tag/caf%C3%A9', 'tag', { tag: 'café' }],
-  ['https://www.deviantart.com/Daily-Deviations/', 'dailyDeviations', {}],
+  ['https://www.deviantart.com/Daily-Deviations/', 'profile', { username: 'Daily-Deviations' }],
   ['https://deviantart.com/daily-deviations', 'dailyDeviations', {}],
 ]
 

@@ -9,7 +9,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://habr.com/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/ru/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/de/rss/articles/', { key: 'habr:articles' }],
-  ['https://habr.com/RU/RSS/Articles/', { key: 'habr:articles' }],
   ['http://habr.com/ru/rss/articles/', { key: 'habr:articles' }],
   ['https://habr.com/ru/rss/articles/top/', { key: 'habr:articles' }],
   ['https://habr.com/ru/rss/articles/top/weekly/', { key: 'habr:articles' }],
@@ -212,6 +211,12 @@ describe('habr', () => {
 
     it('should return undefined for another host', () => {
       const value = 'https://example.com/en/rss/users/alice/posts/'
+
+      expect(habr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an articles feed with its path in another letter case', () => {
+      const value = 'https://habr.com/RU/RSS/Articles/'
 
       expect(habr.feeds.getFeedHint(value)).toBeUndefined()
     })

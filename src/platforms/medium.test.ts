@@ -104,7 +104,7 @@ const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob/some-article', 'user', { username: 'bob' }],
   ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
-  ['https://medium.com/Tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://medium.com/Tag/javascript', 'publication', { publication: 'Tag' }],
   [
     'https://medium.com/towards-data-science',
     'publication',
@@ -124,7 +124,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://medium.com/towards-data-science/Tagged/machine-learning',
     'publication',
-    { publication: 'towards-data-science', tag: 'machine-learning' },
+    { publication: 'towards-data-science' },
   ],
   [
     'https://alice.medium.com/some-article',
@@ -144,7 +144,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.medium.com/Tagged/engineering',
     'subdomain',
-    { subdomain: 'alice', domain: 'medium.com', tag: 'engineering', scheme: 'https' },
+    { subdomain: 'alice', domain: 'medium.com', scheme: 'https' },
   ],
   [
     'http://alice.medium.com/some-article',

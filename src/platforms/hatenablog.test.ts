@@ -95,8 +95,8 @@ const pageCases: Array<PageCase> = [
   ['http://example.hatenablog.com/', 'blog', { host: 'example.hatenablog.com', scheme: 'http' }],
   [
     'https://example.hatenablog.com/Archive/category/programming',
-    'category',
-    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
+    'blog',
+    { host: 'example.hatenablog.com', scheme: 'https' },
   ],
   [
     'https://example.hatenablog.jp/entry/2024/01/01',
@@ -115,8 +115,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.hatenablog.com/Archive/author/tanaka',
-    'author',
-    { host: 'example.hatenablog.com', author: 'tanaka', scheme: 'https' },
+    'blog',
+    { host: 'example.hatenablog.com', scheme: 'https' },
   ],
 ]
 

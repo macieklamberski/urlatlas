@@ -53,8 +53,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://mypaper.pchome.com.tw/alice/Category/14',
-    'category',
-    { host: 'mypaper.pchome.com.tw', username: 'alice', category: '14', scheme: 'https' },
+    'paper',
+    { host: 'mypaper.pchome.com.tw', username: 'alice', scheme: 'https' },
   ],
   [
     'https://mypaper.pchome.com.tw/Alice_01',

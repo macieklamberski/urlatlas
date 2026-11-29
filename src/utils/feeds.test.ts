@@ -987,9 +987,9 @@ describe('defineFeedUrls', () => {
       expect(feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should ignore the scheme, www and the case of a route word', () => {
+    it('should pass a route word in another letter case on to a later row', () => {
       const value = 'http://example.com/alice/Feed.rss'
-      const expected = 'example:posts'
+      const expected = 'example:board'
       const hint = feeds.getFeedHint(value)
 
       expect(hint?.key).toBe(expected)

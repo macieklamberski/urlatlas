@@ -62,11 +62,7 @@ const pageCases: Array<PageCase> = [
     'project',
     { creator: 'alicesplace', project: 'alices-place' },
   ],
-  [
-    'https://www.kickstarter.com/Projects/alicesplace/alices-place',
-    'project',
-    { creator: 'alicesplace', project: 'alices-place' },
-  ],
+  ['https://www.kickstarter.com/Projects/alicesplace/alices-place', 'home', {}],
   [
     'https://www.kickstarter.com/projects/alicesplace/alices-place/description',
     'project',

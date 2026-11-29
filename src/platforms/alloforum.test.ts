@@ -32,29 +32,13 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.alloforum.com/sample-C12-1.html',
-    'category',
-    {
-      scheme: 'https',
-      forum: 'example',
-      domain: 'alloforum.com',
-      slug: 'sample',
-      categoryId: '12',
-      page: '1',
-    },
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
   ],
   [
     'https://example.alloforum.com/sample-category-C12-sample-board-S34-1.html',
-    'subcategory',
-    {
-      scheme: 'https',
-      forum: 'example',
-      domain: 'alloforum.com',
-      slug: 'sample-category',
-      categoryId: '12',
-      subcategorySlug: 'sample-board',
-      subcategoryId: '34',
-      page: '1',
-    },
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
   ],
   [
     'https://example.alloforum.com/sample-topic-t123-1.html',

@@ -43,7 +43,7 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://togetter.com/id/example', 'user', { username: 'example' }],
-  ['https://togetter.com/Id/example', 'user', { username: 'example' }],
+  ['https://togetter.com/Id/example', 'home', {}],
   ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
   ['https://togetter.com/recent', 'recent', {}],
   ['https://togetter.com/li/123456', 'home', {}],

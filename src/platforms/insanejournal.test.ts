@@ -148,8 +148,6 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'alice.insanejournal.com', tag: 'café', scheme: 'https' },
   ],
-  ['https://www.insanejournal.com/Users/bob', 'pathJournal', { journal: 'bob' }],
-  ['https://www.insanejournal.com/Asylum/carol', 'asylum', { journal: 'carol' }],
   ['http://asylums.insanejournal.com/carol', 'asylum', { journal: 'carol' }],
   ['http://feeds.insanejournal.com/example_feed', 'syndicated', { journal: 'example_feed' }],
   [
@@ -192,6 +190,8 @@ const refusedPageValues: Array<string> = [
   'https://asylums.insanejournal.com/',
   'https://feeds.insanejournal.com/',
   'not-a-url',
+  'https://www.insanejournal.com/Users/bob',
+  'https://www.insanejournal.com/Asylum/carol',
 ]
 
 // A page on www names an asylum or a journal, whose feeds live on their own hosts.

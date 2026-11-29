@@ -50,11 +50,15 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://note.com/notemag/M/m7244518f06ae',
-    'magazine',
-    { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
+    'user',
+    { host: 'note.com', username: 'notemag', scheme: 'https' },
   ],
   ['https://note.com/hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
-  ['https://note.com/Hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
+  [
+    'https://note.com/Hashtag/AI',
+    'user',
+    { host: 'note.com', scheme: 'https', username: 'Hashtag' },
+  ],
   ['https://note.com/tag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
   ['https://note.com/', 'home', { host: 'note.com', scheme: 'https' }],
   ['https://note.com', 'home', { host: 'note.com', scheme: 'https' }],

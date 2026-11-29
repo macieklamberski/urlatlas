@@ -43,11 +43,7 @@ const pageCases: Array<PageCase> = [
   ['https://pypi.org/', 'home', {}],
   ['https://pypi.org/help/', 'home', {}],
   ['https://pypi.org/project/example-package/1.0.0/', 'project', { project: 'example-package' }],
-  [
-    'https://www.pypi.org/Project/Example_Package.Core',
-    'project',
-    { project: 'Example_Package.Core' },
-  ],
+  ['https://www.pypi.org/Project/Example_Package.Core', 'home', {}],
 ]
 
 const refusedPageValues: Array<string> = [

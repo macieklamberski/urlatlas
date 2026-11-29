@@ -15,7 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dev.to/feed/latest/', { key: 'devto:latest' }],
   ['https://dev.to/feed/tag/log4j2', { key: 'devto:tag' }],
   ['https://dev.to/feed/tag/log4j2/', { key: 'devto:tag' }],
-  ['https://dev.to/Feed/Tag/hash', { key: 'devto:tag' }],
   ['https://dev.to/feed/carol', { key: 'devto:posts' }],
   ['https://dev.to/feed/dave/', { key: 'devto:posts' }],
   ['https://www.dev.to/feed/carol', { key: 'devto:posts' }],
@@ -36,15 +35,15 @@ const pageCases: Array<PageCase> = [
   ['https://www.dev.to/alice', 'profile', { owner: 'alice' }],
   ['https://dev.to/Alice', 'profile', { owner: 'Alice' }],
   ['https://dev.to/t/javascript', 'tag', { tag: 'javascript' }],
-  ['https://dev.to/T/javascript', 'tag', { tag: 'javascript' }],
+  ['https://dev.to/T/javascript', 'profile', { owner: 'T' }],
   ['https://dev.to/alice/some-article-1n45', 'profile', { owner: 'alice' }],
   ['https://dev.to/gde/production-rag-5g3', 'profile', { owner: 'gde' }],
   ['https://dev.to/bob-codes', 'profile', { owner: 'bob-codes' }],
   ['https://dev.to/', 'home', {}],
-  ['https://dev.to/Latest/', 'latest', {}],
+  ['https://dev.to/Latest/', 'profile', { owner: 'Latest' }],
   ['https://dev.to/thepracticaldev', 'profile', { owner: 'thepracticaldev' }],
   ['https://dev.to/latest', 'latest', {}],
-  ['https://dev.to/Latest', 'latest', {}],
+  ['https://dev.to/Latest', 'profile', { owner: 'Latest' }],
   ['https://dev.to/latest/', 'latest', {}],
 ]
 
@@ -104,6 +103,12 @@ describe('devto', () => {
 
     it('should return undefined for a file name in place of the owner', () => {
       const value = 'https://dev.to/feed/robots.txt'
+
+      expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a tag feed with its route in another letter case', () => {
+      const value = 'https://dev.to/Feed/Tag/hash'
 
       expect(devto.feeds.getFeedHint(value)).toBeUndefined()
     })

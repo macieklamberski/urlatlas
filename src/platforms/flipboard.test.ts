@@ -18,7 +18,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'flipboard:magazine' },
   ],
   ['https://flipboard.com/topic/africanculture.rss', { key: 'flipboard:topic' }],
-  ['https://flipboard.com/Topic/aiart.rss', { key: 'flipboard:topic' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -42,7 +41,11 @@ const pageCases: Array<PageCase> = [
   ['https://flipboard.com/@example/followers', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/following', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/magazines', 'profile', { username: 'example' }],
-  ['https://flipboard.com/@example/Followers', 'profile', { username: 'example' }],
+  [
+    'https://flipboard.com/@example/Followers',
+    'magazine',
+    { username: 'example', magazine: 'Followers' },
+  ],
   [
     'https://flipboard.com/@example/business-arsskhdiz',
     'magazine',
@@ -54,7 +57,6 @@ const pageCases: Array<PageCase> = [
     { username: 'example', magazine: 'the-fight-against-racism-1hgl9qashpnbq7av' },
   ],
   ['https://flipboard.com/topic/technology', 'topic', { topic: 'technology' }],
-  ['https://flipboard.com/Topic/technology', 'topic', { topic: 'technology' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -67,6 +69,7 @@ const refusedPageValues: Array<string> = [
   'https://flipboard.com/',
   'https://example.com/@example',
   'not-a-url',
+  'https://flipboard.com/Topic/technology',
 ]
 
 describe('flipboard', () => {
@@ -123,6 +126,12 @@ describe('flipboard', () => {
       const expected: FeedHint = { key: 'flipboard:profile' }
 
       expect(flipboard.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a topic feed with its route in another letter case', () => {
+      const value = 'https://flipboard.com/Topic/aiart.rss'
+
+      expect(flipboard.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 

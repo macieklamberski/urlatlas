@@ -19,7 +19,6 @@ const pageCases: Array<PageCase> = [
     { locale: 'fil', show: 'podcasting101' },
   ],
   ['https://www.rss.com/podcasts/some-show', 'podcast', { show: 'some-show' }],
-  ['https://rss.com/Podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
   [
     'https://rss.com/podcasts/podcasting101/episodes/some-episode',
     'podcast',
@@ -36,6 +35,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://rss.com/about',
   'not-a-url',
+  'https://rss.com/Podcasts/podcasting101',
 ]
 
 describe('rssCom', () => {

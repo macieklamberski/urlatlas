@@ -38,13 +38,17 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/TAG:coolify',
-    'tag',
-    { tag: 'coolify', scheme: 'https', host: 'example.org' },
+    'blog',
+    { scheme: 'https', host: 'example.org', blog: 'TAG:coolify' },
   ],
   ['https://example.org/page/2', 'blog', { page: '2', scheme: 'https', host: 'example.org' }],
   ['https://example.org/lang:en', 'blog', { lang: 'en', scheme: 'https', host: 'example.org' }],
   ['https://example.org/archive/', 'blog', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Archive', 'blog', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/Archive',
+    'blog',
+    { scheme: 'https', host: 'example.org', blog: 'Archive' },
+  ],
   [
     'https://example.org/archive/post',
     'blog',

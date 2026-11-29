@@ -29,13 +29,13 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/community/VIEWFORUM.PHP?f=12',
-    'forum',
-    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['community'], script: 'VIEWFORUM.PHP' },
   ],
   [
     'https://example.com/community/viewforum.php?F=12',
-    'forum',
-    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
+    'board',
+    { scheme: 'https', host: 'example.com', base: ['community'], script: 'viewforum.php' },
   ],
   [
     'https://example.com/community/viewforum.php?f=12abc',
@@ -55,7 +55,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/viewtopic.php?T=345',
     'topic',
-    { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
+    { scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
     'https://example.com/community/viewtopic.php?f=12&p=678',

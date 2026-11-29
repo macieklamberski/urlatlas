@@ -38,7 +38,7 @@ const pageCases: Array<PageCase> = [
   ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
   ['https://letterboxd.com/journal/', 'journal', {}],
   ['https://letterboxd.com/journal', 'journal', {}],
-  ['https://letterboxd.com/Journal', 'journal', {}],
+  ['https://letterboxd.com/Journal', 'member', { username: 'Journal' }],
   ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
 ]
 

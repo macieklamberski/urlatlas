@@ -185,8 +185,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://blog.jinbo.net/alice/Category/9',
-    'category',
-    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.jinbo.net/alice/category/',

@@ -32,7 +32,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.github.com/acme/app/commits/main/LICENSE.atom', { key: 'github:file-history' }],
   ['https://www.github.com/acme/app/wiki.atom', { key: 'github:wiki' }],
   ['http://github.com/alice.atom', { key: 'github:activity' }],
-  ['https://github.com/Orgs/acme/Discussions.atom', { key: 'github:discussions' }],
 ]
 
 const feedRefusedValues: Array<string> = [
@@ -79,7 +78,7 @@ const pageCases: Array<PageCase> = [
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
   ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
-  ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Discussions', 'repo', { owner: 'acme', repo: 'app' }],
   [
     'https://github.com/acme/app/discussions/categories/q-a',
     'repo-discussions',
@@ -102,8 +101,8 @@ const pageCases: Array<PageCase> = [
     { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
   ],
   ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/orgs/acme/Discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/Orgs/acme/discussions', 'user', { owner: 'acme' }],
+  ['https://github.com/orgs/acme/Discussions', 'user', { owner: 'acme' }],
   ['https://github.com/orgs/Acme/discussions', 'discussions', { org: 'Acme' }],
   [
     'https://github.com/orgs/acme/discussions/categories/announcements',
@@ -138,6 +137,12 @@ describe('github', () => {
 
     it('should return undefined for a repository feed under a dotted name', () => {
       const value = 'https://github.com/robots.txt/app/releases.atom'
+
+      expect(github.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a discussions feed with its path in another letter case', () => {
+      const value = 'https://github.com/Orgs/acme/Discussions.atom'
 
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })

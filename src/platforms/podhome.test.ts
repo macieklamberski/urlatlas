@@ -6,7 +6,7 @@ import { podhome } from './podhome.js'
 const feedClaimValues: Array<string> = [
   'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000',
   'http://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000',
-  'https://serve.podhome.fm/RSS/ABCDEF00-0000-4000-8000-000000000000',
+  'https://serve.podhome.fm/rss/ABCDEF00-0000-4000-8000-000000000000',
   'https://serve.podhome.fm/rss/00000000000040008000000000000000',
 ]
 
@@ -56,6 +56,12 @@ describe('podhome', () => {
 
     it('should return undefined for the stylesheet every feed links', () => {
       const value = 'https://serve.podhome.fm/rss/xslsheet'
+
+      expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a podcast feed with its route in another letter case', () => {
+      const value = 'https://serve.podhome.fm/RSS/ABCDEF00-0000-4000-8000-000000000000'
 
       expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
     })

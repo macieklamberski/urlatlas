@@ -87,8 +87,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.blogs.sapo.pt/TAG/blogs',
-    'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+    'blog',
+    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/?skip=20&tag=ant%C3%B3nio+costa',

@@ -221,11 +221,6 @@ const pageCases: Array<PageCase> = [
     { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
   ],
   [
-    'https://sourceforge.net/P/nmap',
-    'project',
-    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
-  ],
-  [
     'https://sourceforge.net/projects/nmap/reviews',
     'project',
     { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
@@ -333,6 +328,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://sourceforge.net/mirror/example/activity/feed.atom',
   'not-a-url',
+  'https://sourceforge.net/P/nmap',
 ]
 
 describe('sourceforge', () => {

@@ -7,7 +7,7 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.artstation.com/artwork.rss', { key: 'artstation:artwork' }],
-  ['https://www.artstation.com/Artwork.rss', { key: 'artstation:artwork' }],
+  ['https://www.artstation.com/Artwork.rss', { key: 'artstation:portfolio' }],
   ['https://www.artstation.com/artwork.rss?sorting=latest', { key: 'artstation:artwork' }],
   ['https://www.artstation.com/artwork.rss?sorting=trending', { key: 'artstation:artwork' }],
   ['https://artstation.com/artwork.rss', { key: 'artstation:artwork' }],
@@ -48,7 +48,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.artstation.com/', 'artwork', {}],
   ['https://artstation.com', 'artwork', {}],
   ['https://www.artstation.com/artwork', 'artwork', {}],
-  ['https://www.artstation.com/Artwork', 'artwork', {}],
+  ['https://www.artstation.com/Artwork', 'profile', { username: 'Artwork' }],
   ['https://www.artstation.com/artwork/XnYlQm', 'project', { artworkId: 'XnYlQm' }],
 ]
 

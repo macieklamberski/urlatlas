@@ -33,10 +33,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'http://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?ID=56789&Next=1&Typ=Wett',
     { key: 'tischtennislive:league-fixtures' },
   ],
-  [
-    'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?typ=Gruppe&id=1234&next=0',
-    { key: 'tischtennislive:group-results' },
-  ],
   ['https://musterkreis.tischtennislive.de/Export/RSS.aspx', { key: 'tischtennislive:news' }],
   ['http://musterkreis.tischtennislive.de/Export/RSS.aspx', { key: 'tischtennislive:news' }],
   [
@@ -196,6 +192,13 @@ describe('tischtennislive', () => {
     it('should return undefined for a word in place of the league id', () => {
       const value =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=herren&Next=1'
+
+      expect(tischtennislive.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a group results feed with its query names in lowercase', () => {
+      const value =
+        'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?typ=Gruppe&id=1234&next=0'
 
       expect(tischtennislive.feeds.getFeedHint(value)).toBeUndefined()
     })

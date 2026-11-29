@@ -130,11 +130,9 @@ const pageCases: Array<PageCase> = [
     { collection: 'oldtimeradio' },
   ],
   ['https://www.archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
-  ['https://archive.org/Details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
   ['https://archive.org/details/@alice', 'account', { user: 'alice' }],
   ['https://archive.org/details/@alice/uploads', 'account', { user: 'alice' }],
   ['https://archive.org/search?query=apollo', 'search', { query: 'apollo' }],
-  ['https://archive.org/Search?query=apollo', 'search', { query: 'apollo' }],
   [
     'https://archive.org/search?query=apollo&sin=TXT',
     'textSearch',
@@ -166,6 +164,8 @@ const refusedPageValues: Array<string> = [
   'https://cors.archive.org/services/collection-rss.php?collection=Film_Noir',
   'http://archive.org/services/collection-rss.php?mediatype=audio',
   'not-a-url',
+  'https://archive.org/Details/oldtimeradio',
+  'https://archive.org/Search?query=apollo',
 ]
 
 describe('internetArchive', () => {

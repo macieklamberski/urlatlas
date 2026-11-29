@@ -9,7 +9,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://are.na/alice/feed/rss', { key: 'arena:profile' }],
   ['https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss', { key: 'arena:channel' }],
   ['https://www.are.na/editorial/feed/rss', { key: 'arena:editorial' }],
-  ['https://www.are.na/Editorial/Feed/RSS', { key: 'arena:editorial' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -120,6 +119,12 @@ describe('arena', () => {
 
     it('should return undefined for another host', () => {
       const value = 'https://example.com/alice/feed/rss'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the editorial feed with its path in another letter case', () => {
+      const value = 'https://www.are.na/Editorial/Feed/RSS'
 
       expect(arena.feeds.getFeedHint(value)).toBeUndefined()
     })

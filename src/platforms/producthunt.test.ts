@@ -35,12 +35,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.producthunt.com/products/notion', 'product', { slug: 'notion' }],
-  ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
+  ['https://www.producthunt.com/Products/notion', 'home', {}],
   ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/products/notion/reviews', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
-  ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
+  ['https://www.producthunt.com/Topics/productivity', 'home', {}],
   ['https://www.producthunt.com/', 'home', {}],
   ['https://www.producthunt.com/topics', 'home', {}],
   ['https://www.producthunt.com/topics/productivity/launches', 'home', {}],

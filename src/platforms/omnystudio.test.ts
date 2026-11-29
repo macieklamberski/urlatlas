@@ -9,7 +9,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   ['http://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   ['https://www.omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
-  ['https://omny.fm/Shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   [
     'https://omny.fm/shows/example-show/playlists/podcast.rss?accessToken=example',
     { key: 'omnystudio:show' },
@@ -54,7 +53,6 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://omny.fm/shows/example-show/playlists/podcast', 'show', { show: 'example-show' }],
   ['https://omny.fm/shows/example-show/playlists', 'show', { show: 'example-show' }],
-  ['https://omny.fm/Shows/example-show', 'show', { show: 'example-show' }],
   ['https://omny.fm/shows/example-show/an-episode', 'show', { show: 'example-show' }],
   ['http://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
   ['https://www.omny.fm/shows/example-show', 'show', { show: 'example-show' }],
@@ -64,6 +62,7 @@ const refusedPageValues: Array<string> = [
   'https://omny.fm/',
   'https://example.com/shows/example-show',
   'not-a-url',
+  'https://omny.fm/Shows/example-show',
 ]
 
 describe('omnystudio', () => {
@@ -105,6 +104,12 @@ describe('omnystudio', () => {
 
     it('should return undefined for a show feed path on another host', () => {
       const value = 'https://example.com/shows/example-show/playlists/podcast.rss'
+
+      expect(omnystudio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a show feed with its route in another letter case', () => {
+      const value = 'https://omny.fm/Shows/example-show/playlists/podcast.rss'
 
       expect(omnystudio.feeds.getFeedHint(value)).toBeUndefined()
     })

@@ -25,9 +25,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.gitlab.com/alice/project/-/releases.atom', { key: 'gitlab:releases' }],
   ['https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom', { key: 'gitlab:releases' }],
   ['https://gitlab.com/alice/project/-/tags?format=atom', { key: 'gitlab:tags' }],
-  ['https://gitlab.com/alice/project/-/tags?format=Atom', { key: 'gitlab:tags' }],
   ['https://gitlab.com/alice/project/-/issues.atom', { key: 'gitlab:issues' }],
-  ['https://gitlab.com/alice/project/-/Issues.atom', { key: 'gitlab:issues' }],
   ['https://gitlab.com/alice/project/-/merge_requests.atom', { key: 'gitlab:merge-requests' }],
   ['https://gitlab.com/groups/alicegroup/-/issues.atom', { key: 'gitlab:group-issues' }],
   [
@@ -110,7 +108,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://gitlab.com/alice.ATOM',
     'namespace',
-    { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
+    { host: 'gitlab.com', namespace: 'alice.ATOM', scheme: 'https' },
   ],
   [
     'https://gitlab.com/john.doe.atom',
@@ -173,12 +171,12 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
-    'branch',
+    'project',
     {
       host: 'gitlab.com',
       project: ['gitlab-org', 'gitlab'],
-      branch: 'main',
       scheme: 'https',
+      feature: ['Tree', 'main'],
     },
   ],
   [
@@ -203,11 +201,10 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
-    'branch',
+    'project',
     {
       host: 'gitlab.com',
-      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
-      branch: 'main',
+      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep', 'Tree', 'main'],
       scheme: 'https',
     },
   ],
@@ -283,7 +280,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://gitlab.com/alice.ATOM',
     'namespace',
-    { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
+    { namespace: 'alice.ATOM', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/john.doe.atom',
@@ -331,8 +328,13 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
-    'branch',
-    { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
+    'project',
+    {
+      project: ['gitlab-org', 'gitlab'],
+      scheme: 'https',
+      host: 'gitlab.com',
+      feature: ['Tree', 'main'],
+    },
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
@@ -356,10 +358,9 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
-    'branch',
+    'project',
     {
-      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
-      branch: 'main',
+      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep', 'Tree', 'main'],
       scheme: 'https',
       host: 'gitlab.com',
     },
@@ -492,6 +493,18 @@ describe('gitlab', () => {
       const expected: FeedHint = { key: 'gitlab:branch-commits' }
 
       expect(gitlab.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it('should return undefined for a tags feed with its format in another letter case', () => {
+      const value = 'https://gitlab.com/alice/project/-/tags?format=Atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for an issues feed with its route in another letter case', () => {
+      const value = 'https://gitlab.com/alice/project/-/Issues.atom'
+
+      expect(gitlab.feeds.getFeedHint(value)).toBeUndefined()
     })
   })
 

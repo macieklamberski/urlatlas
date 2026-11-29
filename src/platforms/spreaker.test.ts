@@ -47,17 +47,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
   [
-    'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
-    'show',
-    { slug: 'spreaker-live-show', showId: '1433865' },
-  ],
-  [
     'https://www.spreaker.com/podcast/spreaker-live-show--1433865/episodes/456',
     'show',
     { slug: 'spreaker-live-show', showId: '1433865' },
   ],
   ['https://www.spreaker.com/show/1433865', 'show', { showId: '1433865' }],
-  ['https://www.spreaker.com/Show/1433865', 'show', { showId: '1433865' }],
   ['https://www.spreaker.com/show/1433865/episodes', 'show', { showId: '1433865' }],
 ]
 
@@ -70,6 +64,8 @@ const refusedPageValues: Array<string> = [
   'https://www.spreaker.com/podcast/my-show',
   'https://www.spreaker.com/podcast/my-show--12345x',
   'not-a-url',
+  'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
+  'https://www.spreaker.com/Show/1433865',
 ]
 
 describe('spreaker', () => {

@@ -45,10 +45,10 @@ const pageCases: Array<PageCase> = [
   ['https://zenn.dev/alice99/articles/some-article', 'post', { username: 'alice99' }],
   ['https://www.zenn.dev/alice99', 'user', { username: 'alice99' }],
   ['https://zenn.dev/topics/react', 'topic', { topic: 'react' }],
-  ['https://zenn.dev/Topics/react', 'topic', { topic: 'react' }],
+  ['https://zenn.dev/Topics/react', 'post', { username: 'Topics' }],
   ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react' }],
   ['https://zenn.dev/p/team_zenn', 'publication', { publication: 'team_zenn' }],
-  ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
+  ['https://zenn.dev/P/team_zenn', 'post', { username: 'P' }],
   ['https://zenn.dev/', 'home', {}],
   ['https://zenn.dev', 'home', {}],
 ]

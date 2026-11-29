@@ -71,8 +71,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.micro.blog/Categories/test',
-    'category',
-    { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
+    'blog',
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/categories/test',
@@ -101,12 +101,12 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.micro.blog/Archive',
-    'archive',
+    'blog',
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/Photos',
-    'photos',
+    'blog',
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
