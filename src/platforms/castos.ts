@@ -25,6 +25,6 @@ const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}
 
 export const castos = {
   hosts,
-  feeds: defineFeedUrls('castos', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('castos', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

@@ -15,6 +15,6 @@ const pages = pageRows([{ key: 'platform', main: 'https://svbtle.com{/tail*}' }]
 
 export const svbtle = {
   hosts,
-  feeds: defineFeedUrls('svbtle', feeds, { hosts }),
+  feeds: defineFeedUrls('svbtle', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

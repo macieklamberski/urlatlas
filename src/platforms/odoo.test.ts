@@ -2,18 +2,21 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { odoo } from './odoo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.odoo.com/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
+  ['http://acme.odoo.com/blog/1/feed/', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/fr/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/fr_FR/blog/actualites-5/feed', { key: 'odoo:blog', format: 'atom' }],
   ['http://acme.odoo.com/en_GB/blog/news-2/feed', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/es_419/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = ['http://acme.odoo.com/blog/1/feed/']
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://acme.odoo.com/blog/1/feed/', 'http://acme.odoo.com/blog/1/feed'],
+]
 
 const pageCases: Array<PageCase> = [
   [
@@ -184,8 +187,8 @@ describe('odoo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [odoo])).toBe(expected)
     })
 
     it('should keep a blog feed already on its main URL', () => {

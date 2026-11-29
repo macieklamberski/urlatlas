@@ -2,17 +2,19 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jellypod } from './jellypod.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
+  ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
+  ['http://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
 ]
 
-const feedLeftAloneUrls = [
-  'https://alice-podcast.jellypod.com/rss/',
-  'http://alice-podcast.jellypod.com/rss/',
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice-podcast.jellypod.com/rss/', 'https://alice-podcast.jellypod.com/rss'],
+  ['http://alice-podcast.jellypod.com/rss/', 'http://alice-podcast.jellypod.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -144,8 +146,8 @@ describe('jellypod', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [jellypod])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [jellypod])).toBe(expected)
     })
 
     it('should keep a podcast feed over https', () => {

@@ -8,20 +8,21 @@ import { castos } from './castos.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.castos.com/abc12', { key: 'castos:podcast' }],
   ['http://feeds.castos.com/abc12', { key: 'castos:podcast' }],
+  ['https://feeds.castos.com/abc12/', { key: 'castos:podcast' }],
   ['https://feeds.castos.com/abc12?uuid=12345', { key: 'castos:podcast' }],
   ['https://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
+  ['https://alice-podcast.castos.com/feed/', { key: 'castos:podcast' }],
   ['http://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12?uuid=12345', 'https://feeds.castos.com/abc12?uuid=12345'],
+  ['https://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
+  ['http://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
 ]
 
-const feedLeftAloneUrls = [
-  'https://feeds.castos.com/abc12/',
-  'https://alice-podcast.castos.com/feed/',
-]
+const feedLeftAloneUrls = ['https://alice-podcast.castos.com/feed/']
 
 const pageCases: Array<PageCase> = [
   ['https://myshow.castos.com/', 'show', { slug: 'myshow', domain: 'castos.com', scheme: 'https' }],
@@ -200,12 +201,6 @@ describe('castos', () => {
 
     it('should return undefined for a show site feed over http', () => {
       const value = 'http://alice-podcast.castos.com/feed'
-
-      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
-    })
-
-    it('should return undefined for a feed host feed with a trailing slash', () => {
-      const value = 'http://feeds.castos.com/abc12/'
 
       expect(getMainFeedUrl(value, [castos])).toBeUndefined()
     })

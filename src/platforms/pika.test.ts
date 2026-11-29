@@ -12,6 +12,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.pika.page/feed', { key: 'pika:posts', format: 'atom' }],
   ['https://alice.pika.page/posts_feed.rss', { key: 'pika:posts', format: 'rss' }],
   ['https://alice.pika.page/tag/tech/feed', { key: 'pika:tag', format: 'atom' }],
+  ['https://alice.pika.page/tag/tech/feed/', { key: 'pika:tag', format: 'atom' }],
   ['https://alice.pika.page/tag/tech/feed.atom', { key: 'pika:tag', format: 'atom' }],
   ['https://alice.pika.page/tag/tech/feed.rss', { key: 'pika:tag', format: 'rss' }],
 ]
@@ -22,6 +23,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.pika.page/feed', 'http://alice.pika.page/posts_feed'],
   ['https://alice.pika.page/tag/tech/feed.atom', 'https://alice.pika.page/tag/tech/feed'],
   ['http://alice.pika.page/tag/tech/feed.atom', 'http://alice.pika.page/tag/tech/feed'],
+  ['https://alice.pika.page/tag/tech/feed/', 'https://alice.pika.page/tag/tech/feed'],
 ]
 
 const feedMainUrls = [
@@ -32,12 +34,7 @@ const feedMainUrls = [
   'https://alice.pika.page/tag/tech/feed.rss',
 ]
 
-const feedLeftAloneUrls = [
-  'https://alice.pika.page/tag/tech/feed/',
-  'https://alice.pika.page/tag/tech/feed/',
-  'https://alice.pika.page/tag/tech',
-  'https://example.com/posts_feed',
-]
+const feedLeftAloneUrls = ['https://alice.pika.page/tag/tech', 'https://example.com/posts_feed']
 
 const pageCases: Array<PageCase> = [
   [

@@ -3,15 +3,18 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggang } from './bloggang.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
   ['http://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
+  ['https://alice.bloggang.com/rss/', { key: 'bloggang:posts' }],
   ['https://alice_example.bloggang.com/rss', { key: 'bloggang:posts' }],
 ]
 
-const feedLeftAloneUrls = ['https://alice.bloggang.com/rss/']
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.bloggang.com/rss/', 'https://alice.bloggang.com/rss'],
+]
 
 const pageCases: Array<PageCase> = [
   ['https://www.bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
@@ -190,8 +193,8 @@ describe('bloggang', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [bloggang])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [bloggang])).toBe(expected)
     })
 
     it('should keep a posts feed over https', () => {

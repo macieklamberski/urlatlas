@@ -2,22 +2,24 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { svbtle } from './svbtle.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
+  ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
+  ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
 ]
 
 const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/feed']
 
-const feedLeftAloneUrls = [
-  'https://alice.svbtle.com/feed/',
-  'http://alice.svbtle.com/feed/',
-  'https://alice.svbtle.com/a-post',
-  'http://example.com/feed',
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.svbtle.com/feed/', 'https://alice.svbtle.com/feed'],
+  ['http://alice.svbtle.com/feed/', 'http://alice.svbtle.com/feed'],
 ]
+
+const feedLeftAloneUrls = ['https://alice.svbtle.com/a-post', 'http://example.com/feed']
 
 const pageCases: Array<PageCase> = [
   ['https://svbtle.com/', 'platform', {}],
@@ -131,6 +133,10 @@ describe('svbtle', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [svbtle])).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [svbtle])).toBe(expected)
     })
   })
 

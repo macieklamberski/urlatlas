@@ -23,6 +23,6 @@ const pages = pageRows([
 ])
 
 export const gancio = {
-  feeds: defineFeedUrls('gancio', feeds),
+  feeds: defineFeedUrls('gancio', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

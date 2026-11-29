@@ -14,6 +14,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.prose.sh/atom.xml', { key: 'prose:blog' }],
   ['https://www.prose.sh/rss', { key: 'prose:blog' }],
   ['https://alice.prose.sh/rss?tag=go', { key: 'prose:tag' }],
+  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/atom?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/rss.xml?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/feed.xml?tag=go', { key: 'prose:tag' }],
@@ -36,6 +37,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://prose.sh/rss.atom', 'https://prose.sh/rss'],
   ['http://prose.sh/rss', 'https://prose.sh/rss'],
   ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
+  ['https://alice.prose.sh/rss/?tag=go', 'https://alice.prose.sh/rss?tag=go'],
 ]
 
 const feedMainUrls = [
@@ -46,7 +48,6 @@ const feedMainUrls = [
 ]
 
 const feedLeftAloneUrls = [
-  'https://alice.prose.sh/rss/?tag=go',
   'https://alice.prose.sh/some-article-slug',
   'https://alice.example.com/atom',
 ]

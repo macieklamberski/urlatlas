@@ -7,6 +7,7 @@ import { forumotion } from './forumotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
+  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
   ['http://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
   [
     'https://example.forumactif.org/feed/?type=atom',
@@ -59,9 +60,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'https://example.forumotion.com/feed/?f=12&type=atom',
   ],
+  ['https://example.forumotion.net/feed', 'https://example.forumotion.net/feed/'],
 ]
-
-const feedLeftAloneUrls = ['https://example.forumotion.net/feed']
 
 const pageCases: Array<PageCase> = [
   [
@@ -346,10 +346,6 @@ describe('forumotion', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
     })

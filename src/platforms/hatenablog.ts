@@ -39,6 +39,6 @@ const pages = pageRows([
 
 export const hatenablog = {
   hosts,
-  feeds: defineFeedUrls('hatenablog', feeds, { hosts }),
+  feeds: defineFeedUrls('hatenablog', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

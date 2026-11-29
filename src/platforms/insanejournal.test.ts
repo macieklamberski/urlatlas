@@ -2,13 +2,14 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
 import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { insanejournal } from './insanejournal.js'
 
 type InsanejournalKey = Parameters<typeof insanejournal.feeds.getFeedUrl>[0]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
+  ['https://alice.insanejournal.com/data/rss/', { key: 'insanejournal:posts', format: 'rss' }],
   ['http://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
   ['https://alice-b.insanejournal.com/data/atom', { key: 'insanejournal:posts', format: 'atom' }],
   [
@@ -67,9 +68,11 @@ const feedMainUrls = [
   'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
 ]
 
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.insanejournal.com/data/rss/', 'https://alice.insanejournal.com/data/rss'],
+]
+
 const feedLeftAloneUrls = [
-  'https://alice.insanejournal.com/data/rss/',
-  'https://alice.insanejournal.com/data/rss/',
   'https://alice.insanejournal.com/tag/photography',
   'https://example.com/data/rss',
 ]
@@ -621,6 +624,10 @@ describe('insanejournal', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [insanejournal])).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [insanejournal])).toBe(expected)
     })
   })
 

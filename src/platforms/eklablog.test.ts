@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { eklablog } from './eklablog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
   ['http://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
+  ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
 ]
@@ -17,8 +18,11 @@ const feedMainUrls = [
   'https://alice.eklablog.com/rss/comments',
 ]
 
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.eklablog.com/rss/', 'https://alice.eklablog.com/rss'],
+]
+
 const feedLeftAloneUrls = [
-  'https://alice.eklablog.com/rss/',
   'https://alice.kazeo.com/rss',
   'https://alice.eklablog.com/critique-en-serie-a129920826',
 ]
@@ -172,6 +176,10 @@ describe('eklablog', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [eklablog])).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [eklablog])).toBe(expected)
     })
   })
 

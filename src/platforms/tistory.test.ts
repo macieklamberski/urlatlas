@@ -16,12 +16,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.tistory.com/feed', 'https://alice.tistory.com/rss'],
   ['http://alice.tistory.com/feed', 'http://alice.tistory.com/rss'],
   ['https://alice.tistory.com/index.xml', 'https://alice.tistory.com/rss'],
+  ['https://alice.tistory.com/rss/', 'https://alice.tistory.com/rss'],
 ]
 
 const feedMainUrls = ['https://alice.tistory.com/rss', 'http://alice.tistory.com/rss']
 
 const feedLeftAloneUrls = [
-  'https://alice.tistory.com/rss/',
   'https://alice.tistory.com/123',
   'https://tistory.com/feed',
   'https://example.com/feed',

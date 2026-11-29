@@ -8,26 +8,26 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cas
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/carol-podcast/', { key: 'captivate:podcast' }],
+  ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
   ['http://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['https://carol-podcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['http://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/example/latest/', { key: 'captivate:latest' }],
+  ['https://feeds.captivate.fm/example/latest', { key: 'captivate:latest' }],
   ['https://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['http://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['https://feeds.captivate.fm/example/season-1/', { key: 'captivate:collection' }],
+  ['https://feeds.captivate.fm/example/season-1', { key: 'captivate:collection' }],
   ['https://private.captivate.fm/abc123/def456', { key: 'captivate:private' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
   ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
-]
-
-const feedLeftAloneUrls = [
-  'https://feeds.captivate.fm/bobcast',
-  'https://feeds.captivate.fm/example/latest',
-  'https://feeds.captivate.fm/example/season-1',
+  ['https://feeds.captivate.fm/bobcast', 'https://feeds.captivate.fm/bobcast/'],
+  ['https://feeds.captivate.fm/example/latest', 'https://feeds.captivate.fm/example/latest/'],
+  ['https://feeds.captivate.fm/example/season-1', 'https://feeds.captivate.fm/example/season-1/'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -220,10 +220,6 @@ describe('captivate', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [captivate])).toBe(expected)
     })
@@ -232,12 +228,6 @@ describe('captivate', () => {
       const value = 'https://feeds.captivate.fm/bobcast/'
 
       expect(getMainFeedUrl(value, [captivate])).toBe(value)
-    })
-
-    it('should return undefined for a podcast feed without the trailing slash', () => {
-      const value = 'https://feeds.captivate.fm/bobcast'
-
-      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
     })
 
     it('should return undefined for a show page', () => {

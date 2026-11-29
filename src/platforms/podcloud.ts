@@ -13,6 +13,6 @@ const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const podcloud = {
   hosts,
-  feeds: defineFeedUrls('podcloud', feeds, { hosts }),
+  feeds: defineFeedUrls('podcloud', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

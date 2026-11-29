@@ -17,6 +17,6 @@ const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const tistory = {
   hosts,
-  feeds: defineFeedUrls('tistory', feeds, { hosts }),
+  feeds: defineFeedUrls('tistory', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

@@ -29,6 +29,6 @@ const pages = pageRows([
 
 export const pika = {
   hosts,
-  feeds: defineFeedUrls('pika', feeds, { hosts }),
+  feeds: defineFeedUrls('pika', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

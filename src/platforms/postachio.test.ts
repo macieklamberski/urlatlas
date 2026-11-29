@@ -15,6 +15,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.postach.io/feed', 'https://alice.postach.io/feed.xml'],
   ['http://alice.postach.io/feed', 'http://alice.postach.io/feed.xml'],
+  ['https://alice.postach.io/feed/', 'https://alice.postach.io/feed.xml'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -158,12 +159,6 @@ describe('postachio', () => {
       const value = 'http://alice.postach.io/feed.xml'
 
       expect(getMainFeedUrl(value, [postachio])).toBe(value)
-    })
-
-    it('should return undefined for the extensionless path with a trailing slash', () => {
-      const value = 'https://alice.postach.io/feed/'
-
-      expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
     })
 
     it('should return undefined for the extensionless path on another host', () => {

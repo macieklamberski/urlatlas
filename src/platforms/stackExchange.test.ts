@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { stackExchange } from './stackExchange.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -38,10 +38,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://meta.stackoverflow.com/feeds', { key: 'stackexchange:newest' }],
   ['https://music.meta.stackexchange.com/feeds', { key: 'stackexchange:newest' }],
   ['https://apple.stackexchange.com/feeds/week', { key: 'stackexchange:newest' }],
+  ['http://apple.stackexchange.com/feeds/week/', { key: 'stackexchange:newest' }],
   ['https://apple.stackexchange.com/feeds/month', { key: 'stackexchange:newest' }],
 ]
 
-const feedLeftAloneUrls = ['http://apple.stackexchange.com/feeds/week/']
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://apple.stackexchange.com/feeds/week/', 'http://apple.stackexchange.com/feeds/week'],
+]
 
 const pageCases: Array<PageCase> = [
   [
@@ -359,8 +362,8 @@ describe('stackExchange', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
     })
 
     it('should write a tag feed by the tagnames query as its main URL', () => {

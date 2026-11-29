@@ -2,12 +2,13 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hatenablog } from './hatenablog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
   ['http://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
+  ['https://alice.hatenablog.com/rss/', { key: 'hatenablog:posts', format: 'rss' }],
   ['https://alice.hatenablog.com/feed', { key: 'hatenablog:posts', format: 'atom' }],
   ['https://alice.hateblo.jp/feed', { key: 'hatenablog:posts', format: 'atom' }],
   ['https://alice.hatenadiary.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
@@ -44,9 +45,11 @@ const feedMainUrls = [
   'https://dave.hatenablog.com/rss/author/dave',
 ]
 
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.hatenablog.com/rss/', 'https://alice.hatenablog.com/rss'],
+]
+
 const feedLeftAloneUrls = [
-  'https://alice.hatenablog.com/rss/',
-  'https://alice.hatenablog.com/rss/',
   'https://grace.hatenablog.com/entry/category/css/collapse-list',
   'https://example.com/rss',
 ]
@@ -324,6 +327,10 @@ describe('hatenablog', () => {
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hatenablog])).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [hatenablog])).toBe(expected)
     })
   })
 

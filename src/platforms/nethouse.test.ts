@@ -2,26 +2,25 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { nethouse } from './nethouse.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.nethouse.ru/posts/rss', { key: 'nethouse:news' }],
   ['https://alice.nethouse.me/posts/rss', { key: 'nethouse:news' }],
+  ['http://alice.nethouse.ru/posts/rss/', { key: 'nethouse:news' }],
   ['https://alice.nethouse.ru/articles/rss', { key: 'nethouse:articles' }],
   ['https://alice.nethouse.me/articles/rss', { key: 'nethouse:articles' }],
   ['http://alice.nethouse.ru/articles/rss', { key: 'nethouse:articles' }],
+  ['http://alice.nethouse.me/articles/rss/', { key: 'nethouse:articles' }],
 ]
 
-const feedLeftAloneUrls = [
-  'http://alice.nethouse.ru/posts/rss/',
-  'http://alice.nethouse.me/articles/rss/',
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://alice.nethouse.ru/posts/rss/', 'http://alice.nethouse.ru/posts/rss'],
+  ['http://alice.nethouse.me/articles/rss/', 'http://alice.nethouse.me/articles/rss'],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'http://alice.nethouse.me/articles/rss/',
-  'http://example.com/posts/rss',
-]
+const feedUnchangedValues: Array<string> = ['http://example.com/posts/rss']
 
 const pageCases: Array<PageCase> = [
   [
@@ -175,8 +174,8 @@ describe('nethouse', () => {
       expect(getMainFeedUrl(value, [nethouse])).toBe(value)
     })
 
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [nethouse])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [nethouse])).toBe(expected)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {

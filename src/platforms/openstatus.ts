@@ -18,6 +18,6 @@ const pages = pageRows([{ key: 'summary', main: '{scheme}://{host}/api/status/su
 
 export const openstatus = {
   hosts,
-  feeds: defineFeedUrls('openstatus', feeds, { hosts }),
+  feeds: defineFeedUrls('openstatus', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

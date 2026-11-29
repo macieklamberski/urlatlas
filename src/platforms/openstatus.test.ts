@@ -2,18 +2,21 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { openstatus } from './openstatus.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.openstatus.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
   ['http://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
+  ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = ['http://example.openstatus.dev/feed/rss/']
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://example.openstatus.dev/feed/rss/', 'http://example.openstatus.dev/feed/rss'],
+]
 
 const pageCases: Array<PageCase> = [
   [
@@ -136,8 +139,8 @@ describe('openstatus', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [openstatus])).toBe(expected)
     })
 
     it('should keep a feed on openstatus.dev over https', () => {

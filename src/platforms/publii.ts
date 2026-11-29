@@ -23,6 +23,6 @@ const pages = pageRows([
 ])
 
 export const publii = {
-  feeds: defineFeedUrls('publii', feeds),
+  feeds: defineFeedUrls('publii', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

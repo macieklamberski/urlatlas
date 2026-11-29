@@ -11,6 +11,6 @@ const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const canalblog = {
   hosts,
-  feeds: defineFeedUrls('canalblog', feeds, { hosts }),
+  feeds: defineFeedUrls('canalblog', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

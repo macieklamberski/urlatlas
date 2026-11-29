@@ -12,6 +12,6 @@ const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const overblog = {
   hosts,
-  feeds: defineFeedUrls('overblog', feeds, { hosts }),
+  feeds: defineFeedUrls('overblog', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

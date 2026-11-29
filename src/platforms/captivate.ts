@@ -38,7 +38,7 @@ const players = playerRows([
 
 export const captivate = {
   hosts,
-  feeds: defineFeedUrls('captivate', feeds, { hosts }),
+  feeds: defineFeedUrls('captivate', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
   players: defineTable(players, { checks: playerChecks }),
 } satisfies Platform

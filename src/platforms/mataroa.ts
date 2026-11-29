@@ -11,6 +11,6 @@ const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const mataroa = {
   hosts,
-  feeds: defineFeedUrls('mataroa', feeds, { hosts }),
+  feeds: defineFeedUrls('mataroa', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

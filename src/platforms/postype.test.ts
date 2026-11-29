@@ -8,20 +8,21 @@ import { postype } from './postype.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.postype.com/@example/rss', { key: 'postype:posts' }],
   ['https://postype.com/@example/rss', { key: 'postype:posts' }],
+  ['https://www.postype.com/@example/rss/', { key: 'postype:posts' }],
   ['http://www.postype.com/@example/rss', { key: 'postype:posts' }],
   ['https://example.postype.com/rss', { key: 'postype:posts' }],
   ['http://example.postype.com/rss', { key: 'postype:posts' }],
+  ['https://example.postype.com/rss/', { key: 'postype:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
   ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+  ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
+  ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
 ]
 
-const feedLeftAloneUrls = [
-  'https://www.postype.com/@example/rss/',
-  'https://example.postype.com/rss/',
-]
+const feedLeftAloneUrls = ['https://example.postype.com/rss/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -186,12 +187,6 @@ describe('postype', () => {
       const value = 'https://www.postype.com/@example/rss'
 
       expect(getMainFeedUrl(value, [postype])).toBe(value)
-    })
-
-    it('should return undefined for a channel feed with a trailing slash', () => {
-      const value = 'https://www.postype.com/@example/rss/'
-
-      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
     })
 
     it('should return undefined for a channel feed path on another host', () => {

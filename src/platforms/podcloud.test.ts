@@ -8,6 +8,7 @@ import { podcloud } from './podcloud.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
   ['http://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
+  ['https://alice-podcast.lepodcast.fr/rss/', { key: 'podcloud:podcast' }],
   ['https://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
   ['http://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
 ]
@@ -15,9 +16,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.lepodcast.fr/feed', 'https://alice-podcast.lepodcast.fr/rss'],
   ['http://alice-podcast.lepodcast.fr/feed', 'http://alice-podcast.lepodcast.fr/rss'],
+  ['https://alice-podcast.lepodcast.fr/rss/', 'https://alice-podcast.lepodcast.fr/rss'],
+  ['https://alice-podcast.lepodcast.fr/feed/', 'https://alice-podcast.lepodcast.fr/rss'],
 ]
-
-const feedLeftAloneUrls = ['https://alice-podcast.lepodcast.fr/rss/']
 
 const pageCases: Array<PageCase> = [
   ['https://alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'https' }],
@@ -138,10 +139,6 @@ describe('podcloud', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [podcloud])).toBe(expected)
     })
@@ -156,12 +153,6 @@ describe('podcloud', () => {
       const value = 'http://alice-podcast.lepodcast.fr/rss'
 
       expect(getMainFeedUrl(value, [podcloud])).toBe(value)
-    })
-
-    it('should return undefined for the /feed path with a trailing slash', () => {
-      const value = 'https://alice-podcast.lepodcast.fr/feed/'
-
-      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
     })
 
     it('should return undefined for the /feed path on another host', () => {
