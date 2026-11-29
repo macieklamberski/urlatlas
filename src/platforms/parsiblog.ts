@@ -41,7 +41,7 @@ export const parsiblog = {
   feeds: defineFeedUrls('parsiblog', feeds, {
     hosts,
     isWwwTenantPrefix: true,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { fixedCase: true },
   }),
   pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform
