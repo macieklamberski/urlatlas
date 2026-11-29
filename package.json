@@ -49,6 +49,6 @@
     "check"
   ],
   "dependencies": {
-    "urlmason": "file:./vendor/urlmason-1.1.0-main.010028d.tgz"
+    "urlmason": "1.1.0"
   }
 }
