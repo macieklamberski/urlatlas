@@ -1,12 +1,12 @@
 {
-  "name": "feedintel",
+  "name": "urlatlas",
   "description": "Per-platform feed URL knowledge: the feeds a platform serves, the spellings that are one feed, and how to read its URLs.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/macieklamberski/feedintel.git"
+    "url": "https://github.com/macieklamberski/urlatlas.git"
   },
   "bugs": {
-    "url": "https://github.com/macieklamberski/feedintel/issues"
+    "url": "https://github.com/macieklamberski/urlatlas/issues"
   },
   "license": "MIT",
   "author": "Maciej Lamberski",

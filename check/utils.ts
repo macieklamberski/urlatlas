@@ -4,7 +4,7 @@ import * as constants from './constants.js'
 
 const timeoutMs = 30_000
 const delayMs = 1_000
-const userAgent = 'Feedintel (https://github.com/macieklamberski/feedintel)'
+const userAgent = 'Urlatlas (https://github.com/macieklamberski/urlatlas)'
 // Akamai on GCS-web answers 403 to the headless shell and to a user agent that names HeadlessChrome.
 // The full Chromium build in headless mode with a desktop Chrome user agent passes.
 const browserUserAgent =
