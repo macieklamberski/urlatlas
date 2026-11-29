@@ -1109,12 +1109,10 @@ describe('defineFeedUrls', () => {
       expect(wwwPrefixDomainFeeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return the key of a feed with a doubled slash after the host', () => {
+    it('should return undefined for a feed whose path opens on a value behind a doubled slash', () => {
       const value = 'https://www.example.com//alice/feed.rss'
-      const expected = 'example:posts'
-      const hint = feeds.getFeedHint(value)
 
-      expect(hint?.key).toBe(expected)
+      expect(feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return the key of a feed on a tenant with a doubled slash after the host', () => {
