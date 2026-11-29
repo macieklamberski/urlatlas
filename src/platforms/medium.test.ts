@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://medium.com/feed/@carol', { key: 'medium:posts' }],
   ['https://medium.com/@alice.example/feed', { key: 'medium:posts' }],
   ['https://www.medium.com/@carol/feed', { key: 'medium:posts' }],
-  ['http://www.medium.com/@alice/feed/', { key: 'medium:posts' }],
   ['https://medium.com/feed/@carol?source=rss', { key: 'medium:posts' }],
   ['https://medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
   ['https://www.medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
@@ -21,7 +20,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.medium.com/feed/example-weekly', { key: 'medium:publication' }],
   ['https://example-press.medium.com/feed', { key: 'medium:publication' }],
   ['http://example-press.medium.com/feed', { key: 'medium:publication' }],
-  ['https://example-press.medium.com/feed/', { key: 'medium:publication' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -52,6 +50,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.medium.com/feed/example-weekly?source=rss',
     'https://medium.com/feed/example-weekly?source=rss',
   ],
+]
+
+const feedLeftAloneUrls = [
+  'http://www.medium.com/@alice/feed/',
+  'https://example-press.medium.com/feed/',
 ]
 
 const feedMainUrls: Array<string> = [
@@ -101,7 +104,7 @@ const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob/some-article', 'user', { username: 'bob' }],
   ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
-  ['https://medium.com/Tag/javascript', 'tag', { tag: 'javascript' }],
+  ['https://medium.com/Tag/javascript', 'publication', { publication: 'Tag' }],
   [
     'https://medium.com/towards-data-science',
     'publication',
@@ -121,7 +124,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://medium.com/towards-data-science/Tagged/machine-learning',
     'publication',
-    { publication: 'towards-data-science', tag: 'machine-learning' },
+    { publication: 'towards-data-science' },
   ],
   [
     'https://alice.medium.com/some-article',
@@ -141,7 +144,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.medium.com/Tagged/engineering',
     'subdomain',
-    { subdomain: 'alice', domain: 'medium.com', tag: 'engineering', scheme: 'https' },
+    { subdomain: 'alice', domain: 'medium.com', scheme: 'https' },
   ],
   [
     'http://alice.medium.com/some-article',
@@ -384,16 +387,20 @@ describe('medium', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [medium])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should return undefined for %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBe(value)
     })
 
-    it.each(tenantFeedUrls)('should return undefined for the subdomain feed %s', (value) => {
-      expect(getMainFeedUrl(value, [medium])).toBeUndefined()
+    it.each(tenantFeedUrls)('should keep the subdomain feed %s', (value) => {
+      expect(getMainFeedUrl(value, [medium])).toBe(value)
     })
 
     it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {

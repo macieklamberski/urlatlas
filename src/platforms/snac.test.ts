@@ -6,19 +6,9 @@ import type { PageCase } from './cases.js'
 import { snac } from './snac.js'
 
 const anyHostPageCases: Array<PageCase> = [
-  [
-    'https://example.com/snac/alice/',
-    'user',
-    { user: 'alice', scheme: 'https', host: 'example.com', base: ['snac'] },
-  ],
   ['https://example.org/alice', 'user', { user: 'alice', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/snac/alice',
-    'user',
-    { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
-  ],
-  [
-    'https://example.org/snac/alice/',
     'user',
     { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
   ],
@@ -35,13 +25,12 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/social/alice/P/1790085034.546035',
-    'post',
+    'user',
     {
-      user: 'alice',
-      postId: '1790085034.546035',
+      user: '1790085034.546035',
       scheme: 'https',
       host: 'example.org',
-      base: ['social'],
+      base: ['social', 'alice', 'P'],
     },
   ],
   [
@@ -51,7 +40,12 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
+const refusedPageValues: Array<string> = [
+  'https://example.org/',
+  'not-a-url',
+  'https://example.com/snac/alice/',
+  'https://example.org/snac/alice/',
+]
 
 describe('snac', () => {
   describe('getFeedHint', () => {

@@ -82,6 +82,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
+    'https://journals.openedition.org/example/backend?descriptionlength=800&format=rssdocuments&getreviews=1&idcontainer=12345',
+    'https://journals.openedition.org/example/backend?format=rssdocuments&idcontainer=12345&descriptionlength=800&getreviews=1',
+  ],
+  [
     'https://journals.openedition.org/example/backend.html?format=rssdocuments',
     'https://journals.openedition.org/example/backend?format=rssdocuments',
   ],
@@ -95,7 +99,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://journals.openedition.org/example/backend.html?format=rssdocuments&descriptionlength=800',
-    'https://journals.openedition.org/example/backend?descriptionlength=800&format=rssdocuments',
+    'https://journals.openedition.org/example/backend?format=rssdocuments&descriptionlength=800',
   ],
   [
     'https://journals.openedition.org/example/backend.html?format=rssdocuments&identity=12345',
@@ -135,12 +139,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://journals.openedition.org/example/backend?format=rssdocuments',
   'https://journals.openedition.org/example/backend?format=rssdocuments&identity=12345',
-  'https://journals.openedition.org/example/backend?descriptionlength=800&format=rssdocuments&getreviews=1&idcontainer=12345',
   'https://journals.openedition.org/example/backend?format=rssnumeros',
   'https://journals.openedition.org/example/backend?format=rssdocuments&type=review',
+]
+
+const feedLeftAloneUrls = [
   'https://journals.openedition.org/example/',
   'https://books.openedition.org/example/backend/?format=rss',
 ]
@@ -333,7 +339,7 @@ describe('openedition', () => {
         uri: [
           'https://journals.openedition.org/example/backend?format=rssdocuments',
           'https://journals.openedition.org/example/backend.html?format=rssdocuments',
-          'https://journals.openedition.org/example/?format=rssdocuments&page=backend',
+          'https://journals.openedition.org/example/?page=backend&format=rssdocuments',
         ],
         hint: { key: 'openedition:documents' },
       }
@@ -345,6 +351,10 @@ describe('openedition', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [openedition])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [openedition])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

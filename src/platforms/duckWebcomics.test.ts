@@ -180,22 +180,23 @@ describe('duckWebcomics', () => {
       expect(getMainFeedUrl(value, [duckWebcomics])).toBe(expected)
     })
 
-    it('should return undefined for a comic feed on the www host over https', () => {
+    it('should keep a comic feed on the www host over https', () => {
       const value = 'https://www.theduckwebcomics.com/hats/rss/'
 
-      expect(getMainFeedUrl(value, [duckWebcomics])).toBeUndefined()
+      expect(getMainFeedUrl(value, [duckWebcomics])).toBe(value)
     })
 
-    it('should return undefined for a comic feed on the bare host over http', () => {
+    it('should keep a comic feed on the bare host over http', () => {
       const value = 'http://theduckwebcomics.com/hats/rss/'
 
-      expect(getMainFeedUrl(value, [duckWebcomics])).toBeUndefined()
+      expect(getMainFeedUrl(value, [duckWebcomics])).toBe(value)
     })
 
-    it('should return undefined for a comic feed without the trailing slash', () => {
+    it('should write a comic feed without the trailing slash as its main URL', () => {
       const value = 'http://www.theduckwebcomics.com/hats/rss'
+      const expected = 'http://www.theduckwebcomics.com/hats/rss/'
 
-      expect(getMainFeedUrl(value, [duckWebcomics])).toBeUndefined()
+      expect(getMainFeedUrl(value, [duckWebcomics])).toBe(expected)
     })
   })
 

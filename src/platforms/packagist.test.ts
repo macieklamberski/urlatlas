@@ -61,7 +61,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://packagist.org/feeds/vendor.alice.rss', 'https://packagist.org/feeds/vendor.alice.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://packagist.org/feeds/package.alice/example-package.rss',
   'https://packagist.org/feeds/package.alice/example-package.atom',
   'https://packagist.org/feeds/vendor.alice.rss',
@@ -74,6 +74,9 @@ const feedLeftAloneUrls = [
   'https://packagist.org/feeds/extensions.atom',
   'https://packagist.org/feeds/extension-releases.rss',
   'https://packagist.org/feeds/extension-releases.atom',
+]
+
+const feedLeftAloneUrls = [
   'http://packagist.org/packages/alice/example-package',
   'http://example.com/feeds/packages.rss',
 ]
@@ -295,6 +298,10 @@ describe('packagist', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [packagist])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [packagist])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

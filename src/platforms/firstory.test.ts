@@ -144,10 +144,10 @@ describe('firstory', () => {
       expect(getMainFeedUrl(value, [firstory])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno'
 
-      expect(getMainFeedUrl(value, [firstory])).toBeUndefined()
+      expect(getMainFeedUrl(value, [firstory])).toBe(value)
     })
 
     it('should return undefined for a show page', () => {

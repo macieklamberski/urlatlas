@@ -29,11 +29,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://github.com/acme/app/commits/main/docs/spec.level-3.version-1.md.atom',
     { key: 'github:file-history' },
   ],
-  ['https://github.com/acme/app/commits/main/LICENSE.atom/', { key: 'github:file-history' }],
   ['https://www.github.com/acme/app/commits/main/LICENSE.atom', { key: 'github:file-history' }],
   ['https://www.github.com/acme/app/wiki.atom', { key: 'github:wiki' }],
   ['http://github.com/alice.atom', { key: 'github:activity' }],
-  ['https://github.com/Orgs/acme/Discussions.atom', { key: 'github:discussions' }],
 ]
 
 const feedRefusedValues: Array<string> = [
@@ -59,6 +57,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const feedLeftAloneUrls = ['https://github.com/acme/app/commits/main/LICENSE.atom/']
+
 const pageCases: Array<PageCase> = [
   ['https://github.com/microsoft', 'user', { owner: 'microsoft' }],
   ['https://github.com/my-org', 'user', { owner: 'my-org' }],
@@ -78,7 +78,7 @@ const pageCases: Array<PageCase> = [
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
   ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
-  ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Discussions', 'repo', { owner: 'acme', repo: 'app' }],
   [
     'https://github.com/acme/app/discussions/categories/q-a',
     'repo-discussions',
@@ -101,8 +101,8 @@ const pageCases: Array<PageCase> = [
     { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
   ],
   ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/orgs/acme/Discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/Orgs/acme/discussions', 'user', { owner: 'acme' }],
+  ['https://github.com/orgs/acme/Discussions', 'user', { owner: 'acme' }],
   ['https://github.com/orgs/Acme/discussions', 'discussions', { org: 'Acme' }],
   [
     'https://github.com/orgs/acme/discussions/categories/announcements',
@@ -140,17 +140,27 @@ describe('github', () => {
 
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a discussions feed with its path in another letter case', () => {
+      const value = 'https://github.com/Orgs/acme/Discussions.atom'
+
+      expect(github.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [github])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [github])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on github.com over https', () => {
+    it('should keep a feed already on github.com over https', () => {
       const value = 'https://github.com/acme/app/releases.atom'
 
-      expect(getMainFeedUrl(value, [github])).toBeUndefined()
+      expect(getMainFeedUrl(value, [github])).toBe(value)
     })
 
     it('should return undefined for a repository page', () => {

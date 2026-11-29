@@ -27,4 +27,18 @@ describe('definePageUrls', () => {
     expect(match?.key).toBe('user')
     expect(match?.values).toEqual(expected)
   })
+
+  it('should read no URL of a field no row type names', () => {
+    const pages = definePageUrls([
+      {
+        key: 'issue',
+        main: 'https://example.com/issues/{issueId}',
+        // @ts-expect-error: A misspelled field fails the typecheck.
+        alias: ['https://example.com/bugs/{issueId}'],
+      },
+    ])
+    const value = 'https://example.com/bugs/42'
+
+    expect(pages.readUrl(value)).toBeUndefined()
+  })
 })

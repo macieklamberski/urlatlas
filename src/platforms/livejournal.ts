@@ -77,6 +77,10 @@ const pages = pageRows([])
 
 export const livejournal = {
   hosts,
-  feeds: defineFeedUrls('livejournal', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: defineFeedUrls('livejournal', feeds, {
+    hosts: { tenant: hosts.tenant },
+    checks,
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

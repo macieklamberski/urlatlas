@@ -42,5 +42,5 @@ const pages = pageRows([
 export const githubGist = {
   hosts,
   feeds: defineFeedUrls('github-gist', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

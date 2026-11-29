@@ -281,16 +281,16 @@ describe('gcsWeb', () => {
       expect(getMainFeedUrl(value, [gcsWeb])).toBe(expected)
     })
 
-    it('should return undefined for a feed sized by an item count', () => {
+    it('should keep a feed sized by an item count', () => {
       const value = 'https://example.gcs-web.com/rss/news-releases.xml?items=15'
 
-      expect(getMainFeedUrl(value, [gcsWeb])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gcsWeb])).toBe(value)
     })
 
-    it('should return undefined for a feed over http', () => {
+    it('should keep a feed over http', () => {
       const value = 'http://example.gcs-web.com/rss/events.xml'
 
-      expect(getMainFeedUrl(value, [gcsWeb])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gcsWeb])).toBe(value)
     })
 
     it('should return undefined for a feed on a company domain', () => {

@@ -13,11 +13,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.idea.informer.com/proj/rss?ia=12345', { key: 'reformal:feedback' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.reformal.ru/proj/rss',
   'http://example.reformal.ru/proj/rss',
   'https://example.reformal.ru/proj/rss?ia=12345',
   'https://example.idea.informer.com/proj/rss',
+]
+
+const feedLeftAloneUrls = [
   'https://example.reformal.ru/proj/?ia=12345',
   'https://example.com/proj/rss',
 ]
@@ -163,6 +166,10 @@ describe('reformal', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [reformal])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [reformal])).toBeUndefined()
     })

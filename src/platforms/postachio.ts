@@ -17,6 +17,6 @@ const pages = pageRows([{ key: 'site', main: '{scheme}://{subdomain}.{domain}{/t
 
 export const postachio = {
   hosts,
-  feeds: defineFeedUrls('postachio', feeds, { hosts }),
+  feeds: defineFeedUrls('postachio', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

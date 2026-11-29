@@ -24,6 +24,6 @@ const pages = pageRows([
 
 export const bloggerDe = {
   hosts,
-  feeds: defineFeedUrls('blogger-de', feeds, { hosts }),
+  feeds: defineFeedUrls('blogger-de', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

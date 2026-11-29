@@ -18,12 +18,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://bobphotography.zenfolio.com/recent.rss', { key: 'zenfolio:recent', format: 'rss' }],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://bobphotography.zenfolio.com/recent.rss',
-  'http://bobphotography.zenfolio.com/recent.rss',
-  'https://bobphotography.zenfolio.com/blog.atom',
-  'http://www.alicephoto.example/recent.rss',
-]
+const feedUnchangedValues: Array<string> = ['http://www.alicephoto.example/recent.rss']
 
 const pageCases: Array<PageCase> = [
   [
@@ -56,6 +51,12 @@ const pageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
+
+const feedMainUrls = [
+  'https://bobphotography.zenfolio.com/recent.rss',
+  'http://bobphotography.zenfolio.com/recent.rss',
+  'https://bobphotography.zenfolio.com/blog.atom',
+]
 
 describe('zenfolio', () => {
   describe('getFeedHint', () => {
@@ -214,6 +215,10 @@ describe('zenfolio', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [zenfolio])).toBe(value)
+    })
+
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [zenfolio])).toBeUndefined()
     })

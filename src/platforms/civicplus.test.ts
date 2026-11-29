@@ -8,16 +8,16 @@ import { civicplus } from './civicplus.js'
 type CivicplusKey = Parameters<typeof civicplus.feeds.getFeedUrl>[0]
 
 const feedBuiltCases: Array<[CivicplusKey, string]> = [
-  ['news-flash', 'https://example.com/RSSFeed.aspx?CID=All-newsflash.xml&ModID=1'],
-  ['blog', 'https://example.com/RSSFeed.aspx?CID=All-blog.xml&ModID=51'],
-  ['photo-gallery', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=53'],
-  ['calendar', 'https://example.com/RSSFeed.aspx?CID=All-calendar.xml&ModID=58'],
-  ['alert-center', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=63'],
-  ['real-estate', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=64'],
-  ['agenda-center', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=65'],
-  ['jobs', 'https://example.com/RSSFeed.aspx?CID=All-0&CommunityJobs=False&ModID=66'],
-  ['media-center', 'https://example.com/RSSFeed.aspx?CID=All-civicmedia.xml&ModID=92'],
-  ['pages', 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'],
+  ['news-flash', 'https://example.com/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml'],
+  ['blog', 'https://example.com/RSSFeed.aspx?ModID=51&CID=All-blog.xml'],
+  ['photo-gallery', 'https://example.com/RSSFeed.aspx?ModID=53&CID=All-0'],
+  ['calendar', 'https://example.com/RSSFeed.aspx?ModID=58&CID=All-calendar.xml'],
+  ['alert-center', 'https://example.com/RSSFeed.aspx?ModID=63&CID=All-0'],
+  ['real-estate', 'https://example.com/RSSFeed.aspx?ModID=64&CID=All-0'],
+  ['agenda-center', 'https://example.com/RSSFeed.aspx?ModID=65&CID=All-0'],
+  ['jobs', 'https://example.com/RSSFeed.aspx?ModID=66&CID=All-0&CommunityJobs=False'],
+  ['media-center', 'https://example.com/RSSFeed.aspx?ModID=92&CID=All-civicmedia.xml'],
+  ['pages', 'https://example.com/RSSFeed.aspx?ModID=76&CID=All-0'],
 ]
 
 const anyHostPageCases: Array<PageCase> = [
@@ -50,7 +50,7 @@ describe('civicplus', () => {
 
     it('should keep the scheme and the host of the page', () => {
       const value = 'http://www.example.org/Jobs.aspx'
-      const expected = 'http://www.example.org/RSSFeed.aspx?CID=All-0&CommunityJobs=False&ModID=66'
+      const expected = 'http://www.example.org/RSSFeed.aspx?ModID=66&CID=All-0&CommunityJobs=False'
       const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('jobs')).toBe(expected)
@@ -58,7 +58,7 @@ describe('civicplus', () => {
 
     it('should leave out the query of the page', () => {
       const value = 'https://example.com/QuickLinks.aspx?CID=5'
-      const expected = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
+      const expected = 'https://example.com/RSSFeed.aspx?ModID=76&CID=All-0'
       const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
@@ -66,7 +66,7 @@ describe('civicplus', () => {
 
     it('should build the feed at the root for a page in a folder', () => {
       const value = 'https://example.com/departments/parks/index.php'
-      const expected = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
+      const expected = 'https://example.com/RSSFeed.aspx?ModID=76&CID=All-0'
       const pageFeeds = civicplus.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('pages')).toBe(expected)
@@ -83,7 +83,7 @@ describe('civicplus', () => {
     it('should return the news flash feed with its hint', () => {
       const value = 'https://example.com/CivicAlerts.aspx'
       const expected: FeedEntry = {
-        uri: 'https://example.com/RSSFeed.aspx?CID=All-newsflash.xml&ModID=1',
+        uri: 'https://example.com/RSSFeed.aspx?ModID=1&CID=All-newsflash.xml',
         hint: { key: 'civicplus:news-flash' },
       }
       const pageFeeds = civicplus.feeds.forSite(value)
@@ -100,7 +100,7 @@ describe('civicplus', () => {
     })
 
     it('should return undefined for a pages feed as the table builds it', () => {
-      const value = 'https://example.com/RSSFeed.aspx?CID=All-0&ModID=76'
+      const value = 'https://example.com/RSSFeed.aspx?ModID=76&CID=All-0'
 
       expect(civicplus.feeds.getFeedHint(value)).toBeUndefined()
     })

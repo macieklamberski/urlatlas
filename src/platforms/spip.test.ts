@@ -60,7 +60,7 @@ describe('spip', () => {
         host: 'example.com',
         id: '5',
       }
-      const expected = 'https://example.com/spip.php?id_article=5&page=comments-rss'
+      const expected = 'https://example.com/spip.php?page=comments-rss&id_article=5'
 
       expect(spip.feeds.getFeedUrl('article-comments', value)).toBe(expected)
     })
@@ -71,7 +71,7 @@ describe('spip', () => {
         host: 'example.com',
         id: '3',
       }
-      const expected = 'https://example.com/spip.php?id_rubrique=3&page=backend'
+      const expected = 'https://example.com/spip.php?page=backend&id_rubrique=3'
 
       expect(spip.feeds.getFeedUrl('section', value)).toBe(expected)
     })
@@ -82,7 +82,7 @@ describe('spip', () => {
         host: 'example.com',
         id: '9',
       }
-      const expected = 'https://example.com/spip.php?id_mot=9&page=backend'
+      const expected = 'https://example.com/spip.php?page=backend&id_mot=9'
 
       expect(spip.feeds.getFeedUrl('keyword', value)).toBe(expected)
     })
@@ -93,7 +93,7 @@ describe('spip', () => {
         host: 'example.com',
         id: '2',
       }
-      const expected = 'https://example.com/spip.php?id_auteur=2&page=backend'
+      const expected = 'https://example.com/spip.php?page=backend&id_auteur=2'
 
       expect(spip.feeds.getFeedUrl('author', value)).toBe(expected)
     })
@@ -122,7 +122,7 @@ describe('spip', () => {
         id: '3',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/spip.php?id_rubrique=3&page=backend',
+        uri: 'https://example.com/spip.php?page=backend&id_rubrique=3',
         hint: { key: 'spip:section' },
       }
 

@@ -20,10 +20,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://w.atwiki.jp/example/feed.atom', 'https://w.atwiki.jp/example/feed.atom'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://w.atwiki.jp/example/rss10.xml',
   'https://w.atwiki.jp/example/feed.atom',
   'https://w.atwiki.jp/example/rss10_new.xml',
+]
+
+const feedLeftAloneUrls = [
   'https://w.atwiki.jp/example/pages/1.html',
   'https://example.com/example/rss',
 ]
@@ -147,6 +150,10 @@ describe('atwiki', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [atwiki])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [atwiki])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

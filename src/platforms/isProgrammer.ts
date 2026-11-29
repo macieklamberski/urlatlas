@@ -38,6 +38,10 @@ const pages = pageRows([
 
 export const isProgrammer = {
   hosts,
-  feeds: defineFeedUrls('is-programmer', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('is-programmer', feeds, {
+    hosts,
+    checks,
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

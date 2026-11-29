@@ -147,16 +147,16 @@ describe('blogalia', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed over https', () => {
+    it('should keep a feed over https', () => {
       const value = 'https://example.blogalia.com/rdf.xml'
 
-      expect(getMainFeedUrl(value, [blogalia])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogalia])).toBe(value)
     })
 
-    it('should return undefined for a feed over http', () => {
+    it('should keep a feed over http', () => {
       const value = 'http://example.blogalia.com/rss20.xml'
 
-      expect(getMainFeedUrl(value, [blogalia])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogalia])).toBe(value)
     })
 
     it('should return undefined for a story page', () => {

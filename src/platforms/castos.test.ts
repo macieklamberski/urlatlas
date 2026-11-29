@@ -18,7 +18,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12?uuid=12345', 'https://feeds.castos.com/abc12?uuid=12345'],
+  ['https://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
+  ['http://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
 ]
+
+const feedLeftAloneUrls = ['https://alice-podcast.castos.com/feed/']
 
 const pageCases: Array<PageCase> = [
   ['https://myshow.castos.com/', 'show', { slug: 'myshow', domain: 'castos.com', scheme: 'https' }],
@@ -175,14 +179,18 @@ describe('castos', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [castos])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on its main URL', () => {
+    it('should keep a feed already on its main URL', () => {
       const value = 'https://feeds.castos.com/abc12'
 
-      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
+      expect(getMainFeedUrl(value, [castos])).toBe(value)
     })
 
     it('should return undefined for a show site feed, which names no feed id', () => {
@@ -193,12 +201,6 @@ describe('castos', () => {
 
     it('should return undefined for a show site feed over http', () => {
       const value = 'http://alice-podcast.castos.com/feed'
-
-      expect(getMainFeedUrl(value, [castos])).toBeUndefined()
-    })
-
-    it('should return undefined for a feed host feed with a trailing slash', () => {
-      const value = 'http://feeds.castos.com/abc12/'
 
       expect(getMainFeedUrl(value, [castos])).toBeUndefined()
     })

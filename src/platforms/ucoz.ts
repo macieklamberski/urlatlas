@@ -1,12 +1,20 @@
+import { stripWww } from 'trousse'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { getBrandDomainCheck, positiveIntegerRegex } from '../utils/urls.js'
 
-// uCoz's own `ucoz.*` domains. A site on uCoz's free domains, such as at.ua or narod.ru, or on its
-// own domain is known only by its marker, so its feeds are built but not claimed.
-const hosts = { tenant: [getBrandDomainCheck('ucoz')] }
+// uCoz's own `ucoz.*` domains: the apex and `www` run uCoz itself, and a site lives under one. A
+// site on uCoz's free domains, such as at.ua or narod.ru, or on its own domain is known only by its
+// marker, so its feeds are built but not claimed.
+const brandCheck = getBrandDomainCheck('ucoz')
+const hosts = { exact: [brandCheck], tenant: [brandCheck] }
+
+// A read under any host takes the platform row only on uCoz's own site.
+const isOwnSiteHost = (host: string): boolean => {
+  return brandCheck(stripWww(host))
+}
 
 // A forum section id is a number from 1 up: section 0 is the forum index.
 const checks = { sectionId: positiveIntegerRegex }
@@ -33,7 +41,7 @@ const feeds = feedRows([
 // cookie, so its path is read under its origin. Forum section 0 is the forum index.
 const pages = pageRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
-  { key: 'platform', main: '{scheme}://{domain}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{domain}{/tail*}', checks: { domain: isOwnSiteHost } },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-{topic}{/tail*}' },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}/blog{/tail*}' },
@@ -50,6 +58,17 @@ const pages = pageRows([
 
 export const ucoz = {
   hosts,
-  feeds: defineFeedUrls('ucoz', feeds, { hosts, isWwwTenantPrefix: true, checks }),
-  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true, checks }),
+  // uCoz's own site serves no site feed, so the feed table reads a site's host alone.
+  feeds: defineFeedUrls('ucoz', feeds, {
+    hosts: { tenant: hosts.tenant },
+    isWwwTenantPrefix: true,
+    checks,
+    lenient: { trailingSlash: true },
+  }),
+  pages: definePageUrls(pages, {
+    hosts,
+    isWwwTenantPrefix: true,
+    checks,
+    lenient: { trailingSlash: true },
+  }),
 } satisfies Platform

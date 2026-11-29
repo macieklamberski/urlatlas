@@ -22,6 +22,6 @@ const pages = pageRows([
 
 export const sermonNet = {
   hosts,
-  feeds: defineFeedUrls('sermon-net', feeds, { hosts }),
+  feeds: defineFeedUrls('sermon-net', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

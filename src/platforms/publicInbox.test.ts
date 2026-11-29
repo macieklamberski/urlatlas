@@ -8,7 +8,6 @@ import { publicInbox } from './publicInbox.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lore.kernel.org/example/new.atom', { key: 'public-inbox:messages' }],
   ['http://lore.kernel.org/example/new.atom', { key: 'public-inbox:messages' }],
-  ['https://lore.kernel.org/example/new.atom/', { key: 'public-inbox:messages' }],
   [
     'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
     { key: 'public-inbox:thread' },
@@ -34,6 +33,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom',
   ],
 ]
+
+const feedLeftAloneUrls = ['https://lore.kernel.org/example/new.atom/']
 
 const pageCases: Array<PageCase> = [
   ['https://lore.kernel.org/linux-pci/', 'inbox', { inbox: 'linux-pci' }],
@@ -210,14 +211,18 @@ describe('publicInbox', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [publicInbox])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [publicInbox])).toBe(expected)
     })
 
-    it('should return undefined for a messages feed already on its main URL', () => {
+    it('should keep a messages feed already on its main URL', () => {
       const value = 'https://lore.kernel.org/example/new.atom'
 
-      expect(getMainFeedUrl(value, [publicInbox])).toBeUndefined()
+      expect(getMainFeedUrl(value, [publicInbox])).toBe(value)
     })
 
     it('should return undefined for the inbox feed of a self-hosted inbox over http', () => {

@@ -296,10 +296,10 @@ describe('webtoons', () => {
       expect(getMainFeedUrl(value, [webtoons])).toBe(expected)
     })
 
-    it('should return undefined for the main feed of a series', () => {
+    it('should keep the main feed of a series', () => {
       const value = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265'
 
-      expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
+      expect(getMainFeedUrl(value, [webtoons])).toBe(value)
     })
 
     it('should return undefined for a feed under a segment that is no language', () => {

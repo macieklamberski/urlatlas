@@ -24,6 +24,6 @@ const pages = pageRows([{ key: 'blog', main: 'https://www.cnblogs.com/{username}
 
 export const cnblogs = {
   hosts,
-  feeds: defineFeedUrls('cnblogs', feeds, { checks }),
+  feeds: defineFeedUrls('cnblogs', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform

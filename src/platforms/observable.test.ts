@@ -37,8 +37,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://observablehq.com/@observablehq/Collection/visualization',
-    'collection',
-    { owner: 'observablehq', collection: 'visualization' },
+    'user',
+    { owner: 'observablehq' },
   ],
   [
     'https://observablehq.com/@observablehq/-/collection/working-with-data',
@@ -49,11 +49,8 @@ const pageCases: Array<PageCase> = [
   ['https://observablehq.com/public?sort=publish_time', 'recent', {}],
   ['https://observablehq.com/trending', 'trending', {}],
   ['https://observablehq.com/public', 'trending', {}],
-  ['https://observablehq.com/public?sort=Publish_Time', 'recent', {}],
-  ['https://observablehq.com/Public', 'trending', {}],
+  ['https://observablehq.com/public?sort=Publish_Time', 'trending', { sort: 'Publish_Time' }],
   ['https://observablehq.com/public/', 'trending', {}],
-  ['https://observablehq.com/Recent', 'recent', {}],
-  ['https://observablehq.com/Trending', 'trending', {}],
   ['https://observablehq.com/recent/', 'recent', {}],
   ['https://observablehq.com/trending/', 'trending', {}],
 ]
@@ -64,6 +61,9 @@ const refusedPageValues: Array<string> = [
   'https://example.com/@alice',
   'https://example.com',
   'not-a-url',
+  'https://observablehq.com/Public',
+  'https://observablehq.com/Recent',
+  'https://observablehq.com/Trending',
 ]
 
 describe('observable', () => {
@@ -120,10 +120,10 @@ describe('observable', () => {
       expect(getMainFeedUrl(value, [observable])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on the api host over https', () => {
+    it('should keep a feed already on the api host over https', () => {
       const value = 'https://api.observablehq.com/documents/@alice.rss'
 
-      expect(getMainFeedUrl(value, [observable])).toBeUndefined()
+      expect(getMainFeedUrl(value, [observable])).toBe(value)
     })
 
     it('should return undefined for a user feed path on the page host', () => {

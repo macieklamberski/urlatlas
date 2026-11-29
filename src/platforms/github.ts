@@ -73,5 +73,5 @@ const pages = pageRows([
 export const github = {
   hosts,
   feeds: defineFeedUrls('github', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

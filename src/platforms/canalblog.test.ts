@@ -3,12 +3,16 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canalblog } from './canalblog.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.canalblog.com/rss/', 'https://alice.canalblog.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -110,16 +114,20 @@ describe('canalblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a posts feed over https', () => {
-      const value = 'https://alice.canalblog.com/rss'
-
-      expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should keep a posts feed over https', () => {
+      const value = 'https://alice.canalblog.com/rss'
+
+      expect(getMainFeedUrl(value, [canalblog])).toBe(value)
+    })
+
+    it('should keep a posts feed over http', () => {
       const value = 'http://alice.canalblog.com/rss'
 
-      expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [canalblog])).toBe(value)
     })
 
     it('should return undefined for the feed path on the www host', () => {

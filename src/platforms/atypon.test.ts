@@ -28,7 +28,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'atypon:journal', format: 'rss' },
   ],
   [
-    'https://onlinelibrary.wiley.com/action/showFeed/feed?jc=12345678&type=etoc',
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=12345678',
     { key: 'atypon:journal', format: 'rss' },
   ],
   [
@@ -44,7 +44,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'atypon:most-cited', format: 'rss' },
   ],
   [
-    'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+    'https://www.science.org/action/showFeed?type=axatoc&feed=rss&jc=example',
     { key: 'atypon:ahead-of-print', format: 'rdf' },
   ],
   [
@@ -60,7 +60,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'atypon:ahead-of-print', format: 'rdf' },
   ],
   [
-    'https://dl.acm.org/action/showFeed?feed=rss&mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
+    'https://dl.acm.org/action/showFeed?type=search&feed=rss&query=%2526AllField%253Dexample&mi=abc123&ui=0',
     { key: 'atypon:search', format: 'rdf' },
   ],
   [
@@ -68,7 +68,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'atypon:search', format: 'rdf' },
   ],
   [
-    'https://epubs.siam.org/action/showFeed?tagCode=topic-example&taxonomyCode=topics&type=searchTopic',
+    'https://epubs.siam.org/action/showFeed?type=searchTopic&taxonomyCode=topics&tagCode=topic-example',
     { key: 'atypon:topic' },
   ],
 ]
@@ -90,19 +90,19 @@ const feedHostCases = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.science.org/action/showFeed/feed?jc=example&type=etoc',
-    'https://www.science.org/action/showFeed?feed=rss&jc=example&type=etoc',
+    'https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=example',
   ],
   [
-    'https://onlinelibrary.wiley.com/action/showFeed/feed?jc=12345678&type=etoc',
-    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+    'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=12345678',
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
   ],
   [
     'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
-    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
   ],
   [
     'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
-    'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
+    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
   ],
   [
     'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',
@@ -110,15 +110,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://www.science.org/action/showFeed/feed?jc=example&type=axatoc',
-    'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+    'https://www.science.org/action/showFeed?type=axatoc&feed=rss&jc=example',
   ],
   [
     'https://dl.acm.org/action/showFeed/feed?mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
-    'https://dl.acm.org/action/showFeed?feed=rss&mi=abc123&query=%2526AllField%253Dexample&type=search&ui=0',
+    'https://dl.acm.org/action/showFeed?type=search&feed=rss&query=%2526AllField%253Dexample&mi=abc123&ui=0',
   ],
   [
     'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
-    'https://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc',
+    'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example',
   ],
 ]
 
@@ -288,7 +288,7 @@ describe('atypon', () => {
     it('should build the RSS journal feed on Wiley', () => {
       const value = { code: '12345678' }
       const expected =
-        'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc'
+        'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678'
 
       expect(atypon.feeds.getFeedUrl('journal', value, 'rss')).toBe(expected)
     })
@@ -318,8 +318,8 @@ describe('atypon', () => {
       const value = { code: '12345678' }
       const expected: FeedEntry = {
         uri: [
-          'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
-          'https://onlinelibrary.wiley.com/action/showFeed/feed?jc=12345678&type=etoc',
+          'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
+          'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=12345678',
           'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
         ],
         hint: { key: 'atypon:journal', format: 'rss' },
@@ -346,7 +346,7 @@ describe('atypon', () => {
     it('should build the RSS 1.0 journal feed on the host of a page', () => {
       const value = 'https://www.tandfonline.com/toc/example/current'
       const params = { code: 'example' }
-      const expected = 'https://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc'
+      const expected = 'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
@@ -355,7 +355,7 @@ describe('atypon', () => {
     it('should keep the http scheme of a page in the RSS 1.0 journal feed', () => {
       const value = 'http://www.tandfonline.com/toc/example/current'
       const params = { code: 'example' }
-      const expected = 'http://www.tandfonline.com/action/showFeed?feed=rss&jc=example&type=etoc'
+      const expected = 'http://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
@@ -365,7 +365,7 @@ describe('atypon', () => {
       const value = 'http://onlinelibrary.wiley.com/journal/12345678'
       const params = { code: '12345678' }
       const expected =
-        'https://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc'
+        'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rss')
 
       expect(feedUrl).toBe(expected)
@@ -375,7 +375,7 @@ describe('atypon', () => {
       const value = 'https://www.science.org/toc/example/current'
       const params = { code: 'example' }
       const expected: FeedEntry = {
-        uri: 'https://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc',
+        uri: 'https://www.science.org/action/showFeed?type=axatoc&feed=rss&jc=example',
         hint: { key: 'atypon:ahead-of-print', format: 'rdf' },
       }
       const aheadOfPrint = atypon.feeds
@@ -389,7 +389,7 @@ describe('atypon', () => {
       const value = 'http://onlinelibrary.wiley.com/journal/12345678'
       const params = { code: '12345678' }
       const expected =
-        'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=axatoc'
+        'http://onlinelibrary.wiley.com/action/showFeed?type=axatoc&feed=rss&jc=12345678'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('ahead-of-print', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
@@ -399,7 +399,7 @@ describe('atypon', () => {
       const value = 'https://dl.acm.org/journal/example'
       const params = { query: '&AllField=example search' }
       const expected =
-        'https://dl.acm.org/action/showFeed?feed=rss&query=%26AllField=example%20search&type=search'
+        'https://dl.acm.org/action/showFeed?type=search&feed=rss&query=%26AllField=example%20search'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('search', params, 'rdf')
 
       expect(feedUrl).toBe(expected)
@@ -412,7 +412,7 @@ describe('atypon', () => {
         tag: 'topic-example',
       }
       const expected =
-        'https://epubs.siam.org/action/showFeed?tagCode=topic-example&taxonomyCode=topics&type=searchTopic'
+        'https://epubs.siam.org/action/showFeed?type=searchTopic&taxonomyCode=topics&tagCode=topic-example'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', params)
 
       expect(feedUrl).toBe(expected)
@@ -438,22 +438,22 @@ describe('atypon', () => {
       expect(getMainFeedUrl(value, [atypon])).toBe(expected)
     })
 
-    it('should return undefined for a journal feed already on its main URL', () => {
-      const value = 'https://www.science.org/action/showFeed?feed=rss&jc=example&type=etoc'
+    it('should keep a journal feed already on its main URL', () => {
+      const value = 'https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=example'
 
-      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+      expect(getMainFeedUrl(value, [atypon])).toBe(value)
     })
 
-    it('should return undefined for a most cited feed already on its main URL', () => {
+    it('should keep a most cited feed already on its main URL', () => {
       const value = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
 
-      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+      expect(getMainFeedUrl(value, [atypon])).toBe(value)
     })
 
-    it('should return undefined for an ahead of print feed over http', () => {
-      const value = 'http://www.science.org/action/showFeed?feed=rss&jc=example&type=axatoc'
+    it('should keep an ahead of print feed over http', () => {
+      const value = 'http://www.science.org/action/showFeed?type=axatoc&feed=rss&jc=example'
 
-      expect(getMainFeedUrl(value, [atypon])).toBeUndefined()
+      expect(getMainFeedUrl(value, [atypon])).toBe(value)
     })
 
     it('should return undefined for a most cited feed outside Wiley', () => {

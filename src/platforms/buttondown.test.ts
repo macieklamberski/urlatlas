@@ -119,10 +119,10 @@ describe('buttondown', () => {
       expect(getMainFeedUrl(value, [buttondown])).toBe(expected)
     })
 
-    it('should return undefined for a newsletter feed already on its main URL', () => {
+    it('should keep a newsletter feed already on its main URL', () => {
       const value = 'https://buttondown.com/alice/rss'
 
-      expect(getMainFeedUrl(value, [buttondown])).toBeUndefined()
+      expect(getMainFeedUrl(value, [buttondown])).toBe(value)
     })
 
     it('should return undefined for a newsletter page on the legacy host', () => {

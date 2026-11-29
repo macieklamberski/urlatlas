@@ -7,7 +7,6 @@ import { zenn } from './zenn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://zenn.dev/feed', { key: 'zenn:trending' }],
-  ['https://zenn.dev/feed/', { key: 'zenn:trending' }],
   ['http://zenn.dev/feed', { key: 'zenn:trending' }],
   ['https://www.zenn.dev/feed', { key: 'zenn:trending' }],
   ['https://zenn.dev/alice99/feed', { key: 'zenn:posts' }],
@@ -27,12 +26,16 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://zenn.dev/p/team_zenn/feed', 'https://zenn.dev/p/team_zenn/feed'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://zenn.dev/feed',
   'https://zenn.dev/alice99/feed',
   'https://zenn.dev/alice/feed?all=1',
   'https://zenn.dev/topics/react/feed',
   'https://zenn.dev/p/team_zenn/feed',
+]
+
+const feedLeftAloneUrls = [
+  'https://zenn.dev/feed/',
   'http://zenn.dev/alice99',
   'https://example.com/alice99/feed',
 ]
@@ -42,10 +45,10 @@ const pageCases: Array<PageCase> = [
   ['https://zenn.dev/alice99/articles/some-article', 'post', { username: 'alice99' }],
   ['https://www.zenn.dev/alice99', 'user', { username: 'alice99' }],
   ['https://zenn.dev/topics/react', 'topic', { topic: 'react' }],
-  ['https://zenn.dev/Topics/react', 'topic', { topic: 'react' }],
+  ['https://zenn.dev/Topics/react', 'post', { username: 'Topics' }],
   ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react' }],
   ['https://zenn.dev/p/team_zenn', 'publication', { publication: 'team_zenn' }],
-  ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
+  ['https://zenn.dev/P/team_zenn', 'post', { username: 'P' }],
   ['https://zenn.dev/', 'home', {}],
   ['https://zenn.dev', 'home', {}],
 ]
@@ -194,6 +197,10 @@ describe('zenn', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [zenn])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [zenn])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

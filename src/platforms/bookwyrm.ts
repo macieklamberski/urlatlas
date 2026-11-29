@@ -16,6 +16,6 @@ const feeds = feedRows([
 const pages = pageRows([])
 
 export const bookwyrm = {
-  feeds: defineFeedUrls('bookwyrm', feeds),
+  feeds: defineFeedUrls('bookwyrm', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

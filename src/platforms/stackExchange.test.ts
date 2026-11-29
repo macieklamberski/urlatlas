@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { stackExchange } from './stackExchange.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -40,6 +40,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://apple.stackexchange.com/feeds/week', { key: 'stackexchange:newest' }],
   ['http://apple.stackexchange.com/feeds/week/', { key: 'stackexchange:newest' }],
   ['https://apple.stackexchange.com/feeds/month', { key: 'stackexchange:newest' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://apple.stackexchange.com/feeds/week/', 'http://apple.stackexchange.com/feeds/week'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -358,6 +362,10 @@ describe('stackExchange', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
+    })
+
     it('should write a tag feed by the tagnames query as its main URL', () => {
       const value = 'https://stackoverflow.com/feeds/tag?tagnames=javascript'
       const expected = 'https://stackoverflow.com/feeds/tag/javascript'
@@ -365,22 +373,22 @@ describe('stackExchange', () => {
       expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
     })
 
-    it('should return undefined for a tag feed already on its main URL', () => {
+    it('should keep a tag feed already on its main URL', () => {
       const value = 'https://askubuntu.com/feeds/tag/shadow'
 
-      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(value)
     })
 
-    it('should return undefined for a sorted tag feed', () => {
+    it('should keep a sorted tag feed', () => {
       const value = 'https://stackoverflow.com/feeds/tag/javascript?sort=newest'
 
-      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(value)
     })
 
-    it('should return undefined for the weekly feed, which is its own main URL', () => {
+    it('should keep the weekly feed, which is its own main URL', () => {
       const value = 'https://apple.stackexchange.com/feeds/week'
 
-      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(value)
     })
 
     it('should return undefined for another host', () => {
@@ -389,10 +397,10 @@ describe('stackExchange', () => {
       expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
     })
 
-    it('should return undefined for the network feed, which is its own main URL', () => {
+    it('should keep the network feed, which is its own main URL', () => {
       const value = 'https://stackexchange.com/feeds'
 
-      expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(value)
     })
 
     it('should return undefined for a tag feed by the tagnames query on the network host', () => {

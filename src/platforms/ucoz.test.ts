@@ -70,7 +70,7 @@ const pageCases: Array<PageCase> = [
   ['https://example.ucoz.site/', 'site', { site: 'example', domain: 'ucoz.site', scheme: 'https' }],
   ['http://example.ucoz.pl/', 'site', { site: 'example', domain: 'ucoz.pl', scheme: 'http' }],
   ['http://example.ucoz.co.uk/', 'site', { site: 'example', domain: 'ucoz.co.uk', scheme: 'http' }],
-  ['https://www.ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
+  ['https://www.ucoz.ru/', 'platform', { domain: 'www.ucoz.ru', scheme: 'https' }],
   ['https://ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
   [
     'https://example.ucoz.kz/forum/0-0-0-37',
@@ -105,8 +105,8 @@ const rootPageCases: Array<PageCase> = [
   ['https://example.ucoz.site/', 'home', { scheme: 'https', host: 'example.ucoz.site' }],
   ['http://example.ucoz.pl/', 'home', { scheme: 'http', host: 'example.ucoz.pl' }],
   ['http://example.ucoz.co.uk/', 'home', { scheme: 'http', host: 'example.ucoz.co.uk' }],
-  ['https://www.ucoz.ru/', 'home', { scheme: 'https', host: 'www.ucoz.ru' }],
-  ['https://ucoz.ru/', 'home', { scheme: 'https', host: 'ucoz.ru' }],
+  ['https://www.ucoz.ru/', 'platform', { scheme: 'https', domain: 'www.ucoz.ru' }],
+  ['https://ucoz.ru/', 'platform', { scheme: 'https', domain: 'ucoz.ru' }],
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://www.example.com/', 'home', { scheme: 'https', host: 'www.example.com' }],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
@@ -319,22 +319,22 @@ describe('ucoz', () => {
       expect(getMainFeedUrl(value, [ucoz])).toBe(expected)
     })
 
-    it('should return undefined for a forum feed already on its main URL', () => {
+    it('should keep a forum feed already on its main URL', () => {
       const value = 'https://example.ucoz.site/forum/rss'
 
-      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ucoz])).toBe(value)
     })
 
-    it('should return undefined for a forum section feed, which is no alias of the forum feed', () => {
+    it('should keep a forum section feed, which is no alias of the forum feed', () => {
       const value = 'https://example.ucoz.ru/forum/12-0-0-37'
 
-      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ucoz])).toBe(value)
     })
 
-    it('should return undefined for a module feed over http', () => {
+    it('should keep a module feed over http', () => {
       const value = 'http://example.ucoz.ru/load/rss'
 
-      expect(getMainFeedUrl(value, [ucoz])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ucoz])).toBe(value)
     })
 
     it('should return undefined for the news feed of a custom domain', () => {

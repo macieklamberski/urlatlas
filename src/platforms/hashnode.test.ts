@@ -7,14 +7,17 @@ import { hashnode } from './hashnode.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.hashnode.dev/rss.xml', { key: 'hashnode:blog' }],
   ['http://example.hashnode.dev/rss.xml', { key: 'hashnode:blog' }],
-  ['https://example.hashnode.dev/rss.xml/', { key: 'hashnode:blog' }],
   ['https://example.hashnode.com/rss.xml', { key: 'hashnode:blog' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.hashnode.dev/rss.xml',
   'http://example.hashnode.dev/rss.xml',
   'https://example.hashnode.com/rss.xml',
+]
+
+const feedLeftAloneUrls = [
+  'https://example.hashnode.dev/rss.xml/',
   'https://example.hashnode.dev/some-article-slug',
   'https://example.com/rss.xml',
 ]
@@ -138,6 +141,10 @@ describe('hashnode', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [hashnode])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hashnode])).toBeUndefined()
     })

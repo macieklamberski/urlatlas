@@ -166,16 +166,16 @@ describe('promodj', () => {
       expect(getMainFeedUrl(value, [promodj])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://promodj.com/dj.someartist/podcast.xml'
 
-      expect(getMainFeedUrl(value, [promodj])).toBeUndefined()
+      expect(getMainFeedUrl(value, [promodj])).toBe(value)
     })
 
-    it('should return undefined for a content feed, which is no alias of the podcast', () => {
+    it('should keep a content feed, which is no alias of the podcast', () => {
       const value = 'https://promodj.com/dj.someartist/rss.xml'
 
-      expect(getMainFeedUrl(value, [promodj])).toBeUndefined()
+      expect(getMainFeedUrl(value, [promodj])).toBe(value)
     })
 
     it('should return undefined for a profile page', () => {

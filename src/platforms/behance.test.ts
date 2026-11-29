@@ -35,19 +35,19 @@ const pageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Appreciated', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/Appreciated', 'home', {}],
   ['https://behance.net/johndoe', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/JohnDoe', 'profile', { username: 'JohnDoe' }],
   ['https://www.behance.net/johndoe/projects', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Moodboards/', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/Moodboards/', 'home', {}],
   ['https://www.behance.net/johndoe/unknown', 'home', {}],
   ['https://www.behance.net/search/projects?search=logo', 'home', { section: 'projects' }],
   ['https://www.behance.net/gallery/123456/Brand-Identity', 'home', {}],
   ['https://www.behance.net/', 'home', {}],
-  ['https://www.behance.net/Galleries/', 'home', {}],
+  ['https://www.behance.net/Galleries/', 'profile', { username: 'Galleries' }],
   ['https://www.behance.net/feeds', 'profile', { username: 'feeds' }],
   ['https://www.behance.net/galleries', 'home', {}],
-  ['https://www.behance.net/Galleries', 'home', {}],
+  ['https://www.behance.net/Galleries', 'profile', { username: 'Galleries' }],
   ['https://www.behance.net/galleries/', 'home', {}],
 ]
 
@@ -154,16 +154,16 @@ describe('behance', () => {
       expect(getMainFeedUrl(value, [behance])).toBe(expected)
     })
 
-    it('should return undefined for a portfolio feed already on its main URL', () => {
+    it('should keep a portfolio feed already on its main URL', () => {
       const value = 'https://www.behance.net/feeds/user?username=alice'
 
-      expect(getMainFeedUrl(value, [behance])).toBeUndefined()
+      expect(getMainFeedUrl(value, [behance])).toBe(value)
     })
 
-    it('should return undefined for the projects feed already on its main URL', () => {
+    it('should keep the projects feed already on its main URL', () => {
       const value = 'https://www.behance.net/feeds/projects'
 
-      expect(getMainFeedUrl(value, [behance])).toBeUndefined()
+      expect(getMainFeedUrl(value, [behance])).toBe(value)
     })
 
     it('should return undefined for a profile page', () => {

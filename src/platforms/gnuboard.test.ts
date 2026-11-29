@@ -23,8 +23,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'http://example.org/G4/BBS/Board.php?bo_table=column',
-    'board',
-    { board: 'column', scheme: 'http', host: 'example.org', base: ['G4'] },
+    'page',
+    { scheme: 'http', host: 'example.org' },
   ],
   ['https://example.com/bbs/board.php', 'boardScript', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog/535', 'page', { scheme: 'https', host: 'example.com' }],

@@ -34,7 +34,7 @@ export const legistar = {
   // Legistar's server reads `&amp;` between parameters as `&`, and a GUID in any case.
   feeds: defineFeedUrls('legistar', feeds, {
     hosts,
-    lenient: { case: ['guid'], ampersandEntity: true },
+    lenient: { valueCase: ['guid'], ampersandEntity: true },
     checks,
   }),
   pages: definePageUrls(pages, { hosts, checks }),

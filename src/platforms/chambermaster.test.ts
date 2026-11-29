@@ -292,16 +292,16 @@ describe('chambermaster', () => {
       expect(getMainFeedUrl(value, [chambermaster])).toBe(expected)
     })
 
-    it('should return undefined for a feed on a preview host over http', () => {
+    it('should keep a feed on a preview host over http', () => {
       const value = 'http://examplechamber.preview.gochambermaster.com/Feed/rss/UpcomingEvents.rss'
 
-      expect(getMainFeedUrl(value, [chambermaster])).toBeUndefined()
+      expect(getMainFeedUrl(value, [chambermaster])).toBe(value)
     })
 
-    it('should return undefined for a feed on a preview host over https', () => {
+    it('should keep a feed on a preview host over https', () => {
       const value = 'https://examplechamber.preview.gochambermaster.com/Feed/rss/UpcomingEvents.rss'
 
-      expect(getMainFeedUrl(value, [chambermaster])).toBeUndefined()
+      expect(getMainFeedUrl(value, [chambermaster])).toBe(value)
     })
 
     it('should return undefined for a feed on a custom domain', () => {

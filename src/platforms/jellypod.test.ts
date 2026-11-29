@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jellypod } from './jellypod.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -10,6 +10,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice-podcast.jellypod.com/rss/', 'https://alice-podcast.jellypod.com/rss'],
+  ['http://alice-podcast.jellypod.com/rss/', 'http://alice-podcast.jellypod.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -141,16 +146,20 @@ describe('jellypod', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a podcast feed over https', () => {
-      const value = 'https://alice-podcast.jellypod.com/rss'
-
-      expect(getMainFeedUrl(value, [jellypod])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [jellypod])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed over http', () => {
+    it('should keep a podcast feed over https', () => {
+      const value = 'https://alice-podcast.jellypod.com/rss'
+
+      expect(getMainFeedUrl(value, [jellypod])).toBe(value)
+    })
+
+    it('should keep a podcast feed over http', () => {
       const value = 'http://alice-podcast.jellypod.com/rss'
 
-      expect(getMainFeedUrl(value, [jellypod])).toBeUndefined()
+      expect(getMainFeedUrl(value, [jellypod])).toBe(value)
     })
 
     it('should return undefined for a feed path on the apex', () => {

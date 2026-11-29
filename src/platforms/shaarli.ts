@@ -30,6 +30,6 @@ const pages = pageRows([
 ])
 
 export const shaarli = {
-  feeds: defineFeedUrls('shaarli', feeds),
+  feeds: defineFeedUrls('shaarli', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

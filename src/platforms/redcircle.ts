@@ -19,6 +19,6 @@ const pages = pageRows([
 
 export const redcircle = {
   hosts,
-  feeds: defineFeedUrls('redcircle', feeds, { checks }),
+  feeds: defineFeedUrls('redcircle', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

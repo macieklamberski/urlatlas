@@ -47,22 +47,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gitea:releases', format: 'atom' },
   ],
   ['https://www.gitea.com/alice/project/releases.atom', { key: 'gitea:releases', format: 'atom' }],
-  [
-    'https://gitea.com/carol/tea/Atom/Branch/print-issue-label',
-    { key: 'gitea:branch-commits', format: 'atom' },
-  ],
-  ['https://codeberg.org/alice.atom/', { key: 'gitea:activity', format: 'atom' }],
-  ['https://gitea.com/alice/go-sdk.rss/', { key: 'gitea:activity', format: 'rss' }],
-  ['https://codeberg.org/alice/project/releases.rss/', { key: 'gitea:releases', format: 'rss' }],
-  ['https://gitea.com/alice/blog/tags.atom/', { key: 'gitea:tags', format: 'atom' }],
-  [
-    'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
-    { key: 'gitea:branch-commits', format: 'atom' },
-  ],
-  [
-    'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go/',
-    { key: 'gitea:file-history', format: 'atom' },
-  ],
+]
+
+const feedLeftAloneUrls = [
+  'https://codeberg.org/alice.atom/',
+  'https://gitea.com/alice/go-sdk.rss/',
+  'https://codeberg.org/alice/project/releases.rss/',
+  'https://gitea.com/alice/blog/tags.atom/',
+  'https://gitea.com/carol/tea/atom/branch/print-issue-label/',
+  'https://gitea.com/carol/unidiff-comments/atom/branch/master/types/hunk.go/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -144,13 +137,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    {
-      host: 'codeberg.org',
-      owner: 'forgejo',
-      repo: 'forgejo',
-      branchPath: ['main'],
-      scheme: 'https',
-    },
+    { host: 'codeberg.org', owner: 'forgejo', repo: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
@@ -190,7 +177,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
+    { host: 'codeberg.org', owner: 'forgejo.RSS', scheme: 'https' },
   ],
   [
     'https://codeberg.org/a.smith',
@@ -351,13 +338,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    {
-      owner: 'forgejo',
-      repo: 'forgejo',
-      branchPath: ['main'],
-      scheme: 'https',
-      host: 'codeberg.org',
-    },
+    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
@@ -397,7 +378,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+    { owner: 'forgejo.RSS', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/a.smith',
@@ -420,7 +401,6 @@ const rootPageCases: Array<PageCase> = [
     'repo',
     { owner: 'gitea', repo: 'owner', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/gitea2/owner',
     'repo',
@@ -486,6 +466,8 @@ const rootPageCases: Array<PageCase> = [
     },
   ],
 ]
+
+const refusedRootPageValues: Array<string> = ['https://example.org/gitea/']
 
 describe('gitea', () => {
   describe('getFeedHint', () => {
@@ -561,6 +543,12 @@ describe('gitea', () => {
 
     it('should return undefined for a self-hosted feed', () => {
       const value = 'https://git.example.org/owner/project/releases.atom'
+
+      expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a branch feed with its route in another letter case', () => {
+      const value = 'https://gitea.com/carol/tea/Atom/Branch/print-issue-label'
 
       expect(gitea.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -901,10 +889,14 @@ describe('gitea', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an activity feed already on its main URL', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+    })
+
+    it('should keep an activity feed already on its main URL', () => {
       const value = 'https://codeberg.org/alice.atom'
 
-      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitea])).toBe(value)
     })
 
     it('should return undefined for a releases feed with a trailing slash', () => {
@@ -913,10 +905,10 @@ describe('gitea', () => {
       expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
     })
 
-    it('should return undefined for an RSS feed, which is no alias of the Atom feed', () => {
+    it('should keep an RSS feed, which is no alias of the Atom feed', () => {
       const value = 'https://codeberg.org/alice/project/releases.rss'
 
-      expect(getMainFeedUrl(value, [gitea])).toBeUndefined()
+      expect(getMainFeedUrl(value, [gitea])).toBe(value)
     })
 
     it('should return undefined for a self-hosted feed', () => {
@@ -948,5 +940,11 @@ describe('gitea', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it.each(refusedRootPageValues)('should return undefined under its origin for %s', (value) => {
+      const options = { base: [] }
+
+      expect(gitea.pages.readUrl(value, options)).toBeUndefined()
+    })
   })
 })

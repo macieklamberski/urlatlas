@@ -495,10 +495,10 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
     })
 
-    it('should keep the empty pair of a URL without a default alt', () => {
+    it('should keep f a URL without a default alt', () => {
       const value = 'https://example.blogspot.com/feeds/posts/default?alt=rss&'
 
-      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogspot])).toBe(value)
     })
 
     it('should return undefined for an alt name split by a tab', () => {
@@ -523,10 +523,10 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on blogspot.com over https', () => {
+    it('should keep a feed already on blogspot.com over https', () => {
       const value = 'https://example.blogspot.com/feeds/posts/default'
 
-      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogspot])).toBe(value)
     })
   })
 
@@ -558,10 +558,10 @@ describe('blogspot', () => {
       expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
     })
 
-    it('should return undefined for a page already on its main host', () => {
+    it('should keep a page already on its main host', () => {
       const value = 'https://example.blogspot.com/2020/01/post.html'
 
-      expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
+      expect(getMainSiteUrl(value, [blogspot])).toBe(value)
     })
 
     it('should return undefined for a nested host', () => {

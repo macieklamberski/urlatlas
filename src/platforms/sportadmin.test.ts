@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sportadmin } from './sportadmin.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,13 +14,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://exampleclub.web.sportadmin.se/rss/', { key: 'sportadmin:news' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://exampleclub.web.sportadmin.se/rss/?SID=12345',
   'http://exampleclub.web.sportadmin.se/rss/?SID=12345',
-  'https://exampleclub.web.sportadmin.se/rss?SID=12345',
   'https://exampleclub.web.sportadmin.se/rss/',
-  'https://exampleclub.web.sportadmin.se/rss',
   'http://exampleclub.web.sportadmin.se/rss/',
+]
+
+const feedLeftAloneUrls = [
   'https://exampleclub.web.sportadmin.se/start/?ID=2000',
   'https://example.com/rss/',
 ]
@@ -74,6 +75,14 @@ const refusedPageValues: Array<string> = [
   'https://www.exampleclub.web.sportadmin.se/start/?ID=2001',
   'https://example.com/?SID=1002',
   'not-a-url',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://exampleclub.web.sportadmin.se/rss?SID=12345',
+    'https://exampleclub.web.sportadmin.se/rss/?SID=12345',
+  ],
+  ['https://exampleclub.web.sportadmin.se/rss', 'https://exampleclub.web.sportadmin.se/rss/'],
 ]
 
 describe('sportadmin', () => {
@@ -179,6 +188,14 @@ describe('sportadmin', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [sportadmin])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [sportadmin])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sportadmin])).toBeUndefined()
     })

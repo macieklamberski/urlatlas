@@ -21,6 +21,6 @@ const pages = pageRows([
 ])
 
 export const megaphone = {
-  feeds: defineFeedUrls('megaphone', feeds, { checks }),
+  feeds: defineFeedUrls('megaphone', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform

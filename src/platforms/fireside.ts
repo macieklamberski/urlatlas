@@ -28,6 +28,6 @@ const pages = pageRows([
 
 export const fireside = {
   hosts,
-  feeds: defineFeedUrls('fireside', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: defineFeedUrls('fireside', feeds, { hosts, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
 } satisfies Platform

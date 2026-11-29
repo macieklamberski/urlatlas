@@ -7,9 +7,11 @@ import { fluxbb } from './fluxbb.js'
 
 const feedValues: Array<string> = [
   'https://example.com/extern.php?action=feed&type=atom',
-  'https://example.com/extern.php?action=feed&type=RSS',
+  'https://example.com/extern.php?action=feed&type=rss',
   'https://example.com/forum/extern.php?action=feed&fid=3&type=atom',
   'https://example.com/extern.php?action=feed&tid=7&type=atom',
+  'https://example.com/forum/extern.php?action=feed&fid=3&type=rss',
+  'https://example.com/extern.php?action=feed&tid=7&type=rss',
 ]
 
 const anyHostPageCases: Array<PageCase> = [
@@ -41,8 +43,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/Viewforum.php?id=3',
-    'forum',
-    { forumId: '3', scheme: 'https', host: 'example.org' },
+    'board',
+    { scheme: 'https', host: 'example.org', script: 'Viewforum.php' },
   ],
   [
     'https://example.org/index.php',
@@ -61,8 +63,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/Viewtopic.php?id=7520',
-    'topic',
-    { topicId: '7520', scheme: 'https', host: 'example.org' },
+    'board',
+    { scheme: 'https', host: 'example.org', script: 'Viewtopic.php' },
   ],
   [
     'https://example.org/forums/index.php',
@@ -114,6 +116,17 @@ describe('fluxbb', () => {
       expect(fluxbb.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
 
+    it('should build the RSS feed of a forum', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        forumId: '3',
+      }
+      const expected = 'https://example.com/extern.php?action=feed&fid=3&type=rss'
+
+      expect(fluxbb.feeds.getFeedUrl('forum', value, 'rss')).toBe(expected)
+    })
+
     it('should return undefined for the forum feed without a forum id', () => {
       const value = {
         scheme: 'https',
@@ -140,6 +153,17 @@ describe('fluxbb', () => {
       expect(fluxbb.feeds.getFeedUrl('topic', value)).toBe(expected)
     })
 
+    it('should build the RSS feed of a topic', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        topicId: '7',
+      }
+      const expected = 'https://example.com/extern.php?action=feed&tid=7&type=rss'
+
+      expect(fluxbb.feeds.getFeedUrl('topic', value, 'rss')).toBe(expected)
+    })
+
     it('should return undefined for the topic feed without a topic id', () => {
       const value = {
         scheme: 'https',
@@ -154,7 +178,7 @@ describe('fluxbb', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected = 'https://example.com/extern.php?action=feed&type=RSS'
+      const expected = 'https://example.com/extern.php?action=feed&type=rss'
 
       expect(fluxbb.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
     })
@@ -194,7 +218,7 @@ describe('fluxbb', () => {
         host: 'example.com',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/extern.php?action=feed&type=RSS',
+        uri: 'https://example.com/extern.php?action=feed&type=rss',
         hint: {
           key: 'fluxbb:posts',
           format: 'rss',
@@ -217,12 +241,21 @@ describe('fluxbb', () => {
 
       expect(fluxbb.feeds.getFeedEntry('forum', value)).toEqual(expected)
     })
+
+    it('should read the RSS feed of a topic as the topic feed on any host', () => {
+      const value = 'https://example.com/extern.php?action=feed&tid=7&type=rss'
+      const options = { isAnyHost: true }
+      const feed = fluxbb.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('topic')
+      expect(feed?.row.format).toBe('rss')
+    })
   })
 
   describe('forSite', () => {
     it('should build the posts feed at the origin of a page', () => {
       const value = 'https://example.com/viewforum.php?id=3'
-      const expected = 'https://example.com/extern.php?action=feed&type=RSS'
+      const expected = 'https://example.com/extern.php?action=feed&type=rss'
       const pageFeeds = fluxbb.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)

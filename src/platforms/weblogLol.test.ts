@@ -6,15 +6,18 @@ import { weblogLol } from './weblogLol.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.weblog.lol/rss.xml', { key: 'weblog-lol:posts', format: 'rss' }],
-  ['https://alice.weblog.lol/rss.xml/', { key: 'weblog-lol:posts', format: 'rss' }],
   ['https://alice.weblog.lol/atom.xml', { key: 'weblog-lol:posts', format: 'atom' }],
   ['https://alice.weblog.lol/feed.json', { key: 'weblog-lol:posts', format: 'json' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.weblog.lol/rss.xml',
   'https://alice.weblog.lol/atom.xml',
   'https://alice.weblog.lol/feed.json',
+]
+
+const feedLeftAloneUrls = [
+  'https://alice.weblog.lol/rss.xml/',
   'https://alice.weblog.lol/some-article-slug',
   'https://example.com/rss.xml',
 ]
@@ -141,6 +144,10 @@ describe('weblogLol', () => {
       const expected = 'https://alice.weblog.lol/rss.xml'
 
       expect(getMainFeedUrl(value, [weblogLol])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [weblogLol])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

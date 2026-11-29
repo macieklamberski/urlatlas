@@ -127,10 +127,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'flickr:photos', format: 'atom' },
   ],
   [
-    'https://www.flickr.com/Services/Feeds/Photos_Public.gne?id=87654321@N07',
-    { key: 'flickr:photos', format: 'atom' },
-  ],
-  [
     'https://api.flickr.com/services/feeds/photos_public.gne?format=atom&id=87654321%40N07&lang=en-us',
     { key: 'flickr:photos', format: 'atom' },
   ],
@@ -191,7 +187,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'flickr:group-pool', format: 'atom' },
   ],
   [
-    'https://www.flickr.com/services/feeds/groups_pool.gne?format=rss_200&id=42097308@N00',
+    'https://www.flickr.com/services/feeds/groups_pool.gne?id=42097308@N00&format=rss_200',
     { key: 'flickr:group-pool', format: 'rss' },
   ],
   [
@@ -417,7 +413,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'tag',
     'rss',
     { tags: 'cats' },
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&tags=cats',
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&format=rss_200',
   ],
   [
     'photos',
@@ -429,7 +425,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'photos',
     'rss',
     { id: '87654321@N07' },
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss_200',
   ],
   [
     'faves',
@@ -441,7 +437,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'faves',
     'rss',
     { id: '87654321@N07' },
-    'https://www.flickr.com/services/feeds/photos_faves.gne?format=rss_200&id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&format=rss_200',
   ],
   [
     'group-pool',
@@ -453,7 +449,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'group-pool',
     'rss',
     { id: '42097308@N00' },
-    'https://www.flickr.com/services/feeds/groups_pool.gne?format=rss_200&id=42097308@N00',
+    'https://www.flickr.com/services/feeds/groups_pool.gne?id=42097308@N00&format=rss_200',
   ],
   [
     'group-discuss',
@@ -465,7 +461,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'group-discuss',
     'rss',
     { id: '42097308@N00' },
-    'https://www.flickr.com/services/feeds/groups_discuss.gne?format=rss_200&id=42097308@N00',
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&format=rss_200',
   ],
   [
     'group-photos',
@@ -477,7 +473,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'group-photos',
     'rss',
     { id: '42097308@N00' },
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&g=42097308@N00',
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&format=rss_200',
   ],
   [
     'group-geo',
@@ -489,7 +485,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'group-geo',
     'rss',
     { id: '42097308@N00' },
-    'https://www.flickr.com/services/feeds/geo/?format=rss_200&g=42097308@N00',
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&format=rss_200',
   ],
   [
     'photos-tag',
@@ -501,7 +497,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'photos-tag',
     'rss',
     { id: '87654321@N07', tags: 'cats' },
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07&tags=cats',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&tags=cats&format=rss_200',
   ],
   [
     'photoset',
@@ -513,7 +509,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'photoset',
     'rss',
     { id: '87654321@N07', set: '72157600000000000' },
-    'https://www.flickr.com/services/feeds/photoset.gne?format=rss_200&nsid=87654321@N07&set=72157600000000000',
+    'https://www.flickr.com/services/feeds/photoset.gne?nsid=87654321@N07&set=72157600000000000&format=rss_200',
   ],
   [
     'contacts',
@@ -525,7 +521,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'contacts',
     'rss',
     { id: '87654321@N07' },
-    'https://www.flickr.com/services/feeds/photos_friends.gne?format=rss_200&user_id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_friends.gne?user_id=87654321@N07&format=rss_200',
   ],
   [
     'photos-geo',
@@ -537,14 +533,14 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'photos-geo',
     'rss',
     { id: '87654321@N07' },
-    'https://www.flickr.com/services/feeds/geo?format=rss_200&id=87654321@N07',
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07&format=rss_200',
   ],
   ['tag-geo', 'atom', { tags: 'cats' }, 'https://www.flickr.com/services/feeds/geo?tags=cats'],
   [
     'tag-geo',
     'rss',
     { tags: 'cats' },
-    'https://www.flickr.com/services/feeds/geo?format=rss_200&tags=cats',
+    'https://www.flickr.com/services/feeds/geo?tags=cats&format=rss_200',
   ],
   [
     'group-photos-tag',
@@ -556,7 +552,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'group-photos-tag',
     'rss',
     { id: '42097308@N00', tags: 'cats' },
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&g=42097308@N00&tags=cats',
+    'https://www.flickr.com/services/feeds/photos_public.gne?g=42097308@N00&tags=cats&format=rss_200',
   ],
   [
     'photos-tag-geo',
@@ -568,7 +564,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'photos-tag-geo',
     'rss',
     { id: '87654321@N07', tags: 'cats' },
-    'https://www.flickr.com/services/feeds/geo?format=rss_200&id=87654321@N07&tags=cats',
+    'https://www.flickr.com/services/feeds/geo?id=87654321@N07&tags=cats&format=rss_200',
   ],
   [
     'group-tag-geo',
@@ -580,7 +576,7 @@ const feedBuildCases: Array<[FlickrKey, FeedFormat, UrlValues, string]> = [
     'group-tag-geo',
     'rss',
     { id: '42097308@N00', tags: 'cats' },
-    'https://www.flickr.com/services/feeds/geo/?format=rss_200&g=42097308@N00&tags=cats',
+    'https://www.flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats&format=rss_200',
   ],
 ]
 
@@ -619,7 +615,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&format=rss',
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&tags=cats',
+    'https://www.flickr.com/services/feeds/photos_public.gne?tags=cats&format=rss_200',
   ],
   [
     'https://api.flickr.com/services/feeds/photos_public.gne?id=87654321@N07',
@@ -631,7 +627,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss2',
-    'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss_200',
   ],
   [
     'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07',
@@ -643,15 +639,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=rss_200',
-    'https://www.flickr.com/services/feeds/photos_faves.gne?format=rss_200&id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&format=rss_200',
   ],
   [
     'https://www.flickr.com/services/feeds/photos_faves.gne?nsid=87654321@N07&format=rss',
-    'https://www.flickr.com/services/feeds/photos_faves.gne?format=rss_200&id=87654321@N07',
+    'https://www.flickr.com/services/feeds/photos_faves.gne?id=87654321@N07&format=rss_200',
   ],
   [
     'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&format=rss_092',
-    'https://www.flickr.com/services/feeds/groups_discuss.gne?format=rss_200&id=42097308@N00',
+    'https://www.flickr.com/services/feeds/groups_discuss.gne?id=42097308@N00&format=rss_200',
   ],
   [
     'https://api.flickr.com/services/feeds/photoset.gne?set=72157600000000000&nsid=87654321@N07',
@@ -671,11 +667,10 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/help/forum/en-us/', 'forum', {}],
   ['https://www.flickr.com/Help/forum/en-us/', 'forum', {}],
   ['https://flickr.com/photos/tags/cats', 'tag', { tags: 'cats' }],
-  ['https://flickr.com/Photos/tags/cats', 'tag', { tags: 'cats' }],
+  ['https://flickr.com/Photos/tags/cats', 'subpage', { userId: 'tags' }],
   ['https://www.flickr.com/photos/tags/rock&roll', 'tag', { tags: 'rock&roll' }],
   ['https://www.flickr.com/photos/tags/c%2B%2B', 'tag', { tags: 'c++' }],
   ['https://www.flickr.com/photos/87654321@N07', 'photostream', { userId: '87654321@N07' }],
-  ['https://www.flickr.com/Photos/alice', 'photostream', { userId: 'alice' }],
   ['https://flickr.com/photos/alice/', 'photostream', { userId: 'alice' }],
   ['https://www.flickr.com/photos/tags/', 'photostream', { userId: 'tags' }],
   ['https://www.flickr.com/photos/87654321@N07/favorites', 'favorites', { userId: '87654321@N07' }],
@@ -685,7 +680,7 @@ const pageCases: Array<PageCase> = [
     { userId: '87654321@N07' },
   ],
   ['https://www.flickr.com/photos/alice/albums', 'albums', { userId: 'alice' }],
-  ['https://www.flickr.com/photos/alice/Albums/', 'albums', { userId: 'alice' }],
+  ['https://www.flickr.com/photos/alice/Albums/', 'subpage', { userId: 'alice' }],
   [
     'https://www.flickr.com/photos/alice/albums/72177720335744738',
     'album',
@@ -707,7 +702,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/groups/42097308@N00/', 'group', { id: '42097308@N00' }],
   ['https://www.flickr.com/Groups/42097308@N00/members', 'group', { id: '42097308@N00' }],
   ['https://www.flickr.com/groups/42097308@N00/pool/', 'group-pool', { id: '42097308@N00' }],
-  ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group-discuss', { id: '42097308@N00' }],
+  ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group', { id: '42097308@N00' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -719,6 +714,7 @@ const refusedPageValues: Array<string> = [
   'https://api.flickr.com/photos/alice',
   'https://flickr.com.example.com/photos/alice',
   'not-a-url',
+  'https://www.flickr.com/Photos/alice',
 ]
 
 const nsids: Array<string> = ['12345678@N00', '98765432@N07']
@@ -825,6 +821,12 @@ describe('flickr', () => {
 
       expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a photos feed with its path in another letter case', () => {
+      const value = 'https://www.flickr.com/Services/Feeds/Photos_Public.gne?id=87654321@N07'
+
+      expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -841,7 +843,7 @@ describe('flickr', () => {
     it('should encode a space and an & in a tag', () => {
       const value = { tags: 'black cats&dogs' }
       const expected =
-        'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&tags=black%20cats%26dogs'
+        'https://www.flickr.com/services/feeds/photos_public.gne?tags=black%20cats%26dogs&format=rss_200'
 
       expect(flickr.feeds.getFeedUrl('tag', value, 'rss')).toBe(expected)
     })
@@ -869,7 +871,7 @@ describe('flickr', () => {
     it('should return the RSS photostream feed with its hint', () => {
       const value = { id: '87654321@N07' }
       const expected: FeedEntry = {
-        uri: 'https://www.flickr.com/services/feeds/photos_public.gne?format=rss_200&id=87654321@N07',
+        uri: 'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss_200',
         hint: { key: 'flickr:photos', format: 'rss' },
       }
 
@@ -921,22 +923,22 @@ describe('flickr', () => {
       expect(getMainFeedUrl(value, [flickr])).toBe(expected)
     })
 
-    it('should return undefined for the forum feed already on its main URL', () => {
+    it('should keep the forum feed already on its main URL', () => {
       const value = 'https://www.flickr.com/services/feeds/forums.gne'
 
-      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [flickr])).toBe(value)
     })
 
-    it('should return undefined for the RSS forum feed already on its main URL', () => {
+    it('should keep the RSS forum feed already on its main URL', () => {
       const value = 'https://www.flickr.com/services/feeds/forums.gne?format=rss_200'
 
-      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [flickr])).toBe(value)
     })
 
-    it('should return undefined for a photostream feed already on its main URL', () => {
+    it('should keep a photostream feed already on its main URL', () => {
       const value = 'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07'
 
-      expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [flickr])).toBe(value)
     })
 
     it('should return undefined for a format value Flickr does not know', () => {

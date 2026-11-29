@@ -10,13 +10,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example-club.sportsregions.fr/rss/news', { key: 'sportsregions:news' }],
   ['https://example-club.sportsregions.fr/rss/evenement', { key: 'sportsregions:events' }],
   ['http://example-club.sportsregions.fr/rss/evenement', { key: 'sportsregions:events' }],
-  ['https://example-club.sportsregions.fr/rss/evenement/', { key: 'sportsregions:events' }],
   [
     'https://example-club.sportsregions.fr/rss/evenement?type_evenement_id=1',
     { key: 'sportsregions:events' },
   ],
   [
-    'https://example-club.sportsregions.fr/rss/evenement?groupe_id=12345&type_id=2',
+    'https://example-club.sportsregions.fr/rss/evenement?type_id=2&groupe_id=12345',
     { key: 'sportsregions:filtered-events' },
   ],
   [
@@ -32,6 +31,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'sportsregions:filtered-events' },
   ],
 ]
+
+const feedLeftAloneUrls = ['https://example-club.sportsregions.fr/rss/evenement/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -81,11 +82,6 @@ const eventsPageCases: Array<PageCase> = [
     'filtered-events',
     { scheme: 'http', host: 'example.com', typeId: '2' },
   ],
-  [
-    'https://example.com/Evenements?type_id=abc&groupe_id=5',
-    'filtered-events',
-    { scheme: 'https', host: 'example.com', groupId: '5' },
-  ],
 ]
 
 const refusedEventsPageValues: Array<string> = [
@@ -94,6 +90,7 @@ const refusedEventsPageValues: Array<string> = [
   'https://example-club.sportsregions.fr/evenements?type_evenement_id=1',
   'https://example-club.sportsregions.fr/evenements?type_id=abc',
   'https://example.com/club/evenements?type_id=1',
+  'https://example.com/Evenements?type_id=abc&groupe_id=5',
 ]
 
 describe('sportsregions', () => {
@@ -223,7 +220,7 @@ describe('sportsregions', () => {
         typeId: '2',
         groupId: '12345',
       }
-      const expected = 'https://example.com/rss/evenement?groupe_id=12345&type_id=2'
+      const expected = 'https://example.com/rss/evenement?type_id=2&groupe_id=12345'
       const feedUrl = sportsregions.feeds.forSite(value)?.getFeedUrl('filtered-events', params)
 
       expect(feedUrl).toBe(expected)
@@ -291,10 +288,14 @@ describe('sportsregions', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
+    })
+
     it('should write the filters of an events feed in the order of the main URL', () => {
       const value = 'https://example-club.sportsregions.fr/rss/evenement?type_id=2&groupe_id=12345'
       const expected =
-        'https://example-club.sportsregions.fr/rss/evenement?groupe_id=12345&type_id=2'
+        'https://example-club.sportsregions.fr/rss/evenement?type_id=2&groupe_id=12345'
 
       expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
     })
@@ -313,10 +314,10 @@ describe('sportsregions', () => {
       expect(getMainFeedUrl(value, [sportsregions])).toBe(expected)
     })
 
-    it('should return undefined for an events feed already on its main URL', () => {
+    it('should keep an events feed already on its main URL', () => {
       const value = 'https://example-club.sportsregions.fr/rss/evenement'
 
-      expect(getMainFeedUrl(value, [sportsregions])).toBeUndefined()
+      expect(getMainFeedUrl(value, [sportsregions])).toBe(value)
     })
 
     it('should return undefined for the news feed of a custom domain', () => {

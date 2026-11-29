@@ -84,24 +84,34 @@ const rowCases: Array<RowCase> = defaultPlatforms.flatMap((platform) => {
 })
 
 const claimedRowCases = rowCases.filter(({ row }) => !row.isBuildOnly)
+const buildOnlyRowCases = rowCases.filter(({ row }) => row.isBuildOnly)
 
 describe('defaultPlatforms', () => {
   it.each(claimedRowCases)('should build $row.main as a URL its table reads', (rowCase) => {
     const { table, value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
     const match = table.readUrl(value)
 
-    expect(match?.isExact).toBe(true)
+    expect(match?.isExactMatch).toBe(true)
   })
 
-  it.each(rowCases)('should build $row.main as a URL its table leaves alone', (rowCase) => {
+  it.each(claimedRowCases)("should build $row.main as its table's main URL", (rowCase) => {
+    const { table, value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
+
+    expect(table.getMainUrl(value)).toBe(value)
+  })
+
+  it.each(buildOnlyRowCases)('should build $row.main as a URL its table never reads', (rowCase) => {
     const { table, value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
 
     expect(table.getMainUrl(value)).toBeUndefined()
   })
 
-  it.each(rowCases)('should build $row.main as a URL its platform leaves alone', (rowCase) => {
-    const { value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
+  it.each(rowCases)(
+    'should build $row.main as a URL its platform rewrites to no other',
+    (rowCase) => {
+      const { value } = buildOnOneRowTable(rowCase.platform, rowCase.row)
 
-    expect(rowCase.platform.feeds.getMainFeedUrl(value)).toBeUndefined()
-  })
+      expect(rowCase.platform.feeds.getMainFeedUrl(value) ?? value).toBe(value)
+    },
+  )
 })

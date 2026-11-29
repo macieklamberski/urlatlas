@@ -15,11 +15,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.edlio.com/apps/news/rss',
   'http://example.edlio.com/apps/news/rss',
   'https://example.edlio.com/apps/news/rss?categoryid=12345',
   'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
+]
+
+const feedLeftAloneUrls = [
   'https://example.edlio.com/apps/news/',
   'https://example.com/apps/news/rss',
 ]
@@ -236,6 +239,10 @@ describe('edlio', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [edlio])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [edlio])).toBeUndefined()
     })

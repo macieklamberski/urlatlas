@@ -147,22 +147,22 @@ describe('bigCartel', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a products feed over https', () => {
+    it('should keep a products feed over https', () => {
       const value = 'https://alice.bigcartel.com/products.rss'
 
-      expect(getMainFeedUrl(value, [bigCartel])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bigCartel])).toBe(value)
     })
 
-    it('should return undefined for a products feed over http', () => {
+    it('should keep a products feed over http', () => {
       const value = 'http://alice.bigcartel.com/products.rss'
 
-      expect(getMainFeedUrl(value, [bigCartel])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bigCartel])).toBe(value)
     })
 
-    it('should return undefined for the Google Merchant feed, which is no alias', () => {
+    it('should keep the Google Merchant feed, which is no alias', () => {
       const value = 'https://alice.bigcartel.com/products.xml'
 
-      expect(getMainFeedUrl(value, [bigCartel])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bigCartel])).toBe(value)
     })
 
     it('should return undefined for a feed on a store on its own domain', () => {

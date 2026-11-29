@@ -63,6 +63,9 @@ const pages = pageRows([
 
 export const wildApricot = {
   hosts,
-  feeds: defineFeedUrls('wild-apricot', feeds, { hosts }),
+  feeds: defineFeedUrls('wild-apricot', feeds, {
+    hosts,
+    lenient: { trailingSlash: true, fixedCase: true },
+  }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

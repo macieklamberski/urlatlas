@@ -23,6 +23,6 @@ const pages = pageRows([
 
 export const nethouse = {
   hosts,
-  feeds: defineFeedUrls('nethouse', feeds, { hosts }),
+  feeds: defineFeedUrls('nethouse', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts: pageHosts }),
 } satisfies Platform

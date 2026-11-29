@@ -14,7 +14,7 @@ describe('podlove', () => {
 
   describe('readUrl', () => {
     it('should read a feed of a site at the top of its domain on any host', () => {
-      const value = 'https://freakshow.fm/feed/mp3'
+      const value = 'https://freakshow.fm/feed/mp3/'
       const feed = podlove.feeds.readUrl(value, { isAnyHost: true })
 
       expect(feed?.key).toBe('podcast')

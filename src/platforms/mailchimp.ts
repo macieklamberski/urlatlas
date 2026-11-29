@@ -19,5 +19,5 @@ const pages = pageRows([
 export const mailchimp = {
   hosts,
   feeds: defineFeedUrls('mailchimp', feeds, { hosts: { tenant: feedDomains } }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
 } satisfies Platform

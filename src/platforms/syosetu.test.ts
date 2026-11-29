@@ -7,18 +7,19 @@ import { syosetu } from './syosetu.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://api.syosetu.com/writernovel/12345.Atom', { key: 'syosetu:author' }],
-  ['http://api.syosetu.com/writernovel/12345.atom', { key: 'syosetu:author' }],
   ['https://api.syosetu.com/writer/12345.Atom', { key: 'syosetu:activity' }],
-  ['https://api.syosetu.com/writer/12345.Atom/', { key: 'syosetu:activity' }],
   ['https://api.syosetu.com/allnovel.Atom', { key: 'syosetu:all-novels' }],
-  ['http://api.syosetu.com/allnovel.atom', { key: 'syosetu:all-novels' }],
+]
+
+const feedMainUrls = [
+  'https://api.syosetu.com/writernovel/12345.Atom',
+  'https://api.syosetu.com/writer/12345.Atom',
+  'https://api.syosetu.com/allnovel.Atom',
 ]
 
 const feedLeftAloneUrls = [
-  'https://api.syosetu.com/writernovel/12345.Atom',
-  'https://api.syosetu.com/writer/12345.Atom',
   'https://api.syosetu.com/writer/12345.Atom/',
-  'https://api.syosetu.com/allnovel.Atom',
+  'https://api.syosetu.com/writer/12345.Atom/',
   'https://mypage.syosetu.com/12345/',
   'https://example.com/writernovel/12345.Atom',
 ]
@@ -91,6 +92,18 @@ describe('syosetu', () => {
 
       expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for an author feed with its format in lowercase', () => {
+      const value = 'http://api.syosetu.com/writernovel/12345.atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for the all-novels feed with its format in lowercase', () => {
+      const value = 'http://api.syosetu.com/allnovel.atom'
+
+      expect(syosetu.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -151,6 +164,10 @@ describe('syosetu', () => {
       const expected = 'https://api.syosetu.com/writernovel/12345.Atom'
 
       expect(getMainFeedUrl(value, [syosetu])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [syosetu])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

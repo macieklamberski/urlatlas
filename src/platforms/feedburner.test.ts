@@ -45,10 +45,10 @@ describe('feedburner', () => {
       expect(getMainFeedUrl(value, [feedburner])).toBe(expected)
     })
 
-    it('should return undefined for a feed on feeds.feedburner.com under http', () => {
+    it('should keep a feed on feeds.feedburner.com under http', () => {
       const value = 'http://feeds.feedburner.com/example'
 
-      expect(getMainFeedUrl(value, [feedburner])).toBeUndefined()
+      expect(getMainFeedUrl(value, [feedburner])).toBe(value)
     })
   })
 })

@@ -591,12 +591,18 @@
     "flipboard:topic": "https://flipboard.com/topic/technology.rss"
   },
   "fluxbb": {
-    "fluxbb:forum": "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom",
+    "fluxbb:forum": [
+      "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=rss",
+      "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom"
+    ],
     "fluxbb:posts": [
-      "https://bbs.archlinux.org/extern.php?action=feed&type=RSS",
+      "https://bbs.archlinux.org/extern.php?action=feed&type=rss",
       "https://bbs.archlinux.org/extern.php?action=feed&type=atom"
     ],
-    "fluxbb:topic": "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom"
+    "fluxbb:topic": [
+      "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=rss",
+      "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom"
+    ]
   },
   "forumotion": {
     "forumotion:forum": [
@@ -1701,14 +1707,8 @@
     ]
   },
   "sapoBlogs": {
-    "sapo-blogs:comments": [
-      "https://blogs.sapo.pt/commentsrss.bml?blog=estadosentido",
-      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa"
-    ],
-    "sapo-blogs:post-comments": [
-      "https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534",
-      "https://blogs.sapo.pt/commentsrss.bml?blog=zac-and-vanessa&ditemid=26117"
-    ],
+    "sapo-blogs:comments": false, // 410 since 2026-11-29.
+    "sapo-blogs:post-comments": false, // 410 since 2026-11-29.
     "sapo-blogs:posts": [
       "https://estadosentido.blogs.sapo.pt/data/rss",
       "https://estadosentido.blogs.sapo.pt/data/atom",

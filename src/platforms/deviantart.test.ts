@@ -63,23 +63,23 @@ const feedDeviationsSpellings = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice',
-    'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
   ],
   [
     'https://backend.deviantart.com/rss.xml?type=gallery&q=by:alice',
-    'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
   ],
   [
     'https://backend.deviantart.com/rss.xml?q=by:alice',
-    'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
   ],
   [
     'https://backend.deviantart.com/rss.xml?q=gallery:alice',
-    'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
   ],
   [
     'https://backend.deviantart.com/rss.xml?q=gallery:alice/12345',
-    'https://backend.deviantart.com/rss.xml?q=gallery:alice/12345&type=deviation',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:alice/12345',
   ],
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd',
@@ -91,11 +91,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:green',
-    'https://backend.deviantart.com/rss.xml?q=tag:green&type=deviation',
+    'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:green',
   ],
   [
     'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice',
-    'https://backend.deviantart.com/rss.xml?q=by:alice&type=journal',
+    'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice',
   ],
 ]
 
@@ -120,14 +120,14 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', folderId: '123456' },
   ],
   ['https://deviantart.com/alice/favourites', 'favourites', { username: 'alice' }],
-  ['https://deviantart.com/alice/Favourites', 'favourites', { username: 'alice' }],
+  ['https://deviantart.com/alice/Favourites', 'profile', { username: 'alice' }],
   ['https://deviantart.com/alice/journal', 'journal', { username: 'alice' }],
-  ['https://deviantart.com/alice/Journal', 'journal', { username: 'alice' }],
+  ['https://deviantart.com/alice/Journal', 'profile', { username: 'alice' }],
   ['https://deviantart.com/alice/journal/some-post-slug', 'journal', { username: 'alice' }],
   ['https://deviantart.com/tag/photography', 'tag', { tag: 'photography' }],
-  ['https://deviantart.com/Tag/photography', 'tag', { tag: 'photography' }],
+  ['https://deviantart.com/Tag/photography', 'profile', { username: 'Tag' }],
   ['https://deviantart.com/tag/caf%C3%A9', 'tag', { tag: 'café' }],
-  ['https://www.deviantart.com/Daily-Deviations/', 'dailyDeviations', {}],
+  ['https://www.deviantart.com/Daily-Deviations/', 'profile', { username: 'Daily-Deviations' }],
   ['https://deviantart.com/daily-deviations', 'dailyDeviations', {}],
 ]
 
@@ -252,7 +252,7 @@ describe('deviantart', () => {
     it('should build the deviations feed of a user with the sort and meta terms', () => {
       const value = { username: 'alice' }
       const expected =
-        'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation'
+        'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all'
 
       expect(deviantart.feeds.getFeedUrl('deviations', value)).toBe(expected)
     })
@@ -263,21 +263,21 @@ describe('deviantart', () => {
         folderId: '123456',
       }
       const expected =
-        'https://backend.deviantart.com/rss.xml?q=gallery:alice/123456&type=deviation'
+        'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:alice/123456'
 
       expect(deviantart.feeds.getFeedUrl('gallery', value)).toBe(expected)
     })
 
     it('should build the favorites feed of a user', () => {
       const value = { username: 'alice' }
-      const expected = 'https://backend.deviantart.com/rss.xml?q=favby:alice&type=deviation'
+      const expected = 'https://backend.deviantart.com/rss.xml?type=deviation&q=favby:alice'
 
       expect(deviantart.feeds.getFeedUrl('favorites', value)).toBe(expected)
     })
 
     it('should build the tag feed', () => {
       const value = { tag: 'photography' }
-      const expected = 'https://backend.deviantart.com/rss.xml?q=tag:photography&type=deviation'
+      const expected = 'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:photography'
 
       expect(deviantart.feeds.getFeedUrl('tag', value)).toBe(expected)
     })
@@ -285,14 +285,14 @@ describe('deviantart', () => {
     it('should encode a space and an ampersand in a tag', () => {
       const value = { tag: 'black & white' }
       const expected =
-        'https://backend.deviantart.com/rss.xml?q=tag:black%20%26%20white&type=deviation'
+        'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:black%20%26%20white'
 
       expect(deviantart.feeds.getFeedUrl('tag', value)).toBe(expected)
     })
 
     it('should build the journal feed of a user', () => {
       const value = { username: 'alice' }
-      const expected = 'https://backend.deviantart.com/rss.xml?q=by:alice&type=journal'
+      const expected = 'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice'
 
       expect(deviantart.feeds.getFeedUrl('journal', value)).toBe(expected)
     })
@@ -321,7 +321,7 @@ describe('deviantart', () => {
     it('should return the favorites feed with its hint', () => {
       const value = { username: 'alice' }
       const expected: FeedEntry = {
-        uri: 'https://backend.deviantart.com/rss.xml?q=favby:alice&type=deviation',
+        uri: 'https://backend.deviantart.com/rss.xml?type=deviation&q=favby:alice',
         hint: { key: 'deviantart:favorites' },
       }
 
@@ -334,9 +334,9 @@ describe('deviantart', () => {
       const value = { username: 'alice' }
       const expected: FeedEntry = {
         uri: [
-          'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation',
-          'https://backend.deviantart.com/rss.xml?q=by:alice&type=deviation',
-          'https://backend.deviantart.com/rss.xml?q=by:alice&type=gallery',
+          'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
+          'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice',
+          'https://backend.deviantart.com/rss.xml?type=gallery&q=by:alice',
           'https://backend.deviantart.com/rss.xml?q=by:alice',
           'https://backend.deviantart.com/rss.xml?q=gallery:alice',
         ],
@@ -353,7 +353,7 @@ describe('deviantart', () => {
       }
       const expected: FeedEntry = {
         uri: [
-          'https://backend.deviantart.com/rss.xml?q=gallery:alice/123456&type=deviation',
+          'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:alice/123456',
           'https://backend.deviantart.com/rss.xml?q=gallery:alice/123456',
         ],
         hint: { key: 'deviantart:gallery' },
@@ -367,7 +367,7 @@ describe('deviantart', () => {
       const expected: FeedEntry = {
         uri: [
           'https://backend.deviantart.com/rss.xml?q=special:dd',
-          'https://backend.deviantart.com/rss.xml?q=special:dd&type=deviation',
+          'https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd',
         ],
         hint: { key: 'deviantart:daily-deviations' },
       }
@@ -381,17 +381,19 @@ describe('deviantart', () => {
       expect(getMainFeedUrl(value, [deviantart])).toBe(expected)
     })
 
-    it('should return undefined for a deviations feed as the table builds it', () => {
+    it('should write a deviations feed as the table builds it as its main URL', () => {
       const value =
-        'https://backend.deviantart.com/rss.xml?q=by:alice%20sort:time%20meta:all&type=deviation'
+        'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all'
+      const expected =
+        'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all'
 
-      expect(getMainFeedUrl(value, [deviantart])).toBeUndefined()
+      expect(getMainFeedUrl(value, [deviantart])).toBe(expected)
     })
 
-    it('should return undefined for the daily deviations feed', () => {
+    it('should keep the daily deviations feed', () => {
       const value = 'https://backend.deviantart.com/rss.xml?q=special:dd'
 
-      expect(getMainFeedUrl(value, [deviantart])).toBeUndefined()
+      expect(getMainFeedUrl(value, [deviantart])).toBe(value)
     })
 
     it('should return undefined for the journal query that serves the Popular feed', () => {

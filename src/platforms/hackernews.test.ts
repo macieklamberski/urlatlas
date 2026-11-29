@@ -11,7 +11,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://news.ycombinator.com/showrss', { key: 'hackernews:show' }],
   ['http://news.ycombinator.com/showrss', { key: 'hackernews:show' }],
   ['https://news.ycombinator.com/bigrss', { key: 'hackernews:front-full' }],
-  ['http://news.ycombinator.com/bigrss/', { key: 'hackernews:front-full' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -20,10 +19,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://news.ycombinator.com/bigrss', 'https://news.ycombinator.com/bigrss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://news.ycombinator.com/rss',
   'https://news.ycombinator.com/showrss',
   'https://news.ycombinator.com/bigrss',
+]
+
+const feedLeftAloneUrls = [
+  'http://news.ycombinator.com/bigrss/',
   'http://news.ycombinator.com/show',
 ]
 
@@ -33,10 +36,10 @@ const pageCases: Array<PageCase> = [
   ['https://news.ycombinator.com', 'home', {}],
   ['https://news.ycombinator.com/news', 'home', {}],
   ['https://news.ycombinator.com/item?id=12345', 'home', {}],
-  ['https://news.ycombinator.com/show/', 'show', {}],
+  ['https://news.ycombinator.com/show/', 'home', {}],
   ['https://news.ycombinator.com/shownew', 'show', {}],
-  ['https://news.ycombinator.com/shownew/', 'show', {}],
-  ['https://news.ycombinator.com/Show', 'show', {}],
+  ['https://news.ycombinator.com/shownew/', 'home', {}],
+  ['https://news.ycombinator.com/Show', 'home', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -123,6 +126,10 @@ describe('hackernews', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [hackernews])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [hackernews])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

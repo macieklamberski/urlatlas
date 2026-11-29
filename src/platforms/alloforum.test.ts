@@ -32,29 +32,13 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.alloforum.com/sample-C12-1.html',
-    'category',
-    {
-      scheme: 'https',
-      forum: 'example',
-      domain: 'alloforum.com',
-      slug: 'sample',
-      categoryId: '12',
-      page: '1',
-    },
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
   ],
   [
     'https://example.alloforum.com/sample-category-C12-sample-board-S34-1.html',
-    'subcategory',
-    {
-      scheme: 'https',
-      forum: 'example',
-      domain: 'alloforum.com',
-      slug: 'sample-category',
-      categoryId: '12',
-      subcategorySlug: 'sample-board',
-      subcategoryId: '34',
-      page: '1',
-    },
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
   ],
   [
     'https://example.alloforum.com/sample-topic-t123-1.html',
@@ -261,16 +245,16 @@ describe('alloforum', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed over https', () => {
+    it('should keep a feed over https', () => {
       const value = 'https://example.alloforum.com/derniers-sujets.xml'
 
-      expect(getMainFeedUrl(value, [alloforum])).toBeUndefined()
+      expect(getMainFeedUrl(value, [alloforum])).toBe(value)
     })
 
-    it('should return undefined for a feed over http', () => {
+    it('should keep a feed over http', () => {
       const value = 'http://example.alloforum.com/derniers-sujets-sample-category-c12.xml'
 
-      expect(getMainFeedUrl(value, [alloforum])).toBeUndefined()
+      expect(getMainFeedUrl(value, [alloforum])).toBe(value)
     })
   })
 

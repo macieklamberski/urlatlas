@@ -59,6 +59,6 @@ const pages = pageRows([
 
 export const bearblog = {
   hosts,
-  feeds: defineFeedUrls('bearblog', feeds, { hosts }),
+  feeds: defineFeedUrls('bearblog', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

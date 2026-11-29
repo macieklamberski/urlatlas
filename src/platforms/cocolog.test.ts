@@ -32,12 +32,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.way-nifty.com/blog/atom.xml', { key: 'cocolog:posts', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.cocolog-nifty.com/blog/atom.xml',
   'http://example.cocolog-nifty.com/blog/index.rdf',
   'https://alice.moe-nifty.com/diary/rss.xml',
   'http://example.cocolog-nifty.com/blog/comment-index.rdf',
   'https://example.cocolog-nifty.com/blog/comments.xml',
+]
+
+const feedLeftAloneUrls = [
   'https://example.cocolog-nifty.com/blog/',
   'https://example.com/blog/atom.xml',
 ]
@@ -269,6 +272,10 @@ describe('cocolog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [cocolog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [cocolog])).toBeUndefined()
     })

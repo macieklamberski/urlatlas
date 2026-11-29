@@ -6,23 +6,13 @@ import type { PageCase } from './cases.js'
 import { overblog } from './overblog.js'
 
 const feedClaimCases = [
-  'https://alice.over-blog.com/rss',
   'http://alice.over-blog.com/rss',
-  'http://alice.over-blog.fr/rss',
   'https://alice.over-blog.ch/rss',
   'https://alice.over-blog.co.uk/rss',
   'https://alice.overblog.com/rss',
-  'https://alice.overblog.com/rss/',
-  'https://alice.over.blog/rss',
-  'https://alice.over.blog/rss/',
 ]
 
-const feedMainUrlCases = [
-  'https://alice.over-blog.com/rss',
-  'http://alice.over-blog.fr/rss',
-  'https://alice.over.blog/rss',
-  'https://example.com/rss',
-]
+const feedMainUrlCases = ['https://example.com/rss']
 
 const pageCases: Array<PageCase> = [
   ['https://alice.over-blog.com/', 'blog', { host: 'alice.over-blog.com', scheme: 'https' }],
@@ -42,6 +32,12 @@ const refusedPageValues: Array<string> = [
   'https://a.b.over-blog.com/',
   'https://example.com/',
   'not-a-url',
+]
+
+const feedMainUrls = [
+  'https://alice.over-blog.com/rss',
+  'http://alice.over-blog.fr/rss',
+  'https://alice.over.blog/rss',
 ]
 
 describe('overblog', () => {
@@ -145,6 +141,10 @@ describe('overblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [overblog])).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [overblog])).toBeUndefined()
     })

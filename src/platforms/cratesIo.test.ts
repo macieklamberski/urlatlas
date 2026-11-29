@@ -26,7 +26,6 @@ const pageCases: Array<PageCase> = [
   ['https://crates.io/crates/example-crate', 'crate', { crate: 'example-crate' }],
   ['https://crates.io/crates/example_crate', 'crate', { crate: 'example_crate' }],
   ['https://crates.io/crates/example-crate/1.0.0', 'crate', { crate: 'example-crate' }],
-  ['https://crates.io/Crates/Example', 'crate', { crate: 'Example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -36,6 +35,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://crates.io/crates',
   'not-a-url',
+  'https://crates.io/Crates/Example',
 ]
 
 describe('cratesIo', () => {
@@ -168,10 +168,10 @@ describe('cratesIo', () => {
       expect(getMainFeedUrl(value, [cratesIo])).toBe(expected)
     })
 
-    it('should return undefined for a releases feed over https', () => {
+    it('should keep a releases feed over https', () => {
       const value = 'https://static.crates.io/rss/crates/example.xml'
 
-      expect(getMainFeedUrl(value, [cratesIo])).toBeUndefined()
+      expect(getMainFeedUrl(value, [cratesIo])).toBe(value)
     })
 
     it('should return undefined for a feed path on the page host', () => {

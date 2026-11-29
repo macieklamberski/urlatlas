@@ -42,7 +42,11 @@ const pages = pageRows([
 
 export const prose = {
   hosts,
-  feeds: defineFeedUrls('prose', feeds, { hosts, isWwwTenant: true }),
+  feeds: defineFeedUrls('prose', feeds, {
+    hosts,
+    isWwwTenant: true,
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, {
     hosts,
     isWwwTenant: true,

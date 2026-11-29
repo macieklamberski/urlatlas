@@ -286,16 +286,16 @@ describe('hatenaFotolife', () => {
       expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(expected)
     })
 
-    it('should return undefined for a photos feed already on its main URL', () => {
+    it('should keep a photos feed already on its main URL', () => {
       const value = 'https://f.hatena.ne.jp/alice_photos/rss'
 
-      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(value)
     })
 
-    it('should return undefined for the newest photos feed already on its main URL', () => {
+    it('should keep the newest photos feed already on its main URL', () => {
       const value = 'https://f.hatena.ne.jp/userlist?mode=rss'
 
-      expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(value)
     })
 
     it('should return undefined for a user page over http', () => {

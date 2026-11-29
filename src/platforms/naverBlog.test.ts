@@ -49,13 +49,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://rss.blog.naver.com/bob74.xml',
   'https://rss.blog.naver.com/alice.xml?rss=1.0',
   'https://rss.blog.naver.com/alice.xml?atom=0.3',
-  'https://blog.naver.com/prologue',
-  'https://example.com/prologue',
 ]
+
+const feedLeftAloneUrls = ['https://blog.naver.com/prologue', 'https://example.com/prologue']
 
 const pageCases: Array<PageCase> = [
   [
@@ -271,6 +271,10 @@ describe('naverBlog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [naverBlog])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [naverBlog])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

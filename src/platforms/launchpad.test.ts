@@ -312,8 +312,8 @@ describe('launchpad', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [launchpad])).toBeUndefined()
+    it.each(feedMainUrlCases)('should keep %s', (value) => {
+      expect(getMainFeedUrl(value, [launchpad])).toBe(value)
     })
 
     it('should return undefined for a project page', () => {

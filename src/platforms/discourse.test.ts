@@ -421,14 +421,14 @@ describe('discourse', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
+    it.each(feedLeftAloneUrls)('should keep %s', (value) => {
+      expect(getMainFeedUrl(value, [discourse])).toBe(value)
     })
 
-    it('should return undefined for the latest topics feed already on its main URL', () => {
+    it('should keep the latest topics feed already on its main URL', () => {
       const value = 'https://example.discourse.group/latest.rss'
 
-      expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
+      expect(getMainFeedUrl(value, [discourse])).toBe(value)
     })
 
     it('should return undefined for a word in place of the topic id', () => {

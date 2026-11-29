@@ -6,10 +6,10 @@ import { vbulletin, vbulletinLegacy } from './vbulletin.js'
 const feedValues: Array<string> = [
   'https://example.com/external?type=rss2',
   'https://example.com/forum/external?type=rss2&nodeid=12',
-  'https://example.com/forum/external?nodeid=12&type=rss2',
+  'https://example.com/forum/external?type=rss2&nodeid=12',
   'https://example.com/external.php?type=RSS2',
   'https://example.com/forum/external.php?type=RSS2&forumids=12',
-  'https://example.com/forum/external.php?forumids=12&type=RSS2',
+  'https://example.com/forum/external.php?type=RSS2&forumids=12',
   'https://example.com/forum/forumdisplay.php?f=12',
 ]
 
@@ -27,7 +27,7 @@ describe('vbulletin', () => {
         host: 'example.com',
         forumId: '12',
       }
-      const expected = 'https://example.com/external?nodeid=12&type=rss2'
+      const expected = 'https://example.com/external?type=rss2&nodeid=12'
 
       expect(vbulletin.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
@@ -39,7 +39,7 @@ describe('vbulletin', () => {
         base: ['forum'],
         forumId: '12',
       }
-      const expected = 'https://example.com/forum/external?nodeid=12&type=rss2'
+      const expected = 'https://example.com/forum/external?type=rss2&nodeid=12'
 
       expect(vbulletin.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
@@ -95,7 +95,7 @@ describe('vbulletin', () => {
         forumId: '12',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/external?nodeid=12&type=rss2',
+        uri: 'https://example.com/external?type=rss2&nodeid=12',
         hint: { key: 'vbulletin:forum' },
       }
 
@@ -133,7 +133,7 @@ describe('vbulletin', () => {
         base: ['forum'],
         forumId: '12',
       }
-      const expected = 'https://example.com/forum/external?nodeid=12&type=rss2'
+      const expected = 'https://example.com/forum/external?type=rss2&nodeid=12'
       const pageFeeds = vbulletin.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
@@ -161,7 +161,7 @@ describe('vbulletinLegacy', () => {
         host: 'example.com',
         forumId: '12',
       }
-      const expected = 'https://example.com/external.php?forumids=12&type=RSS2'
+      const expected = 'https://example.com/external.php?type=RSS2&forumids=12'
 
       expect(vbulletinLegacy.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
@@ -173,7 +173,7 @@ describe('vbulletinLegacy', () => {
         base: ['forum'],
         forumId: '12',
       }
-      const expected = 'https://example.com/forum/external.php?forumids=12&type=RSS2'
+      const expected = 'https://example.com/forum/external.php?type=RSS2&forumids=12'
 
       expect(vbulletinLegacy.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
@@ -223,7 +223,7 @@ describe('vbulletinLegacy', () => {
         forumId: '12',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/external.php?forumids=12&type=RSS2',
+        uri: 'https://example.com/external.php?type=RSS2&forumids=12',
         hint: { key: 'vbulletin:forum' },
       }
 

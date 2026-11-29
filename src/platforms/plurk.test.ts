@@ -144,16 +144,16 @@ describe('plurk', () => {
       expect(getMainFeedUrl(value, [plurk])).toBe(expected)
     })
 
-    it('should return undefined for a plurks feed already on its main URL', () => {
+    it('should keep a plurks feed already on its main URL', () => {
       const value = 'https://www.plurk.com/alice.xml'
 
-      expect(getMainFeedUrl(value, [plurk])).toBeUndefined()
+      expect(getMainFeedUrl(value, [plurk])).toBe(value)
     })
 
-    it('should return undefined for a responses feed already on its main URL', () => {
+    it('should keep a responses feed already on its main URL', () => {
       const value = 'https://www.plurk.com/p/abc123.xml'
 
-      expect(getMainFeedUrl(value, [plurk])).toBeUndefined()
+      expect(getMainFeedUrl(value, [plurk])).toBe(value)
     })
 
     it('should return undefined for another host', () => {

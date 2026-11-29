@@ -222,16 +222,16 @@ describe('soundcloud', () => {
       expect(getMainFeedUrl(value, [soundcloud])).toBe(expected)
     })
 
-    it('should return undefined for a tracks feed already on its main URL', () => {
+    it('should keep a tracks feed already on its main URL', () => {
       const value = 'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss'
 
-      expect(getMainFeedUrl(value, [soundcloud])).toBeUndefined()
+      expect(getMainFeedUrl(value, [soundcloud])).toBe(value)
     })
 
-    it('should return undefined for a playlist feed already on its main URL', () => {
+    it('should keep a playlist feed already on its main URL', () => {
       const value = 'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss'
 
-      expect(getMainFeedUrl(value, [soundcloud])).toBeUndefined()
+      expect(getMainFeedUrl(value, [soundcloud])).toBe(value)
     })
 
     it('should return undefined for a user feed with a word in place of the id', () => {

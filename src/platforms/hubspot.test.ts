@@ -223,22 +223,22 @@ describe('hubspot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a blog feed over http', () => {
+    it('should keep a blog feed over http', () => {
       const value = 'http://12345.hs-sites.com/rss.xml'
 
-      expect(getMainFeedUrl(value, [hubspot])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hubspot])).toBe(value)
     })
 
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://12345.hs-sites.com/rss.xml'
 
-      expect(getMainFeedUrl(value, [hubspot])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hubspot])).toBe(value)
     })
 
-    it('should return undefined for a topic feed, which is no alias of the tag feed', () => {
+    it('should keep a topic feed, which is no alias of the tag feed', () => {
       const value = 'https://12345.hs-sites.com/topic/news/rss.xml'
 
-      expect(getMainFeedUrl(value, [hubspot])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hubspot])).toBe(value)
     })
 
     it('should return undefined for a feed on a custom domain', () => {

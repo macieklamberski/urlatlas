@@ -26,13 +26,13 @@ const pages = pageRows([
     aliases: ['{scheme}://{host}/{postId}.html'],
     checks: { postId: digitsRegex },
   },
-  { key: 'tag', main: '{scheme}://{host}/tag{/tag*}' },
+  { key: 'tag', main: '{scheme}://{host}/tag/{+tag}' },
   { key: 'tag', main: '{scheme}://{host}?tag={tag}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const sapoBlogs = {
   hosts,
-  feeds: defineFeedUrls('sapo-blogs', feeds, { hosts }),
+  feeds: defineFeedUrls('sapo-blogs', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

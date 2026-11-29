@@ -142,22 +142,22 @@ describe('blogia', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a posts feed over https', () => {
+    it('should keep a posts feed over https', () => {
       const value = 'https://alice.blogia.com/feed.xml'
 
-      expect(getMainFeedUrl(value, [blogia])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogia])).toBe(value)
     })
 
-    it('should return undefined for a posts feed over http', () => {
+    it('should keep a posts feed over http', () => {
       const value = 'http://alice.blogia.com/feed.xml'
 
-      expect(getMainFeedUrl(value, [blogia])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogia])).toBe(value)
     })
 
-    it('should return undefined for a comments feed over http', () => {
+    it('should keep a comments feed over http', () => {
       const value = 'http://alice.blogia.com/comentarios.xml'
 
-      expect(getMainFeedUrl(value, [blogia])).toBeUndefined()
+      expect(getMainFeedUrl(value, [blogia])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

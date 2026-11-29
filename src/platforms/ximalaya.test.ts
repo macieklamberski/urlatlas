@@ -22,7 +22,6 @@ const pageCases: Array<PageCase> = [
   ['https://www.ximalaya.com/album/1', 'album', { albumId: '1' }],
   ['https://www.ximalaya.com/album/203355', 'album', { albumId: '203355' }],
   ['https://ximalaya.com/album/203355', 'album', { albumId: '203355' }],
-  ['https://www.ximalaya.com/Album/203355', 'album', { albumId: '203355' }],
   ['https://www.ximalaya.com/album/203355/track/12345', 'album', { albumId: '203355' }],
   [
     'https://www.ximalaya.com/61425525/album/6912905',
@@ -40,6 +39,7 @@ const refusedPageValues: Array<string> = [
   'https://www.ximalaya.com/category/1',
   'https://www.ximalaya.com/album/abc',
   'not-a-url',
+  'https://www.ximalaya.com/Album/203355',
 ]
 
 describe('ximalaya', () => {
@@ -111,10 +111,10 @@ describe('ximalaya', () => {
       expect(getMainFeedUrl(value, [ximalaya])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on www over https', () => {
+    it('should keep a feed already on www over https', () => {
       const value = 'https://www.ximalaya.com/album/12345.xml'
 
-      expect(getMainFeedUrl(value, [ximalaya])).toBeUndefined()
+      expect(getMainFeedUrl(value, [ximalaya])).toBe(value)
     })
 
     it('should return undefined for an album page', () => {

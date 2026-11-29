@@ -186,16 +186,16 @@ describe('hatenaAntenna', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an antenna feed already on its main URL', () => {
+    it('should keep an antenna feed already on its main URL', () => {
       const value = 'http://a.hatena.ne.jp/alice/rss'
 
-      expect(getMainFeedUrl(value, [hatenaAntenna])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hatenaAntenna])).toBe(value)
     })
 
-    it('should return undefined for a group feed already on its main URL', () => {
+    it('should keep a group feed already on its main URL', () => {
       const value = 'http://a.hatena.ne.jp/alice/rss?gid=12345'
 
-      expect(getMainFeedUrl(value, [hatenaAntenna])).toBeUndefined()
+      expect(getMainFeedUrl(value, [hatenaAntenna])).toBe(value)
     })
 
     it('should return undefined for an antenna page', () => {

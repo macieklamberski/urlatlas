@@ -35,12 +35,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.producthunt.com/products/notion', 'product', { slug: 'notion' }],
-  ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
+  ['https://www.producthunt.com/Products/notion', 'home', {}],
   ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/products/notion/reviews', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
-  ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
+  ['https://www.producthunt.com/Topics/productivity', 'home', {}],
   ['https://www.producthunt.com/', 'home', {}],
   ['https://www.producthunt.com/topics', 'home', {}],
   ['https://www.producthunt.com/topics/productivity/launches', 'home', {}],
@@ -139,22 +139,23 @@ describe('producthunt', () => {
       expect(getMainFeedUrl(value, [producthunt])).toBe(expected)
     })
 
-    it('should return undefined for the products feed already on its main URL', () => {
+    it('should keep the products feed already on its main URL', () => {
       const value = 'https://www.producthunt.com/feed'
 
-      expect(getMainFeedUrl(value, [producthunt])).toBeUndefined()
+      expect(getMainFeedUrl(value, [producthunt])).toBe(value)
     })
 
-    it('should return undefined for a category feed already on its main URL', () => {
+    it('should keep a category feed already on its main URL', () => {
       const value = 'https://www.producthunt.com/feed?category=example'
 
-      expect(getMainFeedUrl(value, [producthunt])).toBeUndefined()
+      expect(getMainFeedUrl(value, [producthunt])).toBe(value)
     })
 
-    it('should return undefined for the products feed with a trailing slash', () => {
+    it('should write the products feed with a trailing slash as its main URL', () => {
       const value = 'https://producthunt.com/feed/'
+      const expected = 'https://www.producthunt.com/feed'
 
-      expect(getMainFeedUrl(value, [producthunt])).toBeUndefined()
+      expect(getMainFeedUrl(value, [producthunt])).toBe(expected)
     })
 
     it('should return undefined for a feed on another host', () => {

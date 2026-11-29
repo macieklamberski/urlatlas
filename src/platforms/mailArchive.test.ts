@@ -23,10 +23,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'mail-archive:list', format: 'rss' },
   ],
   [
-    'https://mail-archive.com/alice@example.org/maillist.xml/',
-    { key: 'mail-archive:list', format: 'rss' },
-  ],
-  [
     'https://mail-archive.com/alice@example.org/maillist.rdf',
     { key: 'mail-archive:list', format: 'rdf' },
   ],
@@ -35,6 +31,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'mail-archive:list', format: 'rdf' },
   ],
 ]
+
+const feedLeftAloneUrls = ['https://mail-archive.com/alice@example.org/maillist.xml/']
 
 const feedUnchangedValues: Array<string> = [
   'https://www.mail-archive.com/alice@example.org/maillist.xml',
@@ -233,8 +231,12 @@ describe('mailArchive', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [mailArchive])).toBeUndefined()
+    })
+
+    it.each(feedUnchangedValues)('should keep %s', (value) => {
+      expect(getMainFeedUrl(value, [mailArchive])).toBe(value)
     })
 
     it('should return undefined for a feed path on another host', () => {

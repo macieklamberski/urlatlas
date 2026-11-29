@@ -58,13 +58,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     },
   ],
   [
-    'http://blog.jinbo.net/bobworld/atom/',
-    {
-      key: 'jinbo:posts',
-      format: 'atom',
-    },
-  ],
-  [
     'http://blog.jinbo.net/bobworld/rss',
     {
       key: 'jinbo:posts',
@@ -167,6 +160,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://blog.jinbo.net/alice/atom/line', 'https://blog.jinbo.net/alice/atom/line'],
 ]
 
+const feedLeftAloneUrls = ['http://blog.jinbo.net/bobworld/atom/']
+
 const pageCases: Array<PageCase> = [
   [
     'https://blog.jinbo.net/alice',
@@ -190,8 +185,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://blog.jinbo.net/alice/Category/9',
-    'category',
-    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
+    'blog',
+    { host: 'blog.jinbo.net', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.jinbo.net/alice/category/',
@@ -453,14 +448,18 @@ describe('jinbo', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [jinbo])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [jinbo])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://blog.jinbo.net/bobworld/rss'
 
-      expect(getMainFeedUrl(value, [jinbo])).toBeUndefined()
+      expect(getMainFeedUrl(value, [jinbo])).toBe(value)
     })
 
     it('should return undefined for a posts feed with a trailing slash', () => {

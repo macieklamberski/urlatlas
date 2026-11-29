@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggo } from './bloggo.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dave.bloggo.nu/feed/', { key: 'bloggo:posts' }],
@@ -15,10 +15,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://dave.bloggo.nu/feed/',
-  'http://bobchess.bloggo.nu/feed',
   'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/',
+]
+
+const feedLeftAloneUrls = [
   'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/',
   'https://example.com/feed/',
 ]
@@ -52,6 +54,10 @@ const refusedPageValues: Array<string> = [
   'https://example.com/Min-forsta-resa/',
   'https://example.com/',
   'not-a-url',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://bobchess.bloggo.nu/feed', 'http://bobchess.bloggo.nu/feed/'],
 ]
 
 describe('bloggo', () => {
@@ -158,6 +164,14 @@ describe('bloggo', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [bloggo])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [bloggo])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggo])).toBeUndefined()
     })

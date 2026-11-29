@@ -25,10 +25,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wildapricot.org/widget/page-12345/RSS', { key: 'wild-apricot:page' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
   'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
   'https://alice.wildapricot.org/page-12345/RSS',
+]
+
+const feedLeftAloneUrls = [
   'https://alice.wildapricot.org/news/RSS',
   'https://alice.wildapricot.org/widget/Events/RSS',
   'http://example.com/page-12345/BlogPost/67890/RSS',
@@ -36,7 +39,6 @@ const feedLeftAloneUrls = [
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/news', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
-  ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/Club-News?skip=10',
     'module',
@@ -50,7 +52,7 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
 ]
 
-const refusedAnyHostPageValues: Array<string> = ['not-a-url']
+const refusedAnyHostPageValues: Array<string> = ['not-a-url', 'https://example.org/news/']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
@@ -347,6 +349,10 @@ describe('wildApricot', () => {
       const expected = 'https://alice.wildapricot.org/page-12345/RSS'
 
       expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [wildApricot])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

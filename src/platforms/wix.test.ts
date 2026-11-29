@@ -8,7 +8,6 @@ import { wix } from './wix.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wixsite.com/mysite/blog-feed.xml', { key: 'wix:blog' }],
   ['http://alice.wixsite.com/mysite/blog-feed.xml', { key: 'wix:blog' }],
-  ['https://alice.wixsite.com/mysite/blog-feed.xml/', { key: 'wix:blog' }],
   ['https://alice.wixsite.com/mysite/blog-feed.xml?lang=en', { key: 'wix:blog' }],
   ['https://alice.wixsite.com/mysite/de/blog-feed.xml', { key: 'wix:blog' }],
   ['https://alice.wixsite.com/mysite/blog/blog-feed.xml', { key: 'wix:blog' }],
@@ -26,6 +25,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.wixstudio.com/mysite/blog-feed.xml',
   ],
 ]
+
+const feedLeftAloneUrls = ['https://alice.wixsite.com/mysite/blog-feed.xml/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -226,20 +227,24 @@ describe('wix', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [wix])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [wix])).toBe(expected)
     })
 
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://alice.wixsite.com/mysite/blog-feed.xml'
 
-      expect(getMainFeedUrl(value, [wix])).toBeUndefined()
+      expect(getMainFeedUrl(value, [wix])).toBe(value)
     })
 
-    it('should return undefined for a blog feed over http', () => {
+    it('should keep a blog feed over http', () => {
       const value = 'http://alice.wixsite.com/mysite/blog-feed.xml'
 
-      expect(getMainFeedUrl(value, [wix])).toBeUndefined()
+      expect(getMainFeedUrl(value, [wix])).toBe(value)
     })
 
     it('should return undefined for a blog feed at the root of a wixsite.com account', () => {

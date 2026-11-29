@@ -27,11 +27,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://sandysprings.bubblelife.com/Community/SuperPlotter',
-    'community',
-    { host: 'sandysprings.bubblelife.com', community: 'SuperPlotter', scheme: 'https' },
-  ],
-  [
     'https://denver.bubblelife.com/community/denver_ireporter/library/35828711',
     'library',
     {
@@ -101,13 +96,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
-    'library',
-    {
-      host: 'denver.bubblelife.com',
-      community: 'Denver_IReporter',
-      id: '35828711',
-      scheme: 'https',
-    },
+    'community',
+    { host: 'denver.bubblelife.com', community: 'Denver_IReporter', scheme: 'https' },
   ],
   [
     'https://denver.bubblelife.com/community/denver_ireporter/library/35828711/type/rssinfo',
@@ -137,6 +127,7 @@ const refusedPageValues: Array<string> = [
   'https://bubblelife.com/community/superplotter',
   'https://example.com/community/superplotter',
   'not-a-url',
+  'https://sandysprings.bubblelife.com/Community/SuperPlotter',
 ]
 
 describe('bubblelife', () => {
@@ -159,11 +150,10 @@ describe('bubblelife', () => {
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return the library hint for an uppercase feed path', () => {
+    it('should return undefined for a library feed with an uppercase feed path', () => {
       const value = 'https://example.bubblelife.com/RSS?C=35660940'
-      const expected: FeedHint = { key: 'bubblelife:library' }
 
-      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return the topic hint for a topic feed with the parameters reordered', () => {
@@ -341,16 +331,16 @@ describe('bubblelife', () => {
       expect(getMainFeedUrl(value, [bubblelife])).toBe(expected)
     })
 
-    it('should return undefined for a library feed over https', () => {
+    it('should keep a library feed over https', () => {
       const value = 'https://example.bubblelife.com/rss?c=12345'
 
-      expect(getMainFeedUrl(value, [bubblelife])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bubblelife])).toBe(value)
     })
 
-    it('should return undefined for a library feed over http', () => {
+    it('should keep a library feed over http', () => {
       const value = 'http://example.bubblelife.com/rss?c=12345'
 
-      expect(getMainFeedUrl(value, [bubblelife])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bubblelife])).toBe(value)
     })
   })
 

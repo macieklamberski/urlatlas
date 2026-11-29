@@ -9,17 +9,25 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['http://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://www.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
-  ['https://rubygems.org/gems/example/versions.atom/', { key: 'rubygems:versions' }],
   ['https://rubygems.org/gems/Example_Gem/versions.atom', { key: 'rubygems:versions' }],
   ['https://index.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://bundler.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['http://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://www.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
-  ['https://rubygems.org/gems.atom/', { key: 'rubygems:latest-gems' }],
   ['https://index.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://bundler.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef', { key: 'rubygems:dashboard' }],
+]
+
+const feedMainUrls = [
+  'https://rubygems.org/gems/example/versions.atom',
+  'https://index.rubygems.org/gems/example/versions.atom',
+  'https://bundler.rubygems.org/gems/example/versions.atom',
+  'https://rubygems.org/gems.atom',
+  'https://index.rubygems.org/gems.atom',
+  'https://bundler.rubygems.org/gems.atom',
+  'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef',
 ]
 
 const feedPageValues: Array<string> = [
@@ -48,16 +56,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.rubygems.org/gems.atom', 'https://rubygems.org/gems.atom'],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://rubygems.org/gems/example/versions.atom',
-  'https://index.rubygems.org/gems/example/versions.atom',
-  'https://bundler.rubygems.org/gems/example/versions.atom',
-  'https://rubygems.org/gems.atom',
-  'https://index.rubygems.org/gems.atom',
-  'https://bundler.rubygems.org/gems.atom',
-  'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef',
-  'https://rubygems.org/gems/example',
+const feedLeftAloneUrls = [
+  'https://rubygems.org/gems/example/versions.atom/',
+  'https://rubygems.org/gems.atom/',
 ]
+
+const feedUnchangedValues: Array<string> = ['https://rubygems.org/gems/example']
 
 const pageCases: Array<PageCase> = [
   ['https://rubygems.org/gems/RedCloth', 'gem', { gem: 'RedCloth' }],
@@ -65,7 +69,7 @@ const pageCases: Array<PageCase> = [
   ['https://rubygems.org/gems/example', 'gem', { gem: 'example' }],
   ['https://rubygems.org/gems/example-gem', 'gem', { gem: 'example-gem' }],
   ['https://rubygems.org/gems/example_gem/versions/1.0.0', 'gem', { gem: 'example_gem' }],
-  ['https://rubygems.org/Gems/ExampleGem', 'gem', { gem: 'ExampleGem' }],
+  ['https://rubygems.org/Gems/ExampleGem', 'home', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -178,6 +182,14 @@ describe('rubygems', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [rubygems])).toBe(value)
+    })
+
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [rubygems])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [rubygems])).toBe(expected)
     })

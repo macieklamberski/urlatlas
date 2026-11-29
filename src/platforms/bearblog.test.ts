@@ -33,6 +33,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://alice.bearblog.dev/feed/?q=bearblog&type=rss',
+    'https://alice.bearblog.dev/feed/?type=rss&q=bearblog',
+  ],
   ['http://bearblog.dev/discover/feed/', 'https://bearblog.dev/discover/feed/'],
   ['https://alice.bearblog.dev/atom/', 'https://alice.bearblog.dev/feed/'],
   ['https://alice.bearblog.dev/atom.xml', 'https://alice.bearblog.dev/feed/'],
@@ -56,19 +60,19 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://example.bearblog.dev/rss/?q=example',
-    'http://example.bearblog.dev/feed/?q=example&type=rss',
+    'http://example.bearblog.dev/feed/?type=rss&q=example',
   ],
   [
     'https://example.bearblog.dev/rss.xml?q=example',
-    'https://example.bearblog.dev/feed/?q=example&type=rss',
+    'https://example.bearblog.dev/feed/?type=rss&q=example',
   ],
   [
     'https://alice.bearblog.dev/feed/?type=rss&q=psychology',
-    'https://alice.bearblog.dev/feed/?q=psychology&type=rss',
+    'https://alice.bearblog.dev/feed/?type=rss&q=psychology',
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://bearblog.dev/discover/feed/',
   'https://bearblog.dev/discover/feed/?type=rss',
   'https://bearblog.dev/discover/feed/?newest=True',
@@ -76,10 +80,9 @@ const feedLeftAloneUrls = [
   'http://bob.bearblog.dev/feed/',
   'https://alice.bearblog.dev/feed/?type=rss',
   'https://alice.bearblog.dev/feed/?q=psychology',
-  'https://alice.bearblog.dev/feed/?q=bearblog&type=rss',
-  'https://bob.bearblog.dev/blog/',
-  'https://example.com/feed/',
 ]
+
+const feedLeftAloneUrls = ['https://bob.bearblog.dev/blog/', 'https://example.com/feed/']
 
 const pageCases: Array<PageCase> = [
   ['https://bearblog.dev/', 'discover', {}],
@@ -217,7 +220,7 @@ describe('bearblog', () => {
     it('should build the RSS feed of a tag with its query sorted by name', () => {
       const value = 'https://alice.bearblog.dev/blog/?q=psychology'
       const params = { tag: 'psychology' }
-      const expected = 'https://alice.bearblog.dev/feed/?q=psychology&type=rss'
+      const expected = 'https://alice.bearblog.dev/feed/?type=rss&q=psychology'
       const pageFeeds = bearblog.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
@@ -296,7 +299,7 @@ describe('bearblog', () => {
       const params = { tag: 'example' }
       const expected: FeedEntry = {
         uri: [
-          'https://alice.bearblog.dev/feed/?q=example&type=rss',
+          'https://alice.bearblog.dev/feed/?type=rss&q=example',
           'https://alice.bearblog.dev/rss/?q=example',
           'https://alice.bearblog.dev/rss.xml?q=example',
         ],
@@ -311,6 +314,10 @@ describe('bearblog', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [bearblog])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [bearblog])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

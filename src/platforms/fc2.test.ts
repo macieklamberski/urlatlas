@@ -14,7 +14,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.fc2.net/?xml', { key: 'fc2:posts' }],
   ['https://alice.blog.fc2.com/?xml&comment', { key: 'fc2:comments' }],
   ['https://alice.blog26.fc2.com/?comment=&xml=', { key: 'fc2:comments' }],
-  ['https://alice.fc2.net/?comment&xml', { key: 'fc2:comments' }],
+  ['https://alice.fc2.net/?xml&comment', { key: 'fc2:comments' }],
   ['https://alice.blog.fc2.com/?xml&trackback', { key: 'fc2:trackbacks' }],
   ['https://alice.fc2.net/?trackback&xml', { key: 'fc2:trackbacks' }],
   ['http://alice.blog26.fc2.com/?trackback=&xml=', { key: 'fc2:trackbacks' }],
@@ -28,16 +28,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedBuildCases: Array<[Fc2Key, UrlValues, string]> = [
   ['posts', {}, 'https://alice.blog.fc2.com/?xml'],
-  ['comments', {}, 'https://alice.blog.fc2.com/?comment&xml'],
-  ['trackbacks', {}, 'https://alice.blog.fc2.com/?trackback&xml'],
-  ['category', { category: '12' }, 'https://alice.blog.fc2.com/?category=12&xml'],
-  ['tag', { tag: 'travel' }, 'https://alice.blog.fc2.com/?utag=travel&xml'],
+  ['comments', {}, 'https://alice.blog.fc2.com/?xml&comment'],
+  ['trackbacks', {}, 'https://alice.blog.fc2.com/?xml&trackback'],
+  ['category', { category: '12' }, 'https://alice.blog.fc2.com/?xml&category=12'],
+  ['tag', { tag: 'travel' }, 'https://alice.blog.fc2.com/?xml&utag=travel'],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.blog.fc2.com/?xml=', 'https://alice.blog.fc2.com/?xml'],
   ['http://alice.blog26.fc2.com/?xml=', 'http://alice.blog26.fc2.com/?xml'],
-  ['https://alice.blog26.fc2.com/?comment=&xml=', 'https://alice.blog26.fc2.com/?comment&xml'],
+  ['https://alice.blog26.fc2.com/?comment=&xml=', 'https://alice.blog26.fc2.com/?xml&comment'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -197,7 +197,7 @@ describe('fc2', () => {
 
     it('should build the feed on an fc2.net host', () => {
       const value = 'https://alice.fc2.net/'
-      const expected = 'https://alice.fc2.net/?comment&xml'
+      const expected = 'https://alice.fc2.net/?xml&comment'
       const pageFeeds = fc2.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('comments')).toBe(expected)
@@ -205,7 +205,7 @@ describe('fc2', () => {
 
     it('should encode a space and an & in a tag', () => {
       const value = { tag: 'black cats&dogs' }
-      const expected = 'https://alice.blog.fc2.com/?utag=black%20cats%26dogs&xml'
+      const expected = 'https://alice.blog.fc2.com/?xml&utag=black%20cats%26dogs'
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
       expect(pageFeeds?.getFeedUrl('tag', value)).toBe(expected)
@@ -236,7 +236,7 @@ describe('fc2', () => {
     it('should return the category feed of a blog with its hint', () => {
       const value = { category: '12' }
       const expected: FeedEntry = {
-        uri: 'https://alice.blog.fc2.com/?category=12&xml',
+        uri: 'https://alice.blog.fc2.com/?xml&category=12',
         hint: { key: 'fc2:category' },
       }
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/blog-category-12.html')
@@ -250,22 +250,22 @@ describe('fc2', () => {
       expect(getMainFeedUrl(value, [fc2])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://alice.blog.fc2.com/?xml'
 
-      expect(getMainFeedUrl(value, [fc2])).toBeUndefined()
+      expect(getMainFeedUrl(value, [fc2])).toBe(value)
     })
 
-    it('should return undefined for a posts feed over http, which is no alias of https', () => {
+    it('should keep a posts feed over http, which is no alias of https', () => {
       const value = 'http://alice.blog26.fc2.com/?xml'
 
-      expect(getMainFeedUrl(value, [fc2])).toBeUndefined()
+      expect(getMainFeedUrl(value, [fc2])).toBe(value)
     })
 
-    it('should return undefined for a trackbacks feed already on its main URL', () => {
-      const value = 'https://alice.fc2.net/?trackback&xml'
+    it('should keep a trackbacks feed already on its main URL', () => {
+      const value = 'https://alice.fc2.net/?xml&trackback'
 
-      expect(getMainFeedUrl(value, [fc2])).toBeUndefined()
+      expect(getMainFeedUrl(value, [fc2])).toBe(value)
     })
 
     it('should return undefined for a post page', () => {

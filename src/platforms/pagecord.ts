@@ -26,6 +26,6 @@ const pages = pageRows([
 
 export const pagecord = {
   hosts,
-  feeds: defineFeedUrls('pagecord', feeds, { hosts }),
+  feeds: defineFeedUrls('pagecord', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

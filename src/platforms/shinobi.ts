@@ -44,6 +44,9 @@ const pages = pageRows([
 
 export const shinobi = {
   hosts,
-  feeds: defineFeedUrls('shinobi', feeds, { hosts }),
+  feeds: defineFeedUrls('shinobi', feeds, {
+    hosts,
+    lenient: { trailingSlash: true, fixedCase: true },
+  }),
   pages: definePageUrls(pages, { hosts: pageHosts }),
 } satisfies Platform

@@ -37,13 +37,17 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://prose.sh/rss.atom', 'https://prose.sh/rss'],
   ['http://prose.sh/rss', 'https://prose.sh/rss'],
   ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
+  ['https://alice.prose.sh/rss/?tag=go', 'https://alice.prose.sh/rss?tag=go'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.prose.sh/rss',
   'http://alice.prose.sh/rss',
   'https://alice.prose.sh/rss?tag=go',
   'https://prose.sh/rss',
+]
+
+const feedLeftAloneUrls = [
   'https://alice.prose.sh/some-article-slug',
   'https://alice.example.com/atom',
 ]
@@ -270,6 +274,10 @@ describe('prose', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [prose])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [prose])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
