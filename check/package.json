@@ -1,5 +1,5 @@
 {
-  "name": "feedintel-check",
+  "name": "urlatlas-check",
   "private": true,
   "type": "module",
   "dependencies": {
