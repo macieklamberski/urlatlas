@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "feedintel",
+      "name": "urlatlas",
       "dependencies": {
         "urlmason": "1.0.0",
       },
@@ -16,7 +16,7 @@
       },
     },
     "check": {
-      "name": "feedintel-check",
+      "name": "urlatlas-check",
       "dependencies": {
         "playwright": "^1.65.0",
       },
@@ -379,7 +379,7 @@
 
     "fdir": ["fdir@6.5.0", "", { "peerDependencies": { "picomatch": "^3 || ^4" }, "optionalPeers": ["picomatch"] }, "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="],
 
-    "feedintel-check": ["feedintel-check@workspace:check"],
+    "urlatlas-check": ["urlatlas-check@workspace:check"],
 
     "feedsmith": ["feedsmith@3.1.0", "", { "dependencies": { "entities": "^7.0.1", "fast-xml-parser": "~5.12.1" } }, "sha512-mE1VYFzNF1GOk89uUAqYBw7khYTO1rPsAusIM4uux4Ksz3RH3IuiDKg1jG/C+GQVsW7uqbXK761KQb1q381Iiw=="],
 
