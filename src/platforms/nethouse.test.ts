@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { nethouse } from './nethouse.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -15,13 +15,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.nethouse.me/articles/rss/', { key: 'nethouse:articles' }],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://alice.nethouse.ru/posts/rss',
-  'http://alice.nethouse.ru/posts/rss',
-  'https://alice.nethouse.me/articles/rss',
-  'http://alice.nethouse.me/articles/rss/',
-  'http://example.com/posts/rss',
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://alice.nethouse.ru/posts/rss/', 'http://alice.nethouse.ru/posts/rss'],
+  ['http://alice.nethouse.me/articles/rss/', 'http://alice.nethouse.me/articles/rss'],
 ]
+
+const feedUnchangedValues: Array<string> = ['http://example.com/posts/rss']
 
 const pageCases: Array<PageCase> = [
   [
@@ -49,6 +48,12 @@ const refusedPageValues: Array<string> = [
   'https://nethouse.ru/',
   'https://example.com/',
   'not-a-url',
+]
+
+const feedMainUrls = [
+  'https://alice.nethouse.ru/posts/rss',
+  'http://alice.nethouse.ru/posts/rss',
+  'https://alice.nethouse.me/articles/rss',
 ]
 
 describe('nethouse', () => {
@@ -165,6 +170,14 @@ describe('nethouse', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [nethouse])).toBe(value)
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [nethouse])).toBe(expected)
+    })
+
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [nethouse])).toBeUndefined()
     })

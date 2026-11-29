@@ -151,7 +151,7 @@ describe('mailchimp', () => {
         listId: '0123456789',
       }
       const expected =
-        'https://us17.campaign-archive.com/feed?id=0123456789&u=0123456789abcdef012345678'
+        'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
 
       expect(mailchimp.feeds.getFeedUrl('archive', value)).toBe(expected)
     })
@@ -175,7 +175,7 @@ describe('mailchimp', () => {
         listId: '0123456789',
       }
       const expected =
-        'https://us17.campaign-archive.com/feed?id=0123456789&u=0123456789abcdef012345678'
+        'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
       const feedUrl = mailchimp.feeds.forSite(value)?.getFeedUrl('archive', params)
 
       expect(feedUrl).toBe(expected)
@@ -188,7 +188,7 @@ describe('mailchimp', () => {
         listId: '0123456789',
       }
       const expected =
-        'http://us17.campaign-archive.com/feed?id=0123456789&u=0123456789abcdef012345678'
+        'http://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789'
       const feedUrl = mailchimp.feeds.forSite(value)?.getFeedUrl('archive', params)
 
       expect(feedUrl).toBe(expected)
@@ -202,7 +202,7 @@ describe('mailchimp', () => {
         listId: '0123456789',
       }
       const expected: FeedEntry = {
-        uri: 'https://us17.campaign-archive.com/feed?id=0123456789&u=0123456789abcdef012345678',
+        uri: 'https://us17.campaign-archive.com/feed?u=0123456789abcdef012345678&id=0123456789',
         hint: { key: 'mailchimp:archive' },
       }
       const feedEntry = mailchimp.feeds.forSite(value)?.getFeedEntry('archive', params)
@@ -226,11 +226,11 @@ describe('mailchimp', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an archive feed with the list id first', () => {
+    it('should keep an archive feed with the list id first', () => {
       const value =
-        'https://us4.campaign-archive.com/feed?id=fedcba9876&u=fedcba9876543210fedcba987'
+        'https://us4.campaign-archive.com/feed?u=fedcba9876543210fedcba987&id=fedcba9876'
 
-      expect(getMainFeedUrl(value, [mailchimp])).toBeUndefined()
+      expect(getMainFeedUrl(value, [mailchimp])).toBe(value)
     })
 
     it('should return undefined for an archive page', () => {

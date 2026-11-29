@@ -34,6 +34,10 @@ const pages = pageRows([
 
 export const comicfury = {
   hosts,
-  feeds: defineFeedUrls('comicfury', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: defineFeedUrls('comicfury', feeds, {
+    hosts: { tenant: hosts.tenant },
+    checks,
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

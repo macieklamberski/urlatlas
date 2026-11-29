@@ -21,6 +21,9 @@ const pages = pageRows([
 
 export const bing = {
   hosts,
-  feeds: defineFeedUrls('bing', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: defineFeedUrls('bing', feeds, {
+    hosts,
+    lenient: { trailingSlash: true, fixedCase: true },
+  }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
 } satisfies Platform

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sermonNet } from './sermonNet.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,16 +17,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.sermon.net/rss', { key: 'sermon-net:church' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.sermon.net/rss/sermons/audio',
   'http://example.sermon.net/rss/sermons/audio',
   'https://example.sermon.net/rss/sermons',
   'https://example.sermon.net/rss',
-  'https://example.sermon.net/rss/',
   'http://example.sermon.net/rss',
-  'https://example.sermon.net/main/sermons',
-  'https://example.com/rss',
 ]
+
+const feedLeftAloneUrls = ['https://example.sermon.net/main/sermons', 'https://example.com/rss']
 
 const pageCases: Array<PageCase> = [
   [
@@ -94,6 +93,10 @@ const refusedPageValues: Array<string> = [
   'https://www.example.sermon.net/',
   'https://example.com/',
   'not-a-url',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://example.sermon.net/rss/', 'https://example.sermon.net/rss'],
 ]
 
 describe('sermonNet', () => {
@@ -234,6 +237,14 @@ describe('sermonNet', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [sermonNet])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [sermonNet])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sermonNet])).toBeUndefined()
     })

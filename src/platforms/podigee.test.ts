@@ -20,14 +20,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feeds/new_feed_12345/vorbis', { key: 'podigee:feed-encoding' }],
 ]
 
-const feedUnchangedValues: Array<string> = [
+const feedMainUrls = [
   'https://alice.podigee.io/feed/mp3',
   'http://alice.podigee.io/feed/mp3',
   'https://alice.podigee.io/feed/aac',
   'https://alice.podigee.io/feeds/new_feed_12345/mp3',
   'https://alice.podigee.io/feeds/new_feed_12345/opus',
-  'http://example.com/feed/mp3',
 ]
+
+const feedUnchangedValues: Array<string> = ['http://example.com/feed/mp3']
 
 const pageCases: Array<PageCase> = [
   ['https://alice.podigee.io/', 'podcast', { host: 'alice.podigee.io', scheme: 'https' }],
@@ -197,6 +198,10 @@ describe('podigee', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [podigee])).toBe(value)
+    })
+
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podigee])).toBeUndefined()
     })

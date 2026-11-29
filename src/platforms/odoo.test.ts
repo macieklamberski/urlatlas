@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { odoo } from './odoo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -12,6 +12,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.odoo.com/fr_FR/blog/actualites-5/feed', { key: 'odoo:blog', format: 'atom' }],
   ['http://acme.odoo.com/en_GB/blog/news-2/feed', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/es_419/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://acme.odoo.com/blog/1/feed/', 'http://acme.odoo.com/blog/1/feed'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -45,11 +49,6 @@ const pageCases: Array<PageCase> = [
     'blog',
     { language: 'es_419', blog: 'noticias-5', scheme: 'https', host: 'example.com' },
   ],
-  [
-    'https://example.odoo.com/Blog/news-1',
-    'blog',
-    { blog: 'news-1', scheme: 'https', host: 'example.odoo.com' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -59,6 +58,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/blog/news',
   'https://example.com/a/b/blog/news-1',
   'not-a-url',
+  'https://example.odoo.com/Blog/news-1',
 ]
 
 describe('odoo', () => {
@@ -183,22 +183,26 @@ describe('odoo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [odoo])).toBe(expected)
+    })
+
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://acme.odoo.com/blog/news-1/feed'
 
-      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+      expect(getMainFeedUrl(value, [odoo])).toBe(value)
     })
 
-    it('should return undefined for a blog feed over http, which is no alias of https', () => {
+    it('should keep a blog feed over http, which is no alias of https', () => {
       const value = 'http://acme.odoo.com/blog/news-1/feed'
 
-      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+      expect(getMainFeedUrl(value, [odoo])).toBe(value)
     })
 
-    it('should return undefined for a feed under a language, which is no alias of the bare feed', () => {
+    it('should keep a feed under a language, which is no alias of the bare feed', () => {
       const value = 'https://acme.odoo.com/fr_FR/blog/news-1/feed'
 
-      expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
+      expect(getMainFeedUrl(value, [odoo])).toBe(value)
     })
 
     it('should return undefined for a feed under a prefix that names no language', () => {

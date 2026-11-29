@@ -43,7 +43,7 @@ const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/history/Bob', 'user', { username: 'Bob' }],
   ['https://myanimelist.net/profile/Bob/reviews', 'user', { username: 'Bob' }],
   ['https://www.myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
-  ['https://myanimelist.net/Profile/Bob', 'profile', { username: 'Bob' }],
+  ['https://myanimelist.net/Profile/Bob', 'news', {}],
   ['https://myanimelist.net/news', 'news', {}],
   ['https://myanimelist.net/featured/', 'featured', {}],
   ['https://myanimelist.net/anime/1/Cowboy_Bebop', 'news', {}],
@@ -53,7 +53,7 @@ const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/News', 'news', {}],
   ['https://myanimelist.net/news/12345-some-anime-news', 'news', {}],
   ['https://myanimelist.net/featured', 'featured', {}],
-  ['https://myanimelist.net/Featured', 'featured', {}],
+  ['https://myanimelist.net/Featured', 'news', {}],
   ['https://myanimelist.net/featured/12345-some-feature', 'featured', {}],
 ]
 
@@ -186,16 +186,16 @@ describe('myanimelist', () => {
       expect(getMainFeedUrl(value, [myanimelist])).toBe(expected)
     })
 
-    it('should return undefined for the news feed already on its main URL', () => {
+    it('should keep the news feed already on its main URL', () => {
       const value = 'https://myanimelist.net/rss/news.xml'
 
-      expect(getMainFeedUrl(value, [myanimelist])).toBeUndefined()
+      expect(getMainFeedUrl(value, [myanimelist])).toBe(value)
     })
 
-    it('should return undefined for an anime list feed already on its main URL', () => {
+    it('should keep an anime list feed already on its main URL', () => {
       const value = 'https://myanimelist.net/rss.php?type=rw&u=AliceFox'
 
-      expect(getMainFeedUrl(value, [myanimelist])).toBeUndefined()
+      expect(getMainFeedUrl(value, [myanimelist])).toBe(value)
     })
 
     it('should return undefined for a feed URL without a list type', () => {

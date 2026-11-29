@@ -7,13 +7,16 @@ import { statuspage } from './statuspage.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
   ['https://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
-  ['http://example.statuspage.io/history.rss/', { key: 'statuspage:history', format: 'rss' }],
   ['http://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.statuspage.io/history.rss',
   'http://example.statuspage.io/history.atom',
+]
+
+const feedLeftAloneUrls = [
+  'http://example.statuspage.io/history.rss/',
   'https://example.statuspage.io/incidents/abc123def456',
   'http://status.example.com/history.rss',
 ]
@@ -132,6 +135,10 @@ describe('statuspage', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [statuspage])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [statuspage])).toBeUndefined()
     })

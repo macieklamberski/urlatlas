@@ -13,7 +13,6 @@ const feedValues: Array<string> = [
 const pageCases: Array<PageCase> = [
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/index.html', 'home', { scheme: 'https', host: 'example.com' }],
-  ['https://example.com/INDEX.HTML', 'home', { scheme: 'https', host: 'example.com' }],
   ['http://example.com/', 'home', { scheme: 'http', host: 'example.com' }],
 ]
 
@@ -21,6 +20,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/soshiki/12/',
   'https://example.com/site/news/1234.html',
   'not-a-url',
+  'https://example.com/INDEX.HTML',
 ]
 
 describe('netcrew', () => {

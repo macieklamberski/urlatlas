@@ -318,28 +318,28 @@ describe('omeka', () => {
       expect(getMainFeedUrl(value, [omeka])).toBe(expected)
     })
 
-    it('should return undefined for the items feed already on its main URL', () => {
+    it('should keep the items feed already on its main URL', () => {
       const value = 'https://alice.omeka.net/items/browse?output=rss2'
 
-      expect(getMainFeedUrl(value, [omeka])).toBeUndefined()
+      expect(getMainFeedUrl(value, [omeka])).toBe(value)
     })
 
-    it('should return undefined for a page of the items feed', () => {
+    it('should keep a page of the items feed', () => {
       const value = 'https://alice.omeka.net/items/browse/2?output=atom'
 
-      expect(getMainFeedUrl(value, [omeka])).toBeUndefined()
+      expect(getMainFeedUrl(value, [omeka])).toBe(value)
     })
 
-    it('should return undefined for a tag feed', () => {
+    it('should keep a tag feed', () => {
       const value = 'https://alice.omeka.net/items/browse/tag/maps?output=rss2'
 
-      expect(getMainFeedUrl(value, [omeka])).toBeUndefined()
+      expect(getMainFeedUrl(value, [omeka])).toBe(value)
     })
 
-    it('should return undefined for an item feed already on its main URL', () => {
+    it('should keep an item feed already on its main URL', () => {
       const value = 'https://alice.omeka.net/items/show/123?output=atom'
 
-      expect(getMainFeedUrl(value, [omeka])).toBeUndefined()
+      expect(getMainFeedUrl(value, [omeka])).toBe(value)
     })
 
     it('should return undefined for a short route feed on a custom domain', () => {

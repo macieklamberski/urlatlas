@@ -11,6 +11,6 @@ const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const jellypod = {
   hosts,
-  feeds: defineFeedUrls('jellypod', feeds, { hosts }),
+  feeds: defineFeedUrls('jellypod', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

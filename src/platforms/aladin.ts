@@ -26,7 +26,7 @@ const pages = pageRows([
 export const aladin = {
   hosts,
   feeds: defineFeedUrls('aladin', feeds, {
-    lenient: { case: ['username'] },
+    lenient: { valueCase: ['username'] },
     checks,
   }),
   pages: definePageUrls(pages, { hosts, checks }),

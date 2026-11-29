@@ -24,6 +24,6 @@ const pages = pageRows([
 
 export const librivox = {
   hosts,
-  feeds: defineFeedUrls('librivox', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: defineFeedUrls('librivox', feeds, { checks, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

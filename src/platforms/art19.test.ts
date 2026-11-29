@@ -24,10 +24,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://art19.com/shows/my-show', 'show', { slug: 'my-show' }],
-  ['https://www.art19.com/Shows/my-show', 'show', { slug: 'my-show' }],
   ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
-  ['https://art19.com/Shows/example-show', 'show', { slug: 'example-show' }],
   ['https://art19.com/shows/example-show/episodes/abc123', 'show', { slug: 'example-show' }],
 ]
 
@@ -38,6 +36,8 @@ const refusedPageValues: Array<string> = [
   'https://example.com/shows/example-show',
   'https://example.com/',
   'not-a-url',
+  'https://www.art19.com/Shows/my-show',
+  'https://art19.com/Shows/example-show',
 ]
 
 describe('art19', () => {
@@ -144,22 +144,22 @@ describe('art19', () => {
       expect(getMainFeedUrl(value, [art19])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://rss.art19.com/alice-show'
 
-      expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+      expect(getMainFeedUrl(value, [art19])).toBe(value)
     })
 
-    it('should return undefined for a show feed with a capitalized slug', () => {
+    it('should keep a show feed with a capitalized slug', () => {
       const value = 'https://rss.art19.com/Bob-Health-Show'
 
-      expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+      expect(getMainFeedUrl(value, [art19])).toBe(value)
     })
 
-    it('should return undefined for a private feed already on its main URL', () => {
+    it('should keep a private feed already on its main URL', () => {
       const value = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
 
-      expect(getMainFeedUrl(value, [art19])).toBeUndefined()
+      expect(getMainFeedUrl(value, [art19])).toBe(value)
     })
 
     it('should return undefined for a show page', () => {

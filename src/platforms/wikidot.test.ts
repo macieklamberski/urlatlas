@@ -24,6 +24,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag', { key: 'wikidot:pages' }],
 ]
 
+const feedMainUrls = [
+  'https://alice.wikidot.com/feed/site-changes.xml',
+  'http://alice.wikidot.com/feed/site-changes.xml',
+  'http://alice.wikidot.com/feed/forum/t-12345.xml',
+  'http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag',
+]
+
 const feedCustomDomainCases = [
   'https://example.com/feed/site-changes.xml',
   'https://example.com/feed/forum/t-12345.xml',
@@ -35,13 +42,7 @@ const feedCustomDomainCases = [
   'http://example.com/feed/pages/tags/example/t/Example+Tag',
 ]
 
-const feedUnchangedCases = [
-  'https://alice.wikidot.com/feed/site-changes.xml',
-  'http://alice.wikidot.com/feed/site-changes.xml',
-  'http://alice.wikidot.com/feed/forum/t-12345.xml',
-  'http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag',
-  'https://example.com/feed/site-changes.xml',
-]
+const feedUnchangedCases = ['https://example.com/feed/site-changes.xml']
 
 const rootPageCases: Array<PageCase> = [
   [
@@ -228,6 +229,10 @@ describe('wikidot', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [wikidot])).toBe(value)
+    })
+
     it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wikidot])).toBeUndefined()
     })

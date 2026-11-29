@@ -24,6 +24,9 @@ const pages = pageRows([
 
 export const postype = {
   hosts,
-  feeds: defineFeedUrls('postype', feeds, { hosts: { tenant: hosts.tenant } }),
+  feeds: defineFeedUrls('postype', feeds, {
+    hosts: { tenant: hosts.tenant },
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
 } satisfies Platform

@@ -39,5 +39,5 @@ const pages = pageRows([
 export const observable = {
   hosts,
   feeds: defineFeedUrls('observable', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

@@ -89,8 +89,6 @@ const dropDefaultAlt = (url: URL): string => {
 }
 
 type AltMatch = {
-  isExact: boolean
-  isAlias: boolean
   row: { format?: FeedFormat }
 }
 
@@ -102,7 +100,6 @@ type AltTable<Match extends AltMatch> = {
 
 type CleanedUrl<Match extends AltMatch> = {
   url: string
-  isChanged: boolean
   match: Match
 }
 
@@ -133,7 +130,7 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
       return
     }
 
-    return { url: cleanedHref, isChanged: cleanedHref !== cleanedUrl.href, match }
+    return { url: cleanedHref, match }
   }
 
   return {
@@ -155,22 +152,7 @@ export const withDefaultAltDropped = <Match extends AltMatch, Table extends AltT
         return
       }
 
-      const mainUrl = table.getMainFeedUrl(cleaned.url)
-
-      if (mainUrl || !cleaned.isChanged) {
-        return mainUrl
-      }
-
-      const parsedUrl = parseUrl(cleaned.url)
-      const hasCredentials = Boolean(parsedUrl?.username || parsedUrl?.password)
-
-      // Without its default `alt` the URL can be the main URL already. Anything else the table
-      // left alone stays as it is: an alias, another spelling, a URL with credentials.
-      if (!cleaned.match.isExact || cleaned.match.isAlias || hasCredentials) {
-        return
-      }
-
-      return cleaned.url
+      return table.getMainFeedUrl(cleaned.url)
     },
   }
 }

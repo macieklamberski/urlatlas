@@ -19,11 +19,6 @@ const rootPageCases: Array<PageCase> = [
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/Profile/alice',
-    'profile',
-    { username: 'alice', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/u/alice',
     'profile',
     { username: 'alice', scheme: 'https', host: 'example.com' },
@@ -39,18 +34,18 @@ const rootPageCases: Array<PageCase> = [
     { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/Profile/admin',
-    'profile',
-    { username: 'admin', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/profile/admin/photos',
     'profile',
     { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.com/about', 'not-a-url']
+const refusedPageValues: Array<string> = [
+  'https://example.com/about',
+  'not-a-url',
+  'https://example.com/Profile/alice',
+  'https://example.com/Profile/admin',
+]
 
 describe('friendica', () => {
   describe('getFeedHint', () => {

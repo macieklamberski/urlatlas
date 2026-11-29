@@ -6,7 +6,6 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acomics.ru/~DaveComic/rss', { key: 'acomics:issues' }],
-  ['https://acomics.ru/~DaveComic/rss/', { key: 'acomics:issues' }],
   ['http://www.acomics.ru/~Example/rss', { key: 'acomics:issues' }],
   ['https://acomics.ru/~%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81/rss', { key: 'acomics:issues' }],
   ['https://acomics.ru/-Alicecomic/rss', { key: 'acomics:subscriptions' }],
@@ -18,6 +17,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.acomics.ru/~Example/rss', 'https://acomics.ru/~Example/rss'],
   ['https://www.acomics.ru/-Alicecomic/rss', 'https://acomics.ru/-Alicecomic/rss'],
 ]
+
+const feedLeftAloneUrls = ['https://acomics.ru/~DaveComic/rss/']
 
 const pageCases: Array<PageCase> = [
   ['https://acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
@@ -128,20 +129,24 @@ describe('acomics', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [acomics])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [acomics])).toBe(expected)
     })
 
-    it('should return undefined for an issues feed already on its main URL', () => {
+    it('should keep an issues feed already on its main URL', () => {
       const value = 'https://acomics.ru/~DaveComic/rss'
 
-      expect(getMainFeedUrl(value, [acomics])).toBeUndefined()
+      expect(getMainFeedUrl(value, [acomics])).toBe(value)
     })
 
-    it('should return undefined for a subscriptions feed already on its main URL', () => {
+    it('should keep a subscriptions feed already on its main URL', () => {
       const value = 'https://acomics.ru/-Alicecomic/rss'
 
-      expect(getMainFeedUrl(value, [acomics])).toBeUndefined()
+      expect(getMainFeedUrl(value, [acomics])).toBe(value)
     })
 
     it('should return undefined for an issues feed with a trailing slash', () => {

@@ -31,7 +31,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://rss.nebula.app/video.rss', 'https://rss.nebula.app/video.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://rss.nebula.app/video/channels/alice-film-club.rss',
   'https://rss.nebula.app/video/channels/bob-explores.rss?plus=true',
   'https://rss.nebula.app/video/categories/originals.rss',
@@ -40,6 +40,9 @@ const feedLeftAloneUrls = [
   'https://rss.nebula.app/video.rss',
   'https://rss.nebula.app/video.rss?plus=true',
   'https://rss.nebula.app/video/channels.rss',
+]
+
+const feedLeftAloneUrls = [
   'https://nebula.tv/alice-film-club',
   'http://nebula.tv/video/channels/bob-explores.rss',
 ]
@@ -52,9 +55,9 @@ const pageCases: Array<PageCase> = [
   ['https://nebula.tv/videos', 'explore', {}],
   ['https://nebula.tv/videos/alicescience-why-ships-float', 'explore', {}],
   ['https://nebula.tv/explore?category=Science', 'explore', { category: 'Science' }],
-  ['https://nebula.tv/Explore', 'explore', {}],
+  ['https://nebula.tv/Explore', 'channel', { slug: 'Explore' }],
   ['https://nebula.tv', 'explore', {}],
-  ['https://nebula.tv/Videos', 'explore', {}],
+  ['https://nebula.tv/Videos', 'channel', { slug: 'Videos' }],
   ['https://nebula.tv/explore', 'explore', {}],
   ['https://nebula.tv/explore/podcasts', 'explore', {}],
   ['https://nebula.tv/videos?category=technology', 'explore', { category: 'technology' }],
@@ -207,6 +210,10 @@ describe('nebula', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [nebula])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [nebula])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.sme.sk/rss?vr=1', { key: 'sme-blog:site' }],
   ['http://blog.sme.sk/rss', { key: 'sme-blog:site' }],
   ['https://blog.sme.sk/alice/rss', { key: 'sme-blog:posts' }],
-  ['https://blog.sme.sk/alice/rss/', { key: 'sme-blog:posts' }],
   ['http://blog.sme.sk/alice/rss', { key: 'sme-blog:posts' }],
 ]
 
@@ -18,6 +17,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://blog.sme.sk/rss', 'https://blog.sme.sk/rss'],
   ['http://blog.sme.sk/alice/rss', 'https://blog.sme.sk/alice/rss'],
 ]
+
+const feedLeftAloneUrls = ['https://blog.sme.sk/alice/rss/']
 
 const pageCases: Array<PageCase> = [
   ['https://blog.sme.sk/alice', 'blog', { username: 'alice' }],
@@ -125,20 +126,24 @@ describe('smeBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [smeBlog])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [smeBlog])).toBe(expected)
     })
 
-    it('should return undefined for the site feed already on its main URL', () => {
+    it('should keep the site feed already on its main URL', () => {
       const value = 'https://blog.sme.sk/rss'
 
-      expect(getMainFeedUrl(value, [smeBlog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [smeBlog])).toBe(value)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://blog.sme.sk/alice/rss'
 
-      expect(getMainFeedUrl(value, [smeBlog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [smeBlog])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

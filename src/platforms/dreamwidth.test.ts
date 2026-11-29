@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { dreamwidth } from './dreamwidth.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,13 +27,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.dreamwidth.org/data/userpics', { key: 'dreamwidth:userpics', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.dreamwidth.org/data/rss',
   'http://alice.dreamwidth.org/data/rss',
-  'https://alice.dreamwidth.org/data/rss/',
   'https://alice.dreamwidth.org/data/atom',
   'https://alice.dreamwidth.org/data/rss?tag=feedback',
   'https://alice.dreamwidth.org/data/userpics',
+]
+
+const feedLeftAloneUrls = [
   'https://alice.dreamwidth.org/tag/feedback',
   'https://example.com/data/rss',
 ]
@@ -78,7 +80,6 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'bob.dreamwidth.org', tag: 'café', scheme: 'https' },
   ],
-  ['https://www.dreamwidth.org/Users/carol_jones', 'journal', { username: 'carol_jones' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -93,6 +94,11 @@ const refusedPageValues: Array<string> = [
   'https://www.dreamwidth.org/~..',
   'https://www.dreamwidth.org/random',
   'not-a-url',
+  'https://www.dreamwidth.org/Users/carol_jones',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.dreamwidth.org/data/rss/', 'https://alice.dreamwidth.org/data/rss'],
 ]
 
 describe('dreamwidth', () => {
@@ -247,6 +253,14 @@ describe('dreamwidth', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [dreamwidth])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [dreamwidth])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [dreamwidth])).toBeUndefined()
     })

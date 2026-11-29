@@ -11,12 +11,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example-show.podomatic.com/archive/rss2.xml', { key: 'podomatic:show' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example-show.podomatic.com/rss2.xml',
   'http://example-show.podomatic.com/rss2.xml',
-  'https://www.podomatic.com/rss2.xml',
-  'https://example.com/rss2.xml',
 ]
+
+const feedLeftAloneUrls = ['https://www.podomatic.com/rss2.xml', 'https://example.com/rss2.xml']
 
 const pageCases: Array<PageCase> = [
   [
@@ -30,7 +30,6 @@ const pageCases: Array<PageCase> = [
     { show: 'example-show', domain: 'podomatic.com', scheme: 'http' },
   ],
   ['https://www.podomatic.com/podcasts/example-show', 'podcast', { show: 'example-show' }],
-  ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
   [
     'https://www.podomatic.com/podcasts/alice@example.org',
     'podcast',
@@ -44,6 +43,7 @@ const refusedPageValues: Array<string> = [
   'https://www.example.podomatic.com/',
   'https://example.com/podcasts/example-show',
   'not-a-url',
+  'https://www.podomatic.com/Podcasts/example-show',
 ]
 
 describe('podomatic', () => {
@@ -175,6 +175,10 @@ describe('podomatic', () => {
       const expected = 'https://example-show.podomatic.com/rss2.xml'
 
       expect(getMainFeedUrl(value, [podomatic])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [podomatic])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -8,20 +8,20 @@ const feedClaimUrls = [
   'https://anchor.fm/s/1a2b3c4d/podcast/rss',
   'http://anchor.fm/s/1a2b3c4d/podcast/rss',
   'https://www.anchor.fm/s/1a2b3c4d/podcast/rss',
-  'https://anchor.fm/s/1a2b3c4d/podcast/rss/',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss?utm_source=newsletter',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss?feed=all',
   'https://anchor.fm/s/1a2b3c4dp/podcast/rss',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://anchor.fm/s/1a2b3c4d/podcast/rss/', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
   ['http://anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
   ['https://www.anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
 ]
 
+const feedMainUrls = ['https://anchor.fm/s/1a2b3c4d/podcast/rss']
+
 const feedLeftAloneUrls = [
-  'https://anchor.fm/s/1a2b3c4d/podcast/rss',
-  'https://anchor.fm/s/1a2b3c4d/podcast/rss/',
   'https://anchor.fm/1a2b3c4d/podcast/rss',
   'https://creators.spotify.com/pod/show/example',
   'https://example.com/s/1a2b3c4d/podcast/rss',
@@ -36,7 +36,6 @@ const pageCases: Array<PageCase> = [
     'show',
     { show: 'example' },
   ],
-  ['https://creators.spotify.com/POD/Profile/example', 'show', { show: 'example' }],
   ['https://anchor.fm/s/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
   ['https://anchor.fm/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
 ]
@@ -49,6 +48,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/pod/profile/example',
   'https://example.com/',
   'not-a-url',
+  'https://creators.spotify.com/POD/Profile/example',
 ]
 
 describe('spotifyForCreators', () => {
@@ -126,6 +126,10 @@ describe('spotifyForCreators', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [spotifyForCreators])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [spotifyForCreators])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

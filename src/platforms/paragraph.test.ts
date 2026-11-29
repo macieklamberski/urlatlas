@@ -14,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://paragraph.com/api/blogs/rss/%40alice', { key: 'paragraph:blog' }],
   ['https://www.paragraph.com/api/blogs/rss/@alice', { key: 'paragraph:blog' }],
   ['https://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
-  ['https://api.paragraph.com/blogs/rss/@alice/', { key: 'paragraph:blog' }],
   ['http://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
 ]
 
@@ -27,6 +26,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
   ['http://api.paragraph.com/blogs/rss/@alice', 'https://api.paragraph.com/blogs/rss/@alice'],
 ]
+
+const feedLeftAloneUrls = ['https://api.paragraph.com/blogs/rss/@alice/']
 
 const pageCases: Array<PageCase> = [
   ['https://paragraph.com/@example', 'blog', { username: 'example' }],
@@ -125,20 +126,24 @@ describe('paragraph', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [paragraph])).toBe(expected)
     })
 
-    it('should return undefined for the linked feed already on its main URL', () => {
+    it('should keep the linked feed already on its main URL', () => {
       const value = 'https://paragraph.com/@alice/rss.xml'
 
-      expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+      expect(getMainFeedUrl(value, [paragraph])).toBe(value)
     })
 
-    it('should return undefined for the api feed, which is no alias of the linked feed', () => {
+    it('should keep the api feed, which is no alias of the linked feed', () => {
       const value = 'https://api.paragraph.com/blogs/rss/@alice'
 
-      expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
+      expect(getMainFeedUrl(value, [paragraph])).toBe(value)
     })
 
     it('should return undefined for the linked feed path on another host', () => {

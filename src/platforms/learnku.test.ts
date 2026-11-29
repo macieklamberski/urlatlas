@@ -8,11 +8,9 @@ import { learnku } from './learnku.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://learnku.com/feed', { key: 'learnku:site' }],
   ['http://learnku.com/feed', { key: 'learnku:site' }],
-  ['https://learnku.com/feed/', { key: 'learnku:site' }],
   ['https://www.learnku.com/feed', { key: 'learnku:site' }],
   ['https://learnku.com/example/feed', { key: 'learnku:community' }],
   ['http://learnku.com/example/feed', { key: 'learnku:community' }],
-  ['https://learnku.com/example/feed/', { key: 'learnku:community' }],
   ['https://www.learnku.com/example/feed', { key: 'learnku:community' }],
 ]
 
@@ -22,6 +20,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://learnku.com/example/feed', 'https://learnku.com/example/feed'],
   ['https://www.learnku.com/example/feed', 'https://learnku.com/example/feed'],
 ]
+
+const feedLeftAloneUrls = ['https://learnku.com/feed/', 'https://learnku.com/example/feed/']
 
 const pageCases: Array<PageCase> = [
   ['https://learnku.com/laravel', 'community', { community: 'laravel' }],
@@ -121,20 +121,24 @@ describe('learnku', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [learnku])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [learnku])).toBe(expected)
     })
 
-    it('should return undefined for the site feed already on its main URL', () => {
+    it('should keep the site feed already on its main URL', () => {
       const value = 'https://learnku.com/feed'
 
-      expect(getMainFeedUrl(value, [learnku])).toBeUndefined()
+      expect(getMainFeedUrl(value, [learnku])).toBe(value)
     })
 
-    it('should return undefined for a community feed already on its main URL', () => {
+    it('should keep a community feed already on its main URL', () => {
       const value = 'https://learnku.com/example/feed'
 
-      expect(getMainFeedUrl(value, [learnku])).toBeUndefined()
+      expect(getMainFeedUrl(value, [learnku])).toBe(value)
     })
 
     it('should return undefined for a community feed with a trailing slash', () => {

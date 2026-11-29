@@ -27,9 +27,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+]
+
+const feedLeftAloneUrls = [
   'https://www.spreaker.com/show/12345/episodes',
   'https://example.com/show/12345/episodes/feed',
 ]
@@ -44,17 +47,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
   [
-    'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
-    'show',
-    { slug: 'spreaker-live-show', showId: '1433865' },
-  ],
-  [
     'https://www.spreaker.com/podcast/spreaker-live-show--1433865/episodes/456',
     'show',
     { slug: 'spreaker-live-show', showId: '1433865' },
   ],
   ['https://www.spreaker.com/show/1433865', 'show', { showId: '1433865' }],
-  ['https://www.spreaker.com/Show/1433865', 'show', { showId: '1433865' }],
   ['https://www.spreaker.com/show/1433865/episodes', 'show', { showId: '1433865' }],
 ]
 
@@ -67,6 +64,8 @@ const refusedPageValues: Array<string> = [
   'https://www.spreaker.com/podcast/my-show',
   'https://www.spreaker.com/podcast/my-show--12345x',
   'not-a-url',
+  'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
+  'https://www.spreaker.com/Show/1433865',
 ]
 
 describe('spreaker', () => {
@@ -132,6 +131,10 @@ describe('spreaker', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [spreaker])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [spreaker])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

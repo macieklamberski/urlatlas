@@ -7,16 +7,12 @@ import { parsiblog } from './parsiblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.parsiblog.com/rss/', { key: 'parsiblog:posts', format: 'rss' }],
-  ['http://alice.parsiblog.com/rss', { key: 'parsiblog:posts', format: 'rss' }],
-  ['http://alice.parsiblog.ir/rss', { key: 'parsiblog:posts', format: 'rss' }],
-  ['http://www.alice.parsiblog.com/rss', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/RSS.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/rss.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.ir/RSS.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/Mag/RSS.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/Mag/RSS.aspx?SID=13', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/atom/', { key: 'parsiblog:posts', format: 'atom' }],
-  ['http://alice.parsiblog.ir/atom', { key: 'parsiblog:posts', format: 'atom' }],
   ['http://www.alice.parsiblog.ir/atom/', { key: 'parsiblog:posts', format: 'atom' }],
   ['http://alice.parsiblog.com/ATOM.aspx', { key: 'parsiblog:posts', format: 'atom' }],
   ['http://alice.parsiblog.ir/ATOM.aspx', { key: 'parsiblog:posts', format: 'atom' }],
@@ -28,6 +24,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.parsiblog.com/Mag/RSS.aspx', 'http://alice.parsiblog.com/rss/'],
   ['http://alice.parsiblog.com/ATOM.aspx', 'http://alice.parsiblog.com/atom/'],
   ['http://alice.parsiblog.ir/ATOM.aspx', 'http://alice.parsiblog.ir/atom/'],
+]
+
+const slashlessFeedUrls: Array<string> = [
+  'http://alice.parsiblog.com/rss',
+  'http://alice.parsiblog.ir/rss',
+  'http://www.alice.parsiblog.com/rss',
+  'http://alice.parsiblog.ir/atom',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -53,6 +56,10 @@ describe('parsiblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(parsiblog.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    it.each(slashlessFeedUrls)('should return undefined for %s, with no slash', (value) => {
+      expect(parsiblog.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for a blog page', () => {
@@ -165,16 +172,16 @@ describe('parsiblog', () => {
       expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
     })
 
-    it('should return undefined for an rss feed already on its main URL', () => {
+    it('should keep an rss feed already on its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(value)
     })
 
-    it('should return undefined for an atom feed already on its main URL', () => {
+    it('should keep an atom feed already on its main URL', () => {
       const value = 'http://alice.parsiblog.ir/atom/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(value)
     })
 
     it('should return undefined for an rss feed without the trailing slash', () => {
@@ -183,10 +190,11 @@ describe('parsiblog', () => {
       expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
     })
 
-    it('should return undefined for the .aspx path in lowercase', () => {
+    it('should write the .aspx path in lowercase as its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss.aspx'
+      const expected = 'http://alice.parsiblog.com/rss/'
 
-      expect(getMainFeedUrl(value, [parsiblog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
     })
 
     it('should return undefined for a feed path on the portal', () => {

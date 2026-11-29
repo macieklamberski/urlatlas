@@ -17,16 +17,8 @@ const anyHostPageCases: Array<PageCase> = [
     'node',
     { node: '41', scheme: 'https', host: 'example.org' },
   ],
-  [
-    'https://example.org/topics/Node41',
-    'node',
-    { node: '41', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/Topics/node41',
-    'node',
-    { node: '41', scheme: 'https', host: 'example.org' },
-  ],
+  ['https://example.org/topics/Node41', 'topics', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Topics/node41', 'topics', { scheme: 'https', host: 'example.org' }],
   ['https://example.org/topics/node41x', 'topics', { scheme: 'https', host: 'example.org' }],
 ]
 

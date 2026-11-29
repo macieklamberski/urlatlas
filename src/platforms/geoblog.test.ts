@@ -9,9 +9,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'http://alice.geoblog.pl/podroz/rss/12345.xml',
   'https://alice.geoblog.pl/podroz/rss/12345.xml',
+]
+
+const feedLeftAloneUrls = [
   'http://alice.geoblog.pl/podroz/12345/majorka-2024',
   'https://example.com/podroz/rss/12345.xml',
 ]
@@ -157,6 +160,10 @@ describe('geoblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [geoblog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [geoblog])).toBeUndefined()
     })

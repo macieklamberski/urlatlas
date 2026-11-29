@@ -558,34 +558,34 @@ describe('substack', () => {
       expect(getMainFeedUrl(value, [substack])).toBe(expected)
     })
 
-    it('should return undefined for a newsletter feed already on its main URL', () => {
+    it('should keep a newsletter feed already on its main URL', () => {
       const value = 'https://example.substack.com/feed'
 
-      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+      expect(getMainFeedUrl(value, [substack])).toBe(value)
     })
 
-    it('should return undefined for a newsletter feed over http', () => {
+    it('should keep a newsletter feed over http', () => {
       const value = 'http://example.substack.com/feed'
 
-      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+      expect(getMainFeedUrl(value, [substack])).toBe(value)
     })
 
-    it('should return undefined for a section feed already on its main URL', () => {
+    it('should keep a section feed already on its main URL', () => {
       const value = 'https://alice.substack.com/feed?sectionId=12345'
 
-      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+      expect(getMainFeedUrl(value, [substack])).toBe(value)
     })
 
-    it('should return undefined for a podcast feed already on the API host', () => {
+    it('should keep a podcast feed already on the API host', () => {
       const value = 'https://api.substack.com/feed/podcast/12345.rss'
 
-      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+      expect(getMainFeedUrl(value, [substack])).toBe(value)
     })
 
-    it('should return undefined for a private podcast feed on a publication host', () => {
+    it('should keep a private podcast feed on a publication host', () => {
       const value = 'https://alice.substack.com/feed/podcast/12345/private/abc-123.rss'
 
-      expect(getMainFeedUrl(value, [substack])).toBeUndefined()
+      expect(getMainFeedUrl(value, [substack])).toBe(value)
     })
 
     it('should return undefined for a feed.xml on a custom domain', () => {

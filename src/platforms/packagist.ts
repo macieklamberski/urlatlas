@@ -95,5 +95,5 @@ const pages = pageRows([
 export const packagist = {
   hosts,
   feeds: defineFeedUrls('packagist', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

@@ -115,16 +115,16 @@ describe('librivox', () => {
       expect(getMainFeedUrl(value, [librivox])).toBe(expected)
     })
 
-    it('should return undefined for an audiobook feed already on its main URL', () => {
+    it('should keep an audiobook feed already on its main URL', () => {
       const value = 'https://librivox.org/rss/12345'
 
-      expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
+      expect(getMainFeedUrl(value, [librivox])).toBe(value)
     })
 
-    it('should return undefined for the new releases feed already on its main URL', () => {
+    it('should keep the new releases feed already on its main URL', () => {
       const value = 'https://librivox.org/rss/latest_releases'
 
-      expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
+      expect(getMainFeedUrl(value, [librivox])).toBe(value)
     })
 
     it('should return undefined for a file in place of the audiobook id', () => {
@@ -133,10 +133,11 @@ describe('librivox', () => {
       expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
     })
 
-    it('should return undefined for an audiobook feed with a trailing slash', () => {
+    it('should write an audiobook feed with a trailing slash as its main URL', () => {
       const value = 'https://librivox.org/rss/12345/'
+      const expected = 'https://librivox.org/rss/12345'
 
-      expect(getMainFeedUrl(value, [librivox])).toBeUndefined()
+      expect(getMainFeedUrl(value, [librivox])).toBe(expected)
     })
 
     it('should return undefined for an audiobook feed path on another host', () => {

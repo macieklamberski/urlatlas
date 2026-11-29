@@ -7,7 +7,7 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.artstation.com/artwork.rss', { key: 'artstation:artwork' }],
-  ['https://www.artstation.com/Artwork.rss', { key: 'artstation:artwork' }],
+  ['https://www.artstation.com/Artwork.rss', { key: 'artstation:portfolio' }],
   ['https://www.artstation.com/artwork.rss?sorting=latest', { key: 'artstation:artwork' }],
   ['https://www.artstation.com/artwork.rss?sorting=trending', { key: 'artstation:artwork' }],
   ['https://artstation.com/artwork.rss', { key: 'artstation:artwork' }],
@@ -27,10 +27,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.artstation.com/bobpainter.rss', 'https://www.artstation.com/bobpainter.rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.artstation.com/artwork.rss',
   'https://www.artstation.com/artwork.rss?sorting=latest',
   'https://www.artstation.com/alice3dvfx.rss',
+]
+
+const feedLeftAloneUrls = [
   'http://www.artstation.com/alice3dvfx',
   'http://alice3dvfx.artstation.com/alice3dvfx.rss',
 ]
@@ -45,7 +48,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.artstation.com/', 'artwork', {}],
   ['https://artstation.com', 'artwork', {}],
   ['https://www.artstation.com/artwork', 'artwork', {}],
-  ['https://www.artstation.com/Artwork', 'artwork', {}],
+  ['https://www.artstation.com/Artwork', 'profile', { username: 'Artwork' }],
   ['https://www.artstation.com/artwork/XnYlQm', 'project', { artworkId: 'XnYlQm' }],
 ]
 
@@ -173,6 +176,10 @@ describe('artstation', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [artstation])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [artstation])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -45,10 +45,18 @@ const checks = { section: isSection, sort: isSort }
 const feeds = feedRows([
   { key: 'devlog', main: '{scheme}://{host}/{game}/devlog.rss' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}.xml' },
+  {
+    key: 'creator',
+    main: 'https://itch.io/games/{sort}/by-{creator}.xml',
+    checks: { sort: isSort },
+  },
   { key: 'creator', main: 'https://itch.io/games/by-{creator}.xml' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}.xml' },
+  {
+    key: 'tag',
+    main: 'https://itch.io/games/{sort}/tag-{tag}.xml',
+    checks: { sort: isSort },
+  },
   { key: 'tag', main: 'https://itch.io/games/tag-{tag}.xml' },
   // Removal candidate: a feed of one setting the reader picks.
   // A creator or tag listing under a first filter that is no sort is a games listing, as
@@ -64,7 +72,12 @@ const feeds = feedRows([
   // it, the sort check would refuse a single filter that is no sort, as /games/last-7-days.xml.
   { key: 'games', main: 'https://itch.io/games{/filters*}.xml' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'games', main: 'https://itch.io/games/{sort}.xml' },
+  {
+    key: 'games',
+    main: 'https://itch.io/games/{sort}.xml',
+    checks: { sort: isSort },
+    isBuildOnly: true,
+  },
   { key: 'games', main: 'https://itch.io/games.xml' },
   { key: 'devlogs', main: 'https://itch.io/devlogs.xml' },
   { key: 'featured', main: 'https://itch.io/feed/featured.xml' },
@@ -104,6 +117,6 @@ const pages = pageRows([
 
 export const itchio = {
   hosts,
-  feeds: defineFeedUrls('itchio', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('itchio', feeds, { hosts, checks: { section: isSection } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

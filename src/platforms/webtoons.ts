@@ -50,5 +50,5 @@ const pages = pageRows([
 export const webtoons = {
   hosts,
   feeds: defineFeedUrls('webtoons', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
 } satisfies Platform

@@ -38,12 +38,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://alice.pagecord.com/feed.xml',
-  'http://alice.pagecord.com/feed.xml',
-  'https://alice.pagecord.com/feed.xml?tag=photography',
-  'https://example.com/feed',
-]
+const feedUnchangedValues: Array<string> = ['https://example.com/feed']
 
 const pageCases: Array<PageCase> = [
   ['https://example.pagecord.com/', 'blog', { host: 'example.pagecord.com', scheme: 'https' }],
@@ -79,6 +74,12 @@ const refusedPageValues: Array<string> = [
   'https://www.pagecord.com',
   'https://example.com',
   'not-a-url',
+]
+
+const feedMainUrls = [
+  'https://alice.pagecord.com/feed.xml',
+  'http://alice.pagecord.com/feed.xml',
+  'https://alice.pagecord.com/feed.xml?tag=photography',
 ]
 
 describe('pagecord', () => {
@@ -205,6 +206,10 @@ describe('pagecord', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [pagecord])).toBe(value)
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [pagecord])).toBe(expected)
     })

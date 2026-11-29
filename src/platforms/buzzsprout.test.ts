@@ -202,10 +202,10 @@ describe('buzzsprout', () => {
       expect(getMainFeedUrl(value, [buzzsprout])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://rss.buzzsprout.com/12345.rss'
 
-      expect(getMainFeedUrl(value, [buzzsprout])).toBeUndefined()
+      expect(getMainFeedUrl(value, [buzzsprout])).toBe(value)
     })
 
     it('should return undefined for a word in place of the podcast id', () => {

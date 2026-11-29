@@ -47,11 +47,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://player.soundon.fm/P/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F',
-    'podcast',
-    { podcastId: '0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F' },
-  ],
-  [
     'https://player.soundon.fm/embed?podcast=0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
     'podcast',
     { podcastId: '0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f' },
@@ -79,6 +74,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com/p/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
   'https://example.com/',
   'not-a-url',
+  'https://player.soundon.fm/P/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F',
 ]
 
 describe('soundon', () => {
@@ -148,16 +144,16 @@ describe('soundon', () => {
       expect(getMainFeedUrl(value, [soundon])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on its main URL', () => {
+    it('should keep a feed already on its main URL', () => {
       const value = 'https://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml'
 
-      expect(getMainFeedUrl(value, [soundon])).toBeUndefined()
+      expect(getMainFeedUrl(value, [soundon])).toBe(value)
     })
 
-    it('should return undefined for a feed with a query', () => {
+    it('should keep a feed with a query', () => {
       const value = 'https://feeds.soundon.fm/podcasts/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f.xml?r=1'
 
-      expect(getMainFeedUrl(value, [soundon])).toBeUndefined()
+      expect(getMainFeedUrl(value, [soundon])).toBe(value)
     })
 
     it('should return undefined for a podcast page', () => {

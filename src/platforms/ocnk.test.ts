@@ -10,11 +10,7 @@ const feedClaimValues: Array<string> = [
   'http://example.ocnk.net/rss/rss.php',
 ]
 
-const feedUnchangedValues: Array<string> = [
-  'https://example.ocnk.net/rss/rss.php',
-  'http://example.ocnk.net/rss/rss.php',
-  'http://www.example.com/rss/rss.php',
-]
+const feedUnchangedValues: Array<string> = ['http://www.example.com/rss/rss.php']
 
 const pageCases: Array<PageCase> = [
   ['https://alice.ocnk.net/', 'shop', { shop: 'alice', domain: 'ocnk.net', scheme: 'https' }],
@@ -48,6 +44,8 @@ const anyHostPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'www.example.com' },
   ],
 ]
+
+const feedMainUrls = ['https://example.ocnk.net/rss/rss.php', 'http://example.ocnk.net/rss/rss.php']
 
 describe('ocnk', () => {
   describe('getFeedHint', () => {
@@ -143,6 +141,10 @@ describe('ocnk', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [ocnk])).toBe(value)
+    })
+
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ocnk])).toBeUndefined()
     })

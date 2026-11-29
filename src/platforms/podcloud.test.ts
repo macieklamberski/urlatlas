@@ -16,6 +16,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.lepodcast.fr/feed', 'https://alice-podcast.lepodcast.fr/rss'],
   ['http://alice-podcast.lepodcast.fr/feed', 'http://alice-podcast.lepodcast.fr/rss'],
+  ['https://alice-podcast.lepodcast.fr/rss/', 'https://alice-podcast.lepodcast.fr/rss'],
+  ['https://alice-podcast.lepodcast.fr/feed/', 'https://alice-podcast.lepodcast.fr/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -141,22 +143,16 @@ describe('podcloud', () => {
       expect(getMainFeedUrl(value, [podcloud])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://alice-podcast.lepodcast.fr/rss'
 
-      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+      expect(getMainFeedUrl(value, [podcloud])).toBe(value)
     })
 
-    it('should return undefined for a podcast feed over http', () => {
+    it('should keep a podcast feed over http', () => {
       const value = 'http://alice-podcast.lepodcast.fr/rss'
 
-      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
-    })
-
-    it('should return undefined for the /feed path with a trailing slash', () => {
-      const value = 'https://alice-podcast.lepodcast.fr/feed/'
-
-      expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
+      expect(getMainFeedUrl(value, [podcloud])).toBe(value)
     })
 
     it('should return undefined for the /feed path on another host', () => {

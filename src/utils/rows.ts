@@ -2,7 +2,7 @@ import type { UrlRow } from 'urlmason'
 import type { FeedUrlRow } from '../types.js'
 
 // A row with no field its type does not name.
-type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, never>
+export type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, never>
 
 // The rows of a feed table as given, each key a literal type the table's methods take and each
 // template a literal type its reads are typed from.

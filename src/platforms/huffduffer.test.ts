@@ -42,7 +42,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://huffduffer.com/alice/collective/json',
     { key: 'huffduffer:collective', format: 'json' },
   ],
-  ['https://huffduffer.com/alice/collective/rss/', { key: 'huffduffer:collective', format: 'rss' }],
 ]
 
 const feedNewCases: Array<[FeedFormat, string]> = [
@@ -88,7 +87,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.huffduffer.com/popular/atom', 'https://huffduffer.com/popular/atom'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://huffduffer.com/new/rss',
   'https://huffduffer.com/popular/atom',
   'https://huffduffer.com/search/rss?q=example+query',
@@ -96,6 +95,10 @@ const feedLeftAloneUrls = [
   'https://huffduffer.com/AliceSmith/rss',
   'https://huffduffer.com/alice/12345/related/json',
   'https://huffduffer.com/alice/collective/atom',
+]
+
+const feedLeftAloneUrls = [
+  'https://huffduffer.com/alice/collective/rss/',
   'https://huffduffer.com/alice/collective/rss/',
   'http://www.huffduffer.com/alice',
   'http://example.com/alice/rss',
@@ -328,6 +331,10 @@ describe('huffduffer', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [huffduffer])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [huffduffer])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

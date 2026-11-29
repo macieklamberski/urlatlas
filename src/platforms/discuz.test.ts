@@ -6,10 +6,10 @@ import { discuz, discuzLegacy } from './discuz.js'
 const feedValues: Array<string> = [
   'https://example.com/forum.php?mod=rss',
   'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0',
-  'https://example.com/forum/forum.php?auth=0&fid=22&mod=rss',
+  'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0',
   'https://example.com/rss.php?auth=0',
   'https://example.com/forum/rss.php?fid=22&auth=0',
-  'https://example.com/forum/rss.php?auth=0&fid=22',
+  'https://example.com/forum/rss.php?fid=22&auth=0',
   'https://example.com/forum-22-1.html',
 ]
 
@@ -27,7 +27,7 @@ describe('discuz', () => {
         host: 'example.com',
         boardId: '22',
       }
-      const expected = 'https://example.com/forum.php?auth=0&fid=22&mod=rss'
+      const expected = 'https://example.com/forum.php?mod=rss&fid=22&auth=0'
 
       expect(discuz.feeds.getFeedUrl('board', value)).toBe(expected)
     })
@@ -39,7 +39,7 @@ describe('discuz', () => {
         base: ['forum'],
         boardId: '22',
       }
-      const expected = 'https://example.com/forum/forum.php?auth=0&fid=22&mod=rss'
+      const expected = 'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0'
 
       expect(discuz.feeds.getFeedUrl('board', value)).toBe(expected)
     })
@@ -95,7 +95,7 @@ describe('discuz', () => {
         boardId: '22',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/forum.php?auth=0&fid=22&mod=rss',
+        uri: 'https://example.com/forum.php?mod=rss&fid=22&auth=0',
         hint: { key: 'discuz:board' },
       }
 
@@ -133,7 +133,7 @@ describe('discuz', () => {
         base: ['forum'],
         boardId: '22',
       }
-      const expected = 'https://example.com/forum/forum.php?auth=0&fid=22&mod=rss'
+      const expected = 'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0'
       const pageFeeds = discuz.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('board', params)).toBe(expected)
@@ -161,7 +161,7 @@ describe('discuzLegacy', () => {
         host: 'example.com',
         boardId: '22',
       }
-      const expected = 'https://example.com/rss.php?auth=0&fid=22'
+      const expected = 'https://example.com/rss.php?fid=22&auth=0'
 
       expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBe(expected)
     })
@@ -173,7 +173,7 @@ describe('discuzLegacy', () => {
         base: ['forum'],
         boardId: '22',
       }
-      const expected = 'https://example.com/forum/rss.php?auth=0&fid=22'
+      const expected = 'https://example.com/forum/rss.php?fid=22&auth=0'
 
       expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBe(expected)
     })
@@ -223,7 +223,7 @@ describe('discuzLegacy', () => {
         boardId: '22',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/rss.php?auth=0&fid=22',
+        uri: 'https://example.com/rss.php?fid=22&auth=0',
         hint: { key: 'discuz:board' },
       }
 

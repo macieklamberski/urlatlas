@@ -203,10 +203,10 @@ describe('kktix', () => {
       expect(getMainFeedUrl(value, [kktix])).toBe(expected)
     })
 
-    it('should return undefined for the main events feed', () => {
+    it('should keep the main events feed', () => {
       const value = 'https://example.kktix.cc/events.atom'
 
-      expect(getMainFeedUrl(value, [kktix])).toBeUndefined()
+      expect(getMainFeedUrl(value, [kktix])).toBe(value)
     })
 
     it('should return undefined for the events feed with a locale value that is no locale', () => {

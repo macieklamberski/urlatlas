@@ -74,6 +74,10 @@ const pages = pageRows([
 
 export const stackExchange = {
   hosts,
-  feeds: defineFeedUrls('stackexchange', feeds, { ...options, checks }),
+  feeds: defineFeedUrls('stackexchange', feeds, {
+    ...options,
+    checks,
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { ...options, checks }),
 } satisfies Platform

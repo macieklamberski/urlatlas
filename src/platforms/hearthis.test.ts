@@ -24,6 +24,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://hearthis.at/alice/podcast', 'https://hearthis.at/alice/podcast/'],
   ['https://hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice/podcast/'],
   ['http://www.hearthis.at/alice/podcast.xml', 'https://hearthis.at/alice/podcast/'],
   ['http://www.hearthis.at/alice/podcast/', 'https://hearthis.at/alice/podcast/'],
@@ -45,15 +46,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://hearthis.at/set/12345-67890/podcast/', 'https://hearthis.at/set/12345-67890/podcast/'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://hearthis.at/alice/podcast/',
-  'https://hearthis.at/alice/podcast',
   'https://hearthis.at/alice/rss/',
   'https://hearthis.at/new_tracks.rss',
   'https://hearthis.at/set/12345-67890/podcast/',
-  'https://hearthis.at/alice/',
-  'https://example.com/alice/podcast/',
 ]
+
+const feedLeftAloneUrls = ['https://hearthis.at/alice/', 'https://example.com/alice/podcast/']
 
 const pageCases: Array<PageCase> = [
   ['https://hearthis.at/djname/', 'profile', { username: 'djname' }],
@@ -174,6 +174,10 @@ describe('hearthis', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [hearthis])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [hearthis])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

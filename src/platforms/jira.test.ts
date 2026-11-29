@@ -8,7 +8,6 @@ import { jira } from './jira.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.atlassian.net/activity?key=ABC', { key: 'jira:project' }],
   ['https://acme.atlassian.net/plugins/servlet/streams?key=ABC', { key: 'jira:project' }],
-  ['https://acme.atlassian.net/plugins/servlet/streams/?key=ABC', { key: 'jira:project' }],
   [
     'https://acme.atlassian.net/plugins/servlet/streams?key=ABC&maxResults=10',
     { key: 'jira:project' },
@@ -36,6 +35,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   ['https://acme.atlassian.net/plugins/servlet/streams', 'https://acme.atlassian.net/activity'],
 ]
+
+const feedLeftAloneUrls = ['https://acme.atlassian.net/plugins/servlet/streams/?key=ABC']
 
 const feedMainValues: Array<string> = [
   'https://acme.atlassian.net/activity?key=ABC',
@@ -159,13 +160,9 @@ const anyHostPageCases: Array<PageCase> = [
     'project',
     { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  [
-    'https://jira.example.org/Projects/ABC',
-    'project',
-    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
-  ],
+  ['https://jira.example.org/Projects/ABC', 'site', { scheme: 'https', host: 'jira.example.org' }],
   ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Jira', 'site', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
@@ -179,8 +176,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
-    'issue',
-    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
+    'site',
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -252,13 +249,9 @@ const rootPageCases: Array<PageCase> = [
     'project',
     { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  [
-    'https://jira.example.org/Projects/ABC',
-    'project',
-    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
-  ],
+  ['https://jira.example.org/Projects/ABC', 'site', { scheme: 'https', host: 'jira.example.org' }],
   ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Jira', 'site', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
@@ -272,8 +265,8 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://example.atlassian.net/Browse/ABC-1',
-    'issue',
-    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
+    'site',
+    { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -380,12 +373,16 @@ describe('jira', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [jira])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [jira])).toBe(expected)
     })
 
-    it.each(feedMainValues)('should return undefined for the main URL %s', (value) => {
-      expect(getMainFeedUrl(value, [jira])).toBeUndefined()
+    it.each(feedMainValues)('should keep the main URL %s', (value) => {
+      expect(getMainFeedUrl(value, [jira])).toBe(value)
     })
 
     it('should return undefined for a Data Center feed', () => {

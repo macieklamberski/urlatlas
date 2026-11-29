@@ -250,16 +250,16 @@ describe('isProgrammer', () => {
       expect(getMainFeedUrl(value, [isProgrammer])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already at /feed', () => {
+    it('should keep a posts feed already at /feed', () => {
       const value = 'http://erin.is-programmer.com/feed'
 
-      expect(getMainFeedUrl(value, [isProgrammer])).toBeUndefined()
+      expect(getMainFeedUrl(value, [isProgrammer])).toBe(value)
     })
 
-    it('should return undefined for a comments feed, which has one spelling', () => {
+    it('should keep a comments feed, which has one spelling', () => {
       const value = 'http://carol.is-programmer.com/comments.rss'
 
-      expect(getMainFeedUrl(value, [isProgrammer])).toBeUndefined()
+      expect(getMainFeedUrl(value, [isProgrammer])).toBe(value)
     })
 
     it('should return undefined for a blog home page', () => {

@@ -29,12 +29,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://vimeo.com/album/12345/rss', 'https://vimeo.com/album/12345/rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://vimeo.com/alice/videos/rss',
   'https://vimeo.com/alice/likes/rss',
   'https://vimeo.com/channels/staffpicks/videos/rss',
   'https://vimeo.com/groups/example/videos/rss',
   'https://vimeo.com/album/12345/rss',
+]
+
+const feedLeftAloneUrls = [
   'https://vimeo.com/showcase/12345/rss',
   'https://vimeo.com/alice',
   'https://example.com/alice/videos/rss',
@@ -68,7 +71,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://vimeo.com/alice/Likes',
-    'likes',
+    'user',
     { scheme: 'https', host: 'vimeo.com', username: 'alice' },
   ],
   [
@@ -251,6 +254,10 @@ describe('vimeo', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [vimeo])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [vimeo])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

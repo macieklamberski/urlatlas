@@ -38,6 +38,10 @@ const pages = pageRows([{ key: 'blog', main: 'http://{blog}.{domain}{/tail*}' }]
 
 export const parsiblog = {
   hosts,
-  feeds: defineFeedUrls('parsiblog', feeds, { hosts, isWwwTenantPrefix: true }),
+  feeds: defineFeedUrls('parsiblog', feeds, {
+    hosts,
+    isWwwTenantPrefix: true,
+    lenient: { fixedCase: true },
+  }),
   pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
 } satisfies Platform

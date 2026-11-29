@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hatenablog } from './hatenablog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -36,14 +36,20 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.hatenablog.com/rss',
   'http://alice.hatenablog.com/rss',
-  'https://alice.hatenablog.com/rss/',
   'https://alice.hatenablog.com/feed',
   'https://alice.hateblo.jp/feed',
   'https://bob.hatenablog.com/feed/category/%E3%81%8A%E7%B1%B3',
   'https://dave.hatenablog.com/rss/author/dave',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.hatenablog.com/rss/', 'https://alice.hatenablog.com/rss'],
+]
+
+const feedLeftAloneUrls = [
   'https://grace.hatenablog.com/entry/category/css/collapse-list',
   'https://example.com/rss',
 ]
@@ -89,8 +95,8 @@ const pageCases: Array<PageCase> = [
   ['http://example.hatenablog.com/', 'blog', { host: 'example.hatenablog.com', scheme: 'http' }],
   [
     'https://example.hatenablog.com/Archive/category/programming',
-    'category',
-    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
+    'blog',
+    { host: 'example.hatenablog.com', scheme: 'https' },
   ],
   [
     'https://example.hatenablog.jp/entry/2024/01/01',
@@ -109,8 +115,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.hatenablog.com/Archive/author/tanaka',
-    'author',
-    { host: 'example.hatenablog.com', author: 'tanaka', scheme: 'https' },
+    'blog',
+    { host: 'example.hatenablog.com', scheme: 'https' },
   ],
 ]
 
@@ -315,8 +321,16 @@ describe('hatenablog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [hatenablog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hatenablog])).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [hatenablog])).toBe(expected)
     })
   })
 

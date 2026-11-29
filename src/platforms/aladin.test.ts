@@ -54,8 +54,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://blog.aladin.co.kr/alice/Category/12345678?CommunityType=AllView&page=2',
-    'category',
-    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+    'blog',
+    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
   ],
   [
     'https://blog.aladin.co.kr/alice/category/abc',
@@ -214,16 +214,16 @@ describe('aladin', () => {
       expect(getMainFeedUrl(value, [aladin])).toBe(expected)
     })
 
-    it('should return undefined for a posts feed already on its main URL', () => {
+    it('should keep a posts feed already on its main URL', () => {
       const value = 'https://blog.aladin.co.kr/alice/rss'
 
-      expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
+      expect(getMainFeedUrl(value, [aladin])).toBe(value)
     })
 
-    it('should return undefined for a category feed already on its main URL', () => {
+    it('should keep a category feed already on its main URL', () => {
       const value = 'https://blog.aladin.co.kr/712345678/category/12345678/rss'
 
-      expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
+      expect(getMainFeedUrl(value, [aladin])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

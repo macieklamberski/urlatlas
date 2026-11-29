@@ -25,11 +25,6 @@ const pageCases: Array<PageCase> = [
     { username: 'Bob', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/Users/Bob',
-    'profile',
-    { username: 'Bob', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/users/Bob/statuses/1',
     'profile',
     { username: 'Bob', scheme: 'https', host: 'example.com' },
@@ -52,7 +47,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/@user.RSS',
     'profile',
-    { username: 'user', scheme: 'https', host: 'example.com' },
+    { username: 'user.RSS', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/users/user.json',
@@ -81,7 +76,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/@user/With_replies',
-    'replies',
+    'profile',
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
@@ -91,7 +86,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/@user/Media',
-    'media',
+    'profile',
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
@@ -101,8 +96,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/@user/Tagged/news',
-    'tagged',
-    { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
+    'profile',
+    { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/@user/tagged',
@@ -139,11 +134,6 @@ const pageCases: Array<PageCase> = [
     'tag',
     { tag: 'javascript', scheme: 'https', host: 'example.com' },
   ],
-  [
-    'https://example.com/Tags/javascript',
-    'tag',
-    { tag: 'javascript', scheme: 'https', host: 'example.com' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -154,6 +144,8 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com/blog/@user',
   'not-a-url',
+  'https://example.com/Users/Bob',
+  'https://example.com/Tags/javascript',
 ]
 
 describe('mastodon', () => {

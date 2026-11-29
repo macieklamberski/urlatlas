@@ -29,7 +29,7 @@ const pageCases: Array<PageCase> = [
     { host: 'bgm.tv', username: 'sai', scheme: 'https' },
   ],
   ['https://bgm.tv/user/Sai', 'user', { host: 'bgm.tv', username: 'Sai', scheme: 'https' }],
-  ['https://bgm.tv/User/sai', 'user', { host: 'bgm.tv', username: 'sai', scheme: 'https' }],
+  ['https://bgm.tv/User/sai', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://bgm.tv/subject/253', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://bgm.tv/user/', 'home', { host: 'bgm.tv', scheme: 'https' }],
   ['https://chii.in/user/sai', 'user', { host: 'chii.in', username: 'sai', scheme: 'https' }],
@@ -156,10 +156,10 @@ describe('bangumi', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a blog feed already on its main URL', () => {
+    it('should keep a blog feed already on its main URL', () => {
       const value = 'https://bgm.tv/feed/blog/all'
 
-      expect(getMainFeedUrl(value, [bangumi])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bangumi])).toBe(value)
     })
 
     it('should return the bgm.tv URL for a timeline feed on bangumi.tv', () => {

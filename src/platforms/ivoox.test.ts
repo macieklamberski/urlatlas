@@ -148,8 +148,8 @@ describe('ivoox', () => {
       expect(getMainFeedUrl(value, [ivoox])).toBe(expected)
     })
 
-    it.each(feedMainValues)('should return undefined for the main URL %s', (value) => {
-      expect(getMainFeedUrl(value, [ivoox])).toBeUndefined()
+    it.each(feedMainValues)('should keep the main URL %s', (value) => {
+      expect(getMainFeedUrl(value, [ivoox])).toBe(value)
     })
 
     it('should return undefined for a podcast feed under a code that names no locale', () => {

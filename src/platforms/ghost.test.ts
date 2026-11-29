@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ghost } from './ghost.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -20,16 +20,29 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/', { key: 'ghost:private' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.ghost.io/rss/',
   'http://alice.ghost.io/rss/',
   'https://alice.ghost.io/tag/getting-started/rss/',
   'https://alice.ghost.io/author/jane/rss/',
   'https://alice.ghost.io/archive/rss/',
   'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
-  'https://alice.ghost.io/some-post/',
-  'https://example.com/rss/',
 ]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.ghost.io/rss', 'https://alice.ghost.io/rss/'],
+  [
+    'https://alice.ghost.io/tag/getting-started/rss',
+    'https://alice.ghost.io/tag/getting-started/rss/',
+  ],
+  ['http://alice.ghost.io/archive/rss', 'http://alice.ghost.io/archive/rss/'],
+  [
+    'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss',
+    'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
+  ],
+]
+
+const feedLeftAloneUrls = ['https://alice.ghost.io/some-post/', 'https://example.com/rss/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -51,19 +64,15 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.ghost.io/Tag/getting-started',
-    'tag',
-    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
+    'blog',
+    { host: 'alice.ghost.io', scheme: 'https' },
   ],
   [
     'https://alice.ghost.io/author/ghost',
     'author',
     { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
   ],
-  [
-    'https://alice.ghost.io/Author/ghost',
-    'author',
-    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
-  ],
+  ['https://alice.ghost.io/Author/ghost', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
   [
     'http://alice.ghost.io/tag/news/',
     'tag',
@@ -279,8 +288,16 @@ describe('ghost', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [ghost])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ghost])).toBeUndefined()
+    })
+
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [ghost])).toBe(expected)
     })
   })
 

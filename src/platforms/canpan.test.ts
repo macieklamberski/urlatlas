@@ -143,16 +143,16 @@ describe('canpan', () => {
       expect(getMainFeedUrl(value, [canpan])).toBe(expected)
     })
 
-    it('should return undefined for an RSS 2.0 feed already on its main URL', () => {
+    it('should keep an RSS 2.0 feed already on its main URL', () => {
       const value = 'https://blog.canpan.info/alice/index2_0.xml'
 
-      expect(getMainFeedUrl(value, [canpan])).toBeUndefined()
+      expect(getMainFeedUrl(value, [canpan])).toBe(value)
     })
 
-    it('should return undefined for an RDF feed already on its main URL', () => {
+    it('should keep an RDF feed already on its main URL', () => {
       const value = 'https://blog.canpan.info/alice/index1_0.rdf'
 
-      expect(getMainFeedUrl(value, [canpan])).toBeUndefined()
+      expect(getMainFeedUrl(value, [canpan])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

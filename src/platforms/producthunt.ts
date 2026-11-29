@@ -19,6 +19,6 @@ const pages = pageRows([
 
 export const producthunt = {
   hosts,
-  feeds: defineFeedUrls('producthunt', feeds),
-  pages: definePageUrls(pages),
+  feeds: defineFeedUrls('producthunt', feeds, { lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

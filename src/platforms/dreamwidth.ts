@@ -36,6 +36,6 @@ const pages = pageRows([
 
 export const dreamwidth = {
   hosts,
-  feeds: defineFeedUrls('dreamwidth', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('dreamwidth', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

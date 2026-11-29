@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
 import { livejournal } from './livejournal.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -50,17 +50,23 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.livejournal.com/data/rss',
-  'https://alice.livejournal.com/data/rss/',
   'https://alice.livejournal.com/data/atom',
   'https://alice.livejournal.com/data/rss?tag=music',
   'https://alice.livejournal.com/data/userpics',
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
   'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
+]
+
+const feedLeftAloneUrls = [
   'https://alice.livejournal.com/tag/music',
   'https://example.com/data/rss',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
 ]
 
 describe('livejournal', () => {
@@ -301,6 +307,14 @@ describe('livejournal', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [livejournal])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [livejournal])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livejournal])).toBeUndefined()
     })

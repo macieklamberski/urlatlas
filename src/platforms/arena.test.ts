@@ -7,13 +7,8 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.are.na/alice/feed/rss', { key: 'arena:profile' }],
   ['https://are.na/alice/feed/rss', { key: 'arena:profile' }],
-  ['http://are.na/jane-artist/feed/rss/', { key: 'arena:profile' }],
   ['https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss', { key: 'arena:channel' }],
-  ['http://www.are.na/bob/reading-notes/feed/rss/', { key: 'arena:channel' }],
-  ['https://are.na/jane-artist/reading-list/feed/rss/', { key: 'arena:channel' }],
   ['https://www.are.na/editorial/feed/rss', { key: 'arena:editorial' }],
-  ['https://www.are.na/Editorial/Feed/RSS', { key: 'arena:editorial' }],
-  ['http://are.na/editorial/feed/rss/', { key: 'arena:editorial' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -21,10 +16,17 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://www.are.na/alice/feed/rss',
   'https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss',
   'https://www.are.na/editorial/feed/rss',
+]
+
+const feedLeftAloneUrls = [
+  'http://are.na/jane-artist/feed/rss/',
+  'http://www.are.na/bob/reading-notes/feed/rss/',
+  'https://are.na/jane-artist/reading-list/feed/rss/',
+  'http://are.na/editorial/feed/rss/',
   'http://are.na/jane-artist/feed/rss/',
   'https://www.are.na/alice',
   'https://example.com/alice/feed/rss',
@@ -120,6 +122,12 @@ describe('arena', () => {
 
       expect(arena.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for the editorial feed with its path in another letter case', () => {
+      const value = 'https://www.are.na/Editorial/Feed/RSS'
+
+      expect(arena.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -162,6 +170,10 @@ describe('arena', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [arena])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [arena])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

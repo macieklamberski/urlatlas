@@ -38,8 +38,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/Category/news',
-    'category',
-    { scheme: 'https', host: 'example.com', category: 'news' },
+    'section',
+    { scheme: 'https', host: 'example.com', section: 'Category' },
   ],
   [
     'https://example.com/index.php?c=news',

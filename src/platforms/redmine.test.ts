@@ -421,28 +421,28 @@ describe('redmine', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for an http feed on a site subdomain', () => {
+    it('should keep an http feed on a site subdomain', () => {
       const value = 'http://example.plan.io/news.atom'
 
-      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+      expect(getMainFeedUrl(value, [redmine])).toBe(value)
     })
 
-    it('should return undefined for a feed already on its main URL', () => {
+    it('should keep a feed already on its main URL', () => {
       const value = 'https://example.plan.io/news.atom'
 
-      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+      expect(getMainFeedUrl(value, [redmine])).toBe(value)
     })
 
-    it('should return undefined for a feed on planio.com, which is no alias of plan.io', () => {
+    it('should keep a feed on planio.com, which is no alias of plan.io', () => {
       const value = 'https://example.planio.com/news.atom'
 
-      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+      expect(getMainFeedUrl(value, [redmine])).toBe(value)
     })
 
-    it('should return undefined for a user activity feed already on its main URL', () => {
+    it('should keep a user activity feed already on its main URL', () => {
       const value = 'https://example.plan.io/projects/acme/activity.atom?user_id=42'
 
-      expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+      expect(getMainFeedUrl(value, [redmine])).toBe(value)
     })
 
     it('should return undefined for a feed on a custom domain', () => {

@@ -8,6 +8,7 @@ import type {
   Platform,
   PlatformTableOptions,
 } from '../types.js'
+import type { ExactRow } from './rows.js'
 
 type FeedPage<Key extends string> = Pick<
   FeedUrlTable<Key>,
@@ -18,12 +19,12 @@ type FeedPage<Key extends string> = Pick<
 // `{platform}:{kind}`, as `dailymotion:playlist`.
 export const defineFeedUrls = <const Row extends FeedUrlRow>(
   platform: string,
-  rows: Array<Row>,
+  rows: Array<ExactRow<Row, FeedUrlRow>>,
   options: PlatformTableOptions = {},
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  const urls = defineTable(rows, options)
+  const urls = defineTable<Row>(rows, options)
 
   const composeHint = (key: string, format?: FeedFormat): FeedHint => {
     const hintKey = `${platform}:${key}`

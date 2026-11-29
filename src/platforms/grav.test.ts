@@ -14,7 +14,6 @@ const feedValues: Array<string> = [
 
 const rootPageCases: Array<PageCase> = [
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
-  ['https://example.com/blog/', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
   [
     'https://example.com/blog/post',
     'page',
@@ -34,7 +33,7 @@ const rootPageCases: Array<PageCase> = [
   ['https://example.com/blog', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url']
+const refusedPageValues: Array<string> = ['not-a-url', 'https://example.com/blog/']
 
 describe('grav', () => {
   describe('getFeedHint', () => {

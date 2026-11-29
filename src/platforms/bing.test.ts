@@ -21,7 +21,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://cn.bing.com/search?q=rss&format=rss', 'https://cn.bing.com/search?format=rss&q=rss'],
   [
     'https://www.bing.com/news/search?q=rss&format=rss',
-    'https://www.bing.com/news/search?format=rss&q=rss',
+    'https://www.bing.com/news/search?q=rss&format=rss',
   ],
 ]
 
@@ -35,11 +35,6 @@ const pageCases: Array<PageCase> = [
     'https://bing.com/search?q=feedscout',
     'search',
     { host: 'bing.com', query: 'feedscout', scheme: 'https' },
-  ],
-  [
-    'https://www.bing.com/Search?q=feedscout',
-    'search',
-    { host: 'www.bing.com', query: 'feedscout', scheme: 'https' },
   ],
   [
     'https://www.bing.com/search?q=site%3Agithub.io+rss',
@@ -74,6 +69,7 @@ const refusedPageValues: Array<string> = [
   'https://www.bing.com/',
   'https://example.com/search?q=feedscout',
   'not-a-url',
+  'https://www.bing.com/Search?q=feedscout',
 ]
 
 describe('bing', () => {
@@ -138,7 +134,7 @@ describe('bing', () => {
     it('should build the news search feed on the host of a page', () => {
       const value = 'https://www.bing.com/'
       const params = { query: 'rss' }
-      const expected = 'https://www.bing.com/news/search?format=rss&q=rss'
+      const expected = 'https://www.bing.com/news/search?q=rss&format=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
@@ -156,7 +152,7 @@ describe('bing', () => {
     it('should keep the cn.bing.com host of a page', () => {
       const value = 'https://cn.bing.com/news/search?q=rss'
       const params = { query: 'rss' }
-      const expected = 'https://cn.bing.com/news/search?format=rss&q=rss'
+      const expected = 'https://cn.bing.com/news/search?q=rss&format=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
@@ -209,10 +205,10 @@ describe('bing', () => {
       expect(getMainFeedUrl(value, [bing])).toBe(expected)
     })
 
-    it('should return undefined for a search feed already on its main URL', () => {
+    it('should keep a search feed already on its main URL', () => {
       const value = 'https://www.bing.com/search?format=rss&q=rss'
 
-      expect(getMainFeedUrl(value, [bing])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bing])).toBe(value)
     })
 
     it('should return undefined for a search page', () => {

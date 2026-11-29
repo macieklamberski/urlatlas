@@ -112,10 +112,10 @@ describe('prlog', () => {
       expect(getMainFeedUrl(value, [prlog])).toBe(expected)
     })
 
-    it('should return undefined for a pressroom feed already on its main URL', () => {
+    it('should keep a pressroom feed already on its main URL', () => {
       const value = 'https://pressroom.prlog.org/example_co/latest.xml'
 
-      expect(getMainFeedUrl(value, [prlog])).toBeUndefined()
+      expect(getMainFeedUrl(value, [prlog])).toBe(value)
     })
 
     it('should keep a tracking query beside the lowercase pressroom id', () => {

@@ -23,10 +23,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'youtube:playlist' },
   ],
   [
-    'https://youtube.com/Feeds/Videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
-    { key: 'youtube:playlist' },
-  ],
-  [
     'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV',
     { key: 'youtube:all' },
   ],
@@ -142,8 +138,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   [
     'https://youtube.com/Channel/UC1234567890123456789012',
-    'channel',
-    { scheme: 'https', host: 'youtube.com', channelId: 'UC1234567890123456789012' },
+    'other',
+    { scheme: 'https', host: 'youtube.com' },
   ],
   [
     'https://youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ.rss',
@@ -165,28 +161,16 @@ const pageCases: Array<PageCase> = [
     'handle',
     { scheme: 'https', host: 'm.youtube.com', handle: 'channel' },
   ],
-  ['https://youtube.com/User/bob', 'handle', { scheme: 'https', host: 'youtube.com', user: 'bob' }],
-  [
-    'https://youtube.com/C/alice',
-    'handle',
-    { scheme: 'https', host: 'youtube.com', name: 'alice' },
-  ],
+  ['https://youtube.com/User/bob', 'other', { scheme: 'https', host: 'youtube.com' }],
+  ['https://youtube.com/C/alice', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
     'https://youtube.com/watch/?v=abc123&list=PL1',
     'watch',
     { scheme: 'https', host: 'youtube.com', videoId: 'abc123' },
   ],
   ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
-  [
-    'https://youtube.com/Live/abc123',
-    'watch',
-    { scheme: 'https', host: 'youtube.com', videoId: 'abc123' },
-  ],
-  [
-    'https://youtube.com/Shorts/abc123',
-    'short',
-    { scheme: 'https', host: 'youtube.com', videoId: 'abc123' },
-  ],
+  ['https://youtube.com/Live/abc123', 'other', { scheme: 'https', host: 'youtube.com' }],
+  ['https://youtube.com/Shorts/abc123', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
     'https://youtube.com/watch_popup?v=abc123',
     'player',
@@ -322,6 +306,13 @@ describe('youtube', () => {
 
     it("should return undefined for a playlist feed of the viewer's own mix", () => {
       const value = 'https://www.youtube.com/feeds/videos.xml?playlist_id=RDMM'
+
+      expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a playlist feed with its path in another letter case', () => {
+      const value =
+        'https://youtube.com/Feeds/Videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012'
 
       expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -470,10 +461,10 @@ describe('youtube', () => {
       expect(getMainFeedUrl(value, [youtube])).toBe(expected)
     })
 
-    it('should return undefined for a channel feed already on its main URL', () => {
+    it('should keep a channel feed already on its main URL', () => {
       const value = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
+      expect(getMainFeedUrl(value, [youtube])).toBe(value)
     })
 
     it('should return undefined for a legacy user feed, which names no channel ID', () => {

@@ -34,7 +34,6 @@ const pageCases: Array<PageCase> = [
   ['https://lichess.org/FR/blog/community', 'community', { language: 'FR' }],
   ['https://lichess.org/blog/topic/Chess', 'topic', { topic: 'Chess' }],
   ['https://lichess.org/blog', 'officialBlog', {}],
-  ['https://lichess.org/Blog/', 'officialBlog', {}],
   [
     'https://lichess.org/blog/W3WeMyQAACQAdfAL/7-piece-syzygy-tablebases',
     'officialBlog',
@@ -51,6 +50,7 @@ const refusedPageValues: Array<string> = [
   'https://lichess.org/blog/a/b/c',
   'https://example.com/blog',
   'not-a-url',
+  'https://lichess.org/Blog/',
 ]
 
 describe('lichess', () => {
@@ -175,10 +175,10 @@ describe('lichess', () => {
       expect(getMainFeedUrl(value, [lichess])).toBe(expected)
     })
 
-    it('should return undefined for a user blog feed already on its main URL', () => {
+    it('should keep a user blog feed already on its main URL', () => {
       const value = 'https://lichess.org/@/alice/blog.atom'
 
-      expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lichess])).toBe(value)
     })
 
     it('should return undefined for the official blog feed at its short path, which names no user', () => {
@@ -187,10 +187,10 @@ describe('lichess', () => {
       expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
     })
 
-    it('should return undefined for a language community feed already on its main URL', () => {
+    it('should keep a language community feed already on its main URL', () => {
       const value = 'https://lichess.org/blog/community.atom?lang=de'
 
-      expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lichess])).toBe(value)
     })
 
     it('should return undefined for a community feed under a code that names no language', () => {

@@ -65,6 +65,10 @@ const pages = pageRows([
 
 export const blogHu = {
   hosts,
-  feeds: defineFeedUrls('blog-hu', feeds, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: defineFeedUrls('blog-hu', feeds, {
+    hosts: { tenant: hosts.tenant },
+    checks,
+    lenient: { trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

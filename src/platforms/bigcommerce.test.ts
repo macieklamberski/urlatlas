@@ -465,16 +465,16 @@ describe('bigcommerce', () => {
       expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
     })
 
-    it('should return undefined for an RSS feed already on its main URL', () => {
+    it('should keep an RSS feed already on its main URL', () => {
       const value = 'https://alice.mybigcommerce.com/rss.php?type=rss'
 
-      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bigcommerce])).toBe(value)
     })
 
-    it('should return undefined for an Atom feed, which has no other spelling', () => {
+    it('should keep an Atom feed, which has no other spelling', () => {
       const value = 'https://alice.mybigcommerce.com/rss.php?type=atom'
 
-      expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bigcommerce])).toBe(value)
     })
 
     it("should write an http feed on BigCommerce's domain over https", () => {

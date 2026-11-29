@@ -75,7 +75,7 @@ describe('pmwiki', () => {
         host: 'example.com',
         base: ['pmwiki.php'],
       }
-      const expected = 'https://example.com/pmwiki.php?action=rss&n=Site.AllRecentChanges'
+      const expected = 'https://example.com/pmwiki.php?n=Site.AllRecentChanges&action=rss'
 
       expect(pmwiki.feeds.getFeedUrl('site-changes', value, 'rss')).toBe(expected)
     })
@@ -86,7 +86,7 @@ describe('pmwiki', () => {
         host: 'example.com',
         base: ['pmwiki.php'],
       }
-      const expected = 'https://example.com/pmwiki.php?action=atom&n=Site.AllRecentChanges'
+      const expected = 'https://example.com/pmwiki.php?n=Site.AllRecentChanges&action=atom'
 
       expect(pmwiki.feeds.getFeedUrl('site-changes', value, 'atom')).toBe(expected)
     })
@@ -98,7 +98,7 @@ describe('pmwiki', () => {
         base: ['pmwiki.php'],
         group: 'Main',
       }
-      const expected = 'https://example.com/pmwiki.php?action=rss&n=Main.RecentChanges'
+      const expected = 'https://example.com/pmwiki.php?n=Main.RecentChanges&action=rss'
 
       expect(pmwiki.feeds.getFeedUrl('group-changes', value, 'rss')).toBe(expected)
     })
@@ -110,7 +110,7 @@ describe('pmwiki', () => {
         base: ['pmwiki.php'],
         group: 'Main',
       }
-      const expected = 'https://example.com/pmwiki.php?action=atom&n=Main.RecentChanges'
+      const expected = 'https://example.com/pmwiki.php?n=Main.RecentChanges&action=atom'
 
       expect(pmwiki.feeds.getFeedUrl('group-changes', value, 'atom')).toBe(expected)
     })
@@ -123,7 +123,7 @@ describe('pmwiki', () => {
         group: 'Группа',
       }
       const expected =
-        'https://example.com/pmwiki.php?action=rss&n=%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0.RecentChanges'
+        'https://example.com/pmwiki.php?n=%D0%93%D1%80%D1%83%D0%BF%D0%BF%D0%B0.RecentChanges&action=rss'
 
       expect(pmwiki.feeds.getFeedUrl('group-changes', value, 'rss')).toBe(expected)
     })
@@ -154,7 +154,7 @@ describe('pmwiki', () => {
         group: 'Main',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/pmwiki.php?action=atom&n=Main.RecentChanges',
+        uri: 'https://example.com/pmwiki.php?n=Main.RecentChanges&action=atom',
         hint: {
           key: 'pmwiki:group-changes',
           format: 'atom',
@@ -173,7 +173,7 @@ describe('pmwiki', () => {
         host: 'example.org',
         base: ['wiki'],
       }
-      const expected = 'http://example.org/wiki?action=atom&n=Site.AllRecentChanges'
+      const expected = 'http://example.org/wiki?n=Site.AllRecentChanges&action=atom'
       const pageFeeds = pmwiki.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site-changes', params, 'atom')).toBe(expected)

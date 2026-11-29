@@ -147,16 +147,16 @@ describe('bitchute', () => {
       expect(getMainFeedUrl(value, [bitchute])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on the api host', () => {
+    it('should keep a feed already on the api host', () => {
       const value = 'https://api.bitchute.com/feeds/rss/channel/alicechannel/'
 
-      expect(getMainFeedUrl(value, [bitchute])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bitchute])).toBe(value)
     })
 
-    it('should return undefined for a feed on old.bitchute.com, which links its own items', () => {
+    it('should keep a feed on old.bitchute.com, which links its own items', () => {
       const value = 'https://old.bitchute.com/feeds/rss/channel/alicechannel/'
 
-      expect(getMainFeedUrl(value, [bitchute])).toBeUndefined()
+      expect(getMainFeedUrl(value, [bitchute])).toBe(value)
     })
   })
 

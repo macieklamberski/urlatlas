@@ -8,10 +8,8 @@ import { letterboxd } from './letterboxd.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
   ['http://letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
-  ['https://www.letterboxd.com/alice/rss', { key: 'letterboxd:diary' }],
   ['https://embed.letterboxd.com/alice/rss/', { key: 'letterboxd:diary' }],
   ['https://letterboxd.com/journal/rss/', { key: 'letterboxd:journal' }],
-  ['http://www.letterboxd.com/journal/rss', { key: 'letterboxd:journal' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -20,6 +18,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://www.letterboxd.com/journal/rss/', 'https://letterboxd.com/journal/rss/'],
+]
+
+const feedLeftAloneUrls = [
+  'https://www.letterboxd.com/alice/rss',
+  'http://www.letterboxd.com/journal/rss',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -35,7 +38,7 @@ const pageCases: Array<PageCase> = [
   ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
   ['https://letterboxd.com/journal/', 'journal', {}],
   ['https://letterboxd.com/journal', 'journal', {}],
-  ['https://letterboxd.com/Journal', 'journal', {}],
+  ['https://letterboxd.com/Journal', 'member', { username: 'Journal' }],
   ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
 ]
 
@@ -128,20 +131,24 @@ describe('letterboxd', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
+      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+    })
+
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [letterboxd])).toBe(expected)
     })
 
-    it('should return undefined for a diary feed already on its main URL', () => {
+    it('should keep a diary feed already on its main URL', () => {
       const value = 'https://letterboxd.com/alice/rss/'
 
-      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+      expect(getMainFeedUrl(value, [letterboxd])).toBe(value)
     })
 
-    it('should return undefined for the journal feed already on its main URL', () => {
+    it('should keep the journal feed already on its main URL', () => {
       const value = 'https://letterboxd.com/journal/rss/'
 
-      expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
+      expect(getMainFeedUrl(value, [letterboxd])).toBe(value)
     })
 
     it('should return undefined for a diary feed without the trailing slash', () => {

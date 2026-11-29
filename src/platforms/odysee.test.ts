@@ -120,10 +120,10 @@ describe('odysee', () => {
       expect(getMainFeedUrl(value, [odysee])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on odysee.com with a colon claim ID', () => {
+    it('should keep a feed already on odysee.com with a colon claim ID', () => {
       const value = 'https://odysee.com/$/rss/@alice.example:5'
 
-      expect(getMainFeedUrl(value, [odysee])).toBeUndefined()
+      expect(getMainFeedUrl(value, [odysee])).toBe(value)
     })
 
     it('should return undefined for a channel page', () => {

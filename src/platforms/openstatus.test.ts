@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { openstatus } from './openstatus.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -12,6 +12,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://example.openstatus.dev/feed/rss/', 'http://example.openstatus.dev/feed/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -135,16 +139,20 @@ describe('openstatus', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should return undefined for a feed on openstatus.dev over https', () => {
-      const value = 'https://example.openstatus.dev/feed/rss'
-
-      expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expect(getMainFeedUrl(value, [openstatus])).toBe(expected)
     })
 
-    it('should return undefined for a feed on the short domain', () => {
+    it('should keep a feed on openstatus.dev over https', () => {
+      const value = 'https://example.openstatus.dev/feed/rss'
+
+      expect(getMainFeedUrl(value, [openstatus])).toBe(value)
+    })
+
+    it('should keep a feed on the short domain', () => {
       const value = 'https://example.stpg.dev/feed/atom'
 
-      expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
+      expect(getMainFeedUrl(value, [openstatus])).toBe(value)
     })
 
     it('should return undefined for a feed on a custom domain', () => {

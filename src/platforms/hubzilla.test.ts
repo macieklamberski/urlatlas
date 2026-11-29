@@ -22,18 +22,17 @@ const rootPageCases: Array<PageCase> = [
     { channel: 'alice', scheme: 'https', host: 'example.org' },
   ],
   [
-    'https://example.org/Channel/alice',
-    'channel',
-    { channel: 'alice', scheme: 'https', host: 'example.org' },
-  ],
-  [
     'https://example.org/profile/alice',
     'channel',
     { channel: 'alice', scheme: 'https', host: 'example.org' },
   ],
 ]
 
-const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
+const refusedPageValues: Array<string> = [
+  'https://example.org/',
+  'not-a-url',
+  'https://example.org/Channel/alice',
+]
 
 describe('hubzilla', () => {
   describe('getFeedHint', () => {

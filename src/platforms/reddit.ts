@@ -22,7 +22,7 @@ const isSubredditsSort = (value: string): boolean => {
   return isAnyOf(value, subredditsSorts)
 }
 
-const isTimeframe = (value: string, params: Record<string, string>): boolean => {
+const isTimeframe = (value: string, params: Record<string, string | undefined>): boolean => {
   return isAnyOf(params.sort, timeframeSorts) && isAnyOf(value, timeframes)
 }
 

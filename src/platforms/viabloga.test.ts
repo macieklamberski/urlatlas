@@ -23,7 +23,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.viabloga.com/atom', 'https://alice.viabloga.com/atom.xml'],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'http://alice.viabloga.com/index.xml',
   'http://alice.viabloga.com/atom.xml',
   'http://alice.viabloga.com/index.rdf',
@@ -31,9 +31,9 @@ const feedLeftAloneUrls = [
   'http://alice.viabloga.com/wiki.rdf',
   'https://alice.viabloga.com/wiki.rdf',
   'http://alice.viabloga.com/cinema.xml',
-  'http://alice.viabloga.com/cinema.shtml',
-  'http://example.com/atom',
 ]
+
+const feedLeftAloneUrls = ['http://alice.viabloga.com/cinema.shtml', 'http://example.com/atom']
 
 const pageCases: Array<PageCase> = [
   ['http://alice.viabloga.com/', 'blog', { host: 'alice.viabloga.com', scheme: 'http' }],
@@ -255,6 +255,10 @@ describe('viabloga', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [viabloga])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [viabloga])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -14,7 +14,11 @@ const isShowHost = (host: string): boolean => {
   return !isAnyOf(host, showIdHosts)
 }
 
-const isShowLabel = (slug: string, params: Record<string, string>): boolean => {
+const isShowLabel = (slug: string, params: Record<string, string | undefined>): boolean => {
+  if (!params.domain) {
+    return false
+  }
+
   return isShowHost(`${slug}.${params.domain}`)
 }
 
@@ -51,6 +55,6 @@ const pages = pageRows([
 
 export const libsyn = {
   hosts,
-  feeds: defineFeedUrls('libsyn', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('libsyn', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

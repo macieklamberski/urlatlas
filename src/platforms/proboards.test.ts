@@ -9,12 +9,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.freeforums.net/rss/public', { key: 'proboards:posts' }],
   ['https://example.boards.net/rss/public', { key: 'proboards:posts' }],
   ['http://example.proboards.com/rss/public', { key: 'proboards:posts' }],
-  ['https://example.proboards.com/rss/public/', { key: 'proboards:posts' }],
+]
+
+const feedMainUrls = [
+  'https://example.proboards.com/rss/public',
+  'http://example.freeforums.net/rss/public',
 ]
 
 const feedLeftAloneUrls = [
-  'https://example.proboards.com/rss/public',
-  'http://example.freeforums.net/rss/public',
+  'https://example.proboards.com/rss/public/',
   'https://example.boards.net/rss/public/',
   'https://example.proboards.com/thread/71771/introductions',
   'https://forum.example.com/rss/public',
@@ -186,6 +189,10 @@ describe('proboards', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [proboards])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [proboards])).toBeUndefined()
     })

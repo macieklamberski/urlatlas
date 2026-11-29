@@ -19,7 +19,6 @@ const pageCases: Array<PageCase> = [
     { locale: 'fil', show: 'podcasting101' },
   ],
   ['https://www.rss.com/podcasts/some-show', 'podcast', { show: 'some-show' }],
-  ['https://rss.com/Podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
   [
     'https://rss.com/podcasts/podcasting101/episodes/some-episode',
     'podcast',
@@ -36,6 +35,7 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://rss.com/about',
   'not-a-url',
+  'https://rss.com/Podcasts/podcasting101',
 ]
 
 describe('rssCom', () => {
@@ -118,10 +118,10 @@ describe('rssCom', () => {
       expect(getMainFeedUrl(value, [rssCom])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://media.rss.com/alice-show/feed.xml'
 
-      expect(getMainFeedUrl(value, [rssCom])).toBeUndefined()
+      expect(getMainFeedUrl(value, [rssCom])).toBe(value)
     })
 
     it('should return undefined for a feed path on another host', () => {

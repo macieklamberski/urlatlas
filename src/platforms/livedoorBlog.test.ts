@@ -26,12 +26,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.jp/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://alice.blog.jp/archives/cat_601340.xml',
   'http://example.doorblog.jp/archives/cat_184845.xml',
   'https://example.ldblog.jp/index.rdf',
   'http://example.blog.jp/index.rdf',
   'https://example.blog.jp/atom.xml',
+]
+
+const feedLeftAloneUrls = [
   'https://example.blog.jp/archives/cat_184845.html',
   'https://example.com/index.rdf',
 ]
@@ -61,8 +64,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.blog.jp/Archives/Cat_184845.html',
-    'category',
-    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
+    'blog',
+    { blog: 'example', domain: 'blog.jp', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/cat_184845x.html',
@@ -210,6 +213,10 @@ describe('livedoorBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [livedoorBlog])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livedoorBlog])).toBeUndefined()
     })

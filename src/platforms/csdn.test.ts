@@ -129,10 +129,10 @@ describe('csdn', () => {
       expect(getMainFeedUrl(value, [csdn])).toBe(expected)
     })
 
-    it('should return undefined for a feed already on rss.csdn.net over https', () => {
+    it('should keep a feed already on rss.csdn.net over https', () => {
       const value = 'https://rss.csdn.net/alice_dev/rss/map'
 
-      expect(getMainFeedUrl(value, [csdn])).toBeUndefined()
+      expect(getMainFeedUrl(value, [csdn])).toBe(value)
     })
 
     it('should return undefined for a list path on rss.csdn.net', () => {

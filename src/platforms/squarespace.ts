@@ -102,6 +102,6 @@ const pages = pageRows([])
 
 export const squarespace = {
   hosts,
-  feeds: defineFeedUrls('squarespace', feeds, { hosts }),
+  feeds: defineFeedUrls('squarespace', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

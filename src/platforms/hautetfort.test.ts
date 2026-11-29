@@ -22,14 +22,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://dave.blogspirit-business.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'http://alice.hautetfort.com/index.rss',
   'https://alice.hautetfort.com/index.rss',
   'http://carol.blogspirit.com/atom.xml',
   'http://frank.hautetfort.com/web/index.rss',
-  'http://alice.hautetfort.com/histoire/',
-  'https://example.com/index.rss',
 ]
+
+const feedLeftAloneUrls = ['http://alice.hautetfort.com/histoire/', 'https://example.com/index.rss']
 
 const pageCases: Array<PageCase> = [
   ['http://bob.hautetfort.com/', 'blog', { blog: 'bob', domain: 'hautetfort.com', scheme: 'http' }],
@@ -239,6 +239,10 @@ describe('hautetfort', () => {
   })
 
   describe('getMainFeedUrl', () => {
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [hautetfort])).toBe(value)
+    })
+
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hautetfort])).toBeUndefined()
     })

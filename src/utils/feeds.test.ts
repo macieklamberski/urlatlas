@@ -233,6 +233,20 @@ describe('defineFeedUrls', () => {
 
       expect(feeds.getFeedHint(value)).toEqual(expected)
     })
+
+    it('should read no URL of a field no row type names', () => {
+      const feeds = defineFeedUrls('example', [
+        {
+          key: 'posts',
+          main: 'https://example.com/feed',
+          // @ts-expect-error: A misspelled field fails the typecheck.
+          alias: ['https://example.com/rss'],
+        },
+      ])
+      const value = 'https://example.com/rss'
+
+      expect(feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -271,16 +285,15 @@ describe('defineFeedUrls', () => {
       expect(value).toBe(expected)
     })
 
-    it('should write a lone surrogate of a path value as given', () => {
+    it('should return undefined for a lone surrogate of a path value', () => {
       const value = feeds.getFeedUrl('posts', { username: 'alice\ud800' })
-      const expected = 'https://www.example.com/alice\ud800/feed.rss'
 
-      expect(value).toBe(expected)
+      expect(value).toBeUndefined()
     })
 
     it('should write a query value through composeQuery', () => {
       const value = feeds.getFeedUrl('search', { username: 'alice' })
-      const expected = 'https://feeds.example.com/rss.xml?q=by:alice%20sort:time&type=item'
+      const expected = 'https://feeds.example.com/rss.xml?type=item&q=by:alice%20sort:time'
 
       expect(value).toBe(expected)
     })
@@ -301,7 +314,7 @@ describe('defineFeedUrls', () => {
 
     it('should write a query flag beside a query value', () => {
       const value = feeds.getFeedUrl('page', { username: 'alice', page: '2' })
-      const expected = 'https://www.example.com/pages/alice?page=2&rss'
+      const expected = 'https://www.example.com/pages/alice?rss&page=2'
 
       expect(value).toBe(expected)
     })
@@ -974,12 +987,18 @@ describe('defineFeedUrls', () => {
       expect(feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should ignore the scheme, www, a trailing slash and the case of a route word', () => {
-      const value = 'http://example.com/alice/Feed.rss/'
-      const expected = 'example:posts'
+    it('should pass a route word in another letter case on to a later row', () => {
+      const value = 'http://example.com/alice/Feed.rss'
+      const expected = 'example:board'
       const hint = feeds.getFeedHint(value)
 
       expect(hint?.key).toBe(expected)
+    })
+
+    it('should return undefined for a trailing slash no template writes', () => {
+      const value = 'https://www.example.com/alice/feed.rss/'
+
+      expect(feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return the key of a tenant named www as given with isWwwTenant', () => {
@@ -1090,12 +1109,10 @@ describe('defineFeedUrls', () => {
       expect(wwwPrefixDomainFeeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return the key of a feed with a doubled slash after the host', () => {
+    it('should return undefined for a feed whose path opens on a value behind a doubled slash', () => {
       const value = 'https://www.example.com//alice/feed.rss'
-      const expected = 'example:posts'
-      const hint = feeds.getFeedHint(value)
 
-      expect(hint?.key).toBe(expected)
+      expect(feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return the key of a feed on a tenant with a doubled slash after the host', () => {
@@ -1544,13 +1561,12 @@ describe('defineFeedUrls', () => {
       expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
     })
 
-    it('should fill the domain under a tenant with a dot', () => {
+    it('should return undefined for a tenant label with a dot', () => {
       const value = 'https://my.blog.example.org/'
       const params = { blog: 'my.blog' }
-      const expected = 'https://my.blog.example.org/feed'
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
     })
 
     it('should fill the domain a pattern matches', () => {
@@ -1562,21 +1578,21 @@ describe('defineFeedUrls', () => {
       expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
 
-    it('should fill the domain a pattern matches under a nested host', () => {
+    it('should return undefined for a tenant label with a dot under a pattern', () => {
       const value = 'https://my.blog.example.de/'
       const params = { username: 'my.blog' }
-      const expected = 'https://my.blog.example.de/feed'
-      const pageFeeds = domainPatternFeeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
-    })
-
-    it('should return undefined for the domain placeholder on the apex of a pattern', () => {
-      const value = 'https://example.de/'
-      const params = { username: 'alice' }
       const pageFeeds = domainPatternFeeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('blog', params)).toBeUndefined()
+    })
+
+    it('should fill the domain placeholder on the apex of a pattern', () => {
+      const value = 'https://example.de/'
+      const params = { username: 'alice' }
+      const expected = 'https://alice.example.de/feed'
+      const pageFeeds = domainPatternFeeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
     })
 
     it('should return undefined for the domain placeholder on a host under no domain', () => {
@@ -1954,21 +1970,19 @@ describe('defineFeedUrls', () => {
         expect(checkedFeeds.getFeedUrl('blog', value)).toBe(expected)
       })
 
-      it('should write the next row of the key for a value its check refuses', () => {
+      it('should return undefined for a value a table check refuses', () => {
         const value = {
           locale: 'abcd',
           handle: 'news',
         }
-        const expected = 'https://www.example.com/blogs/news.atom'
 
-        expect(checkedFeeds.getFeedUrl('blog', value)).toBe(expected)
+        expect(checkedFeeds.getFeedUrl('blog', value)).toBeUndefined()
       })
 
-      it('should write the next row of the key for a query value its check refuses', () => {
+      it('should return undefined for a query value a table check refuses', () => {
         const value = { locale: 'abcd' }
-        const expected = 'https://www.example.com/community.atom'
 
-        expect(checkedFeeds.getFeedUrl('community', value)).toBe(expected)
+        expect(checkedFeeds.getFeedUrl('community', value)).toBeUndefined()
       })
 
       it('should return undefined for a tenant label its check refuses', () => {
@@ -1991,15 +2005,13 @@ describe('defineFeedUrls', () => {
     })
 
     describe('getFeedSpellings', () => {
-      it('should skip a row whose value its check refuses', () => {
+      it('should return undefined for a value a table check refuses', () => {
         const value = {
           locale: 'abcd',
           handle: 'news',
         }
-        const expected = 'https://www.example.com/blogs/news.atom'
-        const entry = checkedFeeds.getFeedSpellings('blog', value)
 
-        expect(entry?.uri).toBe(expected)
+        expect(checkedFeeds.getFeedSpellings('blog', value)).toBeUndefined()
       })
     })
 

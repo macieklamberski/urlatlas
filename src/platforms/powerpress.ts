@@ -12,6 +12,6 @@ const pages = pageRows([
 ])
 
 export const powerpress = {
-  feeds: defineFeedUrls('powerpress', feeds),
+  feeds: defineFeedUrls('powerpress', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

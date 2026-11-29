@@ -99,7 +99,7 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/newshub/app/730', 'storeApp', { appId: '730' }],
-  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
+  ['https://store.steampowered.com/news/App/730', 'news', {}],
   [
     'https://steamcommunity.com/app/730',
     'app',
@@ -338,28 +338,29 @@ describe('steam', () => {
       expect(getMainFeedUrl(value, [steam])).toBe(expected)
     })
 
-    it('should return undefined for an app news feed already on its main URL', () => {
+    it('should keep an app news feed already on its main URL', () => {
       const value = 'https://store.steampowered.com/feeds/news/app/12345/'
 
-      expect(getMainFeedUrl(value, [steam])).toBeUndefined()
+      expect(getMainFeedUrl(value, [steam])).toBe(value)
     })
 
-    it('should return undefined for an app news feed without the trailing slash', () => {
+    it('should write an app news feed without the trailing slash as its main URL', () => {
       const value = 'https://store.steampowered.com/feeds/news/app/12345'
+      const expected = 'https://store.steampowered.com/feeds/news/app/12345/'
 
-      expect(getMainFeedUrl(value, [steam])).toBeUndefined()
+      expect(getMainFeedUrl(value, [steam])).toBe(expected)
     })
 
-    it('should return undefined for a group news feed already on its main URL', () => {
+    it('should keep a group news feed already on its main URL', () => {
       const value = 'https://store.steampowered.com/feeds/news/group/12345'
 
-      expect(getMainFeedUrl(value, [steam])).toBeUndefined()
+      expect(getMainFeedUrl(value, [steam])).toBe(value)
     })
 
-    it('should return undefined for a community news feed, which is no alias of the app feed', () => {
+    it('should keep a community news feed, which is no alias of the app feed', () => {
       const value = 'https://steamcommunity.com/games/12345/rss'
 
-      expect(getMainFeedUrl(value, [steam])).toBeUndefined()
+      expect(getMainFeedUrl(value, [steam])).toBe(value)
     })
 
     it('should return undefined for a word in place of the news hub app id', () => {

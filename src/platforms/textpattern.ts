@@ -33,6 +33,6 @@ const pages = pageRows([
 ])
 
 export const textpattern = {
-  feeds: defineFeedUrls('textpattern', feeds),
+  feeds: defineFeedUrls('textpattern', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
 } satisfies Platform

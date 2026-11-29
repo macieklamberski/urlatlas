@@ -19,10 +19,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'legistar:legislation' },
   ],
   [
-    'https://springfield.legistar.com/feed.ashx?m=ld&id=1234567&guid=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
-    { key: 'legistar:legislation' },
-  ],
-  [
     'https://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=LD',
     { key: 'legistar:legislation' },
   ],
@@ -58,16 +54,6 @@ const pageCases: Array<PageCase> = [
       host: 'a2gov.legistar.com',
       id: '1373416',
       guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
-      scheme: 'https',
-    },
-  ],
-  [
-    'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-    'legislation',
-    {
-      host: 'madison.legistar.com',
-      id: '1065902',
-      guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
       scheme: 'https',
     },
   ],
@@ -122,6 +108,7 @@ const refusedPageValues: Array<string> = [
   'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=1234567&amp;GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
   'https://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&Title=City+of+Springfield+-+Meeting+of+Park+Advisory+Commission+on+9%2f15%2f2026+at+4%3a00+PM',
   'not-a-url',
+  'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -143,16 +130,6 @@ const rootPageCases: Array<PageCase> = [
       guid: '351F7891-35DC-4AE5-BCED-DA4B7A00E804',
       scheme: 'https',
       host: 'a2gov.legistar.com',
-    },
-  ],
-  [
-    'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-    'legislation',
-    {
-      id: '1065902',
-      guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-      scheme: 'https',
-      host: 'madison.legistar.com',
     },
   ],
   [
@@ -237,6 +214,10 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const refusedRootPageValues: Array<string> = [
+  'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+]
+
 describe('legistar', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -316,6 +297,13 @@ describe('legistar', () => {
 
       expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a legislation feed with its path and query in lowercase', () => {
+      const value =
+        'https://springfield.legistar.com/feed.ashx?m=ld&id=1234567&guid=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
+
+      expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -327,7 +315,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
+        'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
@@ -341,7 +329,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail'
+        'https://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
@@ -354,7 +342,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'http://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail'
+        'http://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
@@ -367,7 +355,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected =
-        'https://example.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
+        'https://example.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
@@ -421,7 +409,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
       const expected: FeedEntry = {
-        uri: 'https://example.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=CalendarDetail',
+        uri: 'https://example.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d',
         hint: { key: 'legistar:meeting' },
       }
       const pageFeeds = legistar.feeds.forSite(value)
@@ -445,7 +433,7 @@ describe('legistar', () => {
       const options = { base: [] }
       const expected = {
         id: '1065902',
-        guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+        guid: 'efe087c2-c62a-40f9-b1f9-6e2975e86217',
         scheme: 'https',
         host: 'example.com',
       }
@@ -461,7 +449,7 @@ describe('legistar', () => {
       const options = { base: [] }
       const expected = {
         id: '1234567',
-        guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
+        guid: '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d',
         scheme: 'https',
         host: 'example.com',
       }
@@ -484,7 +472,7 @@ describe('legistar', () => {
       const value =
         'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=1234567&amp;GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
       const expected =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
+        'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
 
       expect(getMainFeedUrl(value, [legistar])).toBe(expected)
     })
@@ -493,16 +481,16 @@ describe('legistar', () => {
       const value =
         'https://springfield.legistar.com/Feed.ashx?GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&ID=1234567&M=LD'
       const expected =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
+        'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
 
       expect(getMainFeedUrl(value, [legistar])).toBe(expected)
     })
 
-    it('should return undefined for a legislation feed already on its main URL', () => {
+    it('should keep a legislation feed already on its main URL', () => {
       const value =
-        'https://springfield.legistar.com/Feed.ashx?GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d&ID=1234567&M=LD'
+        'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
 
-      expect(getMainFeedUrl(value, [legistar])).toBeUndefined()
+      expect(getMainFeedUrl(value, [legistar])).toBe(value)
     })
 
     it('should return undefined for a feed with a lowercase path and query', () => {
@@ -556,5 +544,11 @@ describe('legistar', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it.each(refusedRootPageValues)('should return undefined for %s under its origin', (value) => {
+      const options = { base: [] }
+
+      expect(legistar.pages.readUrl(value, options)).toBeUndefined()
+    })
   })
 })

@@ -81,5 +81,5 @@ const pages = pageRows([
 export const deviantart = {
   hosts,
   feeds: defineFeedUrls('deviantart', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
 } satisfies Platform

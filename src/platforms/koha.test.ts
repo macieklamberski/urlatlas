@@ -39,15 +39,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
+    'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12',
+    'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12',
+  ],
+  [
     'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water&count=50&sort_by=acqdate_dsc&format=rss2',
-    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?count=50&format=rss&q=water&sort_by=acqdate_dsc',
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&q=water&count=50&sort_by=acqdate_dsc',
   ],
 ]
 
-const feedLeftAloneUrls = [
-  'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12',
-  'http://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl',
-]
+const feedMainUrls = ['http://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl']
 
 describe('koha', () => {
   describe('getFeedHint', () => {
@@ -150,7 +151,7 @@ describe('koha', () => {
         shelfNumber: '12',
       }
       const expected =
-        'https://example.org/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12'
+        'https://example.org/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
 
       expect(koha.feeds.getFeedUrl('list', value)).toBe(expected)
     })
@@ -163,7 +164,7 @@ describe('koha', () => {
         shelfNumber: '12',
       }
       const expected =
-        'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12'
+        'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
 
       expect(koha.feeds.getFeedUrl('list', value)).toBe(expected)
     })
@@ -250,7 +251,7 @@ describe('koha', () => {
         shelfNumber: '12',
       }
       const expected =
-        'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12'
+        'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
       const pageFeeds = koha.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('list', params)).toBe(expected)
@@ -270,34 +271,34 @@ describe('koha', () => {
       expect(getMainFeedUrl(value, [koha])).toBe(expected)
     })
 
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [koha])).toBe(value)
     })
 
-    it('should return undefined for a search feed already on its main URL', () => {
+    it('should keep a search feed already on its main URL', () => {
       const value =
         'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&idx=ti&q=water&sort_by=relevance'
 
-      expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+      expect(getMainFeedUrl(value, [koha])).toBe(value)
     })
 
-    it('should return undefined for a search feed over http', () => {
+    it('should keep a search feed over http', () => {
       const value = 'http://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&q=water'
 
-      expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+      expect(getMainFeedUrl(value, [koha])).toBe(value)
     })
 
-    it('should return undefined for a list feed already on its main URL', () => {
+    it('should keep a list feed already on its main URL', () => {
       const value =
-        'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=12'
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
 
-      expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+      expect(getMainFeedUrl(value, [koha])).toBe(value)
     })
 
-    it('should return undefined for a comments feed already on its main URL', () => {
+    it('should keep a comments feed already on its main URL', () => {
       const value = 'https://example.kohacatalog.com/cgi-bin/koha/opac-showreviews.pl?format=rss'
 
-      expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+      expect(getMainFeedUrl(value, [koha])).toBe(value)
     })
 
     it('should return undefined for a news feed on a custom domain', () => {

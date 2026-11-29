@@ -223,16 +223,16 @@ describe('pinterest', () => {
       expect(getMainFeedUrl(value, [pinterest])).toBe(expected)
     })
 
-    it('should return undefined for a pins feed already on www over https', () => {
+    it('should keep a pins feed already on www over https', () => {
       const value = 'https://www.pinterest.com/alice/feed.rss'
 
-      expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
+      expect(getMainFeedUrl(value, [pinterest])).toBe(value)
     })
 
-    it('should return undefined for a board feed already on www over https', () => {
+    it('should keep a board feed already on www over https', () => {
       const value = 'https://www.pinterest.com/alice/garden-ideas.rss'
 
-      expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
+      expect(getMainFeedUrl(value, [pinterest])).toBe(value)
     })
 
     it('should return undefined for a feed on a subdomain that is no country label', () => {

@@ -7,14 +7,17 @@ import { jimdo } from './jimdo.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
   ['http://example.jimdofree.com/rss/blog', { key: 'jimdo:blog' }],
-  ['http://example.jimdofree.com/rss/blog/', { key: 'jimdo:blog' }],
   ['https://example.jimdofree.com/rss/blog/news', { key: 'jimdo:blog-tag' }],
   ['https://example.jimdofree.com/rss/blog/caf%C3%A9', { key: 'jimdo:blog-tag' }],
 ]
 
-const feedLeftAloneUrls = [
+const feedMainUrls = [
   'https://example.jimdofree.com/rss/blog',
   'https://example.jimdofree.com/rss/blog/news',
+]
+
+const feedLeftAloneUrls = [
+  'http://example.jimdofree.com/rss/blog/',
   'https://example.jimdofree.com/blog/',
   'https://www.example.com/rss/blog',
 ]
@@ -144,6 +147,10 @@ describe('jimdo', () => {
       const expected = 'https://example.jimdofree.com/rss/blog'
 
       expect(getMainFeedUrl(value, [jimdo])).toBe(expected)
+    })
+
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expect(getMainFeedUrl(value, [jimdo])).toBe(value)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

@@ -5,7 +5,7 @@
     "": {
       "name": "urlatlas",
       "dependencies": {
-        "urlmason": "1.0.0",
+        "urlmason": "file:./vendor/urlmason-1.1.0-main.010028d.tgz",
       },
       "devDependencies": {
         "@types/bun": "^1.4.4",
@@ -378,8 +378,6 @@
     "fast-xml-parser": ["fast-xml-parser@5.12.1", "", { "dependencies": { "@nodable/entities": "^3.1.0", "fast-xml-builder": "^1.3.2", "is-unsafe": "^2.0.3", "path-expression-matcher": "^1.6.2", "strnum": "^2.5.1", "xml-naming": "^0.3.0" }, "bin": { "fxparser": "src/cli/cli.js" } }, "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ=="],
 
     "fdir": ["fdir@6.5.0", "", { "peerDependencies": { "picomatch": "^3 || ^4" }, "optionalPeers": ["picomatch"] }, "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="],
-
-    "urlatlas-check": ["urlatlas-check@workspace:check"],
 
     "feedsmith": ["feedsmith@3.1.0", "", { "dependencies": { "entities": "^7.0.1", "fast-xml-parser": "~5.12.1" } }, "sha512-mE1VYFzNF1GOk89uUAqYBw7khYTO1rPsAusIM4uux4Ksz3RH3IuiDKg1jG/C+GQVsW7uqbXK761KQb1q381Iiw=="],
 
@@ -763,7 +761,9 @@
 
     "url-join": ["url-join@5.2.0", "", {}, "sha512-/tMVQdp/2eE90fGb6npbd2nLHH8jamzLLeZhLEKTz4Rc38wO5AeEuIhoWroWWfQJS50ZzL4Xod9JER/pJWTTEQ=="],
 
-    "urlmason": ["urlmason@1.0.0", "", {}, "sha512-CfggJOfwhx1OQVFxge9ZCgVHUMMmawhAO5DWBSq296jbSo8YT3BJp4NBB+hvjH4MMaNysWNehrcJFRs4qO7bJQ=="],
+    "urlatlas-check": ["urlatlas-check@workspace:check"],
+
+    "urlmason": ["urlmason@./vendor/urlmason-1.1.0-main.010028d.tgz", { "hasInstallScript": true }, "sha512-M7Wo2B0FwNrkbHwnQ3wdrPF3KOYOVKehgXgZl519FD4twYCZNLOc3oIKVETCiczG2oi8MWla06a+jiNphGWpHw=="],
 
     "util-deprecate": ["util-deprecate@1.0.2", "", {}, "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw=="],
 

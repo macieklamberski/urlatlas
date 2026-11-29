@@ -6,9 +6,7 @@ import { podhome } from './podhome.js'
 const feedClaimValues: Array<string> = [
   'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000',
   'http://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000',
-  'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000/',
-  'https://serve.podhome.fm/RSS/ABCDEF00-0000-4000-8000-000000000000',
-  'https://serve.podhome.fm/RSS/00000000-0000-4000-8000-000000000000/',
+  'https://serve.podhome.fm/rss/ABCDEF00-0000-4000-8000-000000000000',
   'https://serve.podhome.fm/rss/00000000000040008000000000000000',
 ]
 
@@ -61,6 +59,12 @@ describe('podhome', () => {
 
       expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    it('should return undefined for a podcast feed with its route in another letter case', () => {
+      const value = 'https://serve.podhome.fm/RSS/ABCDEF00-0000-4000-8000-000000000000'
+
+      expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -104,10 +108,10 @@ describe('podhome', () => {
       expect(getMainFeedUrl(value, [podhome])).toBe(expected)
     })
 
-    it('should return undefined for a show feed already on its main URL', () => {
+    it('should keep a show feed already on its main URL', () => {
       const value = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
 
-      expect(getMainFeedUrl(value, [podhome])).toBeUndefined()
+      expect(getMainFeedUrl(value, [podhome])).toBe(value)
     })
 
     it('should return undefined for a show feed with a trailing slash', () => {

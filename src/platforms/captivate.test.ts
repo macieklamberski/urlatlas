@@ -25,6 +25,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
   ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
+  ['https://feeds.captivate.fm/bobcast', 'https://feeds.captivate.fm/bobcast/'],
+  ['https://feeds.captivate.fm/example/latest', 'https://feeds.captivate.fm/example/latest/'],
+  ['https://feeds.captivate.fm/example/season-1', 'https://feeds.captivate.fm/example/season-1/'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -221,16 +224,10 @@ describe('captivate', () => {
       expect(getMainFeedUrl(value, [captivate])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed already on its main URL', () => {
+    it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://feeds.captivate.fm/bobcast/'
 
-      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
-    })
-
-    it('should return undefined for a podcast feed without the trailing slash', () => {
-      const value = 'https://feeds.captivate.fm/bobcast'
-
-      expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
+      expect(getMainFeedUrl(value, [captivate])).toBe(value)
     })
 
     it('should return undefined for a show page', () => {

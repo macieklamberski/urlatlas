@@ -107,5 +107,9 @@ const pages = pageRows([
 export const youtube = {
   hosts,
   feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks: pageChecks,
+    lenient: { trailingSlash: true },
+  }),
 } satisfies Platform

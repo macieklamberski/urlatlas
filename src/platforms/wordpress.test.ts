@@ -17,12 +17,10 @@ const feedSiteValues: Array<string> = [
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
-  ['https://example.wordpress.com/Feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['http://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/?feed=rss', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/rss2/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/?feed=rss2', { key: 'wordpress:posts', format: 'rss' }],
-  ['https://example.wordpress.com/?feed=RSS2', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/rss/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/atom/', { key: 'wordpress:posts', format: 'atom' }],
   ['https://example.wordpress.com/?feed=atom', { key: 'wordpress:posts', format: 'atom' }],
@@ -60,7 +58,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   [
     'https://example.wordpress.com/Category/news/feed/',
-    { key: 'wordpress:category', format: 'rss' },
+    { key: 'wordpress:post-comments', format: 'rss' },
   ],
   [
     'https://example.wordpress.com/category/news/local/feed/',
@@ -565,7 +563,6 @@ const feedPageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
 
 const pageCases: Array<PageCase> = [
   ['https://home.blog/feed/', 'platform-feed', {}],
-  ['https://Home.blog/feed', 'platform-feed', {}],
   ['https://dave.hypotheses.org/1009', 'post', { scheme: 'https', blog: 'dave', postId: '1009' }],
   [
     'https://dave.hypotheses.org/1009/comments',
@@ -582,6 +579,7 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = [
   'https://home.blog/',
+  'https://Home.blog/feed',
   'https://hypotheses.org/',
   'https://www.example.wordpress.com/',
   'https://a.b.wordpress.com/',
@@ -805,6 +803,18 @@ describe('wordpress', () => {
 
     it('should return undefined for a feed on a WP Engine domain', () => {
       const value = 'https://example.wpengine.com/feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed with its path in another letter case', () => {
+      const value = 'https://example.wordpress.com/Feed/'
+
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a posts feed with its query value in another letter case', () => {
+      const value = 'https://example.wordpress.com/?feed=RSS2'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
@@ -1109,8 +1119,8 @@ describe('wordpress', () => {
       },
     )
 
-    it.each(feedMainSpellings)('should return undefined for the main spelling %s', (value) => {
-      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+    it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
+      expect(getMainFeedUrl(value, [wordpress])).toBe(value)
     })
 
     it('should keep the http scheme of a tenant', () => {
@@ -1127,10 +1137,11 @@ describe('wordpress', () => {
       expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
-    it('should return undefined for an alias without its trailing slash', () => {
+    it('should write an alias without its trailing slash as its main URL', () => {
       const value = 'https://example.wordpress.com/feed/rss2'
+      const expected = 'https://example.wordpress.com/feed/'
 
-      expect(getMainFeedUrl(value, [wordpress])).toBeUndefined()
+      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
     })
 
     it('should return undefined for an alias in another letter case', () => {
