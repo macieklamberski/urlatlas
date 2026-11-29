@@ -10,6 +10,8 @@ const feedValues: Array<string> = [
   'https://example.com/extern.php?action=feed&type=rss',
   'https://example.com/forum/extern.php?action=feed&fid=3&type=atom',
   'https://example.com/extern.php?action=feed&tid=7&type=atom',
+  'https://example.com/forum/extern.php?action=feed&fid=3&type=rss',
+  'https://example.com/extern.php?action=feed&tid=7&type=rss',
 ]
 
 const anyHostPageCases: Array<PageCase> = [
@@ -114,6 +116,17 @@ describe('fluxbb', () => {
       expect(fluxbb.feeds.getFeedUrl('forum', value)).toBe(expected)
     })
 
+    it('should build the RSS feed of a forum', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        forumId: '3',
+      }
+      const expected = 'https://example.com/extern.php?action=feed&fid=3&type=rss'
+
+      expect(fluxbb.feeds.getFeedUrl('forum', value, 'rss')).toBe(expected)
+    })
+
     it('should return undefined for the forum feed without a forum id', () => {
       const value = {
         scheme: 'https',
@@ -138,6 +151,17 @@ describe('fluxbb', () => {
       const expected = 'https://example.com/extern.php?action=feed&tid=7&type=atom'
 
       expect(fluxbb.feeds.getFeedUrl('topic', value)).toBe(expected)
+    })
+
+    it('should build the RSS feed of a topic', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        topicId: '7',
+      }
+      const expected = 'https://example.com/extern.php?action=feed&tid=7&type=rss'
+
+      expect(fluxbb.feeds.getFeedUrl('topic', value, 'rss')).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
@@ -216,6 +240,15 @@ describe('fluxbb', () => {
       }
 
       expect(fluxbb.feeds.getFeedEntry('forum', value)).toEqual(expected)
+    })
+
+    it('should read the RSS feed of a topic as the topic feed on any host', () => {
+      const value = 'https://example.com/extern.php?action=feed&tid=7&type=rss'
+      const options = { isAnyHost: true }
+      const feed = fluxbb.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('topic')
+      expect(feed?.row.format).toBe('rss')
     })
   })
 

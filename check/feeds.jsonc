@@ -591,12 +591,18 @@
     "flipboard:topic": "https://flipboard.com/topic/technology.rss"
   },
   "fluxbb": {
-    "fluxbb:forum": "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom",
+    "fluxbb:forum": [
+      "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=rss",
+      "https://bbs.archlinux.org/extern.php?action=feed&fid=23&type=atom"
+    ],
     "fluxbb:posts": [
-      "https://bbs.archlinux.org/extern.php?action=feed&type=RSS",
+      "https://bbs.archlinux.org/extern.php?action=feed&type=rss",
       "https://bbs.archlinux.org/extern.php?action=feed&type=atom"
     ],
-    "fluxbb:topic": "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom"
+    "fluxbb:topic": [
+      "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=rss",
+      "https://forums.bunsenlabs.org/extern.php?action=feed&tid=7520&type=atom"
+    ]
   },
   "forumotion": {
     "forumotion:forum": [
