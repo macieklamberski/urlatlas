@@ -13,8 +13,12 @@ const feeds = feedRows([
   { key: 'updates', main: '{scheme}://{host}/feed/atom', format: 'atom' },
 ])
 
-// A status page links its summary endpoint at the root of its own origin.
-const pages = pageRows([{ key: 'summary', main: '{scheme}://{host}/api/status/summary.json' }])
+// A status page links its summary endpoint at the root of its own origin, and takes its preview
+// image from the hosted service, named by the page's slug.
+const pages = pageRows([
+  { key: 'summary', main: '{scheme}://{host}/api/status/summary.json' },
+  { key: 'preview', main: 'https://www.openstatus.dev/api/og/page?slug={slug}' },
+])
 
 export const openstatus = {
   hosts,
