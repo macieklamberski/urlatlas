@@ -22,7 +22,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrls = [
   'https://feeds.fireside.fm/alicecast/rss',
-  'https://alicecast.fireside.fm/rss',
   'https://alicecast.fireside.fm/json',
   'http://alicecast.fireside.fm/json',
   'https://alice.fireside.fm/tags/example%20tag/rss',
@@ -68,6 +67,8 @@ const refusedPageValues: Array<string> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.fireside.fm/bobcast/rss/', 'https://feeds.fireside.fm/bobcast/rss'],
+  ['https://alicecast.fireside.fm/rss', 'https://feeds.fireside.fm/alicecast/rss'],
+  ['http://alicecast.fireside.fm/rss', 'https://feeds.fireside.fm/alicecast/rss'],
 ]
 
 describe('fireside', () => {
@@ -224,11 +225,11 @@ describe('fireside', () => {
       expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
     })
 
-    it('should return the RSS feed on the feed host alone when the slug is known', () => {
+    it('should return the RSS feed on the feed host and the show host when the slug is known', () => {
       const value = 'https://alicecast.fireside.fm/'
       const params = { slug: 'alicecast' }
       const expected: FeedEntry = {
-        uri: 'https://feeds.fireside.fm/alicecast/rss',
+        uri: ['https://feeds.fireside.fm/alicecast/rss', 'https://alicecast.fireside.fm/rss'],
         hint: { key: 'fireside:podcast', format: 'rss' },
       }
       const pageFeeds = fireside.feeds.forSite(value)
