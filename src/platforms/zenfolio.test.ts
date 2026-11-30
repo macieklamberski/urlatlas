@@ -48,6 +48,9 @@ const pageCases: Array<PageCase> = [
     'site',
     { site: 'bobphotography', domain: 'zenfolio.com', scheme: 'https' },
   ],
+  ['https://cdn.zenfolio.com/zf/css/style.css', 'asset', { scheme: 'https' }],
+  ['http://cdn.zenfolio.com/zf/', 'asset', { scheme: 'http' }],
+  ['https://cdn.zenfolio.com/zf', 'asset', { scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']

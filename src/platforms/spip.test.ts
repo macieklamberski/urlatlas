@@ -1,12 +1,85 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { spip } from './spip.js'
 
 const feedValues: Array<string> = [
   'https://example.com/spip.php?page=backend',
   'https://example.com/spip.php?page=backend&id_rubrique=3',
   'https://example.com/spip.php?page=comments-rss&id_article=5',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.org/spip.php?article12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?rubrique3',
+    'section',
+    { id: '3', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?mot7&lang=fr',
+    'keyword',
+    { id: '7', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?auteur4',
+    'author',
+    { id: '4', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/journal/spip.php?article12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org', base: ['journal'] },
+  ],
+  [
+    'https://example.org/spip.php?page=article&id_article=12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=rubrique&id_rubrique=3',
+    'section',
+    { id: '3', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=mot&id_mot=7',
+    'keyword',
+    { id: '7', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/spip.php?page=auteur&id_auteur=4',
+    'author',
+    { id: '4', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/article12.html',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/journal/rubrique3.html',
+    'section',
+    { id: '3', scheme: 'https', host: 'example.org', base: ['journal'] },
+  ],
+  ['https://example.org/mot7.html', 'keyword', { id: '7', scheme: 'https', host: 'example.org' }],
+  ['https://example.org/auteur4.html', 'author', { id: '4', scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/SPIP.php?Article12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/journal/',
+    'home',
+    { scheme: 'https', host: 'example.org', base: ['journal'] },
+  ],
 ]
 
 describe('spip', () => {
@@ -158,6 +231,30 @@ describe('spip', () => {
       const value = 'http://example.com/spip.php?page=backend'
 
       expect(getMainFeedUrl(value, [spip])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = spip.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it('should read an article of letters as no article', () => {
+      const value = 'https://example.org/spip.php?page=article&id_article=latest'
+      const options = { base: [] }
+
+      expect(spip.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a template page of another kind as no object', () => {
+      const value = 'https://example.org/spip.php?page=sommaire'
+      const options = { base: [] }
+
+      expect(spip.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

@@ -568,14 +568,149 @@ const pageCases: Array<PageCase> = [
   ['https://dave.hypotheses.org/1009', 'post', { scheme: 'https', blog: 'dave', postId: '1009' }],
   [
     'https://dave.hypotheses.org/1009/comments',
-    'site',
-    { scheme: 'https', host: 'dave.hypotheses.org' },
+    'post',
+    { post: ['1009', 'comments'], scheme: 'https', host: 'dave.hypotheses.org' },
   ],
   ['https://example.home.blog/', 'site', { scheme: 'https', host: 'example.home.blog' }],
   [
     'http://example.wordpress.com/2024/05/post/',
+    'post',
+    { post: ['2024', '05', 'post'], scheme: 'http', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/page/2/',
     'site',
-    { scheme: 'http', host: 'example.wordpress.com' },
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/',
+    'category',
+    { category: ['news'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/',
+    'category',
+    { category: ['news', 'local'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/local/page/2/',
+    'category',
+    { category: ['news', 'local'], rest: ['2'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/page/2/feed/',
+    'category',
+    { category: ['news'], rest: ['2', 'feed'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/embed',
+    'category',
+    { category: ['news'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/feed/',
+    'category',
+    { category: ['feed'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/Category/News/',
+    'category',
+    { category: ['News'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/',
+    'tag',
+    { tag: 'travel', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/tag/embed/',
+    'tag',
+    { tag: 'embed', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/',
+    'author',
+    { author: 'alice', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/2024/',
+    'date-archive',
+    { date: ['2024'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/2024/05/09/',
+    'date-archive',
+    { date: ['2024', '05', '09'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/date/2024/05/',
+    'date-archive',
+    { date: ['date', '2024', '05'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/2024/05/page/2/',
+    'date-archive',
+    { date: ['2024', '05'], page: '2', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/',
+    'post',
+    { post: ['a-post'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/amp/',
+    'post',
+    { post: ['a-post'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/embed/',
+    'post',
+    { post: ['a-post'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/trackback/',
+    'post',
+    { post: ['a-post'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/comment-page-2/',
+    'post',
+    { post: ['a-post'], page: '2', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/page/2/',
+    'post',
+    { post: ['a-post'], page: '2', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/about/team/',
+    'post',
+    { post: ['about', 'team'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/wp-admin/',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/wp-content/uploads/2024/05/photo.jpg',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/wp-login.php',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/search/news/',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/feed/',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
   ],
   [
     'https://www.example.wordpress.com/',
@@ -1167,6 +1302,22 @@ describe('wordpress', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wordpress.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should build the feed of the nested category a later page names', () => {
+      const value = 'https://example.wordpress.com/category/news/local/page/2/'
+      const page = wordpress.pages.readUrl(value)
+      const expected = 'https://example.wordpress.com/category/news/local/feed/'
+
+      expect(wordpress.feeds.getFeedUrl('category', page?.values ?? {}, 'rss')).toBe(expected)
+    })
+
+    it('should build the comments feed of the post an AMP page names', () => {
+      const value = 'https://example.wordpress.com/2024/05/a-post/amp/'
+      const page = wordpress.pages.readUrl(value)
+      const expected = 'https://example.wordpress.com/2024/05/a-post/feed/'
+
+      expect(wordpress.feeds.getFeedUrl('post-comments', page?.values ?? {}, 'rss')).toBe(expected)
     })
   })
 })

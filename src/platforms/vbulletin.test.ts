@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { vbulletin, vbulletinLegacy } from './vbulletin.js'
 
 const feedValues: Array<string> = [
@@ -11,6 +13,64 @@ const feedValues: Array<string> = [
   'https://example.com/forum/external.php?type=RSS2&forumids=12',
   'https://example.com/forum/external.php?type=RSS2&forumids=12',
   'https://example.com/forum/forumdisplay.php?f=12',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/forum/forumdisplay.php?f=12',
+    'forum',
+    { forumId: '12', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forumdisplay.php?12-General-Chat',
+    'forum',
+    { forumId: '12', title: 'General-Chat', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forumdisplay.php?12',
+    'forum',
+    { forumId: '12', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forumdisplay.php?12&page=2',
+    'forum',
+    { forumId: '12', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/clientscript/vbulletin-core.js?v=420',
+    'asset',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/js/header-rollup-563.js',
+    'rollup',
+    { version: '563', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/js/header-rollup.js?c=1a2b',
+    'rollup',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/forum/showthread.php?t=1',
+    'script',
+    { script: 'showthread.php', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/other-gps-systems.html',
+    'script',
+    { page: 'other-gps-systems.html', scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forum/',
+    'script',
+    { scheme: 'https', host: 'example.com', base: ['forum'] },
+  ],
+  [
+    'https://example.com/forumdisplay.php?f=general',
+    'script',
+    { script: 'forumdisplay.php', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 describe('vbulletin', () => {
@@ -251,6 +311,28 @@ describe('vbulletinLegacy', () => {
       const pageFeeds = vbulletinLegacy.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = vbulletinLegacy.pages.readUrl(
+        value,
+        options,
+      )
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it('should build the forum feed of a friendly forum URL', () => {
+      const value = 'https://example.com/forum/forumdisplay.php?12-General-Chat'
+      const options = { isAnyHost: true }
+      const page = vbulletinLegacy.pages.readUrl(value, options)
+      const expected = 'https://example.com/forum/external.php?type=RSS2&forumids=12'
+
+      expect(vbulletinLegacy.feeds.getFeedUrl('forum', page?.values ?? {})).toBe(expected)
     })
   })
 })

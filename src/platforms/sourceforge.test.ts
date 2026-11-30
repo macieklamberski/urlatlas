@@ -248,7 +248,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/example/files/Win%2064/Release/',
     'files',
-    { host: 'sourceforge.net', project: 'example', path: ['Win 64', 'Release'], scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', path: 'Win%2064/Release', scheme: 'https' },
   ],
   [
     'https://sourceforge.net/projects/example/files/',
@@ -284,7 +284,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/example/files/Win%2064/',
     'files',
-    { host: 'sourceforge.net', project: 'example', path: ['Win 64'], scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', path: 'Win%2064', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/Win64/Release?source=navbar',
+    'files',
+    { host: 'sourceforge.net', project: 'example', path: 'Win64/Release', scheme: 'https' },
   ],
   [
     'https://sourceforge.net/p/example/wiki/Home/',
@@ -455,17 +460,25 @@ describe('sourceforge', () => {
     it('should build the files feed of a folder', () => {
       const value = {
         project: 'example',
-        path: '/Expect',
+        path: 'Expect',
       }
       const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect'
 
       expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBe(expected)
     })
 
+    it('should build the files feed of the folder a files page names', () => {
+      const value = 'https://sourceforge.net/projects/example/files/Win%2064/Release/'
+      const page = sourceforge.pages.readUrl(value)
+      const expected = 'https://sourceforge.net/projects/example/rss?path=/Win%2064/Release'
+
+      expect(sourceforge.feeds.getFeedUrl('files-folder', page?.values ?? {})).toBe(expected)
+    })
+
     it('should encode a space in a folder path', () => {
       const value = {
         project: 'example',
-        path: '/Expect/5.45 beta',
+        path: 'Expect/5.45 beta',
       }
       const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect/5.45%20beta'
 

@@ -57,6 +57,20 @@ const rootPageCases: Array<PageCase> = [
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
 ]
 
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.org/css/write.css', 'stylesheet', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/css/write.css?v=12',
+    'stylesheet',
+    { scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/blogs/css/write.css',
+    'stylesheet',
+    { scheme: 'https', host: 'example.org', base: ['blogs'] },
+  ],
+]
+
 describe('writefreely', () => {
   describe('getFeedHint', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
@@ -253,5 +267,21 @@ describe('writefreely', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = writefreely.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it('should read another stylesheet as a blog', () => {
+      const value = 'https://example.org/css/other.css'
+      const options = { isAnyHost: true }
+      const page = writefreely.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('blog')
+    })
   })
 })

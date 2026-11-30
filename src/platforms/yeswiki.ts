@@ -11,7 +11,8 @@ const feeds = feedRows([
   { key: 'recent-changes', main: '{scheme}://{host}{/base*}/?DerniersChangementsRSS/xml' },
 ])
 
-const pages = pageRows([])
+// The session cookie is scoped to the install root, which a page is read under.
+const pages = pageRows([{ key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' }])
 
 export const yeswiki = {
   feeds: defineFeedUrls('yeswiki', feeds),

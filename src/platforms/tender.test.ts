@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { tender } from './tender.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -31,6 +32,70 @@ const feedLeftAloneUrls = [
   'https://alice.tenderapp.com/discussions.atom/',
   'https://alice.tenderapp.com/comments/recent.atom/',
   'https://alice.tenderapp.com/discussions/questions/123-printing.atom/',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://alice.tenderapp.com/',
+    'site',
+    { site: 'alice', domain: 'tenderapp.com', scheme: 'https' },
+  ],
+  [
+    'https://alice.tenderapp.com/discussions/questions/123-printing',
+    'discussion',
+    {
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+      host: 'alice.tenderapp.com',
+    },
+  ],
+  [
+    'https://alice.tenderapp.com/Discussions/questions/123-printing/',
+    'discussion',
+    {
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+      host: 'alice.tenderapp.com',
+    },
+  ],
+  [
+    'https://alice.tenderapp.com/discussions/questions/new',
+    'site',
+    { site: 'alice', domain: 'tenderapp.com', scheme: 'https' },
+  ],
+  [
+    'https://alice.tenderapp.com/discussions/questions/123-printing/edit',
+    'site',
+    { site: 'alice', domain: 'tenderapp.com', scheme: 'https' },
+  ],
+  ['https://alice.tenderapp.com/help/kb', 'help', { scheme: 'https', host: 'alice.tenderapp.com' }],
+  ['https://tenderapp.com/', 'platform', { scheme: 'https', host: 'tenderapp.com' }],
+  ['https://www.tenderapp.com/', 'platform', { scheme: 'https', host: 'www.tenderapp.com' }],
+  [
+    'https://help.alice.tenderapp.com/',
+    'platform',
+    { scheme: 'https', host: 'help.alice.tenderapp.com' },
+  ],
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://support.example.com/discussions/questions/123-printing',
+    'discussion',
+    {
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+      host: 'support.example.com',
+    },
+  ],
+  [
+    'https://support.example.com/help/kb/a',
+    'help',
+    { scheme: 'https', host: 'support.example.com' },
+  ],
 ]
 
 describe('tender', () => {
@@ -138,13 +203,12 @@ describe('tender', () => {
       expect(tender.feeds.getFeedUrl('comments', value)).toBe(expected)
     })
 
-    it('should build the feed of a discussion with its id', () => {
+    it('should build the feed of a discussion with the discussion repeated as its id', () => {
       const value = {
         scheme: 'https',
         host: 'support.example.com',
         category: 'questions',
         discussion: '123-printing',
-        discussionId: '123-printing',
       }
       const expected =
         'https://support.example.com/discussions/questions/123-printing.atom?discussion_id=123-printing'
@@ -152,16 +216,13 @@ describe('tender', () => {
       expect(tender.feeds.getFeedUrl('discussion', value)).toBe(expected)
     })
 
-    it('should build the feed of a discussion without its id', () => {
-      const value = {
-        scheme: 'https',
-        host: 'support.example.com',
-        category: 'questions',
-        discussion: '123-printing',
-      }
-      const expected = 'https://support.example.com/discussions/questions/123-printing.atom'
+    it('should build the feed of the discussion a page names', () => {
+      const value = 'https://alice.tenderapp.com/discussions/questions/123-caf%C3%A9'
+      const page = tender.pages.readUrl(value)
+      const expected =
+        'https://alice.tenderapp.com/discussions/questions/123-caf%C3%A9.atom?discussion_id=123-caf%C3%A9'
 
-      expect(tender.feeds.getFeedUrl('discussion', value)).toBe(expected)
+      expect(tender.feeds.getFeedUrl('discussion', page?.values ?? {})).toBe(expected)
     })
 
     it('should encode a non-ASCII discussion', () => {
@@ -170,7 +231,6 @@ describe('tender', () => {
         host: 'support.example.com',
         category: 'questions',
         discussion: '123-café',
-        discussionId: '123-café',
       }
       const expected =
         'https://support.example.com/discussions/questions/123-caf%C3%A9.atom?discussion_id=123-caf%C3%A9'
@@ -223,31 +283,15 @@ describe('tender', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the feed of a discussion with its id alone when the id is known', () => {
+    it('should return the feed of a discussion with the discussion repeated as its id', () => {
       const value = {
         scheme: 'https',
         host: 'support.example.com',
         category: 'questions',
         discussion: '123-printing',
-        discussionId: '123-printing',
       }
       const expected: FeedEntry = {
         uri: 'https://support.example.com/discussions/questions/123-printing.atom?discussion_id=123-printing',
-        hint: { key: 'tender:discussion' },
-      }
-
-      expect(tender.feeds.getFeedSpellings('discussion', value)).toEqual(expected)
-    })
-
-    it('should return the feed of a discussion without its id when no id is given', () => {
-      const value = {
-        scheme: 'https',
-        host: 'support.example.com',
-        category: 'questions',
-        discussion: '123-printing',
-      }
-      const expected: FeedEntry = {
-        uri: 'https://support.example.com/discussions/questions/123-printing.atom',
         hint: { key: 'tender:discussion' },
       }
 
@@ -289,6 +333,45 @@ describe('tender', () => {
       const value = 'https://support.example.com/discussions.atom'
 
       expect(getMainFeedUrl(value, [tender])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = tender.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = tender.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it('should read a discussion under the root a settings script names', () => {
+      const value = 'https://support.example.com/help/discussions/questions/123-printing'
+      const options = { base: '/help' }
+      const expected = {
+        category: 'questions',
+        discussion: '123-printing',
+        scheme: 'https',
+        host: 'support.example.com',
+        base: ['help'],
+      }
+      const page = tender.pages.readUrl(value, options)
+
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should return undefined for a page of a custom domain outside /help', () => {
+      const value = 'https://support.example.com/kb'
+      const options = { isAnyHost: true }
+
+      expect(tender.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })
