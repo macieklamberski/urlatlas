@@ -94,15 +94,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=12345678',
-    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
+    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
   ],
   [
-    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
     'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
+    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
   ],
   [
     'http://onlinelibrary.wiley.com/action/showFeed?feed=rss&jc=12345678&type=etoc',
-    'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
+    'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
   ],
   [
     'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',
@@ -287,8 +287,7 @@ describe('atypon', () => {
   describe('getFeedUrl', () => {
     it('should build the RSS journal feed on Wiley', () => {
       const value = { code: '12345678' }
-      const expected =
-        'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678'
+      const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-recent'
 
       expect(atypon.feeds.getFeedUrl('journal', value, 'rss')).toBe(expected)
     })
@@ -318,9 +317,9 @@ describe('atypon', () => {
       const value = { code: '12345678' }
       const expected: FeedEntry = {
         uri: [
+          'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
           'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
           'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc=12345678',
-          'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
         ],
         hint: { key: 'atypon:journal', format: 'rss' },
       }
@@ -364,8 +363,7 @@ describe('atypon', () => {
     it('should build the RSS journal feed over https for an http Wiley page', () => {
       const value = 'http://onlinelibrary.wiley.com/journal/12345678'
       const params = { code: '12345678' }
-      const expected =
-        'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678'
+      const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-recent'
       const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rss')
 
       expect(feedUrl).toBe(expected)

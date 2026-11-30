@@ -28,6 +28,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.captivate.fm/bobcast', 'https://feeds.captivate.fm/bobcast/'],
   ['https://feeds.captivate.fm/example/latest', 'https://feeds.captivate.fm/example/latest/'],
   ['https://feeds.captivate.fm/example/season-1', 'https://feeds.captivate.fm/example/season-1/'],
+  ['https://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
+  ['http://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
 ]
 
 const pageCases: Array<PageCase> = [

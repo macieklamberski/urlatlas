@@ -9,25 +9,34 @@ const hosts = { tenant: ['gcs-web.com'] }
 // A site on its own domain loads its assets from its own bucket under /sites/g/files.
 const bucketRegex = /^knoqqb\d+$/i
 
-// A site on its own domain is known only by its markup, so its feeds are built but not claimed.
-// No page URL names a news category or an SEC filing group, so those feeds are claimed only. An
+// A site on its own domain is known only by its markup, so its feeds are built but not claimed. An
 // `items` count stays under the feed it sizes, with its rows last, so a filter decides the key.
 const feeds = feedRows([
-  { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml' },
+  // The server ignores a news category and an SEC filing group, 3 sites of 3, and serves the
+  // whole feed.
   {
-    key: 'news-releases-category',
-    main: '{scheme}://{host}/rss/news-releases.xml?category={category}',
+    key: 'news-releases',
+    main: '{scheme}://{host}/rss/news-releases.xml',
+    aliases: ['{scheme}://{host}/rss/news-releases.xml?category={category}'],
   },
-  { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml' },
   {
-    key: 'sec-filings-group',
-    main: '{scheme}://{host}/rss/sec-filings.xml?sub_group={group}',
+    key: 'sec-filings',
+    main: '{scheme}://{host}/rss/sec-filings.xml',
+    aliases: ['{scheme}://{host}/rss/sec-filings.xml?sub_group={group}'],
   },
   { key: 'events', main: '{scheme}://{host}/rss/events.xml' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'news-releases', main: '{scheme}://{host}/rss/news-releases.xml?items={items}' },
+  {
+    key: 'news-releases',
+    main: '{scheme}://{host}/rss/news-releases.xml?items={items}',
+    aliases: ['{scheme}://{host}/rss/news-releases.xml?category={category}&items={items}'],
+  },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'sec-filings', main: '{scheme}://{host}/rss/sec-filings.xml?items={items}' },
+  {
+    key: 'sec-filings',
+    main: '{scheme}://{host}/rss/sec-filings.xml?items={items}',
+    aliases: ['{scheme}://{host}/rss/sec-filings.xml?sub_group={group}&items={items}'],
+  },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'events', main: '{scheme}://{host}/rss/events.xml?items={items}' },
 ])
