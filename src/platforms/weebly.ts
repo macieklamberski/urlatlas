@@ -40,5 +40,5 @@ const pages = pageRows([
 export const weebly = {
   hosts,
   feeds: defineFeedUrls('weebly', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 } satisfies Platform

@@ -35,9 +35,10 @@ const feeds = feedRows([
     main: 'https://sourceforge.net/projects/{project}/rss',
     aliases: ['https://sourceforge.net/projects/{project}/rss?path=/'],
   },
+  // A folder path starts at the root folder, as `/Win64/Release`.
   {
     key: 'files-folder',
-    main: 'https://sourceforge.net/projects/{project}/rss?path={path}',
+    main: 'https://sourceforge.net/projects/{project}/rss?path=/{path}',
   },
   {
     key: 'news',
@@ -150,11 +151,11 @@ const feeds = feedRows([
   },
 ])
 
-// A project page sits under `/projects/{project}` or `/p/{project}`. A files page names its folder,
-// a discussion page its forum and thread, and a tool page its tool and the page one segment below
-// it. A deeper path, as a code tree, names the tool alone.
+// A project page sits under `/projects/{project}` or `/p/{project}`. A files page names its folder
+// path, which the folder feed takes whole, a discussion page its forum and thread, and a tool page
+// its tool and the page one segment below it. A deeper path, as a code tree, names the tool alone.
 const pages = pageRows([
-  { key: 'files', main: '{scheme}://{host}/projects/{project}/files{/path*}' },
+  { key: 'files', main: '{scheme}://{host}/projects/{project}/files/{+path}/' },
   { key: 'project', main: '{scheme}://{host}/projects/{project}{/tail*}' },
   {
     key: 'thread',
