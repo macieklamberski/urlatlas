@@ -25,6 +25,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.myshopify.com/collections/collections/blue.atom',
     { key: 'shopify:collection-tag' },
   ],
+  ['https://www.example.myshopify.com/blogs/news.atom', { key: 'shopify:blog' }],
 ]
 
 const feedLeftAloneUrls = ['http://example.myshopify.com/blogs/journal.atom/']
@@ -135,12 +136,6 @@ describe('shopify', () => {
 
     it('should return undefined for a feed on www', () => {
       const value = 'https://www.myshopify.com/blogs/news.atom'
-
-      expect(shopify.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a store', () => {
-      const value = 'https://www.example.myshopify.com/blogs/news.atom'
 
       expect(shopify.feeds.getFeedHint(value)).toBeUndefined()
     })

@@ -8,5 +8,9 @@ export const definePageUrls = <const Row extends UrlRow>(
   rows: Array<ExactRow<Row, UrlRow>>,
   options: PlatformTableOptions = {},
 ): UrlTable<Row['key'], Row> => {
-  return defineTable<Row>(rows, { ...options, isFallThrough: true })
+  return defineTable<Row>(rows, {
+    ...options,
+    lenient: { tenantWww: true, ...options.lenient },
+    isFallThrough: true,
+  })
 }

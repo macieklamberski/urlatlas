@@ -31,13 +31,13 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.mataroa.blog', scheme: 'https' },
   ],
   ['http://alice.mataroa.blog/', 'blog', { host: 'alice.mataroa.blog', scheme: 'http' }],
+  ['https://www.alice.mataroa.blog/', 'blog', { host: 'alice.mataroa.blog', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://mataroa.blog/',
   'https://www.mataroa.blog/',
   'https://a.b.mataroa.blog/',
-  'https://www.alice.mataroa.blog/',
   'https://example.com/',
   'not-a-url',
 ]

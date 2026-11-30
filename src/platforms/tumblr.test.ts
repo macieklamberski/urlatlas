@@ -15,6 +15,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.tumblr.com/?format=rss', { key: 'tumblr:theme-posts' }],
   ['https://example.tumblr.com/podcast', { key: 'tumblr:podcast' }],
   ['https://example.tumblr.com/podcast/rss', { key: 'tumblr:podcast' }],
+  ['https://www.example.tumblr.com/rss', { key: 'tumblr:posts' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -26,6 +27,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.tumblr.com/example/Tagged/updates', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://www.tumblr.com/Blog/view/example', 'blog', { scheme: 'https', blog: 'Blog' }],
   ['https://www.tumblr.com/blog/view', 'blog', { scheme: 'https', blog: 'blog' }],
+  ['https://www.example.tumblr.com/', 'blog', { blog: 'example', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -33,7 +35,6 @@ const refusedPageValues: Array<string> = [
   'https://www.tumblr.com/',
   'https://www.tumblr.com/robots.txt',
   'https://www.tumblr.com/alice@example.org',
-  'https://www.example.tumblr.com/',
   'https://blog.example.tumblr.com',
   'https://example.com',
   'not-a-url',
@@ -43,12 +44,6 @@ describe('tumblr', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(tumblr.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
-    it('should return undefined for a blog feed on a www subdomain', () => {
-      const value = 'https://www.example.tumblr.com/rss'
-
-      expect(tumblr.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for the format query on a post page', () => {
@@ -283,10 +278,11 @@ describe('tumblr', () => {
       expect(getMainFeedUrl(value, [tumblr])).toBe(value)
     })
 
-    it('should return undefined for a blog feed on a www subdomain', () => {
+    it('should drop www in front of a blog', () => {
       const value = 'https://www.example.tumblr.com/rss'
+      const expected = 'https://example.tumblr.com/rss'
 
-      expect(getMainFeedUrl(value, [tumblr])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tumblr])).toBe(expected)
     })
   })
 

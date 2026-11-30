@@ -23,7 +23,10 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 ): FeedUrlTable<Row['key'], Row> => {
   type Key = Row['key']
 
-  const urls = defineTable<Row>(rows, options)
+  const urls = defineTable<Row>(rows, {
+    ...options,
+    lenient: { tenantWww: true, ...options.lenient },
+  })
 
   const composeHint = (key: string, format?: FeedFormat): FeedHint => {
     const hintKey = `${platform}:${key}`

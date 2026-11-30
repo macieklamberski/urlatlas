@@ -55,10 +55,14 @@ const pageCases: Array<PageCase> = [
   ],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'team', { team: 'ExempelIF-P14', scheme: 'http' }],
   ['http://laget.se/ExempelIF/Home/NewsRss', 'team', { team: 'ExempelIF', scheme: 'http' }],
+  [
+    'https://www.exempelif.laget.se/exempelif',
+    'platform',
+    { label: 'exempelif', domain: 'laget.se', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.exempelif.laget.se/exempelif',
   'https://example.com/exempelif',
   'https://example.com/ExempelIF',
   'https://example.com/',

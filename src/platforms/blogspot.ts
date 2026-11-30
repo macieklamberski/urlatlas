@@ -42,7 +42,6 @@ const withBloggerFeedHint = <Table extends HintTable>(table: Table): Table => {
 
 const options: UrlTableOptions = {
   hosts,
-  isWwwTenantPrefix: true,
   isQueryKept: false,
 }
 
@@ -297,10 +296,9 @@ const pages = pageRows([
 export const blogspot = {
   hosts,
   feeds: withBloggerFeedHint(defineFeedUrls('blogspot', feeds, options)),
-  sites: defineTable(sites, { hosts, isWwwTenantPrefix: true }),
+  sites: defineTable(sites, { hosts, lenient: { tenantWww: true } }),
   pages: definePageUrls(pages, {
     hosts,
-    isWwwTenantPrefix: true,
     checks,
   }),
 } satisfies Platform

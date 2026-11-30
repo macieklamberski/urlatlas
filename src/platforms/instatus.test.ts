@@ -14,12 +14,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.instatus.com/de/history.atom', { key: 'instatus:history', format: 'atom' }],
   ['https://example.instatus.com/fil/history.rss', { key: 'instatus:history', format: 'rss' }],
   ['https://example.instatus.com/zh-hant/history.rss', { key: 'instatus:history', format: 'rss' }],
+  ['https://www.example.instatus.com/history.rss', { key: 'instatus:history', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.instatus.com/en-us/history.rss', 'https://example.instatus.com/history.rss'],
   ['https://example.instatus.com/de/history.atom', 'https://example.instatus.com/history.atom'],
   ['https://example.instatus.com/zh-hant/history.rss', 'https://example.instatus.com/history.rss'],
+  ['https://www.example.instatus.com/history.rss', 'https://example.instatus.com/history.rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -50,12 +52,6 @@ describe('instatus', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
       expect(instatus.feeds.getFeedHint(value)).toEqual(expected)
-    })
-
-    it('should return undefined for a feed with www before the status subdomain', () => {
-      const value = 'https://www.example.instatus.com/history.rss'
-
-      expect(instatus.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for a page on a status subdomain', () => {

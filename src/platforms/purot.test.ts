@@ -97,12 +97,16 @@ const pageCases: Array<PageCase> = [
     'wiki',
     { wiki: 'example', domain: 'purot.net', scheme: 'https' },
   ],
+  [
+    'https://www.example.purot.net/',
+    'wiki',
+    { wiki: 'example', domain: 'purot.net', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://purot.net/',
   'https://www.purot.net/',
-  'https://www.example.purot.net/',
   'https://example.com/',
   'https://example.com/examplewiki',
   'not-a-url',

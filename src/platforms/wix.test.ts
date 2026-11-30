@@ -52,12 +52,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.alice.wixsite.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'www.alice.wixsite.com', site: 'mysite' },
+    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite' },
   ],
   [
     'https://www.alice.wixstudio.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'www.alice.wixstudio.com', site: 'mysite' },
+    { scheme: 'https', host: 'alice.wixstudio.com', site: 'mysite' },
   ],
   ['https://static.parastorage.com/services/app.js', 'asset', { scheme: 'https' }],
   ['http://static.parastorage.com/services/app.js', 'asset', { scheme: 'http' }],

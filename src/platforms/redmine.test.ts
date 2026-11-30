@@ -48,6 +48,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'redmine:changes' },
   ],
   ['https://example.plan.io/projects/acme/boards.atom', { key: 'redmine:boards' }],
+  ['https://www.example.plan.io/news.atom', { key: 'redmine:news' }],
 ]
 
 describe('redmine', () => {
@@ -94,12 +95,6 @@ describe('redmine', () => {
 
     it('should return undefined for a feed on www', () => {
       const value = 'https://www.plan.io/news.atom'
-
-      expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www host of a tenant', () => {
-      const value = 'https://www.example.plan.io/news.atom'
 
       expect(redmine.feeds.getFeedHint(value)).toBeUndefined()
     })

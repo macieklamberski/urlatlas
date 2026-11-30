@@ -217,6 +217,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'wordpress:post-comments', format: 'atom' },
   ],
   ['https://example.wordpress.com/about/feed/', { key: 'wordpress:post-comments', format: 'rss' }],
+  ['https://www.example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -333,6 +334,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.wordpress.com/2024/06/hello-world/?feed=atom',
     'https://example.wordpress.com/2024/06/hello-world/feed/atom/',
   ],
+  ['https://www.example.wordpress.com/feed/', 'https://example.wordpress.com/feed/'],
 ]
 
 const feedRssPathCases: Array<FeedMainUrlCase> = [
@@ -575,13 +577,17 @@ const pageCases: Array<PageCase> = [
     'site',
     { scheme: 'http', host: 'example.wordpress.com' },
   ],
+  [
+    'https://www.example.wordpress.com/',
+    'site',
+    { host: 'example.wordpress.com', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://home.blog/',
   'https://Home.blog/feed',
   'https://hypotheses.org/',
-  'https://www.example.wordpress.com/',
   'https://a.b.wordpress.com/',
   'https://example.com/',
   'not-a-url',
@@ -773,12 +779,6 @@ describe('wordpress', () => {
 
     it('should return undefined for a category feed path with a feed query', () => {
       const value = 'https://example.wordpress.com/category/news/feed/?feed=atom'
-
-      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a tenant', () => {
-      const value = 'https://www.example.wordpress.com/feed/'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })

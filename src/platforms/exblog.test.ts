@@ -14,6 +14,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
   ['http://example.exblog.jp/i12/index.xml', { key: 'exblog:category', format: 'rss' }],
   ['http://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
+  ['https://www.example.exblog.jp/index.xml', { key: 'exblog:posts', format: 'rss' }],
 ]
 
 const feedMainUrls = [
@@ -130,12 +131,6 @@ describe('exblog', () => {
 
     it('should return undefined for a feed on a nested subdomain', () => {
       const value = 'https://blog.example.exblog.jp/index.xml'
-
-      expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a blog', () => {
-      const value = 'https://www.example.exblog.jp/index.xml'
 
       expect(exblog.feeds.getFeedHint(value)).toBeUndefined()
     })

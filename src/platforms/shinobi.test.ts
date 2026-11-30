@@ -22,6 +22,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.shinobi.jp/RSS/100/', { key: 'shinobi:posts', format: 'rdf' }],
   ['https://example.blog.shinobi.jp/RSS/100', { key: 'shinobi:posts', format: 'rdf' }],
   ['https://example.blog.shinobi.jp/RSS/100/RSS', { key: 'shinobi:posts', format: 'rdf' }],
+  ['https://www.example.blog.shinobi.jp/RSS/', { key: 'shinobi:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -34,6 +35,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.shinobi.jp/RSS/100/RSS/', 'https://example.blog.shinobi.jp/RSS/100/'],
   ['https://example.blog.shinobi.jp/ATOM/', 'https://example.blog.shinobi.jp/atom'],
   ['http://example.blog.shinobi.jp/ATOM', 'http://example.blog.shinobi.jp/atom'],
+  ['https://www.example.blog.shinobi.jp/RSS/', 'https://example.blog.shinobi.jp/RSS/'],
 ]
 
 const feedMainUrls = [
@@ -53,11 +55,7 @@ const pageCases: Array<PageCase> = [
   ['http://another.blog.shinobi.jp/Entry/1/', 'blog', { blog: 'another' }],
   ['https://blog.shinobi.jp/', 'portal', { scheme: 'https', host: 'blog.shinobi.jp' }],
   ['https://www.blog.shinobi.jp/', 'portal', { scheme: 'https', host: 'www.blog.shinobi.jp' }],
-  [
-    'https://www.example.blog.shinobi.jp/',
-    'portal',
-    { scheme: 'https', host: 'www.example.blog.shinobi.jp' },
-  ],
+  ['https://www.example.blog.shinobi.jp/', 'blog', { blog: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.3rin.net/', 'not-a-url']
@@ -100,12 +98,6 @@ describe('shinobi', () => {
 
     it('should return undefined for a feed path on a nested subdomain', () => {
       const value = 'https://blog.example.blog.shinobi.jp/RSS/'
-
-      expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a blog', () => {
-      const value = 'https://www.example.blog.shinobi.jp/RSS/'
 
       expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
     })

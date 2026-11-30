@@ -49,6 +49,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://examplechamber.chambermaster.com/store/newproducts/rss',
     { key: 'chambermaster:new-products' },
   ],
+  [
+    'http://www.examplechamber.memberzone.com/Feed/rss/UpcomingEvents.rss',
+    { key: 'chambermaster:upcoming-events' },
+  ],
 ]
 
 const feedBuiltCases: Array<[ChambermasterKey, string]> = [
@@ -192,12 +196,6 @@ describe('chambermaster', () => {
 
     it('should return undefined for a feed on www', () => {
       const value = 'http://www.memberzone.com/Feed/rss/UpcomingEvents.rss'
-
-      expect(chambermaster.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a chamber', () => {
-      const value = 'http://www.examplechamber.memberzone.com/Feed/rss/UpcomingEvents.rss'
 
       expect(chambermaster.feeds.getFeedHint(value)).toBeUndefined()
     })

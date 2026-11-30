@@ -103,6 +103,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     { key: 'bigcommerce:blog', format: 'rss' },
   ],
+  [
+    'https://www.alice.mybigcommerce.com/rss.php?type=rss',
+    { key: 'bigcommerce:new-products', format: 'rss' },
+  ],
 ]
 
 const feedBuildCases: Array<[BigcommerceKey, FeedFormat, UrlValues, string]> = [
@@ -203,6 +207,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=rss',
   ],
+  [
+    'https://www.alice.mybigcommerce.com/rss.php?type=rss',
+    'https://alice.mybigcommerce.com/rss.php?type=rss',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -257,12 +265,6 @@ describe('bigcommerce', () => {
 
     it('should return undefined for the search action without a query', () => {
       const value = 'https://alice.mybigcommerce.com/rss.php?action=searchproducts&type=rss'
-
-      expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a store', () => {
-      const value = 'https://www.alice.mybigcommerce.com/rss.php?type=rss'
 
       expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
     })

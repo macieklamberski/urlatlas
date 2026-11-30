@@ -16,11 +16,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.viabloga.com/cinema.xml', { key: 'viabloga:category', format: 'rss' }],
   ['http://alice.viabloga.com/cinema_full.xml', { key: 'viabloga:category', format: 'rss' }],
   ['https://alice.viabloga.com/cinema_full.xml', { key: 'viabloga:category', format: 'rss' }],
+  ['http://www.alice.viabloga.com/index.xml', { key: 'viabloga:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.viabloga.com/atom', 'http://alice.viabloga.com/atom.xml'],
   ['https://alice.viabloga.com/atom', 'https://alice.viabloga.com/atom.xml'],
+  ['http://www.alice.viabloga.com/index.xml', 'http://alice.viabloga.com/index.xml'],
 ]
 
 const feedMainUrls = [
@@ -48,11 +50,11 @@ const pageCases: Array<PageCase> = [
     'category',
     { host: 'alice.viabloga.com', category: 'cinema', scheme: 'http' },
   ],
+  ['http://www.alice.viabloga.com/', 'blog', { host: 'alice.viabloga.com', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'http://www.viabloga.com/',
-  'http://www.alice.viabloga.com/',
   'http://viabloga.com/',
   'http://example.com/',
   'not-a-url',
@@ -114,12 +116,6 @@ describe('viabloga', () => {
 
     it('should return undefined for a feed on a nested subdomain', () => {
       const value = 'http://blog.alice.viabloga.com/index.xml'
-
-      expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on a blog host behind www', () => {
-      const value = 'http://www.alice.viabloga.com/index.xml'
 
       expect(viabloga.feeds.getFeedHint(value)).toBeUndefined()
     })

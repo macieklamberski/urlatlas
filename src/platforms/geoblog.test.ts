@@ -7,6 +7,7 @@ import { geoblog } from './geoblog.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
   ['https://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
+  ['http://www.alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
 ]
 
 const feedMainUrls = [
@@ -40,6 +41,11 @@ const pageCases: Array<PageCase> = [
     'trip',
     { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'https' },
   ],
+  [
+    'http://www.alice.geoblog.pl/podroz/12345/majorka-2024',
+    'trip',
+    { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'http' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -49,7 +55,6 @@ const refusedPageValues: Array<string> = [
   'http://alice.geoblog.pl/podroz/kml/12345.kml',
   'http://alice.geoblog.pl/wpis/na-plazy',
   'http://www.geoblog.pl/podroz/12345/majorka-2024',
-  'http://www.alice.geoblog.pl/podroz/12345/majorka-2024',
   'http://geoblog.pl/podroz/12345/majorka-2024',
   'https://example.com/podroz/12345/majorka-2024',
   'https://example.com/podroz/12345/x',
@@ -76,12 +81,6 @@ describe('geoblog', () => {
 
     it('should return undefined for a trip feed path without its extension', () => {
       const value = 'http://alice.geoblog.pl/podroz/rss/12345'
-
-      expect(geoblog.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a trip feed on the www form of a user host', () => {
-      const value = 'http://www.alice.geoblog.pl/podroz/rss/12345.xml'
 
       expect(geoblog.feeds.getFeedHint(value)).toBeUndefined()
     })

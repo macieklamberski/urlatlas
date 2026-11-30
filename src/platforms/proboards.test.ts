@@ -9,6 +9,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.freeforums.net/rss/public', { key: 'proboards:posts' }],
   ['https://example.boards.net/rss/public', { key: 'proboards:posts' }],
   ['http://example.proboards.com/rss/public', { key: 'proboards:posts' }],
+  ['https://www.example.boards.net/rss/public', { key: 'proboards:posts' }],
 ]
 
 const feedMainUrls = [
@@ -119,12 +120,6 @@ describe('proboards', () => {
 
     it('should return undefined for a feed path on the www host', () => {
       const value = 'https://www.proboards.com/rss/public'
-
-      expect(proboards.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed path on the www host of a forum', () => {
-      const value = 'https://www.example.boards.net/rss/public'
 
       expect(proboards.feeds.getFeedHint(value)).toBeUndefined()
     })
