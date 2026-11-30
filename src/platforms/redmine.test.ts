@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { redmine } from './redmine.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -49,6 +50,70 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://example.plan.io/projects/acme/boards.atom', { key: 'redmine:boards' }],
   ['https://www.example.plan.io/news.atom', { key: 'redmine:news' }],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://acme.plan.io/', 'home', { scheme: 'https', host: 'acme.plan.io' }],
+  [
+    'https://acme.plan.io/projects/app/issues',
+    'project-issues',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/Projects/app/News/',
+    'project-news',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/projects/app/activity',
+    'project-activity',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/projects/app/boards/3/topics/9',
+    'board',
+    { project: 'app', boardId: '3', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/projects/app/repository/main/revisions',
+    'repository',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/projects/app/wiki',
+    'project',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/projects/app/issues/new',
+    'project',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/projects/app/boards/general',
+    'project',
+    { project: 'app', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/issues/42',
+    'issue',
+    { issueId: '42', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  [
+    'https://acme.plan.io/issues/42/edit',
+    'issue',
+    { issueId: '42', scheme: 'https', host: 'acme.plan.io' },
+  ],
+  ['https://acme.plan.io/users/7', 'user', { userId: '7', scheme: 'https', host: 'acme.plan.io' }],
+  ['https://acme.plan.io/projects', 'projects', { scheme: 'https', host: 'acme.plan.io' }],
+  ['https://acme.plan.io/issues', 'issues', { scheme: 'https', host: 'acme.plan.io' }],
+  ['https://acme.plan.io/news', 'news', { scheme: 'https', host: 'acme.plan.io' }],
+  ['https://acme.plan.io/activity', 'activity', { scheme: 'https', host: 'acme.plan.io' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://acme.plan.io/issues/latest',
+  'https://acme.plan.io/users/7/edit',
 ]
 
 describe('redmine', () => {
@@ -462,6 +527,47 @@ describe('redmine', () => {
       const value = 'http://example.plan.io/projects/acme/boards/general.atom'
 
       expect(getMainFeedUrl(value, [redmine])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = redmine.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(redmine.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read the home link of an install in a folder as its root', () => {
+      const value = 'https://example.com/redmine/'
+      const options = { isAnyHost: true }
+      const expected = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['redmine'],
+      }
+      const page = redmine.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('home')
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should read an issue under the root the home link names', () => {
+      const value = 'https://example.com/redmine/issues/42'
+      const options = { base: '/redmine' }
+      const expected = {
+        issueId: '42',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['redmine'],
+      }
+      const page = redmine.pages.readUrl(value, options)
+
+      expect(page?.values).toEqual(expected)
     })
   })
 })
