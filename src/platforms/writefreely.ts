@@ -16,8 +16,10 @@ const feeds = feedRows([
 ])
 
 // A first segment names a blog, and a single-user instance serves its tag, language, page and
-// archive routes at the root. An instance is read under its origin.
+// archive routes at the root. An instance is read under its origin, and its stylesheet sits at the
+// instance root.
 const pages = pageRows([
+  { key: 'stylesheet', main: '{scheme}://{host}{/base*}/css/write.css' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag:{tag}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}{/base*}/lang:{lang}{/tail*}' },
   {

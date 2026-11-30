@@ -37,8 +37,10 @@ const feeds = feedRows([
   },
 ])
 
-// A blog is a label under the branded domain.
+// A blog is a label under the branded domain. Every blog page prints the Ninja Blog banner, whose
+// logo loads from the blog's own host, on any of the platform's domains.
 const pages = pageRows([
+  { key: 'banner', main: '{scheme}://{host}/admin/img/blogheader_logo.png' },
   { key: 'portal', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
   { key: 'blog', main: 'https://{blog}.blog.shinobi.jp{/tail*}' },
 ])
@@ -49,5 +51,8 @@ export const shinobi = {
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  pages: definePageUrls(pages, {
+    hosts: pageHosts,
+    lenient: { fixedCase: true },
+  }),
 } satisfies Platform

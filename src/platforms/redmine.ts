@@ -39,10 +39,33 @@ const feeds = feedRows([
   { key: 'boards', main: '{scheme}://{host}{/base*}/projects/{project}/boards.atom' },
 ])
 
-const pages = pageRows([])
+// The home link of the top menu names the install root, which can be a folder such as /redmine.
+// Every page sits under it.
+const pages = pageRows([
+  { key: 'project-issues', main: '{scheme}://{host}{/base*}/projects/{project}/issues' },
+  { key: 'project-news', main: '{scheme}://{host}{/base*}/projects/{project}/news' },
+  { key: 'project-activity', main: '{scheme}://{host}{/base*}/projects/{project}/activity' },
+  {
+    key: 'board',
+    main: '{scheme}://{host}{/base*}/projects/{project}/boards/{boardId}{/tail*}',
+  },
+  { key: 'repository', main: '{scheme}://{host}{/base*}/projects/{project}/repository{/tail*}' },
+  { key: 'project', main: '{scheme}://{host}{/base*}/projects/{project}{/tail*}' },
+  { key: 'issue', main: '{scheme}://{host}{/base*}/issues/{issueId}{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/users/{userId}' },
+  { key: 'projects', main: '{scheme}://{host}{/base*}/projects' },
+  { key: 'issues', main: '{scheme}://{host}{/base*}/issues' },
+  { key: 'news', main: '{scheme}://{host}{/base*}/news' },
+  { key: 'activity', main: '{scheme}://{host}{/base*}/activity' },
+  { key: 'home', main: '{scheme}://{host}{/base*}' },
+])
 
 export const redmine = {
   hosts,
   feeds: defineFeedUrls('redmine', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { fixedCase: true, trailingSlash: true },
+  }),
 } satisfies Platform

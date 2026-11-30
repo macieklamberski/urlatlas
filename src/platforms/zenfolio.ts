@@ -18,7 +18,9 @@ const feeds = feedRows([
   { key: 'blog', main: '{scheme}://{host}/blog.atom', format: 'atom' },
 ])
 
+// Every site loads its stylesheet from cdn.zenfolio.com/zf/, on a custom domain too.
 const pages = pageRows([
+  { key: 'asset', main: '{scheme}://cdn.zenfolio.com/zf{/tail*}' },
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])

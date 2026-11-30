@@ -98,10 +98,18 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A first segment names a collection, and a category or tag page filters it by path or by query. A
+// category wins over a tag where a page names both.
+const pages = pageRows([
+  { key: 'category', main: '{scheme}://{host}/{collection}/category/{category}{/tail*}' },
+  { key: 'category', main: '{scheme}://{host}/{collection}{/tail*}?category={category}' },
+  { key: 'tag', main: '{scheme}://{host}/{collection}/tag/{tag}{/tail*}' },
+  { key: 'tag', main: '{scheme}://{host}/{collection}{/tail*}?tag={tag}' },
+  { key: 'collection', main: '{scheme}://{host}/{collection}{/tail*}' },
+])
 
 export const squarespace = {
   hosts,
   feeds: defineFeedUrls('squarespace', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
 } satisfies Platform

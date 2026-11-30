@@ -30,8 +30,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://mysite.weebly.com/About.HTML',
-    'blog',
-    { host: 'mysite.weebly.com', page: 'About', scheme: 'https', extension: 'HTML' },
+    'page',
+    { host: 'mysite.weebly.com', page: 'About', scheme: 'https' },
   ],
   [
     'https://mysite.weebly.com/about.php',
@@ -50,8 +50,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.weebly.com/Blog.html',
-    'page',
-    { host: 'example.weebly.com', scheme: 'https', page: 'Blog' },
+    'blog',
+    { host: 'example.weebly.com', scheme: 'https', extension: 'html' },
   ],
   ['https://example.weebly.com/blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['https://example.weebly.com/', 'home', { host: 'example.weebly.com', scheme: 'https' }],
@@ -61,11 +61,8 @@ const pageCases: Array<PageCase> = [
     'blog',
     { host: 'example.weebly.com', page: '1', scheme: 'https' },
   ],
-  [
-    'https://example.weebly.com/Blog',
-    'page',
-    { host: 'example.weebly.com', scheme: 'https', page: 'Blog' },
-  ],
+  ['https://example.weebly.com/Blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
+  ['https://example.weebly.com/BLOG/feed', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['http://alice.weebly.com/5', 'page', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],
 ]
 

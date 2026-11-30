@@ -2,6 +2,9 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+const checks = { page: digitsRegex }
 
 // A blog on any host is known only by its theme or plugin assets, which a feed URL does not carry,
 // so the feeds are built under the site root and never claimed. A page path keeps its trailing
@@ -90,9 +93,25 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A theme or plugin asset sits under the site root, as `/blog/usr/themes/default/style.css`, so its
+// URL gives the root every page is read under. The home page and its later pages serve the posts
+// feed, and a site without URL rewriting routes every page through `/index.php`.
+const pages = pageRows([
+  { key: 'asset', main: '{scheme}://{host}{/base*}/usr/themes{/tail*}' },
+  { key: 'asset', main: '{scheme}://{host}{/base*}/usr/plugins{/tail*}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/index.php' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/index.php/page/{page}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/index.php/page/{page}/' },
+  { key: 'page', main: '{scheme}://{host}{/base*}/index.php{/directory*}/' },
+  { key: 'page', main: '{scheme}://{host}{/base*}/index.php{/path*}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/page/{page}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}/page/{page}/' },
+  { key: 'page', main: '{scheme}://{host}{/base*}{/directory*}/' },
+  { key: 'page', main: '{scheme}://{host}{/base*}{/path*}' },
+])
 
 export const typecho = {
   feeds: defineFeedUrls('typecho', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 } satisfies Platform

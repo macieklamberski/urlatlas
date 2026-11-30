@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { typecho } from './typecho.js'
 
 const feedValues = [
@@ -8,6 +10,60 @@ const feedValues = [
   'https://example.com/feed/atom/',
   'https://example.com/index.php/feed/atom/comments/',
   'https://example.com/feed/archives/13/',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/usr/themes/default/style.css',
+    'asset',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/blog/usr/themes/default/style.css',
+    'asset',
+    { scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+  [
+    'https://example.com/blog/usr/plugins/Links/links.js',
+    'asset',
+    { scheme: 'https', host: 'example.com', base: ['blog'] },
+  ],
+]
+
+const rootPageCases: Array<PageCase> = [
+  ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/index.php', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/page/2/', 'home', { page: '2', scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/index.php/page/2',
+    'home',
+    { page: '2', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/archives/13/',
+    'page',
+    { directory: ['archives', '13'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/archives/13.html',
+    'page',
+    { path: ['archives', '13.html'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php/archives/13/',
+    'page',
+    { directory: ['archives', '13'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/index.php/archives/13.html',
+    'page',
+    { path: ['archives', '13.html'], scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/page/2/archive',
+    'page',
+    { path: ['page', '2', 'archive'], scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 describe('typecho', () => {
@@ -266,6 +322,57 @@ describe('typecho', () => {
   describe('getMainFeedUrl', () => {
     it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
       expect(getMainFeedUrl(value, [typecho])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = typecho.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        const options = { base: [] }
+        const page: UrlMatch<string, UrlRow> | undefined = typecho.pages.readUrl(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      },
+    )
+
+    it('should read a page under the root its assets name', () => {
+      const value = 'https://example.com/blog/category/news/'
+      const options = { base: ['blog'] }
+      const expected = {
+        directory: ['category', 'news'],
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+      }
+      const page = typecho.pages.readUrl(value, options)
+
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should return undefined for a page outside the root its assets name', () => {
+      const value = 'https://example.com/other/post.html'
+      const options = { base: ['blog'] }
+
+      expect(typecho.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should build the feed of the directory a page names', () => {
+      const value = 'https://example.com/index.php/archives/13/'
+      const options = { base: [] }
+      const page = typecho.pages.readUrl(value, options)
+      const expected = 'https://example.com/feed/archives/13/'
+
+      expect(typecho.feeds.getFeedUrl('page', page?.values ?? {}, 'rss')).toBe(expected)
     })
   })
 })

@@ -29,6 +29,11 @@ const archiveSlugRegex = /^[^/]+(?:\/(?!feed(?:\/|$))[^/]+)*$/i
 const reservedPathRegex = /^(?:[^/]*\.(?:php|xml)|search)(?:\/|$)/i
 const feedSegmentRegex = /(?:^|\/)feed(?:\/|$)/i
 const pageNumberRegex = /^page\/\d+$/i
+// A nested category holds every parent slug and ends at the first of WordPress's rewrite endpoints
+// after it: /category/news/page/2/ is the category news.
+const categoryPathRegex = /^[^/]+(?:\/(?!(?:feed|rdf|rss2?|atom|embed|page)(?:\/|$))[^/]+)*$/i
+// A year, month or day archive, under /date/ where the permalinks start with the post id.
+const datePathRegex = /^(?:date\/)?\d{4}(?:\/\d{2}){0,2}$/i
 
 // WordPress serves every feed of a page both under its /feed/ path and as a ?feed= query, so each
 // spelling after the first is an alias of it.
@@ -52,6 +57,9 @@ const postsFormats: Array<FeedFormat> = ['rss', 'atom', 'rdf']
 const commentsFormats: Array<FeedFormat> = ['rss', 'atom']
 
 const archiveKeys = ['category', 'tag', 'author', 'date-archive']
+
+// The rewrite endpoints a nested category path ends at.
+const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page']
 
 const tenant = '{scheme}://{host}'
 
@@ -112,7 +120,13 @@ const feedChecks = {
 }
 const dateArchiveChecks = { date: isDateArchive }
 
-const pageChecks = { postId: digitsRegex }
+const pageChecks = {
+  postId: digitsRegex,
+  category: categoryPathRegex,
+  date: datePathRegex,
+  post: isPostPath,
+  page: digitsRegex,
+}
 
 // The site-wide comments feed takes its query form from the site root, not /comments. Without
 // pretty permalinks, ?feed=comments-rss serves the RSS 0.92 posts template.
@@ -167,12 +181,44 @@ const feeds = feedRows([
   },
 ])
 
+// The pages of any WordPress site. A later page of a listing, `/page/2/`, and a post's AMP, embed,
+// trackback and comment pages are the listing or the post itself. WordPress's own folders and
+// scripts, its search results and a feed endpoint are no post, so they read as the site.
+export const wordpressSitePages = pageRows([
+  { key: 'site', main: `${tenant}/wp-admin{/tail*}` },
+  { key: 'site', main: `${tenant}/wp-content{/tail*}` },
+  { key: 'site', main: `${tenant}/wp-includes{/tail*}` },
+  { key: 'site', main: `${tenant}/wp-json{/tail*}` },
+  ...categoryEndpoints.flatMap((endpoint) => [
+    { key: 'category', main: `${tenant}/category{/category*}/${endpoint}{/rest*}` },
+    { key: 'category', main: `${tenant}/category{/category*}/${endpoint}` },
+  ]),
+  { key: 'category', main: `${tenant}/category{/category*}` },
+  { key: 'tag', main: `${tenant}/tag/{tag}{/tail*}` },
+  { key: 'author', main: `${tenant}/author/{author}{/tail*}` },
+  { key: 'date-archive', main: `${tenant}{/date*}/page/{page}` },
+  { key: 'date-archive', main: `${tenant}{/date*}` },
+  { key: 'post', main: `${tenant}{/post*}/page/{page}` },
+  { key: 'post', main: `${tenant}{/post*}/amp` },
+  { key: 'post', main: `${tenant}{/post*}/embed` },
+  { key: 'post', main: `${tenant}{/post*}/trackback` },
+  { key: 'post', main: `${tenant}{/post*}/comment-page-{page}` },
+  { key: 'post', main: `${tenant}{/post*}` },
+  { key: 'site', main: `${tenant}{/tail*}` },
+])
+
+// The checks and the marks of a page table that reads WordPress's page rows.
+export const wordpressPageOptions = {
+  checks: pageChecks,
+  lenient: { fixedCase: true, trailingSlash: true },
+}
+
 // An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. On
 // hypotheses.org a post lives at /{postId}, so a path of digits there is a post.
 const pages = pageRows([
-  { key: 'platform-feed', main: 'https://home.blog/feed/' },
+  { key: 'platform-feed', main: 'https://home.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'post', main: '{scheme}://{blog}.hypotheses.org/{postId}' },
-  { key: 'site', main: '{scheme}://{host}{/tail*}' },
+  ...wordpressSitePages,
 ])
 
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
@@ -187,5 +233,5 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
 export const wordpress = {
   hosts,
   feeds: defineWordpressFeeds(hosts),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  pages: definePageUrls(pages, { hosts, ...wordpressPageOptions }),
 } satisfies Platform
