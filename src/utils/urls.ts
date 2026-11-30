@@ -22,6 +22,8 @@ export const noLeadingAtRegex = /^[^@].*$/
 export const phpFileRegex = /^.*\.php$/i
 // A file name ending in `.htm` or `.html`.
 export const htmlFileRegex = /^.*\.html?$/i
+// Hex digits, as an id written in base 16.
+export const hexRegex = /^[0-9a-f]+$/i
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and

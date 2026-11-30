@@ -2,14 +2,13 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { hexRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['odysee.com', 'www.odysee.com'] }
 
 // A colon ends a channel name, so `@alice:5:6` is no channel `alice:5`.
 const nameRegex = /^[^/:]+$/
 // A claim ID is hex, whole or cut to its first characters.
-const hexRegex = /^[0-9a-f]+$/i
-
 const checks = { name: nameRegex, claimId: hexRegex }
 
 const feeds = feedRows([
