@@ -7,6 +7,7 @@ const feedValues: Array<string> = [
   'https://example.com/index.php?blog=2&tempskin=_rss2',
   'https://example.com/blog/?tempskin=_atom',
   'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments',
+  'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments&p=914',
 ]
 
 describe('b2evolution', () => {
@@ -125,6 +126,41 @@ describe('b2evolution', () => {
       expect(b2evolution.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
     })
 
+    it('should build the comments feed of a post under its script and query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        postId: '914',
+        query: { blog: '2' },
+      }
+      const expected = 'https://example.com/index.php?tempskin=_rss2&disp=comments&p=914&blog=2'
+
+      expect(b2evolution.feeds.getFeedUrl('post-comments', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the comments feed of a post whose link ends in a slash', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        postId: '44',
+      }
+      const expected = 'https://example.com/?tempskin=_rss2&disp=comments&p=44'
+
+      expect(b2evolution.feeds.getFeedUrl('post-comments', value, 'rss')).toBe(expected)
+    })
+
+    it('should return undefined for the comments feed of a post whose id is not digits', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        postId: 'a-post',
+      }
+
+      expect(b2evolution.feeds.getFeedUrl('post-comments', value, 'rss')).toBeUndefined()
+    })
+
     it('should return undefined for a query that names the skin', () => {
       const value = {
         scheme: 'https',
@@ -197,6 +233,57 @@ describe('b2evolution', () => {
 
       expect(feed?.key).toBe('comments')
       expect(feed?.values).toEqual(expected)
+    })
+    it('should read the comments feed of a post on any host', () => {
+      const value = 'https://www.foolforfood.de/index.php?tempskin=_rss2&disp=comments&p=914'
+      const options = { isAnyHost: true }
+      const expected = {
+        scheme: 'https',
+        host: 'www.foolforfood.de',
+        script: 'index.php',
+        postId: '914',
+      }
+      const feed = b2evolution.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('post-comments')
+      expect(feed?.values).toEqual(expected)
+    })
+
+    it('should read the comments feed of a post behind the query naming its blog', () => {
+      const value = 'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments&p=914'
+      const options = { isAnyHost: true }
+      const expected = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        postId: '914',
+        query: { blog: '2' },
+      }
+      const feed = b2evolution.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('post-comments')
+      expect(feed?.values).toEqual(expected)
+    })
+
+    it('should read the comments feed of a post on a link that ends in a slash', () => {
+      const value = 'https://loobynet.co.uk/?tempskin=_rss2&disp=comments&p=44'
+      const options = { isAnyHost: true }
+      const expected = {
+        scheme: 'https',
+        host: 'loobynet.co.uk',
+        postId: '44',
+      }
+      const feed = b2evolution.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('post-comments')
+      expect(feed?.values).toEqual(expected)
+    })
+
+    it('should return undefined for the comments feed of a post whose id is not digits', () => {
+      const value = 'https://example.com/index.php?tempskin=_rss2&disp=comments&p=abc'
+      const options = { isAnyHost: true }
+
+      expect(b2evolution.feeds.readUrl(value, options)).toBeUndefined()
     })
   })
 
