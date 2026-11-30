@@ -2,6 +2,7 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { noLeadingAtRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['archive.org', 'www.archive.org'] }
 
@@ -46,7 +47,7 @@ const pages = pageRows([
   {
     key: 'collection',
     main: 'https://archive.org/details/{collection}',
-    checks: { collection: /^[^@].*$/ },
+    checks: { collection: noLeadingAtRegex },
   },
   { key: 'textSearch', main: 'https://archive.org/search?query={query}&sin={sin}' },
   { key: 'search', main: 'https://archive.org/search?query={query}' },
