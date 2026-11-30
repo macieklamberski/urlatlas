@@ -10,7 +10,6 @@ const feedClaimUrls = [
   'https://www.anchor.fm/s/1a2b3c4d/podcast/rss',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss?utm_source=newsletter',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss?feed=all',
-  'https://anchor.fm/s/1a2b3c4dp/podcast/rss',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -25,6 +24,7 @@ const feedLeftAloneUrls = [
   'https://anchor.fm/1a2b3c4d/podcast/rss',
   'https://creators.spotify.com/pod/show/example',
   'https://example.com/s/1a2b3c4d/podcast/rss',
+  'https://anchor.fm/s/1a2b3c4dp/podcast/rss',
 ]
 
 const pageCases: Array<PageCase> = [
