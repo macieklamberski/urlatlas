@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { yeswiki } from './yeswiki.js'
@@ -153,6 +154,41 @@ describe('yeswiki', () => {
       const value = 'http://example.org/?DerniersChangementsRSS/xml'
 
       expect(getMainFeedUrl(value, [yeswiki])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it('should read a page under the install root its session cookie names', () => {
+      const value = 'https://example.org/wiki/?PagePrincipale'
+      const options = { base: '/wiki/' }
+      const expected = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['wiki'],
+      }
+      const page: UrlMatch<string, UrlRow> | undefined = yeswiki.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('site')
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should read a page at the root of its host', () => {
+      const value = 'https://example.org/?BazaR&vue=consulter'
+      const options = { base: '/' }
+      const expected = {
+        scheme: 'https',
+        host: 'example.org',
+      }
+      const page = yeswiki.pages.readUrl(value, options)
+
+      expect(page?.values).toEqual(expected)
+    })
+
+    it('should return undefined for a page outside the install root', () => {
+      const value = 'https://example.org/other/?PagePrincipale'
+      const options = { base: '/wiki/' }
+
+      expect(yeswiki.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

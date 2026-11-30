@@ -60,6 +60,29 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = ['https://example.3rin.net/', 'not-a-url']
 
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.3rin.net/admin/img/blogheader_logo.png',
+    'banner',
+    { scheme: 'https', host: 'example.3rin.net' },
+  ],
+  [
+    'https://example.blog.shinobi.jp/admin/img/blogheader_logo.png',
+    'banner',
+    { scheme: 'https', host: 'example.blog.shinobi.jp' },
+  ],
+  [
+    'https://example.3rin.net/Admin/img/BlogHeader_Logo.png',
+    'banner',
+    { scheme: 'https', host: 'example.3rin.net' },
+  ],
+]
+
+const refusedAnyHostPageValues: Array<string> = [
+  'https://example.3rin.net/img/blogheader_logo.png',
+  'https://example.3rin.net/admin/img/blogheader_logo.png/x',
+]
+
 describe('shinobi', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
@@ -262,6 +285,20 @@ describe('shinobi', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(shinobi.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = shinobi.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(shinobi.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })
