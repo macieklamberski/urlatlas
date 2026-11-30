@@ -87,7 +87,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://sandysprings.bubblelife.com/community/SuperPlotter',
     'community',
-    { host: 'sandysprings.bubblelife.com', community: 'SuperPlotter', scheme: 'https' },
+    { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
   ],
   [
     'https://plano.bubblelife.com/community/plano_news',
@@ -97,7 +97,17 @@ const pageCases: Array<PageCase> = [
   [
     'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
     'community',
-    { host: 'denver.bubblelife.com', community: 'Denver_IReporter', scheme: 'https' },
+    { host: 'denver.bubblelife.com', community: 'denver_ireporter', scheme: 'https' },
+  ],
+  [
+    'https://denver.bubblelife.com/community/Denver_IReporter/library/35828711',
+    'library',
+    {
+      host: 'denver.bubblelife.com',
+      community: 'denver_ireporter',
+      id: '35828711',
+      scheme: 'https',
+    },
   ],
   [
     'https://denver.bubblelife.com/community/denver_ireporter/library/35828711/type/rssinfo',

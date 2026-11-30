@@ -20,7 +20,8 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/rss?c={id}' },
 ])
 
-// A library page links its RSS info page in the footer only when the library exists.
+// A library page links its RSS info page in the footer only when the library exists. A community
+// is served in any letter case, and its pages link it in lowercase.
 const pages = pageRows([
   {
     key: 'library-rssinfo',
@@ -36,6 +37,7 @@ export const bubblelife = {
   pages: definePageUrls(pages, {
     hosts,
     checks,
+    lenient: { valueCase: ['community'] },
     isWwwTenant: true,
   }),
 } satisfies Platform
