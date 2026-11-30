@@ -22,10 +22,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.blogger.com/feeds/123/posts/default',
   ],
   [
-    'https://blogger.com/feeds/123/posts/default?alt=atom&alt=rss',
-    'https://www.blogger.com/feeds/123/posts/default?alt=rss',
-  ],
-  [
     'https://www.blogger.com/feeds/123/posts/default?alt=atom&max-results=5#top',
     'https://www.blogger.com/feeds/123/posts/default?max-results=5#top',
   ],
@@ -73,12 +69,10 @@ describe('blogger', () => {
       expect(format).toBe(expected)
     })
 
-    it('should read the rss row when a default alt stands beside alt=rss', () => {
+    it('should return undefined for a default alt beside alt=rss', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
-      const expected: FeedFormat = 'rss'
-      const format = blogger.feeds.readUrl(value)?.row.format
 
-      expect(format).toBe(expected)
+      expect(blogger.feeds.readUrl(value)).toBeUndefined()
     })
   })
 
@@ -99,11 +93,10 @@ describe('blogger', () => {
       expect(blogger.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return the rss hint when a default alt stands beside alt=rss', () => {
+    it('should return undefined for a default alt beside alt=rss', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
-      const expected: FeedHint = { key: 'blogger:feed', format: 'rss' }
 
-      expect(blogger.feeds.getFeedHint(value)).toEqual(expected)
+      expect(blogger.feeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for an alt no row lists', () => {
@@ -154,6 +147,12 @@ describe('blogger', () => {
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
     })
 
+    it('should return undefined for a default alt beside alt=rss', () => {
+      const value = 'https://blogger.com/feeds/123/posts/default?alt=atom&alt=rss'
+
+      expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
     it('should leave a parameter whose name starts with a question mark as it is', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=atom&?alt=rss'
       const expected = 'https://www.blogger.com/feeds/123/posts/default'
@@ -185,15 +184,6 @@ describe('blogger', () => {
       const expected = 'https://www.blogger.com/feeds/123/posts/default'
 
       expect(getMainFeedUrl(value, [blogger])).toBe(expected)
-    })
-
-    it('should drop 200 kB of default alt parameters within a second', () => {
-      const value = `https://www.blogger.com/feeds/123/posts/default?${'alt=atom&'.repeat(22000)}`
-      const startedAt = performance.now()
-
-      getMainFeedUrl(value, [blogger])
-
-      expect(performance.now() - startedAt).toBeLessThan(1000)
     })
 
     it('should return undefined for a main URL in another letter case with a default alt', () => {

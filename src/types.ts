@@ -66,8 +66,8 @@ export type Platform = {
     rows: Array<FeedUrlRow>
     readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<string, FeedUrlRow> | undefined
   }
-  // The sites of the platform, each row an origin with no path, for the host and scheme facts
-  // that hold on every page and not only on a feed.
+  // The sites of the platform, each row an origin and the rest of a URL behind it, for the host
+  // and scheme facts that hold on every page and not only on a feed.
   sites?: Pick<UrlTable<string, UrlRow>, 'getMainUrl'>
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
   pages: Pick<UrlTable<string, UrlRow>, 'readUrl'>

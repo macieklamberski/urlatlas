@@ -6,14 +6,12 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
-import { altFeedQuery, blogger, feedQuery, withDefaultAltDropped } from './blogger.js'
+import { altFeedQuery, blogger, feedQuery } from './blogger.js'
 
 // blogspot.com and Blogger's country domains like .co.uk, .com.br and .de, which redirect to
 // blogspot.com and still serve feeds.
 const hosts = { tenant: [/^blogspot\.(?:com|(?:co|com)\.[a-z]{2}|[a-z]{2})$/] }
 
-// Every host a row of the feeds table is on.
-const feedHostRegex = /\.blogspot\.[a-z.]+$/
 const blogIdPathRegex = /^\/feeds\/[^/]+\//i
 
 type HintTable = { getFeedHint: (url: string) => FeedHint | undefined }
@@ -53,7 +51,7 @@ const checks = { year: digitsRegex, month: digitsRegex }
 
 // A blog serves every feed on blogspot.com over https, and the certificate does not cover `www`
 // in front of its name. Blogger serves the posts feed at /feeds/posts/full, /atom.xml and
-// /rss.xml too, and the comments feed at /feeds/comments/full.
+// /rss.xml too, the comments feed at /feeds/comments/full, and the default feed with `alt=atom`.
 const feeds = feedRows([
   {
     key: 'posts',
@@ -61,8 +59,11 @@ const feeds = feedRows([
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/posts/default${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/default?alt=atom${altFeedQuery}`,
       `{scheme}://{blog}.{domain}/feeds/posts/full${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/full?alt=atom${altFeedQuery}`,
       `{scheme}://{blog}.{domain}/atom.xml${feedQuery}`,
+      `{scheme}://{blog}.{domain}/atom.xml?alt=atom${altFeedQuery}`,
     ],
   },
   {
@@ -73,13 +74,17 @@ const feeds = feedRows([
       `{scheme}://{blog}.{domain}/feeds/posts/default?alt=rss${altFeedQuery}`,
       `{scheme}://{blog}.{domain}/feeds/posts/full?alt=rss${altFeedQuery}`,
       `{scheme}://{blog}.{domain}/rss.xml${feedQuery}`,
+      `{scheme}://{blog}.{domain}/rss.xml?alt=atom${altFeedQuery}`,
     ],
   },
   {
     key: 'posts-summary',
     main: `https://{blog}.blogspot.com/feeds/posts/summary${feedQuery}`,
     format: 'atom',
-    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary${feedQuery}`],
+    aliases: [
+      `{scheme}://{blog}.{domain}/feeds/posts/summary${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/summary?alt=atom${altFeedQuery}`,
+    ],
   },
   {
     key: 'posts-summary',
@@ -93,7 +98,9 @@ const feeds = feedRows([
     format: 'atom',
     aliases: [
       `{scheme}://{blog}.{domain}/feeds/comments/default${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/comments/default?alt=atom${altFeedQuery}`,
       `{scheme}://{blog}.{domain}/feeds/comments/full${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/comments/full?alt=atom${altFeedQuery}`,
     ],
   },
   {
@@ -106,7 +113,10 @@ const feeds = feedRows([
     key: 'comments-summary',
     main: `https://{blog}.blogspot.com/feeds/comments/summary${feedQuery}`,
     format: 'atom',
-    aliases: [`{scheme}://{blog}.{domain}/feeds/comments/summary${feedQuery}`],
+    aliases: [
+      `{scheme}://{blog}.{domain}/feeds/comments/summary${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/comments/summary?alt=atom${altFeedQuery}`,
+    ],
   },
   {
     key: 'comments-summary',
@@ -118,7 +128,10 @@ const feeds = feedRows([
     key: 'post-comments',
     main: `https://{blog}.blogspot.com/feeds/{postId}/comments/default${feedQuery}`,
     format: 'atom',
-    aliases: [`{scheme}://{blog}.{domain}/feeds/{postId}/comments/default${feedQuery}`],
+    aliases: [
+      `{scheme}://{blog}.{domain}/feeds/{postId}/comments/default${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/{postId}/comments/default?alt=atom${altFeedQuery}`,
+    ],
   },
   {
     key: 'post-comments',
@@ -131,7 +144,10 @@ const feeds = feedRows([
     key: 'label',
     main: `https://{blog}.blogspot.com/feeds/posts/default/-{/labels*}${feedQuery}`,
     format: 'atom',
-    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}${feedQuery}`],
+    aliases: [
+      `{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/default/-{/labels*}?alt=atom${altFeedQuery}`,
+    ],
   },
   {
     key: 'label',
@@ -143,7 +159,10 @@ const feeds = feedRows([
     key: 'label-summary',
     main: `https://{blog}.blogspot.com/feeds/posts/summary/-{/labels*}${feedQuery}`,
     format: 'atom',
-    aliases: [`{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}${feedQuery}`],
+    aliases: [
+      `{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}${feedQuery}`,
+      `{scheme}://{blog}.{domain}/feeds/posts/summary/-{/labels*}?alt=atom${altFeedQuery}`,
+    ],
   },
   {
     key: 'label-summary',
@@ -218,6 +237,7 @@ const feeds = feedRows([
     key: 'post-comments',
     main: `{scheme}://{host}/feeds/{postId}/comments/default${feedQuery}`,
     format: 'atom',
+    aliases: [`{scheme}://{host}/feeds/{postId}/comments/default?alt=atom${altFeedQuery}`],
     checks: { postId: digitsRegex },
   },
   {
@@ -254,6 +274,11 @@ const feeds = feedRows([
 
 // What holds for a feed's host holds for every page of the blog.
 const sites = pageRows([
+  {
+    key: 'blog',
+    main: 'https://{blog}.blogspot.com/{+rest}',
+    aliases: ['{scheme}://{blog}.{domain}/{+rest}'],
+  },
   { key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] },
 ])
 
@@ -271,9 +296,7 @@ const pages = pageRows([
 
 export const blogspot = {
   hosts,
-  feeds: withBloggerFeedHint(
-    withDefaultAltDropped(defineFeedUrls('blogspot', feeds, options), feedHostRegex),
-  ),
+  feeds: withBloggerFeedHint(defineFeedUrls('blogspot', feeds, options)),
   sites: defineTable(sites, { hosts, isWwwTenantPrefix: true }),
   pages: definePageUrls(pages, {
     hosts,
