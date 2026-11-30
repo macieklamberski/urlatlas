@@ -1,3 +1,4 @@
+export type { UrlReadOptions } from 'urlmason'
 export { defaultPlatforms } from './defaults.js'
 export { acast } from './platforms/acast.js'
 export { acomics } from './platforms/acomics.js'
