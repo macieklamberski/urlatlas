@@ -5,7 +5,8 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['nethouse.ru', 'nethouse.me'] }
 
-// `www` and a nested host of a platform domain are the platform's own, never a site.
+// `www` and a nested host of a platform domain are the platform's own. `www` in front of a site's
+// label is that site.
 const pageHosts = {
   exact: [/^(?:[a-z0-9-]+\.)+nethouse\.ru$/, /^(?:[a-z0-9-]+\.)+nethouse\.me$/],
   tenant: hosts.tenant,

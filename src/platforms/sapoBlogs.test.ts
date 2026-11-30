@@ -111,10 +111,10 @@ const pageCases: Array<PageCase> = [
     'tag',
     { host: 'alice.blogs.sapo.pt', tag: 'don%27t+kill+%28me%29%21', scheme: 'https' },
   ],
+  ['https://www.alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.alice.blogs.sapo.pt/',
   'https://www.blogs.sapo.pt/',
   'https://blogs.sapo.pt/',
   'https://alice.sapo.pt/',

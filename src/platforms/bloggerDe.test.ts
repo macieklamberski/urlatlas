@@ -55,12 +55,12 @@ const pageCases: Array<PageCase> = [
     'blog',
     { host: 'alice.blogger.de', scheme: 'http' },
   ],
+  ['https://www.alice.blogger.de/', 'blog', { host: 'alice.blogger.de', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://blogger.de/',
   'https://www.blogger.de/members/login',
-  'https://www.alice.blogger.de/',
   'https://example.com/rss',
   'https://example.com/',
   'not-a-url',

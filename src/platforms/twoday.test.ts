@@ -116,12 +116,16 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://www.alice.twoday.net/',
+    'blog',
+    { blog: 'alice', domain: 'twoday.net', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://twoday.net/',
   'https://www.twoday.net/',
-  'https://www.alice.twoday.net/',
   'https://example.com/topics/Wo+der+Hase+hinlief/',
   'https://example.com/',
   'not-a-url',

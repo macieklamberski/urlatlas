@@ -56,6 +56,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
     { key: 'insanejournal:posts-tag', format: 'atom' },
   ],
+  [
+    'https://www.asylums.insanejournal.com/example/data/rss',
+    { key: 'insanejournal:posts', format: 'rss' },
+  ],
+  ['https://www.alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
 ]
 
 const feedMainUrls = [
@@ -70,6 +75,11 @@ const feedMainUrls = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.insanejournal.com/data/rss/', 'https://alice.insanejournal.com/data/rss'],
+  [
+    'https://www.asylums.insanejournal.com/example/data/rss',
+    'https://asylums.insanejournal.com/example/data/rss',
+  ],
+  ['https://www.alice.insanejournal.com/data/rss', 'https://alice.insanejournal.com/data/rss'],
 ]
 
 const feedLeftAloneUrls = [
@@ -168,6 +178,11 @@ const pageCases: Array<PageCase> = [
   ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data' }],
   ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data' }],
   ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { journal: '07example' }],
+  [
+    'https://www.alice.insanejournal.com',
+    'journal',
+    { host: 'alice.insanejournal.com', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -179,7 +194,6 @@ const refusedPageValues: Array<string> = [
   'https://asylums.insanejournal.com/robots.txt',
   'https://feeds.insanejournal.com/robots.txt',
   'https://example.com/',
-  'https://www.alice.insanejournal.com',
   'https://www.insanejournal.com',
   'https://asylums.insanejournal.com',
   'https://feeds.insanejournal.com',
@@ -322,18 +336,6 @@ describe('insanejournal', () => {
 
     it('should return undefined for a feed path at the root of the asylums host with a port', () => {
       const value = 'https://asylums.insanejournal.com:8080/data/rss'
-
-      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed under a journal with www before the asylums host', () => {
-      const value = 'https://www.asylums.insanejournal.com/example/data/rss'
-
-      expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a journal feed with www before the journal', () => {
-      const value = 'https://www.alice.insanejournal.com/data/rss'
 
       expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
     })

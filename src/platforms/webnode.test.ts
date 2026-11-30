@@ -15,6 +15,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.webnode.page/rss/blog.xml', { key: 'webnode:section' }],
   ['http://example.webnode.cz/rss/aktuality.xml', { key: 'webnode:section' }],
   ['https://example.webnode.sk/rss/aktualne.xml', { key: 'webnode:section' }],
+  ['https://www.example.webnode.page/rss/all.xml', { key: 'webnode:articles' }],
 ]
 
 const feedMainUrlCases = ['https://example.com/rss/all.xml']
@@ -124,12 +125,6 @@ describe('webnode', () => {
 
     it('should return undefined for a feed on a nested subdomain', () => {
       const value = 'https://cms.example.webnode.page/rss/all.xml'
-
-      expect(webnode.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a site', () => {
-      const value = 'https://www.example.webnode.page/rss/all.xml'
 
       expect(webnode.feeds.getFeedHint(value)).toBeUndefined()
     })

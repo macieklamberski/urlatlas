@@ -27,7 +27,7 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['http://alice.sblo.jp/', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
   ['http://alice.sblo.jp/article/123456.html', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
-  ['http://www.alice.sblo.jp/', 'blog', { host: 'www.alice.sblo.jp', scheme: 'http' }],
+  ['http://www.alice.sblo.jp/', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [

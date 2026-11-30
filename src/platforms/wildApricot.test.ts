@@ -23,6 +23,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wildapricot.org/widget/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/widget/Events/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/widget/page-12345/RSS', { key: 'wild-apricot:page' }],
+  ['https://www.alice.wildapricot.org/page-12345/RSS', { key: 'wild-apricot:page' }],
 ]
 
 const feedMainUrls = [
@@ -104,12 +105,6 @@ describe('wildApricot', () => {
 
     it('should return undefined for a feed on the apex', () => {
       const value = 'https://wildapricot.org/page-12345/RSS'
-
-      expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a site', () => {
-      const value = 'https://www.alice.wildapricot.org/page-12345/RSS'
 
       expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
     })

@@ -16,6 +16,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gcs-web:news-releases' },
   ],
   ['https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4', { key: 'gcs-web:sec-filings' }],
+  ['https://www.example.gcs-web.com/rss/news-releases.xml', { key: 'gcs-web:news-releases' }],
 ]
 
 const feedSizedCases: Array<FeedClaimCase> = [
@@ -78,11 +79,11 @@ const pageCases: Array<PageCase> = [
     'site',
     { host: 'example.gcs-web.com', scheme: 'https' },
   ],
+  ['https://www.example.gcs-web.com/', 'site', { host: 'example.gcs-web.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://investors.example.com/news',
-  'https://www.example.gcs-web.com/',
   'https://example.com/',
   'https://investors.example.com/',
   'https://blog.example.org/2024/post',
@@ -163,12 +164,6 @@ describe('gcsWeb', () => {
 
     it('should return undefined for a feed on the www host', () => {
       const value = 'https://www.gcs-web.com/rss/news-releases.xml'
-
-      expect(gcsWeb.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on a nested subdomain', () => {
-      const value = 'https://www.example.gcs-web.com/rss/news-releases.xml'
 
       expect(gcsWeb.feeds.getFeedHint(value)).toBeUndefined()
     })

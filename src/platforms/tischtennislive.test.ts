@@ -96,11 +96,15 @@ const pageCases: Array<PageCase> = [
     'league',
     { host: 'musterkreis.tischtennislive.de', league: '56789', scheme: 'http' },
   ],
+  [
+    'https://www.musterkreis.tischtennislive.de/',
+    'association',
+    { host: 'musterkreis.tischtennislive.de', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://www.tischtennislive.de/',
-  'https://www.musterkreis.tischtennislive.de/',
   'https://tischtennislive.de/',
   'https://example.com/',
   'not-a-url',

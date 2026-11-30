@@ -20,6 +20,6 @@ const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const sakuraBlog = {
   hosts,
-  feeds: defineFeedUrls('sakura-blog', feeds, { hosts, isWwwTenantPrefix: true }),
-  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
+  feeds: defineFeedUrls('sakura-blog', feeds, { hosts }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

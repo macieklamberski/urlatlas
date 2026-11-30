@@ -13,6 +13,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
     { key: 'edlio:assignments' },
   ],
+  ['https://www.example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
 ]
 
 const feedMainUrls = [
@@ -78,12 +79,6 @@ describe('edlio', () => {
 
     it('should return undefined for a feed on the apex', () => {
       const value = 'https://edlio.com/apps/news/rss'
-
-      expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a school', () => {
-      const value = 'https://www.example.edlio.com/apps/news/rss'
 
       expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
     })

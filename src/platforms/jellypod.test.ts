@@ -10,11 +10,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
+  ['https://www.alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.jellypod.com/rss/', 'https://alice-podcast.jellypod.com/rss'],
   ['http://alice-podcast.jellypod.com/rss/', 'http://alice-podcast.jellypod.com/rss'],
+  ['https://www.alice-podcast.jellypod.com/rss', 'https://alice-podcast.jellypod.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -41,12 +43,16 @@ const pageCases: Array<PageCase> = [
     'show',
     { host: 'alice-podcast.jellypod.com', scheme: 'https' },
   ],
+  [
+    'https://www.alice-podcast.jellypod.com/',
+    'show',
+    { host: 'alice-podcast.jellypod.com', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://jellypod.com/',
   'https://www.jellypod.com/',
-  'https://www.alice-podcast.jellypod.com/',
   'https://example.com/',
   'not-a-url',
 ]
@@ -72,12 +78,6 @@ describe('jellypod', () => {
 
     it('should return undefined for another path on a show host', () => {
       const value = 'https://alice-podcast.jellypod.com/feed'
-
-      expect(jellypod.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed path under www on a show subdomain', () => {
-      const value = 'https://www.alice-podcast.jellypod.com/rss'
 
       expect(jellypod.feeds.getFeedHint(value)).toBeUndefined()
     })

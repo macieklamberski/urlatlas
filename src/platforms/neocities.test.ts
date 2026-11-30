@@ -22,12 +22,12 @@ const pageCases: Array<PageCase> = [
   ['https://example-site.neocities.org/', 'site', { username: 'example-site' }],
   ['https://static.neocities.org/', 'site', { username: 'static' }],
   ['https://example-site.neocities.org/about.html', 'site', { username: 'example-site' }],
+  ['https://www.example-site.neocities.org/', 'site', { username: 'example-site' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://neocities.org/browse',
   'https://www.neocities.org/',
-  'https://www.example-site.neocities.org/',
   'https://blog.example-site.neocities.org/',
   'https://example.com/site/example-site',
   'https://neocities.org/',

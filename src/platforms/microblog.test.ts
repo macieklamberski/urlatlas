@@ -26,11 +26,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://carol1.micro.blog/archive/index.json', { key: 'microblog:archive' }],
   ['https://alice.micro.blog/photos/index.json', { key: 'microblog:photos' }],
+  ['https://www.alice.micro.blog/feed.xml', { key: 'microblog:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.micro.blog/replies.xml', 'https://alice.micro.blog/feed.xml'],
   ['http://alice.micro.blog/replies.xml', 'http://alice.micro.blog/feed.xml'],
+  ['https://www.alice.micro.blog/feed.xml', 'https://alice.micro.blog/feed.xml'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -178,12 +180,6 @@ describe('microblog', () => {
 
     it('should return undefined for a feed on www.micro.blog', () => {
       const value = 'https://www.micro.blog/feed.xml'
-
-      expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a blog', () => {
-      const value = 'https://www.alice.micro.blog/feed.xml'
 
       expect(microblog.feeds.getFeedHint(value)).toBeUndefined()
     })

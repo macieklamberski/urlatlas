@@ -8,6 +8,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
   ['https://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
   ['http://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
+  ['https://www.example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
 ]
 
 const feedMainUrls = [
@@ -59,12 +60,6 @@ describe('statuspage', () => {
 
     it('should return undefined for a feed on www', () => {
       const value = 'https://www.statuspage.io/history.atom'
-
-      expect(statuspage.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a tenant', () => {
-      const value = 'https://www.example.statuspage.io/history.rss'
 
       expect(statuspage.feeds.getFeedHint(value)).toBeUndefined()
     })

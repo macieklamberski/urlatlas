@@ -39,8 +39,8 @@ const pageCases: Array<PageCase> = [
   ['https://www.nethouse.me/', 'platform', { host: 'www.nethouse.me', scheme: 'https' }],
   [
     'https://www.geography.nethouse.ru/',
-    'platform',
-    { host: 'www.geography.nethouse.ru', scheme: 'https' },
+    'site',
+    { site: 'geography', domain: 'nethouse.ru', scheme: 'https' },
   ],
 ]
 

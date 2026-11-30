@@ -10,6 +10,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
+  ['https://www.alice.svbtle.com/feed', { key: 'svbtle:posts' }],
 ]
 
 const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/feed']
@@ -17,6 +18,7 @@ const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.svbtle.com/feed/', 'https://alice.svbtle.com/feed'],
   ['http://alice.svbtle.com/feed/', 'http://alice.svbtle.com/feed'],
+  ['https://www.alice.svbtle.com/feed', 'https://alice.svbtle.com/feed'],
 ]
 
 const feedLeftAloneUrls = ['https://alice.svbtle.com/a-post', 'http://example.com/feed']
@@ -58,12 +60,6 @@ describe('svbtle', () => {
 
     it('should return undefined for the feed path on the www host', () => {
       const value = 'https://www.svbtle.com/feed'
-
-      expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on www in front of a blog', () => {
-      const value = 'https://www.alice.svbtle.com/feed'
 
       expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
     })
