@@ -161,6 +161,7 @@ import { omnystudio } from './platforms/omnystudio.js'
 import { opencartJournal } from './platforms/opencartJournal.js'
 import { openedition } from './platforms/openedition.js'
 import { openstatus } from './platforms/openstatus.js'
+import { opus } from './platforms/opus.js'
 import { overblog } from './platforms/overblog.js'
 import { packagist } from './platforms/packagist.js'
 import { pagecord } from './platforms/pagecord.js'
@@ -437,6 +438,7 @@ export const defaultPlatforms: Array<Platform> = [
   opencartJournal,
   openedition,
   openstatus,
+  opus,
   overblog,
   packagist,
   pagecord,
