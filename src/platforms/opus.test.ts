@@ -1,0 +1,235 @@
+import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FeedEntry, FeedUrlRow } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { opus } from './opus.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/opus4/rss/index/index/searchtype/collection/id/55',
+  'https://example.com/rss/index/index/searchtype/simple/query/%2A%3A%2A/doctypefq/article',
+]
+
+const feedCases: Array<PageCase> = [
+  [
+    'https://example.com/opus4/rss/index/index/searchtype/collection/id/55',
+    'collection',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      base: ['opus4'],
+      pairs: ['searchtype', 'collection', 'id', '55'],
+    },
+  ],
+  [
+    'https://example.com/rss/index/index/id/112/searchtype/collection',
+    'collection',
+    { scheme: 'https', host: 'example.com', pairs: ['id', '112', 'searchtype', 'collection'] },
+  ],
+  [
+    'https://example.com/rss/index/index/searchtype/simple/query/%2A%3A%2A/doctypefq/article',
+    'search',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      pairs: ['searchtype', 'simple', 'query', '*:*', 'doctypefq', 'article'],
+    },
+  ],
+  [
+    'https://example.com/rss/index/index/searchtype/simple/query/foo+bar',
+    'search',
+    { scheme: 'https', host: 'example.com', pairs: ['searchtype', 'simple', 'query', 'foo+bar'] },
+  ],
+]
+
+// OPUS serves the latest documents of the whole site for each of these, or a 400 without an id.
+const refusedFeedValues: Array<string> = [
+  'https://example.com/rss/index/index/searchtype/Collection/id/112',
+  'https://example.com/rss/index/index/SearchType/collection/id/112',
+  'https://example.com/rss/index/index/searchtype/collection/ID/112',
+  'https://example.com/rss/index/index/searchtype/simple/Query/thesis',
+  'https://example.com/rss/index/index/searchtype/collection/id/latest',
+  'https://example.com/rss/index/index/searchtype/series/id/3',
+  'https://example.com/rss/index/index/searchtype/collection/id',
+  'https://example.com/rss/index/index/doctypefq//searchtype/collection/id/5',
+  'https://example.com/rss/index/index',
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://example.com/opus4/rss/index/index/searchtype/collection/id/55',
+    'https://example.com/opus4/rss/index/index/searchtype/collection/id/55',
+  ],
+  [
+    'https://example.com/rss/index/index/searchtype/collection/id/112/rows/10/start/20',
+    'https://example.com/rss/index/index/searchtype/collection/id/112',
+  ],
+  [
+    'https://example.com/rss/index/index/searchtype/collection/id/112/sortfield/title/sortorder/asc/browsing/true',
+    'https://example.com/rss/index/index/searchtype/collection/id/112',
+  ],
+  [
+    'https://example.com/rss/index/index/id/112/searchtype/collection',
+    'https://example.com/rss/index/index/searchtype/collection/id/112',
+  ],
+  [
+    'https://example.com/rss/index/index/yearfq/2011/doctypefq/article/query/%2A%3A%2A/searchtype/simple',
+    'https://example.com/rss/index/index/searchtype/simple/query/*:*/doctypefq/article/yearfq/2011',
+  ],
+  [
+    'https://example.com/rss/index/index/searchtype/simple/query/machine+learning',
+    'https://example.com/rss/index/index/searchtype/simple/query/machine%20learning',
+  ],
+  [
+    'http://example.com/rss/index/index/searchtype/simple/query/thesis',
+    'http://example.com/rss/index/index/searchtype/simple/query/thesis',
+  ],
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/opus4/solrsearch/index/search/searchtype/collection/id/55',
+    'collection',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      base: ['opus4'],
+      pairs: ['searchtype', 'collection', 'id', '55'],
+    },
+  ],
+  [
+    'https://example.com/solrsearch/index/search/searchtype/simple/query/thesis/rows/10',
+    'search',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      pairs: ['searchtype', 'simple', 'query', 'thesis', 'rows', '10'],
+    },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://example.com/solrsearch/index/search/searchtype/latest',
+  'https://example.com/solrsearch/index/search',
+]
+
+describe('opus', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(opus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('readUrl', () => {
+    it.each(feedCases)('should read %s as the %s feed on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const feed: UrlMatch<string, FeedUrlRow> | undefined = opus.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe(key)
+      expect(feed?.values).toEqual(params)
+    })
+
+    it.each(refusedFeedValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(opus.feeds.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read the collection feed under the base given', () => {
+      const value = 'https://example.com/opus4/rss/index/index/searchtype/collection/id/55'
+      const options = {
+        isAnyHost: true,
+        base: '/opus4',
+      }
+      const feed = opus.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('collection')
+    })
+
+    it('should return undefined for a feed outside the base given', () => {
+      const value = 'https://example.com/rss/index/index/searchtype/collection/id/55'
+      const options = {
+        isAnyHost: true,
+        base: '/opus4',
+      }
+
+      expect(opus.feeds.readUrl(value, options)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the collection feed under a base', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['opus4'],
+        pairs: ['searchtype', 'collection', 'id', '55'],
+      }
+      const expected = 'https://example.com/opus4/rss/index/index/searchtype/collection/id/55'
+
+      expect(opus.feeds.getFeedUrl('collection', value)).toBe(expected)
+    })
+
+    it('should return undefined for the collection feed without a collection id', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        pairs: ['searchtype', 'collection'],
+      }
+
+      expect(opus.feeds.getFeedUrl('collection', value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the search feed with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        pairs: ['searchtype', 'simple', 'query', '*:*', 'doctypefq', 'article'],
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/rss/index/index/searchtype/simple/query/*:*/doctypefq/article',
+        hint: { key: 'opus:search', format: 'rss' },
+      }
+
+      expect(opus.feeds.getFeedEntry('search', value, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it.each(feedMainUrlCases)('should rewrite %s to %s on any host', (value, expected) => {
+      const options = { isAnyHost: true }
+
+      expect(opus.feeds.getMainFeedUrl(value, options)).toBe(expected)
+    })
+
+    it('should return undefined for a feed on a host not named', () => {
+      const value = 'https://example.com/rss/index/index/searchtype/collection/id/112/rows/10'
+
+      expect(opus.feeds.getMainFeedUrl(value)).toBeUndefined()
+    })
+
+    it('should return undefined from the platform list, which names no host', () => {
+      const value = 'https://example.com/rss/index/index/searchtype/collection/id/112/rows/10'
+
+      expect(getMainFeedUrl(value, [opus])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = opus.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(opus.pages.readUrl(value, options)).toBeUndefined()
+    })
+  })
+})

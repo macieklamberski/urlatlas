@@ -79,6 +79,20 @@
   "ausha": {
     "ausha:podcast": "https://feed.ausha.co/VODwGU7PMQGG"
   },
+  "b2evolution": {
+    "b2evolution:comments": [
+      "https://hedayat95.kowsarblog.ir/?tempskin=_rss2&disp=comments",
+      "http://agal-gz.org/blogues/index.php/gomes/?tempskin=_atom&disp=comments"
+    ],
+    "b2evolution:post-comments": [
+      "https://www.foolforfood.de/index.php?tempskin=_rss2&disp=comments&p=914",
+      "https://loobynet.co.uk/?tempskin=_rss2&disp=comments&p=44"
+    ],
+    "b2evolution:posts": [
+      "https://gold.kowsarblog.ir/?tempskin=_rss2",
+      "http://agal-gz.org/blogues/index.php/gomes/?tempskin=_atom"
+    ]
+  },
   "bangumi": {
     "bangumi:blog": ["https://bgm.tv/feed/blog/all", "https://bangumi.tv/feed/blog/all"],
     "bangumi:collections": [
@@ -793,6 +807,16 @@
     "hatena-antenna:antenna": "http://a.hatena.ne.jp/ronarona/rss",
     "hatena-antenna:group": "http://a.hatena.ne.jp/mahounofuefuki/rss?gid=390986"
   },
+  "hatenaBookmark": {
+    "hatena-bookmark:bookmarks": "https://b.hatena.ne.jp/jkondo/bookmark.rss",
+    "hatena-bookmark:hot": "https://b.hatena.ne.jp/hotentry.rss",
+    "hatena-bookmark:hot-category": "https://b.hatena.ne.jp/hotentry/it.rss",
+    "hatena-bookmark:new": "https://b.hatena.ne.jp/entrylist.rss",
+    "hatena-bookmark:new-category": "https://b.hatena.ne.jp/entrylist/game.rss",
+    "hatena-bookmark:search": "https://b.hatena.ne.jp/q/rss?mode=rss",
+    "hatena-bookmark:site": "https://b.hatena.ne.jp/site/example.com?mode=rss",
+    "hatena-bookmark:user-tag": "https://b.hatena.ne.jp/efcl/bookmark.rss?tag=javascript"
+  },
   "hatenaFotolife": {
     "hatena-fotolife:color": "https://f.hatena.ne.jp/fotocolor/wg?mode=rss",
     "hatena-fotolife:focal-length": "https://f.hatena.ne.jp/focallength/14.30?mode=rss",
@@ -982,6 +1006,12 @@
     "jira:project": "https://jira.atlassian.com/activity?key=JRASERVER",
     "jira:site": "https://ecosystem.atlassian.net/activity"
   },
+  "joomla": {
+    "joomla:view": [
+      "https://www.joomla.org/announcements.html?format=feed&type=rss",
+      "https://www.headqr.com/en/blog-en?format=feed&type=atom"
+    ]
+  },
   "jugem": {
     "jugem:posts": [
       "https://info.jugem.jp/?mode=rss",
@@ -1133,6 +1163,10 @@
   },
   "mataroa": {
     "mataroa:blog": "https://hey.mataroa.blog/rss/"
+  },
+  "mediawiki": {
+    "mediawiki:history": "https://www.mediawiki.org/w/index.php?title=Manual%3A%24wgFeed&action=history&feed=atom",
+    "mediawiki:recent-changes": "https://wiki.gentoo.org/index.php?title=Special%3ARecentChanges&feed=atom"
   },
   "medium": {
     "medium:posts": "https://medium.com/@ev/feed",
@@ -1479,6 +1513,23 @@
       "https://discardpile.pika.page/tag/tech/feed.rss"
     ]
   },
+  "pinboard": {
+    "pinboard:bookmarks": "https://feeds.pinboard.in/rss/u:pinboard/",
+    "pinboard:network": false, // The feed is private to its owner.
+    "pinboard:popular": "https://feeds.pinboard.in/rss/popular/",
+    "pinboard:private-bookmarks": false, // The feeds are private to their owner.
+    "pinboard:private-tag": false, // The feeds are private to their owner.
+    "pinboard:recent": "https://feeds.pinboard.in/rss/recent/",
+    "pinboard:source": "https://feeds.pinboard.in/rss/u:friedelitis/from:twitter",
+    "pinboard:starred": false, // The feed is private to its owner.
+    // Every site-wide tag feed, as https://feeds.pinboard.in/rss/t:llm/, answered 500 on 2026-09-26
+    // and 2026-11-14 while Pinboard's search backend was down.
+    "pinboard:tag": false,
+    "pinboard:user-tag": [
+      "https://feeds.pinboard.in/rss/u:mshook/t:llm/",
+      "https://feeds.pinboard.in/rss/u:mshook/t:llm/t:ai/"
+    ]
+  },
   "pinterest": {
     "pinterest:board": "https://www.pinterest.com/nasa/hubble-space-telescope.rss",
     "pinterest:pins": "https://www.pinterest.com/pinterest/feed.rss"
@@ -1490,6 +1541,19 @@
     "pleroma:posts": [
       "https://lain.com/users/lain/feed.atom",
       "https://lain.com/users/lain/feed.rss"
+    ]
+  },
+  "plone": {
+    "plone:folder": [
+      "https://www.codot.gov/news/region1news/RSS",
+      "https://www.codot.gov/news/region1news/rss.xml",
+      "https://www.codot.gov/news/region1news/atom.xml"
+    ],
+    "plone:search": "https://www.zeelandia.ua/search_rss?SearchableText=bread",
+    "plone:site": [
+      "https://aria.pasteur.fr/RSS",
+      "https://aria.pasteur.fr/rss.xml",
+      "https://aria.pasteur.fr/atom.xml"
     ]
   },
   "plurk": {
