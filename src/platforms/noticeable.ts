@@ -6,7 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['noticeable.news'] }
 
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*noticeable\.news$/], tenant: hosts.tenant }
+const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
 // A comma joins labels on a page, and `/{a},{b}.rss` answers 404.
 const labelRegex = /^[^,]+$/

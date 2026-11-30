@@ -6,7 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 const hosts = { tenant: ['eklablog.com'] }
 
 // The apex, `www` and a nested host such as connect.eklablog.com run Eklablog itself.
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*eklablog\.com$/], tenant: hosts.tenant }
+const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
 // A blog off the domains is known only by its marker, so its feeds are built here but not claimed.
 const feeds = feedRows([

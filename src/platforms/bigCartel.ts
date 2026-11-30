@@ -7,7 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 const hosts = { tenant: ['bigcartel.com'] }
 
 // The apex, `www` and a nested host such as my.bigcartel.com run Big Cartel itself.
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*bigcartel\.com$/], tenant: hosts.tenant }
+const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
 const checks = { theme: digitsRegex, version: digitsRegex }
 

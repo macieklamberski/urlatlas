@@ -6,14 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 const hosts = { tenant: ['proboards.com', 'freeforums.net', 'boards.net'] }
 
 // The apex, `www` and a nested host such as storage.proboards.com run ProBoards itself.
-const pageHosts = {
-  exact: [
-    /^(?:[a-z0-9-]+\.)*proboards\.com$/,
-    /^(?:[a-z0-9-]+\.)*freeforums\.net$/,
-    /^(?:[a-z0-9-]+\.)*boards\.net$/,
-  ],
-  tenant: hosts.tenant,
-}
+const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
 // A forum on its own domain is known only by its markers, so its feed is built but not claimed.
 const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss/public' }])
