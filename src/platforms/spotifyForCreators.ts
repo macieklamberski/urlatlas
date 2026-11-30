@@ -2,13 +2,12 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { hexRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['creators.spotify.com'] }
 
-// A station id starts with a hex digit, and a word in its place answers 404.
-const stationIdRegex = /^[\da-f].*$/i
-
-const checks = { stationId: stationIdRegex }
+// A station id is hex, and a word in its place answers 404.
+const checks = { stationId: hexRegex }
 
 const feeds = feedRows([{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }])
 
