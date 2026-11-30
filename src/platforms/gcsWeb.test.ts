@@ -13,12 +13,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.gcs-web.com/rss/events.xml', { key: 'gcs-web:events' }],
   [
     'https://example.gcs-web.com/rss/news-releases.xml?category=Earnings',
-    { key: 'gcs-web:news-releases-category' },
+    { key: 'gcs-web:news-releases' },
   ],
-  [
-    'https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4',
-    { key: 'gcs-web:sec-filings-group' },
-  ],
+  ['https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4', { key: 'gcs-web:sec-filings' }],
 ]
 
 const feedSizedCases: Array<FeedClaimCase> = [
@@ -27,11 +24,11 @@ const feedSizedCases: Array<FeedClaimCase> = [
   ['https://example.gcs-web.com/rss/events.xml?items=15', { key: 'gcs-web:events' }],
   [
     'https://example.gcs-web.com/rss/news-releases.xml?category=Student+Loans&items=15',
-    { key: 'gcs-web:news-releases-category' },
+    { key: 'gcs-web:news-releases' },
   ],
   [
     'https://example.gcs-web.com/rss/sec-filings.xml?items=15&sub_group=4',
-    { key: 'gcs-web:sec-filings-group' },
+    { key: 'gcs-web:sec-filings' },
   ],
 ]
 
@@ -133,7 +130,7 @@ describe('gcsWeb', () => {
 
     it('should return the SEC filings group hint for a filtered feed over http', () => {
       const value = 'http://example.gcs-web.com/rss/sec-filings.xml?items=15&sub_group=4'
-      const expected: FeedHint = { key: 'gcs-web:sec-filings-group' }
+      const expected: FeedHint = { key: 'gcs-web:sec-filings' }
 
       expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -141,7 +138,7 @@ describe('gcsWeb', () => {
     it('should return the category hint for a category with an encoded slash', () => {
       const value =
         'https://example.gcs-web.com/rss/news-releases.xml?category=Corporate%2FFinancial'
-      const expected: FeedHint = { key: 'gcs-web:news-releases-category' }
+      const expected: FeedHint = { key: 'gcs-web:news-releases' }
 
       expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
     })
@@ -209,49 +206,6 @@ describe('gcsWeb', () => {
       expect(pageFeeds?.getFeedUrl('news-releases')).toBe(expected)
     })
 
-    it('should build the news releases feed of a category', () => {
-      const value = 'https://example.gcs-web.com/news-releases'
-      const params = { category: 'Earnings' }
-      const expected = 'https://example.gcs-web.com/rss/news-releases.xml?category=Earnings'
-      const pageFeeds = gcsWeb.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('news-releases-category', params)).toBe(expected)
-    })
-
-    it('should encode a space in a category', () => {
-      const value = 'https://example.gcs-web.com/news-releases'
-      const params = { category: 'Student Loans' }
-      const expected = 'https://example.gcs-web.com/rss/news-releases.xml?category=Student%20Loans'
-      const pageFeeds = gcsWeb.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('news-releases-category', params)).toBe(expected)
-    })
-
-    it('should build the SEC filings feed of a group', () => {
-      const value = 'https://example.gcs-web.com/sec-filings'
-      const params = { group: '4' }
-      const expected = 'https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4'
-      const pageFeeds = gcsWeb.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('sec-filings-group', params)).toBe(expected)
-    })
-
-    it('should return undefined for a category feed without a category', () => {
-      const value = 'https://example.gcs-web.com/news-releases'
-      const params = {}
-      const pageFeeds = gcsWeb.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('news-releases-category', params)).toBeUndefined()
-    })
-
-    it('should return undefined for a group feed without a group', () => {
-      const value = 'https://example.gcs-web.com/sec-filings'
-      const params = {}
-      const pageFeeds = gcsWeb.feeds.forSite(value)
-
-      expect(pageFeeds?.getFeedUrl('sec-filings-group', params)).toBeUndefined()
-    })
-
     it('should return undefined without the page of a site', () => {
       const value = 'news-releases'
 
@@ -273,10 +227,23 @@ describe('gcsWeb', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it('should write a category feed with its parameters sorted by name, keeping the item count', () => {
+    it('should write the whole feed for a category feed, which the server ignores', () => {
+      const value = 'https://example.gcs-web.com/rss/news-releases.xml?category=Earnings'
+      const expected = 'https://example.gcs-web.com/rss/news-releases.xml'
+
+      expect(getMainFeedUrl(value, [gcsWeb])).toBe(expected)
+    })
+
+    it('should write the whole feed for an SEC filings group, which the server ignores', () => {
+      const value = 'https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4'
+      const expected = 'https://example.gcs-web.com/rss/sec-filings.xml'
+
+      expect(getMainFeedUrl(value, [gcsWeb])).toBe(expected)
+    })
+
+    it('should drop a category and keep the item count', () => {
       const value = 'https://example.gcs-web.com/rss/news-releases.xml?items=15&category=Earnings'
-      const expected =
-        'https://example.gcs-web.com/rss/news-releases.xml?category=Earnings&items=15'
+      const expected = 'https://example.gcs-web.com/rss/news-releases.xml?items=15'
 
       expect(getMainFeedUrl(value, [gcsWeb])).toBe(expected)
     })

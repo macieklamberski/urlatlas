@@ -439,16 +439,13 @@ describe('youtube', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the channel feed by channel ID and by username', () => {
+    it('should return the channel feed by channel ID alone when the username is known too', () => {
       const value = {
         channelId: 'UCaBcDeFgHiJkLmNoPqRsTuV',
         user: 'alice',
       }
       const expected: FeedEntry = {
-        uri: [
-          'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
-          'https://www.youtube.com/feeds/videos.xml?user=alice',
-        ],
+        uri: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
         hint: { key: 'youtube:all' },
       }
 
@@ -467,10 +464,17 @@ describe('youtube', () => {
       expect(getMainFeedUrl(value, [youtube])).toBe(value)
     })
 
-    it('should return undefined for a legacy user feed, which names no channel ID', () => {
+    it('should keep a legacy user feed, which names no channel ID, on its own main URL', () => {
       const value = 'https://www.youtube.com/feeds/videos.xml?user=alice'
 
-      expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
+      expect(getMainFeedUrl(value, [youtube])).toBe(value)
+    })
+
+    it('should write a legacy user feed on the bare host as its main URL', () => {
+      const value = 'http://youtube.com/feeds/videos.xml?user=alice'
+      const expected = 'https://www.youtube.com/feeds/videos.xml?user=alice'
+
+      expect(getMainFeedUrl(value, [youtube])).toBe(expected)
     })
 
     it('should return undefined for a channel page', () => {

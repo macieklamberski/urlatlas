@@ -179,11 +179,20 @@ describe('omnystudio', () => {
       expect(getMainFeedUrl(value, [omnystudio])).toBe(value)
     })
 
-    it('should return undefined for a feed on the content host, which names no show', () => {
+    it('should keep a feed on the content host, which names no show', () => {
       const value =
         'https://www.omnycontent.com/d/playlist/11111111-aaaa-4bbb-8ccc-111111111111/22222222-aaaa-4bbb-8ccc-222222222222/33333333-aaaa-4bbb-8ccc-333333333333/podcast.rss'
 
-      expect(getMainFeedUrl(value, [omnystudio])).toBeUndefined()
+      expect(getMainFeedUrl(value, [omnystudio])).toBe(value)
+    })
+
+    it('should write a feed on the content host without www as its main URL', () => {
+      const value =
+        'https://omnycontent.com/d/playlist/11111111-aaaa-4bbb-8ccc-111111111111/22222222-aaaa-4bbb-8ccc-222222222222/33333333-aaaa-4bbb-8ccc-333333333333/podcast.rss'
+      const expected =
+        'https://www.omnycontent.com/d/playlist/11111111-aaaa-4bbb-8ccc-111111111111/22222222-aaaa-4bbb-8ccc-222222222222/33333333-aaaa-4bbb-8ccc-333333333333/podcast.rss'
+
+      expect(getMainFeedUrl(value, [omnystudio])).toBe(expected)
     })
 
     it('should return undefined for a show feed path on another host', () => {

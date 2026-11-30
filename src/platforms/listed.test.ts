@@ -120,17 +120,23 @@ describe('listed', () => {
       expect(listed.feeds.getFeedSpellings('blog', value)).toEqual(expected)
     })
 
-    it('should add the author feed when the author id is known', () => {
+    it('should leave out the author feed, a row of its own, when the author id is known', () => {
       const value = {
         username: 'alice',
         id: '12345',
       }
       const expected: FeedEntry = {
-        uri: [
-          'https://listed.to/@alice/feed.rss',
-          'https://listed.to/@alice/feed',
-          'https://listed.to/authors/12345/feed',
-        ],
+        uri: ['https://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed'],
+        hint: { key: 'listed:blog' },
+      }
+
+      expect(listed.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+    })
+
+    it('should return the author feed from the author id alone', () => {
+      const value = { id: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://listed.to/authors/12345/feed',
         hint: { key: 'listed:blog' },
       }
 
@@ -153,10 +159,10 @@ describe('listed', () => {
       expect(getMainFeedUrl(value, [listed])).toBe(value)
     })
 
-    it('should return undefined for an author feed, which names no username', () => {
+    it('should keep an author feed, which names no username, on its own main URL', () => {
       const value = 'https://listed.to/authors/12345/feed'
 
-      expect(getMainFeedUrl(value, [listed])).toBeUndefined()
+      expect(getMainFeedUrl(value, [listed])).toBe(value)
     })
 
     it('should return undefined for a blog feed with a trailing slash', () => {

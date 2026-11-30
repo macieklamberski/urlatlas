@@ -14,11 +14,8 @@ const feeds = feedRows([
   { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}.rss' },
   { key: 'activity', main: '{scheme}://{host}{/base*}/u/{username}/activity.rss' },
   { key: 'category', main: '{scheme}://{host}{/base*}/c{/category*}.rss' },
-  {
-    key: 'tag',
-    main: '{scheme}://{host}{/base*}/tag/{slug}/{id}.rss',
-    aliases: ['{scheme}://{host}{/base*}/tag/{slug}.rss'],
-  },
+  { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}/{id}.rss' },
+  { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{slug}.rss' },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'top', main: '{scheme}://{host}{/base*}/top.rss?period={period}' },
   { key: 'top', main: '{scheme}://{host}{/base*}/top.rss' },

@@ -24,28 +24,28 @@ const hosts = {
 // A journal code is letters, digits and underscores, as `tprs20` and `15406261`.
 const checks = { code: wordRegex }
 
-// The journal feed is also served at `showFeed/feed`, on Taylor & Francis at `/feed/rss/{code}`
-// and on Wiley at `/feed/{code}/most-recent`. Wiley serves its journal and most cited feeds as
-// RSS and every other feed as RSS 1.0, so its journal row comes before the row of every host.
+// The journal feed is also served at `showFeed/feed`, and on Taylor & Francis at
+// `/feed/rss/{code}`. Wiley's journal pages link `/feed/{code}/most-recent`. Wiley serves its
+// journal and most cited feeds as RSS and every other feed as RSS 1.0, so its journal row comes
+// before the row of every host.
 const feeds = feedRows([
   {
     key: 'journal',
-    main: 'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
+    main: 'https://onlinelibrary.wiley.com/feed/{code}/most-recent',
     format: 'rss',
     aliases: [
+      'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc={code}',
       'https://onlinelibrary.wiley.com/action/showFeed/feed?type=etoc&jc={code}',
-      'https://onlinelibrary.wiley.com/feed/{code}/most-recent',
     ],
   },
   {
     key: 'journal',
     main: '{scheme}://{host}/action/showFeed?type=etoc&feed=rss&jc={code}',
     format: 'rdf',
-    aliases: [
-      '{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}',
-      'https://www.tandfonline.com/feed/rss/{code}',
-    ],
+    aliases: ['{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}'],
   },
+  // Taylor & Francis's spelling writes its host, which the row above takes from the URL.
+  { key: 'journal', main: 'https://www.tandfonline.com/feed/rss/{code}', format: 'rdf' },
   {
     key: 'most-cited',
     main: 'https://onlinelibrary.wiley.com/feed/{code}/most-cited',

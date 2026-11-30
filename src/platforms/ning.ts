@@ -51,13 +51,16 @@ const feeds = feedRows([
     key: 'forum-featured',
     main: '{scheme}://{host}/forum/topic/list?featured=1&feed=yes&xn_auth=no',
   },
+  // The feed names this spelling as itself.
   {
     key: 'forum-group',
-    main: '{scheme}://{host}/groups/group/forum?groupUrl={group}&feed=yes&xn_auth=no',
+    main: '{scheme}://{host}/group/{group}/forum?feed=yes&xn_auth=no',
     aliases: [
+      '{scheme}://{host}/groups/group/forum?groupUrl={group}&feed=yes&xn_auth=no',
       '{scheme}://{host}/forum/topic/list?feed=yes&groupUrl={group}&xn_auth=no',
-      '{scheme}://{host}/group/{group}/forum?feed=yes&xn_auth=no',
       '{scheme}://{host}/group/{group}/forum/topic/list?feed=yes&xn_auth=no',
+      // The feed answers with the group repeated as `groupUrl` too.
+      '{scheme}://{host}/group/{group}/forum?groupUrl={group}&feed=yes&xn_auth=no',
     ],
   },
   {

@@ -32,12 +32,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.shinobi.jp/RSS/091/', 'https://example.blog.shinobi.jp/RSS/'],
   ['https://example.blog.shinobi.jp/RSS/091/index.rdf', 'https://example.blog.shinobi.jp/RSS/'],
   ['https://example.blog.shinobi.jp/RSS/100/RSS/', 'https://example.blog.shinobi.jp/RSS/100/'],
+  ['https://example.blog.shinobi.jp/ATOM/', 'https://example.blog.shinobi.jp/atom'],
+  ['http://example.blog.shinobi.jp/ATOM', 'http://example.blog.shinobi.jp/atom'],
 ]
 
 const feedMainUrls = [
   'https://example.blog.shinobi.jp/RSS/',
   'http://example.blog.shinobi.jp/RSS/',
-  'https://example.blog.shinobi.jp/ATOM/',
+  'https://example.blog.shinobi.jp/atom',
   'https://example.blog.shinobi.jp/RSS/100/',
 ]
 
@@ -134,7 +136,7 @@ describe('shinobi', () => {
     it('should build the Atom feed of the blog an entry is on', () => {
       const value = 'https://example.blog.shinobi.jp/Entry/1/'
       const params = {}
-      const expected = 'https://example.blog.shinobi.jp/ATOM/'
+      const expected = 'https://example.blog.shinobi.jp/atom'
       const pageFeeds = shinobi.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
@@ -228,7 +230,7 @@ describe('shinobi', () => {
       const value = 'https://example.blog.shinobi.jp/'
       const params = {}
       const expected: FeedEntry = {
-        uri: 'https://example.blog.shinobi.jp/ATOM/',
+        uri: 'https://example.blog.shinobi.jp/atom',
         hint: { key: 'shinobi:posts', format: 'atom' },
       }
       const pageFeeds = shinobi.feeds.forSite(value)

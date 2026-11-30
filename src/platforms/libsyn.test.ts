@@ -298,16 +298,16 @@ describe('libsyn', () => {
       expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
     })
 
-    it('should return undefined for a podcast feed on its own host, which names no show id', () => {
+    it('should keep a podcast feed on its own host, which names no show id', () => {
       const value = 'https://alice.libsyn.com/rss'
 
-      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+      expect(getMainFeedUrl(value, [libsyn])).toBe(value)
     })
 
-    it('should return undefined for a podcast feed on its own host over http', () => {
+    it('should keep a podcast feed on its own host over http', () => {
       const value = 'http://alice.libsyn.com/rss'
 
-      expect(getMainFeedUrl(value, [libsyn])).toBeUndefined()
+      expect(getMainFeedUrl(value, [libsyn])).toBe(value)
     })
 
     it('should keep a show feed on the sites host', () => {

@@ -373,6 +373,19 @@ describe('stackExchange', () => {
       expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
     })
 
+    it('should keep a sorted tag feed by the tagnames query, a row of its own', () => {
+      const value = 'https://stackoverflow.com/feeds/tag?sort=newest&tagnames=javascript'
+
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(value)
+    })
+
+    it('should write a sorted tag feed by the tagnames query in its own pair order', () => {
+      const value = 'https://stackoverflow.com/feeds/tag?tagnames=javascript&sort=newest'
+      const expected = 'https://stackoverflow.com/feeds/tag?sort=newest&tagnames=javascript'
+
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
+    })
+
     it('should keep a tag feed already on its main URL', () => {
       const value = 'https://askubuntu.com/feeds/tag/shadow'
 

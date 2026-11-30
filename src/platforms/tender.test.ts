@@ -223,7 +223,7 @@ describe('tender', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the feed of a discussion with and without its id', () => {
+    it('should return the feed of a discussion with its id alone when the id is known', () => {
       const value = {
         scheme: 'https',
         host: 'support.example.com',
@@ -232,10 +232,22 @@ describe('tender', () => {
         discussionId: '123-printing',
       }
       const expected: FeedEntry = {
-        uri: [
-          'https://support.example.com/discussions/questions/123-printing.atom?discussion_id=123-printing',
-          'https://support.example.com/discussions/questions/123-printing.atom',
-        ],
+        uri: 'https://support.example.com/discussions/questions/123-printing.atom?discussion_id=123-printing',
+        hint: { key: 'tender:discussion' },
+      }
+
+      expect(tender.feeds.getFeedSpellings('discussion', value)).toEqual(expected)
+    })
+
+    it('should return the feed of a discussion without its id when no id is given', () => {
+      const value = {
+        scheme: 'https',
+        host: 'support.example.com',
+        category: 'questions',
+        discussion: '123-printing',
+      }
+      const expected: FeedEntry = {
+        uri: 'https://support.example.com/discussions/questions/123-printing.atom',
         hint: { key: 'tender:discussion' },
       }
 
@@ -261,10 +273,10 @@ describe('tender', () => {
       expect(getMainFeedUrl(value, [tender])).toBe(value)
     })
 
-    it('should return undefined for a discussion feed without its id', () => {
+    it('should keep a discussion feed without its id on its own main URL', () => {
       const value = 'https://alice.tenderapp.com/discussions/questions/123-printing.atom'
 
-      expect(getMainFeedUrl(value, [tender])).toBeUndefined()
+      expect(getMainFeedUrl(value, [tender])).toBe(value)
     })
 
     it('should return undefined for the new discussion form over http', () => {
