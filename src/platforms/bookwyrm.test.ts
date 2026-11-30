@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bookwyrm } from './bookwyrm.js'
+import type { PageCase } from './cases.js'
 
 const feedValues: Array<string> = [
   'https://example.com/user/alice/rss',
@@ -9,6 +11,68 @@ const feedValues: Array<string> = [
   'https://example.com/user/alice/rss-quotes',
   'https://example.com/user/alice/rss-comments',
   'https://example.com/user/alice/books/to-read/rss',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://bookwyrm.social/user/mouse',
+    'user',
+    { username: 'mouse', scheme: 'https', host: 'bookwyrm.social' },
+  ],
+  [
+    'https://bookwyrm.social/user/mouse/reviews',
+    'user',
+    { username: 'mouse', scheme: 'https', host: 'bookwyrm.social' },
+  ],
+  [
+    'https://bookwyrm.social/user/mouse/books/to-read',
+    'shelf',
+    {
+      username: 'mouse',
+      section: 'books',
+      shelf: 'to-read',
+      scheme: 'https',
+      host: 'bookwyrm.social',
+    },
+  ],
+  [
+    'https://bookwyrm.social/user/mouse/shelf/read?page=2',
+    'shelf',
+    {
+      username: 'mouse',
+      section: 'shelf',
+      shelf: 'read',
+      scheme: 'https',
+      host: 'bookwyrm.social',
+    },
+  ],
+  [
+    'https://bookwyrm.social/user/mouse/books/read/rss',
+    'shelf',
+    {
+      username: 'mouse',
+      section: 'books',
+      shelf: 'read',
+      scheme: 'https',
+      host: 'bookwyrm.social',
+    },
+  ],
+  [
+    'https://bookwyrm.social/user/mouse/lists/favourites',
+    'user',
+    { username: 'mouse', scheme: 'https', host: 'bookwyrm.social' },
+  ],
+  [
+    'http://example.org/books/user/alice@example.com',
+    'user',
+    { username: 'alice@example.com', scheme: 'http', host: 'example.org', base: ['books'] },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://bookwyrm.social/',
+  'https://bookwyrm.social/user',
+  'https://bookwyrm.social/book/12345',
 ]
 
 describe('bookwyrm', () => {
@@ -125,6 +189,18 @@ describe('bookwyrm', () => {
       expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBeUndefined()
     })
 
+    it('should return undefined for the shelf feed under another route word', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        username: 'alice',
+        section: 'lists',
+        shelf: 'to-read',
+      }
+
+      expect(bookwyrm.feeds.getFeedUrl('shelf', value)).toBeUndefined()
+    })
+
     it('should return undefined for the shelf feed without a shelf', () => {
       const value = {
         scheme: 'https',
@@ -182,6 +258,22 @@ describe('bookwyrm', () => {
       const value = 'http://example.com/user/alice/rss'
 
       expect(getMainFeedUrl(value, [bookwyrm])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = bookwyrm.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(bookwyrm.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })
