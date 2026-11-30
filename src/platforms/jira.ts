@@ -7,7 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 const hosts = { tenant: ['atlassian.net'] }
 
 // A project key opens with a letter, as ABC.
-const projectKeyRegex = /^[a-z][a-z0-9_]+$/i
+const projectKeyRegex = /^[a-z][a-z0-9_]*$/i
 
 // A Data Center install runs on its own host, in a folder its page names.
 const feeds = feedRows([
