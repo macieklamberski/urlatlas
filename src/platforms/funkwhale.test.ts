@@ -1,7 +1,48 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { funkwhale } from './funkwhale.js'
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://open.audio/channels/stralci',
+    'channel',
+    { channel: 'stralci', scheme: 'https', host: 'open.audio' },
+  ],
+  [
+    'https://open.audio/channels/stralci/episodes',
+    'channel',
+    { channel: 'stralci', scheme: 'https', host: 'open.audio' },
+  ],
+  [
+    'https://open.audio/channels/@alice@tanukitunes.com',
+    'remote-channel',
+    { name: 'alice', domain: 'tanukitunes.com', scheme: 'https', host: 'open.audio' },
+  ],
+  [
+    'https://open.audio/channels/%40alice%40tanukitunes.com/episodes',
+    'remote-channel',
+    { name: 'alice', domain: 'tanukitunes.com', scheme: 'https', host: 'open.audio' },
+  ],
+  [
+    'http://example.org/channels/alice@tanukitunes.com',
+    'remote-channel',
+    { name: 'alice', domain: 'tanukitunes.com', scheme: 'http', host: 'example.org' },
+  ],
+  [
+    'https://open.audio/channels/@alice',
+    'channel',
+    { channel: '@alice', scheme: 'https', host: 'open.audio' },
+  ],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://open.audio/',
+  'https://open.audio/channels/',
+  'https://open.audio/library/albums',
+]
 
 describe('funkwhale', () => {
   describe('getFeedHint', () => {
@@ -133,6 +174,36 @@ describe('funkwhale', () => {
       const value = 'http://example.org/api/v1/channels/alice/rss'
 
       expect(getMainFeedUrl(value, [funkwhale])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = funkwhale.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(funkwhale.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should build the feed of a remote channel on the instance its page names', () => {
+      const value = 'https://open.audio/channels/@alice@tanukitunes.com'
+      const options = { isAnyHost: true }
+      const expected = 'https://tanukitunes.com/api/v1/channels/alice/rss'
+      const page: UrlMatch<string, UrlRow> | undefined = funkwhale.pages.readUrl(value, options)
+      const params = {
+        scheme: 'https',
+        host: page?.values.domain,
+        channel: page?.values.name,
+      }
+
+      expect(funkwhale.feeds.getFeedUrl('channel', params)).toBe(expected)
     })
   })
 })

@@ -14,8 +14,11 @@ const feeds = feedRows([
 ])
 
 // Grav serves `/blog.html` as the `/blog` page, whose feed is `/blog.rss`, and pages a listing
-// with a `page:{n}` parameter.
+// with a `page:{n}` parameter. Themes and plugins load their styles and scripts from the `user`
+// folder, so a link to one names the site whatever its theme.
 const pages = pageRows([
+  { key: 'asset', main: '{scheme}://{host}{/base*}/user/themes{/tail*}' },
+  { key: 'asset', main: '{scheme}://{host}{/base*}/user/plugins{/tail*}' },
   { key: 'home', main: '{scheme}://{host}{/base*}' },
   { key: 'home', main: '{scheme}://{host}{/base*}/page:{n}', checks: { n: digitsRegex } },
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}/page:{n}', checks: { n: digitsRegex } },

@@ -227,6 +227,53 @@ describe('dreamwidth', () => {
       expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
     })
 
+    it('should build the RSS posts feed of a journal named for a page on the www host', () => {
+      const value = 'https://www.dreamwidth.org/users/alice_b'
+      const params = { journal: 'alice-b' }
+      const expected = 'https://alice-b.dreamwidth.org/data/rss'
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a journal named for a page on the www host', () => {
+      const value = 'https://www.dreamwidth.org/~alice'
+      const params = { journal: 'alice' }
+      const expected = 'https://alice.dreamwidth.org/data/atom'
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+    })
+
+    it('should build the tag feed of a journal named for a page on the www host', () => {
+      const value = 'https://www.dreamwidth.org/users/alice/tag/ghc09'
+      const params = {
+        journal: 'alice',
+        tag: 'ghc09',
+      }
+      const expected = 'https://alice.dreamwidth.org/data/rss?tag=ghc09'
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the userpics feed of a journal named for a page on the www host', () => {
+      const value = 'https://www.dreamwidth.org/users/alice'
+      const params = { journal: 'alice' }
+      const expected = 'https://alice.dreamwidth.org/data/userpics'
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('userpics', params)).toBe(expected)
+    })
+
+    it('should return undefined for a journal name with a dot', () => {
+      const value = 'https://www.dreamwidth.org/users/alice'
+      const params = { journal: 'a.b' }
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBeUndefined()
+    })
+
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://alice.dreamwidth.org/'
       const params = {}

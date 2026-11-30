@@ -5,9 +5,10 @@ import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// Sleazy Fork runs the same software, with its feeds on its own api host.
+// Sleazy Fork runs the same software. Each site serves its feeds on an `api` host in front of its
+// own domain.
 const hosts = { exact: ['greasyfork.org', 'sleazyfork.org'] }
-const feedHosts = ['api.greasyfork.org', 'api.sleazyfork.org']
+const feedHosts = { tenant: ['greasyfork.org', 'sleazyfork.org'] }
 
 // The first path segment is a locale, as `en` or `zh-CN`.
 const feedChecks = { locale: isLocale, userId: digitsRegex }
@@ -21,22 +22,26 @@ const pageChecks = { locale: isLocale, userId: digitsRegex, scriptId: digitsRege
 const feeds = feedRows([
   {
     key: 'user',
-    main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}&filter_locale=0',
+    main: '{scheme}://api.{domain}/{locale}/scripts.atom?by={userId}&filter_locale=0',
   },
-  { key: 'user', main: '{scheme}://{host}/{locale}/scripts.atom?by={userId}' },
+  { key: 'user', main: '{scheme}://api.{domain}/{locale}/scripts.atom?by={userId}' },
   {
     key: 'user',
-    main: '{scheme}://{host}/en/scripts.atom?by={userId}&filter_locale=0',
+    main: '{scheme}://api.{domain}/en/scripts.atom?by={userId}&filter_locale=0',
     isBuildOnly: true,
   },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'new', main: '{scheme}://{host}/{locale}/scripts.atom?sort=created' },
+  { key: 'new', main: '{scheme}://api.{domain}/{locale}/scripts.atom?sort=created' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'new', main: '{scheme}://{host}/en/scripts.atom?sort=created', isBuildOnly: true },
+  { key: 'new', main: '{scheme}://api.{domain}/en/scripts.atom?sort=created', isBuildOnly: true },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'updated', main: '{scheme}://{host}/{locale}/scripts.atom?sort=updated' },
+  { key: 'updated', main: '{scheme}://api.{domain}/{locale}/scripts.atom?sort=updated' },
   // Removal candidate: a feed of one setting the reader picks.
-  { key: 'updated', main: '{scheme}://{host}/en/scripts.atom?sort=updated', isBuildOnly: true },
+  {
+    key: 'updated',
+    main: '{scheme}://api.{domain}/en/scripts.atom?sort=updated',
+    isBuildOnly: true,
+  },
 ])
 
 // A page path may open with a locale, and a user or script segment is `{id}-{slug}`, the slug
@@ -57,7 +62,7 @@ const pages = pageRows([
 export const greasyFork = {
   hosts,
   feeds: defineFeedUrls('greasy-fork', feeds, {
-    hosts: { exact: feedHosts },
+    hosts: feedHosts,
     checks: feedChecks,
   }),
   pages: definePageUrls(pages, { hosts, checks: pageChecks }),
