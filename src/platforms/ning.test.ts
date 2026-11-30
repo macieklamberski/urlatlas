@@ -270,7 +270,7 @@ const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
   [
     'forum-group',
     { group: 'hikers' },
-    'https://example.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
+    'https://example.com/group/hikers/forum?feed=yes&xn_auth=no',
   ],
   [
     'forum-group-featured',
@@ -459,15 +459,19 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://example.ning.com/forum/topic/list?feed=yes&groupUrl=hikers&xn_auth=no',
-    'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no',
   ],
   [
-    'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no',
     'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no',
+  ],
+  [
+    'https://example.ning.com/group/hikers/forum?feed=yes&groupUrl=hikers&page=2&xn_auth=no',
+    'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no&page=2',
   ],
   [
     'https://example.ning.com/group/hikers/forum/topic/list?feed=yes&sort=mostRecent&xn_auth=no',
-    'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no&sort=mostRecent',
+    'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no&sort=mostRecent',
   ],
   [
     'https://example.ning.com/forum/topic/list?featured=1&feed=yes&groupUrl=hikers&xn_auth=no',
@@ -745,10 +749,11 @@ describe('ning', () => {
       const value = { group: 'hikers' }
       const expected: FeedEntry = {
         uri: [
+          'https://example.com/group/hikers/forum?feed=yes&xn_auth=no',
           'https://example.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
           'https://example.com/forum/topic/list?feed=yes&groupUrl=hikers&xn_auth=no',
-          'https://example.com/group/hikers/forum?feed=yes&xn_auth=no',
           'https://example.com/group/hikers/forum/topic/list?feed=yes&xn_auth=no',
+          'https://example.com/group/hikers/forum?groupUrl=hikers&feed=yes&xn_auth=no',
         ],
         hint: { key: 'ning:forum-group' },
       }
@@ -782,9 +787,16 @@ describe('ning', () => {
       expect(getMainFeedUrl(value, [ning])).toBe(value)
     })
 
+    it('should keep a group forum feed whose groupUrl names another group as written', () => {
+      const value = 'https://example.ning.com/group/hikers/forum?feed=yes&groupUrl=other&xn_auth=no'
+      const expected =
+        'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no&groupUrl=other'
+
+      expect(getMainFeedUrl(value, [ning])).toBe(expected)
+    })
+
     it('should keep a group forum feed already on its main URL', () => {
-      const value =
-        'https://example.ning.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no'
+      const value = 'https://example.ning.com/group/hikers/forum?feed=yes&xn_auth=no'
 
       expect(getMainFeedUrl(value, [ning])).toBe(value)
     })
