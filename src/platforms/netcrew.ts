@@ -19,6 +19,9 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}/index.html' },
   { key: 'home', main: '{scheme}://{host}' },
+  // Every template loads its search script and its styles from `/ssi/` at the site root.
+  { key: 'script', main: '{scheme}://{host}/ssi/js/search-trend.js' },
+  { key: 'stylesheet', main: '{scheme}://{host}/ssi/css{/tail*}' },
 ])
 
 export const netcrew = {

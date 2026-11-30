@@ -15,6 +15,13 @@ const feeds = feedRows([
     main: 'https://lichess.org/@/{username}/blog.atom',
     aliases: ['https://lichess.org/blog.atom'],
   },
+  // The official blog is the blog of the user Lichess, built for a page that names no user.
+  {
+    key: 'blog',
+    main: 'https://lichess.org/@/Lichess/blog.atom',
+    variant: 'official',
+    isBuildOnly: true,
+  },
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'community', main: 'https://lichess.org/blog/community.atom?lang={language}' },
   { key: 'community', main: 'https://lichess.org/blog/community.atom' },

@@ -122,6 +122,20 @@ describe('lichess', () => {
       expect(lichess.feeds.getFeedUrl('blog', value)).toBe(expected)
     })
 
+    it('should build the official blog feed as the blog of the user Lichess', () => {
+      const value = {}
+      const expected = 'https://lichess.org/@/Lichess/blog.atom'
+
+      expect(lichess.feeds.getFeedUrl('blog', value, undefined, 'official')).toBe(expected)
+    })
+
+    it('should build the official blog feed and not the blog of a user passed with it', () => {
+      const value = { username: 'alice' }
+      const expected = 'https://lichess.org/@/Lichess/blog.atom'
+
+      expect(lichess.feeds.getFeedUrl('blog', value, undefined, 'official')).toBe(expected)
+    })
+
     it('should keep the case of a username', () => {
       const value = { username: 'Al-I_Ce' }
       const expected = 'https://lichess.org/@/Al-I_Ce/blog.atom'

@@ -6,7 +6,13 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['omeka.net'] }
 
-const checks = { id: digitsRegex }
+// WordPress plugins can ship Omeka's `views/public/` path under `/wp-content/plugins/`, so no
+// install sits under that folder.
+const isInstallFolder = (base: string): boolean => {
+  return !base.split('/').includes('wp-content')
+}
+
+const checks = { id: digitsRegex, base: isInstallFolder }
 
 // A site on a custom domain is known only by its marker, so its feeds are built in resolve, under
 // the install root the page gives, and claimed only on Omeka's own domain. A browse query other
@@ -15,7 +21,7 @@ const checks = { id: digitsRegex }
 const feeds = feedRows([
   {
     key: 'items',
-    main: '{scheme}://{host}{/base*}/items/browse?output=rss2',
+    main: '{scheme}://{host}{/base*}/items/browse?output=rss2{&query*}',
     format: 'rss',
     aliases: [
       '{scheme}://{host}{/base*}/items?output=rss2',
@@ -25,7 +31,7 @@ const feeds = feedRows([
   },
   {
     key: 'items',
-    main: '{scheme}://{host}{/base*}/items/browse?output=atom',
+    main: '{scheme}://{host}{/base*}/items/browse?output=atom{&query*}',
     format: 'atom',
     aliases: [
       '{scheme}://{host}{/base*}/items?output=atom',
@@ -61,10 +67,46 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// Omeka serves plugin views and its own core files from under the install root, as
+// `/biblioteca/plugins/ExhibitBuilder/views/public/css/exhibits.css`, so an asset link names the
+// root. The core `application/views/scripts/` path is any Zend Framework 1 layout, so only Omeka's
+// own files under it count. A browse query keeps no paging, search button or output, as Omeka's
+// feed links drop them.
+const pages = pageRows([
+  { key: 'asset', main: '{scheme}://{host}{/base*}/plugins/{plugin}/views/public{/tail*}' },
+  { key: 'asset', main: '{scheme}://{host}{/base*}/plugins/{plugin}/views/shared{/tail*}' },
+  { key: 'asset', main: '{scheme}://{host}{/base*}/application/views/scripts/css/public.css' },
+  { key: 'asset', main: '{scheme}://{host}{/base*}/application/views/scripts/css/iconfonts.css' },
+  {
+    key: 'asset',
+    main: '{scheme}://{host}{/base*}/application/views/scripts/javascripts/globals.js',
+  },
+  {
+    key: 'item',
+    main: '{scheme}://{host}{/base*}/items/show/{id}',
+    aliases: ['{scheme}://{host}{/base*}/exhibits/show/{exhibit}/item/{id}'],
+    lenient: { trailingSlash: true },
+  },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}{/base*}/items/browse/tag/{tag}',
+    lenient: { trailingSlash: true },
+  },
+  {
+    key: 'browse',
+    main: '{scheme}://{host}{/base*}/items/browse{?page,submit_search,output,query*}',
+    aliases: ['{scheme}://{host}{/base*}/items{?page,submit_search,output,query*}'],
+    lenient: { trailingSlash: true },
+  },
+  { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
+])
 
 export const omeka = {
   hosts,
   feeds: defineFeedUrls('omeka', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { fixedCase: true },
+  }),
 } satisfies Platform

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { lemmy } from './lemmy.js'
 
 const feedValues: Array<string> = [
@@ -10,6 +12,34 @@ const feedValues: Array<string> = [
   'https://example.com/feeds/all.xml',
   'https://example.com/feeds/local.xml?limit=10',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/c/technology?sort=TopDay&limit=20',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'technology', sort: 'TopDay', limit: '20' },
+  ],
+  [
+    'https://example.com/c/technology@example.org',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'technology@example.org' },
+  ],
+  [
+    'https://example.com/u/alice/',
+    'user',
+    { scheme: 'https', host: 'example.com', username: 'alice' },
+  ],
+  [
+    'https://example.com/u/alice?sort=New',
+    'user',
+    { scheme: 'https', host: 'example.com', username: 'alice', sort: 'New' },
+  ],
+  ['https://example.com/?sort=Hot', 'home', { scheme: 'https', host: 'example.com', sort: 'Hot' }],
+  ['https://example.com/post/123', 'home', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/c', 'home', { scheme: 'https', host: 'example.com' }],
+]
+
+const refusedPageValues: Array<string> = ['https://example.com/c/technology', 'not-a-url']
 
 describe('lemmy', () => {
   describe('getFeedHint', () => {
@@ -360,5 +390,22 @@ describe('lemmy', () => {
 
       expect(getMainFeedUrl(value, [lemmy])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = lemmy.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)(
+      'should return undefined for %s, which names no platform',
+      (value) => {
+        expect(lemmy.pages.readUrl(value)).toBeUndefined()
+      },
+    )
   })
 })

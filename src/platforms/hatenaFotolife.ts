@@ -39,7 +39,23 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A folder page ends in a slash, and `/{username}/{folder}` without it answers 404. A bare `/t`
+// and `/rss` are the user's.
+const pages = pageRows([
+  { key: 'userlist', main: 'https://f.hatena.ne.jp/userlist{/tail*}' },
+  { key: 'site-model', main: 'https://f.hatena.ne.jp/model/{model}{/tail*}' },
+  { key: 'focal-length', main: 'https://f.hatena.ne.jp/focallength/{focalLength}{/tail*}' },
+  { key: 'color', main: 'https://f.hatena.ne.jp/fotocolor/{color}{/tail*}' },
+  { key: 'tag', main: 'https://f.hatena.ne.jp/{username}/t/{tag}{/tail*}' },
+  { key: 'user', main: 'https://f.hatena.ne.jp/{username}/t{/tail*}' },
+  { key: 'favorite', main: 'https://f.hatena.ne.jp/{username}/favorite{/tail*}' },
+  { key: 'star-friends', main: 'https://f.hatena.ne.jp/{username}/starfriends{/tail*}' },
+  { key: 'user', main: 'https://f.hatena.ne.jp/{username}/rss{/tail*}' },
+  { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/' },
+  { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },
+  { key: 'model', main: 'https://f.hatena.ne.jp/{username}{/tail*}?model={model}' },
+  { key: 'user', main: 'https://f.hatena.ne.jp/{username}{/tail*}' },
+])
 
 export const hatenaFotolife = {
   hosts,

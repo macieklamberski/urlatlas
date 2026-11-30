@@ -106,11 +106,22 @@ const pageCases: Array<PageCase> = [
       pairs: ['searchtype', 'simple', 'query', 'thesis', 'rows', '10'],
     },
   ],
+  [
+    'https://example.com/opus4/layouts/opus4-zwi2/js/frontdoorutil.js',
+    'asset',
+    { scheme: 'https', host: 'example.com', base: ['opus4'], layout: 'opus4-zwi2' },
+  ],
+  [
+    'https://example.com/layouts/opus4/js/frontdoorutil.js',
+    'asset',
+    { scheme: 'https', host: 'example.com', layout: 'opus4' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://example.com/solrsearch/index/search/searchtype/latest',
   'https://example.com/solrsearch/index/search',
+  'https://example.com/layouts/opus4/js/search.js',
 ]
 
 describe('opus', () => {

@@ -19,7 +19,9 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// Every page head links the wiki's RSD document under its script path, whatever the skin, so the
+// link names the folder the feeds sit in.
+const pages = pageRows([{ key: 'rsd', main: '{scheme}://{host}{/base*}/api.php?action=rsd' }])
 
 export const mediawiki = {
   feeds: defineFeedUrls('mediawiki', feeds),

@@ -1,12 +1,30 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { mediawiki } from './mediawiki.js'
 
 const feedValues: Array<string> = [
   'https://example.com/w/index.php?title=Main_Page&action=history&feed=atom',
   'https://example.com/w/index.php?title=Special:RecentChanges&feed=atom',
   'https://example.com/index.php?title=Special%3ARecentChanges&feed=atom',
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.org/w/api.php?action=rsd',
+    'rsd',
+    { scheme: 'https', host: 'example.org', base: ['w'] },
+  ],
+  ['http://example.org/api.php?action=rsd', 'rsd', { scheme: 'http', host: 'example.org' }],
+]
+
+const refusedAnyHostPageValues: Array<string> = [
+  'https://example.org/w/api.php?action=query',
+  'https://example.org/w/api.php',
+  'https://example.org/wiki/Main_Page',
+  'not-a-url',
 ]
 
 describe('mediawiki', () => {
@@ -186,6 +204,22 @@ describe('mediawiki', () => {
       const value = 'http://example.com/w/index.php?title=Special:RecentChanges&feed=atom'
 
       expect(getMainFeedUrl(value, [mediawiki])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = mediawiki.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(mediawiki.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })
