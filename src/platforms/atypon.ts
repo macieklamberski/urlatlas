@@ -41,11 +41,10 @@ const feeds = feedRows([
     key: 'journal',
     main: '{scheme}://{host}/action/showFeed?type=etoc&feed=rss&jc={code}',
     format: 'rdf',
-    aliases: [
-      '{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}',
-      'https://www.tandfonline.com/feed/rss/{code}',
-    ],
+    aliases: ['{scheme}://{host}/action/showFeed/feed?type=etoc&jc={code}'],
   },
+  // Taylor & Francis's spelling writes its host, which the row above takes from the URL.
+  { key: 'journal', main: 'https://www.tandfonline.com/feed/rss/{code}', format: 'rdf' },
   {
     key: 'most-cited',
     main: 'https://onlinelibrary.wiley.com/feed/{code}/most-cited',

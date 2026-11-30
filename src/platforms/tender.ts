@@ -24,7 +24,10 @@ const feeds = feedRows([
   {
     key: 'discussion',
     main: '{scheme}://{host}{/base*}/discussions/{category}/{discussion}.atom?discussion_id={discussionId}',
-    aliases: ['{scheme}://{host}{/base*}/discussions/{category}/{discussion}.atom'],
+  },
+  {
+    key: 'discussion',
+    main: '{scheme}://{host}{/base*}/discussions/{category}/{discussion}.atom',
   },
   {
     key: 'discussion',

@@ -29,13 +29,13 @@ const feedMainUrls = [
   'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS',
   'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
   'https://alice.wildapricot.org/page-12345/RSS',
-]
-
-const feedLeftAloneUrls = [
   'https://alice.wildapricot.org/news/RSS',
   'https://alice.wildapricot.org/widget/Events/RSS',
-  'http://example.com/page-12345/BlogPost/67890/RSS',
+  'https://alice.wildapricot.org/RSS',
+  'https://alice.wildapricot.org/widget/RSS',
 ]
+
+const feedLeftAloneUrls = ['http://example.com/page-12345/BlogPost/67890/RSS']
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/news', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
@@ -309,20 +309,14 @@ describe('wildApricot', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the feed of a page under its id, the root, its path and its widget views', () => {
+    it('should return the feed of a page under its id alone when its path is known too', () => {
       const value = 'https://alice.wildapricot.org/news'
       const params = {
         page: '12345',
         name: 'news',
       }
       const expected: FeedEntry = {
-        uri: [
-          'https://alice.wildapricot.org/page-12345/RSS',
-          'https://alice.wildapricot.org/RSS',
-          'https://alice.wildapricot.org/widget/RSS',
-          'https://alice.wildapricot.org/news/RSS',
-          'https://alice.wildapricot.org/widget/news/RSS',
-        ],
+        uri: 'https://alice.wildapricot.org/page-12345/RSS',
         hint: { key: 'wild-apricot:page' },
       }
       const pageFeeds = wildApricot.feeds.forSite(value)
@@ -330,11 +324,23 @@ describe('wildApricot', () => {
       expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
     })
 
-    it('should build no spelling under a path given as a list of segments', () => {
+    it('should return the feed of a page under its path without its id', () => {
+      const value = 'https://alice.wildapricot.org/news'
+      const params = { name: 'news' }
+      const expected: FeedEntry = {
+        uri: 'https://alice.wildapricot.org/news/RSS',
+        hint: { key: 'wild-apricot:page' },
+      }
+      const pageFeeds = wildApricot.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+    })
+
+    it('should build the root spelling alone under a path given as a list of segments', () => {
       const value = 'https://alice.wildapricot.org/events/RSS'
       const params = { path: ['events', 'RSS'] }
       const expected: FeedEntry = {
-        uri: ['https://alice.wildapricot.org/RSS', 'https://alice.wildapricot.org/widget/RSS'],
+        uri: 'https://alice.wildapricot.org/RSS',
         hint: { key: 'wild-apricot:page' },
       }
       const pageFeeds = wildApricot.feeds.forSite(value)
@@ -347,6 +353,13 @@ describe('wildApricot', () => {
     it("should write an http feed on Wild Apricot's domain over https", () => {
       const value = 'http://alice.wildapricot.org/page-12345/RSS'
       const expected = 'https://alice.wildapricot.org/page-12345/RSS'
+
+      expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
+    })
+
+    it("should write an http feed under a page's path over https", () => {
+      const value = 'http://alice.wildapricot.org/news/RSS'
+      const expected = 'https://alice.wildapricot.org/news/RSS'
 
       expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
     })

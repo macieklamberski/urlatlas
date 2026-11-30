@@ -22,6 +22,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://feed.podbean.com/erinnotes/feed.xml',
   ],
   ['http://feed.podbean.com/alice/last1/feed.xml', 'https://feed.podbean.com/alice/last1/feed.xml'],
+  ['http://alice.podbean.com/feed.xml', 'http://alice.podbean.com/feed.xml'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -153,15 +154,26 @@ describe('podbean', () => {
       expect(podbean.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
     })
 
-    it('should add the old feed path of the show subdomain a page is on', () => {
+    it('should leave out the old feed path of the show subdomain, a row of its own', () => {
       const value = 'https://alice.podbean.com/e/some-episode'
       const params = { show: 'alice' }
       const expected: FeedEntry = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',
-          'https://alice.podbean.com/feed.xml',
         ],
+        hint: { key: 'podbean:podcast' },
+      }
+      const pageFeeds = podbean.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+    })
+
+    it('should return the old feed path of the show subdomain without a show', () => {
+      const value = 'https://alice.podbean.com/e/some-episode'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: 'https://alice.podbean.com/feed.xml',
         hint: { key: 'podbean:podcast' },
       }
       const pageFeeds = podbean.feeds.forSite(value)

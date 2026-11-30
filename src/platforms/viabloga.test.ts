@@ -31,6 +31,7 @@ const feedMainUrls = [
   'http://alice.viabloga.com/wiki.rdf',
   'https://alice.viabloga.com/wiki.rdf',
   'http://alice.viabloga.com/cinema.xml',
+  'http://alice.viabloga.com/cinema_full.xml',
 ]
 
 const feedLeftAloneUrls = ['http://alice.viabloga.com/cinema.shtml', 'http://example.com/atom']
@@ -239,11 +240,11 @@ describe('viabloga', () => {
       expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
     })
 
-    it('should return the category feed and its full text feed', () => {
+    it('should return the category feed without its full text feed, a row of its own', () => {
       const value = 'http://alice.viabloga.com/'
       const params = { category: 'cinema' }
       const expected: FeedEntry = {
-        uri: ['http://alice.viabloga.com/cinema.xml', 'http://alice.viabloga.com/cinema_full.xml'],
+        uri: 'http://alice.viabloga.com/cinema.xml',
         hint: { key: 'viabloga:category', format: 'rss' },
       }
       const pageFeeds = viabloga.feeds.forSite(value)

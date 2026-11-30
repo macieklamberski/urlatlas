@@ -13,10 +13,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://www.alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
 ]
 
-const feedMainUrls = ['http://alice.sblo.jp/index20.rdf', 'http://alice.sblo.jp/index.rdf']
+const feedMainUrls = [
+  'http://alice.sblo.jp/index20.rdf',
+  'http://alice.sblo.jp/index.rdf',
+  'https://alice.sblo.jp/rss.xml',
+]
 
 const feedLeftAloneUrls = [
-  'https://alice.sblo.jp/rss.xml',
   'http://alice.sblo.jp/article/123456.html',
   'http://example.com/index20.rdf',
 ]
@@ -128,11 +131,11 @@ describe('sakuraBlog', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the RSS 2.0 feed over http and rss.xml over https', () => {
+    it('should return the RSS 2.0 feed over http', () => {
       const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
       const expected: FeedEntry = {
-        uri: ['http://alice.sblo.jp/index20.rdf', 'https://alice.sblo.jp/rss.xml'],
+        uri: 'http://alice.sblo.jp/index20.rdf',
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)
@@ -140,16 +143,28 @@ describe('sakuraBlog', () => {
       expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
     })
 
-    it('should build rss.xml over https for a page opened over http', () => {
-      const value = 'http://alice.sblo.jp/'
+    it('should return rss.xml over https under the redesign variant', () => {
+      const value = 'https://alice.sblo.jp/article/123456.html'
       const params = {}
       const expected: FeedEntry = {
-        uri: ['http://alice.sblo.jp/index20.rdf', 'https://alice.sblo.jp/rss.xml'],
+        uri: 'https://alice.sblo.jp/rss.xml',
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss', 'redesign')).toEqual(expected)
+    })
+
+    it('should build rss.xml over https for a page opened over http', () => {
+      const value = 'http://alice.sblo.jp/'
+      const params = {}
+      const expected: FeedEntry = {
+        uri: 'https://alice.sblo.jp/rss.xml',
+        hint: { key: 'sakura-blog:posts', format: 'rss' },
+      }
+      const pageFeeds = sakuraBlog.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss', 'redesign')).toEqual(expected)
     })
 
     it('should return the RDF feed alone', () => {

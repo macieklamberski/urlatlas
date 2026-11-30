@@ -13,10 +13,10 @@ const feeds = feedRows([
       // The feed host's S3 bucket serves the same feed. S3 is shared, so the bucket segment is
       // literal.
       'https://s3.amazonaws.com/feed.podbean.com/{show}/feed.xml',
-      // The show's old feed path, which redirects to the feed host.
-      '{scheme}://{host}/feed.xml',
     ],
   },
+  // The show's old feed path, which redirects to the feed host.
+  { key: 'podcast', main: '{scheme}://{host}/feed.xml' },
   // The show's feed cut to its latest episode. No other count is served: `last2` and `last5`
   // redirect away.
   { key: 'latest', main: 'https://feed.podbean.com/{show}/last1/feed.xml' },

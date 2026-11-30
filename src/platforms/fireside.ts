@@ -6,15 +6,9 @@ import { feedRows, pageRows } from '../utils/rows.js'
 const hosts = { tenant: ['fireside.fm'] }
 
 const feeds = feedRows([
-  {
-    key: 'podcast',
-    main: 'https://feeds.fireside.fm/{slug}/rss',
-    format: 'rss',
-    aliases: [
-      // `/rss` on a show's own host answers 301 to its feed on feeds.fireside.fm.
-      '{scheme}://{host}/rss',
-    ],
-  },
+  { key: 'podcast', main: 'https://feeds.fireside.fm/{slug}/rss', format: 'rss' },
+  // `/rss` on a show's own host answers 301 to its feed on feeds.fireside.fm.
+  { key: 'podcast', main: '{scheme}://{host}/rss', format: 'rss' },
   { key: 'podcast', main: '{scheme}://{host}/json', format: 'json' },
   { key: 'tag', main: '{scheme}://{host}/tags/{tag}/rss' },
   { key: 'blog', main: '{scheme}://{host}/articles/rss' },

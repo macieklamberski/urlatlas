@@ -64,14 +64,12 @@ const feedChecks = { channelId: channelIdRegex, playlistId: isYoutubeFeedPlaylis
 // hyphens.
 const pageChecks = { channelId: channelIdRegex, format: wordRegex, videoId: wordOrHyphenRegex }
 
-// The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
-// Atom content as `?channel_id=`. YouTube's own autodiscovery always uses `channel_id`.
+// YouTube's own autodiscovery always uses `channel_id`.
 const feeds = feedRows([
-  {
-    key: 'all',
-    main: `${feedUrl}?channel_id={channelId}`,
-    aliases: [`${feedUrl}?user={user}`],
-  },
+  { key: 'all', main: `${feedUrl}?channel_id={channelId}` },
+  // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
+  // Atom content as `?channel_id=`. A username names no channel ID, so it is a row of its own.
+  { key: 'all', main: `${feedUrl}?user={user}` },
   // The channel ID cannot be read from its uploads list by a row, so the list has its own main URL.
   { key: 'all', main: playlistUrl, checks: { playlistId: channelUploadsRegex } },
   { key: 'playlist', main: playlistUrl, checks: { playlistId: isPlainPlaylistId } },

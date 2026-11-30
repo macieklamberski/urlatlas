@@ -22,12 +22,8 @@ const feeds = feedRows([
   { key: 'wiki', main: '{scheme}://{host}/wiki.rdf', format: 'rdf' },
   // A category serves the same items with full text at `{category}_full.xml`. These rows go
   // after the named files above.
-  {
-    key: 'category',
-    main: '{scheme}://{host}/{category}.xml',
-    format: 'rss',
-    aliases: ['{scheme}://{host}/{category}_full.xml'],
-  },
+  { key: 'category', main: '{scheme}://{host}/{category}.xml', format: 'rss' },
+  { key: 'category', main: '{scheme}://{host}/{category}_full.xml', format: 'rss' },
 ])
 
 const pages = pageRows([

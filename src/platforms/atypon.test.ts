@@ -444,6 +444,12 @@ describe('atypon', () => {
       expect(getMainFeedUrl(value, [atypon])).toBe(value)
     })
 
+    it('should keep a Taylor & Francis journal feed, whose spelling writes its host, as it is', () => {
+      const value = 'https://www.tandfonline.com/feed/rss/example'
+
+      expect(getMainFeedUrl(value, [atypon])).toBe(value)
+    })
+
     it('should keep a most cited feed already on its main URL', () => {
       const value = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
 
