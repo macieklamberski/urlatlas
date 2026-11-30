@@ -29,7 +29,6 @@ const pageCases: Array<PageCase> = [
     'shelf',
     {
       username: 'mouse',
-      section: 'books',
       shelf: 'to-read',
       scheme: 'https',
       host: 'bookwyrm.social',
@@ -40,7 +39,6 @@ const pageCases: Array<PageCase> = [
     'shelf',
     {
       username: 'mouse',
-      section: 'shelf',
       shelf: 'read',
       scheme: 'https',
       host: 'bookwyrm.social',
@@ -51,7 +49,6 @@ const pageCases: Array<PageCase> = [
     'shelf',
     {
       username: 'mouse',
-      section: 'books',
       shelf: 'read',
       scheme: 'https',
       host: 'bookwyrm.social',
@@ -132,7 +129,6 @@ describe('bookwyrm', () => {
         scheme: 'https',
         host: 'example.com',
         username: 'alice',
-        section: 'books',
         shelf: 'to-read',
       }
       const expected = 'https://example.com/user/alice/books/to-read/rss'
@@ -189,16 +185,12 @@ describe('bookwyrm', () => {
       expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBeUndefined()
     })
 
-    it('should return undefined for the shelf feed under another route word', () => {
-      const value = {
-        scheme: 'https',
-        host: 'example.com',
-        username: 'alice',
-        section: 'lists',
-        shelf: 'to-read',
-      }
+    it('should build the shelf feed under books from a shelf read under shelf', () => {
+      const value = 'https://example.com/user/alice/shelf/to-read/rss'
+      const expected = 'https://example.com/user/alice/books/to-read/rss'
+      const match = bookwyrm.feeds.readUrl(value, { isAnyHost: true })
 
-      expect(bookwyrm.feeds.getFeedUrl('shelf', value)).toBeUndefined()
+      expect(bookwyrm.feeds.getFeedUrl('shelf', match?.values ?? {})).toBe(expected)
     })
 
     it('should return undefined for the shelf feed without a shelf', () => {
@@ -206,7 +198,6 @@ describe('bookwyrm', () => {
         scheme: 'https',
         host: 'example.com',
         username: 'alice',
-        section: 'books',
       }
 
       expect(bookwyrm.feeds.getFeedUrl('shelf', value)).toBeUndefined()
@@ -234,7 +225,6 @@ describe('bookwyrm', () => {
       const value = 'https://example.com/user/alice/books/to-read'
       const params = {
         username: 'alice',
-        section: 'books',
         shelf: 'to-read',
       }
       const expected = 'https://example.com/user/alice/books/to-read/rss'
