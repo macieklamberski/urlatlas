@@ -9,7 +9,13 @@ const feeds = feedRows([
   { key: 'channel', main: '{scheme}://{host}/api/v1/channels/{channel}/rss' },
 ])
 
-const pages = pageRows([])
+// A remote channel is written in the fediverse form, `@{name}@{domain}`, or without the leading
+// `@`, and has its feed on its own instance only, so its domain is the host of the feed.
+const pages = pageRows([
+  { key: 'remote-channel', main: '{scheme}://{host}/channels/@{name}@{domain}{/tail*}' },
+  { key: 'remote-channel', main: '{scheme}://{host}/channels/{name}@{domain}{/tail*}' },
+  { key: 'channel', main: '{scheme}://{host}/channels/{channel}{/tail*}' },
+])
 
 export const funkwhale = {
   feeds: defineFeedUrls('funkwhale', feeds),
