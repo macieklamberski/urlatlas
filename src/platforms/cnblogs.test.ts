@@ -120,13 +120,23 @@ describe('cnblogs', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the posts feed under the username and under the blog id', () => {
+    it('should return the posts feed under the username alone when the blog id is known too', () => {
       const value = {
         username: 'example',
         blogId: '12345',
       }
       const expected: FeedEntry = {
-        uri: ['https://www.cnblogs.com/example/rss', 'https://feed.cnblogs.com/blog/u/12345/rss'],
+        uri: 'https://www.cnblogs.com/example/rss',
+        hint: { key: 'cnblogs:posts' },
+      }
+
+      expect(cnblogs.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+    })
+
+    it('should return the posts feed under the blog id without a username', () => {
+      const value = { blogId: '12345' }
+      const expected: FeedEntry = {
+        uri: 'https://feed.cnblogs.com/blog/u/12345/rss',
         hint: { key: 'cnblogs:posts' },
       }
 
@@ -162,10 +172,10 @@ describe('cnblogs', () => {
       expect(getMainFeedUrl(value, [cnblogs])).toBe(expected)
     })
 
-    it('should return undefined for a feed on the feed host, which names no username', () => {
+    it('should keep a feed on the feed host, which names no username, on its own main URL', () => {
       const value = 'https://feed.cnblogs.com/blog/u/12345/rss'
 
-      expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
+      expect(getMainFeedUrl(value, [cnblogs])).toBe(value)
     })
 
     it('should return undefined for a blog page', () => {

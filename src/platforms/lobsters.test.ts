@@ -230,16 +230,18 @@ describe('lobsters', () => {
       expect(getMainFeedUrl(value, [lobsters])).toBe(value)
     })
 
-    it('should return undefined for the top feed without a period', () => {
+    it('should write the one-week top feed for the top feed without a period', () => {
       const value = 'https://lobste.rs/top/rss'
+      const expected = 'https://lobste.rs/top/1w.rss'
 
-      expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
     })
 
-    it('should return undefined for the top feed without a period in its .rss spelling', () => {
+    it('should write the one-week top feed for the top feed without a period in its .rss spelling', () => {
       const value = 'https://lobste.rs/top.rss'
+      const expected = 'https://lobste.rs/top/1w.rss'
 
-      expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
+      expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
     })
 
     it('should keep the stories feed already on its main URL', () => {

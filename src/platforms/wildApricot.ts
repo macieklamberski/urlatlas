@@ -24,13 +24,28 @@ const feeds = feedRows([
   {
     key: 'page',
     main: 'https://{site}.wildapricot.org/page-{page}/RSS',
-    aliases: [
-      '{scheme}://{site}.wildapricot.org/page-{page}/RSS',
-      '{scheme}://{site}.wildapricot.org/RSS',
-      '{scheme}://{site}.wildapricot.org/widget/RSS',
-      '{scheme}://{site}.wildapricot.org/{name}/RSS',
-      '{scheme}://{site}.wildapricot.org/widget/{name}/RSS',
-    ],
+    aliases: ['{scheme}://{site}.wildapricot.org/page-{page}/RSS'],
+  },
+  // A page's other spellings name no page id, so each is a row of its own.
+  {
+    key: 'page',
+    main: 'https://{site}.wildapricot.org/{name}/RSS',
+    aliases: ['{scheme}://{site}.wildapricot.org/{name}/RSS'],
+  },
+  {
+    key: 'page',
+    main: 'https://{site}.wildapricot.org/widget/{name}/RSS',
+    aliases: ['{scheme}://{site}.wildapricot.org/widget/{name}/RSS'],
+  },
+  {
+    key: 'page',
+    main: 'https://{site}.wildapricot.org/RSS',
+    aliases: ['{scheme}://{site}.wildapricot.org/RSS'],
+  },
+  {
+    key: 'page',
+    main: 'https://{site}.wildapricot.org/widget/RSS',
+    aliases: ['{scheme}://{site}.wildapricot.org/widget/RSS'],
   },
   { key: 'blog', main: '{scheme}://{host}/page-{page}/BlogPost/{id}/RSS' },
   { key: 'events', main: '{scheme}://{host}/page-{page}/EventModule/{id}/RSS' },
@@ -40,19 +55,15 @@ const feeds = feedRows([
   { key: 'events', main: '{scheme}://{host}{/path*}/RSS', isBuildOnly: true },
   // A blog on the home page serves its feed at the site's `/RSS`.
   { key: 'site', main: '{scheme}://{host}/RSS', isBuildOnly: true },
-  {
-    key: 'page',
-    main: '{scheme}://{host}/page-{page}/RSS',
-    aliases: [
-      // A page's feed answers under its friendly path too, and in its widget view, as `/news/RSS`
-      // and `/widget/Events/RSS`. Each names its module feed as its self link. The friendly path
-      // is one segment, named apart from a module's `{/path*}`, so a module's path never fills it.
-      '{scheme}://{host}/RSS',
-      '{scheme}://{host}/widget/RSS',
-      '{scheme}://{host}/{name}/RSS',
-      '{scheme}://{host}/widget/{name}/RSS',
-    ],
-  },
+  { key: 'page', main: '{scheme}://{host}/page-{page}/RSS' },
+  // A page's feed answers under its friendly path too, at the site's root and in its widget view,
+  // as `/news/RSS` and `/widget/Events/RSS`. Each names its module feed as its self link. The
+  // friendly path is one segment, named apart from a module's `{/path*}`, so a module's path never
+  // fills it. None of these names the page id, so each is a row of its own.
+  { key: 'page', main: '{scheme}://{host}/{name}/RSS' },
+  { key: 'page', main: '{scheme}://{host}/widget/{name}/RSS' },
+  { key: 'page', main: '{scheme}://{host}/RSS' },
+  { key: 'page', main: '{scheme}://{host}/widget/RSS' },
 ])
 
 // A module page sits under its path, and a blog on the home page at the root.

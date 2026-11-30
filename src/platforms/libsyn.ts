@@ -28,8 +28,10 @@ const feeds = feedRows([
   {
     key: 'podcast',
     main: 'https://feeds.libsyn.com/{showId}/rss',
-    aliases: ['https://feeds.libsyn.com/{showId}', '{scheme}://{host}/rss'],
+    aliases: ['https://feeds.libsyn.com/{showId}'],
   },
+  // The show's own host, which names no show id.
+  { key: 'podcast', main: '{scheme}://{host}/rss' },
   // Where feeds.libsyn.com/{showId}/rss redirects. The destination id is not in the show id.
   {
     key: 'podcast',

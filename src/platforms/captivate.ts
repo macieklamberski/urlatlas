@@ -13,8 +13,9 @@ const feeds = feedRows([
     key: 'podcast',
     main: 'https://feeds.captivate.fm/{slug}/',
     aliases: [
-      // `/feed` on a show's own host answers 302 to its feed on feeds.captivate.fm.
-      '{scheme}://{host}/feed',
+      // `/feed` on a show's own host answers 302 to its feed on feeds.captivate.fm under the same
+      // slug, 6 of 6 shows probed.
+      '{scheme}://{slug}.captivate.fm/feed',
     ],
   },
   // Every show serves its newest episode alone at `latest`. A network's feed sits under `n`, and

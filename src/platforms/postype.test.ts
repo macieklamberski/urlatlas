@@ -20,9 +20,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
   ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
   ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
+  ['https://example.postype.com/rss', 'https://www.postype.com/@example/rss'],
+  ['http://example.postype.com/rss/', 'https://www.postype.com/@example/rss'],
 ]
-
-const feedLeftAloneUrls = ['https://example.postype.com/rss/']
 
 const pageCases: Array<PageCase> = [
   [
@@ -175,10 +175,6 @@ describe('postype', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
-      expect(getMainFeedUrl(value, [postype])).toBeUndefined()
-    })
-
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [postype])).toBe(expected)
     })

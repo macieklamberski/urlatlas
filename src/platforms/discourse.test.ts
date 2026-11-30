@@ -324,7 +324,7 @@ describe('discourse', () => {
   })
 
   describe('getFeedSpellings', () => {
-    it('should return the tag feed with its id and without it', () => {
+    it('should return the tag feed with its id alone when the id is known', () => {
       const value = {
         scheme: 'https',
         host: 'example.com',
@@ -332,7 +332,7 @@ describe('discourse', () => {
         id: '11',
       }
       const expected: FeedEntry = {
-        uri: ['https://example.com/tag/news/11.rss', 'https://example.com/tag/news.rss'],
+        uri: 'https://example.com/tag/news/11.rss',
         hint: { key: 'discourse:tag' },
       }
 
@@ -437,10 +437,10 @@ describe('discourse', () => {
       expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
     })
 
-    it('should return undefined for a tag feed without its id, whose id no URL gives', () => {
+    it('should keep a tag feed without its id, whose id no URL gives, on its own main URL', () => {
       const value = 'https://example.discourse.group/tag/news.rss'
 
-      expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
+      expect(getMainFeedUrl(value, [discourse])).toBe(value)
     })
 
     it('should return undefined for a feed over http on a custom domain', () => {

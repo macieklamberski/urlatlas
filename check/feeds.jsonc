@@ -65,7 +65,8 @@
       "https://www.liebertpub.com/action/showFeed?type=etoc&feed=rss&jc=thy",
       "https://www.nejm.org/action/showFeed?type=etoc&feed=rss&jc=nejm",
       "https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science",
-      "https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=tjis20"
+      "https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=tjis20",
+      "https://www.tandfonline.com/feed/rss/rjch20"
     ],
     "atypon:most-cited": "https://onlinelibrary.wiley.com/feed/15406261/most-cited",
     "atypon:search": "https://dl.acm.org/action/showFeed?feed=rss&mi=io1ynz&query=%2526AllField%253Dpmu%2526content%253Dstandard%2526target%253Ddefault&type=search&ui=0",
@@ -300,7 +301,10 @@
     "civicplus:real-estate": "https://apachejunctionaz.gov/RSSFeed.aspx?ModID=64&CID=All-0"
   },
   "cnblogs": {
-    "cnblogs:posts": "https://www.cnblogs.com/vamei/rss"
+    "cnblogs:posts": [
+      "https://www.cnblogs.com/vamei/rss",
+      "https://feed.cnblogs.com/blog/u/31937/rss"
+    ]
   },
   "cocolog": {
     "cocolog:comments": [
@@ -406,7 +410,10 @@
     "discourse:category": "https://users.rust-lang.org/c/help.rss",
     "discourse:latest": "https://users.rust-lang.org/latest.rss",
     "discourse:posts": "https://meta.discourse.org/posts.rss",
-    "discourse:tag": "https://swi-prolog.discourse.group/tag/bug/1.rss",
+    "discourse:tag": [
+      "https://swi-prolog.discourse.group/tag/bug/1.rss",
+      "https://racket.discourse.group/tag/meet-up.rss"
+    ],
     "discourse:top": [
       "https://meta.discourse.org/top.rss",
       "https://meta.discourse.org/top.rss?period=weekly"
@@ -559,7 +566,11 @@
   },
   "fireside": {
     "fireside:blog": "https://nintendodispatch.fireside.fm/articles/rss",
-    "fireside:podcast": ["https://feeds.fireside.fm/office/rss", "https://office.fireside.fm/json"],
+    "fireside:podcast": [
+      "https://feeds.fireside.fm/office/rss",
+      "https://office.fireside.fm/rss",
+      "https://office.fireside.fm/json"
+    ],
     "fireside:tag": "https://fathermikehomilies.fireside.fm/tags/what/rss"
   },
   "firstory": {
@@ -1062,7 +1073,7 @@
     ]
   },
   "listed": {
-    "listed:blog": "https://listed.to/@Listed/feed.rss"
+    "listed:blog": ["https://listed.to/@Listed/feed.rss", "https://listed.to/authors/10462/feed"]
   },
   "livedoorBlog": {
     "livedoor-blog:category": [
@@ -1347,7 +1358,10 @@
   },
   "omnystudio": {
     "omnystudio:playlist": "https://omny.fm/shows/capetalk-breakfast/playlists/money-on-a-monday.rss",
-    "omnystudio:show": "https://omny.fm/shows/stuff-you-should-know/playlists/podcast.rss"
+    "omnystudio:show": [
+      "https://omny.fm/shows/stuff-you-should-know/playlists/podcast.rss",
+      "https://www.omnycontent.com/d/playlist/abdfe012-3cb6-40d1-991c-ad11004b5bba/70677395-9cd8-45f5-a505-ad11004cf263/a1f11acb-5ad3-4b8e-b199-ad11004cf27f/podcast.rss"
+    ]
   },
   "opencartJournal": {
     "opencart-journal:blog": [
@@ -1494,7 +1508,10 @@
   },
   "podbean": {
     "podbean:latest": "https://feed.podbean.com/matthewndg/last1/feed.xml",
-    "podbean:podcast": "https://feed.podbean.com/podcast/feed.xml"
+    "podbean:podcast": [
+      "https://feed.podbean.com/podcast/feed.xml",
+      "https://pcgcck1show.podbean.com/feed.xml"
+    ]
   },
   "podcloud": {
     "podcloud:podcast": "https://nintendo-chronicles.lepodcast.fr/rss"
@@ -1883,7 +1900,8 @@
       "https://stackapps.com/feeds/tag/api",
       "https://mathoverflow.net/feeds/tag/set-theory",
       "https://meta.stackexchange.com/feeds/tag/discussion",
-      "https://gaming.stackexchange.com/feeds/tag/steam"
+      "https://gaming.stackexchange.com/feeds/tag/steam",
+      "https://stackoverflow.com/feeds/tag?sort=newest&tagnames=jquery"
     ],
     "stackexchange:tagset": "https://stackexchange.com/feeds/tagsets/399798/community?sort=newest",
     "stackexchange:user": "https://stackoverflow.com/feeds/user/22656"
@@ -1952,7 +1970,8 @@
     ],
     "tender:discussion": [
       "https://robotlegs.tenderapp.com/discussions/robotlegs-2/4196-slow-performance-when-dispatching-a-large-number-of-events.atom?discussion_id=4196-slow-performance-when-dispatching-a-large-number-of-events",
-      "https://help.appveyor.com/discussions/problems/960-postsharp-build-stopped-working.atom?discussion_id=960-postsharp-build-stopped-working"
+      "https://help.appveyor.com/discussions/problems/960-postsharp-build-stopped-working.atom?discussion_id=960-postsharp-build-stopped-working",
+      "https://infinitekind.tenderapp.com/discussions/financial-institution-direct-connection-support-requests/5344-alaska-usa-federal-credit-union.atom"
     ],
     "tender:discussions": [
       "https://robotlegs.tenderapp.com/discussions.atom",
@@ -2107,7 +2126,10 @@
     "velog:trending": "https://v2.velog.io/rss"
   },
   "viabloga": {
-    "viabloga:category": "http://critico-blog.viabloga.com/cinema.xml",
+    "viabloga:category": [
+      "http://critico-blog.viabloga.com/cinema.xml",
+      "http://critico-blog.viabloga.com/cinema_full.xml"
+    ],
     "viabloga:comments": "http://bab.viabloga.com/comments.xml",
     "viabloga:posts": "http://bab.viabloga.com/index.xml",
     "viabloga:wiki": "http://bab.viabloga.com/wiki.rdf"
@@ -2153,7 +2175,11 @@
   "wildApricot": {
     "wild-apricot:blog": "https://swcweb.org/news/RSS",
     "wild-apricot:events": "https://hafimh.wildapricot.org/events/RSS",
-    "wild-apricot:page": "https://aapa.wildapricot.org/page-1048243/RSS",
+    "wild-apricot:page": [
+      "https://aapa.wildapricot.org/page-1048243/RSS",
+      "https://txand.wildapricot.org/news/RSS",
+      "https://cortezculturalcenter36.wildapricot.org/RSS"
+    ],
     "wild-apricot:site": false // No site with its blog on the home page was found to sample.
   },
   "wix": {
@@ -2388,7 +2414,8 @@
   "youtube": {
     "youtube:all": [
       "https://www.youtube.com/feeds/videos.xml?channel_id=UCXuqSBlHAE6Xw-yeJA0Tunw",
-      "https://www.youtube.com/feeds/videos.xml?playlist_id=UUXuqSBlHAE6Xw-yeJA0Tunw"
+      "https://www.youtube.com/feeds/videos.xml?playlist_id=UUXuqSBlHAE6Xw-yeJA0Tunw",
+      "https://www.youtube.com/feeds/videos.xml?user=VivintHome"
     ],
     "youtube:live": "https://www.youtube.com/feeds/videos.xml?playlist_id=UULVXuqSBlHAE6Xw-yeJA0Tunw",
     "youtube:member-live": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUMVBJycsmduvYEL83R_U4JriQ",

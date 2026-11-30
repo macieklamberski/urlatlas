@@ -36,6 +36,9 @@ const options: UrlTableOptions = { hosts: { exact: siteDomains, tenant: feedDoma
 const feeds = feedRows([
   // Removal candidate: a feed of one setting the reader picks.
   { key: 'tag', main: '{scheme}://{host}/feeds/tag/{tag}?sort={sort}' },
+  // Removal candidate: a feed of one setting the reader picks.
+  // The `tagnames` spelling with a sort, which the bare tag row's main URL cannot hold.
+  { key: 'tag', main: '{scheme}://{host}/feeds/tag?sort={sort}&tagnames={tag}' },
   {
     key: 'tag',
     main: '{scheme}://{host}/feeds/tag/{tag}',

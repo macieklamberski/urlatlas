@@ -27,7 +27,8 @@ const feeds = feedRows([
       '{scheme}://{host}/RSS/091/index.rdf',
     ],
   },
-  { key: 'posts', main: '{scheme}://{host}/ATOM/', format: 'atom' },
+  // The feed names `/atom` as itself.
+  { key: 'posts', main: '{scheme}://{host}/atom', format: 'atom' },
   {
     key: 'posts',
     main: '{scheme}://{host}/RSS/100/',

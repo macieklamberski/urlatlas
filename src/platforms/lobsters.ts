@@ -24,19 +24,19 @@ const feeds = feedRows([
   {
     key: 'top',
     main: 'https://lobste.rs/top/{period}.rss',
-    aliases: [
-      'https://lobste.rs/top/{period}/rss',
-      'https://lobste.rs/top/rss',
-      'https://lobste.rs/top.rss',
-    ],
+    aliases: ['https://lobste.rs/top/{period}/rss'],
   },
-  // A top page without a period redirects to the one-week page, whose feed the row above reads.
-  // The aliases above fill with no period too, so a build picks this row by its variant.
+  // A top feed without a period redirects to the one-week feed. A read prefers this row's fixed
+  // text, so it holds every one-week spelling, and a build picks it by its variant.
   {
     key: 'top',
     main: 'https://lobste.rs/top/1w.rss',
     variant: 'default-period',
-    isBuildOnly: true,
+    aliases: [
+      'https://lobste.rs/top/1w/rss',
+      'https://lobste.rs/top/rss',
+      'https://lobste.rs/top.rss',
+    ],
   },
   { key: 'newest', main: 'https://lobste.rs/newest.rss' },
   { key: 'comments', main: 'https://lobste.rs/comments.rss' },
