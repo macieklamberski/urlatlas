@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { discourse } from './discourse.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,6 +28,168 @@ const feedLeftAloneUrls = [
   'http://example.discourse.group/c/contribute/feature/2.rss',
   'http://example.discourse.group/tag/news/11.rss',
   'http://example.discourse.group/top.rss?period=weekly',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.discourse.group/t/hello-world/123',
+    'topic',
+    { slug: 'hello-world', topicId: '123', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/t/hello-world/123/4',
+    'topic',
+    { slug: 'hello-world', topicId: '123', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/t/hello-world/123.json',
+    'topic',
+    {
+      slug: 'hello-world',
+      topicId: '123',
+      format: 'json',
+      scheme: 'https',
+      host: 'example.discourse.group',
+    },
+  ],
+  [
+    'https://example.discourse.group/t/hello-world/last',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/u/alice/activity',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/c/support',
+    'category',
+    { category: ['support'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/c/contribute/feature/2/',
+    'category',
+    { category: ['contribute', 'feature', '2'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/c/support/6/none',
+    'category',
+    { category: ['support', '6'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/c/support/6/all/l/latest',
+    'category',
+    {
+      category: ['support', '6'],
+      filter: 'latest',
+      scheme: 'https',
+      host: 'example.discourse.group',
+    },
+  ],
+  [
+    'https://example.discourse.group/c/support/6/l/top',
+    'category',
+    { category: ['support', '6'], filter: 'top', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news',
+    'tag',
+    { slug: 'news', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news/11',
+    'tag',
+    { slug: 'news', id: '11', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news.json',
+    'tag',
+    { slug: 'news', format: 'json', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news/11.json',
+    'tag',
+    { slug: 'news', id: '11', format: 'json', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news/l/latest',
+    'tag',
+    { slug: 'news', filter: 'latest', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/tag/news/11/l/top',
+    'tag',
+    { slug: 'news', id: '11', filter: 'top', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top',
+    'top',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top/weekly',
+    'top',
+    { period: 'weekly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top/Monthly/',
+    'top',
+    { period: 'monthly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top?period=yearly',
+    'top',
+    { period: 'yearly', scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top?period=hourly',
+    'top',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top/hourly',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/',
+    'latest',
+    { scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.trydiscourse.com/latest',
+    'latest',
+    { scheme: 'https', host: 'example.trydiscourse.com' },
+  ],
+]
+
+const basePageCases: Array<PageCase> = [
+  [
+    'https://example.org/forum/t/hello-world/123',
+    'topic',
+    { slug: 'hello-world', topicId: '123', scheme: 'https', host: 'example.org', base: ['forum'] },
+  ],
+  [
+    'https://example.org/forum/u/alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.org', base: ['forum'] },
+  ],
+  [
+    'https://example.org/forum/c/support/6',
+    'category',
+    { category: ['support', '6'], scheme: 'https', host: 'example.org', base: ['forum'] },
+  ],
+  [
+    'http://example.org/forum/top/daily',
+    'top',
+    { period: 'daily', scheme: 'http', host: 'example.org', base: ['forum'] },
+  ],
+  [
+    'https://example.org/forum/',
+    'latest',
+    { scheme: 'https', host: 'example.org', base: ['forum'] },
+  ],
 ]
 
 describe('discourse', () => {
@@ -447,6 +610,35 @@ describe('discourse', () => {
       const value = 'http://forum.example.org/latest.rss'
 
       expect(getMainFeedUrl(value, [discourse])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = discourse.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(basePageCases)(
+      'should read %s as the %s page under the base its markup names',
+      (value, key, params) => {
+        const options = {
+          isAnyHost: true,
+          base: ['forum'],
+        }
+        const page: UrlMatch<string, UrlRow> | undefined = discourse.pages.readUrl(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      },
+    )
+
+    it('should return undefined for a page on a custom domain without any host', () => {
+      const value = 'https://forum.example.org/t/hello-world/123'
+
+      expect(discourse.pages.readUrl(value)).toBeUndefined()
     })
   })
 })
