@@ -719,6 +719,12 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+// hypotheses.org answers both with an HTML page, not a redirect to its feed.
+const hypothesesFeedRssValues: Array<string> = [
+  'https://example.hypotheses.org/feed/rss/',
+  'https://example.hypotheses.org/comments/feed/rss/',
+]
+
 const refusedPageValues: Array<string> = [
   'https://home.blog/',
   'https://Home.blog/feed',
@@ -933,6 +939,10 @@ describe('wordpress', () => {
     it('should return undefined for a feed on www', () => {
       const value = 'https://www.wordpress.com/feed/'
 
+      expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it.each(hypothesesFeedRssValues)('should return undefined for %s', (value) => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
@@ -1239,6 +1249,43 @@ describe('wordpress', () => {
       const pageFeeds = wordpress.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('category', params, 'rss', 'site')).toBe(expected)
+    })
+
+    it('should build no /feed/rss/ spelling of the posts feed on hypotheses.org', () => {
+      const value = 'https://example.hypotheses.org/1009/'
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.hypotheses.org/feed/',
+          'https://example.hypotheses.org/?feed=rss',
+          'https://example.hypotheses.org/feed/rss2/',
+          'https://example.hypotheses.org/?feed=rss2',
+        ],
+        hint: {
+          key: 'wordpress:posts',
+          format: 'rss',
+        },
+      }
+      const pageFeeds = wordpress.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
+    })
+
+    it('should build no /comments/feed/rss/ spelling of the comments feed on hypotheses.org', () => {
+      const value = 'https://example.hypotheses.org/1009/'
+      const expected: FeedEntry = {
+        uri: [
+          'https://example.hypotheses.org/comments/feed/',
+          'https://example.hypotheses.org/comments/feed/rss2/',
+          'https://example.hypotheses.org/?feed=comments-rss2',
+        ],
+        hint: {
+          key: 'wordpress:comments',
+          format: 'rss',
+        },
+      }
+      const pageFeeds = wordpress.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedSpellings('comments', {}, 'rss')).toEqual(expected)
     })
   })
 
