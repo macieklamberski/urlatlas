@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { discuz, discuzLegacy } from './discuz.js'
 
 const feedValues: Array<string> = [
@@ -11,6 +13,67 @@ const feedValues: Array<string> = [
   'https://example.com/forum/rss.php?fid=22&auth=0',
   'https://example.com/forum/rss.php?fid=22&auth=0',
   'https://example.com/forum-22-1.html',
+]
+
+const pageCases: Array<PageCase> = [
+  [
+    'https://example.com/forum.php?mod=forumdisplay&fid=22',
+    'board',
+    { script: 'forum.php', boardId: '22', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/bbs/forumdisplay.php?fid=22&page=2',
+    'board',
+    {
+      script: 'forumdisplay.php',
+      boardId: '22',
+      scheme: 'https',
+      host: 'example.com',
+      base: ['bbs'],
+    },
+  ],
+  [
+    'https://example.com/bbs/?fid=22',
+    'board',
+    { boardId: '22', scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/forum-22-1.html',
+    'board',
+    { boardId: '22', rest: '1.html', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'http://example.org/bbs/forum-22-3.html',
+    'board',
+    { boardId: '22', rest: '3.html', scheme: 'http', host: 'example.org', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/bbs/archiver/fid-22.html',
+    'board',
+    { boardId: '22', scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/bbs/archiver/?fid-22.html',
+    'board',
+    { boardId: '22', scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/bbs/archiver/?tid-5.html',
+    'site',
+    { scheme: 'https', host: 'example.com', base: ['bbs'] },
+  ],
+  [
+    'https://example.com/forum.php?fid=all',
+    'site',
+    { script: 'forum.php', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/thread-5-1-1.html',
+    'site',
+    { script: 'thread-5-1-1.html', scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/bbs/', 'site', { scheme: 'https', host: 'example.com', base: ['bbs'] }],
+  ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
 ]
 
 describe('discuz', () => {
@@ -145,6 +208,22 @@ describe('discuz', () => {
       expect(getMainFeedUrl(value, [discuz, discuzLegacy])).toBeUndefined()
     })
   })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = discuz.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it('should return undefined for a page without any host', () => {
+      const value = 'https://example.com/forum-22-1.html'
+
+      expect(discuz.pages.readUrl(value)).toBeUndefined()
+    })
+  })
 })
 
 describe('discuzLegacy', () => {
@@ -251,6 +330,17 @@ describe('discuzLegacy', () => {
       const pageFeeds = discuzLegacy.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('site')).toBe(expected)
+    })
+  })
+
+  describe('pages', () => {
+    it('should read a board page as the board page of Discuz! X', () => {
+      const value = 'https://example.com/bbs/forum-22-1.html'
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = discuzLegacy.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('board')
+      expect(page?.values).toEqual(discuz.pages.readUrl(value, options)?.values)
     })
   })
 })
