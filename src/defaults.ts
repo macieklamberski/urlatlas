@@ -11,6 +11,7 @@ import { atwiki } from './platforms/atwiki.js'
 import { atypon } from './platforms/atypon.js'
 import { audioboom } from './platforms/audioboom.js'
 import { ausha } from './platforms/ausha.js'
+import { b2evolution } from './platforms/b2evolution.js'
 import { bangumi } from './platforms/bangumi.js'
 import { bearblog } from './platforms/bearblog.js'
 import { behance } from './platforms/behance.js'
@@ -89,6 +90,7 @@ import { habr } from './platforms/habr.js'
 import { hackernews } from './platforms/hackernews.js'
 import { hashnode } from './platforms/hashnode.js'
 import { hatenaAntenna } from './platforms/hatenaAntenna.js'
+import { hatenaBookmark } from './platforms/hatenaBookmark.js'
 import { hatenablog } from './platforms/hatenablog.js'
 import { hatenaFotolife } from './platforms/hatenaFotolife.js'
 import { hautetfort } from './platforms/hautetfort.js'
@@ -108,6 +110,7 @@ import { jellypod } from './platforms/jellypod.js'
 import { jimdo } from './platforms/jimdo.js'
 import { jinbo } from './platforms/jinbo.js'
 import { jira } from './platforms/jira.js'
+import { joomla } from './platforms/joomla.js'
 import { jugem } from './platforms/jugem.js'
 import { kickstarter } from './platforms/kickstarter.js'
 import { kktix } from './platforms/kktix.js'
@@ -129,6 +132,7 @@ import { mailArchive } from './platforms/mailArchive.js'
 import { mailchimp } from './platforms/mailchimp.js'
 import { mastodon } from './platforms/mastodon.js'
 import { mataroa } from './platforms/mataroa.js'
+import { mediawiki } from './platforms/mediawiki.js'
 import { medium } from './platforms/medium.js'
 import { megaphone } from './platforms/megaphone.js'
 import { microblog } from './platforms/microblog.js'
@@ -166,9 +170,11 @@ import { pchome } from './platforms/pchome.js'
 import { peertube } from './platforms/peertube.js'
 import { phpbb } from './platforms/phpbb.js'
 import { pika } from './platforms/pika.js'
+import { pinboard } from './platforms/pinboard.js'
 import { pinterest } from './platforms/pinterest.js'
 import { pixelfed } from './platforms/pixelfed.js'
 import { pleroma } from './platforms/pleroma.js'
+import { plone } from './platforms/plone.js'
 import { plurk } from './platforms/plurk.js'
 import { pmwiki } from './platforms/pmwiki.js'
 import { podbean } from './platforms/podbean.js'
@@ -280,6 +286,7 @@ export const defaultPlatforms: Array<Platform> = [
   atypon,
   audioboom,
   ausha,
+  b2evolution,
   bangumi,
   bearblog,
   behance,
@@ -360,6 +367,7 @@ export const defaultPlatforms: Array<Platform> = [
   hashnode,
   hatenaAntenna,
   hatenablog,
+  hatenaBookmark,
   hatenaFotolife,
   hautetfort,
   hearthis,
@@ -378,6 +386,7 @@ export const defaultPlatforms: Array<Platform> = [
   jimdo,
   jinbo,
   jira,
+  joomla,
   jugem,
   kickstarter,
   kktix,
@@ -399,6 +408,7 @@ export const defaultPlatforms: Array<Platform> = [
   mailchimp,
   mastodon,
   mataroa,
+  mediawiki,
   medium,
   megaphone,
   microblog,
@@ -436,9 +446,11 @@ export const defaultPlatforms: Array<Platform> = [
   peertube,
   phpbb,
   pika,
+  pinboard,
   pinterest,
   pixelfed,
   pleroma,
+  plone,
   plurk,
   pmwiki,
   podbean,

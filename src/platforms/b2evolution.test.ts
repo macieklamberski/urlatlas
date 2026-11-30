@@ -1,0 +1,221 @@
+import { describe, expect, it } from 'bun:test'
+import type { FeedEntry } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
+import { b2evolution } from './b2evolution.js'
+
+const feedValues: Array<string> = [
+  'https://example.com/index.php?blog=2&tempskin=_rss2',
+  'https://example.com/blog/?tempskin=_atom',
+  'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments',
+]
+
+describe('b2evolution', () => {
+  describe('getFeedHint', () => {
+    it.each(feedValues)('should return undefined for %s, which names no platform', (value) => {
+      expect(b2evolution.feeds.getFeedHint(value)).toBeUndefined()
+    })
+  })
+
+  describe('getFeedUrl', () => {
+    it('should build the RSS posts feed of a blog under its script and query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs'],
+        script: 'index.php',
+        query: { blog: '3' },
+      }
+      const expected = 'https://example.com/blogs/index.php?tempskin=_rss2&blog=3'
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom posts feed of a blog under its script and query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs'],
+        script: 'index.php',
+        query: { blog: '3' },
+      }
+      const expected = 'https://example.com/blogs/index.php?tempskin=_atom&blog=3'
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the RSS comments feed of a blog under its script and query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs'],
+        script: 'index.php',
+        query: { blog: '3' },
+      }
+      const expected = 'https://example.com/blogs/index.php?tempskin=_rss2&disp=comments&blog=3'
+
+      expect(b2evolution.feeds.getFeedUrl('comments', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the Atom comments feed of a blog under its script and query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs'],
+        script: 'index.php',
+        query: { blog: '3' },
+      }
+      const expected = 'https://example.com/blogs/index.php?tempskin=_atom&disp=comments&blog=3'
+
+      expect(b2evolution.feeds.getFeedUrl('comments', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog whose link ends in a slash', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['news'],
+      }
+      const expected = 'https://example.com/news/?tempskin=_rss2'
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the comments feed of a blog whose link ends in a slash', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['news'],
+      }
+      const expected = 'https://example.com/news/?tempskin=_atom&disp=comments'
+
+      expect(b2evolution.feeds.getFeedUrl('comments', value, 'atom')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog named by its path behind the script', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs', 'index.php', 'a-blog'],
+      }
+      const expected = 'https://example.com/blogs/index.php/a-blog/?tempskin=_rss2'
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the posts feed of a blog at the root of its domain', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        query: { blog: '2' },
+      }
+      const expected = 'https://example.com/?tempskin=_rss2&blog=2'
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should keep the http scheme of a site', () => {
+      const value = {
+        scheme: 'http',
+        host: 'example.org',
+        script: 'index.php',
+        query: { blog: '2' },
+      }
+      const expected = 'http://example.org/index.php?tempskin=_atom&blog=2'
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+    })
+
+    it('should return undefined for a query that names the skin', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        query: { tempskin: '_atom' },
+      }
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the posts feed without a host', () => {
+      const value = { query: { blog: '2' } }
+
+      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+    })
+
+    it('should return undefined for the comments feed without a host', () => {
+      const value = { query: { blog: '2' } }
+
+      expect(b2evolution.feeds.getFeedUrl('comments', value, 'atom')).toBeUndefined()
+    })
+  })
+
+  describe('getFeedEntry', () => {
+    it('should return the Atom posts feed of a blog with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs'],
+        script: 'index.php',
+        query: { blog: '3' },
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/blogs/index.php?tempskin=_atom&blog=3',
+        hint: { key: 'b2evolution:posts', format: 'atom' },
+      }
+
+      expect(b2evolution.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+    })
+
+    it('should return the RSS comments feed of a blog with its hint', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blogs'],
+        script: 'index.php',
+        query: { blog: '3' },
+      }
+      const expected: FeedEntry = {
+        uri: 'https://example.com/blogs/index.php?tempskin=_rss2&disp=comments&blog=3',
+        hint: { key: 'b2evolution:comments', format: 'rss' },
+      }
+
+      expect(b2evolution.feeds.getFeedEntry('comments', value, 'rss')).toEqual(expected)
+    })
+  })
+
+  describe('readUrl', () => {
+    it('should read the comments feed of a blog on any host', () => {
+      const value = 'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments'
+      const options = { isAnyHost: true }
+      const expected = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        query: { blog: '2' },
+      }
+      const feed = b2evolution.feeds.readUrl(value, options)
+
+      expect(feed?.key).toBe('comments')
+      expect(feed?.values).toEqual(expected)
+    })
+  })
+
+  describe('forSite', () => {
+    it('should build the posts feed under a base passed for a page', () => {
+      const value = 'https://example.com/blogs/index.php/a-blog/a-post'
+      const params = { base: ['blogs', 'index.php', 'a-blog'] }
+      const expected = 'https://example.com/blogs/index.php/a-blog/?tempskin=_rss2'
+      const pageFeeds = b2evolution.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+  })
+
+  describe('getMainFeedUrl', () => {
+    it('should return undefined for a posts feed over http', () => {
+      const value = 'http://example.com/index.php?blog=2&tempskin=_rss2'
+
+      expect(getMainFeedUrl(value, [b2evolution])).toBeUndefined()
+    })
+  })
+})
