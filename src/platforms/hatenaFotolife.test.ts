@@ -179,6 +179,59 @@ describe('hatenaFotolife', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should escape a hyphen in the user of the photos feed', () => {
+      const value = { username: 'kumapu-' }
+      const expected = 'https://f.hatena.ne.jp/kumapu%2D/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+    })
+
+    it('should escape every mark in a folder and its user', () => {
+      const value = {
+        username: 'kumapu-',
+        folder: 'trip.2007',
+      }
+      const expected = 'https://f.hatena.ne.jp/kumapu%2D/trip%2E2007/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+    })
+
+    it('should escape a tag in uppercase hex', () => {
+      const value = {
+        username: 'alice',
+        tag: '猫 (cat)',
+      }
+      const expected = 'https://f.hatena.ne.jp/alice/t/%E7%8C%AB%20%28cat%29?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('tag', value)).toBe(expected)
+    })
+
+    it('should keep an escape that decodes to no character in a folder', () => {
+      const value = {
+        username: 'alice',
+        folder: 'a%E0%A4',
+      }
+      const expected = 'https://f.hatena.ne.jp/alice/a%E0%A4/rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+    })
+
+    it('should keep a hyphen in the user of the stars feed', () => {
+      const value = { username: 'kumapu-' }
+      const expected = 'https://f.hatena.ne.jp/kumapu-/favorite?mode=rss'
+
+      expect(hatenaFotolife.feeds.getFeedUrl('stars', value)).toBe(expected)
+    })
+
+    it('should escape the user of a feed built for a site', () => {
+      const value = 'https://f.hatena.ne.jp/kumapu-/'
+      const params = { username: 'kumapu-' }
+      const expected = 'https://f.hatena.ne.jp/kumapu%2D/rss'
+      const pageFeeds = hatenaFotolife.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('photos', params)).toBe(expected)
+    })
+
     it('should build the photos feed of a user', () => {
       const value = { username: 'alice_photos' }
       const expected = 'https://f.hatena.ne.jp/alice_photos/rss'
@@ -186,9 +239,9 @@ describe('hatenaFotolife', () => {
       expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
     })
 
-    it('should write an escaped hyphen in the user of the photos feed as a hyphen', () => {
+    it('should keep an escaped hyphen in the user of the photos feed escaped', () => {
       const value = { username: 'bob%2Dcam' }
-      const expected = 'https://f.hatena.ne.jp/bob-cam/rss'
+      const expected = 'https://f.hatena.ne.jp/bob%2Dcam/rss'
 
       expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
     })

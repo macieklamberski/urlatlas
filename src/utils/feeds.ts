@@ -1,5 +1,6 @@
-import { defineTable } from 'urlmason'
+import { defineTable, type UrlValues } from 'urlmason'
 import type {
+  FeedEntry,
   FeedFormat,
   FeedHint,
   FeedUrlRow,
@@ -94,6 +95,76 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
     readUrl: urls.readUrl,
     forSite: (url) => {
       const page = urls.forSite(url)
+
+      if (!page) {
+        return
+      }
+
+      return onPage(page)
+    },
+  }
+}
+
+export type FeedBuildHooks = {
+  // Respells the values of a build before its rows see them.
+  values?: (values: UrlValues, key: string) => UrlValues
+  // Respells each URL a build writes.
+  url?: (url: string, key: string) => string
+}
+
+// A table whose builds run through hooks, on the table and on the table of each site, for a value
+// or a spelling no row can say, as a name turned into a host label.
+export const withFeedBuildHooks = <Key extends string, Row>(
+  table: FeedUrlTable<Key, Row>,
+  hooks: FeedBuildHooks,
+): FeedUrlTable<Key, Row> => {
+  const prepareValues = (key: string, values: UrlValues | undefined): UrlValues | undefined => {
+    return values && hooks.values ? hooks.values(values, key) : values
+  }
+
+  const respellUrl = (key: string, url: string): string => {
+    return hooks.url ? hooks.url(url, key) : url
+  }
+
+  const respellEntry = (key: string, entry: FeedEntry | undefined): FeedEntry | undefined => {
+    if (!entry) {
+      return
+    }
+
+    const { uri } = entry
+
+    return {
+      ...entry,
+      uri: Array.isArray(uri) ? uri.map((url) => respellUrl(key, url)) : respellUrl(key, uri),
+    }
+  }
+
+  const onPage = (page: FeedPage<Key>): FeedPage<Key> => {
+    return {
+      getFeedUrl: (key, values, format, variant) => {
+        const url = page.getFeedUrl(key, prepareValues(key, values), format, variant)
+
+        return url === undefined ? undefined : respellUrl(key, url)
+      },
+      getFeedEntry: (key, values, format, variant) => {
+        return respellEntry(
+          key,
+          page.getFeedEntry(key, prepareValues(key, values), format, variant),
+        )
+      },
+      getFeedSpellings: (key, values, format, variant) => {
+        const entry = page.getFeedSpellings(key, prepareValues(key, values), format, variant)
+
+        return respellEntry(key, entry)
+      },
+    }
+  }
+
+  return {
+    ...table,
+    ...onPage(table),
+    forSite: (url) => {
+      const page = table.forSite(url)
 
       if (!page) {
         return
