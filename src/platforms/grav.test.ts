@@ -33,6 +33,24 @@ const rootPageCases: Array<PageCase> = [
   ['https://example.com/blog', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
 ]
 
+const assetPageCases: Array<PageCase> = [
+  [
+    'https://getgrav.org/user/themes/quark/css/theme.min.css?v=1',
+    'asset',
+    { scheme: 'https', host: 'getgrav.org' },
+  ],
+  [
+    'https://example.com/site/user/plugins/markdown-notices/assets/notices.css',
+    'asset',
+    { scheme: 'https', host: 'example.com', base: ['site'] },
+  ],
+  [
+    'http://example.org/user/themes/quark/js/scripts.js',
+    'asset',
+    { scheme: 'http', host: 'example.org' },
+  ],
+]
+
 const refusedPageValues: Array<string> = ['not-a-url', 'https://example.com/blog/']
 
 describe('grav', () => {
@@ -190,6 +208,31 @@ describe('grav', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it.each(assetPageCases)(
+      'should read %s as the %s of a theme or a plugin under its base',
+      (value, key, params) => {
+        const options = { isAnyHost: true }
+        const page: UrlMatch<string, UrlRow> | undefined = grav.pages.readUrl(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      },
+    )
+
+    it('should read a page under the user folder outside themes and plugins as a page', () => {
+      const value = 'https://example.com/user/pages/01.home'
+      const options = { base: [] }
+      const expected = {
+        path: ['user', 'pages', '01.home'],
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const page: UrlMatch<string, UrlRow> | undefined = grav.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('page')
+      expect(page?.values).toEqual(expected)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }

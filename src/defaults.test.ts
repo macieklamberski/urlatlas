@@ -5,6 +5,8 @@ import { defaultPlatforms } from './defaults.js'
 import type { FeedUrlRow, Platform } from './types.js'
 
 const placeholderRegex = /\{\/?(\w+)\*?\}/g
+// A host of several labels whose last label is a placeholder, as `api.{domain}`.
+const tenantDomainRegex = /^[^:]+:\/\/[^/?#]+\.\{(\w+)\}/
 
 const valuesPassingChecks: UrlValues = {
   id: '42',
@@ -57,14 +59,19 @@ const buildOnOneRowTable = (platform: Platform, row: FeedUrlRow): BuiltRow => {
   const names = [...row.main.matchAll(placeholderRegex)]
     .map(([, name]) => name)
     .filter((name) => name !== 'base')
+  // A row whose last host label is a placeholder is built under the platform's own domain.
+  const domainName = tenantDomainRegex.exec(row.main)?.[1]
+  const domain = platform.hosts?.tenant?.find(isString) ?? host
   const params: UrlValues = {
     ...Object.fromEntries(names.map((name) => [name, valuesPassingChecks[name] ?? 'alice'])),
     scheme: 'https',
     host,
+    ...(domainName && { [domainName]: domain }),
   }
   // The row is built from made-up values, which its own checks need not take.
   const mainRow: FeedUrlRow = { ...row, aliases: [], checks: undefined }
-  const table = defineTable([mainRow], { hosts: { exact: [host] } })
+  const hosts = domainName ? { tenant: [domain] } : { exact: [host] }
+  const table = defineTable([mainRow], { hosts })
   const value = table.buildUrl(row.key, params)
 
   if (!value) {
