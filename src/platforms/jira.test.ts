@@ -365,6 +365,13 @@ describe('jira', () => {
       expect(jira.feeds.getFeedHint(value)).toEqual(expected)
     })
 
+    it('should return the hint of an issue key of one letter', () => {
+      const value = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/A-12/A-12.xml'
+      const expected: FeedHint = { key: 'jira:issue', format: 'rss' }
+
+      expect(jira.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
     it('should return undefined for an issue key without an issue number', () => {
       const value = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC/ABC.xml'
 

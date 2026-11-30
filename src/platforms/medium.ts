@@ -2,11 +2,9 @@ import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { noLeadingAtRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['medium.com', 'www.medium.com'], tenant: ['medium.com'] }
-
-// A publication is named in two or more characters and never opens with `@`, which names a user.
-const publicationRegex = /^[^@].+$/
 
 // The `@` row comes before the publication row, which would read `@{username}` as a publication.
 // A user feed names `/@{username}/feed` as its own URL and is also served at `/feed/@{username}`.
@@ -25,19 +23,19 @@ const feeds = feedRows([
 ])
 
 // A subdomain is a user's or a publication's own host. A tagged page narrows a publication or a
-// subdomain to one tag.
+// subdomain to one tag. A publication never opens with `@`, which names a user.
 const pages = pageRows([
   { key: 'user', main: 'https://medium.com/@{username}{/tail*}' },
   { key: 'tag', main: 'https://medium.com/tag/{tag}{/tail*}' },
   {
     key: 'publication',
     main: 'https://medium.com/{publication}/tagged/{tag}{/tail*}',
-    checks: { publication: publicationRegex },
+    checks: { publication: noLeadingAtRegex },
   },
   {
     key: 'publication',
     main: 'https://medium.com/{publication}{/tail*}',
-    checks: { publication: publicationRegex },
+    checks: { publication: noLeadingAtRegex },
   },
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}/tagged/{tag}{/tail*}' },
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}{/tail*}' },

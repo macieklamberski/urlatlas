@@ -151,12 +151,12 @@ const pageCases: Array<PageCase> = [
     'subdomain',
     { subdomain: 'alice', domain: 'medium.com', scheme: 'http' },
   ],
+  ['https://medium.com/m/signin', 'publication', { publication: 'm' }],
+  ['https://medium.com/p/3f6a1b2c4d5e', 'publication', { publication: 'p' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://a.b.medium.com',
-  'https://medium.com/m/signin',
-  'https://medium.com/p/3f6a1b2c4d5e',
   'https://medium.com',
   'https://medium.com/',
   'https://example.com/@bob',

@@ -16,6 +16,8 @@ export const wordDotOrHyphenRegex = /^[\w.-]+$/
 export const alphanumericOrHyphenRegex = /^[a-z0-9-]+$/i
 // Hex digits and hyphens.
 export const hexOrHyphenRegex = /^[0-9a-f-]+$/i
+// One or more characters, the first of them no `@`.
+export const noLeadingAtRegex = /^[^@].*$/
 // A file name ending in `.php`.
 export const phpFileRegex = /^.*\.php$/i
 // A file name ending in `.htm` or `.html`.
