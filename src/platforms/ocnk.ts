@@ -5,7 +5,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['ocnk.net'] }
 
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*ocnk\.net$/], tenant: hosts.tenant }
+const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
 // A shop on its own domain is known only by its markers, so its feed is built but not claimed.
 const feeds = feedRows([{ key: 'products', main: '{scheme}://{host}/rss/rss.php', format: 'rdf' }])

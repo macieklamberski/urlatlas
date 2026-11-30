@@ -6,7 +6,7 @@ import { feedRows, pageRows } from '../utils/rows.js'
 const hosts = { tenant: ['zenfolio.com'] }
 
 // The apex and a nested host such as cdn.zenfolio.com run Zenfolio itself.
-const pageHosts = { exact: [/^(?:[a-z0-9-]+\.)*zenfolio\.com$/], tenant: hosts.tenant }
+const pageHosts = { subdomain: hosts.tenant, tenant: hosts.tenant }
 
 // A custom domain is known only by its markers, so its feeds are built here but not claimed.
 const feeds = feedRows([
