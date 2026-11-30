@@ -35,6 +35,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://f.hatena.ne.jp/kumapu-/rss', 'https://f.hatena.ne.jp/kumapu%2D/rss'],
+  ['https://f.hatena.ne.jp/kumapu-/blog/rss', 'https://f.hatena.ne.jp/kumapu%2D/blog/rss'],
   ['http://f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
   ['https://www.f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
   ['http://f.hatena.ne.jp/userlist?mode=rss', 'https://f.hatena.ne.jp/userlist?mode=rss'],
