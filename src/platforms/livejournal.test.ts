@@ -231,6 +231,37 @@ describe('livejournal', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the feed of a journal given by name on its own subdomain', () => {
+      const value = {
+        scheme: 'https',
+        journal: 'alice_b',
+      }
+      const expected = 'https://alice-b.livejournal.com/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the feed of a journal whose name starts and ends with _ on the users host', () => {
+      const value = {
+        scheme: 'https',
+        journal: '_alice_',
+      }
+      const expected = 'https://users.livejournal.com/-alice-/data/rss'
+
+      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+    })
+
+    it('should build the tag feed of a journal whose name ends with _ on the users host', () => {
+      const value = {
+        scheme: 'https',
+        journal: 'alice_',
+        tag: 'music',
+      }
+      const expected = 'https://users.livejournal.com/alice-/data/atom?tag=music'
+
+      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'atom')).toBe(expected)
+    })
+
     it('should build the RSS posts feed from the root of a journal', () => {
       const value = {
         scheme: 'https',

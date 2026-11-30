@@ -18,20 +18,25 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://example.plan.io/projects.atom', { key: 'redmine:projects' }],
   ['https://example.plan.io/issues.atom', { key: 'redmine:issues' }],
+  ['https://example.plan.io/issues.atom?key=0123abcd', { key: 'redmine:issues' }],
+  [
+    'https://example.plan.io/projects/acme/issues.atom?sort=id%3Adesc',
+    { key: 'redmine:project-issues' },
+  ],
   ['https://example.plan.io/issues.atom?per_page=50&sort=id%3Adesc', { key: 'redmine:issues' }],
   [
     'https://example.plan.io/issues.atom?query_id=17&sort=updated_on%3Adesc',
-    { key: 'redmine:issues' },
+    { key: 'redmine:filtered-issues' },
   ],
   [
     'https://example.plan.io/issues.atom?set_filter=1&f%5B%5D=status_id&op%5Bstatus_id%5D=c',
-    { key: 'redmine:issues' },
+    { key: 'redmine:filtered-issues' },
   ],
   ['https://example.planio.com/issues.atom?set_filter=1', { key: 'redmine:issues' }],
   ['https://example.plan.io/projects/acme/issues.atom', { key: 'redmine:project-issues' }],
   [
     'https://example.plan.io/projects/acme/issues.atom?set_filter=1&tracker_id=1',
-    { key: 'redmine:project-issues' },
+    { key: 'redmine:project-filtered-issues' },
   ],
   ['https://example.plan.io/issues/12345.atom', { key: 'redmine:issue' }],
   ['https://example.planio.com/issues/12345.atom', { key: 'redmine:issue' }],

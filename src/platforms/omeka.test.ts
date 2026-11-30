@@ -6,6 +6,14 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { omeka } from './omeka.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://alice.omeka.net/items/browse?collection=10&output=rss2',
+    { key: 'omeka:filtered-items', format: 'rss' },
+  ],
+  [
+    'https://alice.omeka.net/items?search=maps&page=2&output=atom',
+    { key: 'omeka:filtered-items', format: 'atom' },
+  ],
   ['https://alice.omeka.net/items/browse?output=rss2', { key: 'omeka:items', format: 'rss' }],
   ['https://alice.omeka.net/items/browse?output=atom', { key: 'omeka:items', format: 'atom' }],
   [

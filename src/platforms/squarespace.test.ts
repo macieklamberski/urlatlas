@@ -126,6 +126,14 @@ const feedCustomDomainValues: Array<string> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
+    'https://alice.squarespace.com/blog/category/Bible+Talks?format=rss',
+    'https://alice.squarespace.com/blog?category=Bible%20Talks&format=rss',
+  ],
+  [
+    'https://alice.squarespace.com/blog/tag/new+music?format=rss',
+    'https://alice.squarespace.com/blog?tag=new%20music&format=rss',
+  ],
+  [
     'https://alice.squarespace.com/podcast?format=rss&tag=example',
     'https://alice.squarespace.com/podcast?tag=example&format=rss',
   ],
@@ -199,6 +207,26 @@ const feedMainUrls = [
 ]
 
 const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/resources/category/Bible+Talks',
+    'category',
+    {
+      collection: 'resources',
+      category: 'Bible Talks',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
+    'https://example.com/blog/tag/new+music/',
+    'tag',
+    {
+      collection: 'blog',
+      tag: 'new music',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
   [
     'https://example.com/blog',
     'collection',

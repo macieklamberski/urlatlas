@@ -1,8 +1,11 @@
+import { isString } from 'trousse'
+import type { UrlValues } from 'urlmason'
 import type { Platform } from '../types.js'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
+import { getHostLabel } from '../utils/values.js'
 
 const hosts = { tenant: ['dreamwidth.org'] }
 
@@ -66,8 +69,24 @@ const pages = pageRows([
   { key: 'journal', main: '{scheme}://{host}{/tail*}' },
 ])
 
+const table = defineFeedUrls('dreamwidth', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+// A journal's host writes `_` in its name as `-`: `alice_b` gives
+// `https://alice-b.dreamwidth.org/data/rss`.
+const getJournalValues = (values: UrlValues): UrlValues => {
+  if (!isString(values.journal)) {
+    return values
+  }
+
+  return { ...values, journal: getHostLabel(values.journal) }
+}
+
 export const dreamwidth = {
   hosts,
-  feeds: defineFeedUrls('dreamwidth', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
+  feeds: withFeedBuildHooks(table, { values: getJournalValues }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

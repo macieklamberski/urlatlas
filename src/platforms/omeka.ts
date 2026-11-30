@@ -1,4 +1,5 @@
-import type { Platform } from '../types.js'
+import { isAnyOf, parseUrl } from 'trousse'
+import type { FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
@@ -101,9 +102,31 @@ const pages = pageRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+const table = defineFeedUrls('omeka', feeds, { hosts, checks })
+
+// Omeka drops the page, the search button and the output from the browse query when it prints a
+// feed link, and a sorted feed stays the items feed. Any other parameter filters the items:
+// `/items/browse?collection=10&output=rss2` is the filtered items feed.
+const unfilteredParams = ['page', 'submit_search', 'output', 'sort_dir', 'sort_field']
+
+const getFeedHint = (url: string): FeedHint | undefined => {
+  const hint = table.getFeedHint(url)
+  const parsedUrl = parseUrl(url)
+
+  if (hint?.key !== 'omeka:items' || !parsedUrl) {
+    return hint
+  }
+
+  const isUnfiltered = [...parsedUrl.searchParams.keys()].every((name) => {
+    return isAnyOf(name, unfilteredParams)
+  })
+
+  return isUnfiltered ? hint : { ...hint, key: 'omeka:filtered-items' }
+}
+
 export const omeka = {
   hosts,
-  feeds: defineFeedUrls('omeka', feeds, { hosts, checks }),
+  feeds: { ...table, getFeedHint },
   pages: definePageUrls(pages, {
     hosts,
     checks,

@@ -155,6 +155,27 @@ describe('dreamwidth', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the posts feed of a journal named in the path on its own host', () => {
+      const value = 'https://www.dreamwidth.org/users/alice_b'
+      const params = { journal: 'alice_b' }
+      const expected = 'https://alice-b.dreamwidth.org/data/rss'
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+    })
+
+    it('should build the tag feed of a journal named in the path on its own host', () => {
+      const value = 'https://www.dreamwidth.org/~alice_b/tag/books'
+      const params = {
+        journal: 'alice_b',
+        tag: 'books',
+      }
+      const expected = 'https://alice-b.dreamwidth.org/data/atom?tag=books'
+      const pageFeeds = dreamwidth.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+    })
+
     it('should build the RSS posts feed of the journal a tag page is on', () => {
       const value = 'https://alice.dreamwidth.org/tag/feedback'
       const params = {}

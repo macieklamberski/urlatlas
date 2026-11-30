@@ -1,5 +1,6 @@
+import { decodeSegment, parseUrl } from 'trousse'
 import type { Platform } from '../types.js'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
@@ -57,8 +58,46 @@ const pages = pageRows([
   { key: 'user', main: 'https://f.hatena.ne.jp/{username}{/tail*}' },
 ])
 
+const table = defineFeedUrls('hatena-fotolife', feeds, { hosts, checks })
+
+// The marks `encodeURIComponent` leaves as they are.
+const unreservedMarkRegex = /[-.!~*'()]/g
+
+// A user's photos, model, folder and tag feeds name themselves with every byte outside letters,
+// digits and `_` escaped, `-` and `.` included: the feed of `kumapu-` is `/kumapu%2D/rss`, and
+// `/kumapu-/rss` serves the same bytes. A user's stars feeds are linked unescaped. The fixed words
+// of a path are letters only, so the whole path is escaped. An escape that decodes to no character
+// stays as written.
+const escapedKeys = ['photos', 'model', 'folder', 'tag']
+
+const escapeSegment = (value: string): string => {
+  return encodeURIComponent(value).replace(unreservedMarkRegex, (mark) => {
+    return `%${mark.charCodeAt(0).toString(16).toUpperCase()}`
+  })
+}
+
+const escapeFeedUrl = (url: string, key: string): string => {
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl || !escapedKeys.includes(key)) {
+    return url
+  }
+
+  const { origin, pathname, search } = parsedUrl
+  const path = pathname
+    .split('/')
+    .map((segment) => {
+      const value = decodeSegment(segment)
+
+      return value === undefined ? segment : escapeSegment(value)
+    })
+    .join('/')
+
+  return `${origin}${path}${search}`
+}
+
 export const hatenaFotolife = {
   hosts,
-  feeds: defineFeedUrls('hatena-fotolife', feeds, { hosts, checks }),
+  feeds: withFeedBuildHooks(table, { url: escapeFeedUrl }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform
