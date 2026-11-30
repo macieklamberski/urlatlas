@@ -175,6 +175,11 @@ const feeds = feedRows([
 ])
 
 const sites = pageRows([
+  {
+    key: 'site',
+    main: 'https://www.blogger.com/{+rest}',
+    aliases: ['https://beta.blogger.com/{+rest}'],
+  },
   { key: 'site', main: 'https://www.blogger.com', aliases: ['https://beta.blogger.com'] },
 ])
 

@@ -254,6 +254,11 @@ const feeds = feedRows([
 
 // What holds for a feed's host holds for every page of the blog.
 const sites = pageRows([
+  {
+    key: 'blog',
+    main: 'https://{blog}.blogspot.com/{+rest}',
+    aliases: ['{scheme}://{blog}.{domain}/{+rest}'],
+  },
   { key: 'blog', main: 'https://{blog}.blogspot.com', aliases: ['{scheme}://{blog}.{domain}'] },
 ])
 
