@@ -163,6 +163,12 @@ export const withFeedBuildHooks = <Key extends string, Row>(
   return {
     ...table,
     ...onPage(table),
+    getMainFeedUrl: (url) => {
+      const mainUrl = table.getMainFeedUrl(url)
+      const key = table.readUrl(url)?.key
+
+      return mainUrl === undefined || key === undefined ? mainUrl : respellUrl(key, mainUrl)
+    },
     forSite: (url) => {
       const page = table.forSite(url)
 
