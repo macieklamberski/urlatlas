@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pinboard } from './pinboard.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -58,6 +59,34 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://feeds.pinboard.in/rss/u:alice/t:programming/',
   ],
 ]
+
+const pageCases: Array<PageCase> = [
+  ['https://pinboard.in/u:alice/', 'user', { username: 'alice' }],
+  ['https://www.pinboard.in/u:alice', 'user', { username: 'alice' }],
+  ['https://pinboard.in/u:alice/before:123/', 'user', { username: 'alice' }],
+  ['https://pinboard.in/u:alice/t:js/', 'user-tag', { username: 'alice', tags: ['t:js'] }],
+  [
+    'https://pinboard.in/u:alice/t:js/t:css/',
+    'user-tag',
+    { username: 'alice', tags: ['t:js', 't:css'] },
+  ],
+  ['https://pinboard.in/u:alice/t:c%2B%2B/', 'user-tag', { username: 'alice', tags: ['t:c++'] }],
+  ['https://pinboard.in/u:alice/from:twitter/', 'source', { username: 'alice', source: 'twitter' }],
+  [
+    'https://pinboard.in/u:alice/t:js/from:twitter/',
+    'source',
+    { username: 'alice', tags: ['t:js'], source: 'twitter' },
+  ],
+  ['https://pinboard.in/t:js/', 'tag', { tags: ['t:js'] }],
+  ['https://pinboard.in/t:js/t:css', 'tag', { tags: ['t:js', 't:css'] }],
+  ['https://pinboard.in/recent', 'recent', {}],
+  ['https://pinboard.in/recent/', 'recent', {}],
+  ['https://pinboard.in/popular/', 'popular', {}],
+  ['https://pinboard.in/', 'popular', {}],
+  ['https://pinboard.in/t:js/popular/', 'popular', {}],
+]
+
+const refusedPageValues: Array<string> = ['https://example.com/u:alice/', 'not-a-url']
 
 describe('pinboard', () => {
   describe('getFeedHint', () => {
@@ -274,6 +303,19 @@ describe('pinboard', () => {
       const value = 'http://pinboard.in/u:alice/'
 
       expect(getMainFeedUrl(value, [pinboard])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = pinboard.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(pinboard.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

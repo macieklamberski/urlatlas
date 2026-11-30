@@ -47,10 +47,25 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// A page answers the same with or without its trailing slash. A user page narrows by tags and a
+// source, as the user's feeds do. A site-wide tag page is tags alone, `/recent` is the recent
+// list, and every other page reads as the popular list.
+const pages = pageRows([
+  { key: 'source', main: 'https://pinboard.in/u:{username}{/tags*}/from:{source}' },
+  { key: 'source', main: 'https://pinboard.in/u:{username}/from:{source}' },
+  { key: 'user-tag', main: 'https://pinboard.in/u:{username}{/tags*}' },
+  { key: 'user', main: 'https://pinboard.in/u:{username}{/tail*}' },
+  { key: 'tag', main: 'https://pinboard.in{/tags*}' },
+  { key: 'recent', main: 'https://pinboard.in/recent' },
+  { key: 'popular', main: 'https://pinboard.in{/tail*}' },
+])
 
 export const pinboard = {
   hosts,
   feeds: defineFeedUrls('pinboard', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { trailingSlash: true },
+  }),
 } satisfies Platform

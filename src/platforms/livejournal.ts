@@ -73,7 +73,26 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// The www, users and community hosts name a journal in the path, and a journal's own subdomain
+// names it in the host. A tag page names its tag after the journal.
+const pages = pageRows([
+  {
+    key: 'tag',
+    main: '{scheme}://www.livejournal.com/users/{journal}/tag/{tag}{/tail*}',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}/tag/{tag}{/tail*}'],
+  },
+  {
+    key: 'journal',
+    main: '{scheme}://www.livejournal.com/users/{journal}{/tail*}',
+    aliases: ['{scheme}://www.livejournal.com/~{journal}{/tail*}'],
+  },
+  { key: 'tag', main: '{scheme}://users.livejournal.com/{journal}/tag/{tag}{/tail*}' },
+  { key: 'journal', main: '{scheme}://users.livejournal.com/{journal}{/tail*}' },
+  { key: 'tag', main: '{scheme}://community.livejournal.com/{journal}/tag/{tag}{/tail*}' },
+  { key: 'journal', main: '{scheme}://community.livejournal.com/{journal}{/tail*}' },
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
+  { key: 'journal', main: '{scheme}://{host}{/tail*}' },
+])
 
 export const livejournal = {
   hosts,

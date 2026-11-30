@@ -16,7 +16,12 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+// OpenCart prints the store root as `<base href>`, and the store is the folder that link sits in,
+// with a last segment that ends in no slash read as a file.
+const pages = pageRows([
+  { key: 'store', main: '{scheme}://{host}{/base*}/' },
+  { key: 'store', main: '{scheme}://{host}{/base*}/{file}' },
+])
 
 export const opencartJournal = {
   feeds: defineFeedUrls('opencart-journal', feeds),

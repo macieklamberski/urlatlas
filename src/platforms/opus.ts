@@ -77,7 +77,10 @@ const feeds = feedRows([
   },
 ])
 
+// Every OPUS 4 layout ships the core `frontdoorutil.js` under the install root, as
+// `/opus4/layouts/opus4-zwi2/js/frontdoorutil.js`, whatever the layout is named.
 const pages = pageRows([
+  { key: 'asset', main: '{scheme}://{host}{/base*}/layouts/{layout}/js/frontdoorutil.js' },
   {
     key: 'collection',
     main: '{scheme}://{host}{/base*}/solrsearch/index/search{/pairs*}',

@@ -17,7 +17,15 @@ const feeds = feedRows([
   { key: 'podcast', main: '{scheme}://{host}{/base*}/podcasts/{id}/rss.xml' },
 ])
 
-const pages = pageRows([])
+// A listing sits behind the blog root, which a read takes as `base`. With no root given, the first
+// segment names the blog, and with one given, every other page under it is the blog's.
+const pages = pageRows([
+  { key: 'author', main: '{scheme}://{host}{/base*}/author/{name}{/tail*}' },
+  { key: 'tag', main: '{scheme}://{host}{/base*}/tag/{name}{/tail*}' },
+  { key: 'tag', main: '{scheme}://{host}{/base*}/topic/{topic}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}/{blog}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{host}{/base*}{/tail*}' },
+])
 
 export const hubspot = {
   hosts,

@@ -14,6 +14,16 @@ const pageCases: Array<PageCase> = [
   ['https://example.com/', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/index.html', 'home', { scheme: 'https', host: 'example.com' }],
   ['http://example.com/', 'home', { scheme: 'http', host: 'example.com' }],
+  [
+    'https://example.com/ssi/js/search-trend.js?v=2',
+    'script',
+    { scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/ssi/css/common.css',
+    'stylesheet',
+    { scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -21,6 +31,8 @@ const refusedPageValues: Array<string> = [
   'https://example.com/site/news/1234.html',
   'not-a-url',
   'https://example.com/INDEX.HTML',
+  'https://example.com/ssi/js/search.js',
+  'https://example.com/theme/ssi/css/common.css',
 ]
 
 describe('netcrew', () => {

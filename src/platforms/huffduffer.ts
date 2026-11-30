@@ -6,6 +6,7 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['huffduffer.com', 'www.huffduffer.com'] }
 
+// A username reads in any letter case: `/BlueTyson/rss` and `/bluetyson/rss` serve the same feed.
 const checks = { id: digitsRegex }
 
 // `/new/{format}` and `/popular/{format}` read before `/{username}/{format}`, so the site-wide
@@ -79,6 +80,9 @@ const pages = pageRows([
 
 export const huffduffer = {
   hosts,
-  feeds: defineFeedUrls('huffduffer', feeds, { checks }),
+  feeds: defineFeedUrls('huffduffer', feeds, {
+    lenient: { valueCase: ['username'] },
+    checks,
+  }),
   pages: definePageUrls(pages, { checks }),
 } satisfies Platform

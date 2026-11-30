@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase } from './cases.js'
+import type { FeedClaimCase, PageCase } from './cases.js'
 import { hubspot } from './hubspot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -17,6 +18,55 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://12345.hs-sites.com/podcasts/67890/rss.xml', { key: 'hubspot:podcast' }],
   ['https://12345.hs-sites-na2.com/podcasts/67890/rss.xml', { key: 'hubspot:podcast' }],
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/blog/author/alice',
+    'author',
+    { scheme: 'https', host: 'example.com', base: ['blog'], name: 'alice' },
+  ],
+  [
+    'https://example.com/author/alice',
+    'author',
+    { scheme: 'https', host: 'example.com', name: 'alice' },
+  ],
+  [
+    'https://example.com/blog/tag/product-news/page/2',
+    'tag',
+    { scheme: 'https', host: 'example.com', base: ['blog'], name: 'product-news' },
+  ],
+  [
+    'https://example.com/blog/topic/product-news',
+    'tag',
+    { scheme: 'https', host: 'example.com', base: ['blog'], topic: 'product-news' },
+  ],
+  [
+    'https://example.com/blog/launch-day',
+    'blog',
+    { scheme: 'https', host: 'example.com', blog: 'blog' },
+  ],
+  ['https://example.com/', 'blog', { scheme: 'https', host: 'example.com' }],
+]
+
+const rootPageCases: Array<PageCase> = [
+  [
+    'https://example.com/news/blog/launch-day',
+    'blog',
+    { scheme: 'https', host: 'example.com', base: ['news', 'blog'] },
+  ],
+  [
+    'https://example.com/news/blog/',
+    'blog',
+    { scheme: 'https', host: 'example.com', base: ['news', 'blog'] },
+  ],
+  [
+    'https://example.com/news/blog/author/alice',
+    'author',
+    { scheme: 'https', host: 'example.com', base: ['news', 'blog'], name: 'alice' },
+  ],
+]
+
+const refusedRootPageValues: Array<string> = ['https://example.com/about/author/alice', 'not-a-url']
 
 describe('hubspot', () => {
   describe('getFeedHint', () => {
@@ -246,5 +296,41 @@ describe('hubspot', () => {
 
       expect(getMainFeedUrl(value, [hubspot])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = hubspot.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(rootPageCases)(
+      'should read %s under its blog root as the %s page',
+      (value, key, params) => {
+        const options = {
+          isAnyHost: true,
+          base: '/news/blog',
+        }
+        const page: UrlMatch<string, UrlRow> | undefined = hubspot.pages.readUrl(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      },
+    )
+
+    it.each(refusedRootPageValues)(
+      'should return undefined under the blog root for %s',
+      (value) => {
+        const options = {
+          isAnyHost: true,
+          base: '/news/blog',
+        }
+
+        expect(hubspot.pages.readUrl(value, options)).toBeUndefined()
+      },
+    )
   })
 })
