@@ -101,6 +101,18 @@ describe('greasyFork', () => {
       expect(greasyFork.feeds.getFeedHint(value)).toBeUndefined()
     })
 
+    it('should return undefined for a feed path on another subdomain of the site', () => {
+      const value = 'https://foo.greasyfork.org/en/scripts.atom?by=1'
+
+      expect(greasyFork.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed path on the api host of another domain', () => {
+      const value = 'https://api.example.com/en/scripts.atom?by=1'
+
+      expect(greasyFork.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
     it('should return undefined for the scripts feed without a sort', () => {
       const value = 'https://api.greasyfork.org/en/scripts.atom'
 
@@ -154,7 +166,7 @@ describe('greasyFork', () => {
     it('should build the scripts feed of a user in every language', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         locale: 'en',
         userId: '1',
       }
@@ -166,7 +178,7 @@ describe('greasyFork', () => {
     it('should return undefined for the user feed without a user id', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         locale: 'en',
       }
 
@@ -176,7 +188,7 @@ describe('greasyFork', () => {
     it('should return undefined for the user feed of a name in place of the user id', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         locale: 'en',
         userId: 'alice',
       }
@@ -187,7 +199,7 @@ describe('greasyFork', () => {
     it('should return undefined for a route word as the locale', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         locale: 'scripts',
       }
 
@@ -197,7 +209,7 @@ describe('greasyFork', () => {
     it('should build the new scripts feed', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         locale: 'en',
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=created'
@@ -208,7 +220,7 @@ describe('greasyFork', () => {
     it('should build the updated scripts feed on Sleazy Fork', () => {
       const value = {
         scheme: 'https',
-        host: 'api.sleazyfork.org',
+        domain: 'sleazyfork.org',
         locale: 'zh-CN',
       }
       const expected = 'https://api.sleazyfork.org/zh-CN/scripts.atom?sort=updated'
@@ -219,7 +231,7 @@ describe('greasyFork', () => {
     it('should build the updated scripts feed under en without a locale', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=updated'
 
@@ -229,7 +241,7 @@ describe('greasyFork', () => {
     it('should build the user feed of every locale under en without a locale', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         userId: '12345',
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?by=12345&filter_locale=0'
@@ -242,7 +254,7 @@ describe('greasyFork', () => {
     it('should return the scripts feed of a user with its hint', () => {
       const value = {
         scheme: 'https',
-        host: 'api.greasyfork.org',
+        domain: 'greasyfork.org',
         locale: 'en',
         userId: '1',
       }
@@ -256,11 +268,9 @@ describe('greasyFork', () => {
   })
 
   describe('forSite', () => {
-    it('should build the user feed on the api host passed for a user page', () => {
+    it('should build the user feed on the api host of a user page', () => {
       const value = 'https://greasyfork.org/en/users/1-alice'
       const params = {
-        scheme: 'https',
-        host: 'api.greasyfork.org',
         locale: 'en',
         userId: '1',
       }
@@ -270,17 +280,34 @@ describe('greasyFork', () => {
       expect(pageFeeds?.getFeedUrl('user', params)).toBe(expected)
     })
 
-    it('should build the updated scripts feed on the api host passed for a Sleazy Fork page', () => {
+    it('should build the updated scripts feed on the api host of a Sleazy Fork page', () => {
       const value = 'https://sleazyfork.org/en'
-      const params = {
-        scheme: 'https',
-        host: 'api.sleazyfork.org',
-        locale: 'en',
-      }
+      const params = { locale: 'en' }
       const expected = 'https://api.sleazyfork.org/en/scripts.atom?sort=updated'
       const pageFeeds = greasyFork.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('updated', params)).toBe(expected)
+    })
+
+    it('should build the new scripts feed under en for a page without a locale', () => {
+      const value = 'https://greasyfork.org/scripts'
+      const params = {}
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=created'
+      const pageFeeds = greasyFork.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('new', params)).toBe(expected)
+    })
+
+    it('should build the user feed on the api host of a page on www', () => {
+      const value = 'https://www.greasyfork.org/en/users/1-alice'
+      const params = {
+        locale: 'en',
+        userId: '1',
+      }
+      const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
+      const pageFeeds = greasyFork.feeds.forSite(value)
+
+      expect(pageFeeds?.getFeedUrl('user', params)).toBe(expected)
     })
   })
 
