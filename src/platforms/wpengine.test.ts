@@ -27,8 +27,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const pageCases: Array<PageCase> = [
   [
     'https://example.wpenginepowered.com/tag/news/',
-    'site',
-    { scheme: 'https', host: 'example.wpenginepowered.com' },
+    'tag',
+    { tag: 'news', scheme: 'https', host: 'example.wpenginepowered.com' },
+  ],
+  [
+    'https://example.wpengine.com/category/news/page/2/',
+    'category',
+    { category: ['news'], rest: ['2'], scheme: 'https', host: 'example.wpengine.com' },
+  ],
+  [
+    'https://example.wpengine.com/2024/05/a-post/',
+    'post',
+    { post: ['2024', '05', 'a-post'], scheme: 'https', host: 'example.wpengine.com' },
   ],
   ['https://example.wpengine.com/', 'site', { scheme: 'https', host: 'example.wpengine.com' }],
 ]
