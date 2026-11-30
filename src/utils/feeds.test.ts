@@ -57,16 +57,19 @@ const wwwTenantFeeds = defineFeedUrls('example', wwwTenantTemplates, { isWwwTena
 
 const wwwStrippedFeeds = defineFeedUrls('example', wwwTenantTemplates)
 
-const wwwPrefixFeeds = defineFeedUrls('example', wwwTenantTemplates, { isWwwTenantPrefix: true })
+const wwwPrefixTemplates = [
+  { key: 'blog', main: '{scheme}://{username}.{domain}/feed' },
+  { key: 'site', main: 'https://{host}/feeds/site' },
+]
 
-const wwwPrefixDomainFeeds = defineFeedUrls(
-  'example',
-  [
-    { key: 'blog', main: '{scheme}://{username}.{domain}/feed' },
-    { key: 'site', main: 'https://{host}/feeds/site' },
-  ],
-  { hosts: { tenant: ['example.net'] }, isWwwTenantPrefix: true },
-)
+const wwwPrefixFeeds = defineFeedUrls('example', wwwPrefixTemplates, {
+  hosts: { tenant: ['example.net'] },
+})
+
+const wwwPrefixStrictFeeds = defineFeedUrls('example', wwwPrefixTemplates, {
+  hosts: { tenant: ['example.net'] },
+  lenient: { tenantWww: false },
+})
 
 const domainPatternTemplates = [
   { key: 'blog', main: '{scheme}://{username}.{domain}/feed' },
@@ -923,10 +926,12 @@ describe('defineFeedUrls', () => {
       expect(hint?.key).toBe(expected)
     })
 
-    it('should return undefined for a feed on a tenant with www of a listed domain', () => {
+    it('should read www in front of a tenant of a listed domain as that tenant', () => {
       const value = 'https://www.meta.example.net/feeds/site'
+      const expected = 'example:site'
+      const hint = feeds.getFeedHint(value)
 
-      expect(feeds.getFeedHint(value)).toBeUndefined()
+      expect(hint?.key).toBe(expected)
     })
 
     it('should return undefined for a feed on the apex of a listed domain', () => {
@@ -1059,54 +1064,38 @@ describe('defineFeedUrls', () => {
       expect(wwwStrippedFeeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return the key of a feed on a tenant host with www with isWwwTenantPrefix', () => {
-      const value = 'https://www.alice.example.org/feed'
-      const expected = 'example:journal'
-      const hint = wwwPrefixFeeds.getFeedHint(value)
-
-      expect(hint?.key).toBe(expected)
-    })
-
-    it('should return undefined for a tenant named www with isWwwTenantPrefix', () => {
-      const value = 'https://www.example.org/feed'
-
-      expect(wwwPrefixFeeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return the key of an apex row for a www host with isWwwTenantPrefix', () => {
-      const value = 'https://www.example.org/rss'
-      const expected = 'example:site'
-      const hint = wwwPrefixFeeds.getFeedHint(value)
-
-      expect(hint?.key).toBe(expected)
-    })
-
-    it('should return undefined for a feed on a tenant host with two www with isWwwTenantPrefix', () => {
-      const value = 'https://www.www.alice.example.org/feed'
-
-      expect(wwwPrefixFeeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return the key of a feed on a tenant with www of a domain with isWwwTenantPrefix', () => {
+    it('should read www in front of a tenant as that tenant without an option', () => {
       const value = 'https://www.alice.example.net/feed'
       const expected = 'example:blog'
-      const hint = wwwPrefixDomainFeeds.getFeedHint(value)
+      const hint = wwwPrefixFeeds.getFeedHint(value)
 
       expect(hint?.key).toBe(expected)
     })
 
-    it('should return the key of a feed on a host with www of a domain with isWwwTenantPrefix', () => {
+    it('should read www in front of a host of a tenant domain as that host', () => {
       const value = 'https://www.meta.example.net/feeds/site'
       const expected = 'example:site'
-      const hint = wwwPrefixDomainFeeds.getFeedHint(value)
+      const hint = wwwPrefixFeeds.getFeedHint(value)
 
       expect(hint?.key).toBe(expected)
     })
 
-    it('should return undefined for a feed on www of a domain with isWwwTenantPrefix', () => {
+    it('should return undefined for a feed on www of a tenant domain', () => {
       const value = 'https://www.example.net/feeds/site'
 
-      expect(wwwPrefixDomainFeeds.getFeedHint(value)).toBeUndefined()
+      expect(wwwPrefixFeeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for a feed on a tenant host with two www', () => {
+      const value = 'https://www.www.alice.example.net/feed'
+
+      expect(wwwPrefixFeeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    it('should return undefined for www in front of a tenant when the table turns tenantWww off', () => {
+      const value = 'https://www.alice.example.net/feed'
+
+      expect(wwwPrefixStrictFeeds.getFeedHint(value)).toBeUndefined()
     })
 
     it('should return undefined for a feed whose path opens on a value behind a doubled slash', () => {
@@ -1323,10 +1312,12 @@ describe('defineFeedUrls', () => {
         expect(hint?.key).toBe(expected)
       })
 
-      it('should return undefined for a feed with www before the tenant', () => {
+      it('should read www in front of a tenant of a domain the pattern matches as that tenant', () => {
         const value = 'https://www.alice.example.de/feed'
+        const expected = 'example:blog'
+        const hint = domainPatternFeeds.getFeedHint(value)
 
-        expect(domainPatternFeeds.getFeedHint(value)).toBeUndefined()
+        expect(hint?.key).toBe(expected)
       })
 
       it('should return the key of a feed on a port', () => {
@@ -2221,5 +2212,13 @@ describe('getMainFeedUrl', () => {
     const value = 'https://example.org/feed'
 
     expect(getMainFeedUrl(value, [checked, unchecked])).toBeUndefined()
+  })
+
+  it('should drop www in front of a tenant', () => {
+    const value = 'https://www.alice.example.net/feed'
+    const expected = 'https://alice.example.net/feed'
+    const platform: Platform = { feeds: wwwPrefixFeeds, pages: defineTable([]) }
+
+    expect(getMainFeedUrl(value, [platform])).toBe(expected)
   })
 })

@@ -80,6 +80,11 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'bob.dreamwidth.org', tag: 'café', scheme: 'https' },
   ],
+  [
+    'https://www.alice.dreamwidth.org',
+    'journal',
+    { host: 'alice.dreamwidth.org', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -87,7 +92,6 @@ const refusedPageValues: Array<string> = [
   'https://www.dreamwidth.org/users/robots.txt',
   'https://example.com/',
   'https://blog.example.dreamwidth.org',
-  'https://www.alice.dreamwidth.org',
   'https://www.dreamwidth.org',
   'https://dreamwidth.org',
   'https://example.com',

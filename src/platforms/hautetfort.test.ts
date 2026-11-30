@@ -20,6 +20,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'hautetfort:posts', format: 'atom' },
   ],
   ['http://dave.blogspirit-business.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
+  ['http://www.alice.hautetfort.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
 ]
 
 const feedMainUrls = [
@@ -87,6 +88,16 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'carol', domain: 'blogspirit.com', scheme: 'http' },
   ],
+  [
+    'https://www.alice.hautetfort.com/',
+    'blog',
+    { blog: 'alice', domain: 'hautetfort.com', scheme: 'https' },
+  ],
+  [
+    'https://www.alice.blogspirit.com/',
+    'blog',
+    { blog: 'alice', domain: 'blogspirit.com', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -94,8 +105,6 @@ const refusedPageValues: Array<string> = [
   'https://www.hautetfort.com/explore/posts/tag/graveyard',
   'https://www.blogspirit.com/en/index.php',
   'https://hautetfort.com/',
-  'https://www.alice.hautetfort.com/',
-  'https://www.alice.blogspirit.com/',
   'https://example.com/histoire/',
   'https://example.com/',
   'not-a-url',
@@ -145,12 +154,6 @@ describe('hautetfort', () => {
 
     it('should return undefined for a feed on the apex', () => {
       const value = 'https://hautetfort.com/index.rss'
-
-      expect(hautetfort.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a blog', () => {
-      const value = 'http://www.alice.hautetfort.com/index.rss'
 
       expect(hautetfort.feeds.getFeedHint(value)).toBeUndefined()
     })

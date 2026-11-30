@@ -10,6 +10,7 @@ const feedClaimCases = [
   'https://alice.over-blog.ch/rss',
   'https://alice.over-blog.co.uk/rss',
   'https://alice.overblog.com/rss',
+  'https://www.alice.over-blog.com/rss',
 ]
 
 const feedMainUrlCases = ['https://example.com/rss']
@@ -74,12 +75,6 @@ describe('overblog', () => {
 
     it('should return undefined for a feed on the www host', () => {
       const value = 'https://www.over-blog.com/rss'
-
-      expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a blog', () => {
-      const value = 'https://www.alice.over-blog.com/rss'
 
       expect(overblog.feeds.getFeedHint(value)).toBeUndefined()
     })

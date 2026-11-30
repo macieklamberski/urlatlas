@@ -10,6 +10,20 @@ const pages = definePageUrls(
 )
 
 describe('definePageUrls', () => {
+  it('should read www in front of a tenant label as that tenant', () => {
+    const tenantPages = definePageUrls([{ key: 'blog', main: 'https://{blog}.{domain}{/tail*}' }], {
+      hosts: { tenant: ['example.com'] },
+    })
+    const value = 'https://www.alice.example.com/about'
+    const expected = {
+      blog: 'alice',
+      domain: 'example.com',
+    }
+    const match = tenantPages.readUrl(value)
+
+    expect(match?.values).toEqual(expected)
+  })
+
   it('should read a URL by the row that takes it', () => {
     const value = 'https://example.com/issues/42'
     const expected = { issueId: '42' }

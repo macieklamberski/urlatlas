@@ -37,6 +37,5 @@ export const bubblelife = {
     hosts,
     checks,
     isWwwTenant: true,
-    isWwwTenantPrefix: true,
   }),
 } satisfies Platform

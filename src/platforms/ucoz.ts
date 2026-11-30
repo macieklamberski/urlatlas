@@ -61,13 +61,11 @@ export const ucoz = {
   // uCoz's own site serves no site feed, so the feed table reads a site's host alone.
   feeds: defineFeedUrls('ucoz', feeds, {
     hosts: { tenant: hosts.tenant },
-    isWwwTenantPrefix: true,
     checks,
     lenient: { trailingSlash: true },
   }),
   pages: definePageUrls(pages, {
     hosts,
-    isWwwTenantPrefix: true,
     checks,
     lenient: { trailingSlash: true },
   }),

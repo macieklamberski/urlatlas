@@ -124,10 +124,14 @@ const pageCases: Array<PageCase> = [
     'pr',
     { newsroom: 'acme', domain: 'newswire.com', scheme: 'http' },
   ],
+  [
+    'https://www.acme.newswire.com/',
+    'newsroom',
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
-  'https://www.acme.newswire.com/',
   'https://www.newswire.com/',
   'https://newswire.com/',
   'https://example.com/',

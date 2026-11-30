@@ -237,6 +237,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.blogspot.com/feeds/123456/comments/default?v=2',
     'https://example.blogspot.com/feeds/123456/comments/default',
   ],
+  [
+    'http://example.blogspot.com/feeds/posts/default?alt=%61tom',
+    'https://example.blogspot.com/feeds/posts/default',
+  ],
+  [
+    'http://example.blogspot.com/feeds/posts/default?alt=atom&alt=atom',
+    'https://example.blogspot.com/feeds/posts/default',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -501,16 +509,10 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
 
-    it.todo('should drop a default alt under an escaped name', () => {
-      // http://example.blogspot.com/feeds/posts/default?%61lt=atom reads the alt=atom alias, and
-      // urlmason 1.2.0 writes no main URL for an alias whose own pair is escaped. Expected:
-      // https://example.blogspot.com/feeds/posts/default.
-    })
+    it('should return undefined for a default alt under an escaped name, which stays strict', () => {
+      const value = 'http://example.blogspot.com/feeds/posts/default?%61lt=atom'
 
-    it.todo('should drop a default alt with an escaped value', () => {
-      // http://example.blogspot.com/feeds/posts/default?alt=%61tom reads the alt=atom alias, and
-      // urlmason 1.2.0 writes no main URL for an alias whose own pair is escaped. Expected:
-      // https://example.blogspot.com/feeds/posts/default.
+      expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
 
     it('should keep f a URL without a default alt', () => {

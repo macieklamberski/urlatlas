@@ -34,6 +34,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&Title=City+of+Springfield+-+Meeting+of+Park+Advisory+Commission+on+9%2f15%2f2026+at+4%3a00+PM',
     { key: 'legistar:meeting' },
   ],
+  [
+    'https://www.springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
+    { key: 'legistar:legislation' },
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -268,13 +272,6 @@ describe('legistar', () => {
     it('should return undefined for a feed on the apex', () => {
       const value =
         'https://legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
-
-      expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on a nested subdomain', () => {
-      const value =
-        'https://www.springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
 
       expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
     })

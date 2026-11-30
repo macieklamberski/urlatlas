@@ -72,12 +72,16 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'joe', domain: 'is-programmer.com', scheme: 'http' },
   ],
+  [
+    'http://www.alice.is-programmer.com/',
+    'blog',
+    { blog: 'alice', domain: 'is-programmer.com', scheme: 'http' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'http://www.is-programmer.com/',
   'http://is-programmer.com/',
-  'http://www.alice.is-programmer.com/',
   'http://alice.example.com/',
   'http://example.com/',
   'not-a-url',

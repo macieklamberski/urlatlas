@@ -21,6 +21,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.wpenginepowered.com/2024/06/feed/rdf/',
     { key: 'wordpress:date-archive', format: 'rdf' },
   ],
+  ['https://www.example.wpengine.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -53,12 +54,6 @@ describe('wpengine', () => {
 
     it('should return undefined for a post page', () => {
       const value = 'https://example.wpengine.com/2024/06/hello-world/'
-
-      expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a tenant', () => {
-      const value = 'https://www.example.wpengine.com/feed/'
 
       expect(wpengine.feeds.getFeedHint(value)).toBeUndefined()
     })

@@ -27,5 +27,5 @@ const pages = pageRows([
 export const wix = {
   hosts,
   feeds: defineFeedUrls('wix', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, isWwwTenantPrefix: true }),
+  pages: definePageUrls(pages, { hosts }),
 } satisfies Platform

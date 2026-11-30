@@ -10,6 +10,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
+  ['https://www.alice.eklablog.com/rss', { key: 'eklablog:posts' }],
 ]
 
 const feedMainUrls = [
@@ -20,6 +21,7 @@ const feedMainUrls = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.eklablog.com/rss/', 'https://alice.eklablog.com/rss'],
+  ['https://www.alice.eklablog.com/rss', 'https://alice.eklablog.com/rss'],
 ]
 
 const feedLeftAloneUrls = [
@@ -47,8 +49,8 @@ const pageCases: Array<PageCase> = [
   ['https://www.eklablog.com/', 'platform', { host: 'www.eklablog.com', scheme: 'https' }],
   [
     'https://www.alice.eklablog.com/',
-    'platform',
-    { host: 'www.alice.eklablog.com', scheme: 'https' },
+    'blog',
+    { blog: 'alice', domain: 'eklablog.com', scheme: 'https' },
   ],
   ['https://connect.eklablog.com/fr/login', 'connect', { scheme: 'https' }],
   ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', { scheme: 'https' }],
@@ -92,12 +94,6 @@ describe('eklablog', () => {
 
     it('should return undefined for a feed on the www host', () => {
       const value = 'https://www.eklablog.com/rss'
-
-      expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a blog', () => {
-      const value = 'https://www.alice.eklablog.com/rss'
 
       expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
     })

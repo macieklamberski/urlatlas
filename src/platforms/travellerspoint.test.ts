@@ -10,6 +10,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alicetravels.travellerspoint.com/atom.xml', { key: 'travellerspoint:posts' }],
   ['https://alicetravels.travellerspoint.com/rss.xml', { key: 'travellerspoint:posts' }],
   ['http://alicetravels.travellerspoint.com/rss.xml', { key: 'travellerspoint:posts' }],
+  ['https://www.alicetravels.travellerspoint.com/atom.xml', { key: 'travellerspoint:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -20,6 +21,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://alicetravels.travellerspoint.com/rss.xml',
     'http://alicetravels.travellerspoint.com/atom.xml',
+  ],
+  [
+    'https://www.alicetravels.travellerspoint.com/atom.xml',
+    'https://alicetravels.travellerspoint.com/atom.xml',
   ],
 ]
 
@@ -59,11 +64,15 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'alicetravels', domain: 'travellerspoint.com', scheme: 'https' },
   ],
+  [
+    'https://www.example.travellerspoint.com/',
+    'blog',
+    { blog: 'example', domain: 'travellerspoint.com', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://www.travellerspoint.com/blog.cfm',
-  'https://www.example.travellerspoint.com/',
   'https://travellerspoint.com/',
   'https://alicetravels.example.com/',
   'https://www.travellerspoint.com/',
@@ -97,12 +106,6 @@ describe('travellerspoint', () => {
 
     it('should return undefined for the apex domain', () => {
       const value = 'https://travellerspoint.com/atom.xml'
-
-      expect(travellerspoint.feeds.getFeedHint(value)).toBeUndefined()
-    })
-
-    it('should return undefined for a feed on the www subdomain of a blog', () => {
-      const value = 'https://www.alicetravels.travellerspoint.com/atom.xml'
 
       expect(travellerspoint.feeds.getFeedHint(value)).toBeUndefined()
     })
