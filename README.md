@@ -1,4 +1,4 @@
-# Urlatlas
+# urlatlas
 
 [![codecov](https://codecov.io/gh/macieklamberski/urlatlas/branch/main/graph/badge.svg)](https://codecov.io/gh/macieklamberski/urlatlas)
 [![npm version](https://img.shields.io/npm/v/urlatlas.svg)](https://www.npmjs.com/package/urlatlas)
