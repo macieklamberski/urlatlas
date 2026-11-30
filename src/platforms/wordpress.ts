@@ -45,11 +45,10 @@ const feedSpellings: Array<[FeedFormat, Array<string>]> = [
 
 // Fetched on terrytao.wordpress.com and gowers.wordpress.com on 2026-11-20, for the site and the
 // comments feeds: each alias answers 301 to its main URL, /feed/rss/ included. A post's and an
-// archive's are the same routes under their page and were not fetched.
-const tenantSpellings: Array<[FeedFormat, Array<string>]> = [
+// archive's are the same routes under their page and were not fetched. On 2026-11-30 /feed/rss/
+// answered 301 to /feed/ on every tenant domain but hypotheses.org, which serves an HTML page.
+const feedRssSpellings: Array<[FeedFormat, Array<string>]> = [
   ['rss', ['/feed/', '/?feed=rss', '/feed/rss2/', '/?feed=rss2', '/feed/rss/']],
-  ['atom', ['/feed/atom/', '/?feed=atom']],
-  ['rdf', ['/feed/rdf/', '/?feed=rdf']],
 ]
 
 const postsFormats: Array<FeedFormat> = ['rss', 'atom', 'rdf']
@@ -88,12 +87,18 @@ const getFeedRows = (
     })
 }
 
+// The /feed/rss/ row comes first, so a host its check refuses builds and reads the plain row.
 const getTenantRows = (
   key: string,
   page: string,
   formats: Array<FeedFormat>,
 ): Array<FeedUrlRow> => {
-  return getFeedRows(key, `${tenant}${page}`, formats, tenantSpellings)
+  return [
+    ...getFeedRows(key, `${tenant}${page}`, formats, feedRssSpellings).map((row) => {
+      return { ...row, checks: feedRssChecks }
+    }),
+    ...getFeedRows(key, `${tenant}${page}`, formats),
+  ]
 }
 
 // A site on its own domain, where nothing in the URL names WordPress.
@@ -105,10 +110,19 @@ const getSiteRows = (key: string, page: string, formats: Array<FeedFormat>): Arr
   }))
 }
 
+const isHypothesesHost = (host: string | undefined): boolean => {
+  return isSubdomainOf(`https://${host}`, 'hypotheses.org')
+}
+
 // On hypotheses.org a post lives at /{post_id}, so a path of digits there is a post and never a
 // year archive.
 const isDateArchive: UrlRowCheck = (date, { host }) => {
-  return !(digitsRegex.test(date) && isSubdomainOf(`https://${host}`, 'hypotheses.org'))
+  return !(digitsRegex.test(date) && isHypothesesHost(host))
+}
+
+// hypotheses.org answers /feed/rss/ with an HTML page, not a redirect to its feed.
+const isFeedRssHost: UrlRowCheck = (host) => {
+  return !isHypothesesHost(host)
 }
 
 const feedChecks = {
@@ -119,6 +133,7 @@ const feedChecks = {
   post: isPostPath,
 }
 const dateArchiveChecks = { date: isDateArchive }
+const feedRssChecks = { host: isFeedRssHost }
 
 const pageChecks = {
   postId: digitsRegex,
@@ -140,6 +155,13 @@ const feeds = feedRows([
       `${tenant}/?feed=comments-rss2`,
       `${tenant}/comments/feed/rss/`,
     ],
+    checks: feedRssChecks,
+  },
+  {
+    key: 'comments',
+    main: `${tenant}/comments/feed/`,
+    format: 'rss',
+    aliases: [`${tenant}/comments/feed/rss2/`, `${tenant}/?feed=comments-rss2`],
   },
   {
     key: 'comments',
@@ -154,7 +176,7 @@ const feeds = feedRows([
   ...getTenantRows('author', '/author{/author*}', postsFormats),
   // The two open paths share a shape, so a path that is no date is read as a post's.
   ...getTenantRows('date-archive', '{/date*}', postsFormats).map((row) => {
-    return { ...row, checks: dateArchiveChecks }
+    return { ...row, checks: { ...row.checks, ...dateArchiveChecks } }
   }),
   ...getTenantRows('post-comments', '{/post*}', commentsFormats),
   ...archiveKeys.flatMap((key) => getSiteRows(key, '{/path*}', postsFormats)),
