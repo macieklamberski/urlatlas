@@ -20,7 +20,16 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/plone/search?SearchableText=news',
     'search',
-    { scheme: 'https', host: 'example.com', base: ['plone'] },
+    { scheme: 'https', host: 'example.com', base: ['plone'], query: { SearchableText: 'news' } },
+  ],
+  [
+    'https://example.com/@@search?SearchableText=news&portal_type=News%20Item',
+    'search',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      query: { SearchableText: 'news', portal_type: 'News Item' },
+    },
   ],
   [
     'https://example.com/plone/@@search',

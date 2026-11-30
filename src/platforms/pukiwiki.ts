@@ -12,8 +12,13 @@ const feeds = feedRows([
 ])
 
 // A wiki's script ends in `.php`, and its default stylesheet sits in a `skin/` directory under the
-// wiki's root.
+// wiki's root. PukiWiki 1.4 serves the default stylesheet as `pukiwiki.css.php`, 1.5 as
+// `pukiwiki.css`, and a site that moves it out of `skin/` names no root with it.
 const pages = pageRows([
+  { key: 'skin-stylesheet', main: '{scheme}://{host}{/base*}/skin/pukiwiki.css' },
+  { key: 'skin-stylesheet', main: '{scheme}://{host}{/base*}/skin/pukiwiki.css.php' },
+  { key: 'stylesheet', main: '{scheme}://{host}{/base*}/pukiwiki.css' },
+  { key: 'stylesheet', main: '{scheme}://{host}{/base*}/pukiwiki.css.php' },
   { key: 'skin', main: '{scheme}://{host}{/base*}/skin{/tail*}' },
   { key: 'script', main: '{scheme}://{host}{/base*}{/tail*}', checks: { tail: phpFileRegex } },
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },

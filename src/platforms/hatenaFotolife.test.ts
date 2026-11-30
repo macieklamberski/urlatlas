@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hatenaFotolife } from './hatenaFotolife.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -46,6 +47,50 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://f.hatena.ne.jp/focallength/14.30?mode=rss',
   ],
   ['http://f.hatena.ne.jp/fotocolor/wg?mode=rss', 'https://f.hatena.ne.jp/fotocolor/wg?mode=rss'],
+]
+
+const pageCases: Array<PageCase> = [
+  ['https://f.hatena.ne.jp/userlist', 'userlist', {}],
+  ['https://f.hatena.ne.jp/model/Example%20Camera', 'site-model', { model: 'Example Camera' }],
+  ['https://f.hatena.ne.jp/focallength/14.30', 'focal-length', { focalLength: '14.30' }],
+  ['https://f.hatena.ne.jp/fotocolor/wg', 'color', { color: 'wg' }],
+  ['https://f.hatena.ne.jp/model', 'user', { username: 'model' }],
+  [
+    'https://f.hatena.ne.jp/dave%2Dlens/t/%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB',
+    'tag',
+    { username: 'dave-lens', tag: 'タイトル' },
+  ],
+  ['https://f.hatena.ne.jp/alice_photos/t', 'user', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice_photos/t/', 'user', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice_photos/favorite', 'favorite', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice_photos/starfriends', 'star-friends', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice_photos/rss/', 'user', { username: 'alice_photos' }],
+  [
+    'https://f.hatena.ne.jp/alice_photos/trip/',
+    'folder',
+    { username: 'alice_photos', folder: 'trip' },
+  ],
+  [
+    'https://f.hatena.ne.jp/alice_photos/trip/rss',
+    'folder',
+    { username: 'alice_photos', folder: 'trip' },
+  ],
+  ['https://f.hatena.ne.jp/alice_photos/trip', 'user', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice_photos/20201010101010/', 'user', { username: 'alice_photos' }],
+  [
+    'https://f.hatena.ne.jp/alice_photos/?model=DMC%2DGX7MK2',
+    'model',
+    { username: 'alice_photos', model: 'DMC-GX7MK2' },
+  ],
+  ['https://f.hatena.ne.jp/alice_photos/', 'user', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice_photos/20201010101010', 'user', { username: 'alice_photos' }],
+]
+
+const refusedPageValues: Array<string> = [
+  'https://f.hatena.ne.jp/123abc/',
+  'https://f.hatena.ne.jp/',
+  'https://d.hatena.ne.jp/alice_photos/',
+  'not-a-url',
 ]
 
 describe('hatenaFotolife', () => {
@@ -314,6 +359,19 @@ describe('hatenaFotolife', () => {
       const value = 'http://f.hatena.ne.jp/123abc/rss'
 
       expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      const page: UrlMatch<string, UrlRow> | undefined = hatenaFotolife.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)('should return undefined for %s', (value) => {
+      expect(hatenaFotolife.pages.readUrl(value)).toBeUndefined()
     })
   })
 })

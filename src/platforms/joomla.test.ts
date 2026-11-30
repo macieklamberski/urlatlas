@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { joomla } from './joomla.js'
 
 const feedValues: Array<string> = [
@@ -8,6 +10,59 @@ const feedValues: Array<string> = [
   'https://example.com/news?format=feed&type=atom',
   'https://example.com/index.php?option=com_content&view=category&id=8&format=feed&type=rss',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/index.php?option=com_content&view=category&id=8&Itemid=3',
+    'view',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      page: 'index.php',
+      option: 'com_content',
+      view: 'category',
+      id: '8',
+      Itemid: '3',
+    },
+  ],
+  [
+    'https://example.com/index.php?option=com_content&view=category&limitstart=10',
+    'view',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      page: 'index.php',
+      option: 'com_content',
+      view: 'category',
+    },
+  ],
+  [
+    'https://example.com/site/?option=com_content&view=article&id=8',
+    'view',
+    {
+      scheme: 'https',
+      host: 'example.com',
+      base: ['site'],
+      option: 'com_content',
+      view: 'article',
+      id: '8',
+    },
+  ],
+  [
+    'https://example.com/index.php?view=category&id=8',
+    'view',
+    { scheme: 'https', host: 'example.com', page: 'index.php' },
+  ],
+  [
+    'http://example.org/blog/announcements.html',
+    'view',
+    { scheme: 'http', host: 'example.org', base: ['blog'], page: 'announcements.html' },
+  ],
+  ['https://example.com/news/', 'view', { scheme: 'https', host: 'example.com', base: ['news'] }],
+  ['https://example.com/', 'view', { scheme: 'https', host: 'example.com' }],
+]
+
+const refusedPageValues: Array<string> = ['https://example.com/news', 'not-a-url']
 
 describe('joomla', () => {
   describe('getFeedHint', () => {
@@ -88,11 +143,9 @@ describe('joomla', () => {
         scheme: 'https',
         host: 'example.com',
         page: 'index.php',
-        query: {
-          option: 'com_content',
-          view: 'category',
-          id: '8',
-        },
+        option: 'com_content',
+        view: 'category',
+        id: '8',
       }
       const expected =
         'https://example.com/index.php?format=feed&type=rss&option=com_content&view=category&id=8'
@@ -105,11 +158,9 @@ describe('joomla', () => {
         scheme: 'https',
         host: 'example.com',
         page: 'index.php',
-        query: {
-          option: 'com_content',
-          view: 'category',
-          id: '8',
-        },
+        option: 'com_content',
+        view: 'category',
+        id: '8',
       }
       const expected =
         'https://example.com/index.php?format=feed&type=atom&option=com_content&view=category&id=8'
@@ -117,19 +168,21 @@ describe('joomla', () => {
       expect(joomla.feeds.getFeedUrl('view', value, 'atom')).toBe(expected)
     })
 
-    it('should return undefined for a query that names the format', () => {
+    it('should leave out a value that is no routing pair', () => {
       const value = {
         scheme: 'https',
         host: 'example.com',
-        page: 'news',
-        query: { format: 'raw' },
+        page: 'index.php',
+        option: 'com_content',
+        limitstart: '10',
       }
+      const expected = 'https://example.com/index.php?format=feed&type=rss&option=com_content'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBeUndefined()
+      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
     })
 
     it('should return undefined for the view feed without a host', () => {
-      const value = { query: { option: 'com_content' } }
+      const value = { option: 'com_content' }
 
       expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBeUndefined()
     })
@@ -171,5 +224,22 @@ describe('joomla', () => {
 
       expect(getMainFeedUrl(value, [joomla])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = joomla.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)(
+      'should return undefined for %s, which names no platform',
+      (value) => {
+        expect(joomla.pages.readUrl(value)).toBeUndefined()
+      },
+    )
   })
 })

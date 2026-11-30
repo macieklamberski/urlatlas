@@ -85,6 +85,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['http://huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['http://www.huffduffer.com/popular/atom', 'https://huffduffer.com/popular/atom'],
+  ['https://huffduffer.com/AliceSmith/rss', 'https://huffduffer.com/alicesmith/rss'],
+  ['https://huffduffer.com/ALICE/collective/json', 'https://huffduffer.com/alice/collective/json'],
 ]
 
 const feedMainUrls = [
@@ -92,7 +94,6 @@ const feedMainUrls = [
   'https://huffduffer.com/popular/atom',
   'https://huffduffer.com/search/rss?q=example+query',
   'https://huffduffer.com/alice/rss',
-  'https://huffduffer.com/AliceSmith/rss',
   'https://huffduffer.com/alice/12345/related/json',
   'https://huffduffer.com/alice/collective/atom',
 ]
@@ -247,9 +248,9 @@ describe('huffduffer', () => {
       expect(huffduffer.feeds.getFeedUrl('huffduffs', value, format)).toBe(expected)
     })
 
-    it('should keep the letter case of a username', () => {
+    it('should write a username in lowercase', () => {
       const value = { username: 'AliceSmith' }
-      const expected = 'https://huffduffer.com/AliceSmith/rss'
+      const expected = 'https://huffduffer.com/alicesmith/rss'
 
       expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBe(expected)
     })

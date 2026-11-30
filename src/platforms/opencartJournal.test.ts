@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import type { PageCase } from './cases.js'
 import { opencartJournal } from './opencartJournal.js'
 
 const feedValues: Array<string> = [
@@ -9,6 +11,19 @@ const feedValues: Array<string> = [
   'https://example.com/index.php?route=journal2/blog/feed',
   'https://example.com/shop/index.php?route=journal3/blog/feed',
 ]
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.com/', 'store', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/shop/', 'store', { scheme: 'https', host: 'example.com', base: ['shop'] }],
+  [
+    'https://example.com/shop/index.php?route=common/home',
+    'store',
+    { scheme: 'https', host: 'example.com', base: ['shop'], file: 'index.php' },
+  ],
+  ['http://example.com/shop', 'store', { scheme: 'http', host: 'example.com', file: 'shop' }],
+]
+
+const refusedPageValues: Array<string> = ['https://example.com/shop/', 'not-a-url']
 
 describe('opencartJournal', () => {
   describe('getFeedHint', () => {
@@ -139,5 +154,25 @@ describe('opencartJournal', () => {
 
       expect(getMainFeedUrl(value, [opencartJournal])).toBeUndefined()
     })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = opencartJournal.pages.readUrl(
+        value,
+        options,
+      )
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedPageValues)(
+      'should return undefined for %s, which names no platform',
+      (value) => {
+        expect(opencartJournal.pages.readUrl(value)).toBeUndefined()
+      },
+    )
   })
 })

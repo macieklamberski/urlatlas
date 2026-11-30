@@ -17,13 +17,13 @@ const feeds = feedRows([
   { key: 'folder', main: '{scheme}://{host}{/base*}{/path*}/atom.xml', format: 'atom' },
 ])
 
-// The search page sits under the portal root, at `search` or the view name `@@search`. The site
-// page is the portal root itself.
+// The search page sits under the portal root, at `search` or the view name `@@search`, and its
+// query is the search feed's. The site page is the portal root itself.
 const pages = pageRows([
   {
     key: 'search',
-    main: '{scheme}://{host}{/base*}/search',
-    aliases: ['{scheme}://{host}{/base*}/@@search'],
+    main: '{scheme}://{host}{/base*}/search{?query*}',
+    aliases: ['{scheme}://{host}{/base*}/@@search{?query*}'],
   },
   { key: 'site', main: '{scheme}://{host}{/base*}' },
 ])

@@ -5,6 +5,27 @@ import type { PageCase } from './cases.js'
 import { pukiwiki } from './pukiwiki.js'
 
 const anyHostPageCases: Array<PageCase> = [
+  [
+    'http://example.com/wiki/skin/pukiwiki.css',
+    'skin-stylesheet',
+    { scheme: 'http', host: 'example.com', base: ['wiki'] },
+  ],
+  [
+    'http://example.com/skin/pukiwiki.css.php?charset=Shift_JIS',
+    'skin-stylesheet',
+    { scheme: 'http', host: 'example.com' },
+  ],
+  [
+    'http://example.com/css/pukiwiki.css',
+    'stylesheet',
+    { scheme: 'http', host: 'example.com', base: ['css'] },
+  ],
+  ['http://example.com/pukiwiki.css.php', 'stylesheet', { scheme: 'http', host: 'example.com' }],
+  [
+    'http://example.com/wiki/skin/default.css',
+    'skin',
+    { scheme: 'http', host: 'example.com', base: ['wiki'] },
+  ],
   ['http://example.com/wiki/FrontPage/', 'page', { scheme: 'http', host: 'example.com' }],
   ['http://example.com/wiki/', 'page', { scheme: 'http', host: 'example.com' }],
   ['http://example.com/wiki/FrontPage', 'page', { scheme: 'http', host: 'example.com' }],

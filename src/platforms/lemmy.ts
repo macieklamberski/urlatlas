@@ -42,7 +42,12 @@ const feeds = feedRows([
   { key: 'local', main: '{scheme}://{host}{/base*}/feeds/local.xml' },
 ])
 
-const pages = pageRows([])
+// A community and a user page carry their sort and limit in the query, as the home page does.
+const pages = pageRows([
+  { key: 'community', main: '{scheme}://{host}{/base*}/c/{community}{/tail*}{?sort,limit}' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/u/{username}{/tail*}{?sort,limit}' },
+  { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}{?sort,limit}' },
+])
 
 export const lemmy = {
   feeds: defineFeedUrls('lemmy', feeds),

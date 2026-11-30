@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test'
+import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { koha } from './koha.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -44,11 +45,73 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water&count=50&sort_by=acqdate_dsc&format=rss2',
-    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&q=water&count=50&sort_by=acqdate_dsc',
+    'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc&q=water',
   ],
 ]
 
 const feedMainUrls = ['http://example.kohacatalog.com/cgi-bin/koha/opac-news-rss.pl']
+
+const anyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.edu/cgi-bin/koha/opac-search.pl?q=water&q=river&idx=kw',
+    'search',
+    { scheme: 'https', host: 'example.edu', query: { q: ['water', 'river'], idx: 'kw' } },
+  ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-search.pl?q=water&count=20&offset=40&sort_by=title_az&format=rss',
+    'search',
+    {
+      scheme: 'https',
+      host: 'example.edu',
+      count: '20',
+      offset: '40',
+      sort_by: 'title_az',
+      format: 'rss',
+      query: { q: 'water' },
+    },
+  ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-search.pl?limit=itype:BK',
+    'search',
+    { scheme: 'https', host: 'example.edu', query: { limit: 'itype:BK' } },
+  ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-search.pl?idx=kw',
+    'opac',
+    { scheme: 'https', host: 'example.edu', script: 'search' },
+  ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-search.pl',
+    'opac',
+    { scheme: 'https', host: 'example.edu', script: 'search' },
+  ],
+  [
+    'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?op=view&shelfnumber=12',
+    'list',
+    { scheme: 'https', host: 'example.org', base: ['opac'], shelfNumber: '12' },
+  ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-shelves.pl?shelfnumber=favourites',
+    'opac',
+    { scheme: 'https', host: 'example.edu', script: 'shelves' },
+  ],
+  [
+    'https://example.edu/cgi-bin/koha/opac-showreviews.pl',
+    'comments',
+    { scheme: 'https', host: 'example.edu' },
+  ],
+  [
+    'http://example.edu/cgi-bin/koha/opac-detail.pl?biblionumber=7',
+    'opac',
+    { scheme: 'http', host: 'example.edu', script: 'detail' },
+  ],
+]
+
+const refusedAnyHostPageValues: Array<string> = [
+  'https://example.edu/cgi-bin/koha/mainpage.pl',
+  'https://example.edu/opac-main.pl',
+  'not-a-url',
+]
 
 describe('koha', () => {
   describe('getFeedHint', () => {
@@ -133,7 +196,21 @@ describe('koha', () => {
         scheme: 'https',
         host: 'example.kohacatalog.com',
       }
-      const expected = 'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss'
+      const expected =
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc'
+
+      expect(koha.feeds.getFeedUrl('search', value)).toBe(expected)
+    })
+
+    it('should build the search feed of a search page in a folder with its query', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['opac'],
+        query: { q: ['water', 'river'], idx: 'kw' },
+      }
+      const expected =
+        'https://example.org/opac/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc&q=water&q=river&idx=kw'
 
       expect(koha.feeds.getFeedUrl('search', value)).toBe(expected)
     })
@@ -223,8 +300,8 @@ describe('koha', () => {
       }
       const expected: FeedEntry = {
         uri: [
-          'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss',
-          'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss2',
+          'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc',
+          'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss2&count=50&sort_by=acqdate_dsc',
         ],
         hint: { key: 'koha:search' },
       }
@@ -259,7 +336,8 @@ describe('koha', () => {
 
     it('should build the search feed under the scheme and host of a page', () => {
       const value = 'http://example.kohacatalog.com/cgi-bin/koha/opac-main.pl'
-      const expected = 'http://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss'
+      const expected =
+        'http://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc'
       const pageFeeds = koha.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('search')).toBe(expected)
@@ -277,7 +355,7 @@ describe('koha', () => {
 
     it('should keep a search feed already on its main URL', () => {
       const value =
-        'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&idx=ti&q=water&sort_by=relevance'
+        'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&sort_by=relevance&idx=ti&q=water'
 
       expect(getMainFeedUrl(value, [koha])).toBe(value)
     })
@@ -312,6 +390,22 @@ describe('koha', () => {
         'http://example.kohacatalog.com/cgi-bin/koha/opac-shelves.pl?op=view&rss=1&shelfnumber=favourites'
 
       expect(getMainFeedUrl(value, [koha])).toBeUndefined()
+    })
+  })
+
+  describe('pages', () => {
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = koha.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
+      const options = { isAnyHost: true }
+
+      expect(koha.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })
