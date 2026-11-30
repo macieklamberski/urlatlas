@@ -78,12 +78,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.blogs.sapo.pt/tag/ant%C3%B3nio+costa',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'ant%C3%B3nio+costa', scheme: 'https' },
+    { host: 'alice.blogs.sapo.pt', tag: 'ant%C3%B3nio costa', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'fim+de+ano+2010/11', scheme: 'https' },
+    { host: 'alice.blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/TAG/blogs',
@@ -109,7 +109,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.blogs.sapo.pt/tag/don%27t+kill+%28me%29%21',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'don%27t+kill+%28me%29%21', scheme: 'https' },
+    { host: 'alice.blogs.sapo.pt', tag: 'don%27t kill %28me%29%21', scheme: 'https' },
   ],
   ['https://www.alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
 ]

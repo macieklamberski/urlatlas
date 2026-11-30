@@ -1,4 +1,5 @@
-import type { Platform } from '../types.js'
+import { isAnyOf, parseUrl } from 'trousse'
+import type { FeedHint, Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
@@ -60,9 +61,40 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
+const table = defineFeedUrls('redmine', feeds, { hosts, checks })
+
+// The issue list parameters that lay the list out or turn its filters on, so an issues feed with
+// only these holds the same issues. Any other one filters it, as `tracker_id` does in
+// `/issues.atom?set_filter=1&tracker_id=1`.
+const layoutParams = ['sort', 'per_page', 'page', 'c', 'group_by', 't', 'utf8', 'set_filter', 'key']
+
+const getFeedHint = (url: string): FeedHint | undefined => {
+  const hint = table.getFeedHint(url)
+  const parsedUrl = parseUrl(url)
+
+  if (!parsedUrl || (hint?.key !== 'redmine:issues' && hint?.key !== 'redmine:project-issues')) {
+    return hint
+  }
+
+  // A parameter name such as `f[]` or `op[status_id]` is read without its brackets.
+  const isLayoutOnly = [...parsedUrl.searchParams.keys()].every((name) => {
+    return isAnyOf(name.split('[')[0], layoutParams)
+  })
+
+  if (isLayoutOnly) {
+    return hint
+  }
+
+  if (hint.key === 'redmine:project-issues') {
+    return { key: 'redmine:project-filtered-issues' }
+  }
+
+  return { key: 'redmine:filtered-issues' }
+}
+
 export const redmine = {
   hosts,
-  feeds: defineFeedUrls('redmine', feeds, { hosts, checks }),
+  feeds: { ...table, getFeedHint },
   pages: definePageUrls(pages, {
     hosts,
     checks,

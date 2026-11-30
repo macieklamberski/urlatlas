@@ -1,9 +1,11 @@
-import { isAnyOf } from 'trousse'
+import { isAnyOf, isString } from 'trousse'
+import type { UrlValues } from 'urlmason'
 import type { Platform } from '../types.js'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
+import { getHostLabel } from '../utils/values.js'
 
 const hosts = {
   exact: ['users.livejournal.com', 'community.livejournal.com'],
@@ -94,12 +96,33 @@ const pages = pageRows([
   { key: 'journal', main: '{scheme}://{host}{/tail*}' },
 ])
 
+const table = defineFeedUrls('livejournal', feeds, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+// A journal given by name is built on its own subdomain, with `_` in the name written as `-`.
+// LiveJournal redirects a name that starts or ends with `_` to its path on the users host, so its
+// feeds are built there: `_alice_` gives `https://users.livejournal.com/-alice-/data/rss`.
+const getJournalValues = (values: UrlValues): UrlValues => {
+  const { journal, ...otherValues } = values
+
+  if (!isString(journal)) {
+    return values
+  }
+
+  const label = getHostLabel(journal)
+
+  if (label.startsWith('-') || label.endsWith('-')) {
+    return { ...otherValues, host: 'users.livejournal.com', base: [label] }
+  }
+
+  return { ...otherValues, host: `${label}.livejournal.com` }
+}
+
 export const livejournal = {
   hosts,
-  feeds: defineFeedUrls('livejournal', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
+  feeds: withFeedBuildHooks(table, { values: getJournalValues }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
 } satisfies Platform

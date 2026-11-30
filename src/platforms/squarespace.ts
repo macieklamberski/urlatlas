@@ -1,7 +1,9 @@
+import type { UrlReadOptions } from 'urlmason'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { readPlusAsSpace } from '../utils/values.js'
 
 const hosts = { tenant: ['squarespace.com'] }
 
@@ -108,8 +110,37 @@ const pages = pageRows([
   { key: 'collection', main: '{scheme}://{host}/{collection}{/tail*}' },
 ])
 
+const table = defineFeedUrls('squarespace', feeds, { hosts, lenient: { trailingSlash: true } })
+
+// A category or tag path reads as the query does, `+` as a space: `/category/Bible+Talks` and
+// `?category=Bible+Talks` list `Bible Talks`.
+const valueNames = ['category', 'tag']
+
+const readUrl = (url: string, options?: UrlReadOptions) => {
+  return readPlusAsSpace(table.readUrl(url, options), valueNames)
+}
+
+const pageTable = definePageUrls(pages, { hosts, lenient: { fixedCase: true } })
+
+const readPageUrl = (url: string, options?: UrlReadOptions) => {
+  return readPlusAsSpace(pageTable.readUrl(url, options), valueNames)
+}
+
+// ponytail: a path value with `+` is built from its values, so the main URL drops the other query
+// parameters a rewrite keeps. Respell the URL itself if a feed needs one of them.
+const getMainFeedUrl = (url: string): string | undefined => {
+  const match = table.readUrl(url)
+  const read = readPlusAsSpace(match, valueNames)
+
+  if (!read || read === match) {
+    return table.getMainFeedUrl(url)
+  }
+
+  return table.getFeedUrl(read.key, read.values, read.row.format)
+}
+
 export const squarespace = {
   hosts,
-  feeds: defineFeedUrls('squarespace', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  feeds: { ...table, readUrl, getMainFeedUrl },
+  pages: { ...pageTable, readUrl: readPageUrl },
 } satisfies Platform

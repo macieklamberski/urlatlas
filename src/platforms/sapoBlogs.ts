@@ -1,8 +1,10 @@
+import type { UrlReadOptions } from 'urlmason'
 import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
+import { readPlusAsSpace } from '../utils/values.js'
 
 const hosts = { tenant: ['blogs.sapo.pt'] }
 
@@ -31,8 +33,15 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+const pageTable = definePageUrls(pages, { hosts })
+
+// A tag path writes a space as `+`, and the tag feed names the tag in the query.
+const readPageUrl = (url: string, options?: UrlReadOptions) => {
+  return readPlusAsSpace(pageTable.readUrl(url, options), ['tag'])
+}
+
 export const sapoBlogs = {
   hosts,
   feeds: defineFeedUrls('sapo-blogs', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: { ...pageTable, readUrl: readPageUrl },
 } satisfies Platform

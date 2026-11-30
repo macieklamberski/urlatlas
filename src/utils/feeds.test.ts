@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
 import { defineTable, type UrlValue } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedUrlRow, Platform } from '../types.js'
-import { defineFeedUrls, getMainFeedUrl } from './feeds.js'
+import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
 
 const feeds = defineFeedUrls(
   'example',
@@ -2220,5 +2220,78 @@ describe('getMainFeedUrl', () => {
     const platform: Platform = { feeds: wwwPrefixFeeds, pages: defineTable([]) }
 
     expect(getMainFeedUrl(value, [platform])).toBe(expected)
+  })
+})
+
+describe('withFeedBuildHooks', () => {
+  const table = defineFeedUrls(
+    'example',
+    [
+      { key: 'posts', main: '{scheme}://{host}/feed', aliases: ['{scheme}://{host}/rss'] },
+      { key: 'tag', main: '{scheme}://{host}/tag/{tag}/feed' },
+    ],
+    { hosts: { tenant: ['example.net'] } },
+  )
+  const hooked = withFeedBuildHooks(table, {
+    values: (values) => ({ ...values, tag: values.tag ?? 'default' }),
+    url: (url, key) => `${url}#${key}`,
+  })
+
+  it('should build from the values the hook gives', () => {
+    const value = {
+      scheme: 'https',
+      host: 'alice.example.net',
+    }
+    const expected = 'https://alice.example.net/tag/default/feed#tag'
+
+    expect(hooked.getFeedUrl('tag', value)).toBe(expected)
+  })
+
+  it('should respell the URL of an entry', () => {
+    const value = {
+      scheme: 'https',
+      host: 'alice.example.net',
+      tag: 'music',
+    }
+    const expected: FeedEntry = {
+      uri: 'https://alice.example.net/tag/music/feed#tag',
+      hint: { key: 'example:tag' },
+    }
+
+    expect(hooked.getFeedEntry('tag', value)).toEqual(expected)
+  })
+
+  it('should respell each spelling of a feed', () => {
+    const value = {
+      scheme: 'https',
+      host: 'alice.example.net',
+    }
+    const expected: FeedEntry = {
+      uri: ['https://alice.example.net/feed#posts', 'https://alice.example.net/rss#posts'],
+      hint: { key: 'example:posts' },
+    }
+
+    expect(hooked.getFeedSpellings('posts', value)).toEqual(expected)
+  })
+
+  it('should run the hooks on the table of a site', () => {
+    const value = 'https://alice.example.net/about'
+    const expected = 'https://alice.example.net/tag/default/feed#tag'
+    const siteFeeds = hooked.forSite(value)
+
+    expect(siteFeeds?.getFeedUrl('tag', {})).toBe(expected)
+  })
+
+  it('should keep the reads of the table', () => {
+    const value = 'https://alice.example.net/rss'
+    const expected: FeedHint = { key: 'example:posts' }
+
+    expect(hooked.getFeedHint(value)).toEqual(expected)
+  })
+
+  it('should return undefined for a build the values do not fill', () => {
+    const value = { scheme: 'https' }
+
+    expect(hooked.getFeedUrl('tag', value)).toBeUndefined()
   })
 })

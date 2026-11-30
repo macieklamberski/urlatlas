@@ -49,6 +49,29 @@ describe('lemmy', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build a sort in the letter case Lemmy accepts', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        sort: 'topweek',
+      }
+      const expected = 'https://example.com/feeds/all.xml?sort=TopWeek'
+
+      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+    })
+
+    it('should leave out a word that is no sort', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.com',
+        community: 'technology',
+        sort: 'best',
+      }
+      const expected = 'https://example.com/feeds/c/technology.xml'
+
+      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+    })
+
     it('should build the feed of a community with a sort and a limit', () => {
       const value = {
         scheme: 'https',

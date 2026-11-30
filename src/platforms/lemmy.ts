@@ -1,5 +1,7 @@
+import { getAnyOf, isString } from 'trousse'
+import type { UrlValues } from 'urlmason'
 import type { Platform } from '../types.js'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
@@ -49,7 +51,43 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}{?sort,limit}' },
 ])
 
+const table = defineFeedUrls('lemmy', feeds)
+
+// The sorts Lemmy serves, in the one letter case it accepts: `sort=TopWeek` answers the feed and
+// `sort=topweek` a 400.
+const sorts = [
+  'Active',
+  'Hot',
+  'New',
+  'Old',
+  'TopHour',
+  'TopSixHour',
+  'TopTwelveHour',
+  'TopDay',
+  'TopWeek',
+  'TopMonth',
+  'TopThreeMonths',
+  'TopSixMonths',
+  'TopNineMonths',
+  'TopYear',
+  'TopAll',
+  'Controversial',
+  'Scaled',
+  'MostComments',
+  'NewComments',
+]
+
+// A sort in any letter case is built in Lemmy's, and a word that is no sort is left out, so the
+// row without a sort is built.
+const getSortValues = (values: UrlValues): UrlValues => {
+  if (!isString(values.sort)) {
+    return values
+  }
+
+  return { ...values, sort: getAnyOf(values.sort, sorts) }
+}
+
 export const lemmy = {
-  feeds: defineFeedUrls('lemmy', feeds),
+  feeds: withFeedBuildHooks(table, { values: getSortValues }),
   pages: definePageUrls(pages),
 } satisfies Platform
