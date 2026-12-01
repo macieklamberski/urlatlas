@@ -8,12 +8,12 @@ A list of URL rules for platforms like YouTube, Substack and WordPress.com. Use 
 
 Each kind of URL is a table of its own on the platform:
 
-| Kind | What it answers | Since |
-|---|---|---|
-| `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it | 1.0 |
-| `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed | 1.0 |
-| `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders | 1.1 |
-| `embeds` | Which player URL plays a video, a track or a post | planned for 1.2 |
+| Kind | What it answers |
+|---|---|
+| `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it |
+| `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
+| `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
+| `embeds` | Which player URL plays a video, a track or a post |
 
 ## Usage
 
