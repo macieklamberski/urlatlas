@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
 import { defineTable, type UrlValue } from 'urlmason'
-import type { FeedEntry, FeedHint, FeedUrlRow, PlatformTables } from '../types.js'
+import type { FeedEntry, FeedHint, FeedUrlRow } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
+import { definePlatform } from './platforms.js'
 
 const feeds = defineFeedUrls(
   'example',
@@ -2181,16 +2182,16 @@ describe('getMainFeedUrl', () => {
       aliases: ['https://feeds.example.com/users/{userId}'],
     },
   ]
-  const checked: PlatformTables = {
+  const checked = definePlatform({
     feeds: defineFeedUrls('example', rows, {
       checks: { userId: (value) => includesAnyOf(value, 'example:users:') },
     }),
     pages: defineTable([]),
-  }
-  const unchecked: PlatformTables = {
+  })
+  const unchecked = definePlatform({
     feeds: defineFeedUrls('example', rows),
     pages: defineTable([]),
-  }
+  })
 
   it('should write an alias a platform claims as its main URL', () => {
     const value = 'https://feeds.example.com/users/example:users:123'
@@ -2221,7 +2222,7 @@ describe('getMainFeedUrl', () => {
   it('should drop www in front of a tenant', () => {
     const value = 'https://www.alice.example.net/feed'
     const expected = 'https://alice.example.net/feed'
-    const platform: PlatformTables = { feeds: wwwPrefixFeeds, pages: defineTable([]) }
+    const platform = definePlatform({ feeds: wwwPrefixFeeds, pages: defineTable([]) })
 
     expect(getMainFeedUrl(value, [platform])).toBe(expected)
   })

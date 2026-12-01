@@ -1,11 +1,9 @@
-import type { Platform, PlatformTables } from '../types.js'
+import type { Platform, PlatformBase } from '../types.js'
 
 // A platform from its tables, with the host check that covers its feed and page tables both.
-export const definePlatform = <const Tables extends PlatformTables>(
-  tables: Tables,
-): Tables & Pick<Platform, 'isOwnHost'> => {
+export const definePlatform = <const Base extends PlatformBase>(base: Base): Platform<Base> => {
   return {
-    ...tables,
-    isOwnHost: (url) => tables.feeds.isOwnHost(url) || tables.pages.isOwnHost(url),
+    ...base,
+    isOwnHost: (url) => base.feeds.isOwnHost(url) || base.pages.isOwnHost(url),
   }
 }

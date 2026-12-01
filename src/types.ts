@@ -60,28 +60,30 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   ) => Pick<FeedUrlTable<Key, Row>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
 }
 
-// The tables of a platform, as its file writes them. `definePlatform` turns them into a platform.
-export type PlatformTables = {
+// The tables of a platform, as its file writes them. A table takes only its own keys, so only a
+// table of no keys stands for every table, and what a table reads comes back under any key.
+export type PlatformBase = {
   hosts?: UrlHosts
-  // A table takes only its own keys, so only a table of no keys stands for every table. What a
-  // table reads comes back under any key.
   feeds: Omit<FeedUrlTable<never>, 'rows' | 'readUrl'> & {
     rows: Array<FeedUrlRow>
     readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<string, FeedUrlRow> | undefined
   }
   // The sites of the platform, each row an origin and the rest of a URL behind it, for the host
   // and scheme facts that hold on every page and not only on a feed.
-  sites?: Pick<UrlTable<string, UrlRow>, 'getMainUrl'>
+  sites?: AnyUrlTable
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
-  pages: Pick<UrlTable<string, UrlRow>, 'readUrl' | 'isOwnHost'>
-  // The player URLs of the platform's embed code, each row one kind of player. A table takes only
-  // its own keys, so only a table of no keys stands for every table.
-  players?: Pick<UrlTable<never, UrlRow>, 'buildUrl' | 'getMainUrl'> & {
-    readUrl: (url: string) => UrlMatch<string, UrlRow> | undefined
-  }
+  pages: AnyUrlTable
+  // The player URLs of the platform's embed code, each row one kind of player.
+  players?: AnyUrlTable
 }
 
-export type Platform = PlatformTables & {
+type AnyUrlTable = Omit<UrlTable<never, UrlRow>, 'rows' | 'readUrl'> & {
+  rows: Array<UrlRow>
+  readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<string, UrlRow> | undefined
+}
+
+// A platform, its tables and the host check `definePlatform` adds. With no argument, any platform.
+export type Platform<Base extends PlatformBase = PlatformBase> = Base & {
   // Whether a URL is on a host the platform's feed or page table takes.
   isOwnHost: (url: string) => boolean
 }
