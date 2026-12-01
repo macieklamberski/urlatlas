@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
@@ -32,7 +32,7 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.tumblr.com{/tail*}' },
 ])
 
-export const tumblr = {
+export const tumblr = definePlatform({
   hosts,
   feeds: defineFeedUrls('tumblr', feeds, {
     hosts: { tenant: hosts.tenant },
@@ -43,4 +43,4 @@ export const tumblr = {
     hosts: { tenant: hosts.tenant },
     checks,
   }),
-} satisfies Platform
+})

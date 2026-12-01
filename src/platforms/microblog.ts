@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['micro.blog'] }
@@ -39,8 +39,8 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{username}.{domain}{/tail*}' },
 ])
 
-export const microblog = {
+export const microblog = definePlatform({
   hosts,
   feeds: defineFeedUrls('microblog', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

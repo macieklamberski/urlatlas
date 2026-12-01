@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Unverified: cn.bing.com redirects to www.bing.com outside China, so its feed was never read.
@@ -19,11 +19,11 @@ const pages = pageRows([
   { key: 'news', main: '{scheme}://{host}/news/search?q={query}' },
 ])
 
-export const bing = {
+export const bing = definePlatform({
   hosts,
   feeds: defineFeedUrls('bing', feeds, {
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
   pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

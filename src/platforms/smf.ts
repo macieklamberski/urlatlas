@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -33,7 +33,7 @@ const pages = pageRows([
   { key: 'script', main: '{scheme}://{host}{/base*}' },
 ])
 
-export const smf = {
+export const smf = definePlatform({
   feeds: defineFeedUrls('smf', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

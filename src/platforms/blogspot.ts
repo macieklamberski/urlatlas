@@ -1,9 +1,10 @@
 import { parseUrl } from 'trousse'
 import type { UrlTableOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
-import type { FeedHint, Platform } from '../types.js'
+import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 import { altFeedQuery, blogger, feedQuery } from './blogger.js'
@@ -293,7 +294,7 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const blogspot = {
+export const blogspot = definePlatform({
   hosts,
   feeds: withBloggerFeedHint(defineFeedUrls('blogspot', feeds, options)),
   sites: defineTable(sites, { hosts, lenient: { tenantWww: true, slashRun: true } }),
@@ -301,4 +302,4 @@ export const blogspot = {
     hosts,
     checks,
   }),
-} satisfies Platform
+})

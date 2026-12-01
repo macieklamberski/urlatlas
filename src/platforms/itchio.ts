@@ -1,7 +1,7 @@
 import { isAnyOf } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['itch.io'] }
@@ -115,8 +115,8 @@ const pages = pageRows([
   { key: 'creator', main: '{scheme}://{creator}.{domain}' },
 ])
 
-export const itchio = {
+export const itchio = definePlatform({
   hosts,
   feeds: defineFeedUrls('itchio', feeds, { hosts, checks: { section: isSection } }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

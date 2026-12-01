@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
@@ -17,8 +17,8 @@ const feeds = feedRows([
 // Every page of the site offers the same site-wide feeds.
 const pages = pageRows([{ key: 'home', main: '{scheme}://{host}{/tail*}' }])
 
-export const dasauge = {
+export const dasauge = definePlatform({
   hosts,
   feeds: defineFeedUrls('dasauge', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows, playerRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
@@ -70,9 +70,9 @@ const playerOptions = {
   isQueryKept: false,
 }
 
-export const buzzsprout = {
+export const buzzsprout = definePlatform({
   hosts,
   feeds: defineFeedUrls('buzzsprout', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
   players: defineTable(players, playerOptions),
-} satisfies Platform
+})

@@ -1,7 +1,7 @@
 import { getSubdomain, isHostOf, isRegion, parseUrl } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -45,8 +45,8 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
 ])
 
-export const pinterest = {
+export const pinterest = definePlatform({
   hosts,
   feeds: defineFeedUrls('pinterest', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

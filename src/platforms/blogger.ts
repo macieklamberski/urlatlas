@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
@@ -62,9 +62,9 @@ const sites = pageRows([
 
 const pages = pageRows([])
 
-export const blogger = {
+export const blogger = definePlatform({
   hosts,
   feeds: defineFeedUrls('blogger', feeds, { isQueryKept: false }),
   sites: defineTable(sites),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

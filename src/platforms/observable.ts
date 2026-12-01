@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
@@ -36,8 +36,8 @@ const pages = pageRows([
   { key: 'user', main: 'https://observablehq.com/@{owner}{/tail*}' },
 ])
 
-export const observable = {
+export const observable = definePlatform({
   hosts,
   feeds: defineFeedUrls('observable', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

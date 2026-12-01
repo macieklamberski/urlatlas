@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -39,8 +39,8 @@ const pages = pageRows([
   { key: 'home', main: 'https://www.behance.net{/tail*}' },
 ])
 
-export const behance = {
+export const behance = definePlatform({
   hosts,
   feeds: defineFeedUrls('behance', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['pinboard.in', 'www.pinboard.in'] }
@@ -60,7 +60,7 @@ const pages = pageRows([
   { key: 'popular', main: 'https://pinboard.in{/tail*}' },
 ])
 
-export const pinboard = {
+export const pinboard = definePlatform({
   hosts,
   feeds: defineFeedUrls('pinboard', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, {
@@ -68,4 +68,4 @@ export const pinboard = {
     checks,
     lenient: { trailingSlash: true },
   }),
-} satisfies Platform
+})

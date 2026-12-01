@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['nebula.tv', 'www.nebula.tv'] }
@@ -39,8 +39,8 @@ const pages = pageRows([
   { key: 'channel', main: 'https://nebula.tv/{slug}{/tail*}' },
 ])
 
-export const nebula = {
+export const nebula = definePlatform({
   hosts,
   feeds: defineFeedUrls('nebula', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

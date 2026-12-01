@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
@@ -155,7 +155,7 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const dspace = {
+export const dspace = definePlatform({
   feeds: defineFeedUrls('dspace', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

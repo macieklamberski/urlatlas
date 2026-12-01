@@ -5,8 +5,8 @@ import type {
   FeedHint,
   FeedUrlRow,
   FeedUrlTable,
-  Platform,
   PlatformTableOptions,
+  PlatformTables,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
 
@@ -183,7 +183,10 @@ export const withFeedBuildHooks = <Key extends string, Row>(
 }
 
 // The main URL of a feed, from the first platform whose table reads the URL.
-export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string | undefined => {
+export const getMainFeedUrl = (
+  url: string,
+  platforms: Array<PlatformTables>,
+): string | undefined => {
   for (const platform of platforms) {
     if (platform.feeds.readUrl(url)) {
       return platform.feeds.getMainFeedUrl(url)
@@ -193,7 +196,10 @@ export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string 
 
 // A URL of any page on the main host and scheme of its site, from the first platform whose sites
 // read it.
-export const getMainSiteUrl = (url: string, platforms: Array<Platform>): string | undefined => {
+export const getMainSiteUrl = (
+  url: string,
+  platforms: Array<PlatformTables>,
+): string | undefined => {
   for (const platform of platforms) {
     const mainUrl = platform.sites?.getMainUrl(url)
 
@@ -201,10 +207,4 @@ export const getMainSiteUrl = (url: string, platforms: Array<Platform>): string 
       return mainUrl
     }
   }
-}
-
-// Whether a URL is on a host of a platform, as its feed or page table reads hosts. A host given as
-// a check function is matched too, which a plain list of hosts cannot say.
-export const isPlatformHost = (url: string, platform: Platform): boolean => {
-  return platform.feeds.isOwnHost(url) || platform.pages.isOwnHost(url)
 }

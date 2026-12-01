@@ -1,7 +1,7 @@
 import { isLocale } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['instatus.com'] }
@@ -31,8 +31,8 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://instatus.com{/tail*}' },
 ])
 
-export const instatus = {
+export const instatus = definePlatform({
   hosts,
   feeds: defineFeedUrls('instatus', feeds, { hosts, checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

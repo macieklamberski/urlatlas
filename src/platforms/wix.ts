@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Wix Studio serves its free sites the same way, under a path on `{account}.wixstudio.com`.
@@ -24,8 +24,8 @@ const pages = pageRows([
   { key: 'asset', main: '{scheme}://static.parastorage.com{/tail*}' },
 ])
 
-export const wix = {
+export const wix = definePlatform({
   hosts,
   feeds: defineFeedUrls('wix', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

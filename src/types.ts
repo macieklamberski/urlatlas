@@ -60,7 +60,8 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   ) => Pick<FeedUrlTable<Key, Row>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
 }
 
-export type Platform = {
+// The tables of a platform, as its file writes them. `definePlatform` turns them into a platform.
+export type PlatformTables = {
   hosts?: UrlHosts
   // A table takes only its own keys, so only a table of no keys stands for every table. What a
   // table reads comes back under any key.
@@ -78,4 +79,9 @@ export type Platform = {
   players?: Pick<UrlTable<never, UrlRow>, 'buildUrl' | 'getMainUrl'> & {
     readUrl: (url: string) => UrlMatch<string, UrlRow> | undefined
   }
+}
+
+export type Platform = PlatformTables & {
+  // Whether a URL is on a host the platform's feed or page table takes.
+  isOwnHost: (url: string) => boolean
 }

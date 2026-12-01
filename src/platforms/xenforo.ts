@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A forum path is its slug and its numeric id, as `general.2`.
@@ -37,7 +37,7 @@ const pages = pageRows([
   { key: 'board', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const xenforo = {
+export const xenforo = definePlatform({
   feeds: defineFeedUrls('xenforo', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

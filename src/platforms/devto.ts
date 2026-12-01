@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['dev.to', 'www.dev.to'] }
@@ -27,8 +27,8 @@ const pages = pageRows([
   { key: 'profile', main: 'https://dev.to/{owner}{/tail*}' },
 ])
 
-export const devto = {
+export const devto = definePlatform({
   hosts,
   feeds: defineFeedUrls('devto', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

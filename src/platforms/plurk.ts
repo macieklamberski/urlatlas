@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -33,8 +33,8 @@ const pages = pageRows([
   { key: 'user', main: 'https://plurk.com/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
-export const plurk = {
+export const plurk = definePlatform({
   hosts,
   feeds: defineFeedUrls('plurk', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

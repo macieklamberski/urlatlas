@@ -1,8 +1,8 @@
 import type { UrlReadOptions } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { flattenPathPairs, type PathPair, parsePathPairs } from '../utils/pairs.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -118,7 +118,7 @@ const getMainFeedUrl = (url: string, options?: UrlReadOptions): string | undefin
   return table.getFeedUrl(match.key, { ...match.values, pairs: flattenPathPairs(mainPairs) })
 }
 
-export const opus = {
+export const opus = definePlatform({
   feeds: { ...table, getMainFeedUrl },
   pages: definePageUrls(pages),
-} satisfies Platform
+})

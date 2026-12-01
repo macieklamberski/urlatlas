@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Mastodon is self-hosted and known only by its page marker, so nothing in a feed URL names it and
@@ -73,7 +73,7 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
-export const mastodon = {
+export const mastodon = definePlatform({
   feeds: defineFeedUrls('mastodon', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

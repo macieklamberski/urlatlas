@@ -1,7 +1,7 @@
 import type { UrlTableOptions } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -37,8 +37,8 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const fc2 = {
+export const fc2 = definePlatform({
   hosts,
   feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
   pages: definePageUrls(pages, { ...options, checks }),
-} satisfies Platform
+})

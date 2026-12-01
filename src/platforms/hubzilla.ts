@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A hub is self-hosted on any domain, so the table only builds its feed.
@@ -14,7 +14,7 @@ const pages = pageRows([
   { key: 'channel', main: '{scheme}://{host}{/base*}/@{channel}{/tail*}' },
 ])
 
-export const hubzilla = {
+export const hubzilla = definePlatform({
   feeds: defineFeedUrls('hubzilla', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

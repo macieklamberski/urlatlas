@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['statuspage.io'] }
@@ -14,8 +14,8 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
-export const statuspage = {
+export const statuspage = definePlatform({
   hosts,
   feeds: defineFeedUrls('statuspage', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

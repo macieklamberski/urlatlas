@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
@@ -23,8 +23,8 @@ const pages = pageRows([
   { key: 'show', main: 'https://art19.com/shows/{slug}{/tail*}', checks: { slug: isPageSlug } },
 ])
 
-export const art19 = {
+export const art19 = definePlatform({
   hosts,
   feeds: defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

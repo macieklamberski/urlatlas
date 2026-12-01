@@ -281,6 +281,8 @@ export type {
   FeedUrlTable,
   Platform,
   PlatformTableOptions,
+  PlatformTables,
 } from './types.js'
-export { defineFeedUrls, getMainFeedUrl, getMainSiteUrl, isPlatformHost } from './utils/feeds.js'
+export { defineFeedUrls, getMainFeedUrl, getMainSiteUrl } from './utils/feeds.js'
 export { definePageUrls } from './utils/pages.js'
+export { definePlatform } from './utils/platforms.js'

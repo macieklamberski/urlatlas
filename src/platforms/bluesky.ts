@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows, playerRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
@@ -25,9 +25,9 @@ const players = playerRows([
   { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
 ])
 
-export const bluesky = {
+export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts }),
   players: defineTable(players),
-} satisfies Platform
+})

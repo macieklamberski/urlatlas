@@ -1,7 +1,7 @@
 import { stripWww } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 
@@ -134,7 +134,7 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{domain}{/tail*}' },
 ])
 
-export const forumotion = {
+export const forumotion = definePlatform({
   hosts,
   // Forumotion's own site serves no board feed, so the feed table reads a board's host alone.
   feeds: defineFeedUrls('forumotion', feeds, {
@@ -142,4 +142,4 @@ export const forumotion = {
     lenient: { trailingSlash: true },
   }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows, playerRows } from '../utils/rows.js'
 
 const hosts = {
@@ -74,9 +74,9 @@ const players = playerRows([
   },
 ])
 
-export const acast = {
+export const acast = definePlatform({
   hosts,
   feeds: defineFeedUrls('acast', feeds),
   pages: definePageUrls(pages),
   players: defineTable(players, { checks: playerChecks }),
-} satisfies Platform
+})

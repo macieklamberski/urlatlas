@@ -1,7 +1,7 @@
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows, playerRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
@@ -37,9 +37,9 @@ const players = playerRows([
   { key: 'show', main: 'https://player.captivate.fm/show/{id}' },
 ])
 
-export const captivate = {
+export const captivate = definePlatform({
   hosts,
   feeds: defineFeedUrls('captivate', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
   players: defineTable(players, { checks: playerChecks }),
-} satisfies Platform
+})

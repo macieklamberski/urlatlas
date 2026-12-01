@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A server is self-hosted on any domain, so the table only builds its feeds.
@@ -18,7 +18,7 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/~{username}{/tail*}' },
 ])
 
-export const friendica = {
+export const friendica = definePlatform({
   feeds: defineFeedUrls('friendica', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

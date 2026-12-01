@@ -1,7 +1,7 @@
 import type { UrlReadOptions } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { readPlusAsSpace } from '../utils/values.js'
 
@@ -32,8 +32,8 @@ const readPageUrl = (url: string, options?: UrlReadOptions) => {
   return readPlusAsSpace(pageTable.readUrl(url, options), ['topic'])
 }
 
-export const bloggerDe = {
+export const bloggerDe = definePlatform({
   hosts,
   feeds: defineFeedUrls('blogger-de', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: { ...pageTable, readUrl: readPageUrl },
-} satisfies Platform
+})

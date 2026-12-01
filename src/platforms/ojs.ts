@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // OJS is self-hosted and known only by its page marker, so nothing in a feed URL names it and the
@@ -47,7 +47,7 @@ const pages = pageRows([
   },
 ])
 
-export const ojs = {
+export const ojs = definePlatform({
   feeds: defineFeedUrls('ojs', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

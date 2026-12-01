@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['w.atwiki.jp'] }
@@ -19,8 +19,8 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}{/tail*}' }])
 
-export const atwiki = {
+export const atwiki = definePlatform({
   hosts,
   feeds: defineFeedUrls('atwiki', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

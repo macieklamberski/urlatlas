@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['podomatic.com', 'www.podomatic.com'], tenant: ['podomatic.com'] }
@@ -21,8 +21,8 @@ const pages = pageRows([
   { key: 'podcast', main: 'https://www.podomatic.com/podcasts/{show}{/tail*}' },
 ])
 
-export const podomatic = {
+export const podomatic = definePlatform({
   hosts,
   feeds: defineFeedUrls('podomatic', feeds, { hosts: { tenant: hosts.tenant } }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
-} satisfies Platform
+})

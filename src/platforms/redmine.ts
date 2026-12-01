@@ -1,7 +1,8 @@
 import { isAnyOf, parseUrl } from 'trousse'
-import type { FeedHint, Platform } from '../types.js'
+import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -92,7 +93,7 @@ const getFeedHint = (url: string): FeedHint | undefined => {
   return { key: 'redmine:filtered-issues' }
 }
 
-export const redmine = {
+export const redmine = definePlatform({
   hosts,
   feeds: { ...table, getFeedHint },
   pages: definePageUrls(pages, {
@@ -100,4 +101,4 @@ export const redmine = {
     checks,
     lenient: { fixedCase: true, trailingSlash: true },
   }),
-} satisfies Platform
+})

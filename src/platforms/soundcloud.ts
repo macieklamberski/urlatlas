@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -38,8 +38,8 @@ const pages = pageRows([
   },
 ])
 
-export const soundcloud = {
+export const soundcloud = definePlatform({
   hosts,
   feeds: defineFeedUrls('soundcloud', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

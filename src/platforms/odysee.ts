@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
@@ -27,8 +27,8 @@ const pages = pageRows([
   { key: 'channel', main: 'https://odysee.com/@{name}{/tail*}' },
 ])
 
-export const odysee = {
+export const odysee = definePlatform({
   hosts,
   feeds: defineFeedUrls('odysee', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

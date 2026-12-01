@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
 import { defineTable, type UrlValue } from 'urlmason'
-import type { FeedEntry, FeedHint, FeedUrlRow, Platform } from '../types.js'
-import { defineFeedUrls, getMainFeedUrl, isPlatformHost, withFeedBuildHooks } from './feeds.js'
+import type { FeedEntry, FeedHint, FeedUrlRow, PlatformTables } from '../types.js'
+import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
 
 const feeds = defineFeedUrls(
   'example',
@@ -2181,13 +2181,13 @@ describe('getMainFeedUrl', () => {
       aliases: ['https://feeds.example.com/users/{userId}'],
     },
   ]
-  const checked: Platform = {
+  const checked: PlatformTables = {
     feeds: defineFeedUrls('example', rows, {
       checks: { userId: (value) => includesAnyOf(value, 'example:users:') },
     }),
     pages: defineTable([]),
   }
-  const unchecked: Platform = {
+  const unchecked: PlatformTables = {
     feeds: defineFeedUrls('example', rows),
     pages: defineTable([]),
   }
@@ -2221,7 +2221,7 @@ describe('getMainFeedUrl', () => {
   it('should drop www in front of a tenant', () => {
     const value = 'https://www.alice.example.net/feed'
     const expected = 'https://alice.example.net/feed'
-    const platform: Platform = { feeds: wwwPrefixFeeds, pages: defineTable([]) }
+    const platform: PlatformTables = { feeds: wwwPrefixFeeds, pages: defineTable([]) }
 
     expect(getMainFeedUrl(value, [platform])).toBe(expected)
   })
@@ -2297,39 +2297,5 @@ describe('withFeedBuildHooks', () => {
     const value = { scheme: 'https' }
 
     expect(hooked.getFeedUrl('tag', value)).toBeUndefined()
-  })
-})
-
-describe('isPlatformHost', () => {
-  const isLabelHost = (host: string) => host.endsWith('.example.org')
-  const platform: Platform = {
-    feeds: defineFeedUrls('example', [{ key: 'posts', main: 'https://example.com/feed' }]),
-    pages: defineTable([{ key: 'tenant', main: '{scheme}://{host}{/tail*}' }], {
-      hosts: { exact: [isLabelHost] },
-    }),
-  }
-
-  it('should return true for a host of a feed row', () => {
-    const value = 'https://example.com/about'
-
-    expect(isPlatformHost(value, platform)).toBe(true)
-  })
-
-  it('should return true for a host a check function takes', () => {
-    const value = 'https://alice.example.org/'
-
-    expect(isPlatformHost(value, platform)).toBe(true)
-  })
-
-  it('should return false for a host of no table', () => {
-    const value = 'https://example.net/feed'
-
-    expect(isPlatformHost(value, platform)).toBe(false)
-  })
-
-  it('should return false for a value that is not a URL', () => {
-    const value = 'not a url'
-
-    expect(isPlatformHost(value, platform)).toBe(false)
   })
 })

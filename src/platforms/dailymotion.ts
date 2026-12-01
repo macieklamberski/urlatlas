@@ -1,8 +1,8 @@
 import { isLocale, isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows, playerRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -121,9 +121,9 @@ const playerOptions = {
   isQueryKept: false,
 }
 
-export const dailymotion = {
+export const dailymotion = definePlatform({
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
   players: defineTable(players, playerOptions),
-} satisfies Platform
+})
