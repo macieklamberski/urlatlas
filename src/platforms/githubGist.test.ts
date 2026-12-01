@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { githubGist } from './githubGist.js'
@@ -227,7 +227,7 @@ describe('githubGist', () => {
   describe('getFeedSpellings', () => {
     it('should return the gists feed at /{username}.atom and at /forks.atom', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://gist.github.com/alice.atom', 'https://gist.github.com/alice/forks.atom'],
         hint: { key: 'github-gist:gists' },
       }

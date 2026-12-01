@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { firstory } from './firstory.js'
@@ -126,7 +126,7 @@ describe('firstory', () => {
   describe('getFeedSpellings', () => {
     it('should return the show feed on the feed host and on both open hosts', () => {
       const value = { cuid: 'ckabcdefgh0123456789klmno' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno',
           'https://open.firstory.me/rss/user/ckabcdefgh0123456789klmno',

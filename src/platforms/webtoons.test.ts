@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { webtoons } from './webtoons.js'
@@ -280,7 +280,7 @@ describe('webtoons', () => {
         name: 'example-series',
         titleNo: '97265',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265',
           'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=97265',

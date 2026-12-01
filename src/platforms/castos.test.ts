@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { castos } from './castos.js'
@@ -168,7 +168,7 @@ describe('castos', () => {
     it('should return the podcast feed on feeds.castos.com and on the show site', () => {
       const value = 'https://my-show.castos.com/'
       const params = { feedId: 'x8k2p' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://feeds.castos.com/x8k2p', 'https://my-show.castos.com/feed'],
         hint: { key: 'castos:podcast' },
       }

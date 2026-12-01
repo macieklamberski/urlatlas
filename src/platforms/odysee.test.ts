@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { odysee } from './odysee.js'
@@ -193,7 +193,7 @@ describe('odysee', () => {
       const value = odysee.feeds.getFeedSpellings('videos', {
         values: { name: 'alice', claimId: 'f' },
       })
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://odysee.com/$/rss/@alice:f', 'https://odysee.com/$/rss/@alice/f'],
         hint: { key: 'odysee:videos' },
       }

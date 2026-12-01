@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { goope } from './goope.js'
@@ -243,7 +243,7 @@ describe('goope', () => {
         site: 'example',
         templateId: '123456',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://r.goope.jp/example/feed.rss',
           'https://r.goope.jp/example/t_123456/feed.rss',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { podomatic } from './podomatic.js'
@@ -152,7 +152,7 @@ describe('podomatic', () => {
   describe('getFeedSpellings', () => {
     it('should return the show feed and its archive spelling', () => {
       const value = 'https://example-show.podomatic.com/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example-show.podomatic.com/rss2.xml',
           'https://example-show.podomatic.com/archive/rss2.xml',

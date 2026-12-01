@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { soundcloud } from './soundcloud.js'
@@ -191,7 +191,7 @@ describe('soundcloud', () => {
   describe('getFeedSpellings', () => {
     it('should return the tracks feed with and without sounds.rss', () => {
       const value = { userId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss',
           'https://feeds.soundcloud.com/users/soundcloud:users:12345',
@@ -204,7 +204,7 @@ describe('soundcloud', () => {
 
     it('should return the playlist feed under sets and under playlists', () => {
       const value = { playlistId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss',
           'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345',

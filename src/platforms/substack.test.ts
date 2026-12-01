@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { substack } from './substack.js'
@@ -447,7 +447,7 @@ describe('substack', () => {
         scheme: 'https',
         host: 'example.substack.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.substack.com/feed',
           'https://example.substack.com/feed.xml',
@@ -516,7 +516,7 @@ describe('substack', () => {
     it('should return the podcast feed on the API host and on the publication host', () => {
       const value = 'https://example.substack.com/podcast'
       const params = { publication: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://api.substack.com/feed/podcast/12345.rss',
           'https://example.substack.com/feed/podcast/12345.rss',
@@ -534,7 +534,7 @@ describe('substack', () => {
         publication: '12345',
         section: '678',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://api.substack.com/feed/podcast/12345/s/678.rss',
           'https://example.substack.com/feed/podcast/12345/s/678.rss',

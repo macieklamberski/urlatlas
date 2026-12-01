@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { medium } from './medium.js'
@@ -322,7 +322,7 @@ describe('medium', () => {
   describe('getFeedSpellings', () => {
     it('should return both spellings of a user feed, the main URL first', () => {
       const value = { username: 'carol' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://medium.com/@carol/feed', 'https://medium.com/feed/@carol'],
         hint: { key: 'medium:posts' },
       }

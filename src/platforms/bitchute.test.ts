@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bitchute } from './bitchute.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
@@ -130,7 +130,7 @@ describe('bitchute', () => {
   describe('getFeedSpellings', () => {
     it('should return the api feed and the www feed that redirects to it', () => {
       const value = { channel: 'alicechannel' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
           'https://www.bitchute.com/feeds/rss/channel/alicechannel/',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { openedition } from './openedition.js'
@@ -335,7 +335,7 @@ describe('openedition', () => {
   describe('getFeedSpellings', () => {
     it('should return the documents feed at backend, backend.html and the journal home', () => {
       const value = { journal: 'example' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://journals.openedition.org/example/backend?format=rssdocuments',
           'https://journals.openedition.org/example/backend.html?format=rssdocuments',

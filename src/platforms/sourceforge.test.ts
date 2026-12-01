@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { sourceforge } from './sourceforge.js'
@@ -754,7 +754,7 @@ describe('sourceforge', () => {
   describe('getFeedSpellings', () => {
     it('should return the RSS activity feed with and without the rss extension', () => {
       const value = { project: 'example' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://sourceforge.net/p/example/activity/feed',
           'https://sourceforge.net/p/example/activity/feed.rss',
@@ -785,7 +785,7 @@ describe('sourceforge', () => {
 
     it('should return the RSS bugs feed with the rss extension first', () => {
       const value = { project: 'example' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://sourceforge.net/p/example/bugs/feed.rss',
           'https://sourceforge.net/p/example/bugs/feed',
@@ -800,7 +800,7 @@ describe('sourceforge', () => {
 
     it('should return the files feed with and without the root folder path', () => {
       const value = { project: 'example' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://sourceforge.net/projects/example/rss',
           'https://sourceforge.net/projects/example/rss?path=/',

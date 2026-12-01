@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cases.js'
@@ -211,7 +211,7 @@ describe('captivate', () => {
     it('should return the podcast feed on feeds.captivate.fm and on the show host of a page', () => {
       const value = 'https://bobcast.captivate.fm/'
       const params = { slug: 'bobcast' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://feeds.captivate.fm/bobcast/', 'https://bobcast.captivate.fm/feed'],
         hint: { key: 'captivate:podcast' },
       }

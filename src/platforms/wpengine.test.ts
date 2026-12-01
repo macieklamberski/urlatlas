@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { wpengine } from './wpengine.js'
@@ -93,7 +93,7 @@ describe('wpengine', () => {
         scheme: 'https',
         host: 'example.wpenginepowered.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.wpenginepowered.com/feed/atom/',
           'https://example.wpenginepowered.com/?feed=atom',

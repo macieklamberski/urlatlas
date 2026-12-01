@@ -10,6 +10,7 @@ export type {
   FeedEntry,
   FeedFormat,
   FeedHint,
+  FeedSpellings,
   FeedUrlTable,
   Platform,
 } from './types.js'

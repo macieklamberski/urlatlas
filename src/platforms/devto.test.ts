@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { devto } from './devto.js'
@@ -181,7 +181,7 @@ describe('devto', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the community feed at /feed and at /rss', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://dev.to/feed', 'https://dev.to/rss'],
         hint: { key: 'devto:community' },
       }

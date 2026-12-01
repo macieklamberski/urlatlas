@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FeedEntry, FeedHint } from '../types.js'
+import type { FaviconEntry, FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { reddit } from './reddit.js'
@@ -724,7 +724,7 @@ describe('reddit', () => {
   describe('getFeedSpellings', () => {
     it('should return both www spellings of a subreddit feed, the main URL first', () => {
       const value = { subreddit: 'examplesub' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.reddit.com/r/examplesub/.rss',
           'https://www.reddit.com/r/examplesub.rss',

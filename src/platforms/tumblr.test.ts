@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { tumblr } from './tumblr.js'
@@ -242,7 +242,7 @@ describe('tumblr', () => {
 
     it('should return the podcast feed at /podcast and at /podcast/rss', () => {
       const value = 'https://example.tumblr.com/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.tumblr.com/podcast', 'https://example.tumblr.com/podcast/rss'],
         hint: { key: 'tumblr:podcast' },
       }

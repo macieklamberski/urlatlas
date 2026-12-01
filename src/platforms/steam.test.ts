@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { steam } from './steam.js'
@@ -295,7 +295,7 @@ describe('steam', () => {
   describe('getFeedSpellings', () => {
     it('should return the app news feed under news and under newshub', () => {
       const value = { appId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://store.steampowered.com/feeds/news/app/12345/',
           'https://store.steampowered.com/feeds/newshub/app/12345',
@@ -308,7 +308,7 @@ describe('steam', () => {
 
     it('should return the group news feed under news and under newshub', () => {
       const value = { clanId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://store.steampowered.com/feeds/news/group/12345',
           'https://store.steampowered.com/feeds/newshub/group/12345',
@@ -321,7 +321,7 @@ describe('steam', () => {
 
     it('should return the collection feed under news and under newshub', () => {
       const value = { collection: 'sales' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://store.steampowered.com/feeds/news/collection/sales',
           'https://store.steampowered.com/feeds/newshub/collection/sales',

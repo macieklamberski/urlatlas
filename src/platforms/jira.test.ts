@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jira } from './jira.js'
@@ -512,7 +512,7 @@ describe('jira', () => {
           key: 'ABC',
         },
       })
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://jira.example.org/activity?key=ABC',
           'https://jira.example.org/plugins/servlet/streams?key=ABC',
@@ -530,7 +530,7 @@ describe('jira', () => {
           host: 'jira.example.org',
         },
       })
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://jira.example.org/activity',
           'https://jira.example.org/plugins/servlet/streams',

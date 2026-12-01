@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FaviconSpellings, FeedEntry, FeedHint } from '../types.js'
+import type {
+  FaviconEntry,
+  FaviconSpellings,
+  FeedEntry,
+  FeedHint,
+  FeedSpellings,
+} from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { deviantart } from './deviantart.js'
@@ -332,7 +338,7 @@ describe('deviantart', () => {
   describe('getFeedSpellings', () => {
     it('should return the five spellings of a deviations feed', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all',
           'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice',
@@ -351,7 +357,7 @@ describe('deviantart', () => {
         username: 'alice',
         folderId: '123456',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:alice/123456',
           'https://backend.deviantart.com/rss.xml?q=gallery:alice/123456',
@@ -364,7 +370,7 @@ describe('deviantart', () => {
 
     it('should return the daily deviations feed without and with the deviation type', () => {
       const value = 'daily-deviations'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://backend.deviantart.com/rss.xml?q=special:dd',
           'https://backend.deviantart.com/rss.xml?type=deviation&q=special:dd',

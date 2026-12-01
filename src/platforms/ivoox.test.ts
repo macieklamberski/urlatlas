@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ivoox } from './ivoox.js'
@@ -225,7 +225,7 @@ describe('ivoox', () => {
           locale: 'en',
         },
       })
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
           'https://feeds.ivoox.com/example_fg_f12345_filtro_1.xml',

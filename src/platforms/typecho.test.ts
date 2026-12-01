@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { typecho } from './typecho.js'
@@ -215,7 +215,7 @@ describe('typecho', () => {
         host: 'example.com',
         base: ['blog'],
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/blog/feed/', 'https://example.com/blog/index.php/feed/'],
         hint: { key: 'typecho:posts', format: 'rss' },
       }
@@ -231,7 +231,7 @@ describe('typecho', () => {
         host: 'example.com',
         base: ['blog'],
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/blog/feed/rss/comments/',
           'https://example.com/blog/index.php/feed/rss/comments/',
@@ -251,7 +251,7 @@ describe('typecho', () => {
         base: ['blog'],
         directory: 'archives/13',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/blog/feed/archives/13/',
           'https://example.com/blog/index.php/feed/archives/13/',
@@ -271,7 +271,7 @@ describe('typecho', () => {
         base: ['blog'],
         path: 'archives/13.html',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/blog/feed/atom/archives/13.html',
           'https://example.com/blog/index.php/feed/atom/archives/13.html',
@@ -299,7 +299,7 @@ describe('typecho', () => {
   describe('forUrl', () => {
     it('should build the posts feed under the origin of the page', () => {
       const value = 'http://example.org/archives/13/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['http://example.org/feed/', 'http://example.org/index.php/feed/'],
         hint: { key: 'typecho:posts', format: 'rss' },
       }

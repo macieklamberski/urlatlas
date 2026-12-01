@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { wordpress } from './wordpress.js'
@@ -436,7 +436,7 @@ const archiveFeedCases: Array<[string, FeedFormat, string]> = [
   ['post-comments', 'atom', 'https://example.com/category/news/feed/atom/'],
 ]
 
-const feedSiteSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
+const feedSiteSpellingCases: Array<[string, FeedFormat, FeedSpellings]> = [
   [
     'posts',
     'rss',
@@ -488,7 +488,7 @@ const feedSiteSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
   ],
 ]
 
-const feedPageSpellingCases: Array<[string, FeedFormat, FeedEntry]> = [
+const feedPageSpellingCases: Array<[string, FeedFormat, FeedSpellings]> = [
   [
     'category',
     'rss',
@@ -1293,7 +1293,7 @@ describe('wordpress', () => {
         scheme: 'http',
         host: 'example.org',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['http://example.org/feed/atom/', 'http://example.org/?feed=atom'],
         hint: {
           key: 'wordpress:posts',
@@ -1340,7 +1340,7 @@ describe('wordpress', () => {
 
     it('should build no /feed/rss/ spelling of the posts feed on hypotheses.org', () => {
       const value = 'https://example.hypotheses.org/1009/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.hypotheses.org/feed/',
           'https://example.hypotheses.org/?feed=rss',
@@ -1359,7 +1359,7 @@ describe('wordpress', () => {
 
     it('should build no /comments/feed/rss/ spelling of the comments feed on hypotheses.org', () => {
       const value = 'https://example.hypotheses.org/1009/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.hypotheses.org/comments/feed/',
           'https://example.hypotheses.org/comments/feed/rss2/',

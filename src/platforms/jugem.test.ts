@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { jugem } from './jugem.js'
@@ -244,7 +244,7 @@ describe('jugem', () => {
   describe('getFeedSpellings', () => {
     it('should return the RSS 1.0 feed under ?mode=rss and at /index.rdf', () => {
       const value = 'https://alice.jugem.jp/?eid=123'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://alice.jugem.jp/?mode=rss', 'https://alice.jugem.jp/index.rdf'],
         hint: {
           key: 'jugem:posts',
@@ -258,7 +258,7 @@ describe('jugem', () => {
 
     it('should return the Atom feed under ?mode=atom and at /atom.xml', () => {
       const value = 'https://alice.jugem.jp/?eid=123'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://alice.jugem.jp/?mode=atom', 'https://alice.jugem.jp/atom.xml'],
         hint: {
           key: 'jugem:posts',

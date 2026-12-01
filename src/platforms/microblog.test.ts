@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { microblog } from './microblog.js'
@@ -338,7 +338,7 @@ describe('microblog', () => {
 
     it('should return the RSS posts feed under feed.xml and under replies.xml', () => {
       const value = 'https://alice.micro.blog/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://alice.micro.blog/feed.xml', 'https://alice.micro.blog/replies.xml'],
         hint: { key: 'microblog:posts', format: 'rss' },
       }

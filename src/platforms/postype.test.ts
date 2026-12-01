@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { postype } from './postype.js'
@@ -164,7 +164,7 @@ describe('postype', () => {
     it('should add the feed of the channel subdomain a page is on', () => {
       const value = 'https://example.postype.com/'
       const params = { channel: 'example' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://www.postype.com/@example/rss', 'https://example.postype.com/rss'],
         hint: { key: 'postype:posts' },
       }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { squarespace } from './squarespace.js'
@@ -612,7 +612,7 @@ describe('squarespace', () => {
         collection: 'blog',
         category: 'News',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.squarespace.com/blog?category=News&format=rss',
           'https://alice.squarespace.com/blog/category/News?format=rss',
@@ -632,7 +632,7 @@ describe('squarespace', () => {
         collection: 'blog',
         tag: 'example',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.squarespace.com/blog?tag=example&format=rss',
           'https://alice.squarespace.com/blog/tag/example?format=rss',

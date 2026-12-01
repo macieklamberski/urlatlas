@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FeedEntry, FeedHint } from '../types.js'
+import type { FaviconEntry, FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type {
   FeedClaimCase,
@@ -438,7 +438,7 @@ describe('dailymotion', () => {
   describe('getFeedSpellings', () => {
     it('should return the videos feed and its legacy user spelling', () => {
       const value = { username: 'alicetv' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.dailymotion.com/rss/alicetv',
           'https://www.dailymotion.com/rss/user/alicetv',

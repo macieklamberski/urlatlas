@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { estranky } from './estranky.js'
@@ -255,7 +255,7 @@ describe('estranky', () => {
         scheme: 'https',
         host: 'example.estranky.cz',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.estranky.cz/rss/articles/data.xml',
           'https://example.estranky.cz/rss/articles/photos.xml',

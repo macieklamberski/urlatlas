@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FeedEntry, FeedHint } from '../types.js'
+import type { FaviconEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { gitlab } from './gitlab.js'
@@ -670,7 +670,7 @@ describe('gitlab', () => {
         project: 'alice/project',
         branch: 'main',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://gitlab.com/alice/project/-/commits/main?format=atom',
           'https://gitlab.com/alice/project/-/commits/main.atom',

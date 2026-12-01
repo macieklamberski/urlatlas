@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { forumotion } from './forumotion.js'
@@ -299,7 +299,7 @@ describe('forumotion', () => {
         host: 'example.forumotion.com',
         forumId: '12',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.forumotion.com/feed/?f=12',
           'https://example.forumotion.com/rss?f=12',
@@ -320,7 +320,7 @@ describe('forumotion', () => {
         scheme: 'https',
         host: 'example.forumotion.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.forumotion.com/feed/?type=atom',
           'https://example.forumotion.com/rss?type=atom',

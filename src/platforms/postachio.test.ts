@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { postachio } from './postachio.js'
@@ -138,7 +138,7 @@ describe('postachio', () => {
   describe('getFeedSpellings', () => {
     it('should return the posts feed under feed.xml and under feed', () => {
       const value = 'https://alice.postach.io/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://alice.postach.io/feed.xml', 'https://alice.postach.io/feed'],
         hint: { key: 'postachio:posts' },
       }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FaviconEntry, FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { velog } from './velog.js'
@@ -119,7 +119,7 @@ describe('velog', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the trending feed on v2.velog.io and on api.velog.io', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://v2.velog.io/rss', 'https://api.velog.io/rss'],
         hint: { key: 'velog:trending' },
       }
@@ -129,7 +129,7 @@ describe('velog', () => {
 
     it('should return the posts feed on v2.velog.io and on api.velog.io', () => {
       const value = { username: 'alice_dev' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://v2.velog.io/rss/alice_dev', 'https://api.velog.io/rss/alice_dev'],
         hint: { key: 'velog:posts' },
       }

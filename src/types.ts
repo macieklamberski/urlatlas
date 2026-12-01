@@ -16,8 +16,13 @@ export type FeedHint = {
 }
 
 export type FeedEntry = {
-  uri: string | Array<string>
+  uri: string
   hint: FeedHint
+}
+
+// An entry with every spelling a row builds, one spelling as a string.
+export type FeedSpellings = Omit<FeedEntry, 'uri'> & {
+  uri: string | Array<string>
 }
 
 export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
@@ -41,7 +46,7 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   rows: Array<Row>
   getFeedUrl: (key: Key, options?: FeedBuildOptions) => string | undefined
   getFeedEntry: (key: Key, options?: FeedBuildOptions) => FeedEntry | undefined
-  getFeedSpellings: (key: Key, options?: FeedBuildOptions) => FeedEntry | undefined
+  getFeedSpellings: (key: Key, options?: FeedBuildOptions) => FeedSpellings | undefined
   getFeedHint: (url: string) => FeedHint | undefined
   getMainFeedUrl: (url: string) => string | undefined
   // A feed on a host no row names gets no hint and no main URL: only `readUrl` takes the options.

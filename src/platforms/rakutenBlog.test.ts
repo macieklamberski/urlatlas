@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { rakutenBlog } from './rakutenBlog.js'
@@ -140,7 +140,7 @@ describe('rakutenBlog', () => {
   describe('getFeedSpellings', () => {
     it('should return the posts feed under /rss/ and at the blog root', () => {
       const value = { username: 'alicestaff' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://api.plaza.rakuten.ne.jp/alicestaff/rss/',
           'https://api.plaza.rakuten.ne.jp/alicestaff/',

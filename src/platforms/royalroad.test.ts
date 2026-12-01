@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { royalroad } from './royalroad.js'
@@ -133,7 +133,7 @@ describe('royalroad', () => {
   describe('getFeedSpellings', () => {
     it('should return the fiction feed under /syndication and under /fiction/syndication', () => {
       const value = { fictionId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.royalroad.com/syndication/12345',
           'https://www.royalroad.com/fiction/syndication/12345',
