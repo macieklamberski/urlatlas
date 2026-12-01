@@ -96,20 +96,20 @@ describe('producthunt', () => {
       const value = { category: 'developer-tools' }
       const expected = 'https://www.producthunt.com/feed?category=developer-tools'
 
-      expect(producthunt.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should encode a space and an ampersand in a category', () => {
       const value = { category: 'tech & tools' }
       const expected = 'https://www.producthunt.com/feed?category=tech%20%26%20tools'
 
-      expect(producthunt.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
       const value = {}
 
-      expect(producthunt.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(producthunt.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
   })
 
@@ -130,7 +130,7 @@ describe('producthunt', () => {
         hint: { key: 'producthunt:category' },
       }
 
-      expect(producthunt.feeds.getFeedEntry('category', value)).toEqual(expected)
+      expect(producthunt.feeds.getFeedEntry('category', { values: value })).toEqual(expected)
     })
   })
 

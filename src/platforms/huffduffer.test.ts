@@ -205,7 +205,7 @@ describe('huffduffer', () => {
     it.each(feedNewCases)('should build the %s feed of new huffduffs', (format, expected) => {
       const value = {}
 
-      expect(huffduffer.feeds.getFeedUrl('new', value, format)).toBe(expected)
+      expect(huffduffer.feeds.getFeedUrl('new', { values: value, format })).toBe(expected)
     })
 
     it.each(feedPopularCases)(
@@ -213,46 +213,50 @@ describe('huffduffer', () => {
       (format, expected) => {
         const value = {}
 
-        expect(huffduffer.feeds.getFeedUrl('popular', value, format)).toBe(expected)
+        expect(huffduffer.feeds.getFeedUrl('popular', { values: value, format })).toBe(expected)
       },
     )
 
     it.each(feedSearchCases)('should build the %s feed of a search', (format, expected) => {
       const value = { query: 'example' }
 
-      expect(huffduffer.feeds.getFeedUrl('search', value, format)).toBe(expected)
+      expect(huffduffer.feeds.getFeedUrl('search', { values: value, format })).toBe(expected)
     })
 
     it('should encode a space, an ampersand and a plus in a search query', () => {
       const value = { query: 'rock & roll+jazz' }
       const expected = 'https://huffduffer.com/search/rss?q=rock%20%26%20roll%2Bjazz'
 
-      expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBe(expected)
+      expect(huffduffer.feeds.getFeedUrl('search', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the search feed without a query', () => {
       const value = {}
+      const feedUrl = huffduffer.feeds.getFeedUrl('search', { values: value, format: 'rss' })
 
-      expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the search feed of an empty query', () => {
       const value = { query: '' }
+      const feedUrl = huffduffer.feeds.getFeedUrl('search', { values: value, format: 'rss' })
 
-      expect(huffduffer.feeds.getFeedUrl('search', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it.each(feedHuffduffsCases)('should build the %s feed of a user', (format, expected) => {
       const value = { username: 'alice' }
 
-      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, format)).toBe(expected)
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', { values: value, format })).toBe(expected)
     })
 
     it('should write a username in lowercase', () => {
       const value = { username: 'AliceSmith' }
       const expected = 'https://huffduffer.com/alicesmith/rss'
 
-      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBe(expected)
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the feed of a user from the values of a huffduff page', () => {
@@ -262,13 +266,16 @@ describe('huffduffer', () => {
       }
       const expected = 'https://huffduffer.com/alice/rss'
 
-      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBe(expected)
+      expect(huffduffer.feeds.getFeedUrl('huffduffs', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the user feed without a username', () => {
       const value = {}
+      const feedUrl = huffduffer.feeds.getFeedUrl('huffduffs', { values: value, format: 'rss' })
 
-      expect(huffduffer.feeds.getFeedUrl('huffduffs', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it.each(feedRelatedCases)(
@@ -279,14 +286,15 @@ describe('huffduffer', () => {
           id: '12345',
         }
 
-        expect(huffduffer.feeds.getFeedUrl('related', value, format)).toBe(expected)
+        expect(huffduffer.feeds.getFeedUrl('related', { values: value, format })).toBe(expected)
       },
     )
 
     it('should return undefined for the related feed without an id', () => {
       const value = { username: 'alice' }
+      const feedUrl = huffduffer.feeds.getFeedUrl('related', { values: value, format: 'rss' })
 
-      expect(huffduffer.feeds.getFeedUrl('related', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it.each(feedCollectiveCases)(
@@ -294,14 +302,15 @@ describe('huffduffer', () => {
       (format, expected) => {
         const value = { username: 'alice' }
 
-        expect(huffduffer.feeds.getFeedUrl('collective', value, format)).toBe(expected)
+        expect(huffduffer.feeds.getFeedUrl('collective', { values: value, format })).toBe(expected)
       },
     )
 
     it('should return undefined for the collective feed without a username', () => {
       const value = {}
+      const feedUrl = huffduffer.feeds.getFeedUrl('collective', { values: value, format: 'rss' })
 
-      expect(huffduffer.feeds.getFeedUrl('collective', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the related feed of an id that is not digits', () => {
@@ -309,8 +318,9 @@ describe('huffduffer', () => {
         username: 'alice',
         id: 'latest',
       }
+      const feedUrl = huffduffer.feeds.getFeedUrl('related', { values: value, format: 'rss' })
 
-      expect(huffduffer.feeds.getFeedUrl('related', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -325,7 +335,9 @@ describe('huffduffer', () => {
         hint: { key: 'huffduffer:related', format: 'json' },
       }
 
-      expect(huffduffer.feeds.getFeedEntry('related', value, 'json')).toEqual(expected)
+      expect(huffduffer.feeds.getFeedEntry('related', { values: value, format: 'json' })).toEqual(
+        expected,
+      )
     })
   })
 

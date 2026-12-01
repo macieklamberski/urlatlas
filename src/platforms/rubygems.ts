@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordDotOrHyphenRegex } from '../utils/urls.js'
 
@@ -31,8 +31,8 @@ const pages = pageRows([
   { key: 'home', main: 'https://rubygems.org{/tail*}' },
 ])
 
-export const rubygems = {
+export const rubygems = definePlatform({
   hosts,
   feeds: defineFeedUrls('rubygems', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

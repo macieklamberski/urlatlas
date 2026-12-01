@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A wiki on any host is known only by its session cookie, which a feed URL does not carry, so the
@@ -14,7 +14,7 @@ const feeds = feedRows([
 // The session cookie is scoped to the install root, which a page is read under.
 const pages = pageRows([{ key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' }])
 
-export const yeswiki = {
+export const yeswiki = definePlatform({
   feeds: defineFeedUrls('yeswiki', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

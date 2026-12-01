@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { noLeadingAtRegex } from '../utils/urls.js'
 
@@ -41,10 +41,10 @@ const pages = pageRows([
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}{/tail*}' },
 ])
 
-export const medium = {
+export const medium = definePlatform({
   hosts,
   feeds: defineFeedUrls('medium', feeds, { hosts: { tenant: hosts.tenant } }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
   }),
-} satisfies Platform
+})

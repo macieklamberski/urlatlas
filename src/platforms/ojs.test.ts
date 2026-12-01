@@ -57,7 +57,7 @@ describe('ojs', () => {
       const expected =
         'https://example.com/index.php/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RDF articles feed of a journal', () => {
@@ -69,7 +69,7 @@ describe('ojs', () => {
       const expected =
         'https://example.com/index.php/journal/gateway/plugin/WebFeedGatewayPlugin/rss'
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'rdf')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS articles feed of a journal', () => {
@@ -81,7 +81,7 @@ describe('ojs', () => {
       const expected =
         'https://example.com/index.php/journal/gateway/plugin/WebFeedGatewayPlugin/rss2'
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'rss')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom announcements feed of a journal', () => {
@@ -93,7 +93,9 @@ describe('ojs', () => {
       const expected =
         'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/atom'
 
-      expect(ojs.feeds.getFeedUrl('announcements', value, 'atom')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('announcements', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RDF announcements feed of a journal', () => {
@@ -105,7 +107,7 @@ describe('ojs', () => {
       const expected =
         'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/rss'
 
-      expect(ojs.feeds.getFeedUrl('announcements', value, 'rdf')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('announcements', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS announcements feed of a journal', () => {
@@ -117,7 +119,7 @@ describe('ojs', () => {
       const expected =
         'https://example.com/journal/gateway/plugin/AnnouncementFeedGatewayPlugin/rss2'
 
-      expect(ojs.feeds.getFeedUrl('announcements', value, 'rss')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('announcements', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom articles feed without a format', () => {
@@ -128,7 +130,7 @@ describe('ojs', () => {
       }
       const expected = 'https://example.com/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
-      expect(ojs.feeds.getFeedUrl('articles', value)).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value })).toBe(expected)
     })
 
     it('should build the articles feed of a journal on its own domain', () => {
@@ -138,7 +140,7 @@ describe('ojs', () => {
       }
       const expected = 'https://example.com/gateway/plugin/WebFeedGatewayPlugin/atom'
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
@@ -149,7 +151,7 @@ describe('ojs', () => {
       }
       const expected = 'https://example.com/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
@@ -160,19 +162,20 @@ describe('ojs', () => {
       }
       const expected = 'http://example.org/journal/gateway/plugin/WebFeedGatewayPlugin/atom'
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBe(expected)
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the articles feed without a host', () => {
       const value = {}
 
-      expect(ojs.feeds.getFeedUrl('articles', value, 'atom')).toBeUndefined()
+      expect(ojs.feeds.getFeedUrl('articles', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the announcements feed without a host', () => {
       const value = {}
+      const feedUrl = ojs.feeds.getFeedUrl('announcements', { values: value, format: 'rss' })
 
-      expect(ojs.feeds.getFeedUrl('announcements', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -188,7 +191,9 @@ describe('ojs', () => {
         hint: { key: 'ojs:announcements', format: 'rdf' },
       }
 
-      expect(ojs.feeds.getFeedEntry('announcements', value, 'rdf')).toEqual(expected)
+      expect(ojs.feeds.getFeedEntry('announcements', { values: value, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -196,7 +201,7 @@ describe('ojs', () => {
     it('should build the articles feed at the origin of a journal on its own domain', () => {
       const value = 'https://example.com/issue/current'
       const expected = 'https://example.com/gateway/plugin/WebFeedGatewayPlugin/atom'
-      const feedUrl = ojs.feeds.forSite(value)?.getFeedUrl('articles', {}, 'atom')
+      const feedUrl = ojs.feeds.forSite(value)?.getFeedUrl('articles', { format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['podbean.com'] }
@@ -30,8 +30,8 @@ const pages = pageRows([
   { key: 'podcast', main: 'https://{show}.podbean.com{/tail*}' },
 ])
 
-export const podbean = {
+export const podbean = definePlatform({
   hosts,
   feeds: defineFeedUrls('podbean', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

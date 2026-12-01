@@ -161,7 +161,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice-b.dreamwidth.org/data/rss'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the tag feed of a journal named in the path on its own host', () => {
@@ -173,7 +173,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice-b.dreamwidth.org/data/atom?tag=books'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS posts feed of the journal a tag page is on', () => {
@@ -182,7 +182,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/rss'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a journal', () => {
@@ -191,7 +191,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/atom'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the userpics feed of a journal', () => {
@@ -200,7 +200,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/userpics'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('userpics', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('userpics', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a tag', () => {
@@ -209,7 +209,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/rss?tag=feedback'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep a colon and encode a space in the tag of an Atom tag feed', () => {
@@ -218,7 +218,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/atom?tag=fandom:%20example'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a non-ASCII letter in a tag', () => {
@@ -227,7 +227,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/rss?tag=caf%C3%A9'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme of an http journal', () => {
@@ -236,7 +236,7 @@ describe('dreamwidth', () => {
       const expected = 'http://alice.dreamwidth.org/data/rss'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build on the journal host given for a page on the www host', () => {
@@ -245,7 +245,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice-b.dreamwidth.org/data/rss'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS posts feed of a journal named for a page on the www host', () => {
@@ -254,7 +254,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice-b.dreamwidth.org/data/rss'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a journal named for a page on the www host', () => {
@@ -263,7 +263,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/atom'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the tag feed of a journal named for a page on the www host', () => {
@@ -275,7 +275,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/rss?tag=ghc09'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the userpics feed of a journal named for a page on the www host', () => {
@@ -284,7 +284,7 @@ describe('dreamwidth', () => {
       const expected = 'https://alice.dreamwidth.org/data/userpics'
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('userpics', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('userpics', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a journal name with a dot', () => {
@@ -292,7 +292,7 @@ describe('dreamwidth', () => {
       const params = { journal: 'a.b' }
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -300,13 +300,13 @@ describe('dreamwidth', () => {
       const params = {}
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts-tag', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts-tag', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(dreamwidth.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(dreamwidth.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -320,7 +320,9 @@ describe('dreamwidth', () => {
       }
       const pageFeeds = dreamwidth.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('userpics', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('userpics', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

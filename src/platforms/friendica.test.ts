@@ -67,7 +67,7 @@ describe('friendica', () => {
       const expected = 'https://example.com/feed/admin'
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should build the comments feed on the server of a profile page', () => {
@@ -76,7 +76,7 @@ describe('friendica', () => {
       const expected = 'https://example.com/feed/admin/comments'
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comments', { values: params })).toBe(expected)
     })
 
     it('should build the replies feed on the server of a profile page', () => {
@@ -85,7 +85,7 @@ describe('friendica', () => {
       const expected = 'https://example.com/feed/admin/replies'
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('replies', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('replies', { values: params })).toBe(expected)
     })
 
     it('should build the activity feed on the server of a profile page', () => {
@@ -94,7 +94,7 @@ describe('friendica', () => {
       const expected = 'https://example.com/feed/admin/activity'
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http server', () => {
@@ -103,7 +103,7 @@ describe('friendica', () => {
       const expected = 'http://example.org/feed/admin'
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should encode a space and a slash in a username', () => {
@@ -112,7 +112,7 @@ describe('friendica', () => {
       const expected = 'https://example.com/feed/a%20b%2Fc'
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
@@ -120,13 +120,13 @@ describe('friendica', () => {
       const params = {}
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = { username: 'admin' }
 
-      expect(friendica.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(friendica.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -140,7 +140,7 @@ describe('friendica', () => {
       }
       const pageFeeds = friendica.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('replies', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('replies', { values: params })).toEqual(expected)
     })
   })
 

@@ -33,7 +33,7 @@ describe('drupal', () => {
       }
       const expected = 'https://example.com/rss.xml'
 
-      expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(drupal.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
@@ -43,7 +43,7 @@ describe('drupal', () => {
       }
       const expected = 'https://example.com/rss.xml'
 
-      expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(drupal.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a site under a base with a base path', () => {
@@ -54,7 +54,7 @@ describe('drupal', () => {
       }
       const expected = 'https://example.com/site/rss.xml'
 
-      expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(drupal.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
@@ -64,13 +64,13 @@ describe('drupal', () => {
       }
       const expected = 'http://example.org/rss.xml'
 
-      expect(drupal.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(drupal.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(drupal.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(drupal.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -86,7 +86,7 @@ describe('drupal', () => {
         hint: { key: 'drupal:site' },
       }
 
-      expect(drupal.feeds.getFeedEntry('site', value)).toEqual(expected)
+      expect(drupal.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
     })
   })
 
@@ -115,7 +115,7 @@ describe('drupal', () => {
         base: ['site'],
       }
       const expected = 'https://example.com/site/rss.xml'
-      const feedUrl = drupal.feeds.forSite(value)?.getFeedUrl('site', params)
+      const feedUrl = drupal.feeds.forSite(value)?.getFeedUrl('site', { values: params })
 
       expect(feedUrl).toBe(expected)
     })

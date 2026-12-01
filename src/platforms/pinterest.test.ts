@@ -182,13 +182,13 @@ describe('pinterest', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.pinterest.com/alice/feed.rss'
 
-      expect(pinterest.feeds.getFeedUrl('pins', value)).toBe(expected)
+      expect(pinterest.feeds.getFeedUrl('pins', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the pins feed without a username', () => {
       const value = {}
 
-      expect(pinterest.feeds.getFeedUrl('pins', value)).toBeUndefined()
+      expect(pinterest.feeds.getFeedUrl('pins', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a board', () => {
@@ -198,7 +198,7 @@ describe('pinterest', () => {
       }
       const expected = 'https://www.pinterest.com/alice/garden-ideas.rss'
 
-      expect(pinterest.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII board name', () => {
@@ -208,13 +208,13 @@ describe('pinterest', () => {
       }
       const expected = 'https://www.pinterest.com/alice/caf%C3%A9.rss'
 
-      expect(pinterest.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the board feed without a board', () => {
       const value = { username: 'alice' }
 
-      expect(pinterest.feeds.getFeedUrl('board', value)).toBeUndefined()
+      expect(pinterest.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
   })
 

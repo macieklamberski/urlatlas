@@ -350,42 +350,42 @@ describe('dailymotion', () => {
       const value = { username: 'alicetv' }
       const expected = 'https://www.dailymotion.com/rss/alicetv'
 
-      expect(dailymotion.feeds.getFeedUrl('videos', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
     it('should build the playlist feed', () => {
       const value = { id: 'x7vjjm' }
       const expected = 'https://www.dailymotion.com/rss/playlist/x7vjjm'
 
-      expect(dailymotion.feeds.getFeedUrl('playlist', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
     it('should build the channel feed', () => {
       const value = { channel: 'news' }
       const expected = 'https://www.dailymotion.com/rss/channel/news'
 
-      expect(dailymotion.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should build the search feed', () => {
       const value = { query: 'cats' }
       const expected = 'https://www.dailymotion.com/rss/search/cats'
 
-      expect(dailymotion.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a search query', () => {
       const value = { query: 'funny cats' }
       const expected = 'https://www.dailymotion.com/rss/search/funny%20cats'
 
-      expect(dailymotion.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should encode a slash and a question mark in a search query', () => {
       const value = { query: 'cats/dogs?' }
       const expected = 'https://www.dailymotion.com/rss/search/cats%2Fdogs%3F'
 
-      expect(dailymotion.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should build the group feed with its page', () => {
@@ -395,31 +395,31 @@ describe('dailymotion', () => {
       }
       const expected = 'https://www.dailymotion.com/rss/group/12345/1'
 
-      expect(dailymotion.feeds.getFeedUrl('group', value)).toBe(expected)
+      expect(dailymotion.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a group feed without a page', () => {
       const value = { id: '12345' }
 
-      expect(dailymotion.feeds.getFeedUrl('group', value)).toBeUndefined()
+      expect(dailymotion.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a videos feed without a username', () => {
       const value = {}
 
-      expect(dailymotion.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(dailymotion.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a videos feed of a username of two characters', () => {
       const value = { username: 'fr' }
 
-      expect(dailymotion.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(dailymotion.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a channel feed of a channel with a dot', () => {
       const value = { channel: 'news.tv' }
 
-      expect(dailymotion.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(dailymotion.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
   })
 
@@ -431,7 +431,7 @@ describe('dailymotion', () => {
         hint: { key: 'dailymotion:playlist' },
       }
 
-      expect(dailymotion.feeds.getFeedEntry('playlist', value)).toEqual(expected)
+      expect(dailymotion.feeds.getFeedEntry('playlist', { values: value })).toEqual(expected)
     })
   })
 
@@ -446,7 +446,7 @@ describe('dailymotion', () => {
         hint: { key: 'dailymotion:videos' },
       }
 
-      expect(dailymotion.feeds.getFeedSpellings('videos', value)).toEqual(expected)
+      expect(dailymotion.feeds.getFeedSpellings('videos', { values: value })).toEqual(expected)
     })
   })
 
@@ -499,41 +499,41 @@ describe('dailymotion', () => {
     })
   })
 
-  describe('players', () => {
+  describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = dailymotion.players.readUrl(value)
+      const player: UrlMatch<string, UrlRow> | undefined = dailymotion.embeds.readUrl(value)
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(dailymotion.players.readUrl(value)).toBeUndefined()
+      expect(dailymotion.embeds.readUrl(value)).toBeUndefined()
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(dailymotion.players.getMainUrl(value)).toBe(expected)
+      expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)
     })
 
     it('should build the player of a video', () => {
       const value = { id: 'x7tgad0' }
       const expected = 'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0'
 
-      expect(dailymotion.players.buildUrl('video', value)).toBe(expected)
+      expect(dailymotion.embeds.buildUrl('video', value)).toBe(expected)
     })
 
     it('should build the player of a playlist', () => {
       const value = { id: 'x6zqmk' }
       const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
 
-      expect(dailymotion.players.buildUrl('playlist', value)).toBe(expected)
+      expect(dailymotion.embeds.buildUrl('playlist', value)).toBe(expected)
     })
 
     it('should build the player from the values of a playlist page', () => {
       const value = dailymotion.pages.readUrl('https://www.dailymotion.com/playlist/x6zqmk')?.values
       const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
 
-      expect(dailymotion.players.buildUrl('playlist', value)).toBe(expected)
+      expect(dailymotion.embeds.buildUrl('playlist', value)).toBe(expected)
     })
 
     it.todo('should read a start time written as start', () => {

@@ -136,7 +136,7 @@ describe('cppblog', () => {
       }
       const expected = 'http://www.cppblog.com/alice/rss.aspx'
 
-      expect(cppblog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a blog', () => {
@@ -146,7 +146,7 @@ describe('cppblog', () => {
       }
       const expected = 'http://www.cppblog.com/alice/CommentsRSS.aspx'
 
-      expect(cppblog.feeds.getFeedUrl('comments', value)).toBe(expected)
+      expect(cppblog.feeds.getFeedUrl('comments', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -157,7 +157,7 @@ describe('cppblog', () => {
       }
       const expected = 'http://www.cppblog.com/alice/category/5356.html/rss'
 
-      expect(cppblog.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(cppblog.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a favorites list', () => {
@@ -168,7 +168,7 @@ describe('cppblog', () => {
       }
       const expected = 'http://www.cppblog.com/alice/favorite/1914.html/rss'
 
-      expect(cppblog.feeds.getFeedUrl('favorites', value)).toBe(expected)
+      expect(cppblog.feeds.getFeedUrl('favorites', { values: value })).toBe(expected)
     })
 
     it('should encode a number sign in the username', () => {
@@ -178,13 +178,13 @@ describe('cppblog', () => {
       }
       const expected = 'http://www.cppblog.com/c%23dev/rss.aspx'
 
-      expect(cppblog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(cppblog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the category feed without a category id', () => {
@@ -193,13 +193,13 @@ describe('cppblog', () => {
         username: 'alice',
       }
 
-      expect(cppblog.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(cppblog.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a dot in the username', () => {
       const value = { username: 'robots.txt' }
 
-      expect(cppblog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(cppblog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the category id', () => {
@@ -209,7 +209,7 @@ describe('cppblog', () => {
         categoryId: 'boost',
       }
 
-      expect(cppblog.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(cppblog.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the favorites list id', () => {
@@ -219,7 +219,7 @@ describe('cppblog', () => {
         favoriteId: 'boost',
       }
 
-      expect(cppblog.feeds.getFeedUrl('favorites', value)).toBeUndefined()
+      expect(cppblog.feeds.getFeedUrl('favorites', { values: value })).toBeUndefined()
     })
   })
 
@@ -234,7 +234,7 @@ describe('cppblog', () => {
         hint: { key: 'cppblog:comments' },
       }
 
-      expect(cppblog.feeds.getFeedEntry('comments', value)).toEqual(expected)
+      expect(cppblog.feeds.getFeedEntry('comments', { values: value })).toEqual(expected)
     })
   })
 

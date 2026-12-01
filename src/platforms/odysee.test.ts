@@ -147,40 +147,42 @@ describe('odysee', () => {
 
   describe('getFeedUrl', () => {
     it('should build the videos feed of a channel with its claim ID', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { name: 'alice', claimId: 'f' })
+      const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'alice', claimId: 'f' } })
       const expected = 'https://odysee.com/$/rss/@alice:f'
 
       expect(value).toBe(expected)
     })
 
     it('should percent-encode a non-ASCII channel name', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { name: 'élise', claimId: '3f' })
+      const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'élise', claimId: '3f' } })
       const expected = 'https://odysee.com/$/rss/@%C3%A9lise:3f'
 
       expect(value).toBe(expected)
     })
 
     it('should encode a hash in a channel name', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { name: 'news#daily', claimId: '3f' })
+      const value = odysee.feeds.getFeedUrl('videos', {
+        values: { name: 'news#daily', claimId: '3f' },
+      })
       const expected = 'https://odysee.com/$/rss/@news%23daily:3f'
 
       expect(value).toBe(expected)
     })
 
     it('should return undefined for a videos feed without a claim ID', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { name: 'alice' })
+      const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'alice' } })
 
       expect(value).toBeUndefined()
     })
 
     it('should return undefined for a claim ID that is not hex', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { name: 'alice', claimId: '3g' })
+      const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'alice', claimId: '3g' } })
 
       expect(value).toBeUndefined()
     })
 
     it('should return undefined for a colon in a channel name', () => {
-      const value = odysee.feeds.getFeedUrl('videos', { name: 'alice:5', claimId: '6' })
+      const value = odysee.feeds.getFeedUrl('videos', { values: { name: 'alice:5', claimId: '6' } })
 
       expect(value).toBeUndefined()
     })
@@ -188,7 +190,9 @@ describe('odysee', () => {
 
   describe('getFeedSpellings', () => {
     it('should list the spelling with the claim ID as its own path segment', () => {
-      const value = odysee.feeds.getFeedSpellings('videos', { name: 'alice', claimId: 'f' })
+      const value = odysee.feeds.getFeedSpellings('videos', {
+        values: { name: 'alice', claimId: 'f' },
+      })
       const expected: FeedEntry = {
         uri: ['https://odysee.com/$/rss/@alice:f', 'https://odysee.com/$/rss/@alice/f'],
         hint: { key: 'odysee:videos' },

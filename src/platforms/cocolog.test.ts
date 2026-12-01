@@ -168,7 +168,7 @@ describe('cocolog', () => {
       const expected = 'https://example.cocolog-nifty.com/consulting/atom.xml'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RDF posts feed of a blog', () => {
@@ -177,7 +177,7 @@ describe('cocolog', () => {
       const expected = 'https://example.cocolog-nifty.com/consulting/index.rdf'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS posts feed of a blog', () => {
@@ -186,7 +186,7 @@ describe('cocolog', () => {
       const expected = 'https://example.cocolog-nifty.com/consulting/rss.xml'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RDF comments feed of a blog', () => {
@@ -195,7 +195,7 @@ describe('cocolog', () => {
       const expected = 'https://example.cocolog-nifty.com/consulting/comment-index.rdf'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comments', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comments', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS comments feed of a blog', () => {
@@ -204,7 +204,7 @@ describe('cocolog', () => {
       const expected = 'https://example.cocolog-nifty.com/consulting/comments.xml'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comments', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comments', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme of an http page', () => {
@@ -213,7 +213,7 @@ describe('cocolog', () => {
       const expected = 'http://example.cocolog-nifty.com/consulting/atom.xml'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the posts feed of a blog on another domain', () => {
@@ -222,7 +222,7 @@ describe('cocolog', () => {
       const expected = 'http://alice.moe-nifty.com/diary/index.rdf'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should encode a space in a blog path', () => {
@@ -231,7 +231,7 @@ describe('cocolog', () => {
       const expected = 'https://example.cocolog-nifty.com/my%20blog/atom.xml'
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed of a blog path with a dot', () => {
@@ -239,7 +239,7 @@ describe('cocolog', () => {
       const params = { blog: '.shared' }
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a blog', () => {
@@ -247,13 +247,13 @@ describe('cocolog', () => {
       const params = {}
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = { blog: 'consulting' }
 
-      expect(cocolog.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(cocolog.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -267,7 +267,9 @@ describe('cocolog', () => {
       }
       const pageFeeds = cocolog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('comments', params, 'rdf')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('comments', { values: params, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
   })
 

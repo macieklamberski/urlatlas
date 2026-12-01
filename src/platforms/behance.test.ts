@@ -105,20 +105,20 @@ describe('behance', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.behance.net/feeds/user?username=alice'
 
-      expect(behance.feeds.getFeedUrl('portfolio', value)).toBe(expected)
+      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
     })
 
     it('should encode an ampersand in a username', () => {
       const value = { username: 'alice&bob' }
       const expected = 'https://www.behance.net/feeds/user?username=alice%26bob'
 
-      expect(behance.feeds.getFeedUrl('portfolio', value)).toBe(expected)
+      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the portfolio feed without a username', () => {
       const value = {}
 
-      expect(behance.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
+      expect(behance.feeds.getFeedUrl('portfolio', { values: value })).toBeUndefined()
     })
 
     it('should build the projects feed', () => {
@@ -136,7 +136,7 @@ describe('behance', () => {
         hint: { key: 'behance:portfolio' },
       }
 
-      expect(behance.feeds.getFeedEntry('portfolio', value)).toEqual(expected)
+      expect(behance.feeds.getFeedEntry('portfolio', { values: value })).toEqual(expected)
     })
 
     it('should return the projects feed with its hint', () => {

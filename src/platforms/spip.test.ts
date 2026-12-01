@@ -97,7 +97,7 @@ describe('spip', () => {
       }
       const expected = 'https://example.com/spip.php?page=backend'
 
-      expect(spip.feeds.getFeedUrl('articles', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('articles', { values: value })).toBe(expected)
     })
 
     it('should build the articles feed under a base', () => {
@@ -108,7 +108,7 @@ describe('spip', () => {
       }
       const expected = 'https://example.com/site/spip.php?page=backend'
 
-      expect(spip.feeds.getFeedUrl('articles', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('articles', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -118,13 +118,13 @@ describe('spip', () => {
       }
       const expected = 'http://example.org/spip.php?page=backend'
 
-      expect(spip.feeds.getFeedUrl('articles', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('articles', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the articles feed without a host', () => {
       const value = {}
 
-      expect(spip.feeds.getFeedUrl('articles', value)).toBeUndefined()
+      expect(spip.feeds.getFeedUrl('articles', { values: value })).toBeUndefined()
     })
 
     it('should build the comments feed of an article', () => {
@@ -135,7 +135,7 @@ describe('spip', () => {
       }
       const expected = 'https://example.com/spip.php?page=comments-rss&id_article=5'
 
-      expect(spip.feeds.getFeedUrl('article-comments', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('article-comments', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a section', () => {
@@ -146,7 +146,7 @@ describe('spip', () => {
       }
       const expected = 'https://example.com/spip.php?page=backend&id_rubrique=3'
 
-      expect(spip.feeds.getFeedUrl('section', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('section', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a keyword', () => {
@@ -157,7 +157,7 @@ describe('spip', () => {
       }
       const expected = 'https://example.com/spip.php?page=backend&id_mot=9'
 
-      expect(spip.feeds.getFeedUrl('keyword', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('keyword', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an author', () => {
@@ -168,7 +168,7 @@ describe('spip', () => {
       }
       const expected = 'https://example.com/spip.php?page=backend&id_auteur=2'
 
-      expect(spip.feeds.getFeedUrl('author', value)).toBe(expected)
+      expect(spip.feeds.getFeedUrl('author', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the section feed without an id', () => {
@@ -177,13 +177,13 @@ describe('spip', () => {
         host: 'example.com',
       }
 
-      expect(spip.feeds.getFeedUrl('section', value)).toBeUndefined()
+      expect(spip.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the section feed without a host', () => {
       const value = { id: '3' }
 
-      expect(spip.feeds.getFeedUrl('section', value)).toBeUndefined()
+      expect(spip.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
   })
 
@@ -199,7 +199,7 @@ describe('spip', () => {
         hint: { key: 'spip:section' },
       }
 
-      expect(spip.feeds.getFeedEntry('section', value)).toEqual(expected)
+      expect(spip.feeds.getFeedEntry('section', { values: value })).toEqual(expected)
     })
   })
 
@@ -222,7 +222,7 @@ describe('spip', () => {
       const expected = 'https://example.com/site/spip.php?page=backend'
       const pageFeeds = spip.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('articles', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('articles', { values: params })).toBe(expected)
     })
   })
 

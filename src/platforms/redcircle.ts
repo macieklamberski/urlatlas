@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
@@ -17,8 +17,8 @@ const pages = pageRows([
   { key: 'slug', main: '{scheme}://{host}/shows/{slug}{/tail*}' },
 ])
 
-export const redcircle = {
+export const redcircle = definePlatform({
   hosts,
   feeds: defineFeedUrls('redcircle', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
@@ -19,8 +19,8 @@ const pages = pageRows([
   { key: 'paper', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
-export const pchome = {
+export const pchome = definePlatform({
   hosts,
   feeds: defineFeedUrls('pchome', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

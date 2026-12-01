@@ -103,8 +103,9 @@ describe('colorMeShop', () => {
   describe('getFeedUrl', () => {
     it('should return undefined for the products feed without a page', () => {
       const value = {}
+      const feedUrl = colorMeShop.feeds.getFeedUrl('products', { values: value, format: 'rdf' })
 
-      expect(colorMeShop.feeds.getFeedUrl('products', value, 'rdf')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -112,7 +113,7 @@ describe('colorMeShop', () => {
     it('should build the rdf feed of the shop a product page is on', () => {
       const value = 'https://example.shop-pro.jp/?pid=12345'
       const expected = 'https://example.shop-pro.jp/?mode=rss'
-      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -120,7 +121,7 @@ describe('colorMeShop', () => {
     it('should build the atom feed of the shop a product page is on', () => {
       const value = 'https://example.shop-pro.jp/?pid=12345'
       const expected = 'https://example.shop-pro.jp/?mode=atom'
-      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'atom')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', { format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -128,7 +129,7 @@ describe('colorMeShop', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.shop-pro.jp/'
       const expected = 'http://example.shop-pro.jp/?mode=rss'
-      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -136,7 +137,7 @@ describe('colorMeShop', () => {
     it('should build the feed of a shop on its own domain', () => {
       const value = 'https://www.example.com/'
       const expected = 'https://www.example.com/?mode=rss'
-      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = colorMeShop.feeds.forSite(value)?.getFeedUrl('products', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -147,7 +148,7 @@ describe('colorMeShop', () => {
         uri: 'https://example.shop-pro.jp/?mode=rss',
         hint: { key: 'color-me-shop:products', format: 'rdf' },
       }
-      const feed = colorMeShop.feeds.forSite(value)?.getFeedEntry('products', {}, 'rdf')
+      const feed = colorMeShop.feeds.forSite(value)?.getFeedEntry('products', { format: 'rdf' })
 
       expect(feed).toEqual(expected)
     })
@@ -158,7 +159,7 @@ describe('colorMeShop', () => {
         uri: 'https://example.shop-pro.jp/?mode=atom',
         hint: { key: 'color-me-shop:products', format: 'atom' },
       }
-      const feed = colorMeShop.feeds.forSite(value)?.getFeedEntry('products', {}, 'atom')
+      const feed = colorMeShop.feeds.forSite(value)?.getFeedEntry('products', { format: 'atom' })
 
       expect(feed).toEqual(expected)
     })

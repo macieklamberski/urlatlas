@@ -1,7 +1,7 @@
 import type { UrlReadOptions } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 import { readPlusAsSpace } from '../utils/values.js'
@@ -40,8 +40,8 @@ const readPageUrl = (url: string, options?: UrlReadOptions) => {
   return readPlusAsSpace(pageTable.readUrl(url, options), ['tag'])
 }
 
-export const sapoBlogs = {
+export const sapoBlogs = definePlatform({
   hosts,
   feeds: defineFeedUrls('sapo-blogs', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: { ...pageTable, readUrl: readPageUrl },
-} satisfies Platform
+})

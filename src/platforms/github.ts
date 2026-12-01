@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -70,8 +70,8 @@ const pages = pageRows([
   { key: 'repo', main: 'https://github.com/{owner}/{repo}{/tail*}' },
 ])
 
-export const github = {
+export const github = definePlatform({
   hosts,
   feeds: defineFeedUrls('github', feeds, { checks }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

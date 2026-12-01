@@ -99,7 +99,7 @@ describe('ocnk', () => {
     it('should return undefined for the products feed without a page', () => {
       const value = {}
 
-      expect(ocnk.feeds.getFeedUrl('products', value, 'rdf')).toBeUndefined()
+      expect(ocnk.feeds.getFeedUrl('products', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 
@@ -107,7 +107,7 @@ describe('ocnk', () => {
     it('should build the feed of the shop a product page is on', () => {
       const value = 'https://example.ocnk.net/product/24'
       const expected = 'https://example.ocnk.net/rss/rss.php'
-      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -115,7 +115,7 @@ describe('ocnk', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.ocnk.net/'
       const expected = 'http://example.ocnk.net/rss/rss.php'
-      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -123,7 +123,7 @@ describe('ocnk', () => {
     it('should build the feed of a shop on its own domain', () => {
       const value = 'https://www.example.com/product/24'
       const expected = 'https://www.example.com/rss/rss.php'
-      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', {}, 'rdf')
+      const feedUrl = ocnk.feeds.forSite(value)?.getFeedUrl('products', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -134,7 +134,7 @@ describe('ocnk', () => {
         uri: 'https://example.ocnk.net/rss/rss.php',
         hint: { key: 'ocnk:products', format: 'rdf' },
       }
-      const feed = ocnk.feeds.forSite(value)?.getFeedEntry('products', {}, 'rdf')
+      const feed = ocnk.feeds.forSite(value)?.getFeedEntry('products', { format: 'rdf' })
 
       expect(feed).toEqual(expected)
     })

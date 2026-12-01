@@ -83,7 +83,7 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/rss'
 
-      expect(textpattern.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a site', () => {
@@ -93,7 +93,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/atom'
 
-      expect(textpattern.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the posts feed under a base with a site path', () => {
@@ -104,7 +106,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/blog/atom'
 
-      expect(textpattern.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should keep the http scheme of a root', () => {
@@ -115,13 +119,14 @@ describe('textpattern', () => {
       }
       const expected = 'http://example.org/blog/rss'
 
-      expect(textpattern.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
+      const feedUrl = textpattern.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
 
-      expect(textpattern.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS feed of a section', () => {
@@ -132,7 +137,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/rss?section=articles'
 
-      expect(textpattern.feeds.getFeedUrl('section', value, 'rss')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom feed of a section', () => {
@@ -143,7 +150,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/atom?section=articles'
 
-      expect(textpattern.feeds.getFeedUrl('section', value, 'atom')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('section', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should encode a non-ASCII section', () => {
@@ -154,7 +163,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/rss?section=%C3%A9t%C3%A9'
 
-      expect(textpattern.feeds.getFeedUrl('section', value, 'rss')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the section feed without a section', () => {
@@ -162,8 +173,9 @@ describe('textpattern', () => {
         scheme: 'https',
         host: 'example.com',
       }
+      const feedUrl = textpattern.feeds.getFeedUrl('section', { values: value, format: 'rss' })
 
-      expect(textpattern.feeds.getFeedUrl('section', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS feed of a category', () => {
@@ -174,7 +186,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/rss?category=news'
 
-      expect(textpattern.feeds.getFeedUrl('category', value, 'rss')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom feed of a category', () => {
@@ -185,7 +199,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/atom?category=news'
 
-      expect(textpattern.feeds.getFeedUrl('category', value, 'atom')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should encode the spaces of a category', () => {
@@ -196,7 +212,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/atom?category=hope%20for%20the%20future'
 
-      expect(textpattern.feeds.getFeedUrl('category', value, 'atom')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should encode an ampersand in a category', () => {
@@ -207,7 +225,9 @@ describe('textpattern', () => {
       }
       const expected = 'https://example.com/atom?category=r%26d'
 
-      expect(textpattern.feeds.getFeedUrl('category', value, 'atom')).toBe(expected)
+      expect(textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -215,8 +235,9 @@ describe('textpattern', () => {
         scheme: 'https',
         host: 'example.com',
       }
+      const feedUrl = textpattern.feeds.getFeedUrl('category', { values: value, format: 'atom' })
 
-      expect(textpattern.feeds.getFeedUrl('category', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -234,7 +255,9 @@ describe('textpattern', () => {
         },
       }
 
-      expect(textpattern.feeds.getFeedEntry('posts', value, 'rss')).toEqual(expected)
+      expect(textpattern.feeds.getFeedEntry('posts', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom feed of a section with its hint and format', () => {
@@ -251,7 +274,9 @@ describe('textpattern', () => {
         },
       }
 
-      expect(textpattern.feeds.getFeedEntry('section', value, 'atom')).toEqual(expected)
+      expect(textpattern.feeds.getFeedEntry('section', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS feed of a category with its hint and format', () => {
@@ -268,7 +293,9 @@ describe('textpattern', () => {
         },
       }
 
-      expect(textpattern.feeds.getFeedEntry('category', value, 'rss')).toEqual(expected)
+      expect(textpattern.feeds.getFeedEntry('category', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -278,7 +305,7 @@ describe('textpattern', () => {
       const expected = 'https://example.com/rss'
       const pageFeeds = textpattern.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the section feed at the origin of a page', () => {
@@ -287,7 +314,7 @@ describe('textpattern', () => {
       const expected = 'https://example.com/atom?section=articles'
       const pageFeeds = textpattern.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('section', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('section', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the posts feed under a base passed for a page', () => {
@@ -300,7 +327,7 @@ describe('textpattern', () => {
       const expected = 'https://example.com/blog/atom'
       const pageFeeds = textpattern.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
   })
 

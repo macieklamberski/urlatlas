@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // HubSpot's site hosts: hs-sites.com, a region suffix such as hs-sites-eu1.com, and hs-sitesqa.com.
@@ -27,8 +27,8 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const hubspot = {
+export const hubspot = definePlatform({
   hosts,
   feeds: defineFeedUrls('hubspot', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

@@ -154,7 +154,7 @@ describe('livedoorBlog', () => {
       const expected = 'https://example.blog.jp/archives/cat_184845.xml'
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RDF posts feed of the blog a page is on', () => {
@@ -163,7 +163,7 @@ describe('livedoorBlog', () => {
       const expected = 'https://example.blog.jp/index.rdf'
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of the blog a page is on', () => {
@@ -172,7 +172,7 @@ describe('livedoorBlog', () => {
       const expected = 'https://example.blog.jp/atom.xml'
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog on livedoor.biz', () => {
@@ -181,7 +181,7 @@ describe('livedoorBlog', () => {
       const expected = 'http://example.livedoor.biz/index.rdf'
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -189,7 +189,7 @@ describe('livedoorBlog', () => {
       const params = {}
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBeUndefined()
     })
 
     it('should return undefined for a category id that is not digits', () => {
@@ -197,13 +197,14 @@ describe('livedoorBlog', () => {
       const params = { category: 'news' }
       const pageFeeds = livedoorBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
+      const feedUrl = livedoorBlog.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })
 
-      expect(livedoorBlog.feeds.getFeedUrl('posts', value, 'rdf')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 

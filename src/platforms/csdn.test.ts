@@ -86,13 +86,13 @@ describe('csdn', () => {
       const value = { username: 'alice_dev' }
       const expected = 'https://rss.csdn.net/alice_dev/rss/map'
 
-      expect(csdn.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(csdn.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined without a username', () => {
       const value = {}
 
-      expect(csdn.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(csdn.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -104,7 +104,7 @@ describe('csdn', () => {
         hint: { key: 'csdn:blog' },
       }
 
-      expect(csdn.feeds.getFeedEntry('blog', value)).toEqual(expected)
+      expect(csdn.feeds.getFeedEntry('blog', { values: value })).toEqual(expected)
     })
   })
 
@@ -120,7 +120,7 @@ describe('csdn', () => {
         hint: { key: 'csdn:blog' },
       }
 
-      expect(csdn.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(csdn.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
   })
 

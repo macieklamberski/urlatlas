@@ -102,26 +102,26 @@ describe('rakutenBlog', () => {
       const value = { username: 'alicestaff' }
       const expected = 'https://api.plaza.rakuten.ne.jp/alicestaff/rss/'
 
-      expect(rakutenBlog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a username', () => {
       const value = { username: 'alice staff' }
       const expected = 'https://api.plaza.rakuten.ne.jp/alice%20staff/rss/'
 
-      expect(rakutenBlog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed of a file in place of the username', () => {
       const value = { username: 'robots.txt' }
 
-      expect(rakutenBlog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(rakutenBlog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(rakutenBlog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -133,7 +133,7 @@ describe('rakutenBlog', () => {
         hint: { key: 'rakuten-blog:posts' },
       }
 
-      expect(rakutenBlog.feeds.getFeedEntry('posts', value)).toEqual(expected)
+      expect(rakutenBlog.feeds.getFeedEntry('posts', { values: value })).toEqual(expected)
     })
   })
 
@@ -148,7 +148,7 @@ describe('rakutenBlog', () => {
         hint: { key: 'rakuten-blog:posts' },
       }
 
-      expect(rakutenBlog.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(rakutenBlog.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
   })
 

@@ -72,7 +72,7 @@ describe('diaspora', () => {
       const expected = 'https://example.org/public/alice.atom'
       const pageFeeds = diaspora.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http pod', () => {
@@ -81,7 +81,7 @@ describe('diaspora', () => {
       const expected = 'http://example.org/public/alice.atom'
       const pageFeeds = diaspora.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep a dot in the username', () => {
@@ -90,7 +90,7 @@ describe('diaspora', () => {
       const expected = 'https://example.org/public/alice.atom.atom'
       const pageFeeds = diaspora.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should encode a slash in the username', () => {
@@ -99,7 +99,7 @@ describe('diaspora', () => {
       const expected = 'https://example.org/public/..%2Falice.atom'
       const pageFeeds = diaspora.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
@@ -107,13 +107,13 @@ describe('diaspora', () => {
       const params = {}
       const pageFeeds = diaspora.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = { username: 'alice' }
 
-      expect(diaspora.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(diaspora.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

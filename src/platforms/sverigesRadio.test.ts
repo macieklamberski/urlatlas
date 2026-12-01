@@ -159,34 +159,34 @@ describe('sverigesRadio', () => {
       const value = { programId: '12345' }
       const expected = 'https://api.sr.se/api/rss/program/12345'
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBe(expected)
     })
 
     it('should build the program feed of a slug', () => {
       const value = { slug: 'example-program' }
       const expected = 'https://public-api.sr.se/rss/example-program'
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBe(expected)
     })
 
     it('should keep the case of a slug', () => {
       const value = { slug: 'Example-Program' }
       const expected = 'https://public-api.sr.se/rss/Example-Program'
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBe(expected)
     })
 
     it('should build the program feed of a podcast id', () => {
       const value = { podId: '12345' }
       const expected = 'https://api.sr.se/api/rss/pod/12345'
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the program feed without an id or a slug', () => {
       const value = {}
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of one format of a program', () => {
@@ -196,57 +196,57 @@ describe('sverigesRadio', () => {
       }
       const expected = 'https://api.sr.se/api/rss/program/12345?format=145'
 
-      expect(sverigesRadio.feeds.getFeedUrl('program-format', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('program-format', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the program format feed without a format', () => {
       const value = { programId: '12345' }
 
-      expect(sverigesRadio.feeds.getFeedUrl('program-format', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('program-format', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a group', () => {
       const value = { groupId: '12345' }
       const expected = 'https://api.sr.se/api/rss/group/12345'
 
-      expect(sverigesRadio.feeds.getFeedUrl('group', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
     it('should build the traffic feed of an area', () => {
       const value = { areaId: '12345' }
       const expected = 'https://api.sr.se/api/rss/traffic/12345'
 
-      expect(sverigesRadio.feeds.getFeedUrl('traffic', value)).toBe(expected)
+      expect(sverigesRadio.feeds.getFeedUrl('traffic', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a program id that is not digits', () => {
       const value = { programId: 'example-program' }
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a slug with a dot', () => {
       const value = { slug: 'robots.txt' }
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a podcast id that is not digits', () => {
       const value = { podId: 'example-program' }
 
-      expect(sverigesRadio.feeds.getFeedUrl('program', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('program', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a group id that is not digits', () => {
       const value = { groupId: 'example-group' }
 
-      expect(sverigesRadio.feeds.getFeedUrl('group', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for an area id that is not digits', () => {
       const value = { areaId: 'example-area' }
 
-      expect(sverigesRadio.feeds.getFeedUrl('traffic', value)).toBeUndefined()
+      expect(sverigesRadio.feeds.getFeedUrl('traffic', { values: value })).toBeUndefined()
     })
   })
 

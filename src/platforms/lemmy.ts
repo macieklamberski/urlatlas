@@ -1,8 +1,8 @@
 import { getAnyOf, isString } from 'trousse'
 import type { UrlValues } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Lemmy is self-hosted, so nothing in a feed URL names it and the table only builds. A sort and a
@@ -87,7 +87,7 @@ const getSortValues = (values: UrlValues): UrlValues => {
   return { ...values, sort: getAnyOf(values.sort, sorts) }
 }
 
-export const lemmy = {
+export const lemmy = definePlatform({
   feeds: withFeedBuildHooks(table, { values: getSortValues }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

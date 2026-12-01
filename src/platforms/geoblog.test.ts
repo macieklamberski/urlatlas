@@ -123,7 +123,7 @@ describe('geoblog', () => {
       const expected = 'http://alice.geoblog.pl/podroz/rss/12345.xml'
       const pageFeeds = geoblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('trip', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('trip', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an https page', () => {
@@ -132,7 +132,7 @@ describe('geoblog', () => {
       const expected = 'https://alice.geoblog.pl/podroz/rss/12345.xml'
       const pageFeeds = geoblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('trip', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('trip', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the trip feed of a word in place of the trip id', () => {
@@ -140,7 +140,7 @@ describe('geoblog', () => {
       const params = { tripId: 'majorka' }
       const pageFeeds = geoblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('trip', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('trip', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the trip feed without a trip id', () => {
@@ -148,13 +148,13 @@ describe('geoblog', () => {
       const params = {}
       const pageFeeds = geoblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('trip', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('trip', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the trip feed without a page', () => {
       const value = { tripId: '12345' }
 
-      expect(geoblog.feeds.getFeedUrl('trip', value)).toBeUndefined()
+      expect(geoblog.feeds.getFeedUrl('trip', { values: value })).toBeUndefined()
     })
   })
 

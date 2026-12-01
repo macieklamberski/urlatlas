@@ -134,7 +134,7 @@ describe('webnode', () => {
     it('should return undefined for the site feed without a page', () => {
       const value = {}
 
-      expect(webnode.feeds.getFeedUrl('articles', value)).toBeUndefined()
+      expect(webnode.feeds.getFeedUrl('articles', { values: value })).toBeUndefined()
     })
   })
 
@@ -151,7 +151,7 @@ describe('webnode', () => {
       const value = 'https://example.webnode.page/blog/'
       const params = { section: 'blog' }
       const expected = 'https://example.webnode.page/rss/blog.xml'
-      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', params)
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -160,7 +160,7 @@ describe('webnode', () => {
       const value = 'https://example.webnode.page/'
       const params = { section: 'my news' }
       const expected = 'https://example.webnode.page/rss/my%20news.xml'
-      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', params)
+      const feedUrl = webnode.feeds.forSite(value)?.getFeedUrl('section', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -198,7 +198,7 @@ describe('webnode', () => {
         uri: 'https://example.com/rss/blog.xml',
         hint: { key: 'webnode:section' },
       }
-      const section = webnode.feeds.forSite(value)?.getFeedEntry('section', params)
+      const section = webnode.feeds.forSite(value)?.getFeedEntry('section', { values: params })
 
       expect(section).toEqual(expected)
     })

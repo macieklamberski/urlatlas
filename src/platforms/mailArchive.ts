@@ -1,8 +1,8 @@
 import { isString } from 'trousse'
 import type { UrlValues } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['mail-archive.com', 'www.mail-archive.com'] }
@@ -27,10 +27,10 @@ const decodeAtSign = (values: UrlValues): UrlValues => {
 
 const pages = pageRows([{ key: 'list', main: '{scheme}://{host}/{list}{/tail*}' }])
 
-export const mailArchive = {
+export const mailArchive = definePlatform({
   hosts,
   feeds: withFeedBuildHooks(defineFeedUrls('mail-archive', feeds, { hosts, checks }), {
     values: decodeAtSign,
   }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

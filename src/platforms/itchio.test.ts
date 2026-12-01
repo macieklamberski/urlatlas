@@ -293,7 +293,7 @@ describe('itchio', () => {
       const expected = 'https://alice.itch.io/x-moon/devlog.rss'
       const pageFeeds = itchio.feeds.forSite('https://alice.itch.io/x-moon')
 
-      expect(pageFeeds?.getFeedUrl('devlog', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('devlog', { values: value })).toBe(expected)
     })
 
     it('should keep the scheme of an http game page', () => {
@@ -301,14 +301,14 @@ describe('itchio', () => {
       const expected = 'http://alice.itch.io/x-moon/devlog.rss'
       const pageFeeds = itchio.feeds.forSite('http://alice.itch.io/x-moon')
 
-      expect(pageFeeds?.getFeedUrl('devlog', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('devlog', { values: value })).toBe(expected)
     })
 
     it('should build the games feed of a creator', () => {
       const value = { creator: 'alice' }
       const expected = 'https://itch.io/games/by-alice.xml'
 
-      expect(itchio.feeds.getFeedUrl('creator', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('creator', { values: value })).toBe(expected)
     })
 
     it('should build the sorted games feed of a creator', () => {
@@ -318,14 +318,14 @@ describe('itchio', () => {
       }
       const expected = 'https://itch.io/games/newest/by-alice.xml'
 
-      expect(itchio.feeds.getFeedUrl('creator', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('creator', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag', () => {
       const value = { tag: 'horror' }
       const expected = 'https://itch.io/games/tag-horror.xml'
 
-      expect(itchio.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the sorted feed of a tag', () => {
@@ -335,28 +335,28 @@ describe('itchio', () => {
       }
       const expected = 'https://itch.io/games/newest/tag-horror.xml'
 
-      expect(itchio.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a platform', () => {
       const value = { platform: 'web' }
       const expected = 'https://itch.io/games/platform-web.xml'
 
-      expect(itchio.feeds.getFeedUrl('platform', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('platform', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a genre', () => {
       const value = { genre: 'puzzle' }
       const expected = 'https://itch.io/games/genre-puzzle.xml'
 
-      expect(itchio.feeds.getFeedUrl('genre', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('genre', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an engine', () => {
       const value = { engine: 'unity' }
       const expected = 'https://itch.io/games/made-with-unity.xml'
 
-      expect(itchio.feeds.getFeedUrl('made-with', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('made-with', { values: value })).toBe(expected)
     })
 
     it('should build the games feed', () => {
@@ -369,14 +369,14 @@ describe('itchio', () => {
       const value = { sort: 'newest' }
       const expected = 'https://itch.io/games/newest.xml'
 
-      expect(itchio.feeds.getFeedUrl('games', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('games', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a listing with several filters', () => {
       const value = { filters: 'newest/tag-horror/by-alice' }
       const expected = 'https://itch.io/games/newest/tag-horror/by-alice.xml'
 
-      expect(itchio.feeds.getFeedUrl('games', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('games', { values: value })).toBe(expected)
     })
 
     it('should build the devlogs feed', () => {
@@ -407,31 +407,31 @@ describe('itchio', () => {
       const value = { section: 'tools' }
       const expected = 'https://itch.io/tools.xml'
 
-      expect(itchio.feeds.getFeedUrl('section', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('section', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the devlog feed without the page of a game', () => {
       const value = { game: 'x-moon' }
 
-      expect(itchio.feeds.getFeedUrl('devlog', value)).toBeUndefined()
+      expect(itchio.feeds.getFeedUrl('devlog', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the creator feed without a creator', () => {
       const value = {}
 
-      expect(itchio.feeds.getFeedUrl('creator', value)).toBeUndefined()
+      expect(itchio.feeds.getFeedUrl('creator', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the section feed without a section', () => {
       const value = {}
 
-      expect(itchio.feeds.getFeedUrl('section', value)).toBeUndefined()
+      expect(itchio.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the section feed of a name that is no section', () => {
       const value = { section: 'sitemap' }
 
-      expect(itchio.feeds.getFeedUrl('section', value)).toBeUndefined()
+      expect(itchio.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
 
     it('should build the unsorted feed of a tag for a sort that is no sort', () => {
@@ -441,7 +441,7 @@ describe('itchio', () => {
       }
       const expected = 'https://itch.io/games/tag-horror.xml'
 
-      expect(itchio.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(itchio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
   })
 

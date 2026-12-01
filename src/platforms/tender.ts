@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['tenderapp.com'] }
@@ -49,7 +49,7 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
 ])
 
-export const tender = {
+export const tender = definePlatform({
   hosts,
   feeds: defineFeedUrls('tender', feeds, { hosts, checks }),
   pages: definePageUrls(pages, {
@@ -57,4 +57,4 @@ export const tender = {
     checks,
     lenient: { fixedCase: true, trailingSlash: true },
   }),
-} satisfies Platform
+})

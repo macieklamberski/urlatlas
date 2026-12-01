@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // An instance runs on its own domain and is known only by its marker, so its feeds are built here
@@ -29,7 +29,7 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/user/{username}{/tail*}' },
 ])
 
-export const bookwyrm = {
+export const bookwyrm = definePlatform({
   feeds: defineFeedUrls('bookwyrm', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

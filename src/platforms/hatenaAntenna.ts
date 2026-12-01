@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['a.hatena.ne.jp'] }
@@ -23,8 +23,8 @@ const pages = pageRows([
   { key: 'antenna', main: 'https://a.hatena.ne.jp/{username}{/tail*}' },
 ])
 
-export const hatenaAntenna = {
+export const hatenaAntenna = definePlatform({
   hosts,
   feeds: defineFeedUrls('hatena-antenna', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

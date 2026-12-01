@@ -88,13 +88,13 @@ describe('rssCom', () => {
       const value = { show: 'alice-show' }
       const expected = 'https://media.rss.com/alice-show/feed.xml'
 
-      expect(rssCom.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(rssCom.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a show', () => {
       const value = {}
 
-      expect(rssCom.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(rssCom.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -106,7 +106,7 @@ describe('rssCom', () => {
         hint: { key: 'rss-com:podcast' },
       }
 
-      expect(rssCom.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(rssCom.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 

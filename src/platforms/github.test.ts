@@ -178,7 +178,7 @@ describe('github', () => {
 
   describe('getFeedUrl', () => {
     it('should build the activity feed of an owner', () => {
-      const value = github.feeds.getFeedUrl('activity', { owner: 'alice' })
+      const value = github.feeds.getFeedUrl('activity', { values: { owner: 'alice' } })
       const expected = 'https://github.com/alice.atom'
 
       expect(value).toBe(expected)
@@ -186,8 +186,10 @@ describe('github', () => {
 
     it('should build the private activity feed with its token', () => {
       const value = github.feeds.getFeedUrl('private-activity', {
-        owner: 'alice',
-        token: 'ABC12345',
+        values: {
+          owner: 'alice',
+          token: 'ABC12345',
+        },
       })
       const expected = 'https://github.com/alice.private.atom?token=ABC12345'
 
@@ -195,49 +197,51 @@ describe('github', () => {
     })
 
     it('should build the private activity feed without a token', () => {
-      const value = github.feeds.getFeedUrl('private-activity', { owner: 'alice' })
+      const value = github.feeds.getFeedUrl('private-activity', { values: { owner: 'alice' } })
       const expected = 'https://github.com/alice.private.atom'
 
       expect(value).toBe(expected)
     })
 
     it('should build the releases feed of a repository', () => {
-      const value = github.feeds.getFeedUrl('releases', { owner: 'acme', repo: 'app' })
+      const value = github.feeds.getFeedUrl('releases', { values: { owner: 'acme', repo: 'app' } })
       const expected = 'https://github.com/acme/app/releases.atom'
 
       expect(value).toBe(expected)
     })
 
     it('should build the commits feed of a repository', () => {
-      const value = github.feeds.getFeedUrl('commits', { owner: 'acme', repo: 'app' })
+      const value = github.feeds.getFeedUrl('commits', { values: { owner: 'acme', repo: 'app' } })
       const expected = 'https://github.com/acme/app/commits.atom'
 
       expect(value).toBe(expected)
     })
 
     it('should build the tags feed of a repository', () => {
-      const value = github.feeds.getFeedUrl('tags', { owner: 'acme', repo: 'app' })
+      const value = github.feeds.getFeedUrl('tags', { values: { owner: 'acme', repo: 'app' } })
       const expected = 'https://github.com/acme/app/tags.atom'
 
       expect(value).toBe(expected)
     })
 
     it('should build the wiki feed of a repository', () => {
-      const value = github.feeds.getFeedUrl('wiki', { owner: 'acme', repo: 'app' })
+      const value = github.feeds.getFeedUrl('wiki', { values: { owner: 'acme', repo: 'app' } })
       const expected = 'https://github.com/acme/app/wiki.atom'
 
       expect(value).toBe(expected)
     })
 
     it('should build the discussions feed of a repository', () => {
-      const value = github.feeds.getFeedUrl('discussions', { owner: 'acme', repo: 'app' })
+      const value = github.feeds.getFeedUrl('discussions', {
+        values: { owner: 'acme', repo: 'app' },
+      })
       const expected = 'https://github.com/acme/app/discussions.atom'
 
       expect(value).toBe(expected)
     })
 
     it('should build the discussions feed of an organization', () => {
-      const value = github.feeds.getFeedUrl('discussions', { org: 'acme' })
+      const value = github.feeds.getFeedUrl('discussions', { values: { org: 'acme' } })
       const expected = 'https://github.com/orgs/acme/discussions.atom'
 
       expect(value).toBe(expected)
@@ -245,9 +249,11 @@ describe('github', () => {
 
     it('should build the discussion category feed of a repository', () => {
       const value = github.feeds.getFeedUrl('discussion-category', {
-        owner: 'acme',
-        repo: 'app',
-        category: 'q-a',
+        values: {
+          owner: 'acme',
+          repo: 'app',
+          category: 'q-a',
+        },
       })
       const expected = 'https://github.com/acme/app/discussions/categories/q-a.atom'
 
@@ -256,8 +262,10 @@ describe('github', () => {
 
     it('should build the discussion category feed of an organization', () => {
       const value = github.feeds.getFeedUrl('discussion-category', {
-        org: 'acme',
-        category: 'announcements',
+        values: {
+          org: 'acme',
+          category: 'announcements',
+        },
       })
       const expected = 'https://github.com/orgs/acme/discussions/categories/announcements.atom'
 
@@ -266,8 +274,10 @@ describe('github', () => {
 
     it('should encode a space in a discussion category', () => {
       const value = github.feeds.getFeedUrl('discussion-category', {
-        org: 'acme',
-        category: 'show and tell',
+        values: {
+          org: 'acme',
+          category: 'show and tell',
+        },
       })
       const expected = 'https://github.com/orgs/acme/discussions/categories/show%20and%20tell.atom'
 
@@ -276,9 +286,11 @@ describe('github', () => {
 
     it('should build the commits feed of a branch', () => {
       const value = github.feeds.getFeedUrl('branch-commits', {
-        owner: 'acme',
-        repo: 'app',
-        branch: 'main',
+        values: {
+          owner: 'acme',
+          repo: 'app',
+          branch: 'main',
+        },
       })
       const expected = 'https://github.com/acme/app/commits/main.atom'
 
@@ -287,9 +299,11 @@ describe('github', () => {
 
     it('should encode a hash in a branch name', () => {
       const value = github.feeds.getFeedUrl('branch-commits', {
-        owner: 'acme',
-        repo: 'app',
-        branch: 'fix#12',
+        values: {
+          owner: 'acme',
+          repo: 'app',
+          branch: 'fix#12',
+        },
       })
       const expected = 'https://github.com/acme/app/commits/fix%2312.atom'
 
@@ -298,10 +312,12 @@ describe('github', () => {
 
     it('should build the history feed of a nested file', () => {
       const value = github.feeds.getFeedUrl('file-history', {
-        owner: 'acme',
-        repo: 'app',
-        branch: 'main',
-        path: 'src/index.ts',
+        values: {
+          owner: 'acme',
+          repo: 'app',
+          branch: 'main',
+          path: 'src/index.ts',
+        },
       })
       const expected = 'https://github.com/acme/app/commits/main/src/index.ts.atom'
 
@@ -310,10 +326,12 @@ describe('github', () => {
 
     it('should encode a space in a file path and keep its slashes', () => {
       const value = github.feeds.getFeedUrl('file-history', {
-        owner: 'acme',
-        repo: 'app',
-        branch: 'main',
-        path: 'docs/release notes.md',
+        values: {
+          owner: 'acme',
+          repo: 'app',
+          branch: 'main',
+          path: 'docs/release notes.md',
+        },
       })
       const expected = 'https://github.com/acme/app/commits/main/docs/release%20notes.md.atom'
 
@@ -321,7 +339,9 @@ describe('github', () => {
     })
 
     it('should write a percent-encoded repository name as given', () => {
-      const value = github.feeds.getFeedUrl('releases', { owner: 'acme', repo: 'my%20repo' })
+      const value = github.feeds.getFeedUrl('releases', {
+        values: { owner: 'acme', repo: 'my%20repo' },
+      })
       const expected = 'https://github.com/acme/my%20repo/releases.atom'
 
       expect(value).toBe(expected)
@@ -329,16 +349,18 @@ describe('github', () => {
 
     it('should return undefined for a file history feed without a path', () => {
       const value = github.feeds.getFeedUrl('file-history', {
-        owner: 'acme',
-        repo: 'app',
-        branch: 'main',
+        values: {
+          owner: 'acme',
+          repo: 'app',
+          branch: 'main',
+        },
       })
 
       expect(value).toBeUndefined()
     })
 
     it('should return undefined for a discussions feed without an owner or an organization', () => {
-      const value = github.feeds.getFeedUrl('discussions', {})
+      const value = github.feeds.getFeedUrl('discussions')
 
       expect(value).toBeUndefined()
     })
@@ -346,7 +368,7 @@ describe('github', () => {
     it('should return undefined for the activity feed of a dotted name', () => {
       const value = { owner: 'robots.txt' }
 
-      expect(github.feeds.getFeedUrl('activity', value)).toBeUndefined()
+      expect(github.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for an activity feed without an owner', () => {

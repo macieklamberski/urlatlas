@@ -384,20 +384,20 @@ describe('youtube', () => {
       const expected =
         'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should build the legacy feed of a username without a channel', () => {
       const value = { user: 'alice' }
       const expected = 'https://www.youtube.com/feeds/videos.xml?user=alice'
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the channel feed without a channel or a username', () => {
       const value = {}
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a playlist', () => {
@@ -405,14 +405,14 @@ describe('youtube', () => {
       const expected =
         'https://www.youtube.com/feeds/videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012'
 
-      expect(youtube.feeds.getFeedUrl('playlist', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
     it('should encode a playlist value that would change the query', () => {
       const value = { playlistId: 'PL a&b' }
       const expected = 'https://www.youtube.com/feeds/videos.xml?playlist_id=PL%20a%26b'
 
-      expect(youtube.feeds.getFeedUrl('playlist', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
     it.each(feedUploadsPlaylistCases)(
@@ -420,7 +420,7 @@ describe('youtube', () => {
       (key, playlistId, expected) => {
         const value = { playlistId }
 
-        expect(youtube.feeds.getFeedUrl(key, value)).toBe(expected)
+        expect(youtube.feeds.getFeedUrl(key, { values: value })).toBe(expected)
       },
     )
 
@@ -429,7 +429,7 @@ describe('youtube', () => {
       const expected =
         'https://www.youtube.com/feeds/videos.xml?playlist_id=UUaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a channel from the part of its ID after UC', () => {
@@ -437,7 +437,7 @@ describe('youtube', () => {
       const expected =
         'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it.each(feedUploadsPlaylistCases)(
@@ -445,7 +445,7 @@ describe('youtube', () => {
       (key, _playlistId, expected) => {
         const value = { channel: 'aBcDeFgHiJkLmNoPqRsTuV' }
 
-        expect(youtube.feeds.getFeedUrl(key, value)).toBe(expected)
+        expect(youtube.feeds.getFeedUrl(key, { values: value })).toBe(expected)
       },
     )
 
@@ -455,7 +455,7 @@ describe('youtube', () => {
       const expected =
         'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(youtube.feeds.getFeedUrl('videos', page?.values ?? {})).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('videos', { values: page?.values ?? {} })).toBe(expected)
     })
 
     it('should build the feed of a channel given its uploads list too', () => {
@@ -466,49 +466,49 @@ describe('youtube', () => {
       const expected =
         'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the channel feed of a playlist', () => {
       const value = { playlistId: 'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012' }
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the playlist feed of the uploads list of a channel', () => {
       const value = { playlistId: 'UUaBcDeFgHiJkLmNoPqRsTuV' }
 
-      expect(youtube.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the playlist feed of a videos list', () => {
       const value = { playlistId: 'UULFaBcDeFgHiJkLmNoPqRsTuV' }
 
-      expect(youtube.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the videos feed of a shorts list', () => {
       const value = { playlistId: 'UUSHaBcDeFgHiJkLmNoPqRsTuV' }
 
-      expect(youtube.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the videos feed of a playlist', () => {
       const value = { playlistId: 'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012' }
 
-      expect(youtube.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the channel feed of an id without the UC prefix', () => {
       const value = { channelId: 'alice' }
 
-      expect(youtube.feeds.getFeedUrl('all', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the playlist feed of the Watch Later list', () => {
       const value = { playlistId: 'WL' }
 
-      expect(youtube.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(youtube.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
   })
 
@@ -520,7 +520,7 @@ describe('youtube', () => {
         hint: { key: 'youtube:shorts' },
       }
 
-      expect(youtube.feeds.getFeedEntry('shorts', value)).toEqual(expected)
+      expect(youtube.feeds.getFeedEntry('shorts', { values: value })).toEqual(expected)
     })
   })
 
@@ -535,7 +535,7 @@ describe('youtube', () => {
         hint: { key: 'youtube:all' },
       }
 
-      expect(youtube.feeds.getFeedSpellings('all', value)).toEqual(expected)
+      expect(youtube.feeds.getFeedSpellings('all', { values: value })).toEqual(expected)
     })
   })
 

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['omny.fm', 'www.omny.fm'] }
@@ -24,8 +24,8 @@ const pages = pageRows([
   { key: 'show', main: 'https://omny.fm/shows/{show}{/tail*}' },
 ])
 
-export const omnystudio = {
+export const omnystudio = definePlatform({
   hosts,
   feeds: defineFeedUrls('omnystudio', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

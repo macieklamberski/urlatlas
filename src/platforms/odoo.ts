@@ -1,7 +1,7 @@
 import { isLocale } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Odoo's own site runs on www.odoo.com, and a database on its own domain is known only by its
@@ -28,8 +28,8 @@ const pages = pageRows([
   },
 ])
 
-export const odoo = {
+export const odoo = definePlatform({
   hosts,
   feeds: defineFeedUrls('odoo', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

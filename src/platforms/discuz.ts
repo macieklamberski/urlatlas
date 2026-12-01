@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -34,12 +34,12 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/' },
 ])
 
-export const discuz = {
+export const discuz = definePlatform({
   feeds: defineFeedUrls('discuz', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})
 
-export const discuzLegacy = {
+export const discuzLegacy = definePlatform({
   feeds: defineFeedUrls('discuz', legacyFeeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

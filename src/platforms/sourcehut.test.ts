@@ -176,7 +176,7 @@ describe('sourcehut', () => {
       }
       const expected = 'https://git.sr.ht/~alice/project/log/rss.xml'
 
-      expect(sourcehut.feeds.getFeedUrl('commits', value)).toBe(expected)
+      expect(sourcehut.feeds.getFeedUrl('commits', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a repository name', () => {
@@ -186,7 +186,7 @@ describe('sourcehut', () => {
       }
       const expected = 'https://git.sr.ht/~alice/my%20project/log/rss.xml'
 
-      expect(sourcehut.feeds.getFeedUrl('commits', value)).toBe(expected)
+      expect(sourcehut.feeds.getFeedUrl('commits', { values: value })).toBe(expected)
     })
 
     it('should build the refs feed of a repository', () => {
@@ -196,7 +196,7 @@ describe('sourcehut', () => {
       }
       const expected = 'https://git.sr.ht/~alice/project/refs/rss.xml'
 
-      expect(sourcehut.feeds.getFeedUrl('refs', value)).toBe(expected)
+      expect(sourcehut.feeds.getFeedUrl('refs', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a project', () => {
@@ -206,7 +206,7 @@ describe('sourcehut', () => {
       }
       const expected = 'https://sr.ht/~alice/project/feed.rss'
 
-      expect(sourcehut.feeds.getFeedUrl('project', value)).toBe(expected)
+      expect(sourcehut.feeds.getFeedUrl('project', { values: value })).toBe(expected)
     })
 
     it('should build the commit history feed of a commit hash', () => {
@@ -218,7 +218,7 @@ describe('sourcehut', () => {
       const expected =
         'https://git.sr.ht/~alice/project/log/0123456789abcdef0123456789abcdef01234567/rss.xml'
 
-      expect(sourcehut.feeds.getFeedUrl('commit-history', value)).toBe(expected)
+      expect(sourcehut.feeds.getFeedUrl('commit-history', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the commit history feed of a branch name', () => {
@@ -228,13 +228,13 @@ describe('sourcehut', () => {
         hash: 'master',
       }
 
-      expect(sourcehut.feeds.getFeedUrl('commit-history', value)).toBeUndefined()
+      expect(sourcehut.feeds.getFeedUrl('commit-history', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the commits feed without a repository', () => {
       const value = { owner: 'alice' }
 
-      expect(sourcehut.feeds.getFeedUrl('commits', value)).toBeUndefined()
+      expect(sourcehut.feeds.getFeedUrl('commits', { values: value })).toBeUndefined()
     })
   })
 
@@ -249,7 +249,7 @@ describe('sourcehut', () => {
         hint: { key: 'sourcehut:refs' },
       }
 
-      expect(sourcehut.feeds.getFeedEntry('refs', value)).toEqual(expected)
+      expect(sourcehut.feeds.getFeedEntry('refs', { values: value })).toEqual(expected)
     })
   })
 

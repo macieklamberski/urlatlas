@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -78,11 +78,11 @@ const pages = pageRows([
   { key: 'profile', main: 'https://huffduffer.com/{username}{/tail*}' },
 ])
 
-export const huffduffer = {
+export const huffduffer = definePlatform({
   hosts,
   feeds: defineFeedUrls('huffduffer', feeds, {
     lenient: { valueCase: ['username'] },
     checks,
   }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['jimdofree.com'] }
@@ -26,8 +26,8 @@ const feeds = feedRows([
 // Any page of a site narrowed by `?tag=` lists that tag's posts.
 const pages = pageRows([{ key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' }])
 
-export const jimdo = {
+export const jimdo = definePlatform({
   hosts,
   feeds: defineFeedUrls('jimdo', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

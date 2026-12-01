@@ -1,8 +1,9 @@
 import { isSubdomainOf } from 'trousse'
 import type { UrlHosts, UrlRowCheck } from 'urlmason'
-import type { FeedFormat, FeedUrlRow, FeedUrlTable, Platform } from '../types.js'
+import type { FeedFormat, FeedUrlRow, FeedUrlTable } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -252,8 +253,8 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
   })
 }
 
-export const wordpress = {
+export const wordpress = definePlatform({
   hosts,
   feeds: defineWordpressFeeds(hosts),
   pages: definePageUrls(pages, { hosts, ...wordpressPageOptions }),
-} satisfies Platform
+})

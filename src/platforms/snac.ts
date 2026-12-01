@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // An instance of any domain is known only by its marker, so its feed is built here but not
@@ -15,7 +15,7 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/{user}' },
 ])
 
-export const snac = {
+export const snac = definePlatform({
   feeds: defineFeedUrls('snac', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

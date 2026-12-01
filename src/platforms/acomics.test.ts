@@ -98,33 +98,33 @@ describe('acomics', () => {
       const value = { comic: 'DaveComic' }
       const expected = 'https://acomics.ru/~DaveComic/rss'
 
-      expect(acomics.feeds.getFeedUrl('issues', value)).toBe(expected)
+      expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII comic name', () => {
       const value = { comic: 'Комикс' }
       const expected = 'https://acomics.ru/~%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81/rss'
 
-      expect(acomics.feeds.getFeedUrl('issues', value)).toBe(expected)
+      expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the issues feed without a comic', () => {
       const value = {}
 
-      expect(acomics.feeds.getFeedUrl('issues', value)).toBeUndefined()
+      expect(acomics.feeds.getFeedUrl('issues', { values: value })).toBeUndefined()
     })
 
     it('should build the subscriptions feed of a user', () => {
       const value = { username: 'Alicecomic' }
       const expected = 'https://acomics.ru/-Alicecomic/rss'
 
-      expect(acomics.feeds.getFeedUrl('subscriptions', value)).toBe(expected)
+      expect(acomics.feeds.getFeedUrl('subscriptions', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the subscriptions feed without a username', () => {
       const value = {}
 
-      expect(acomics.feeds.getFeedUrl('subscriptions', value)).toBeUndefined()
+      expect(acomics.feeds.getFeedUrl('subscriptions', { values: value })).toBeUndefined()
     })
   })
 

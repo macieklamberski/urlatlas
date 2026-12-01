@@ -151,7 +151,7 @@ describe('sportadmin', () => {
       const expected = 'https://exampleclub.web.sportadmin.se/rss/?SID=12345'
       const pageFeeds = sportadmin.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('team', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('team', { values: params })).toBe(expected)
     })
 
     it('should build the news feed of the club a page is on', () => {
@@ -175,7 +175,7 @@ describe('sportadmin', () => {
       const params = {}
       const pageFeeds = sportadmin.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('team', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('team', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the section id', () => {
@@ -183,7 +183,7 @@ describe('sportadmin', () => {
       const params = { sectionId: 'herrlag' }
       const pageFeeds = sportadmin.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('team', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('team', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the news feed without a page', () => {

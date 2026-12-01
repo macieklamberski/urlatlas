@@ -125,7 +125,7 @@ describe('tildes', () => {
       }
       const expected = 'https://tildes.net/~example/topics.rss?tag=programming'
 
-      expect(tildes.feeds.getFeedUrl('group-tag', value, 'rss')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a tag in a group', () => {
@@ -135,7 +135,7 @@ describe('tildes', () => {
       }
       const expected = 'https://tildes.net/~example/topics.atom?tag=programming'
 
-      expect(tildes.feeds.getFeedUrl('group-tag', value, 'atom')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a tag in a group that holds +, & and spaces', () => {
@@ -145,69 +145,69 @@ describe('tildes', () => {
       }
       const expected = 'https://tildes.net/~example/topics.rss?tag=c%2B%2B%20%26%20rust'
 
-      expect(tildes.feeds.getFeedUrl('group-tag', value, 'rss')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the group tag feed without a tag', () => {
       const value = { group: 'example' }
 
-      expect(tildes.feeds.getFeedUrl('group-tag', value, 'rss')).toBeUndefined()
+      expect(tildes.feeds.getFeedUrl('group-tag', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS feed of a group', () => {
       const value = { group: 'example' }
       const expected = 'https://tildes.net/~example/topics.rss'
 
-      expect(tildes.feeds.getFeedUrl('group', value, 'rss')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('group', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a group', () => {
       const value = { group: 'example' }
       const expected = 'https://tildes.net/~example/topics.atom'
 
-      expect(tildes.feeds.getFeedUrl('group', value, 'atom')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('group', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed of a subgroup', () => {
       const value = { group: 'example.sub' }
       const expected = 'https://tildes.net/~example.sub/topics.atom'
 
-      expect(tildes.feeds.getFeedUrl('group', value, 'atom')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('group', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a tag', () => {
       const value = { tag: 'programming' }
       const expected = 'https://tildes.net/topics.rss?tag=programming'
 
-      expect(tildes.feeds.getFeedUrl('tag', value, 'rss')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('tag', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a tag', () => {
       const value = { tag: 'programming' }
       const expected = 'https://tildes.net/topics.atom?tag=programming'
 
-      expect(tildes.feeds.getFeedUrl('tag', value, 'atom')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a space in a tag', () => {
       const value = { tag: 'science fiction' }
       const expected = 'https://tildes.net/topics.atom?tag=science%20fiction'
 
-      expect(tildes.feeds.getFeedUrl('tag', value, 'atom')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the topics RSS feed', () => {
       const value = {}
       const expected = 'https://tildes.net/topics.rss'
 
-      expect(tildes.feeds.getFeedUrl('topics', value, 'rss')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('topics', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the topics Atom feed', () => {
       const value = {}
       const expected = 'https://tildes.net/topics.atom'
 
-      expect(tildes.feeds.getFeedUrl('topics', value, 'atom')).toBe(expected)
+      expect(tildes.feeds.getFeedUrl('topics', { values: value, format: 'atom' })).toBe(expected)
     })
   })
 

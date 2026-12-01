@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['kickstarter.com', 'www.kickstarter.com'] }
@@ -21,8 +21,8 @@ const pages = pageRows([
   { key: 'home', main: 'https://www.kickstarter.com{/tail*}' },
 ])
 
-export const kickstarter = {
+export const kickstarter = definePlatform({
   hosts,
   feeds: defineFeedUrls('kickstarter', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

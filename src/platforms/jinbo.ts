@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
@@ -75,8 +75,8 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
-export const jinbo = {
+export const jinbo = definePlatform({
   hosts,
   feeds: defineFeedUrls('jinbo', feeds),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

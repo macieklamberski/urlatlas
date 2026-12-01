@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['sourceforge.net', 'www.sourceforge.net'] }
@@ -167,8 +167,8 @@ const pages = pageRows([
   { key: 'project', main: '{scheme}://{host}/p/{project}' },
 ])
 
-export const sourceforge = {
+export const sourceforge = definePlatform({
   hosts,
   feeds: defineFeedUrls('sourceforge', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

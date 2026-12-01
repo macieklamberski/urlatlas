@@ -147,34 +147,34 @@ describe('aladin', () => {
       const value = { username: 'alice' }
       const expected = 'https://blog.aladin.co.kr/alice/rss'
 
-      expect(aladin.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should write the username in lowercase', () => {
       const value = { username: 'Alice' }
       const expected = 'https://blog.aladin.co.kr/alice/rss'
 
-      expect(aladin.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the posts feed of a numeric user', () => {
       const value = { username: '712345678' }
       const expected = 'https://blog.aladin.co.kr/712345678/rss'
 
-      expect(aladin.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a slash in the username', () => {
       const value = { username: 'alice/bob' }
       const expected = 'https://blog.aladin.co.kr/alice%2Fbob/rss'
 
-      expect(aladin.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(aladin.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a category', () => {
@@ -184,19 +184,19 @@ describe('aladin', () => {
       }
       const expected = 'https://blog.aladin.co.kr/alice/category/12345678/rss'
 
-      expect(aladin.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(aladin.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category id', () => {
       const value = { username: 'alice' }
 
-      expect(aladin.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(aladin.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a username with a dot', () => {
       const value = { username: 'ScriptResource.axd' }
 
-      expect(aladin.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(aladin.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a category id that is not digits', () => {
@@ -205,7 +205,7 @@ describe('aladin', () => {
         categoryId: 'books',
       }
 
-      expect(aladin.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(aladin.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
   })
 

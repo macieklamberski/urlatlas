@@ -122,14 +122,14 @@ describe('qiita', () => {
       const value = {}
       const expected = 'https://qiita.com/official-columns/feed/'
 
-      expect(qiita.feeds.getFeedUrl('zine', value, 'rss')).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('zine', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Qiita Zine Atom feed', () => {
       const value = {}
       const expected = 'https://qiita.com/official-columns/feed/atom/'
 
-      expect(qiita.feeds.getFeedUrl('zine', value, 'atom')).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('zine', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the popular items feed', () => {
@@ -142,41 +142,41 @@ describe('qiita', () => {
       const value = { organization: 'example' }
       const expected = 'https://qiita.com/organizations/example/activities.atom'
 
-      expect(qiita.feeds.getFeedUrl('organization', value)).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('organization', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag', () => {
       const value = { tag: 'iac' }
       const expected = 'https://qiita.com/tags/iac/feed'
 
-      expect(qiita.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII tag', () => {
       const value = { tag: 'green関数' }
       const expected = 'https://qiita.com/tags/green%E9%96%A2%E6%95%B0/feed'
 
-      expect(qiita.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a # in a tag', () => {
       const value = { tag: 'c#' }
       const expected = 'https://qiita.com/tags/c%23/feed'
 
-      expect(qiita.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the posts feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://qiita.com/alice/feed'
 
-      expect(qiita.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(qiita.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(qiita.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(qiita.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -197,7 +197,7 @@ describe('qiita', () => {
         hint: { key: 'qiita:tag' },
       }
 
-      expect(qiita.feeds.getFeedSpellings('tag', value)).toEqual(expected)
+      expect(qiita.feeds.getFeedSpellings('tag', { values: value })).toEqual(expected)
     })
 
     it('should return the posts feed with and without the extension', () => {
@@ -207,7 +207,7 @@ describe('qiita', () => {
         hint: { key: 'qiita:posts' },
       }
 
-      expect(qiita.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(qiita.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
   })
 

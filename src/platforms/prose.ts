@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['prose.sh'] }
@@ -40,7 +40,7 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{username}.{domain}{/tail*}' },
 ])
 
-export const prose = {
+export const prose = definePlatform({
   hosts,
   feeds: defineFeedUrls('prose', feeds, {
     hosts,
@@ -51,4 +51,4 @@ export const prose = {
     hosts,
     isWwwTenant: true,
   }),
-} satisfies Platform
+})

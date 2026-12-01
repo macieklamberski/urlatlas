@@ -101,13 +101,13 @@ describe('firstory', () => {
       const value = { cuid: 'ckabcdefgh0123456789klmno' }
       const expected = 'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno'
 
-      expect(firstory.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(firstory.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the show feed without a cuid', () => {
       const value = {}
 
-      expect(firstory.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(firstory.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -119,7 +119,7 @@ describe('firstory', () => {
         hint: { key: 'firstory:podcast' },
       }
 
-      expect(firstory.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(firstory.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 
@@ -135,7 +135,7 @@ describe('firstory', () => {
         hint: { key: 'firstory:podcast' },
       }
 
-      expect(firstory.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(firstory.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
   })
 

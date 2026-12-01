@@ -95,27 +95,32 @@ describe('atwiki', () => {
       const value = { wiki: 'example' }
       const expected = 'https://w.atwiki.jp/example/rss10.xml'
 
-      expect(atwiki.feeds.getFeedUrl('updated-pages', value, 'rdf')).toBe(expected)
+      expect(atwiki.feeds.getFeedUrl('updated-pages', { values: value, format: 'rdf' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom updated pages feed of a wiki', () => {
       const value = { wiki: 'example' }
       const expected = 'https://w.atwiki.jp/example/feed.atom'
 
-      expect(atwiki.feeds.getFeedUrl('updated-pages', value, 'atom')).toBe(expected)
+      expect(atwiki.feeds.getFeedUrl('updated-pages', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the new pages feed of a wiki', () => {
       const value = { wiki: 'example' }
       const expected = 'https://w.atwiki.jp/example/rss10_new.xml'
 
-      expect(atwiki.feeds.getFeedUrl('new-pages', value, 'rdf')).toBe(expected)
+      expect(atwiki.feeds.getFeedUrl('new-pages', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should return undefined for the updated pages feed without a wiki', () => {
       const value = {}
+      const feedUrl = atwiki.feeds.getFeedUrl('updated-pages', { values: value, format: 'rdf' })
 
-      expect(atwiki.feeds.getFeedUrl('updated-pages', value, 'rdf')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -129,8 +134,12 @@ describe('atwiki', () => {
           format: 'rdf',
         },
       }
+      const spellings = atwiki.feeds.getFeedSpellings('updated-pages', {
+        values: value,
+        format: 'rdf',
+      })
 
-      expect(atwiki.feeds.getFeedSpellings('updated-pages', value, 'rdf')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
 
     it('should return the Atom updated pages feed under its one spelling', () => {
@@ -142,8 +151,12 @@ describe('atwiki', () => {
           format: 'atom',
         },
       }
+      const spellings = atwiki.feeds.getFeedSpellings('updated-pages', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(atwiki.feeds.getFeedSpellings('updated-pages', value, 'atom')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
   })
 

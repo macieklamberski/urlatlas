@@ -80,7 +80,7 @@ describe('joomla', () => {
       }
       const expected = 'https://example.com/news?format=feed&type=rss'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a view', () => {
@@ -91,7 +91,7 @@ describe('joomla', () => {
       }
       const expected = 'https://example.com/news?format=feed&type=atom'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'atom')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed of a view in a folder', () => {
@@ -103,7 +103,7 @@ describe('joomla', () => {
       }
       const expected = 'https://example.com/blog/announcements.html?format=feed&type=rss'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the trailing slash of a view path that ends in one', () => {
@@ -114,7 +114,7 @@ describe('joomla', () => {
       }
       const expected = 'https://example.com/news/?format=feed&type=rss'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the feed of the home page', () => {
@@ -124,7 +124,7 @@ describe('joomla', () => {
       }
       const expected = 'https://example.com/?format=feed&type=atom'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'atom')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -135,7 +135,7 @@ describe('joomla', () => {
       }
       const expected = 'http://example.org/blog?format=feed&type=rss'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should pass the routing query of a view without friendly URLs', () => {
@@ -150,7 +150,7 @@ describe('joomla', () => {
       const expected =
         'https://example.com/index.php?format=feed&type=rss&option=com_content&view=category&id=8'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should pass the routing query into the Atom feed', () => {
@@ -165,7 +165,7 @@ describe('joomla', () => {
       const expected =
         'https://example.com/index.php?format=feed&type=atom&option=com_content&view=category&id=8'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'atom')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should leave out a value that is no routing pair', () => {
@@ -178,13 +178,13 @@ describe('joomla', () => {
       }
       const expected = 'https://example.com/index.php?format=feed&type=rss&option=com_content'
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBe(expected)
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the view feed without a host', () => {
       const value = { option: 'com_content' }
 
-      expect(joomla.feeds.getFeedUrl('view', value, 'rss')).toBeUndefined()
+      expect(joomla.feeds.getFeedUrl('view', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -203,7 +203,7 @@ describe('joomla', () => {
         },
       }
 
-      expect(joomla.feeds.getFeedEntry('view', value, 'rss')).toEqual(expected)
+      expect(joomla.feeds.getFeedEntry('view', { values: value, format: 'rss' })).toEqual(expected)
     })
   })
 
@@ -214,7 +214,7 @@ describe('joomla', () => {
       const expected = 'https://example.com/news?format=feed&type=atom'
       const pageFeeds = joomla.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('view', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('view', { values: params, format: 'atom' })).toBe(expected)
     })
   })
 

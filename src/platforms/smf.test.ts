@@ -82,7 +82,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2'
 
-      expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed under a forum URL', () => {
@@ -93,7 +93,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=atom'
 
-      expect(smf.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a board', () => {
@@ -105,7 +105,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=11'
 
-      expect(smf.feeds.getFeedUrl('board', value, 'rss')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a board', () => {
@@ -117,7 +117,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=atom;board=11'
 
-      expect(smf.feeds.getFeedUrl('board', value, 'atom')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the posts feed under a forum URL without a script name', () => {
@@ -128,7 +128,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum?action=.xml;type=rss2'
 
-      expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should drop the trailing slash of a forum URL', () => {
@@ -139,7 +139,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum?action=.xml;type=rss2'
 
-      expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should encode an ampersand in a board', () => {
@@ -151,7 +151,7 @@ describe('smf', () => {
       }
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=1%26x=2'
 
-      expect(smf.feeds.getFeedUrl('board', value, 'rss')).toBe(expected)
+      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the board feed without a board', () => {
@@ -161,19 +161,19 @@ describe('smf', () => {
         base: ['forum', 'index.php'],
       }
 
-      expect(smf.feeds.getFeedUrl('board', value, 'rss')).toBeUndefined()
+      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the board feed without a forum URL', () => {
       const value = { board: '11' }
 
-      expect(smf.feeds.getFeedUrl('board', value, 'rss')).toBeUndefined()
+      expect(smf.feeds.getFeedUrl('board', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a forum URL', () => {
       const value = {}
 
-      expect(smf.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(smf.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -190,7 +190,7 @@ describe('smf', () => {
         hint: { key: 'smf:board', format: 'atom' },
       }
 
-      expect(smf.feeds.getFeedEntry('board', value, 'atom')).toEqual(expected)
+      expect(smf.feeds.getFeedEntry('board', { values: value, format: 'atom' })).toEqual(expected)
     })
   })
 
@@ -206,7 +206,7 @@ describe('smf', () => {
       const expected = 'https://example.com/forum/index.php?action=.xml;type=rss2;board=11'
       const pageFeeds = smf.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('board', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('board', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for a URL that does not parse', () => {

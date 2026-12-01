@@ -105,13 +105,13 @@ describe('bitchute', () => {
       const value = { channel: 'alicechannel' }
       const expected = 'https://api.bitchute.com/feeds/rss/channel/alicechannel/'
 
-      expect(bitchute.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(bitchute.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should return undefined without a channel', () => {
       const value = {}
 
-      expect(bitchute.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(bitchute.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
   })
 
@@ -123,7 +123,7 @@ describe('bitchute', () => {
         hint: { key: 'bitchute:channel' },
       }
 
-      expect(bitchute.feeds.getFeedEntry('channel', value)).toEqual(expected)
+      expect(bitchute.feeds.getFeedEntry('channel', { values: value })).toEqual(expected)
     })
   })
 
@@ -138,7 +138,7 @@ describe('bitchute', () => {
         hint: { key: 'bitchute:channel' },
       }
 
-      expect(bitchute.feeds.getFeedSpellings('channel', value)).toEqual(expected)
+      expect(bitchute.feeds.getFeedSpellings('channel', { values: value })).toEqual(expected)
     })
   })
 

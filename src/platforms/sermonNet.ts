@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['sermon.net'] }
@@ -20,8 +20,8 @@ const pages = pageRows([
   { key: 'church', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const sermonNet = {
+export const sermonNet = definePlatform({
   hosts,
   feeds: defineFeedUrls('sermon-net', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

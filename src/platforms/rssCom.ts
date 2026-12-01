@@ -1,7 +1,7 @@
 import { isLocale } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['rss.com', 'www.rss.com'] }
@@ -18,8 +18,8 @@ const pages = pageRows([
   },
 ])
 
-export const rssCom = {
+export const rssCom = definePlatform({
   hosts,
   feeds: defineFeedUrls('rss-com', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

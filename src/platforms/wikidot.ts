@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -43,8 +43,8 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const wikidot = {
+export const wikidot = definePlatform({
   hosts,
   feeds: defineFeedUrls('wikidot', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

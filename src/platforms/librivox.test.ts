@@ -94,19 +94,19 @@ describe('librivox', () => {
       const value = { audiobookId: '12345' }
       const expected = 'https://librivox.org/rss/12345'
 
-      expect(librivox.feeds.getFeedUrl('audiobook', value)).toBe(expected)
+      expect(librivox.feeds.getFeedUrl('audiobook', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the audiobook feed of a file in place of the id', () => {
       const value = { audiobookId: 'robots.txt' }
 
-      expect(librivox.feeds.getFeedUrl('audiobook', value)).toBeUndefined()
+      expect(librivox.feeds.getFeedUrl('audiobook', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the audiobook feed without an audiobook id', () => {
       const value = {}
 
-      expect(librivox.feeds.getFeedUrl('audiobook', value)).toBeUndefined()
+      expect(librivox.feeds.getFeedUrl('audiobook', { values: value })).toBeUndefined()
     })
   })
 

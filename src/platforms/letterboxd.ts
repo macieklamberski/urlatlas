@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -23,8 +23,8 @@ const pages = pageRows([
   { key: 'member', main: 'https://letterboxd.com/{username}{/tail*}' },
 ])
 
-export const letterboxd = {
+export const letterboxd = definePlatform({
   hosts,
   feeds: defineFeedUrls('letterboxd', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

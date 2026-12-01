@@ -281,7 +281,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/t/hello-world/123.rss'
 
-      expect(discourse.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a topic under a base', () => {
@@ -294,7 +294,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/forum/t/hello-world/123.rss'
 
-      expect(discourse.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a topic under a root that ends in a slash', () => {
@@ -307,7 +307,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/forum/t/hello-world/123.rss'
 
-      expect(discourse.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the topic feed of a word in place of the topic id', () => {
@@ -318,7 +318,7 @@ describe('discourse', () => {
         topicId: 'last',
       }
 
-      expect(discourse.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
@@ -328,7 +328,7 @@ describe('discourse', () => {
         slug: 'hello-world',
       }
 
-      expect(discourse.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the topic feed without a host', () => {
@@ -337,7 +337,7 @@ describe('discourse', () => {
         topicId: '123',
       }
 
-      expect(discourse.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(discourse.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should build the activity feed of a user', () => {
@@ -348,7 +348,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/u/alice/activity.rss'
 
-      expect(discourse.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -359,7 +359,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/c/support.rss'
 
-      expect(discourse.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a nested category with its id', () => {
@@ -370,7 +370,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/c/contribute/feature/2.rss'
 
-      expect(discourse.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a category segment and keep the slash between segments', () => {
@@ -381,7 +381,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/c/help%20desk/billing.rss'
 
-      expect(discourse.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag with its id', () => {
@@ -393,7 +393,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/tag/news/11.rss'
 
-      expect(discourse.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag without its id', () => {
@@ -404,7 +404,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/tag/news.rss'
 
-      expect(discourse.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII tag slug', () => {
@@ -415,7 +415,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/tag/%E6%97%A5%E6%9C%AC.rss'
 
-      expect(discourse.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a slug', () => {
@@ -424,7 +424,7 @@ describe('discourse', () => {
         host: 'example.com',
       }
 
-      expect(discourse.feeds.getFeedUrl('tag', value)).toBeUndefined()
+      expect(discourse.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
 
     it('should build the top feed of a period', () => {
@@ -435,7 +435,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/top.rss?period=weekly'
 
-      expect(discourse.feeds.getFeedUrl('top', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('top', { values: value })).toBe(expected)
     })
 
     it('should build the top feed without a period', () => {
@@ -445,7 +445,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/top.rss'
 
-      expect(discourse.feeds.getFeedUrl('top', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('top', { values: value })).toBe(expected)
     })
 
     it('should build the latest topics feed', () => {
@@ -455,7 +455,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/latest.rss'
 
-      expect(discourse.feeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -466,13 +466,13 @@ describe('discourse', () => {
       }
       const expected = 'http://example.org/forum/latest.rss'
 
-      expect(discourse.feeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the latest topics feed without a host', () => {
       const value = {}
 
-      expect(discourse.feeds.getFeedUrl('latest', value)).toBeUndefined()
+      expect(discourse.feeds.getFeedUrl('latest', { values: value })).toBeUndefined()
     })
 
     it('should build the latest posts feed', () => {
@@ -482,7 +482,7 @@ describe('discourse', () => {
       }
       const expected = 'https://example.com/posts.rss'
 
-      expect(discourse.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(discourse.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
   })
 
@@ -499,7 +499,7 @@ describe('discourse', () => {
         hint: { key: 'discourse:tag' },
       }
 
-      expect(discourse.feeds.getFeedSpellings('tag', value)).toEqual(expected)
+      expect(discourse.feeds.getFeedSpellings('tag', { values: value })).toEqual(expected)
     })
 
     it('should return the tag feed without its id alone for a tag with no id', () => {
@@ -513,7 +513,7 @@ describe('discourse', () => {
         hint: { key: 'discourse:tag' },
       }
 
-      expect(discourse.feeds.getFeedSpellings('tag', value)).toEqual(expected)
+      expect(discourse.feeds.getFeedSpellings('tag', { values: value })).toEqual(expected)
     })
   })
 
@@ -544,7 +544,7 @@ describe('discourse', () => {
       const expected = 'https://example.com/forum/latest.rss'
       const pageFeeds = discourse.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('latest', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('latest', { values: params })).toBe(expected)
     })
 
     it('should keep the http scheme of a page', () => {
@@ -561,7 +561,7 @@ describe('discourse', () => {
       const expected = 'https://example.com/top.rss?period=weekly'
       const pageFeeds = discourse.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('top', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('top', { values: params })).toBe(expected)
     })
 
     it('should return the feed of a tag with its hint at the origin of a page', () => {
@@ -573,7 +573,7 @@ describe('discourse', () => {
       }
       const pageFeeds = discourse.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('tag', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('tag', { values: params })).toEqual(expected)
     })
 
     it('should return undefined for a value that is no URL', () => {

@@ -1,7 +1,7 @@
 import { decodeSegment, parseUrl } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['f.hatena.ne.jp'] }
@@ -96,8 +96,8 @@ const escapeFeedUrl = (url: string, key: string): string => {
   return `${origin}${path}${search}`
 }
 
-export const hatenaFotolife = {
+export const hatenaFotolife = definePlatform({
   hosts,
   feeds: withFeedBuildHooks(table, { url: escapeFeedUrl }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

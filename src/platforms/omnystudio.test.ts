@@ -120,7 +120,7 @@ describe('omnystudio', () => {
       const value = { show: 'example-show' }
       const expected = 'https://omny.fm/shows/example-show/playlists/podcast.rss'
 
-      expect(omnystudio.feeds.getFeedUrl('show', value)).toBe(expected)
+      expect(omnystudio.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a playlist', () => {
@@ -130,19 +130,19 @@ describe('omnystudio', () => {
       }
       const expected = 'https://omny.fm/shows/example-show/playlists/example-playlist.rss'
 
-      expect(omnystudio.feeds.getFeedUrl('playlist', value)).toBe(expected)
+      expect(omnystudio.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the show feed without a show', () => {
       const value = {}
 
-      expect(omnystudio.feeds.getFeedUrl('show', value)).toBeUndefined()
+      expect(omnystudio.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the playlist feed without a playlist', () => {
       const value = { show: 'example-show' }
 
-      expect(omnystudio.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(omnystudio.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
   })
 
@@ -154,7 +154,7 @@ describe('omnystudio', () => {
         hint: { key: 'omnystudio:show' },
       }
 
-      expect(omnystudio.feeds.getFeedSpellings('show', value)).toEqual(expected)
+      expect(omnystudio.feeds.getFeedSpellings('show', { values: value })).toEqual(expected)
     })
   })
 

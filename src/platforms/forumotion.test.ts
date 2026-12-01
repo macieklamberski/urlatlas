@@ -225,7 +225,7 @@ describe('forumotion', () => {
       }
       const expected = 'https://example.forumotion.com/feed/?f=12'
 
-      expect(forumotion.feeds.getFeedUrl('forum', value, 'rss')).toBe(expected)
+      expect(forumotion.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a forum', () => {
@@ -236,7 +236,7 @@ describe('forumotion', () => {
       }
       const expected = 'https://example.forumotion.com/feed/?f=12&type=atom'
 
-      expect(forumotion.feeds.getFeedUrl('forum', value, 'atom')).toBe(expected)
+      expect(forumotion.feeds.getFeedUrl('forum', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
@@ -245,7 +245,7 @@ describe('forumotion', () => {
         host: 'example.forumotion.com',
       }
 
-      expect(forumotion.feeds.getFeedUrl('forum', value, 'rss')).toBeUndefined()
+      expect(forumotion.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS latest topics feed', () => {
@@ -255,7 +255,9 @@ describe('forumotion', () => {
       }
       const expected = 'https://example.forumotion.com/feed/'
 
-      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'rss')).toBe(expected)
+      expect(forumotion.feeds.getFeedUrl('latest-topics', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom latest topics feed', () => {
@@ -265,7 +267,9 @@ describe('forumotion', () => {
       }
       const expected = 'https://example.forumotion.com/feed/?type=atom'
 
-      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'atom')).toBe(expected)
+      expect(forumotion.feeds.getFeedUrl('latest-topics', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the latest topics feed of a forum on its own domain over http', () => {
@@ -275,13 +279,16 @@ describe('forumotion', () => {
       }
       const expected = 'http://forum.example.org/feed/'
 
-      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'rss')).toBe(expected)
+      expect(forumotion.feeds.getFeedUrl('latest-topics', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the latest topics feed without a host', () => {
       const value = {}
+      const feedUrl = forumotion.feeds.getFeedUrl('latest-topics', { values: value, format: 'rss' })
 
-      expect(forumotion.feeds.getFeedUrl('latest-topics', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -303,7 +310,9 @@ describe('forumotion', () => {
         },
       }
 
-      expect(forumotion.feeds.getFeedSpellings('forum', value, 'rss')).toEqual(expected)
+      expect(forumotion.feeds.getFeedSpellings('forum', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom latest topics feed at /feed/ and at /rss', () => {
@@ -321,8 +330,12 @@ describe('forumotion', () => {
           format: 'atom',
         },
       }
+      const spellings = forumotion.feeds.getFeedSpellings('latest-topics', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(forumotion.feeds.getFeedSpellings('latest-topics', value, 'atom')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
   })
 
@@ -333,7 +346,7 @@ describe('forumotion', () => {
       const expected = 'https://alice.forumotion.com/feed/?f=12&type=atom'
       const pageFeeds = forumotion.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the latest topics feed under the scheme of a page on its own domain', () => {
@@ -341,7 +354,7 @@ describe('forumotion', () => {
       const expected = 'http://forum.example.org/feed/'
       const pageFeeds = forumotion.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('latest-topics', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('latest-topics', { format: 'rss' })).toBe(expected)
     })
   })
 

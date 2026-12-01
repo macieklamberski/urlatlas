@@ -121,33 +121,33 @@ describe('artstation', () => {
       const value = { sorting: 'latest' }
       const expected = 'https://www.artstation.com/artwork.rss?sorting=latest'
 
-      expect(artstation.feeds.getFeedUrl('artwork', value)).toBe(expected)
+      expect(artstation.feeds.getFeedUrl('artwork', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a sorting', () => {
       const value = { sorting: 'most viewed' }
       const expected = 'https://www.artstation.com/artwork.rss?sorting=most%20viewed'
 
-      expect(artstation.feeds.getFeedUrl('artwork', value)).toBe(expected)
+      expect(artstation.feeds.getFeedUrl('artwork', { values: value })).toBe(expected)
     })
 
     it('should build the portfolio feed of a user', () => {
       const value = { username: 'alice3dvfx' }
       const expected = 'https://www.artstation.com/alice3dvfx.rss'
 
-      expect(artstation.feeds.getFeedUrl('portfolio', value)).toBe(expected)
+      expect(artstation.feeds.getFeedUrl('portfolio', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the portfolio feed without a username', () => {
       const value = {}
 
-      expect(artstation.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
+      expect(artstation.feeds.getFeedUrl('portfolio', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a dot in the username', () => {
       const value = { username: 'robots.txt' }
 
-      expect(artstation.feeds.getFeedUrl('portfolio', value)).toBeUndefined()
+      expect(artstation.feeds.getFeedUrl('portfolio', { values: value })).toBeUndefined()
     })
   })
 
@@ -159,7 +159,7 @@ describe('artstation', () => {
         hint: { key: 'artstation:portfolio' },
       }
 
-      expect(artstation.feeds.getFeedEntry('portfolio', value)).toEqual(expected)
+      expect(artstation.feeds.getFeedEntry('portfolio', { values: value })).toEqual(expected)
     })
 
     it('should return the sorted artwork feed with its hint', () => {
@@ -169,7 +169,7 @@ describe('artstation', () => {
         hint: { key: 'artstation:artwork' },
       }
 
-      expect(artstation.feeds.getFeedEntry('artwork', value)).toEqual(expected)
+      expect(artstation.feeds.getFeedEntry('artwork', { values: value })).toEqual(expected)
     })
   })
 

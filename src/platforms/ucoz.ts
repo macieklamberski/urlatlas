@@ -1,7 +1,7 @@
 import { stripWww } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { getBrandDomainCheck, positiveIntegerRegex } from '../utils/urls.js'
 
@@ -56,7 +56,7 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const ucoz = {
+export const ucoz = definePlatform({
   hosts,
   // uCoz's own site serves no site feed, so the feed table reads a site's host alone.
   feeds: defineFeedUrls('ucoz', feeds, {
@@ -69,4 +69,4 @@ export const ucoz = {
     checks,
     lenient: { trailingSlash: true },
   }),
-} satisfies Platform
+})

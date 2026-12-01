@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
@@ -68,7 +68,7 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const hatenaBookmark = {
+export const hatenaBookmark = definePlatform({
   hosts,
   feeds: defineFeedUrls('hatena-bookmark', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, {
@@ -76,4 +76,4 @@ export const hatenaBookmark = {
     checks,
     lenient: { trailingSlash: true },
   }),
-} satisfies Platform
+})

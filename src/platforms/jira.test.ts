@@ -402,9 +402,11 @@ describe('jira', () => {
   describe('getFeedUrl', () => {
     it('should build the project feed under a base', () => {
       const value = jira.feeds.getFeedUrl('project', {
-        scheme: 'https',
-        host: 'jira.example.org',
-        key: 'ABC',
+        values: {
+          scheme: 'https',
+          host: 'jira.example.org',
+          key: 'ABC',
+        },
       })
       const expected = 'https://jira.example.org/activity?key=ABC'
 
@@ -413,9 +415,11 @@ describe('jira', () => {
 
     it('should encode an ampersand in a project key', () => {
       const value = jira.feeds.getFeedUrl('project', {
-        scheme: 'https',
-        host: 'jira.example.org',
-        key: 'A&B',
+        values: {
+          scheme: 'https',
+          host: 'jira.example.org',
+          key: 'A&B',
+        },
       })
       const expected = 'https://jira.example.org/activity?key=A%26B'
 
@@ -424,9 +428,11 @@ describe('jira', () => {
 
     it('should build the site feed under a base with a context path', () => {
       const value = jira.feeds.getFeedUrl('site', {
-        scheme: 'https',
-        host: 'example.org',
-        base: ['jira'],
+        values: {
+          scheme: 'https',
+          host: 'example.org',
+          base: ['jira'],
+        },
       })
       const expected = 'https://example.org/jira/activity'
 
@@ -435,11 +441,13 @@ describe('jira', () => {
 
     it('should build the issue feed under a base with a context path', () => {
       const value = jira.feeds.getFeedUrl('issue', {
-        scheme: 'https',
-        host: 'example.org',
-        base: ['jira'],
-        key: 'ABC',
-        number: '1',
+        values: {
+          scheme: 'https',
+          host: 'example.org',
+          base: ['jira'],
+          key: 'ABC',
+          number: '1',
+        },
       })
       const expected = 'https://example.org/jira/si/jira.issueviews:issue-xml/ABC-1/ABC-1.xml'
 
@@ -447,16 +455,18 @@ describe('jira', () => {
     })
 
     it('should return undefined for a project feed without a host', () => {
-      const value = jira.feeds.getFeedUrl('project', { key: 'ABC' })
+      const value = jira.feeds.getFeedUrl('project', { values: { key: 'ABC' } })
 
       expect(value).toBeUndefined()
     })
 
     it('should return undefined for a project feed with an empty key', () => {
       const value = jira.feeds.getFeedUrl('project', {
-        scheme: 'https',
-        host: 'jira.example.org',
-        key: '',
+        values: {
+          scheme: 'https',
+          host: 'jira.example.org',
+          key: '',
+        },
       })
 
       expect(value).toBeUndefined()
@@ -464,9 +474,11 @@ describe('jira', () => {
 
     it('should return undefined for an issue key without an issue number', () => {
       const value = jira.feeds.getFeedUrl('issue', {
-        scheme: 'https',
-        host: 'jira.example.org',
-        key: 'ABC',
+        values: {
+          scheme: 'https',
+          host: 'jira.example.org',
+          key: 'ABC',
+        },
       })
 
       expect(value).toBeUndefined()
@@ -481,7 +493,7 @@ describe('jira', () => {
         key: 'ABC',
         number: '1',
       }
-      const value = jira.feeds.getFeedEntry('issue', params, 'rss')
+      const value = jira.feeds.getFeedEntry('issue', { values: params, format: 'rss' })
       const expected: FeedEntry = {
         uri: 'https://jira.example.org/si/jira.issueviews:issue-xml/ABC-1/ABC-1.xml',
         hint: { key: 'jira:issue', format: 'rss' },
@@ -494,9 +506,11 @@ describe('jira', () => {
   describe('getFeedSpellings', () => {
     it('should list the streams servlet spelling of a project feed', () => {
       const value = jira.feeds.getFeedSpellings('project', {
-        scheme: 'https',
-        host: 'jira.example.org',
-        key: 'ABC',
+        values: {
+          scheme: 'https',
+          host: 'jira.example.org',
+          key: 'ABC',
+        },
       })
       const expected: FeedEntry = {
         uri: [
@@ -511,8 +525,10 @@ describe('jira', () => {
 
     it('should list the streams servlet spelling of a site feed', () => {
       const value = jira.feeds.getFeedSpellings('site', {
-        scheme: 'https',
-        host: 'jira.example.org',
+        values: {
+          scheme: 'https',
+          host: 'jira.example.org',
+        },
       })
       const expected: FeedEntry = {
         uri: [
@@ -538,7 +554,7 @@ describe('jira', () => {
     it('should build the project feed at the origin of a Cloud page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/activity?key=ABC'
-      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { key: 'ABC' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { values: { key: 'ABC' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -546,7 +562,9 @@ describe('jira', () => {
     it('should build the issue feed at the origin of a Cloud page', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/si/jira.issueviews:issue-xml/ABC-1/ABC-1.xml'
-      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('issue', { key: 'ABC', number: '1' })
+      const feedUrl = jira.feeds
+        .forSite(value)
+        ?.getFeedUrl('issue', { values: { key: 'ABC', number: '1' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -554,7 +572,7 @@ describe('jira', () => {
     it('should build under the scheme of an http Cloud page', () => {
       const value = 'http://acme.atlassian.net/browse/ABC-1'
       const expected = 'http://acme.atlassian.net/activity?key=ABC'
-      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { key: 'ABC' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { values: { key: 'ABC' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -562,7 +580,7 @@ describe('jira', () => {
     it('should build at the origin of a Data Center page', () => {
       const value = 'https://jira.example.org/browse/ABC-1'
       const expected = 'https://jira.example.org/activity?key=ABC'
-      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { key: 'ABC' })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('project', { values: { key: 'ABC' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -575,7 +593,7 @@ describe('jira', () => {
         base: ['jira'],
       }
       const expected = 'https://example.org/jira/activity'
-      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site', params)
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -583,7 +601,7 @@ describe('jira', () => {
     it('should build at the origin of the page for a base left undefined', () => {
       const value = 'https://acme.atlassian.net/browse/ABC-1'
       const expected = 'https://acme.atlassian.net/activity'
-      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site', { base: undefined })
+      const feedUrl = jira.feeds.forSite(value)?.getFeedUrl('site', { values: { base: undefined } })
 
       expect(feedUrl).toBe(expected)
     })

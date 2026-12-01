@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
@@ -38,12 +38,12 @@ const pages = pageRows([
   { key: 'script', main: '{scheme}://{host}{/base*}/' },
 ])
 
-export const vbulletin = {
+export const vbulletin = definePlatform({
   feeds: defineFeedUrls('vbulletin', feeds),
   pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
-} satisfies Platform
+})
 
-export const vbulletinLegacy = {
+export const vbulletinLegacy = definePlatform({
   feeds: defineFeedUrls('vbulletin', legacyFeeds),
   pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
-} satisfies Platform
+})

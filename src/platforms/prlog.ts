@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['pressroom.prlog.org'] }
@@ -15,8 +15,8 @@ const pages = pageRows([
   { key: 'pressroom', main: 'https://pressroom.prlog.org/{pressroomId}{/tail*}' },
 ])
 
-export const prlog = {
+export const prlog = definePlatform({
   hosts,
   feeds: defineFeedUrls('prlog', feeds, { lenient: { valueCase: ['pressroomId'] } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

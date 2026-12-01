@@ -94,26 +94,26 @@ describe('plurk', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.plurk.com/alice.xml'
 
-      expect(plurk.feeds.getFeedUrl('plurks', value)).toBe(expected)
+      expect(plurk.feeds.getFeedUrl('plurks', { values: value })).toBe(expected)
     })
 
     it('should build the responses feed of a post', () => {
       const value = { postId: 'abc123' }
       const expected = 'https://www.plurk.com/p/abc123.xml'
 
-      expect(plurk.feeds.getFeedUrl('responses', value)).toBe(expected)
+      expect(plurk.feeds.getFeedUrl('responses', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the plurks feed without a username', () => {
       const value = {}
 
-      expect(plurk.feeds.getFeedUrl('plurks', value)).toBeUndefined()
+      expect(plurk.feeds.getFeedUrl('plurks', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the responses feed without a post id', () => {
       const value = {}
 
-      expect(plurk.feeds.getFeedUrl('responses', value)).toBeUndefined()
+      expect(plurk.feeds.getFeedUrl('responses', { values: value })).toBeUndefined()
     })
   })
 
@@ -125,7 +125,7 @@ describe('plurk', () => {
         hint: { key: 'plurk:plurks' },
       }
 
-      expect(plurk.feeds.getFeedSpellings('plurks', value)).toEqual(expected)
+      expect(plurk.feeds.getFeedSpellings('plurks', { values: value })).toEqual(expected)
     })
 
     it('should return the responses feed in its one spelling', () => {
@@ -135,7 +135,7 @@ describe('plurk', () => {
         hint: { key: 'plurk:responses' },
       }
 
-      expect(plurk.feeds.getFeedSpellings('responses', value)).toEqual(expected)
+      expect(plurk.feeds.getFeedSpellings('responses', { values: value })).toEqual(expected)
     })
   })
 

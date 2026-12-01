@@ -261,14 +261,14 @@ describe('medium', () => {
       const value = { username: 'carol' }
       const expected = 'https://medium.com/@carol/feed'
 
-      expect(medium.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(medium.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag', () => {
       const value = { tag: 'fake-news' }
       const expected = 'https://medium.com/feed/tag/fake-news'
 
-      expect(medium.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(medium.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag in a publication', () => {
@@ -278,32 +278,32 @@ describe('medium', () => {
       }
       const expected = 'https://medium.com/feed/example-weekly/tagged/machine-learning'
 
-      expect(medium.feeds.getFeedUrl('tagged', value)).toBe(expected)
+      expect(medium.feeds.getFeedUrl('tagged', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a publication', () => {
       const value = { publication: 'example-weekly' }
       const expected = 'https://medium.com/feed/example-weekly'
 
-      expect(medium.feeds.getFeedUrl('publication', value)).toBe(expected)
+      expect(medium.feeds.getFeedUrl('publication', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a user feed without a username', () => {
       const value = {}
 
-      expect(medium.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(medium.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a tagged feed without a publication or a host', () => {
       const value = { tag: 'machine-learning' }
 
-      expect(medium.feeds.getFeedUrl('tagged', value)).toBeUndefined()
+      expect(medium.feeds.getFeedUrl('tagged', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a publication feed without a publication or a host', () => {
       const value = {}
 
-      expect(medium.feeds.getFeedUrl('publication', value)).toBeUndefined()
+      expect(medium.feeds.getFeedUrl('publication', { values: value })).toBeUndefined()
     })
   })
 
@@ -315,7 +315,7 @@ describe('medium', () => {
         hint: { key: 'medium:posts' },
       }
 
-      expect(medium.feeds.getFeedEntry('posts', value)).toEqual(expected)
+      expect(medium.feeds.getFeedEntry('posts', { values: value })).toEqual(expected)
     })
   })
 
@@ -327,7 +327,7 @@ describe('medium', () => {
         hint: { key: 'medium:posts' },
       }
 
-      expect(medium.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(medium.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
 
     it('should return the one spelling of a tag feed', () => {
@@ -337,7 +337,7 @@ describe('medium', () => {
         hint: { key: 'medium:tag' },
       }
 
-      expect(medium.feeds.getFeedSpellings('tag', value)).toEqual(expected)
+      expect(medium.feeds.getFeedSpellings('tag', { values: value })).toEqual(expected)
     })
   })
 
@@ -361,7 +361,9 @@ describe('medium', () => {
     it('should build the tagged feed on the subdomain of a page', () => {
       const value = 'https://example-press.medium.com/tagged/poetry'
       const expected = 'https://example-press.medium.com/feed/tagged/poetry'
-      const feedUrl = medium.feeds.forSite(value)?.getFeedUrl('tagged', { tag: 'poetry' })
+      const feedUrl = medium.feeds
+        .forSite(value)
+        ?.getFeedUrl('tagged', { values: { tag: 'poetry' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -380,7 +382,9 @@ describe('medium', () => {
     it('should build the feed of a user on medium.com from a subdomain page', () => {
       const value = 'https://example-press.medium.com/some-article'
       const expected = 'https://medium.com/@carol/feed'
-      const feedUrl = medium.feeds.forSite(value)?.getFeedUrl('posts', { username: 'carol' })
+      const feedUrl = medium.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: { username: 'carol' } })
 
       expect(feedUrl).toBe(expected)
     })

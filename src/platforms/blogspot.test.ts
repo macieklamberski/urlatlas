@@ -387,7 +387,7 @@ describe('blogspot', () => {
       (expected, key, format, value) => {
         const pageFeeds = blogspot.feeds.forSite(customDomainPage)
 
-        expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
+        expect(pageFeeds?.getFeedUrl(key, { values: value, format })).toBe(expected)
       },
     )
 
@@ -396,7 +396,7 @@ describe('blogspot', () => {
       const expected = 'http://www.example.org/feeds/posts/default/-/Call%20of%20Cthulhu'
       const pageFeeds = blogspot.feeds.forSite(customDomainPage)
 
-      expect(pageFeeds?.getFeedUrl('label', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('label', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should write the feed on blogspot.com over https for a blog name', () => {
@@ -404,7 +404,7 @@ describe('blogspot', () => {
       const expected = 'https://example.blogspot.com/feeds/posts/default?alt=rss'
       const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
-      expect(pageFeeds?.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should write the label feed on blogspot.com for a blog name', () => {
@@ -415,7 +415,7 @@ describe('blogspot', () => {
       const expected = 'https://example.blogspot.com/feeds/posts/default/-/Call%20of%20Cthulhu'
       const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
-      expect(pageFeeds?.getFeedUrl('label', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('label', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should write the feed on the page host for a Blogspot page without a blog name', () => {
@@ -423,13 +423,13 @@ describe('blogspot', () => {
       const expected = 'http://example.blogspot.de/feeds/posts/default'
       const pageFeeds = blogspot.feeds.forSite(countryDomainPage)
 
-      expect(pageFeeds?.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined without a blog name and a page', () => {
       const value = {}
 
-      expect(blogspot.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(blogspot.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 

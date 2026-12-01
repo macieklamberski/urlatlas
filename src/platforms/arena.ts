@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['are.na', 'www.are.na'] }
@@ -21,8 +21,8 @@ const pages = pageRows([
   { key: 'profile', main: 'https://www.are.na/{username}{/tail*}' },
 ])
 
-export const arena = {
+export const arena = definePlatform({
   hosts,
   feeds: defineFeedUrls('arena', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

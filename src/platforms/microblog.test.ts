@@ -213,13 +213,13 @@ describe('microblog', () => {
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(microblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(microblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a scheme', () => {
       const value = { host: 'alice.micro.blog' }
 
-      expect(microblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(microblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -227,7 +227,7 @@ describe('microblog', () => {
     it('should build the RSS posts feed of the blog a post page is on', () => {
       const value = 'https://alice.micro.blog/2024/01/01/some-post'
       const expected = 'https://alice.micro.blog/feed.xml'
-      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rss')
+      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('posts', { format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -235,7 +235,7 @@ describe('microblog', () => {
     it('should build the JSON posts feed of the blog a post page is on', () => {
       const value = 'https://alice.micro.blog/2024/01/01/some-post'
       const expected = 'https://alice.micro.blog/feed.json'
-      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('posts', {}, 'json')
+      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('posts', { format: 'json' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -243,7 +243,7 @@ describe('microblog', () => {
     it('should build the RSS podcast feed of a blog', () => {
       const value = 'https://alice.micro.blog/'
       const expected = 'https://alice.micro.blog/podcast.xml'
-      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('podcast', {}, 'rss')
+      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('podcast', { format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -251,7 +251,7 @@ describe('microblog', () => {
     it('should build the JSON podcast feed of a blog', () => {
       const value = 'https://alice.micro.blog/'
       const expected = 'https://alice.micro.blog/podcast.json'
-      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('podcast', {}, 'json')
+      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('podcast', { format: 'json' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -278,7 +278,7 @@ describe('microblog', () => {
       const expected = 'https://alice.micro.blog/categories/books/feed.xml'
       const pageFeeds = microblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the JSON feed of a category', () => {
@@ -287,7 +287,7 @@ describe('microblog', () => {
       const expected = 'https://alice.micro.blog/categories/books/feed.json'
       const pageFeeds = microblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'json')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'json' })).toBe(expected)
     })
 
     it('should encode a non-ASCII category', () => {
@@ -296,20 +296,20 @@ describe('microblog', () => {
       const expected = 'https://alice.micro.blog/categories/%E6%9C%AC/feed.xml'
       const pageFeeds = microblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
       const value = 'https://alice.micro.blog/'
       const pageFeeds = microblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', {}, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { format: 'rss' })).toBeUndefined()
     })
 
     it('should keep the http scheme of the page', () => {
       const value = 'http://alice.micro.blog/'
       const expected = 'http://alice.micro.blog/feed.xml'
-      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rss')
+      const feedUrl = microblog.feeds.forSite(value)?.getFeedUrl('posts', { format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -320,7 +320,7 @@ describe('microblog', () => {
         uri: 'https://alice.micro.blog/feed.json',
         hint: { key: 'microblog:posts', format: 'json' },
       }
-      const feed = microblog.feeds.forSite(value)?.getFeedEntry('posts', {}, 'json')
+      const feed = microblog.feeds.forSite(value)?.getFeedEntry('posts', { format: 'json' })
 
       expect(feed).toEqual(expected)
     })
@@ -342,7 +342,7 @@ describe('microblog', () => {
         uri: ['https://alice.micro.blog/feed.xml', 'https://alice.micro.blog/replies.xml'],
         hint: { key: 'microblog:posts', format: 'rss' },
       }
-      const feed = microblog.feeds.forSite(value)?.getFeedSpellings('posts', {}, 'rss')
+      const feed = microblog.feeds.forSite(value)?.getFeedSpellings('posts', { format: 'rss' })
 
       expect(feed).toEqual(expected)
     })

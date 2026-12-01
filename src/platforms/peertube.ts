@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // An instance is known only by its headers, so its feeds are built on the page's origin and
@@ -31,7 +31,7 @@ const pages = pageRows([
   { key: 'instance', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const peertube = {
+export const peertube = definePlatform({
   feeds: defineFeedUrls('peertube', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

@@ -149,7 +149,7 @@ describe('exblog', () => {
       const expected = 'https://example.exblog.jp/index.xml'
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of the blog a page is on', () => {
@@ -158,7 +158,7 @@ describe('exblog', () => {
       const expected = 'https://example.exblog.jp/atom.xml'
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a category', () => {
@@ -167,7 +167,7 @@ describe('exblog', () => {
       const expected = 'https://example.exblog.jp/i12/index.xml'
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a category', () => {
@@ -176,7 +176,7 @@ describe('exblog', () => {
       const expected = 'https://example.exblog.jp/i12/atom.xml'
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the scheme of an http page', () => {
@@ -185,7 +185,7 @@ describe('exblog', () => {
       const expected = 'http://example.exblog.jp/i12/atom.xml'
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should write the scheme given over the scheme of the page', () => {
@@ -194,7 +194,7 @@ describe('exblog', () => {
       const expected = 'http://example.exblog.jp/index.xml'
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the category feed of a word in place of the category id', () => {
@@ -202,7 +202,7 @@ describe('exblog', () => {
       const params = { category: 'ndex' }
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -210,13 +210,13 @@ describe('exblog', () => {
       const params = {}
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(exblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(exblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -230,7 +230,9 @@ describe('exblog', () => {
       }
       const pageFeeds = exblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('category', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('category', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

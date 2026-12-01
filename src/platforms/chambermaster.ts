@@ -1,8 +1,8 @@
 import { isSubdomainOf } from 'trousse'
 import type { UrlTableOptions } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A chamber's feeds on its chambermaster.com or memberzone.com subdomain redirect to the sign-in
@@ -167,8 +167,8 @@ const pages = pageRows([
   { key: 'memberToMember', main: '{scheme}://{host}/membertomember{/tail*}' },
 ])
 
-export const chambermaster = {
+export const chambermaster = definePlatform({
   hosts,
   feeds: defineFeedUrls('chambermaster', feeds, { ...options, lenient: { fixedCase: true } }),
   pages: definePageUrls(pages, { ...options, checks }),
-} satisfies Platform
+})

@@ -152,7 +152,7 @@ describe('bloggerDe', () => {
       const expected = 'https://alice.blogger.de/rss?topic=cooking'
       const pageFeeds = bloggerDe.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should encode a space in a topic', () => {
@@ -161,7 +161,7 @@ describe('bloggerDe', () => {
       const expected = 'https://alice.blogger.de/rss?topic=Best%20of%202006'
       const pageFeeds = bloggerDe.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should encode an ampersand and a non-ASCII letter in a topic', () => {
@@ -170,7 +170,7 @@ describe('bloggerDe', () => {
       const expected = 'https://alice.blogger.de/rss?topic=K%C3%BCche%20%26%20Keller'
       const pageFeeds = bloggerDe.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic', () => {
@@ -178,7 +178,7 @@ describe('bloggerDe', () => {
       const params = {}
       const pageFeeds = bloggerDe.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {

@@ -185,7 +185,7 @@ describe('hatenaFotolife', () => {
       const value = { username: 'kumapu-' }
       const expected = 'https://f.hatena.ne.jp/kumapu%2D/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', { values: value })).toBe(expected)
     })
 
     it('should escape every mark in a folder and its user', () => {
@@ -195,7 +195,7 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/kumapu%2D/trip%2E2007/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBe(expected)
     })
 
     it('should escape a tag in uppercase hex', () => {
@@ -205,7 +205,7 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/alice/t/%E7%8C%AB%20%28cat%29?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should keep an escape that decodes to no character in a folder', () => {
@@ -215,14 +215,14 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/alice/a%E0%A4/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBe(expected)
     })
 
     it('should keep a hyphen in the user of the stars feed', () => {
       const value = { username: 'kumapu-' }
       const expected = 'https://f.hatena.ne.jp/kumapu-/favorite?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('stars', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('stars', { values: value })).toBe(expected)
     })
 
     it('should escape the user of a feed built for a site', () => {
@@ -231,27 +231,27 @@ describe('hatenaFotolife', () => {
       const expected = 'https://f.hatena.ne.jp/kumapu%2D/rss'
       const pageFeeds = hatenaFotolife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('photos', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('photos', { values: params })).toBe(expected)
     })
 
     it('should build the photos feed of a user', () => {
       const value = { username: 'alice_photos' }
       const expected = 'https://f.hatena.ne.jp/alice_photos/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', { values: value })).toBe(expected)
     })
 
     it('should keep an escaped hyphen in the user of the photos feed escaped', () => {
       const value = { username: 'bob%2Dcam' }
       const expected = 'https://f.hatena.ne.jp/bob%2Dcam/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the photos feed of a username that starts with a digit', () => {
       const value = { username: '123abc' }
 
-      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the folder feed of a photo id in place of the folder', () => {
@@ -260,13 +260,13 @@ describe('hatenaFotolife', () => {
         folder: '20240101120000',
       }
 
-      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBeUndefined()
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the photos feed without a username', () => {
       const value = {}
 
-      expect(hatenaFotolife.feeds.getFeedUrl('photos', value)).toBeUndefined()
+      expect(hatenaFotolife.feeds.getFeedUrl('photos', { values: value })).toBeUndefined()
     })
 
     it('should build the camera model feed of a user with a space in the model', () => {
@@ -276,13 +276,13 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/carolshots/rss?model=Example%20Camera'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('model', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('model', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the camera model feed without a model', () => {
       const value = { username: 'carolshots' }
 
-      expect(hatenaFotolife.feeds.getFeedUrl('model', value)).toBeUndefined()
+      expect(hatenaFotolife.feeds.getFeedUrl('model', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a folder', () => {
@@ -292,7 +292,7 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/alice_photos/holiday/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII folder', () => {
@@ -302,7 +302,7 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/alice_photos/%E3%83%96%E3%83%AD%E6%B4%BB/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBe(expected)
     })
 
     it('should keep an escaped folder escaped once', () => {
@@ -312,7 +312,7 @@ describe('hatenaFotolife', () => {
       }
       const expected = 'https://f.hatena.ne.jp/alice_photos/%E3%83%96%E3%83%AD%E6%B4%BB/rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('folder', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('folder', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a non-ASCII tag', () => {
@@ -323,21 +323,21 @@ describe('hatenaFotolife', () => {
       const expected =
         'https://f.hatena.ne.jp/alice_photos/t/%E3%82%BF%E3%82%A4%E3%83%88%E3%83%AB?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the stars feed of a user', () => {
       const value = { username: 'alice_photos' }
       const expected = 'https://f.hatena.ne.jp/alice_photos/favorite?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('stars', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('stars', { values: value })).toBe(expected)
     })
 
     it('should build the Star Friends feed of a user', () => {
       const value = { username: 'alice_photos' }
       const expected = 'https://f.hatena.ne.jp/alice_photos/starfriends?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('star-friends', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('star-friends', { values: value })).toBe(expected)
     })
 
     it('should build the newest photos feed', () => {
@@ -350,34 +350,34 @@ describe('hatenaFotolife', () => {
       const value = { model: 'Example Camera' }
       const expected = 'https://f.hatena.ne.jp/model/Example%20Camera?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('site-model', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('site-model', { values: value })).toBe(expected)
     })
 
     it('should keep an escaped percent sign and non-ASCII escapes in a camera model', () => {
       const value = { model: '100%25%20%E6%A9%9F' }
       const expected = 'https://f.hatena.ne.jp/model/100%25%20%E6%A9%9F?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('site-model', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('site-model', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a focal length', () => {
       const value = { focalLength: '14.30' }
       const expected = 'https://f.hatena.ne.jp/focallength/14.30?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('focal-length', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('focal-length', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a color', () => {
       const value = { color: 'wg' }
       const expected = 'https://f.hatena.ne.jp/fotocolor/wg?mode=rss'
 
-      expect(hatenaFotolife.feeds.getFeedUrl('color', value)).toBe(expected)
+      expect(hatenaFotolife.feeds.getFeedUrl('color', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the color feed without a color', () => {
       const value = {}
 
-      expect(hatenaFotolife.feeds.getFeedUrl('color', value)).toBeUndefined()
+      expect(hatenaFotolife.feeds.getFeedUrl('color', { values: value })).toBeUndefined()
     })
   })
 

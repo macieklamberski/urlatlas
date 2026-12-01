@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A site of any domain is known only by its marker, so its feed is built here but not claimed.
@@ -11,7 +11,7 @@ const pages = pageRows([
   { key: 'player', main: '{scheme}://{host}{/base*}?powerpress_pinw={episode}' },
 ])
 
-export const powerpress = {
+export const powerpress = definePlatform({
   feeds: defineFeedUrls('powerpress', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

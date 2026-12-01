@@ -242,7 +242,7 @@ describe('bubblelife', () => {
       const expected = 'https://example.bubblelife.com/rss?c=12345'
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should build the library feed from its id', () => {
@@ -251,7 +251,7 @@ describe('bubblelife', () => {
       const expected = 'https://example.bubblelife.com/rss?c=12345'
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('library', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('library', { values: params })).toBe(expected)
     })
 
     it('should build the news alert feed with the nofriends suffix', () => {
@@ -260,7 +260,7 @@ describe('bubblelife', () => {
       const expected = 'https://example.bubblelife.com/rss?c=12345,nofriends'
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news-alerts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news-alerts', { values: params })).toBe(expected)
     })
 
     it('should build the topic feed from a library id and a topic id', () => {
@@ -272,7 +272,7 @@ describe('bubblelife', () => {
       const expected = 'https://example.bubblelife.com/rss?c=12345&t=67890'
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http community page', () => {
@@ -281,7 +281,7 @@ describe('bubblelife', () => {
       const expected = 'http://example.bubblelife.com/rss?c=12345'
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a word in place of a library id', () => {
@@ -289,7 +289,7 @@ describe('bubblelife', () => {
       const params = { id: 'news' }
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('library', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('library', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a topic feed without a topic', () => {
@@ -297,13 +297,13 @@ describe('bubblelife', () => {
       const params = { id: '12345' }
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
     })
 
     it('should return undefined without the page of a community', () => {
       const value = { id: '12345' }
 
-      expect(bubblelife.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(bubblelife.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -317,7 +317,7 @@ describe('bubblelife', () => {
       }
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('posts', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('posts', { values: params })).toEqual(expected)
     })
 
     it('should return the same feed under the library hint', () => {
@@ -329,7 +329,7 @@ describe('bubblelife', () => {
       }
       const pageFeeds = bubblelife.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('library', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('library', { values: params })).toEqual(expected)
     })
   })
 

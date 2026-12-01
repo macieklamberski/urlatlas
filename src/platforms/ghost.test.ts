@@ -206,7 +206,7 @@ describe('ghost', () => {
       const expected = 'https://alice.ghost.io/tag/getting-started/rss/'
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should encode a space in a tag', () => {
@@ -215,7 +215,7 @@ describe('ghost', () => {
       const expected = 'https://alice.ghost.io/tag/getting%20started/rss/'
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should build the feed of an author', () => {
@@ -224,7 +224,7 @@ describe('ghost', () => {
       const expected = 'https://alice.ghost.io/author/jane/rss/'
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('author', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('author', { values: params })).toBe(expected)
     })
 
     it('should build the feed of a collection', () => {
@@ -233,7 +233,7 @@ describe('ghost', () => {
       const expected = 'https://alice.ghost.io/archive/rss/'
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { values: params })).toBe(expected)
     })
 
     it('should build the private feed of a token', () => {
@@ -242,7 +242,7 @@ describe('ghost', () => {
       const expected = 'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/'
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('private', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('private', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the private feed of a collection name', () => {
@@ -250,7 +250,7 @@ describe('ghost', () => {
       const params = { token: 'archive' }
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('private', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('private', { values: params })).toBeUndefined()
     })
 
     it('should keep the scheme of an http site', () => {
@@ -266,7 +266,7 @@ describe('ghost', () => {
       const params = {}
       const pageFeeds = ghost.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a page', () => {

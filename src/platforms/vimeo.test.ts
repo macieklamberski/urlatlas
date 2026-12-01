@@ -182,60 +182,60 @@ describe('vimeo', () => {
       const value = { channel: 'staffpicks' }
       const expected = 'https://vimeo.com/channels/staffpicks/videos/rss'
 
-      expect(vimeo.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(vimeo.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a group', () => {
       const value = { group: 'example' }
       const expected = 'https://vimeo.com/groups/example/videos/rss'
 
-      expect(vimeo.feeds.getFeedUrl('group', value)).toBe(expected)
+      expect(vimeo.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an album', () => {
       const value = { albumId: '12345' }
       const expected = 'https://vimeo.com/album/12345/rss'
 
-      expect(vimeo.feeds.getFeedUrl('album', value)).toBe(expected)
+      expect(vimeo.feeds.getFeedUrl('album', { values: value })).toBe(expected)
     })
 
     it('should build the likes feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://vimeo.com/alice/likes/rss'
 
-      expect(vimeo.feeds.getFeedUrl('likes', value)).toBe(expected)
+      expect(vimeo.feeds.getFeedUrl('likes', { values: value })).toBe(expected)
     })
 
     it('should build the videos feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://vimeo.com/alice/videos/rss'
 
-      expect(vimeo.feeds.getFeedUrl('videos', value)).toBe(expected)
+      expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the username', () => {
       const value = { username: 'alice smith' }
       const expected = 'https://vimeo.com/alice%20smith/videos/rss'
 
-      expect(vimeo.feeds.getFeedUrl('videos', value)).toBe(expected)
+      expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the videos feed without a username', () => {
       const value = {}
 
-      expect(vimeo.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the album feed of an id that is not digits', () => {
       const value = { albumId: 'holiday' }
 
-      expect(vimeo.feeds.getFeedUrl('album', value)).toBeUndefined()
+      expect(vimeo.feeds.getFeedUrl('album', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the videos feed of a username that is digits', () => {
       const value = { username: '123456789' }
 
-      expect(vimeo.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(vimeo.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
   })
 
@@ -247,7 +247,7 @@ describe('vimeo', () => {
         hint: { key: 'vimeo:videos' },
       }
 
-      expect(vimeo.feeds.getFeedSpellings('videos', value)).toEqual(expected)
+      expect(vimeo.feeds.getFeedSpellings('videos', { values: value })).toEqual(expected)
     })
   })
 

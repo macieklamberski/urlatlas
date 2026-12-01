@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
@@ -98,8 +98,8 @@ const pages = pageRows([
   },
 ])
 
-export const atypon = {
+export const atypon = definePlatform({
   hosts,
   feeds: defineFeedUrls('atypon', feeds, { hosts, checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

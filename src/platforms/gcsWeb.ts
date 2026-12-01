@@ -1,7 +1,7 @@
 import { isSubdomainOf } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['gcs-web.com'] }
@@ -56,8 +56,8 @@ const pages = pageRows([
   },
 ])
 
-export const gcsWeb = {
+export const gcsWeb = definePlatform({
   hosts,
   feeds: defineFeedUrls('gcs-web', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

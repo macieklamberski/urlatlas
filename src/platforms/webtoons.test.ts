@@ -192,7 +192,7 @@ describe('webtoons', () => {
       }
       const expected = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265'
 
-      expect(webtoons.feeds.getFeedUrl('series', value)).toBe(expected)
+      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII series name with a space', () => {
@@ -205,7 +205,7 @@ describe('webtoons', () => {
       const expected =
         'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88%20%E4%B8%8B/rss?title_no=681146'
 
-      expect(webtoons.feeds.getFeedUrl('series', value)).toBe(expected)
+      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBe(expected)
     })
 
     it('should build the challenge feed of a Canvas series', () => {
@@ -217,7 +217,9 @@ describe('webtoons', () => {
       }
       const expected = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=803012'
 
-      expect(webtoons.feeds.getFeedUrl('series', value, undefined, 'canvas')).toBe(expected)
+      expect(webtoons.feeds.getFeedUrl('series', { values: value, variant: 'canvas' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for a segment that is no language', () => {
@@ -228,7 +230,7 @@ describe('webtoons', () => {
         titleNo: '97265',
       }
 
-      expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
+      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a series without a title number', () => {
@@ -238,7 +240,7 @@ describe('webtoons', () => {
         name: 'example-series',
       }
 
-      expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
+      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a title number that is not digits', () => {
@@ -249,7 +251,7 @@ describe('webtoons', () => {
         titleNo: 'latest',
       }
 
-      expect(webtoons.feeds.getFeedUrl('series', value)).toBeUndefined()
+      expect(webtoons.feeds.getFeedUrl('series', { values: value })).toBeUndefined()
     })
   })
 
@@ -266,7 +268,7 @@ describe('webtoons', () => {
         hint: { key: 'webtoons:series' },
       }
 
-      expect(webtoons.feeds.getFeedEntry('series', value)).toEqual(expected)
+      expect(webtoons.feeds.getFeedEntry('series', { values: value })).toEqual(expected)
     })
   })
 
@@ -287,7 +289,7 @@ describe('webtoons', () => {
         hint: { key: 'webtoons:series' },
       }
 
-      expect(webtoons.feeds.getFeedSpellings('series', value)).toEqual(expected)
+      expect(webtoons.feeds.getFeedSpellings('series', { values: value })).toEqual(expected)
     })
   })
 

@@ -122,7 +122,7 @@ describe('zenfolio', () => {
       const expected = 'https://bobphotography.zenfolio.com/recent.rss'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom recent feed of a site', () => {
@@ -130,7 +130,7 @@ describe('zenfolio', () => {
       const expected = 'https://bobphotography.zenfolio.com/recent.atom'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS featured feed of a site', () => {
@@ -138,7 +138,7 @@ describe('zenfolio', () => {
       const expected = 'https://bobphotography.zenfolio.com/featured.rss'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('featured', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('featured', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom featured feed of a site', () => {
@@ -146,7 +146,7 @@ describe('zenfolio', () => {
       const expected = 'https://bobphotography.zenfolio.com/featured.atom'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('featured', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('featured', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS blog feed of a site', () => {
@@ -154,7 +154,7 @@ describe('zenfolio', () => {
       const expected = 'https://bobphotography.zenfolio.com/blog.rss'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom blog feed of a site', () => {
@@ -162,7 +162,7 @@ describe('zenfolio', () => {
       const expected = 'https://bobphotography.zenfolio.com/blog.atom'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS blog feed without a format', () => {
@@ -178,7 +178,7 @@ describe('zenfolio', () => {
       const expected = 'http://bobphotography.zenfolio.com/recent.rss'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the recent feed of a site on its own domain', () => {
@@ -186,13 +186,13 @@ describe('zenfolio', () => {
       const expected = 'https://www.alicephoto.example/recent.rss'
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent', { format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined without the page of a site', () => {
       const value = {}
 
-      expect(zenfolio.feeds.getFeedUrl('recent', value, 'rss')).toBeUndefined()
+      expect(zenfolio.feeds.getFeedUrl('recent', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -205,7 +205,7 @@ describe('zenfolio', () => {
       }
       const pageFeeds = zenfolio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('blog', {}, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('blog', { format: 'atom' })).toEqual(expected)
     })
   })
 

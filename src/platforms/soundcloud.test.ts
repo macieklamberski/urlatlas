@@ -159,32 +159,32 @@ describe('soundcloud', () => {
       const value = { userId: '12345' }
       const expected = 'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss'
 
-      expect(soundcloud.feeds.getFeedUrl('tracks', value)).toBe(expected)
+      expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tracks feed of a word in place of the id', () => {
       const value = { userId: 'alice' }
 
-      expect(soundcloud.feeds.getFeedUrl('tracks', value)).toBeUndefined()
+      expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the tracks feed without a user id', () => {
       const value = {}
 
-      expect(soundcloud.feeds.getFeedUrl('tracks', value)).toBeUndefined()
+      expect(soundcloud.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a playlist id', () => {
       const value = { playlistId: '12345' }
       const expected = 'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss'
 
-      expect(soundcloud.feeds.getFeedUrl('playlist', value)).toBe(expected)
+      expect(soundcloud.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the playlist feed of a word in place of the id', () => {
       const value = { playlistId: 'summer' }
 
-      expect(soundcloud.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(soundcloud.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
   })
 
@@ -199,7 +199,7 @@ describe('soundcloud', () => {
         hint: { key: 'soundcloud:tracks' },
       }
 
-      expect(soundcloud.feeds.getFeedSpellings('tracks', value)).toEqual(expected)
+      expect(soundcloud.feeds.getFeedSpellings('tracks', { values: value })).toEqual(expected)
     })
 
     it('should return the playlist feed under sets and under playlists', () => {
@@ -213,7 +213,7 @@ describe('soundcloud', () => {
         hint: { key: 'soundcloud:playlist' },
       }
 
-      expect(soundcloud.feeds.getFeedSpellings('playlist', value)).toEqual(expected)
+      expect(soundcloud.feeds.getFeedSpellings('playlist', { values: value })).toEqual(expected)
     })
   })
 

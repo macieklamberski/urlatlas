@@ -149,7 +149,7 @@ describe('podigee', () => {
       const expected = 'https://alice.podigee.io/feeds/new_feed_12345/mp3'
       const pageFeeds = podigee.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('feed', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('feed', { values: params })).toBe(expected)
     })
 
     it('should encode a further feed name', () => {
@@ -158,7 +158,7 @@ describe('podigee', () => {
       const expected = 'https://alice.podigee.io/feeds/new%20feed%2F1/mp3'
       const pageFeeds = podigee.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('feed', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('feed', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a further feed without its name', () => {
@@ -174,7 +174,7 @@ describe('podigee', () => {
       const expected = 'https://alice.podigee.io/feeds/new_feed_12345/aac'
       const pageFeeds = podigee.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('feed-encoding', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('feed-encoding', { values: params })).toBe(expected)
     })
 
     it('should return undefined without the page of a show', () => {

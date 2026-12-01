@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
@@ -27,11 +27,11 @@ const pages = pageRows([
   },
 ])
 
-export const spotifyForCreators = {
+export const spotifyForCreators = definePlatform({
   hosts,
   feeds: defineFeedUrls('spotify-for-creators', feeds, {
     checks,
     lenient: { trailingSlash: true },
   }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

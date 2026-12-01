@@ -41,7 +41,9 @@ describe('opencartJournal', () => {
       }
       const expected = 'https://example.com/index.php?route=journal3/blog/feed'
 
-      expect(opencartJournal.feeds.getFeedUrl('blog', value, 'rss')).toBe(expected)
+      expect(opencartJournal.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the blog feed of a Journal 2 store', () => {
@@ -52,7 +54,9 @@ describe('opencartJournal', () => {
       }
       const expected = 'https://example.com/index.php?route=journal2/blog/feed'
 
-      expect(opencartJournal.feeds.getFeedUrl('blog', value, 'rss')).toBe(expected)
+      expect(opencartJournal.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the blog feed of a store under a sub-path', () => {
@@ -64,7 +68,9 @@ describe('opencartJournal', () => {
       }
       const expected = 'https://example.com/shop/index.php?route=journal3/blog/feed'
 
-      expect(opencartJournal.feeds.getFeedUrl('blog', value, 'rss')).toBe(expected)
+      expect(opencartJournal.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the blog feed under a root without a trailing slash', () => {
@@ -75,13 +81,16 @@ describe('opencartJournal', () => {
       }
       const expected = 'https://example.com/index.php?route=journal3/blog/feed'
 
-      expect(opencartJournal.feeds.getFeedUrl('blog', value, 'rss')).toBe(expected)
+      expect(opencartJournal.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the blog feed without a host', () => {
       const value = { version: 'journal3' }
+      const feedUrl = opencartJournal.feeds.getFeedUrl('blog', { values: value, format: 'rss' })
 
-      expect(opencartJournal.feeds.getFeedUrl('blog', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -100,8 +109,12 @@ describe('opencartJournal', () => {
         ],
         hint: { key: 'opencart-journal:blog', format: 'rss' },
       }
+      const spellings = opencartJournal.feeds.getFeedSpellings('blog', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(opencartJournal.feeds.getFeedSpellings('blog', value, 'rss')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
   })
 
@@ -115,7 +128,7 @@ describe('opencartJournal', () => {
       }
       const pageFeeds = opencartJournal.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('blog', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('blog', { values: params, format: 'rss' })).toEqual(expected)
     })
 
     it('should build the blog feed under a store root the caller names', () => {
@@ -129,7 +142,7 @@ describe('opencartJournal', () => {
       const expected = 'https://example.com/shop/index.php?route=journal2/blog/feed'
       const pageFeeds = opencartJournal.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the http scheme of the page', () => {
@@ -138,7 +151,7 @@ describe('opencartJournal', () => {
       const expected = 'http://example.com/index.php?route=journal3/blog/feed'
       const pageFeeds = opencartJournal.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for a value that is no URL', () => {

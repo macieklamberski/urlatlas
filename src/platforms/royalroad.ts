@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -28,8 +28,8 @@ const pages = pageRows([
   { key: 'fiction', main: 'https://www.royalroad.com/fiction/{fictionId}{/tail*}' },
 ])
 
-export const royalroad = {
+export const royalroad = definePlatform({
   hosts,
   feeds: defineFeedUrls('royalroad', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

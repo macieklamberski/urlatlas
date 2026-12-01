@@ -60,7 +60,7 @@ describe('homeland', () => {
       const expected = 'https://example.org/topics/node41/feed'
       const pageFeeds = homeland.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('node', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('node', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http forum', () => {
@@ -76,7 +76,7 @@ describe('homeland', () => {
       const params = {}
       const pageFeeds = homeland.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('node', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('node', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the topics feed without a page', () => {

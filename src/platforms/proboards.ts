@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['proboards.com', 'freeforums.net', 'boards.net'] }
@@ -16,8 +16,8 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const proboards = {
+export const proboards = definePlatform({
   hosts,
   feeds: defineFeedUrls('proboards', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts: pageHosts }),
-} satisfies Platform
+})

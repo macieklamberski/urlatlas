@@ -118,34 +118,34 @@ describe('hearthis', () => {
       const value = { username: 'alice' }
       const expected = 'https://hearthis.at/alice/podcast/'
 
-      expect(hearthis.feeds.getFeedUrl('tracks', value)).toBe(expected)
+      expect(hearthis.feeds.getFeedUrl('tracks', { values: value })).toBe(expected)
     })
 
     it('should build the track list feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://hearthis.at/alice/rss/'
 
-      expect(hearthis.feeds.getFeedUrl('track-list', value)).toBe(expected)
+      expect(hearthis.feeds.getFeedUrl('track-list', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a set', () => {
       const value = { setId: '12345-67890' }
       const expected = 'https://hearthis.at/set/12345-67890/podcast/'
 
-      expect(hearthis.feeds.getFeedUrl('set', value)).toBe(expected)
+      expect(hearthis.feeds.getFeedUrl('set', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the username', () => {
       const value = { username: 'dj alice' }
       const expected = 'https://hearthis.at/dj%20alice/podcast/'
 
-      expect(hearthis.feeds.getFeedUrl('tracks', value)).toBe(expected)
+      expect(hearthis.feeds.getFeedUrl('tracks', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tracks feed without a username', () => {
       const value = {}
 
-      expect(hearthis.feeds.getFeedUrl('tracks', value)).toBeUndefined()
+      expect(hearthis.feeds.getFeedUrl('tracks', { values: value })).toBeUndefined()
     })
   })
 
@@ -157,7 +157,7 @@ describe('hearthis', () => {
         hint: { key: 'hearthis:tracks' },
       }
 
-      expect(hearthis.feeds.getFeedSpellings('tracks', value)).toEqual(expected)
+      expect(hearthis.feeds.getFeedSpellings('tracks', { values: value })).toEqual(expected)
     })
 
     it('should return only the main set feed without a spelling', () => {
@@ -167,7 +167,7 @@ describe('hearthis', () => {
         hint: { key: 'hearthis:set' },
       }
 
-      expect(hearthis.feeds.getFeedSpellings('set', value)).toEqual(expected)
+      expect(hearthis.feeds.getFeedSpellings('set', { values: value })).toEqual(expected)
     })
   })
 

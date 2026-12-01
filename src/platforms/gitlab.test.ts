@@ -515,7 +515,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
     })
 
     it('should build the activity feed of a project in a subgroup', () => {
@@ -524,7 +524,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alicegroup/software/alice-sdk.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the activity feed without a path', () => {
@@ -532,7 +532,7 @@ describe('gitlab', () => {
       const params = {}
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBeUndefined()
     })
 
     it('should build the releases feed of a project', () => {
@@ -541,7 +541,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice/project/-/releases.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('releases', { values: params })).toBe(expected)
     })
 
     it('should build the releases feed of a project in a subgroup', () => {
@@ -550,7 +550,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alicegroup/software/alice-sdk/-/releases.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('releases', { values: params })).toBe(expected)
     })
 
     it('should build the tags feed of a project', () => {
@@ -559,7 +559,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice/project/-/tags?format=atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tags', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tags', { values: params })).toBe(expected)
     })
 
     it('should build the issues feed of a project', () => {
@@ -568,7 +568,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice/project/-/issues.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('issues', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('issues', { values: params })).toBe(expected)
     })
 
     it('should build the merge requests feed of a project', () => {
@@ -577,7 +577,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice/project/-/merge_requests.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('merge-requests', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('merge-requests', { values: params })).toBe(expected)
     })
 
     it('should build the commits feed of a branch', () => {
@@ -589,7 +589,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice/project/-/commits/main?format=atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBe(expected)
     })
 
     it('should encode a # in a branch', () => {
@@ -601,7 +601,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/alice/project/-/commits/release%231?format=atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the commits feed without a branch', () => {
@@ -609,7 +609,7 @@ describe('gitlab', () => {
       const params = { project: 'alice/project' }
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('branch-commits', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('branch-commits', { values: params })).toBeUndefined()
     })
 
     it('should build a feed on the host of a self-hosted page', () => {
@@ -618,7 +618,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.example.com/team/project/-/releases.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('releases', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('releases', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme and the port of a self-hosted page served over http', () => {
@@ -627,13 +627,13 @@ describe('gitlab', () => {
       const expected = 'http://gitlab.example.com:8080/team.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a feed without the page of an instance', () => {
       const value = { project: 'alice/project' }
 
-      expect(gitlab.feeds.getFeedUrl('releases', value)).toBeUndefined()
+      expect(gitlab.feeds.getFeedUrl('releases', { values: value })).toBeUndefined()
     })
 
     it('should build the issues feed of a group', () => {
@@ -642,7 +642,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/groups/alicegroup/-/issues.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('group-issues', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('group-issues', { values: params })).toBe(expected)
     })
 
     it('should build the merge requests feed of a subgroup', () => {
@@ -651,7 +651,7 @@ describe('gitlab', () => {
       const expected = 'https://gitlab.com/groups/alicegroup/subgroup/-/merge_requests.atom'
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('group-merge-requests', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('group-merge-requests', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the releases feed of a project of one segment', () => {
@@ -659,7 +659,7 @@ describe('gitlab', () => {
       const params = { project: 'alice' }
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('releases', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('releases', { values: params })).toBeUndefined()
     })
   })
 
@@ -679,7 +679,7 @@ describe('gitlab', () => {
       }
       const pageFeeds = gitlab.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('branch-commits', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('branch-commits', { values: params })).toEqual(expected)
     })
   })
 

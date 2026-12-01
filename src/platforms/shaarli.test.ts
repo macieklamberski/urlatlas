@@ -51,7 +51,7 @@ describe('shaarli', () => {
       }
       const expected = 'https://example.com/feed/rss'
 
-      expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(shaarli.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the atom feed under a base', () => {
@@ -61,7 +61,7 @@ describe('shaarli', () => {
       }
       const expected = 'https://example.com/feed/atom'
 
-      expect(shaarli.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(shaarli.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the rss feed under a base with a base path', () => {
@@ -72,13 +72,13 @@ describe('shaarli', () => {
       }
       const expected = 'https://example.com/links/feed/rss'
 
-      expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(shaarli.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the rss feed without a host', () => {
       const value = {}
 
-      expect(shaarli.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(shaarli.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -94,7 +94,9 @@ describe('shaarli', () => {
         hint: { key: 'shaarli:posts', format: 'atom' },
       }
 
-      expect(shaarli.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+      expect(shaarli.feeds.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -109,7 +111,9 @@ describe('shaarli', () => {
         hint: { key: 'shaarli:posts', format: 'rss' },
       }
 
-      expect(shaarli.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
+      expect(shaarli.feeds.getFeedSpellings('posts', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return both rss spellings under a base with a base path', () => {
@@ -123,7 +127,9 @@ describe('shaarli', () => {
         hint: { key: 'shaarli:posts', format: 'rss' },
       }
 
-      expect(shaarli.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
+      expect(shaarli.feeds.getFeedSpellings('posts', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the atom feed under its one spelling', () => {
@@ -137,7 +143,9 @@ describe('shaarli', () => {
         hint: { key: 'shaarli:posts', format: 'atom' },
       }
 
-      expect(shaarli.feeds.getFeedSpellings('posts', value, 'atom')).toEqual(expected)
+      expect(shaarli.feeds.getFeedSpellings('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -150,7 +158,7 @@ describe('shaarli', () => {
       }
       const pageFeeds = shaarli.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('posts', {}, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('posts', { format: 'atom' })).toEqual(expected)
     })
 
     it('should keep the http scheme of the page in both rss spellings', () => {
@@ -161,7 +169,7 @@ describe('shaarli', () => {
       }
       const pageFeeds = shaarli.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { format: 'rss' })).toEqual(expected)
     })
 
     it('should return undefined for a value that is no URL', () => {

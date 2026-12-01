@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -29,8 +29,8 @@ const feeds = feedRows([
 // A school runs on its own domain, and a class page names the class.
 const pages = pageRows([{ key: 'class', main: '{scheme}://{host}/apps/classes/{classId}{/tail*}' }])
 
-export const edlio = {
+export const edlio = definePlatform({
   hosts,
   feeds: defineFeedUrls('edlio', feeds, { hosts, checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

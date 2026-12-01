@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // NetCrew CMS runs on each site's own domain and is known only by its page marker, so the table
@@ -24,7 +24,7 @@ const pages = pageRows([
   { key: 'stylesheet', main: '{scheme}://{host}/ssi/css{/tail*}' },
 ])
 
-export const netcrew = {
+export const netcrew = definePlatform({
   feeds: defineFeedUrls('netcrew', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

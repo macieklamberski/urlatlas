@@ -100,20 +100,20 @@ describe('velog', () => {
       const value = { username: 'alice_dev' }
       const expected = 'https://v2.velog.io/rss/alice_dev'
 
-      expect(velog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(velog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII username', () => {
       const value = { username: '김' }
       const expected = 'https://v2.velog.io/rss/%EA%B9%80'
 
-      expect(velog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(velog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(velog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(velog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -134,7 +134,7 @@ describe('velog', () => {
         hint: { key: 'velog:posts' },
       }
 
-      expect(velog.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(velog.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
   })
 

@@ -75,7 +75,7 @@ describe('nodebb', () => {
       }
       const expected = 'https://example.com/topic/42.rss'
 
-      expect(nodebb.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(nodebb.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -86,7 +86,7 @@ describe('nodebb', () => {
       }
       const expected = 'https://example.com/category/7.rss'
 
-      expect(nodebb.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(nodebb.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should build the recent feed', () => {
@@ -96,7 +96,7 @@ describe('nodebb', () => {
       }
       const expected = 'https://example.com/recent.rss'
 
-      expect(nodebb.feeds.getFeedUrl('recent', value)).toBe(expected)
+      expect(nodebb.feeds.getFeedUrl('recent', { values: value })).toBe(expected)
     })
 
     it('should build the popular feed', () => {
@@ -106,7 +106,7 @@ describe('nodebb', () => {
       }
       const expected = 'https://example.com/popular.rss'
 
-      expect(nodebb.feeds.getFeedUrl('popular', value)).toBe(expected)
+      expect(nodebb.feeds.getFeedUrl('popular', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a topic under a base', () => {
@@ -118,7 +118,7 @@ describe('nodebb', () => {
       }
       const expected = 'https://example.com/forum/topic/42.rss'
 
-      expect(nodebb.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(nodebb.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -128,13 +128,13 @@ describe('nodebb', () => {
       }
       const expected = 'http://example.org/popular.rss'
 
-      expect(nodebb.feeds.getFeedUrl('popular', value)).toBe(expected)
+      expect(nodebb.feeds.getFeedUrl('popular', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the recent feed without a host', () => {
       const value = {}
 
-      expect(nodebb.feeds.getFeedUrl('recent', value)).toBeUndefined()
+      expect(nodebb.feeds.getFeedUrl('recent', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
@@ -143,7 +143,7 @@ describe('nodebb', () => {
         host: 'example.com',
       }
 
-      expect(nodebb.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(nodebb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
   })
 
@@ -159,7 +159,7 @@ describe('nodebb', () => {
         hint: { key: 'nodebb:topic' },
       }
 
-      expect(nodebb.feeds.getFeedEntry('topic', value)).toEqual(expected)
+      expect(nodebb.feeds.getFeedEntry('topic', { values: value })).toEqual(expected)
     })
   })
 
@@ -178,7 +178,7 @@ describe('nodebb', () => {
       const expected = 'http://example.org/category/7.rss'
       const pageFeeds = nodebb.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
   })
 

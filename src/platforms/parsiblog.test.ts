@@ -104,14 +104,14 @@ describe('parsiblog', () => {
       const value = { blog: 'alice' }
       const expected = 'http://alice.parsiblog.com/rss/'
 
-      expect(parsiblog.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(parsiblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the atom feed of a blog on parsiblog.com over http', () => {
       const value = { blog: 'alice' }
       const expected = 'http://alice.parsiblog.com/atom/'
 
-      expect(parsiblog.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(parsiblog.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed on parsiblog.com from an https page on parsiblog.ir', () => {
@@ -119,13 +119,15 @@ describe('parsiblog', () => {
       const expected = 'http://alice.parsiblog.com/rss/'
       const pageFeeds = parsiblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' }, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' }, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined without the blog', () => {
       const value = {}
 
-      expect(parsiblog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(parsiblog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -137,7 +139,9 @@ describe('parsiblog', () => {
         hint: { key: 'parsiblog:posts', format: 'atom' },
       }
 
-      expect(parsiblog.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+      expect(parsiblog.feeds.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -153,7 +157,9 @@ describe('parsiblog', () => {
         hint: { key: 'parsiblog:posts', format: 'rss' },
       }
 
-      expect(parsiblog.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
+      expect(parsiblog.feeds.getFeedSpellings('posts', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the atom feed under /atom/ and its .aspx path', () => {
@@ -163,7 +169,9 @@ describe('parsiblog', () => {
         hint: { key: 'parsiblog:posts', format: 'atom' },
       }
 
-      expect(parsiblog.feeds.getFeedSpellings('posts', value, 'atom')).toEqual(expected)
+      expect(parsiblog.feeds.getFeedSpellings('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, hexOrHyphenRegex } from '../utils/urls.js'
 
@@ -29,7 +29,7 @@ const pages = pageRows([
   { key: 'meeting', main: '{scheme}://{host}/MeetingDetail.aspx?ID={id}&GUID={guid}' },
 ])
 
-export const legistar = {
+export const legistar = definePlatform({
   hosts,
   // Legistar's server reads `&amp;` between parameters as `&`, and a GUID in any case.
   feeds: defineFeedUrls('legistar', feeds, {
@@ -38,4 +38,4 @@ export const legistar = {
     checks,
   }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

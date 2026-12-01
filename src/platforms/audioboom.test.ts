@@ -114,38 +114,38 @@ describe('audioboom', () => {
       const value = { channelId: '5016155' }
       const expected = 'https://audioboom.com/channels/5016155.rss'
 
-      expect(audioboom.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(audioboom.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a channel id', () => {
       const value = {}
 
-      expect(audioboom.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(audioboom.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a playlist', () => {
       const value = { playlistId: '12345' }
       const expected = 'https://audioboom.com/playlists/12345.rss'
 
-      expect(audioboom.feeds.getFeedUrl('playlist', value)).toBe(expected)
+      expect(audioboom.feeds.getFeedUrl('playlist', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the playlist feed without a playlist id', () => {
       const value = {}
 
-      expect(audioboom.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(audioboom.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a channel id that is not digits', () => {
       const value = { channelId: '5016155-daily-news' }
 
-      expect(audioboom.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(audioboom.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a playlist id that is not digits', () => {
       const value = { playlistId: '12345-best-of' }
 
-      expect(audioboom.feeds.getFeedUrl('playlist', value)).toBeUndefined()
+      expect(audioboom.feeds.getFeedUrl('playlist', { values: value })).toBeUndefined()
     })
   })
 

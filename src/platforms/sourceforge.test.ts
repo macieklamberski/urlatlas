@@ -420,41 +420,50 @@ describe('sourceforge', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/activity/feed'
 
-      expect(sourceforge.feeds.getFeedUrl('activity', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('activity', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom activity feed of a project', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/activity/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('activity', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('activity', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the activity feed without a project', () => {
       const value = {}
+      const feedUrl = sourceforge.feeds.getFeedUrl('activity', { values: value, format: 'rss' })
 
-      expect(sourceforge.feeds.getFeedUrl('activity', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS project feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/feed'
 
-      expect(sourceforge.feeds.getFeedUrl('project-feed', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('project-feed', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom project feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('project-feed', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('project-feed', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the files feed of a project', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/projects/example/rss'
 
-      expect(sourceforge.feeds.getFeedUrl('files', value)).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('files', { values: value })).toBe(expected)
     })
 
     it('should build the files feed of a folder', () => {
@@ -464,7 +473,7 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect'
 
-      expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('files-folder', { values: value })).toBe(expected)
     })
 
     it('should build the files feed of the folder a files page names', () => {
@@ -472,7 +481,9 @@ describe('sourceforge', () => {
       const page = sourceforge.pages.readUrl(value)
       const expected = 'https://sourceforge.net/projects/example/rss?path=/Win%2064/Release'
 
-      expect(sourceforge.feeds.getFeedUrl('files-folder', page?.values ?? {})).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('files-folder', { values: page?.values ?? {} })).toBe(
+        expected,
+      )
     })
 
     it('should encode a space in a folder path', () => {
@@ -482,55 +493,59 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/projects/example/rss?path=/Expect/5.45%20beta'
 
-      expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('files-folder', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the folder feed without a path', () => {
       const value = { project: 'example' }
 
-      expect(sourceforge.feeds.getFeedUrl('files-folder', value)).toBeUndefined()
+      expect(sourceforge.feeds.getFeedUrl('files-folder', { values: value })).toBeUndefined()
     })
 
     it('should build the RSS news feed with the rss extension', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/news/feed.rss'
 
-      expect(sourceforge.feeds.getFeedUrl('news', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('news', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom news feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/news/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('news', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('news', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS discussion feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/discussion/feed'
 
-      expect(sourceforge.feeds.getFeedUrl('discussion', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('discussion', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom discussion feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/discussion/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('discussion', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('discussion', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS bugs feed with the rss extension', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/bugs/feed.rss'
 
-      expect(sourceforge.feeds.getFeedUrl('bugs', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('bugs', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom bugs feed', () => {
       const value = { project: 'example' }
       const expected = 'https://sourceforge.net/p/example/bugs/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('bugs', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('bugs', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a discussion thread', () => {
@@ -540,8 +555,12 @@ describe('sourceforge', () => {
         thread: 'abc123',
       }
       const expected = 'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed'
+      const feedUrl = sourceforge.feeds.getFeedUrl('discussion-thread', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(sourceforge.feeds.getFeedUrl('discussion-thread', value, 'rss')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the Atom feed of a discussion thread', () => {
@@ -551,8 +570,12 @@ describe('sourceforge', () => {
         thread: 'abc123',
       }
       const expected = 'https://sourceforge.net/p/example/discussion/12345/thread/abc123/feed.atom'
+      const feedUrl = sourceforge.feeds.getFeedUrl('discussion-thread', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(sourceforge.feeds.getFeedUrl('discussion-thread', value, 'atom')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the thread feed without a thread', () => {
@@ -560,8 +583,12 @@ describe('sourceforge', () => {
         project: 'example',
         forum: '12345',
       }
+      const feedUrl = sourceforge.feeds.getFeedUrl('discussion-thread', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(sourceforge.feeds.getFeedUrl('discussion-thread', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS feed of a discussion forum', () => {
@@ -570,8 +597,12 @@ describe('sourceforge', () => {
         forum: '12345',
       }
       const expected = 'https://sourceforge.net/p/example/discussion/12345/feed'
+      const feedUrl = sourceforge.feeds.getFeedUrl('discussion-forum', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(sourceforge.feeds.getFeedUrl('discussion-forum', value, 'rss')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the Atom feed of a discussion forum', () => {
@@ -580,8 +611,12 @@ describe('sourceforge', () => {
         forum: '12345',
       }
       const expected = 'https://sourceforge.net/p/example/discussion/12345/feed.atom'
+      const feedUrl = sourceforge.feeds.getFeedUrl('discussion-forum', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(sourceforge.feeds.getFeedUrl('discussion-forum', value, 'atom')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the RSS feed of a tool with the rss extension', () => {
@@ -591,7 +626,7 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/p/example/wiki/feed.rss'
 
-      expect(sourceforge.feeds.getFeedUrl('tool', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('tool', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a tool', () => {
@@ -601,7 +636,7 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/p/example/wiki/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('tool', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('tool', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a tool page with the rss extension', () => {
@@ -612,7 +647,9 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/p/example/wiki/Home/feed.rss'
 
-      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom feed of a tool page', () => {
@@ -623,7 +660,9 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/p/example/wiki/Home/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should encode a space in a tool page name', () => {
@@ -634,7 +673,9 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/p/example/wiki/Getting%20Started/feed.rss'
 
-      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the tool page feed without a page', () => {
@@ -642,22 +683,23 @@ describe('sourceforge', () => {
         project: 'example',
         tool: 'wiki',
       }
+      const feedUrl = sourceforge.feeds.getFeedUrl('tool-page', { values: value, format: 'rss' })
 
-      expect(sourceforge.feeds.getFeedUrl('tool-page', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS feed of a user', () => {
       const value = { user: 'alice' }
       const expected = 'https://sourceforge.net/u/alice/feed'
 
-      expect(sourceforge.feeds.getFeedUrl('user', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('user', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a user', () => {
       const value = { user: 'alice' }
       const expected = 'https://sourceforge.net/u/alice/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('user', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('user', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a user tool', () => {
@@ -667,7 +709,9 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/u/alice/blog/feed'
 
-      expect(sourceforge.feeds.getFeedUrl('user-tool', value, 'rss')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('user-tool', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom feed of a user tool', () => {
@@ -677,7 +721,9 @@ describe('sourceforge', () => {
       }
       const expected = 'https://sourceforge.net/u/alice/blog/feed.atom'
 
-      expect(sourceforge.feeds.getFeedUrl('user-tool', value, 'atom')).toBe(expected)
+      expect(sourceforge.feeds.getFeedUrl('user-tool', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
   })
 
@@ -689,7 +735,9 @@ describe('sourceforge', () => {
         hint: { key: 'sourceforge:news', format: 'atom' },
       }
 
-      expect(sourceforge.feeds.getFeedEntry('news', value, 'atom')).toEqual(expected)
+      expect(sourceforge.feeds.getFeedEntry('news', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the files feed of a project with its hint', () => {
@@ -699,7 +747,7 @@ describe('sourceforge', () => {
         hint: { key: 'sourceforge:files' },
       }
 
-      expect(sourceforge.feeds.getFeedEntry('files', value)).toEqual(expected)
+      expect(sourceforge.feeds.getFeedEntry('files', { values: value })).toEqual(expected)
     })
   })
 
@@ -713,8 +761,12 @@ describe('sourceforge', () => {
         ],
         hint: { key: 'sourceforge:activity', format: 'rss' },
       }
+      const spellings = sourceforge.feeds.getFeedSpellings('activity', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(sourceforge.feeds.getFeedSpellings('activity', value, 'rss')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
 
     it('should return the Atom activity feed alone', () => {
@@ -723,8 +775,12 @@ describe('sourceforge', () => {
         uri: 'https://sourceforge.net/p/example/activity/feed.atom',
         hint: { key: 'sourceforge:activity', format: 'atom' },
       }
+      const spellings = sourceforge.feeds.getFeedSpellings('activity', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(sourceforge.feeds.getFeedSpellings('activity', value, 'atom')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
 
     it('should return the RSS bugs feed with the rss extension first', () => {
@@ -737,7 +793,9 @@ describe('sourceforge', () => {
         hint: { key: 'sourceforge:bugs', format: 'rss' },
       }
 
-      expect(sourceforge.feeds.getFeedSpellings('bugs', value, 'rss')).toEqual(expected)
+      expect(sourceforge.feeds.getFeedSpellings('bugs', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the files feed with and without the root folder path', () => {
@@ -750,7 +808,7 @@ describe('sourceforge', () => {
         hint: { key: 'sourceforge:files' },
       }
 
-      expect(sourceforge.feeds.getFeedSpellings('files', value)).toEqual(expected)
+      expect(sourceforge.feeds.getFeedSpellings('files', { values: value })).toEqual(expected)
     })
   })
 

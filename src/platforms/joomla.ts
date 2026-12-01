@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built here but
@@ -45,7 +45,7 @@ const pages = pageRows([
   { key: 'view', main: '{scheme}://{host}{/base*}/' },
 ])
 
-export const joomla = {
+export const joomla = definePlatform({
   feeds: defineFeedUrls('joomla', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

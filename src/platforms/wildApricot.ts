@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['wildapricot.org'] }
@@ -72,11 +72,11 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}' },
 ])
 
-export const wildApricot = {
+export const wildApricot = definePlatform({
   hosts,
   feeds: defineFeedUrls('wild-apricot', feeds, {
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['neocities.org', 'www.neocities.org'], tenant: ['neocities.org'] }
@@ -13,8 +13,8 @@ const pages = pageRows([
   { key: 'site', main: 'https://{username}.neocities.org{/tail*}' },
 ])
 
-export const neocities = {
+export const neocities = definePlatform({
   hosts,
   feeds: defineFeedUrls('neocities', feeds),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

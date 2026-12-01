@@ -171,13 +171,13 @@ describe('libsyn', () => {
       const value = { showId: '12345' }
       const expected = 'https://feeds.libsyn.com/12345/rss'
 
-      expect(libsyn.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a show id or a page', () => {
       const value = {}
 
-      expect(libsyn.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should build the podcast feed on the host of a podcast page', () => {
@@ -202,7 +202,7 @@ describe('libsyn', () => {
       const expected = 'https://feeds.libsyn.com/12345/rss'
       const pageFeeds = libsyn.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
     })
 
     it('should build the category feed on the host of a podcast page', () => {
@@ -211,7 +211,7 @@ describe('libsyn', () => {
       const expected = 'https://alice.libsyn.com/rss/category/example_category'
       const pageFeeds = libsyn.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
     it('should encode a space in a category', () => {
@@ -220,7 +220,7 @@ describe('libsyn', () => {
       const expected = 'https://alice.libsyn.com/rss/category/Example%20Category'
       const pageFeeds = libsyn.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
     it('should build the category feed of a show id on the sites host', () => {
@@ -230,19 +230,19 @@ describe('libsyn', () => {
       }
       const expected = 'https://sites.libsyn.com/12345/rss/category/example_category'
 
-      expect(libsyn.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(libsyn.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a show id or a page', () => {
       const value = { category: 'example_category' }
 
-      expect(libsyn.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(libsyn.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed of a show id that is not digits', () => {
       const value = { showId: 'my-show' }
 
-      expect(libsyn.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(libsyn.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed on the feeds host without a show id', () => {
@@ -261,7 +261,7 @@ describe('libsyn', () => {
         hint: { key: 'libsyn:podcast' },
       }
 
-      expect(libsyn.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(libsyn.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
 
     it('should return the one podcast feed of a podcast page', () => {

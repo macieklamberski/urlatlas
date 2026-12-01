@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // lore.kernel.org answers a page request from a browser user agent with an Anubis challenge, and
@@ -40,8 +40,8 @@ const pages = pageRows([
   { key: 'inbox', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const publicInbox = {
+export const publicInbox = definePlatform({
   hosts,
   feeds: defineFeedUrls('public-inbox', feeds),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

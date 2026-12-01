@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
@@ -29,7 +29,7 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
 ])
 
-export const shaarli = {
+export const shaarli = definePlatform({
   feeds: defineFeedUrls('shaarli', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})
