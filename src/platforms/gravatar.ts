@@ -23,9 +23,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const gravatarFeeds = defineFeedUrls('gravatar', feeds)
+
+export const gravatarPages = definePageUrls(pages, { hosts })
+
+export const gravatarFavicons = defineFaviconUrls('gravatar', favicons)
+
 export const gravatar = definePlatform({
   hosts,
-  feeds: defineFeedUrls('gravatar', feeds),
-  pages: definePageUrls(pages, { hosts }),
-  favicons: defineFaviconUrls('gravatar', favicons),
+  feeds: gravatarFeeds,
+  pages: gravatarPages,
+  favicons: gravatarFavicons,
 })

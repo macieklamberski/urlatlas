@@ -245,6 +245,7 @@ const pages = pageRows([
 ])
 
 // The WordPress feeds of one hosting service, claimed on its tenant domains.
+/* @__NO_SIDE_EFFECTS__ */
 export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
   return defineFeedUrls('wordpress', feeds, {
     hosts: tenantHosts,
@@ -253,8 +254,12 @@ export const defineWordpressFeeds: DefineWordpressFeeds = (tenantHosts) => {
   })
 }
 
+export const wordpressFeeds = defineWordpressFeeds(hosts)
+
+export const wordpressPages = definePageUrls(pages, { hosts, ...wordpressPageOptions })
+
 export const wordpress = definePlatform({
   hosts,
-  feeds: defineWordpressFeeds(hosts),
-  pages: definePageUrls(pages, { hosts, ...wordpressPageOptions }),
+  feeds: wordpressFeeds,
+  pages: wordpressPages,
 })

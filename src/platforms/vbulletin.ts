@@ -38,12 +38,20 @@ const pages = pageRows([
   { key: 'script', main: '{scheme}://{host}{/base*}/' },
 ])
 
+export const vbulletinFeeds = defineFeedUrls('vbulletin', feeds)
+
+export const vbulletinPages = definePageUrls(pages, { checks, lenient: { fixedCase: true } })
+
 export const vbulletin = definePlatform({
-  feeds: defineFeedUrls('vbulletin', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  feeds: vbulletinFeeds,
+  pages: vbulletinPages,
 })
 
+export const vbulletinLegacyFeeds = defineFeedUrls('vbulletin', legacyFeeds)
+
+export const vbulletinLegacyPages = definePageUrls(pages, { checks, lenient: { fixedCase: true } })
+
 export const vbulletinLegacy = definePlatform({
-  feeds: defineFeedUrls('vbulletin', legacyFeeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  feeds: vbulletinLegacyFeeds,
+  pages: vbulletinLegacyPages,
 })

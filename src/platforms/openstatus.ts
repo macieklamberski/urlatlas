@@ -20,8 +20,15 @@ const pages = pageRows([
   { key: 'preview', main: 'https://www.openstatus.dev/api/og/page?slug={slug}' },
 ])
 
+export const openstatusFeeds = defineFeedUrls('openstatus', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const openstatusPages = definePageUrls(pages, { hosts })
+
 export const openstatus = definePlatform({
   hosts,
-  feeds: defineFeedUrls('openstatus', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: openstatusFeeds,
+  pages: openstatusPages,
 })

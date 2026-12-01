@@ -55,12 +55,16 @@ const pages = pageRows([
   { key: 'latest', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const discourseFeeds = defineFeedUrls('discourse', feeds, { hosts, checks: feedChecks })
+
+export const discoursePages = definePageUrls(pages, {
+  hosts,
+  checks: pageChecks,
+  lenient: { valueCase: ['period'], trailingSlash: true },
+})
+
 export const discourse = definePlatform({
   hosts,
-  feeds: defineFeedUrls('discourse', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks: pageChecks,
-    lenient: { valueCase: ['period'], trailingSlash: true },
-  }),
+  feeds: discourseFeeds,
+  pages: discoursePages,
 })

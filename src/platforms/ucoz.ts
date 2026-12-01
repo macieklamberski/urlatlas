@@ -56,17 +56,21 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const ucozFeeds = defineFeedUrls('ucoz', feeds, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const ucozPages = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
 export const ucoz = definePlatform({
   hosts,
   // uCoz's own site serves no site feed, so the feed table reads a site's host alone.
-  feeds: defineFeedUrls('ucoz', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks,
-    lenient: { trailingSlash: true },
-  }),
+  feeds: ucozFeeds,
+  pages: ucozPages,
 })

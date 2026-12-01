@@ -45,14 +45,18 @@ const pages = pageRows([
   { key: 'blog', main: 'https://{blog}.blog.shinobi.jp{/tail*}' },
 ])
 
+export const shinobiFeeds = defineFeedUrls('shinobi', feeds, {
+  hosts,
+  lenient: { trailingSlash: true, fixedCase: true },
+})
+
+export const shinobiPages = definePageUrls(pages, {
+  hosts: pageHosts,
+  lenient: { fixedCase: true },
+})
+
 export const shinobi = definePlatform({
   hosts,
-  feeds: defineFeedUrls('shinobi', feeds, {
-    hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
-  }),
-  pages: definePageUrls(pages, {
-    hosts: pageHosts,
-    lenient: { fixedCase: true },
-  }),
+  feeds: shinobiFeeds,
+  pages: shinobiPages,
 })

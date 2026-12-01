@@ -18,8 +18,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'https://listed.to/@{username}{/tail*}' }])
 
+export const listedFeeds = defineFeedUrls('listed', feeds)
+
+export const listedPages = definePageUrls(pages)
+
 export const listed = definePlatform({
   hosts,
-  feeds: defineFeedUrls('listed', feeds),
-  pages: definePageUrls(pages),
+  feeds: listedFeeds,
+  pages: listedPages,
 })

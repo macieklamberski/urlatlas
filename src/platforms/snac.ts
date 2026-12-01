@@ -15,7 +15,11 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/{user}' },
 ])
 
+export const snacFeeds = defineFeedUrls('snac', feeds)
+
+export const snacPages = definePageUrls(pages)
+
 export const snac = definePlatform({
-  feeds: defineFeedUrls('snac', feeds),
-  pages: definePageUrls(pages),
+  feeds: snacFeeds,
+  pages: snacPages,
 })

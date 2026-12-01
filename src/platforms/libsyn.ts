@@ -55,8 +55,16 @@ const pages = pageRows([
   { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}', checks: { slug: isShowLabel } },
 ])
 
+export const libsynFeeds = defineFeedUrls('libsyn', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const libsynPages = definePageUrls(pages, { hosts, checks })
+
 export const libsyn = definePlatform({
   hosts,
-  feeds: defineFeedUrls('libsyn', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: libsynFeeds,
+  pages: libsynPages,
 })

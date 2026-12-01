@@ -23,8 +23,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'https://paragraph.com/@{username}{/tail*}' }])
 
+export const paragraphFeeds = defineFeedUrls('paragraph', feeds)
+
+export const paragraphPages = definePageUrls(pages)
+
 export const paragraph = definePlatform({
   hosts,
-  feeds: defineFeedUrls('paragraph', feeds),
-  pages: definePageUrls(pages),
+  feeds: paragraphFeeds,
+  pages: paragraphPages,
 })

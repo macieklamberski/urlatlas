@@ -19,8 +19,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'profile', main: 'https://promodj.com/{username}{/tail*}' }])
 
+export const promodjFeeds = defineFeedUrls('promodj', feeds)
+
+export const promodjPages = definePageUrls(pages)
+
 export const promodj = definePlatform({
   hosts,
-  feeds: defineFeedUrls('promodj', feeds),
-  pages: definePageUrls(pages),
+  feeds: promodjFeeds,
+  pages: promodjPages,
 })

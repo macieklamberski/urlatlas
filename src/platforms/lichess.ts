@@ -42,8 +42,12 @@ const pages = pageRows([
   { key: 'officialBlog', main: 'https://lichess.org/blog' },
 ])
 
+export const lichessFeeds = defineFeedUrls('lichess', feeds, { checks })
+
+export const lichessPages = definePageUrls(pages, { checks, lenient: { trailingSlash: true } })
+
 export const lichess = definePlatform({
   hosts,
-  feeds: defineFeedUrls('lichess', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  feeds: lichessFeeds,
+  pages: lichessPages,
 })

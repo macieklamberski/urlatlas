@@ -51,9 +51,23 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://s.pinimg.com/images/user/default_{size}.png' },
 ])
 
+export const pinterestFeeds = defineFeedUrls('pinterest', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const pinterestPages = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const pinterestFavicons = defineFaviconUrls('pinterest', favicons)
+
 export const pinterest = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pinterest', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
-  favicons: defineFaviconUrls('pinterest', favicons),
+  feeds: pinterestFeeds,
+  pages: pinterestPages,
+  favicons: pinterestFavicons,
 })

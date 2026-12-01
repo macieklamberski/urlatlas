@@ -21,8 +21,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://www.kickstarter.com{/tail*}' },
 ])
 
+export const kickstarterFeeds = defineFeedUrls('kickstarter', feeds)
+
+export const kickstarterPages = definePageUrls(pages)
+
 export const kickstarter = definePlatform({
   hosts,
-  feeds: defineFeedUrls('kickstarter', feeds),
-  pages: definePageUrls(pages),
+  feeds: kickstarterFeeds,
+  pages: kickstarterPages,
 })

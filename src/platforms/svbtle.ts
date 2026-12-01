@@ -13,8 +13,15 @@ const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/feed' }])
 // so the platform's own site is no blog.
 const pages = pageRows([{ key: 'platform', main: 'https://svbtle.com{/tail*}' }])
 
+export const svbtleFeeds = defineFeedUrls('svbtle', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const svbtlePages = definePageUrls(pages, { hosts })
+
 export const svbtle = definePlatform({
   hosts,
-  feeds: defineFeedUrls('svbtle', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: svbtleFeeds,
+  pages: svbtlePages,
 })

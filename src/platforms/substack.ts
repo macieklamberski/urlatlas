@@ -69,8 +69,16 @@ const pages = pageRows([
   { key: 'newsletter', main: '{scheme}://{host}{/tail*}', checks: newsletterChecks },
 ])
 
+export const substackFeeds = defineFeedUrls('substack', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const substackPages = definePageUrls(pages, { hosts, checks })
+
 export const substack = definePlatform({
   hosts,
-  feeds: defineFeedUrls('substack', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: substackFeeds,
+  pages: substackPages,
 })

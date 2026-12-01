@@ -29,11 +29,15 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const twodayFeeds = defineFeedUrls('twoday', feeds, {
+  hosts,
+  lenient: { trailingSlash: true, fixedCase: true },
+})
+
+export const twodayPages = definePageUrls(pages, { hosts })
+
 export const twoday = definePlatform({
   hosts,
-  feeds: defineFeedUrls('twoday', feeds, {
-    hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
-  }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: twodayFeeds,
+  pages: twodayPages,
 })

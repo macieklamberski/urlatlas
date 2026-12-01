@@ -9,8 +9,14 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.transistor.fm/{sl
 
 const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}' }])
 
+export const transistorFeeds = defineFeedUrls('transistor', feeds, {
+  lenient: { trailingSlash: true },
+})
+
+export const transistorPages = definePageUrls(pages, { hosts })
+
 export const transistor = definePlatform({
   hosts,
-  feeds: defineFeedUrls('transistor', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: transistorFeeds,
+  pages: transistorPages,
 })

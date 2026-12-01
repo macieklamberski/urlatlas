@@ -111,7 +111,11 @@ const pages = pageRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}' },
 ])
 
+export const typechoFeeds = defineFeedUrls('typecho', feeds)
+
+export const typechoPages = definePageUrls(pages, { checks, lenient: { fixedCase: true } })
+
 export const typecho = definePlatform({
-  feeds: defineFeedUrls('typecho', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  feeds: typechoFeeds,
+  pages: typechoPages,
 })

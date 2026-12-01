@@ -42,9 +42,15 @@ const pages = pageRows([
 
 const favicons = faviconRows([{ key: 'icon', main: 'https://micro.blog/{username}/avatar.jpg' }])
 
+export const microblogFeeds = defineFeedUrls('microblog', feeds, { hosts })
+
+export const microblogPages = definePageUrls(pages, { hosts })
+
+export const microblogFavicons = defineFaviconUrls('microblog', favicons)
+
 export const microblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('microblog', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
-  favicons: defineFaviconUrls('microblog', favicons),
+  feeds: microblogFeeds,
+  pages: microblogPages,
+  favicons: microblogFavicons,
 })

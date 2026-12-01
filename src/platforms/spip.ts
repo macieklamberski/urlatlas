@@ -38,7 +38,11 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
+export const spipFeeds = defineFeedUrls('spip', feeds)
+
+export const spipPages = definePageUrls(pages, { checks, lenient: { fixedCase: true } })
+
 export const spip = definePlatform({
-  feeds: defineFeedUrls('spip', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  feeds: spipFeeds,
+  pages: spipPages,
 })

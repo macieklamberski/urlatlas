@@ -22,7 +22,11 @@ const feeds = feedRows([
 // Every site loads its layout scripts from this folder.
 const pages = pageRows([{ key: 'asset', main: '{scheme}://{host}/Areas/Layout/Assets{/tail*}' }])
 
+export const civicplusFeeds = defineFeedUrls('civicplus', feeds)
+
+export const civicplusPages = definePageUrls(pages)
+
 export const civicplus = definePlatform({
-  feeds: defineFeedUrls('civicplus', feeds),
-  pages: definePageUrls(pages),
+  feeds: civicplusFeeds,
+  pages: civicplusPages,
 })

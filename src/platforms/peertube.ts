@@ -51,8 +51,14 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://{host}/lazy-static/avatars/{file}' },
 ])
 
+export const peertubeFeeds = defineFeedUrls('peertube', feeds)
+
+export const peertubePages = definePageUrls(pages)
+
+export const peertubeFavicons = defineFaviconUrls('peertube', favicons)
+
 export const peertube = definePlatform({
-  feeds: defineFeedUrls('peertube', feeds),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('peertube', favicons),
+  feeds: peertubeFeeds,
+  pages: peertubePages,
+  favicons: peertubeFavicons,
 })

@@ -27,10 +27,17 @@ const decodeAtSign = (values: UrlValues): UrlValues => {
 
 const pages = pageRows([{ key: 'list', main: '{scheme}://{host}/{list}{/tail*}' }])
 
+export const mailArchiveFeeds = withFeedBuildHooks(
+  defineFeedUrls('mail-archive', feeds, { hosts, checks }),
+  {
+    values: decodeAtSign,
+  },
+)
+
+export const mailArchivePages = definePageUrls(pages, { hosts, checks })
+
 export const mailArchive = definePlatform({
   hosts,
-  feeds: withFeedBuildHooks(defineFeedUrls('mail-archive', feeds, { hosts, checks }), {
-    values: decodeAtSign,
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: mailArchiveFeeds,
+  pages: mailArchivePages,
 })

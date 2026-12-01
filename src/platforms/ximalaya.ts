@@ -16,8 +16,12 @@ const pages = pageRows([
   { key: 'album', main: 'https://www.ximalaya.com/{userId}/album/{albumId}{/tail*}' },
 ])
 
+export const ximalayaFeeds = defineFeedUrls('ximalaya', feeds, { checks })
+
+export const ximalayaPages = definePageUrls(pages, { checks })
+
 export const ximalaya = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ximalaya', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: ximalayaFeeds,
+  pages: ximalayaPages,
 })

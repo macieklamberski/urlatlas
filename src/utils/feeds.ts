@@ -1,5 +1,6 @@
 import { defineTable, type UrlValues } from 'urlmason'
 import type {
+  AnyFeedUrlTable,
   FeedEntry,
   FeedFormat,
   FeedHint,
@@ -18,6 +19,7 @@ type FeedPage<Key extends string> = Pick<
 
 // One table of a platform's feed URLs, each row keyed by its kind. A hint is keyed
 // `{platform}:{kind}`, as `dailymotion:playlist`.
+/* @__NO_SIDE_EFFECTS__ */
 export const defineFeedUrls = <const Row extends FeedUrlRow>(
   platform: string,
   rows: Array<ExactRow<Row, FeedUrlRow>>,
@@ -116,6 +118,7 @@ export type FeedBuildHooks = {
 
 // A table whose builds run through hooks, on the table and on the table of each site, for a value
 // or a spelling no row can say, as a name turned into a host label.
+/* @__NO_SIDE_EFFECTS__ */
 export const withFeedBuildHooks = <Key extends string, Row>(
   table: FeedUrlTable<Key, Row>,
   hooks: FeedBuildHooks,
@@ -198,13 +201,24 @@ export const withFeedBuildHooks = <Key extends string, Row>(
   }
 }
 
-// The main URL of a feed, from the first platform whose table reads the URL.
-export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string | undefined => {
-  for (const platform of platforms) {
-    if (platform.feeds.readUrl(url)) {
-      return platform.feeds.getMainFeedUrl(url)
+// The main URL of a feed, from the first feed table that reads the URL.
+export const getMainFeedUrlOfTables = (
+  url: string,
+  tables: Array<AnyFeedUrlTable>,
+): string | undefined => {
+  for (const table of tables) {
+    if (table.readUrl(url)) {
+      return table.getMainFeedUrl(url)
     }
   }
+}
+
+// The main URL of a feed, from the first platform whose feed table reads the URL.
+export const getMainFeedUrl = (url: string, platforms: Array<Platform>): string | undefined => {
+  return getMainFeedUrlOfTables(
+    url,
+    platforms.map((platform) => platform.feeds),
+  )
 }
 
 // A URL of any page on the main host and scheme of its site, from the first platform whose sites

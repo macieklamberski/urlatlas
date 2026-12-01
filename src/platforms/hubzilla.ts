@@ -14,7 +14,11 @@ const pages = pageRows([
   { key: 'channel', main: '{scheme}://{host}{/base*}/@{channel}{/tail*}' },
 ])
 
+export const hubzillaFeeds = defineFeedUrls('hubzilla', feeds, { lenient: { trailingSlash: true } })
+
+export const hubzillaPages = definePageUrls(pages)
+
 export const hubzilla = definePlatform({
-  feeds: defineFeedUrls('hubzilla', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: hubzillaFeeds,
+  pages: hubzillaPages,
 })

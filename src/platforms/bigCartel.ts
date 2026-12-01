@@ -24,8 +24,12 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const bigCartelFeeds = defineFeedUrls('big-cartel', feeds, { hosts })
+
+export const bigCartelPages = definePageUrls(pages, { hosts: pageHosts, checks })
+
 export const bigCartel = definePlatform({
   hosts,
-  feeds: defineFeedUrls('big-cartel', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
+  feeds: bigCartelFeeds,
+  pages: bigCartelPages,
 })

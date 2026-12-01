@@ -2,7 +2,12 @@ import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
 import { defineTable, type UrlValue } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings, FeedUrlRow } from '../types.js'
-import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
+import {
+  defineFeedUrls,
+  getMainFeedUrl,
+  getMainFeedUrlOfTables,
+  withFeedBuildHooks,
+} from './feeds.js'
 import { definePlatform } from './platforms.js'
 
 const feeds = defineFeedUrls(
@@ -2238,6 +2243,33 @@ describe('getMainFeedUrl', () => {
     const platform = definePlatform({ feeds: wwwPrefixFeeds, pages: defineTable([]) })
 
     expect(getMainFeedUrl(value, [platform])).toBe(expected)
+  })
+})
+
+describe('getMainFeedUrlOfTables', () => {
+  const rows = [
+    {
+      key: 'sounds',
+      main: 'https://feeds.example.com/users/{userId}/sounds.rss',
+      aliases: ['https://feeds.example.com/users/{userId}'],
+    },
+  ]
+  const checked = defineFeedUrls('example', rows, {
+    checks: { userId: (value) => includesAnyOf(value, 'example:users:') },
+  })
+  const unchecked = defineFeedUrls('example', rows)
+
+  it('should return the main URL from the next table that reads the URL', () => {
+    const value = 'https://feeds.example.com/users/123'
+    const expected = 'https://feeds.example.com/users/123/sounds.rss'
+
+    expect(getMainFeedUrlOfTables(value, [checked, unchecked])).toBe(expected)
+  })
+
+  it('should return undefined for a URL no table reads', () => {
+    const value = 'https://example.org/feed'
+
+    expect(getMainFeedUrlOfTables(value, [checked, unchecked])).toBeUndefined()
   })
 })
 

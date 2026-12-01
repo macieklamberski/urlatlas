@@ -37,16 +37,22 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://api.tumblr.com/v2/blog/{blog}/avatar/512' },
 ])
 
+export const tumblrFeeds = defineFeedUrls('tumblr', feeds, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const tumblrPages = definePageUrls(pages, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+})
+
+export const tumblrFavicons = defineFaviconUrls('tumblr', favicons)
+
 export const tumblr = definePlatform({
   hosts,
-  feeds: defineFeedUrls('tumblr', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-  }),
-  favicons: defineFaviconUrls('tumblr', favicons),
+  feeds: tumblrFeeds,
+  pages: tumblrPages,
+  favicons: tumblrFavicons,
 })

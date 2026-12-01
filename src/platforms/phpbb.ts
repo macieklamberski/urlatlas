@@ -36,7 +36,11 @@ const pages = pageRows([
   },
 ])
 
+export const phpbbFeeds = defineFeedUrls('phpbb', feeds, { checks })
+
+export const phpbbPages = definePageUrls(pages, { checks })
+
 export const phpbb = definePlatform({
-  feeds: defineFeedUrls('phpbb', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: phpbbFeeds,
+  pages: phpbbPages,
 })

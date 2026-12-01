@@ -17,8 +17,15 @@ const pages = pageRows([
   { key: 'slug', main: '{scheme}://{host}/shows/{slug}{/tail*}' },
 ])
 
+export const redcircleFeeds = defineFeedUrls('redcircle', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const redcirclePages = definePageUrls(pages, { hosts, checks })
+
 export const redcircle = definePlatform({
   hosts,
-  feeds: defineFeedUrls('redcircle', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: redcircleFeeds,
+  pages: redcirclePages,
 })

@@ -35,8 +35,12 @@ const pages = pageRows([
   { key: 'forum', main: '{scheme}://{forum}.{domain}{/tail*}' },
 ])
 
+export const alloforumFeeds = defineFeedUrls('alloforum', feeds, { hosts, checks: feedChecks })
+
+export const alloforumPages = definePageUrls(pages, { hosts, checks: pageChecks })
+
 export const alloforum = definePlatform({
   hosts,
-  feeds: defineFeedUrls('alloforum', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: alloforumFeeds,
+  pages: alloforumPages,
 })

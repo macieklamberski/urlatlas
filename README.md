@@ -23,6 +23,18 @@ npm install urlatlas
 
 Every platform is a named export, and `defaultPlatforms` holds all of them.
 
+When you need only one kind of URL, import it from its own entry point. `urlatlas/feeds` exports each platform's feed table under the platform's name, with `defaultFeeds` and a `getMainFeedUrl` that takes feed tables. `urlatlas/pages` does the same for page tables, with `defaultPages`, and `urlatlas/favicons` for favicon tables, with `defaultFavicons`. A bundle then carries only the tables it imports: every feed table comes to 61 kB gzipped, against 78 kB for every platform.
+
+```ts
+import { defaultFeeds, getMainFeedUrl, youtube } from 'urlatlas/feeds'
+
+youtube.getFeedUrl('videos', { values: { channel: 'uAXFkgsw1L7xaCfnd5JJOw' } })
+// 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuAXFkgsw1L7xaCfnd5JJOw'
+
+getMainFeedUrl('https://alice.wordpress.com/?feed=rss2', defaultFeeds)
+// 'https://alice.wordpress.com/feed/'
+```
+
 ### Read a page URL
 
 A read returns the key of the row that took the URL, the values in it, the row itself, and how it matched: exactly as the row writes it, through an alias, or leniently.
@@ -134,12 +146,12 @@ getMainFeedUrl('http://Example.substack.com//feed/', defaultPlatforms)
 A favicon table has rows of three kinds. An `icon` row is an image URL, an `api` row is a JSON URL that holds the image, and a `placeholder` row is a generic image a platform serves to an account with no picture of its own. An `api` row carries [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the image field, tried in order. Read the page first, then build from its values:
 
 ```ts
-import { github, reddit } from 'urlatlas'
+import { github, reddit } from 'urlatlas/favicons'
 
-github.favicons.getFaviconUrl('icon', { values: { owner: 'octocat' } })
+github.getFaviconUrl('icon', { values: { owner: 'octocat' } })
 // 'https://github.com/octocat.png'
 
-reddit.favicons.getFaviconEntry('api', { values: { subreddit: 'rust' } })
+reddit.getFaviconEntry('api', { values: { subreddit: 'rust' } })
 // {
 //   uri: 'https://www.reddit.com/r/rust/about.json',
 //   key: 'api',
@@ -150,9 +162,9 @@ reddit.favicons.getFaviconEntry('api', { values: { subreddit: 'rust' } })
 A self-hosted platform builds on the page's own host through `forSite`. Pass a `variant` where two rows take the same values:
 
 ```ts
-import { gitlab } from 'urlatlas'
+import { gitlab } from 'urlatlas/favicons'
 
-gitlab.favicons.forSite('https://gitlab.gnome.org/GNOME')?.getFaviconEntry('api', {
+gitlab.forSite('https://gitlab.gnome.org/GNOME')?.getFaviconEntry('api', {
   values: { namespace: 'GNOME' },
   variant: 'group',
 })
@@ -162,21 +174,21 @@ gitlab.favicons.forSite('https://gitlab.gnome.org/GNOME')?.getFaviconEntry('api'
 `getMainFaviconUrl` writes another size or crop of an image as the one its row names, and `readUrl` tells a placeholder apart:
 
 ```ts
-import { defaultPlatforms, getMainFaviconUrl, goodreads } from 'urlatlas'
+import { defaultFavicons, getMainFaviconUrl, goodreads } from 'urlatlas/favicons'
 
-getMainFaviconUrl('https://yt3.ggpht.com/ytc/AIdro_kX4=s88-c-k-c0x00ffffff-no-rj', defaultPlatforms)
+getMainFaviconUrl('https://yt3.ggpht.com/ytc/AIdro_kX4=s88-c-k-c0x00ffffff-no-rj', defaultFavicons)
 // 'https://yt3.ggpht.com/ytc/AIdro_kX4=s900-c-k-c0x00ffffff-no-rj'
 
-goodreads.favicons.readUrl('https://s.gr-assets.com/assets/nophoto/user/u_200x266.png')?.key
+goodreads.readUrl('https://s.gr-assets.com/assets/nophoto/user/u_200x266.png')?.key
 // 'placeholder'
 ```
 
 A self-hosted platform such as BookWyrm, Pixelfed or PeerTube lists no hosts, so its rows read only with `isAnyHost`. Pass it to tell a placeholder apart on such a platform:
 
 ```ts
-import { pixelfed } from 'urlatlas'
+import { pixelfed } from 'urlatlas/favicons'
 
-pixelfed.favicons.readUrl('https://pixelfed.social/storage/avatars/default.jpg', { isAnyHost: true })?.key
+pixelfed.readUrl('https://pixelfed.social/storage/avatars/default.jpg', { isAnyHost: true })?.key
 // 'placeholder'
 ```
 

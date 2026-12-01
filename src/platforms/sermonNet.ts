@@ -20,8 +20,15 @@ const pages = pageRows([
   { key: 'church', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const sermonNetFeeds = defineFeedUrls('sermon-net', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const sermonNetPages = definePageUrls(pages, { hosts })
+
 export const sermonNet = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sermon-net', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: sermonNetFeeds,
+  pages: sermonNetPages,
 })

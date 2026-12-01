@@ -49,12 +49,16 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
 ])
 
+export const tenderFeeds = defineFeedUrls('tender', feeds, { hosts, checks })
+
+export const tenderPages = definePageUrls(pages, {
+  hosts: pageHosts,
+  checks,
+  lenient: { fixedCase: true, trailingSlash: true },
+})
+
 export const tender = definePlatform({
   hosts,
-  feeds: defineFeedUrls('tender', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, {
-    hosts: pageHosts,
-    checks,
-    lenient: { fixedCase: true, trailingSlash: true },
-  }),
+  feeds: tenderFeeds,
+  pages: tenderPages,
 })

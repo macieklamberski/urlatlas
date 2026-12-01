@@ -40,7 +40,11 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
+export const pmwikiFeeds = defineFeedUrls('pmwiki', feeds)
+
+export const pmwikiPages = definePageUrls(pages)
+
 export const pmwiki = definePlatform({
-  feeds: defineFeedUrls('pmwiki', feeds),
-  pages: definePageUrls(pages),
+  feeds: pmwikiFeeds,
+  pages: pmwikiPages,
 })

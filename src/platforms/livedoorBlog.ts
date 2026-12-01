@@ -23,8 +23,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const livedoorBlogFeeds = defineFeedUrls('livedoor-blog', feeds, { hosts, checks })
+
+export const livedoorBlogPages = definePageUrls(pages, { hosts, checks })
+
 export const livedoorBlog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('livedoor-blog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: livedoorBlogFeeds,
+  pages: livedoorBlogPages,
 })

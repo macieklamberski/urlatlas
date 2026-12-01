@@ -29,8 +29,12 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const bangumiFeeds = defineFeedUrls('bangumi', feeds, { hosts })
+
+export const bangumiPages = definePageUrls(pages, { hosts })
+
 export const bangumi = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bangumi', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: bangumiFeeds,
+  pages: bangumiPages,
 })

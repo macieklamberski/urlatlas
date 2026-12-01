@@ -70,9 +70,13 @@ const embedOptions = {
   isQueryKept: false,
 }
 
+export const buzzsproutFeeds = defineFeedUrls('buzzsprout', feeds, { checks })
+
+export const buzzsproutPages = definePageUrls(pages, { checks })
+
 export const buzzsprout = definePlatform({
   hosts,
-  feeds: defineFeedUrls('buzzsprout', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
-  embeds: defineTable(embeds, embedOptions),
+  feeds: buzzsproutFeeds,
+  pages: buzzsproutPages,
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

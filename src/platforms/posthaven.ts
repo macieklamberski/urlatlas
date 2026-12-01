@@ -16,8 +16,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const posthavenFeeds = defineFeedUrls('posthaven', feeds, { hosts })
+
+export const posthavenPages = definePageUrls(pages, { hosts })
+
 export const posthaven = definePlatform({
   hosts,
-  feeds: defineFeedUrls('posthaven', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: posthavenFeeds,
+  pages: posthavenPages,
 })

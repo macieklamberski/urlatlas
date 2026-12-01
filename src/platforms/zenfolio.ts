@@ -25,8 +25,12 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const zenfolioFeeds = defineFeedUrls('zenfolio', feeds, { hosts })
+
+export const zenfolioPages = definePageUrls(pages, { hosts: pageHosts })
+
 export const zenfolio = definePlatform({
   hosts,
-  feeds: defineFeedUrls('zenfolio', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  feeds: zenfolioFeeds,
+  pages: zenfolioPages,
 })

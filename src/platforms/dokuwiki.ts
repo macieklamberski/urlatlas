@@ -14,7 +14,11 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
+export const dokuwikiFeeds = defineFeedUrls('dokuwiki', feeds)
+
+export const dokuwikiPages = definePageUrls(pages)
+
 export const dokuwiki = definePlatform({
-  feeds: defineFeedUrls('dokuwiki', feeds),
-  pages: definePageUrls(pages),
+  feeds: dokuwikiFeeds,
+  pages: dokuwikiPages,
 })

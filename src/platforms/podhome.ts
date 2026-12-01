@@ -14,8 +14,12 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://serve.podhome.fm/rss/{f
 
 const pages = pageRows([])
 
+export const podhomeFeeds = defineFeedUrls('podhome', feeds, { checks })
+
+export const podhomePages = definePageUrls(pages, { checks })
+
 export const podhome = definePlatform({
   hosts,
-  feeds: defineFeedUrls('podhome', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: podhomeFeeds,
+  pages: podhomePages,
 })

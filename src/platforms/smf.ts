@@ -33,7 +33,11 @@ const pages = pageRows([
   { key: 'script', main: '{scheme}://{host}{/base*}' },
 ])
 
+export const smfFeeds = defineFeedUrls('smf', feeds)
+
+export const smfPages = definePageUrls(pages)
+
 export const smf = definePlatform({
-  feeds: defineFeedUrls('smf', feeds),
-  pages: definePageUrls(pages),
+  feeds: smfFeeds,
+  pages: smfPages,
 })

@@ -27,8 +27,12 @@ const pages = pageRows([
   { key: 'channel', main: 'https://odysee.com/@{name}{/tail*}' },
 ])
 
+export const odyseeFeeds = defineFeedUrls('odysee', feeds, { checks })
+
+export const odyseePages = definePageUrls(pages, { checks })
+
 export const odysee = definePlatform({
   hosts,
-  feeds: defineFeedUrls('odysee', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: odyseeFeeds,
+  pages: odyseePages,
 })

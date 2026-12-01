@@ -39,8 +39,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
+export const seesaaFeeds = defineFeedUrls('seesaa', feeds, { hosts })
+
+export const seesaaPages = definePageUrls(pages, { hosts })
+
 export const seesaa = definePlatform({
   hosts,
-  feeds: defineFeedUrls('seesaa', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: seesaaFeeds,
+  pages: seesaaPages,
 })

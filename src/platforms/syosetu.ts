@@ -16,8 +16,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'writer', main: 'https://mypage.syosetu.com/{writerId}{/tail*}' }])
 
+export const syosetuFeeds = defineFeedUrls('syosetu', feeds, { checks })
+
+export const syosetuPages = definePageUrls(pages, { checks })
+
 export const syosetu = definePlatform({
   hosts,
-  feeds: defineFeedUrls('syosetu', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: syosetuFeeds,
+  pages: syosetuPages,
 })

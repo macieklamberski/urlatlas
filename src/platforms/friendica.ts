@@ -18,7 +18,13 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/~{username}{/tail*}' },
 ])
 
+export const friendicaFeeds = defineFeedUrls('friendica', feeds, {
+  lenient: { trailingSlash: true },
+})
+
+export const friendicaPages = definePageUrls(pages)
+
 export const friendica = definePlatform({
-  feeds: defineFeedUrls('friendica', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: friendicaFeeds,
+  pages: friendicaPages,
 })

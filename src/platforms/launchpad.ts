@@ -113,8 +113,12 @@ const pages = pageRows([
   },
 ])
 
+export const launchpadFeeds = defineFeedUrls('launchpad', feeds, { checks })
+
+export const launchpadPages = definePageUrls(pages, { checks })
+
 export const launchpad = definePlatform({
   hosts,
-  feeds: defineFeedUrls('launchpad', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: launchpadFeeds,
+  pages: launchpadPages,
 })

@@ -53,8 +53,15 @@ const pages = pageRows([
   { key: 'search', main: 'https://archive.org/search?query={query}' },
 ])
 
+export const internetArchiveFeeds = defineFeedUrls('internet-archive', feeds)
+
+export const internetArchivePages = definePageUrls(pages, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
 export const internetArchive = definePlatform({
   hosts,
-  feeds: defineFeedUrls('internet-archive', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: internetArchiveFeeds,
+  pages: internetArchivePages,
 })

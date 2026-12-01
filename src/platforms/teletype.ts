@@ -12,8 +12,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'https://teletype.in/@{username}{/tail*}' }])
 
+export const teletypeFeeds = defineFeedUrls('teletype', feeds)
+
+export const teletypePages = definePageUrls(pages)
+
 export const teletype = definePlatform({
   hosts,
-  feeds: defineFeedUrls('teletype', feeds),
-  pages: definePageUrls(pages),
+  feeds: teletypeFeeds,
+  pages: teletypePages,
 })

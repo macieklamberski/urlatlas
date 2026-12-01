@@ -222,8 +222,12 @@ const pages = pageRows([
   { key: 'search', main: '{scheme}://{host}/search.php?search_query={query}' },
 ])
 
+export const bigcommerceFeeds = defineFeedUrls('bigcommerce', feeds, { hosts, checks })
+
+export const bigcommercePages = definePageUrls(pages, { hosts, checks })
+
 export const bigcommerce = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bigcommerce', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: bigcommerceFeeds,
+  pages: bigcommercePages,
 })

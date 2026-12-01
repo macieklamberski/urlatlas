@@ -20,7 +20,14 @@ const pages = pageRows([
   { key: 'episode', main: 'https://player.megaphone.fm/{episodeId}' },
 ])
 
+export const megaphoneFeeds = defineFeedUrls('megaphone', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const megaphonePages = definePageUrls(pages, { checks })
+
 export const megaphone = definePlatform({
-  feeds: defineFeedUrls('megaphone', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: megaphoneFeeds,
+  pages: megaphonePages,
 })

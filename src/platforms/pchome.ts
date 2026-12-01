@@ -19,8 +19,12 @@ const pages = pageRows([
   { key: 'paper', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
+export const pchomeFeeds = defineFeedUrls('pchome', feeds, { checks })
+
+export const pchomePages = definePageUrls(pages, { hosts, checks })
+
 export const pchome = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pchome', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: pchomeFeeds,
+  pages: pchomePages,
 })

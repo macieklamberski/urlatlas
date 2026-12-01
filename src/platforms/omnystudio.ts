@@ -24,8 +24,12 @@ const pages = pageRows([
   { key: 'show', main: 'https://omny.fm/shows/{show}{/tail*}' },
 ])
 
+export const omnystudioFeeds = defineFeedUrls('omnystudio', feeds)
+
+export const omnystudioPages = definePageUrls(pages)
+
 export const omnystudio = definePlatform({
   hosts,
-  feeds: defineFeedUrls('omnystudio', feeds),
-  pages: definePageUrls(pages),
+  feeds: omnystudioFeeds,
+  pages: omnystudioPages,
 })

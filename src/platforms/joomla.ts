@@ -45,7 +45,11 @@ const pages = pageRows([
   { key: 'view', main: '{scheme}://{host}{/base*}/' },
 ])
 
+export const joomlaFeeds = defineFeedUrls('joomla', feeds)
+
+export const joomlaPages = definePageUrls(pages)
+
 export const joomla = definePlatform({
-  feeds: defineFeedUrls('joomla', feeds),
-  pages: definePageUrls(pages),
+  feeds: joomlaFeeds,
+  pages: joomlaPages,
 })

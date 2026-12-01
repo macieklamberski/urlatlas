@@ -52,11 +52,17 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
 ])
 
+export const mediumFeeds = defineFeedUrls('medium', feeds, { hosts: { tenant: hosts.tenant } })
+
+export const mediumPages = definePageUrls(pages, {
+  hosts: { tenant: hosts.tenant },
+})
+
+export const mediumFavicons = defineFaviconUrls('medium', favicons)
+
 export const medium = definePlatform({
   hosts,
-  feeds: defineFeedUrls('medium', feeds, { hosts: { tenant: hosts.tenant } }),
-  pages: definePageUrls(pages, {
-    hosts: { tenant: hosts.tenant },
-  }),
-  favicons: defineFaviconUrls('medium', favicons),
+  feeds: mediumFeeds,
+  pages: mediumPages,
+  favicons: mediumFavicons,
 })

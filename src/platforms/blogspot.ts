@@ -294,12 +294,19 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const blogspotFeeds = withBloggerFeedHint(defineFeedUrls('blogspot', feeds, options))
+
+export const blogspotPages = definePageUrls(pages, {
+  hosts,
+  checks,
+})
+
 export const blogspot = definePlatform({
   hosts,
-  feeds: withBloggerFeedHint(defineFeedUrls('blogspot', feeds, options)),
-  sites: defineTable(sites, { hosts, lenient: { tenantWww: true, slashRun: true } }),
-  pages: definePageUrls(pages, {
+  feeds: blogspotFeeds,
+  sites: /* @__PURE__ */ defineTable(sites, {
     hosts,
-    checks,
+    lenient: { tenantWww: true, slashRun: true },
   }),
+  pages: blogspotPages,
 })

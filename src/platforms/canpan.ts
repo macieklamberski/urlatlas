@@ -12,8 +12,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'https://blog.canpan.info/{blog}{/tail*}' }])
 
+export const canpanFeeds = defineFeedUrls('canpan', feeds)
+
+export const canpanPages = definePageUrls(pages)
+
 export const canpan = definePlatform({
   hosts,
-  feeds: defineFeedUrls('canpan', feeds),
-  pages: definePageUrls(pages),
+  feeds: canpanFeeds,
+  pages: canpanPages,
 })

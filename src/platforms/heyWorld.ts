@@ -9,8 +9,12 @@ const feeds = feedRows([{ key: 'blog', main: 'https://world.hey.com/{username}/f
 
 const pages = pageRows([{ key: 'blog', main: 'https://world.hey.com/{username}{/tail*}' }])
 
+export const heyWorldFeeds = defineFeedUrls('hey-world', feeds)
+
+export const heyWorldPages = definePageUrls(pages)
+
 export const heyWorld = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hey-world', feeds),
-  pages: definePageUrls(pages),
+  feeds: heyWorldFeeds,
+  pages: heyWorldPages,
 })

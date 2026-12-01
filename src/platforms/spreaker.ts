@@ -29,8 +29,12 @@ const pages = pageRows([
   },
 ])
 
+export const spreakerFeeds = defineFeedUrls('spreaker', feeds, { checks })
+
+export const spreakerPages = definePageUrls(pages, { checks })
+
 export const spreaker = definePlatform({
   hosts,
-  feeds: defineFeedUrls('spreaker', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: spreakerFeeds,
+  pages: spreakerPages,
 })

@@ -28,8 +28,12 @@ const pages = pageRows([
   { key: 'fiction', main: 'https://www.royalroad.com/fiction/{fictionId}{/tail*}' },
 ])
 
+export const royalroadFeeds = defineFeedUrls('royalroad', feeds, { checks })
+
+export const royalroadPages = definePageUrls(pages, { checks })
+
 export const royalroad = definePlatform({
   hosts,
-  feeds: defineFeedUrls('royalroad', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: royalroadFeeds,
+  pages: royalroadPages,
 })

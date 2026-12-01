@@ -19,9 +19,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const xFeeds = defineFeedUrls('x', feeds)
+
+export const xPages = definePageUrls(pages, { hosts })
+
+export const xFavicons = defineFaviconUrls('x', favicons)
+
 export const x = definePlatform({
   hosts,
-  feeds: defineFeedUrls('x', feeds),
-  pages: definePageUrls(pages, { hosts }),
-  favicons: defineFaviconUrls('x', favicons),
+  feeds: xFeeds,
+  pages: xPages,
+  favicons: xFavicons,
 })

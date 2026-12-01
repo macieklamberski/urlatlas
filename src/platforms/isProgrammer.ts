@@ -36,12 +36,16 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const isProgrammerFeeds = defineFeedUrls('is-programmer', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const isProgrammerPages = definePageUrls(pages, { hosts, checks })
+
 export const isProgrammer = definePlatform({
   hosts,
-  feeds: defineFeedUrls('is-programmer', feeds, {
-    hosts,
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: isProgrammerFeeds,
+  pages: isProgrammerPages,
 })

@@ -15,8 +15,12 @@ const pages = pageRows([
   { key: 'blog', main: 'https://blog.sme.sk/{username}{/tail*}' },
 ])
 
+export const smeBlogFeeds = defineFeedUrls('sme-blog', feeds)
+
+export const smeBlogPages = definePageUrls(pages)
+
 export const smeBlog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sme-blog', feeds),
-  pages: definePageUrls(pages),
+  feeds: smeBlogFeeds,
+  pages: smeBlogPages,
 })

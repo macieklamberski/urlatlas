@@ -48,8 +48,12 @@ const pages = pageRows([
   { key: 'association', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const tischtennisliveFeeds = defineFeedUrls('tischtennislive', feeds, { hosts, checks })
+
+export const tischtennislivePages = definePageUrls(pages, { hosts, checks })
+
 export const tischtennislive = definePlatform({
   hosts,
-  feeds: defineFeedUrls('tischtennislive', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: tischtennisliveFeeds,
+  pages: tischtennislivePages,
 })

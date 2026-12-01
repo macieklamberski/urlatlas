@@ -60,9 +60,15 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
 ])
 
+export const naverBlogFeeds = defineFeedUrls('naver-blog', feeds, { checks })
+
+export const naverBlogPages = definePageUrls(pages, { hosts, checks })
+
+export const naverBlogFavicons = defineFaviconUrls('naver-blog', favicons)
+
 export const naverBlog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('naver-blog', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
-  favicons: defineFaviconUrls('naver-blog', favicons),
+  feeds: naverBlogFeeds,
+  pages: naverBlogPages,
+  favicons: naverBlogFavicons,
 })

@@ -28,8 +28,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'wiki', main: '{scheme}://{wiki}.{domain}{/tail*}' }])
 
+export const purotFeeds = defineFeedUrls('purot', feeds, { hosts })
+
+export const purotPages = definePageUrls(pages, { hosts })
+
 export const purot = definePlatform({
   hosts,
-  feeds: defineFeedUrls('purot', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: purotFeeds,
+  pages: purotPages,
 })

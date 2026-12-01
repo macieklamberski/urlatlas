@@ -223,8 +223,12 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const ningFeeds = defineFeedUrls('ning', feeds, { hosts, lenient: { trailingSlash: true } })
+
+export const ningPages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
 export const ning = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ning', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: ningFeeds,
+  pages: ningPages,
 })

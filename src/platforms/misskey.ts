@@ -25,7 +25,11 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
+export const misskeyFeeds = defineFeedUrls('misskey', feeds)
+
+export const misskeyPages = definePageUrls(pages)
+
 export const misskey = definePlatform({
-  feeds: defineFeedUrls('misskey', feeds),
-  pages: definePageUrls(pages),
+  feeds: misskeyFeeds,
+  pages: misskeyPages,
 })

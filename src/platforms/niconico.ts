@@ -31,8 +31,12 @@ const pages = pageRows([
   },
 ])
 
+export const niconicoFeeds = defineFeedUrls('niconico', feeds)
+
+export const niconicoPages = definePageUrls(pages)
+
 export const niconico = definePlatform({
   hosts,
-  feeds: defineFeedUrls('niconico', feeds),
-  pages: definePageUrls(pages),
+  feeds: niconicoFeeds,
+  pages: niconicoPages,
 })

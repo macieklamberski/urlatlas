@@ -28,7 +28,13 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}' },
 ])
 
+export const ploneFeeds = defineFeedUrls('plone', feeds)
+
+export const plonePages = definePageUrls(pages, {
+  lenient: { fixedCase: true, trailingSlash: true },
+})
+
 export const plone = definePlatform({
-  feeds: defineFeedUrls('plone', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true, trailingSlash: true } }),
+  feeds: ploneFeeds,
+  pages: plonePages,
 })

@@ -37,9 +37,15 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://zenn.dev/images{/path*}' },
 ])
 
+export const zennFeeds = defineFeedUrls('zenn', feeds)
+
+export const zennPages = definePageUrls(pages)
+
+export const zennFavicons = defineFaviconUrls('zenn', favicons)
+
 export const zenn = definePlatform({
   hosts,
-  feeds: defineFeedUrls('zenn', feeds),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('zenn', favicons),
+  feeds: zennFeeds,
+  pages: zennPages,
+  favicons: zennFavicons,
 })

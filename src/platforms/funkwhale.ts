@@ -17,7 +17,11 @@ const pages = pageRows([
   { key: 'channel', main: '{scheme}://{host}/channels/{channel}{/tail*}' },
 ])
 
+export const funkwhaleFeeds = defineFeedUrls('funkwhale', feeds)
+
+export const funkwhalePages = definePageUrls(pages)
+
 export const funkwhale = definePlatform({
-  feeds: defineFeedUrls('funkwhale', feeds),
-  pages: definePageUrls(pages),
+  feeds: funkwhaleFeeds,
+  pages: funkwhalePages,
 })

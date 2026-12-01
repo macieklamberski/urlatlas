@@ -21,8 +21,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://news.ycombinator.com{/tail*}' },
 ])
 
+export const hackernewsFeeds = defineFeedUrls('hackernews', feeds)
+
+export const hackernewsPages = definePageUrls(pages)
+
 export const hackernews = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hackernews', feeds),
-  pages: definePageUrls(pages),
+  feeds: hackernewsFeeds,
+  pages: hackernewsPages,
 })

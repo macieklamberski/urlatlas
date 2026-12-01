@@ -33,8 +33,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://tildes.net{/tail*}' },
 ])
 
+export const tildesFeeds = defineFeedUrls('tildes', feeds)
+
+export const tildesPages = definePageUrls(pages)
+
 export const tildes = definePlatform({
   hosts,
-  feeds: defineFeedUrls('tildes', feeds),
-  pages: definePageUrls(pages),
+  feeds: tildesFeeds,
+  pages: tildesPages,
 })

@@ -72,11 +72,15 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}' },
 ])
 
+export const wildApricotFeeds = defineFeedUrls('wild-apricot', feeds, {
+  hosts,
+  lenient: { trailingSlash: true, fixedCase: true },
+})
+
+export const wildApricotPages = definePageUrls(pages, { hosts })
+
 export const wildApricot = definePlatform({
   hosts,
-  feeds: defineFeedUrls('wild-apricot', feeds, {
-    hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
-  }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: wildApricotFeeds,
+  pages: wildApricotPages,
 })

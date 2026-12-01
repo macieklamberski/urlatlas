@@ -14,8 +14,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
+export const weblogLolFeeds = defineFeedUrls('weblog-lol', feeds, { hosts })
+
+export const weblogLolPages = definePageUrls(pages, { hosts })
+
 export const weblogLol = definePlatform({
   hosts,
-  feeds: defineFeedUrls('weblog-lol', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: weblogLolFeeds,
+  pages: weblogLolPages,
 })

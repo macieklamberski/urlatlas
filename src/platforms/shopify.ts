@@ -60,8 +60,12 @@ const pages = pageRows([
   },
 ])
 
+export const shopifyFeeds = defineFeedUrls('shopify', feeds, { hosts, checks })
+
+export const shopifyPages = definePageUrls(pages, { hosts, checks })
+
 export const shopify = definePlatform({
   hosts,
-  feeds: defineFeedUrls('shopify', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: shopifyFeeds,
+  pages: shopifyPages,
 })

@@ -15,12 +15,16 @@ const feeds = feedRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }
 
 const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}' }])
 
+export const duckWebcomicsFeeds = defineFeedUrls('duck-webcomics', feeds, {
+  hosts,
+  lenient: { valueCase: ['comic'], trailingSlash: true },
+  checks,
+})
+
+export const duckWebcomicsPages = definePageUrls(pages, { hosts, checks })
+
 export const duckWebcomics = definePlatform({
   hosts,
-  feeds: defineFeedUrls('duck-webcomics', feeds, {
-    hosts,
-    lenient: { valueCase: ['comic'], trailingSlash: true },
-    checks,
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: duckWebcomicsFeeds,
+  pages: duckWebcomicsPages,
 })

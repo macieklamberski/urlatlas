@@ -16,8 +16,12 @@ const pages = pageRows([
   { key: 'campaign', main: '{scheme}://{host}{/tail*}?u={userId}&id={campaignId}' },
 ])
 
+export const mailchimpFeeds = defineFeedUrls('mailchimp', feeds, { hosts: { tenant: feedDomains } })
+
+export const mailchimpPages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
 export const mailchimp = definePlatform({
   hosts,
-  feeds: defineFeedUrls('mailchimp', feeds, { hosts: { tenant: feedDomains } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: mailchimpFeeds,
+  pages: mailchimpPages,
 })

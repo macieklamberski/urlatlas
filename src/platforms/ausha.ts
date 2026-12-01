@@ -10,8 +10,12 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://feed.ausha.co/{feedId}'
 // A show's page and its episodes sit under the show's slug.
 const pages = pageRows([{ key: 'show', main: '{scheme}://{host}/{show}{/tail*}' }])
 
+export const aushaFeeds = defineFeedUrls('ausha', feeds)
+
+export const aushaPages = definePageUrls(pages, { hosts })
+
 export const ausha = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ausha', feeds),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: aushaFeeds,
+  pages: aushaPages,
 })

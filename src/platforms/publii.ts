@@ -22,7 +22,11 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const publiiFeeds = defineFeedUrls('publii', feeds, { lenient: { trailingSlash: true } })
+
+export const publiiPages = definePageUrls(pages)
+
 export const publii = definePlatform({
-  feeds: defineFeedUrls('publii', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: publiiFeeds,
+  pages: publiiPages,
 })

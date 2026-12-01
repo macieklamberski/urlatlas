@@ -28,7 +28,11 @@ const pages = pageRows([
   },
 ])
 
+export const skycmsFeeds = defineFeedUrls('skycms', feeds)
+
+export const skycmsPages = definePageUrls(pages, { checks })
+
 export const skycms = definePlatform({
-  feeds: defineFeedUrls('skycms', feeds),
-  pages: definePageUrls(pages, { checks }),
+  feeds: skycmsFeeds,
+  pages: skycmsPages,
 })

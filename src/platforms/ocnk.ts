@@ -21,8 +21,12 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const ocnkFeeds = defineFeedUrls('ocnk', feeds, { hosts })
+
+export const ocnkPages = definePageUrls(pages, { hosts: pageHosts })
+
 export const ocnk = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ocnk', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  feeds: ocnkFeeds,
+  pages: ocnkPages,
 })

@@ -134,12 +134,16 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{domain}{/tail*}' },
 ])
 
+export const forumotionFeeds = defineFeedUrls('forumotion', feeds, {
+  hosts: { tenant: hosts.tenant },
+  lenient: { trailingSlash: true },
+})
+
+export const forumotionPages = definePageUrls(pages, { hosts, checks })
+
 export const forumotion = definePlatform({
   hosts,
   // Forumotion's own site serves no board feed, so the feed table reads a board's host alone.
-  feeds: defineFeedUrls('forumotion', feeds, {
-    hosts: { tenant: hosts.tenant },
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: forumotionFeeds,
+  pages: forumotionPages,
 })

@@ -46,9 +46,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const observableFeeds = defineFeedUrls('observable', feeds)
+
+export const observablePages = definePageUrls(pages, { lenient: { trailingSlash: true } })
+
+export const observableFavicons = defineFaviconUrls('observable', favicons)
+
 export const observable = definePlatform({
   hosts,
-  feeds: defineFeedUrls('observable', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
-  favicons: defineFaviconUrls('observable', favicons),
+  feeds: observableFeeds,
+  pages: observablePages,
+  favicons: observableFavicons,
 })

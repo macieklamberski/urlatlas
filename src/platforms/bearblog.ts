@@ -57,8 +57,15 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const bearblogFeeds = defineFeedUrls('bearblog', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const bearblogPages = definePageUrls(pages, { hosts })
+
 export const bearblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bearblog', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: bearblogFeeds,
+  pages: bearblogPages,
 })

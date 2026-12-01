@@ -18,8 +18,12 @@ const pages = pageRows([
   },
 ])
 
+export const rssComFeeds = defineFeedUrls('rss-com', feeds)
+
+export const rssComPages = definePageUrls(pages)
+
 export const rssCom = definePlatform({
   hosts,
-  feeds: defineFeedUrls('rss-com', feeds),
-  pages: definePageUrls(pages),
+  feeds: rssComFeeds,
+  pages: rssComPages,
 })

@@ -73,8 +73,12 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const jiraFeeds = defineFeedUrls('jira', feeds, { hosts })
+
+export const jiraPages = definePageUrls(pages, { hosts })
+
 export const jira = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jira', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: jiraFeeds,
+  pages: jiraPages,
 })

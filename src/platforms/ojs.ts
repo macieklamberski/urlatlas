@@ -47,7 +47,11 @@ const pages = pageRows([
   },
 ])
 
+export const ojsFeeds = defineFeedUrls('ojs', feeds)
+
+export const ojsPages = definePageUrls(pages)
+
 export const ojs = definePlatform({
-  feeds: defineFeedUrls('ojs', feeds),
-  pages: definePageUrls(pages),
+  feeds: ojsFeeds,
+  pages: ojsPages,
 })

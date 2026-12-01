@@ -24,8 +24,15 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const pagecordFeeds = defineFeedUrls('pagecord', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const pagecordPages = definePageUrls(pages, { hosts })
+
 export const pagecord = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pagecord', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: pagecordFeeds,
+  pages: pagecordPages,
 })

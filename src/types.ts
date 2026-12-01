@@ -107,14 +107,10 @@ export type FaviconUrlTable<Key extends FaviconKey = FaviconKey, Row = FaviconUr
     | undefined
 }
 
-// The tables of a platform, as its file writes them. A table takes only its own keys, so only a
-// table of no keys stands for every table, and what a table reads comes back under any key.
+// The tables of a platform, as its file writes them.
 export type PlatformBase = {
   hosts?: UrlHosts
-  feeds: Omit<FeedUrlTable<never>, 'rows' | 'readUrl'> & {
-    rows: Array<FeedUrlRow>
-    readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<string, FeedUrlRow> | undefined
-  }
+  feeds: AnyFeedUrlTable
   // The sites of the platform, each row an origin and the rest of a URL behind it, for the host
   // and scheme facts that hold on every page and not only on a feed.
   sites?: AnyUrlTable
@@ -126,8 +122,14 @@ export type PlatformBase = {
   favicons?: AnyFaviconUrlTable
 }
 
-// Any favicon table. A table takes only its own keys, so only a table of no keys stands for every
+// Any feed table. A table takes only its own keys, so only a table of no keys stands for every
 // table, and what a table reads comes back under any key.
+export type AnyFeedUrlTable = Omit<FeedUrlTable<never>, 'rows' | 'readUrl'> & {
+  rows: Array<FeedUrlRow>
+  readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<string, FeedUrlRow> | undefined
+}
+
+// Any favicon table, by the same rule.
 export type AnyFaviconUrlTable = Omit<FaviconUrlTable<never>, 'rows' | 'readUrl'> & {
   rows: Array<FaviconUrlRow>
   readUrl: (
@@ -136,7 +138,8 @@ export type AnyFaviconUrlTable = Omit<FaviconUrlTable<never>, 'rows' | 'readUrl'
   ) => UrlMatch<FaviconKey, FaviconUrlRow> | undefined
 }
 
-type AnyUrlTable = Omit<UrlTable<never, UrlRow>, 'rows' | 'readUrl'> & {
+// Any page, site or player table, by the same rule.
+export type AnyUrlTable = Omit<UrlTable<never, UrlRow>, 'rows' | 'readUrl'> & {
   rows: Array<UrlRow>
   readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<string, UrlRow> | undefined
 }

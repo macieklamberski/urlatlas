@@ -12,8 +12,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
+export const blogiaFeeds = defineFeedUrls('blogia', feeds, { hosts })
+
+export const blogiaPages = definePageUrls(pages, { hosts })
+
 export const blogia = definePlatform({
   hosts,
-  feeds: defineFeedUrls('blogia', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: blogiaFeeds,
+  pages: blogiaPages,
 })

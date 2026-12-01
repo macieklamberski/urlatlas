@@ -23,7 +23,11 @@ const feeds = feedRows([
 // link names the folder the feeds sit in.
 const pages = pageRows([{ key: 'rsd', main: '{scheme}://{host}{/base*}/api.php?action=rsd' }])
 
+export const mediawikiFeeds = defineFeedUrls('mediawiki', feeds)
+
+export const mediawikiPages = definePageUrls(pages)
+
 export const mediawiki = definePlatform({
-  feeds: defineFeedUrls('mediawiki', feeds),
-  pages: definePageUrls(pages),
+  feeds: mediawikiFeeds,
+  pages: mediawikiPages,
 })

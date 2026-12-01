@@ -389,16 +389,20 @@ const pages = pageRows([
   { key: 'group', main: 'https://flickr.com/groups/{id}{/tail*}' },
 ])
 
+export const flickrFeeds = defineFeedUrls('flickr', feeds, {
+  hosts: { exact: feedHosts },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const flickrPages = definePageUrls(pages, {
+  hosts: { exact: feedHosts },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
 export const flickr = definePlatform({
   hosts,
-  feeds: defineFeedUrls('flickr', feeds, {
-    hosts: { exact: feedHosts },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, {
-    hosts: { exact: feedHosts },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
+  feeds: flickrFeeds,
+  pages: flickrPages,
 })

@@ -31,11 +31,17 @@ const favicons = faviconRows([
   },
 ])
 
+export const bitchuteFeeds = defineFeedUrls('bitchute', feeds)
+
+export const bitchutePages = definePageUrls(pages, { hosts })
+
+export const bitchuteFavicons = defineFaviconUrls('bitchute', favicons, {
+  hosts: channelImageHosts,
+})
+
 export const bitchute = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bitchute', feeds),
-  pages: definePageUrls(pages, { hosts }),
-  favicons: defineFaviconUrls('bitchute', favicons, {
-    hosts: channelImageHosts,
-  }),
+  feeds: bitchuteFeeds,
+  pages: bitchutePages,
+  favicons: bitchuteFavicons,
 })

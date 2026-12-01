@@ -16,7 +16,11 @@ const pages = pageRows([
   { key: 'instance', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const mobilizonFeeds = defineFeedUrls('mobilizon', feeds)
+
+export const mobilizonPages = definePageUrls(pages)
+
 export const mobilizon = definePlatform({
-  feeds: defineFeedUrls('mobilizon', feeds),
-  pages: definePageUrls(pages),
+  feeds: mobilizonFeeds,
+  pages: mobilizonPages,
 })

@@ -92,6 +92,10 @@ const favicons = faviconRows([
   },
 ])
 
+export const deviantartFeeds = defineFeedUrls('deviantart', feeds)
+
+export const deviantartPages = definePageUrls(pages, { lenient: { trailingSlash: true } })
+
 // The avatar host files a name under its first and second letter, and answers 404 to a capital,
 // as /avatars-big/Y/u/Yuumei.jpg.
 const getAvatarValues = (values: UrlValues): UrlValues => {
@@ -104,11 +108,13 @@ const getAvatarValues = (values: UrlValues): UrlValues => {
   return { ...values, username, first: username[0], second: username[1] }
 }
 
+export const deviantartFavicons = withFaviconBuildHooks(defineFaviconUrls('deviantart', favicons), {
+  values: getAvatarValues,
+})
+
 export const deviantart = definePlatform({
   hosts,
-  feeds: defineFeedUrls('deviantart', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
-  favicons: withFaviconBuildHooks(defineFaviconUrls('deviantart', favicons), {
-    values: getAvatarValues,
-  }),
+  feeds: deviantartFeeds,
+  pages: deviantartPages,
+  favicons: deviantartFavicons,
 })

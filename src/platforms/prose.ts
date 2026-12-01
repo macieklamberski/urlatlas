@@ -40,15 +40,19 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{username}.{domain}{/tail*}' },
 ])
 
+export const proseFeeds = defineFeedUrls('prose', feeds, {
+  hosts,
+  isWwwTenant: true,
+  lenient: { trailingSlash: true },
+})
+
+export const prosePages = definePageUrls(pages, {
+  hosts,
+  isWwwTenant: true,
+})
+
 export const prose = definePlatform({
   hosts,
-  feeds: defineFeedUrls('prose', feeds, {
-    hosts,
-    isWwwTenant: true,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, {
-    hosts,
-    isWwwTenant: true,
-  }),
+  feeds: proseFeeds,
+  pages: prosePages,
 })

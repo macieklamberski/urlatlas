@@ -20,8 +20,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'organizer', main: '{scheme}://{organizer}.{domain}{/tail*}' }])
 
+export const kktixFeeds = defineFeedUrls('kktix', feeds, { hosts, checks })
+
+export const kktixPages = definePageUrls(pages, { hosts, checks })
+
 export const kktix = definePlatform({
   hosts,
-  feeds: defineFeedUrls('kktix', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: kktixFeeds,
+  pages: kktixPages,
 })

@@ -9,8 +9,15 @@ const feeds = feedRows([{ key: 'podcast', main: '{scheme}://{host}/rss' }])
 
 const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
+export const jellypodFeeds = defineFeedUrls('jellypod', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const jellypodPages = definePageUrls(pages, { hosts })
+
 export const jellypod = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jellypod', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: jellypodFeeds,
+  pages: jellypodPages,
 })

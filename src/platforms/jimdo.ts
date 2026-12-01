@@ -26,8 +26,12 @@ const feeds = feedRows([
 // Any page of a site narrowed by `?tag=` lists that tag's posts.
 const pages = pageRows([{ key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' }])
 
+export const jimdoFeeds = defineFeedUrls('jimdo', feeds, { hosts })
+
+export const jimdoPages = definePageUrls(pages, { hosts })
+
 export const jimdo = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jimdo', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: jimdoFeeds,
+  pages: jimdoPages,
 })

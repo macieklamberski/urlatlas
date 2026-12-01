@@ -29,7 +29,11 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
 ])
 
+export const shaarliFeeds = defineFeedUrls('shaarli', feeds, { lenient: { trailingSlash: true } })
+
+export const shaarliPages = definePageUrls(pages)
+
 export const shaarli = definePlatform({
-  feeds: defineFeedUrls('shaarli', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: shaarliFeeds,
+  pages: shaarliPages,
 })

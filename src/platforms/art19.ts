@@ -23,8 +23,12 @@ const pages = pageRows([
   { key: 'show', main: 'https://art19.com/shows/{slug}{/tail*}', checks: { slug: isPageSlug } },
 ])
 
+export const art19Feeds = defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } })
+
+export const art19Pages = definePageUrls(pages)
+
 export const art19 = definePlatform({
   hosts,
-  feeds: defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: art19Feeds,
+  pages: art19Pages,
 })

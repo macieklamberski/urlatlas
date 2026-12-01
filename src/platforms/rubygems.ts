@@ -31,8 +31,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://rubygems.org{/tail*}' },
 ])
 
+export const rubygemsFeeds = defineFeedUrls('rubygems', feeds)
+
+export const rubygemsPages = definePageUrls(pages)
+
 export const rubygems = definePlatform({
   hosts,
-  feeds: defineFeedUrls('rubygems', feeds),
-  pages: definePageUrls(pages),
+  feeds: rubygemsFeeds,
+  pages: rubygemsPages,
 })

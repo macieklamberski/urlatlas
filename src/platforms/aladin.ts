@@ -23,11 +23,15 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
+export const aladinFeeds = defineFeedUrls('aladin', feeds, {
+  lenient: { valueCase: ['username'] },
+  checks,
+})
+
+export const aladinPages = definePageUrls(pages, { hosts, checks })
+
 export const aladin = definePlatform({
   hosts,
-  feeds: defineFeedUrls('aladin', feeds, {
-    lenient: { valueCase: ['username'] },
-    checks,
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: aladinFeeds,
+  pages: aladinPages,
 })

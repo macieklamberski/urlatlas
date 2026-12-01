@@ -38,8 +38,12 @@ const pages = pageRows([
   { key: 'newspage', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const noticeableFeeds = defineFeedUrls('noticeable', feeds, { hosts, checks })
+
+export const noticeablePages = definePageUrls(pages, { hosts: pageHosts, checks })
+
 export const noticeable = definePlatform({
   hosts,
-  feeds: defineFeedUrls('noticeable', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts: pageHosts, checks }),
+  feeds: noticeableFeeds,
+  pages: noticeablePages,
 })

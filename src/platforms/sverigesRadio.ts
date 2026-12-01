@@ -43,8 +43,12 @@ const pages = pageRows([
   { key: 'program', main: '{scheme}://{host}/{slug}{/tail*}' },
 ])
 
+export const sverigesRadioFeeds = defineFeedUrls('sveriges-radio', feeds, { checks })
+
+export const sverigesRadioPages = definePageUrls(pages, { hosts, checks })
+
 export const sverigesRadio = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sveriges-radio', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: sverigesRadioFeeds,
+  pages: sverigesRadioPages,
 })

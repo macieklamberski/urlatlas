@@ -59,11 +59,15 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const greasyForkFeeds = defineFeedUrls('greasy-fork', feeds, {
+  hosts: feedHosts,
+  checks: feedChecks,
+})
+
+export const greasyForkPages = definePageUrls(pages, { hosts, checks: pageChecks })
+
 export const greasyFork = definePlatform({
   hosts,
-  feeds: defineFeedUrls('greasy-fork', feeds, {
-    hosts: feedHosts,
-    checks: feedChecks,
-  }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  feeds: greasyForkFeeds,
+  pages: greasyForkPages,
 })

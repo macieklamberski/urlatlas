@@ -23,8 +23,12 @@ const pages = pageRows([
   { key: 'antenna', main: 'https://a.hatena.ne.jp/{username}{/tail*}' },
 ])
 
+export const hatenaAntennaFeeds = defineFeedUrls('hatena-antenna', feeds, { checks })
+
+export const hatenaAntennaPages = definePageUrls(pages, { checks })
+
 export const hatenaAntenna = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hatena-antenna', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: hatenaAntennaFeeds,
+  pages: hatenaAntennaPages,
 })

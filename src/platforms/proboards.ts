@@ -16,8 +16,12 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const proboardsFeeds = defineFeedUrls('proboards', feeds, { hosts })
+
+export const proboardsPages = definePageUrls(pages, { hosts: pageHosts })
+
 export const proboards = definePlatform({
   hosts,
-  feeds: defineFeedUrls('proboards', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  feeds: proboardsFeeds,
+  pages: proboardsPages,
 })

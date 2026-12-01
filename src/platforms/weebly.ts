@@ -37,8 +37,16 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{page}{/tail*}' },
 ])
 
+export const weeblyFeeds = defineFeedUrls('weebly', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const weeblyPages = definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } })
+
 export const weebly = definePlatform({
   hosts,
-  feeds: defineFeedUrls('weebly', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  feeds: weeblyFeeds,
+  pages: weeblyPages,
 })

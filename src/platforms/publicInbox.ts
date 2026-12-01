@@ -40,8 +40,12 @@ const pages = pageRows([
   { key: 'inbox', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const publicInboxFeeds = defineFeedUrls('public-inbox', feeds)
+
+export const publicInboxPages = definePageUrls(pages, { checks })
+
 export const publicInbox = definePlatform({
   hosts,
-  feeds: defineFeedUrls('public-inbox', feeds),
-  pages: definePageUrls(pages, { checks }),
+  feeds: publicInboxFeeds,
+  pages: publicInboxPages,
 })

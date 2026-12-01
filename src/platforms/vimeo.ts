@@ -39,8 +39,12 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
+export const vimeoFeeds = defineFeedUrls('vimeo', feeds, { checks })
+
+export const vimeoPages = definePageUrls(pages, { hosts, checks })
+
 export const vimeo = definePlatform({
   hosts,
-  feeds: defineFeedUrls('vimeo', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: vimeoFeeds,
+  pages: vimeoPages,
 })

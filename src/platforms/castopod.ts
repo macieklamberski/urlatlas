@@ -20,7 +20,11 @@ const pages = pageRows([
   { key: 'colors', main: '{scheme}://{host}{/base*}/themes/colors' },
 ])
 
+export const castopodFeeds = defineFeedUrls('castopod', feeds)
+
+export const castopodPages = definePageUrls(pages)
+
 export const castopod = definePlatform({
-  feeds: defineFeedUrls('castopod', feeds),
-  pages: definePageUrls(pages),
+  feeds: castopodFeeds,
+  pages: castopodPages,
 })

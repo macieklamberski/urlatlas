@@ -28,6 +28,7 @@ export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a
 
 // A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and
 // `example.com.br`, and for no host under one.
+/* @__NO_SIDE_EFFECTS__ */
 export const getBrandDomainCheck = (brands: string | ReadonlyArray<string>): UrlHostCheck => {
   return (host) => {
     const url = `https://${host}`

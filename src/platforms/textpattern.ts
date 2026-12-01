@@ -32,7 +32,13 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const textpatternFeeds = defineFeedUrls('textpattern', feeds, {
+  lenient: { trailingSlash: true },
+})
+
+export const textpatternPages = definePageUrls(pages)
+
 export const textpattern = definePlatform({
-  feeds: defineFeedUrls('textpattern', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: textpatternFeeds,
+  pages: textpatternPages,
 })

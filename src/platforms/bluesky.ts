@@ -35,10 +35,16 @@ const embeds = pageRows([
   { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
 ])
 
+export const blueskyFeeds = defineFeedUrls('bluesky', feeds)
+
+export const blueskyPages = definePageUrls(pages, { hosts })
+
+export const blueskyFavicons = defineFaviconUrls('bluesky', favicons)
+
 export const bluesky = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bluesky', feeds),
-  pages: definePageUrls(pages, { hosts }),
-  embeds: defineTable(embeds),
-  favicons: defineFaviconUrls('bluesky', favicons),
+  feeds: blueskyFeeds,
+  pages: blueskyPages,
+  embeds: /* @__PURE__ */ defineTable(embeds),
+  favicons: blueskyFavicons,
 })

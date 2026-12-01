@@ -167,8 +167,15 @@ const pages = pageRows([
   { key: 'memberToMember', main: '{scheme}://{host}/membertomember{/tail*}' },
 ])
 
+export const chambermasterFeeds = defineFeedUrls('chambermaster', feeds, {
+  ...options,
+  lenient: { fixedCase: true },
+})
+
+export const chambermasterPages = definePageUrls(pages, { ...options, checks })
+
 export const chambermaster = definePlatform({
   hosts,
-  feeds: defineFeedUrls('chambermaster', feeds, { ...options, lenient: { fixedCase: true } }),
-  pages: definePageUrls(pages, { ...options, checks }),
+  feeds: chambermasterFeeds,
+  pages: chambermasterPages,
 })

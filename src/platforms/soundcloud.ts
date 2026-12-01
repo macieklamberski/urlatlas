@@ -44,9 +44,15 @@ const imageHosts = { exact: [/^i\d+\.sndcdn\.com$/] }
 // A track or playlist with its own artwork carries an `artworks-` image instead.
 const favicons = faviconRows([{ key: 'icon', main: '{scheme}://{host}/avatars-{image}' }])
 
+export const soundcloudFeeds = defineFeedUrls('soundcloud', feeds, { checks })
+
+export const soundcloudPages = definePageUrls(pages, { hosts, checks })
+
+export const soundcloudFavicons = defineFaviconUrls('soundcloud', favicons, { hosts: imageHosts })
+
 export const soundcloud = definePlatform({
   hosts,
-  feeds: defineFeedUrls('soundcloud', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
-  favicons: defineFaviconUrls('soundcloud', favicons, { hosts: imageHosts }),
+  feeds: soundcloudFeeds,
+  pages: soundcloudPages,
+  favicons: soundcloudFavicons,
 })

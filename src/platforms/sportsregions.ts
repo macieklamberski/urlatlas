@@ -81,12 +81,16 @@ const pages = pageRows([
   { key: 'club', main: '{scheme}://{club}.{domain}{/tail*}' },
 ])
 
+export const sportsregionsFeeds = defineFeedUrls('sportsregions', feeds, { hosts, checks })
+
+export const sportsregionsPages = definePageUrls(pages, {
+  hosts: pageHosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
 export const sportsregions = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sportsregions', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, {
-    hosts: pageHosts,
-    checks,
-    lenient: { trailingSlash: true },
-  }),
+  feeds: sportsregionsFeeds,
+  pages: sportsregionsPages,
 })

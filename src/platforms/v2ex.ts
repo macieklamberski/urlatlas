@@ -20,8 +20,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://www.v2ex.com{/tail*}' },
 ])
 
+export const v2exFeeds = defineFeedUrls('v2ex', feeds)
+
+export const v2exPages = definePageUrls(pages)
+
 export const v2ex = definePlatform({
   hosts,
-  feeds: defineFeedUrls('v2ex', feeds),
-  pages: definePageUrls(pages),
+  feeds: v2exFeeds,
+  pages: v2exPages,
 })

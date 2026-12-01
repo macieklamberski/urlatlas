@@ -27,11 +27,18 @@ const pages = pageRows([
   },
 ])
 
+export const spotifyForCreatorsFeeds = defineFeedUrls('spotify-for-creators', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const spotifyForCreatorsPages = definePageUrls(pages, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
 export const spotifyForCreators = definePlatform({
   hosts,
-  feeds: defineFeedUrls('spotify-for-creators', feeds, {
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  feeds: spotifyForCreatorsFeeds,
+  pages: spotifyForCreatorsPages,
 })

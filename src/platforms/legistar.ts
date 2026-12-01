@@ -29,13 +29,17 @@ const pages = pageRows([
   { key: 'meeting', main: '{scheme}://{host}/MeetingDetail.aspx?ID={id}&GUID={guid}' },
 ])
 
+export const legistarFeeds = defineFeedUrls('legistar', feeds, {
+  hosts,
+  lenient: { valueCase: ['guid'], ampersandEntity: true },
+  checks,
+})
+
+export const legistarPages = definePageUrls(pages, { hosts, checks })
+
 export const legistar = definePlatform({
   hosts,
   // Legistar's server reads `&amp;` between parameters as `&`, and a GUID in any case.
-  feeds: defineFeedUrls('legistar', feeds, {
-    hosts,
-    lenient: { valueCase: ['guid'], ampersandEntity: true },
-    checks,
-  }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: legistarFeeds,
+  pages: legistarPages,
 })

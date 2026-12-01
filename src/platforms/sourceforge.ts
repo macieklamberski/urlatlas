@@ -170,9 +170,15 @@ const pages = pageRows([
 
 const favicons = faviconRows([{ key: 'icon', main: 'https://a.fsdn.com/allura/p/{project}/icon' }])
 
+export const sourceforgeFeeds = defineFeedUrls('sourceforge', feeds)
+
+export const sourceforgePages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
+export const sourceforgeFavicons = defineFaviconUrls('sourceforge', favicons)
+
 export const sourceforge = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sourceforge', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
-  favicons: defineFaviconUrls('sourceforge', favicons),
+  feeds: sourceforgeFeeds,
+  pages: sourceforgePages,
+  favicons: sourceforgeFavicons,
 })

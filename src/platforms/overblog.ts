@@ -10,8 +10,15 @@ const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/rss' }])
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
+export const overblogFeeds = defineFeedUrls('overblog', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const overblogPages = definePageUrls(pages, { hosts })
+
 export const overblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('overblog', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: overblogFeeds,
+  pages: overblogPages,
 })

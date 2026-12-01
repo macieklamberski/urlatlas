@@ -40,8 +40,12 @@ const pages = pageRows([
   { key: 'portal', main: '{scheme}://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
 ])
 
+export const jugemFeeds = defineFeedUrls('jugem', feeds, { hosts, checks })
+
+export const jugemPages = definePageUrls(pages, { hosts, checks })
+
 export const jugem = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jugem', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: jugemFeeds,
+  pages: jugemPages,
 })

@@ -37,8 +37,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const fc2Feeds = defineFeedUrls('fc2', feeds, { ...options, checks })
+
+export const fc2Pages = definePageUrls(pages, { ...options, checks })
+
 export const fc2 = definePlatform({
   hosts,
-  feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
-  pages: definePageUrls(pages, { ...options, checks }),
+  feeds: fc2Feeds,
+  pages: fc2Pages,
 })

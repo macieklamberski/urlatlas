@@ -11,8 +11,12 @@ const feeds = feedRows([{ key: 'feedback', main: '{scheme}://{host}/proj/rss' }]
 
 const pages = pageRows([{ key: 'project', main: '{scheme}://{host}{/tail*}' }])
 
+export const reformalFeeds = defineFeedUrls('reformal', feeds, { hosts })
+
+export const reformalPages = definePageUrls(pages, { hosts })
+
 export const reformal = definePlatform({
   hosts,
-  feeds: defineFeedUrls('reformal', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: reformalFeeds,
+  pages: reformalPages,
 })

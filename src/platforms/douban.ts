@@ -45,8 +45,12 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}' },
 ])
 
+export const doubanFeeds = defineFeedUrls('douban', feeds, { checks })
+
+export const doubanPages = definePageUrls(pages, { hosts, checks })
+
 export const douban = definePlatform({
   hosts,
-  feeds: defineFeedUrls('douban', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: doubanFeeds,
+  pages: doubanPages,
 })

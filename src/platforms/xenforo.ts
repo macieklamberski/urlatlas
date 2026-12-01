@@ -37,7 +37,11 @@ const pages = pageRows([
   { key: 'board', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const xenforoFeeds = defineFeedUrls('xenforo', feeds)
+
+export const xenforoPages = definePageUrls(pages)
+
 export const xenforo = definePlatform({
-  feeds: defineFeedUrls('xenforo', feeds),
-  pages: definePageUrls(pages),
+  feeds: xenforoFeeds,
+  pages: xenforoPages,
 })

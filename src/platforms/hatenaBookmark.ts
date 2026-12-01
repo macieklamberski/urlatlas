@@ -81,13 +81,22 @@ const favicons = faviconRows([
   },
 ])
 
+export const hatenaBookmarkFeeds = defineFeedUrls('hatena-bookmark', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const hatenaBookmarkPages = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const hatenaBookmarkFavicons = defineFaviconUrls('hatena-bookmark', favicons)
+
 export const hatenaBookmark = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hatena-bookmark', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  favicons: defineFaviconUrls('hatena-bookmark', favicons),
+  feeds: hatenaBookmarkFeeds,
+  pages: hatenaBookmarkPages,
+  favicons: hatenaBookmarkFavicons,
 })

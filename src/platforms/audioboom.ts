@@ -29,8 +29,12 @@ const pages = pageRows([
   },
 ])
 
+export const audioboomFeeds = defineFeedUrls('audioboom', feeds, { checks })
+
+export const audioboomPages = definePageUrls(pages, { hosts, checks })
+
 export const audioboom = definePlatform({
   hosts,
-  feeds: defineFeedUrls('audioboom', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: audioboomFeeds,
+  pages: audioboomPages,
 })

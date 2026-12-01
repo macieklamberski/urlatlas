@@ -18,8 +18,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
+export const sakuraBlogFeeds = defineFeedUrls('sakura-blog', feeds, { hosts })
+
+export const sakuraBlogPages = definePageUrls(pages, { hosts })
+
 export const sakuraBlog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sakura-blog', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: sakuraBlogFeeds,
+  pages: sakuraBlogPages,
 })

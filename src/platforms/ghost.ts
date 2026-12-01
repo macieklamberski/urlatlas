@@ -28,8 +28,16 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const ghostFeeds = defineFeedUrls('ghost', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const ghostPages = definePageUrls(pages, { hosts, checks })
+
 export const ghost = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ghost', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: ghostFeeds,
+  pages: ghostPages,
 })

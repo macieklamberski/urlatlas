@@ -117,12 +117,18 @@ const favicons = faviconRows([
   },
 ])
 
+export const gitlabFeeds = defineFeedUrls('gitlab', feeds, { hosts, checks })
+
+export const gitlabPages = definePageUrls(pages, {
+  hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
+  checks,
+})
+
+export const gitlabFavicons = defineFaviconUrls('gitlab', favicons, { hosts })
+
 export const gitlab = definePlatform({
   hosts,
-  feeds: defineFeedUrls('gitlab', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, {
-    hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
-    checks,
-  }),
-  favicons: defineFaviconUrls('gitlab', favicons, { hosts }),
+  feeds: gitlabFeeds,
+  pages: gitlabPages,
+  favicons: gitlabFavicons,
 })

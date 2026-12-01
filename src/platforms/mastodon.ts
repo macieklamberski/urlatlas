@@ -83,8 +83,14 @@ const favicons = faviconRows([
   },
 ])
 
+export const mastodonFeeds = defineFeedUrls('mastodon', feeds)
+
+export const mastodonPages = definePageUrls(pages)
+
+export const mastodonFavicons = defineFaviconUrls('mastodon', favicons)
+
 export const mastodon = definePlatform({
-  feeds: defineFeedUrls('mastodon', feeds),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('mastodon', favicons),
+  feeds: mastodonFeeds,
+  pages: mastodonPages,
+  favicons: mastodonFavicons,
 })

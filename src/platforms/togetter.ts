@@ -23,8 +23,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://togetter.com{/tail*}' },
 ])
 
+export const togetterFeeds = defineFeedUrls('togetter', feeds)
+
+export const togetterPages = definePageUrls(pages)
+
 export const togetter = definePlatform({
   hosts,
-  feeds: defineFeedUrls('togetter', feeds),
-  pages: definePageUrls(pages),
+  feeds: togetterFeeds,
+  pages: togetterPages,
 })

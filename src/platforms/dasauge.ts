@@ -17,8 +17,12 @@ const feeds = feedRows([
 // Every page of the site offers the same site-wide feeds.
 const pages = pageRows([{ key: 'home', main: '{scheme}://{host}{/tail*}' }])
 
+export const dasaugeFeeds = defineFeedUrls('dasauge', feeds, { hosts })
+
+export const dasaugePages = definePageUrls(pages, { hosts })
+
 export const dasauge = definePlatform({
   hosts,
-  feeds: defineFeedUrls('dasauge', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: dasaugeFeeds,
+  pages: dasaugePages,
 })

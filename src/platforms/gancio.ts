@@ -22,7 +22,11 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const gancioFeeds = defineFeedUrls('gancio', feeds, { lenient: { trailingSlash: true } })
+
+export const gancioPages = definePageUrls(pages)
+
 export const gancio = definePlatform({
-  feeds: defineFeedUrls('gancio', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: gancioFeeds,
+  pages: gancioPages,
 })

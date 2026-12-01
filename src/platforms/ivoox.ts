@@ -51,8 +51,12 @@ const pages = pageRows([
   },
 ])
 
+export const ivooxFeeds = defineFeedUrls('ivoox', feeds, { checks })
+
+export const ivooxPages = definePageUrls(pages, { checks })
+
 export const ivoox = definePlatform({
   hosts,
-  feeds: defineFeedUrls('ivoox', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: ivooxFeeds,
+  pages: ivooxPages,
 })

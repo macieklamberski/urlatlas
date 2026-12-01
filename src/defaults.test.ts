@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import { isString } from 'trousse'
 import { defineTable, type UrlTable, type UrlValues } from 'urlmason'
-import { defaultPlatforms } from './defaults.js'
-import type { FeedUrlRow, Platform } from './types.js'
+import { defaultFavicons, defaultFeeds, defaultPages, defaultPlatforms } from './defaults.js'
+import type { AnyFaviconUrlTable, FeedUrlRow, Platform } from './types.js'
 
 const placeholderRegex = /\{\/?(\w+)\*?\}/g
 // A host of several labels whose last label is a placeholder, as `api.{domain}`.
@@ -121,4 +121,42 @@ describe('defaultPlatforms', () => {
       expect(rowCase.platform.feeds.getMainFeedUrl(value) ?? value).toBe(value)
     },
   )
+})
+
+describe('defaultFeeds', () => {
+  it('should hold the feed table of every platform', () => {
+    const value = defaultPlatforms.filter((platform) => !defaultFeeds.includes(platform.feeds))
+    const expected: Array<Platform> = []
+
+    expect(value).toEqual(expected)
+  })
+})
+
+describe('defaultPages', () => {
+  it('should hold the page table of every platform', () => {
+    const value = defaultPlatforms.filter((platform) => !defaultPages.includes(platform.pages))
+    const expected: Array<Platform> = []
+
+    expect(value).toEqual(expected)
+  })
+})
+
+describe('defaultFavicons', () => {
+  it('should hold the favicon table of every platform that has one', () => {
+    const value = defaultPlatforms.filter((platform) => {
+      return platform.favicons && !defaultFavicons.includes(platform.favicons)
+    })
+    const expected: Array<Platform> = []
+
+    expect(value).toEqual(expected)
+  })
+
+  it('should hold only favicon tables of platforms', () => {
+    const value = defaultFavicons.filter((table) => {
+      return !defaultPlatforms.some((platform) => platform.favicons === table)
+    })
+    const expected: Array<AnyFaviconUrlTable> = []
+
+    expect(value).toEqual(expected)
+  })
 })

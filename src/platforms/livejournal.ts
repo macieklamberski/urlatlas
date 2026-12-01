@@ -121,8 +121,12 @@ const getJournalValues = (values: UrlValues): UrlValues => {
   return { ...otherValues, host: `${label}.livejournal.com` }
 }
 
+export const livejournalFeeds = withFeedBuildHooks(table, { values: getJournalValues })
+
+export const livejournalPages = definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks })
+
 export const livejournal = definePlatform({
   hosts,
-  feeds: withFeedBuildHooks(table, { values: getJournalValues }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: livejournalFeeds,
+  pages: livejournalPages,
 })

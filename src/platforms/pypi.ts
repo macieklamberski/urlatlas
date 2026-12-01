@@ -22,8 +22,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://pypi.org{/tail*}' },
 ])
 
+export const pypiFeeds = defineFeedUrls('pypi', feeds)
+
+export const pypiPages = definePageUrls(pages)
+
 export const pypi = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pypi', feeds),
-  pages: definePageUrls(pages),
+  feeds: pypiFeeds,
+  pages: pypiPages,
 })

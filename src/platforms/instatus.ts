@@ -31,8 +31,12 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://instatus.com{/tail*}' },
 ])
 
+export const instatusFeeds = defineFeedUrls('instatus', feeds, { hosts, checks })
+
+export const instatusPages = definePageUrls(pages, { hosts, checks })
+
 export const instatus = definePlatform({
   hosts,
-  feeds: defineFeedUrls('instatus', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: instatusFeeds,
+  pages: instatusPages,
 })

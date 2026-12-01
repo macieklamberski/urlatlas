@@ -34,8 +34,12 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const webnodeFeeds = defineFeedUrls('webnode', feeds, { hosts })
+
+export const webnodePages = definePageUrls(pages, { hosts, checks })
+
 export const webnode = definePlatform({
   hosts,
-  feeds: defineFeedUrls('webnode', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: webnodeFeeds,
+  pages: webnodePages,
 })

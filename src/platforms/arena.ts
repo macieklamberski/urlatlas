@@ -38,9 +38,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const arenaFeeds = defineFeedUrls('arena', feeds)
+
+export const arenaPages = definePageUrls(pages)
+
+export const arenaFavicons = defineFaviconUrls('arena', favicons)
+
 export const arena = definePlatform({
   hosts,
-  feeds: defineFeedUrls('arena', feeds),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('arena', favicons),
+  feeds: arenaFeeds,
+  pages: arenaPages,
+  favicons: arenaFavicons,
 })

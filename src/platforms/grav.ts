@@ -26,7 +26,11 @@ const pages = pageRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}' },
 ])
 
+export const gravFeeds = defineFeedUrls('grav', feeds)
+
+export const gravPages = definePageUrls(pages)
+
 export const grav = definePlatform({
-  feeds: defineFeedUrls('grav', feeds),
-  pages: definePageUrls(pages),
+  feeds: gravFeeds,
+  pages: gravPages,
 })

@@ -19,8 +19,12 @@ const pages = pageRows([
   { key: 'blog', main: 'https://write.as/{username}{/tail*}' },
 ])
 
+export const writeasFeeds = defineFeedUrls('writeas', feeds, { checks })
+
+export const writeasPages = definePageUrls(pages, { checks })
+
 export const writeas = definePlatform({
   hosts,
-  feeds: defineFeedUrls('writeas', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: writeasFeeds,
+  pages: writeasPages,
 })

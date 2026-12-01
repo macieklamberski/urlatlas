@@ -22,8 +22,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'shop', main: '{scheme}://{host}{/tail*}' }])
 
+export const colorMeShopFeeds = defineFeedUrls('color-me-shop', feeds, { hosts, checks })
+
+export const colorMeShopPages = definePageUrls(pages, { hosts, checks })
+
 export const colorMeShop = definePlatform({
   hosts,
-  feeds: defineFeedUrls('color-me-shop', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: colorMeShopFeeds,
+  pages: colorMeShopPages,
 })

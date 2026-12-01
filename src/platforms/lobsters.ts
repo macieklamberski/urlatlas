@@ -68,9 +68,15 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://lobste.rs/avatars/{username}-100.png' },
 ])
 
+export const lobstersFeeds = defineFeedUrls('lobsters', feeds)
+
+export const lobstersPages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
+export const lobstersFavicons = defineFaviconUrls('lobsters', favicons)
+
 export const lobsters = definePlatform({
   hosts,
-  feeds: defineFeedUrls('lobsters', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
-  favicons: defineFaviconUrls('lobsters', favicons),
+  feeds: lobstersFeeds,
+  pages: lobstersPages,
+  favicons: lobstersFavicons,
 })

@@ -20,8 +20,12 @@ const pages = pageRows([
   },
 ])
 
+export const geoblogFeeds = defineFeedUrls('geoblog', feeds, { hosts, checks })
+
+export const geoblogPages = definePageUrls(pages, { hosts, checks })
+
 export const geoblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('geoblog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: geoblogFeeds,
+  pages: geoblogPages,
 })

@@ -10,7 +10,11 @@ const feeds = feedRows([{ key: 'news', main: '{scheme}://{host}{/base*}/hpgen/HP
 // shop's own domain too, so such a link gives the root the feed is built under.
 const pages = pageRows([{ key: 'asset', main: '{scheme}://{host}{/base*}/hpgen/HPB{/tail*}' }])
 
+export const shopserveFeeds = defineFeedUrls('shopserve', feeds)
+
+export const shopservePages = definePageUrls(pages)
+
 export const shopserve = definePlatform({
-  feeds: defineFeedUrls('shopserve', feeds),
-  pages: definePageUrls(pages),
+  feeds: shopserveFeeds,
+  pages: shopservePages,
 })

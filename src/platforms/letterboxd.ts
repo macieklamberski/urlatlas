@@ -33,9 +33,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const letterboxdFeeds = defineFeedUrls('letterboxd', feeds, { checks })
+
+export const letterboxdPages = definePageUrls(pages, { checks })
+
+export const letterboxdFavicons = defineFaviconUrls('letterboxd', favicons)
+
 export const letterboxd = definePlatform({
   hosts,
-  feeds: defineFeedUrls('letterboxd', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
-  favicons: defineFaviconUrls('letterboxd', favicons),
+  feeds: letterboxdFeeds,
+  pages: letterboxdPages,
+  favicons: letterboxdFavicons,
 })

@@ -60,12 +60,19 @@ const pages = pageRows([
   { key: 'popular', main: 'https://pinboard.in{/tail*}' },
 ])
 
+export const pinboardFeeds = defineFeedUrls('pinboard', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const pinboardPages = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
 export const pinboard = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pinboard', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks,
-    lenient: { trailingSlash: true },
-  }),
+  feeds: pinboardFeeds,
+  pages: pinboardPages,
 })

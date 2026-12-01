@@ -34,12 +34,20 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}/' },
 ])
 
+export const discuzFeeds = defineFeedUrls('discuz', feeds, { checks })
+
+export const discuzPages = definePageUrls(pages, { checks })
+
 export const discuz = definePlatform({
-  feeds: defineFeedUrls('discuz', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: discuzFeeds,
+  pages: discuzPages,
 })
 
+export const discuzLegacyFeeds = defineFeedUrls('discuz', legacyFeeds, { checks })
+
+export const discuzLegacyPages = definePageUrls(pages, { checks })
+
 export const discuzLegacy = definePlatform({
-  feeds: defineFeedUrls('discuz', legacyFeeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: discuzLegacyFeeds,
+  pages: discuzLegacyPages,
 })

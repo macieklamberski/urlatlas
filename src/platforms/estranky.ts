@@ -77,11 +77,15 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const estrankyFeeds = defineFeedUrls('estranky', feeds, { hosts, checks })
+
+export const estrankyPages = definePageUrls(pages, {
+  hosts: pageHosts,
+  checks,
+})
+
 export const estranky = definePlatform({
   hosts,
-  feeds: defineFeedUrls('estranky', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, {
-    hosts: pageHosts,
-    checks,
-  }),
+  feeds: estrankyFeeds,
+  pages: estrankyPages,
 })

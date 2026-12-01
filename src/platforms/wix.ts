@@ -24,8 +24,12 @@ const pages = pageRows([
   { key: 'asset', main: '{scheme}://static.parastorage.com{/tail*}' },
 ])
 
+export const wixFeeds = defineFeedUrls('wix', feeds, { hosts })
+
+export const wixPages = definePageUrls(pages, { hosts })
+
 export const wix = definePlatform({
   hosts,
-  feeds: defineFeedUrls('wix', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: wixFeeds,
+  pages: wixPages,
 })

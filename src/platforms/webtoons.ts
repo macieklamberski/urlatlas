@@ -47,8 +47,16 @@ const pages = pageRows([
   },
 ])
 
+export const webtoonsFeeds = defineFeedUrls('webtoons', feeds, { checks })
+
+export const webtoonsPages = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
 export const webtoons = definePlatform({
   hosts,
-  feeds: defineFeedUrls('webtoons', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
+  feeds: webtoonsFeeds,
+  pages: webtoonsPages,
 })

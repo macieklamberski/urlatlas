@@ -28,8 +28,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'profile', main: 'https://hearthis.at/{username}{/tail*}' }])
 
+export const hearthisFeeds = defineFeedUrls('hearthis', feeds, { lenient: { trailingSlash: true } })
+
+export const hearthisPages = definePageUrls(pages)
+
 export const hearthis = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hearthis', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: hearthisFeeds,
+  pages: hearthisPages,
 })

@@ -32,12 +32,16 @@ const pages = pageRows([
   { key: 'comic', main: '{scheme}://{comic}.{domain}{/tail*}' },
 ])
 
+export const comicfuryFeeds = defineFeedUrls('comicfury', feeds, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const comicfuryPages = definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks })
+
 export const comicfury = definePlatform({
   hosts,
-  feeds: defineFeedUrls('comicfury', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: comicfuryFeeds,
+  pages: comicfuryPages,
 })

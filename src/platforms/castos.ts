@@ -23,8 +23,16 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}' }])
 
+export const castosFeeds = defineFeedUrls('castos', feeds, {
+  hosts,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const castosPages = definePageUrls(pages, { hosts, checks })
+
 export const castos = definePlatform({
   hosts,
-  feeds: defineFeedUrls('castos', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: castosFeeds,
+  pages: castosPages,
 })

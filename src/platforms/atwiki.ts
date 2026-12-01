@@ -19,8 +19,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}{/tail*}' }])
 
+export const atwikiFeeds = defineFeedUrls('atwiki', feeds)
+
+export const atwikiPages = definePageUrls(pages)
+
 export const atwiki = definePlatform({
   hosts,
-  feeds: defineFeedUrls('atwiki', feeds),
-  pages: definePageUrls(pages),
+  feeds: atwikiFeeds,
+  pages: atwikiPages,
 })

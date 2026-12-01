@@ -65,8 +65,12 @@ const pages = pageRows([
   { key: 'opac', main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-{script}.pl' },
 ])
 
+export const kohaFeeds = defineFeedUrls('koha', feeds, { hosts, checks })
+
+export const kohaPages = definePageUrls(pages, { hosts, checks })
+
 export const koha = definePlatform({
   hosts,
-  feeds: defineFeedUrls('koha', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: kohaFeeds,
+  pages: kohaPages,
 })

@@ -142,10 +142,19 @@ const embedOptions = {
   isQueryKept: false,
 }
 
+export const dailymotionFeeds = defineFeedUrls('dailymotion', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const dailymotionPages = definePageUrls(pages, { checks, lenient: { trailingSlash: true } })
+
+export const dailymotionFavicons = defineFaviconUrls('dailymotion', favicons, { hosts: imageHosts })
+
 export const dailymotion = definePlatform({
   hosts,
-  feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-  embeds: defineTable(embeds, embedOptions),
-  favicons: defineFaviconUrls('dailymotion', favicons, { hosts: imageHosts }),
+  feeds: dailymotionFeeds,
+  pages: dailymotionPages,
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
+  favicons: dailymotionFavicons,
 })

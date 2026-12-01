@@ -21,8 +21,14 @@ const pages = pageRows([
   { key: 'podcast', main: 'https://www.podomatic.com/podcasts/{show}{/tail*}' },
 ])
 
+export const podomaticFeeds = defineFeedUrls('podomatic', feeds, {
+  hosts: { tenant: hosts.tenant },
+})
+
+export const podomaticPages = definePageUrls(pages, { hosts: { tenant: hosts.tenant } })
+
 export const podomatic = definePlatform({
   hosts,
-  feeds: defineFeedUrls('podomatic', feeds, { hosts: { tenant: hosts.tenant } }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
+  feeds: podomaticFeeds,
+  pages: podomaticPages,
 })

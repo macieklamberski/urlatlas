@@ -92,8 +92,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://packagist.org{/tail*}' },
 ])
 
+export const packagistFeeds = defineFeedUrls('packagist', feeds, { checks })
+
+export const packagistPages = definePageUrls(pages, { checks, lenient: { trailingSlash: true } })
+
 export const packagist = definePlatform({
   hosts,
-  feeds: defineFeedUrls('packagist', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  feeds: packagistFeeds,
+  pages: packagistPages,
 })

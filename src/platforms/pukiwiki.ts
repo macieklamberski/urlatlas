@@ -24,7 +24,11 @@ const pages = pageRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const pukiwikiFeeds = defineFeedUrls('pukiwiki', feeds)
+
+export const pukiwikiPages = definePageUrls(pages)
+
 export const pukiwiki = definePlatform({
-  feeds: defineFeedUrls('pukiwiki', feeds),
-  pages: definePageUrls(pages),
+  feeds: pukiwikiFeeds,
+  pages: pukiwikiPages,
 })

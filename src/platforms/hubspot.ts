@@ -27,8 +27,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const hubspotFeeds = defineFeedUrls('hubspot', feeds, { hosts })
+
+export const hubspotPages = definePageUrls(pages, { hosts })
+
 export const hubspot = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hubspot', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: hubspotFeeds,
+  pages: hubspotPages,
 })

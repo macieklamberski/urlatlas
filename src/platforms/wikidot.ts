@@ -43,8 +43,15 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const wikidotFeeds = defineFeedUrls('wikidot', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const wikidotPages = definePageUrls(pages, { hosts })
+
 export const wikidot = definePlatform({
   hosts,
-  feeds: defineFeedUrls('wikidot', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: wikidotFeeds,
+  pages: wikidotPages,
 })

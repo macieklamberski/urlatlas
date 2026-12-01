@@ -18,7 +18,11 @@ const pages = pageRows([
   { key: 'people', main: '{scheme}://{host}/people/{username}{/tail*}' },
 ])
 
+export const diasporaFeeds = defineFeedUrls('diaspora', feeds)
+
+export const diasporaPages = definePageUrls(pages)
+
 export const diaspora = definePlatform({
-  feeds: defineFeedUrls('diaspora', feeds),
-  pages: definePageUrls(pages),
+  feeds: diasporaFeeds,
+  pages: diasporaPages,
 })

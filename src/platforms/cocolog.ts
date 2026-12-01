@@ -37,8 +37,12 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const cocologFeeds = defineFeedUrls('cocolog', feeds, { hosts, checks })
+
+export const cocologPages = definePageUrls(pages, { hosts, checks })
+
 export const cocolog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('cocolog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: cocologFeeds,
+  pages: cocologPages,
 })

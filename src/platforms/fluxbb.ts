@@ -51,7 +51,11 @@ const pages = pageRows([
   { key: 'board', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
 ])
 
+export const fluxbbFeeds = defineFeedUrls('fluxbb', feeds)
+
+export const fluxbbPages = definePageUrls(pages)
+
 export const fluxbb = definePlatform({
-  feeds: defineFeedUrls('fluxbb', feeds),
-  pages: definePageUrls(pages),
+  feeds: fluxbbFeeds,
+  pages: fluxbbPages,
 })

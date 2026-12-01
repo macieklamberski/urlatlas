@@ -23,6 +23,7 @@ type BuiltSpellings = Omit<FaviconEntry, 'uri'> & {
 
 // One table of a platform's favicon and avatar URLs, each row keyed by its role. Rows are read in
 // the order written, so a placeholder row sits above the icon row that would also read it.
+/* @__NO_SIDE_EFFECTS__ */
 export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
   platform: string,
   rows: Array<ExactRow<Row, FaviconUrlRow>>,
@@ -133,6 +134,7 @@ export type FaviconBuildHooks = {
 
 // A table whose builds run through hooks, on the table and on the table of each site, for a value
 // no row can say, as a letter taken from a name.
+/* @__NO_SIDE_EFFECTS__ */
 export const withFaviconBuildHooks = <Key extends FaviconKey, Row>(
   table: FaviconUrlTable<Key, Row>,
   hooks: FaviconBuildHooks,

@@ -20,8 +20,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'https://blog.csdn.net/{username}{/tail*}' }])
 
+export const csdnFeeds = defineFeedUrls('csdn', feeds, { lenient: { trailingSlash: true } })
+
+export const csdnPages = definePageUrls(pages)
+
 export const csdn = definePlatform({
   hosts,
-  feeds: defineFeedUrls('csdn', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: csdnFeeds,
+  pages: csdnPages,
 })

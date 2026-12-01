@@ -49,9 +49,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const nebulaFeeds = defineFeedUrls('nebula', feeds)
+
+export const nebulaPages = definePageUrls(pages)
+
+export const nebulaFavicons = defineFaviconUrls('nebula', favicons)
+
 export const nebula = definePlatform({
   hosts,
-  feeds: defineFeedUrls('nebula', feeds),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('nebula', favicons),
+  feeds: nebulaFeeds,
+  pages: nebulaPages,
+  favicons: nebulaFavicons,
 })

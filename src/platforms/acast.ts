@@ -74,9 +74,13 @@ const embeds = pageRows([
   },
 ])
 
+export const acastFeeds = defineFeedUrls('acast', feeds)
+
+export const acastPages = definePageUrls(pages)
+
 export const acast = definePlatform({
   hosts,
-  feeds: defineFeedUrls('acast', feeds),
-  pages: definePageUrls(pages),
-  embeds: defineTable(embeds, { checks: embedChecks }),
+  feeds: acastFeeds,
+  pages: acastPages,
+  embeds: /* @__PURE__ */ defineTable(embeds, { checks: embedChecks }),
 })

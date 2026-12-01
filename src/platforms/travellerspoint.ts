@@ -15,8 +15,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
+export const travellerspointFeeds = defineFeedUrls('travellerspoint', feeds, { hosts })
+
+export const travellerspointPages = definePageUrls(pages, { hosts })
+
 export const travellerspoint = definePlatform({
   hosts,
-  feeds: defineFeedUrls('travellerspoint', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: travellerspointFeeds,
+  pages: travellerspointPages,
 })

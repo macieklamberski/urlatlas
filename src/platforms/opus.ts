@@ -2,7 +2,7 @@ import type { UrlReadOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { flattenPathPairs, type PathPair, parsePathPairs } from '../utils/pairs.js'
-import { definePlatform } from '../utils/platforms.js'
+import { definePlatform, withMethods } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -120,7 +120,11 @@ const getMainFeedUrl = (url: string, options?: UrlReadOptions): string | undefin
   })
 }
 
+export const opusFeeds = withMethods(table, { getMainFeedUrl })
+
+export const opusPages = definePageUrls(pages)
+
 export const opus = definePlatform({
-  feeds: { ...table, getMainFeedUrl },
-  pages: definePageUrls(pages),
+  feeds: opusFeeds,
+  pages: opusPages,
 })

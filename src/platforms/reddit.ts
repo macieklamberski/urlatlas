@@ -253,9 +253,15 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://styles.redditmedia.com{/path*}' },
 ])
 
+export const redditFeeds = defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } })
+
+export const redditPages = definePageUrls(pages, { hosts })
+
+export const redditFavicons = defineFaviconUrls('reddit', favicons)
+
 export const reddit = definePlatform({
   hosts,
-  feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
-  pages: definePageUrls(pages, { hosts }),
-  favicons: defineFaviconUrls('reddit', favicons),
+  feeds: redditFeeds,
+  pages: redditPages,
+  favicons: redditFavicons,
 })

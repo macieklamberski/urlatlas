@@ -36,8 +36,12 @@ const pages = pageRows([
   { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}' },
 ])
 
+export const flipboardFeeds = defineFeedUrls('flipboard', feeds)
+
+export const flipboardPages = definePageUrls(pages, { lenient: { trailingSlash: true } })
+
 export const flipboard = definePlatform({
   hosts,
-  feeds: defineFeedUrls('flipboard', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  feeds: flipboardFeeds,
+  pages: flipboardPages,
 })

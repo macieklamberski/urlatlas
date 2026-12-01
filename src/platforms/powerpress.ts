@@ -11,7 +11,13 @@ const pages = pageRows([
   { key: 'player', main: '{scheme}://{host}{/base*}?powerpress_pinw={episode}' },
 ])
 
+export const powerpressFeeds = defineFeedUrls('powerpress', feeds, {
+  lenient: { trailingSlash: true },
+})
+
+export const powerpressPages = definePageUrls(pages)
+
 export const powerpress = definePlatform({
-  feeds: defineFeedUrls('powerpress', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: powerpressFeeds,
+  pages: powerpressPages,
 })

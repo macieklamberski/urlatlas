@@ -13,8 +13,12 @@ const pages = pageRows([
   { key: 'site', main: 'https://{username}.neocities.org{/tail*}' },
 ])
 
+export const neocitiesFeeds = defineFeedUrls('neocities', feeds)
+
+export const neocitiesPages = definePageUrls(pages, { hosts })
+
 export const neocities = definePlatform({
   hosts,
-  feeds: defineFeedUrls('neocities', feeds),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: neocitiesFeeds,
+  pages: neocitiesPages,
 })

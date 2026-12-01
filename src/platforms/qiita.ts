@@ -40,8 +40,12 @@ const pages = pageRows([
   { key: 'user', main: 'https://qiita.com/{username}{/tail*}' },
 ])
 
+export const qiitaFeeds = defineFeedUrls('qiita', feeds)
+
+export const qiitaPages = definePageUrls(pages)
+
 export const qiita = definePlatform({
   hosts,
-  feeds: defineFeedUrls('qiita', feeds),
-  pages: definePageUrls(pages),
+  feeds: qiitaFeeds,
+  pages: qiitaPages,
 })

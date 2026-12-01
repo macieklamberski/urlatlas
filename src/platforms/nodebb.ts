@@ -34,7 +34,11 @@ const pages = pageRows([
   { key: 'forum', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const nodebbFeeds = defineFeedUrls('nodebb', feeds)
+
+export const nodebbPages = definePageUrls(pages)
+
 export const nodebb = definePlatform({
-  feeds: defineFeedUrls('nodebb', feeds),
-  pages: definePageUrls(pages),
+  feeds: nodebbFeeds,
+  pages: nodebbPages,
 })

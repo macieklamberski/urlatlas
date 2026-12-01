@@ -23,7 +23,11 @@ const pages = pageRows([
   { key: 'store', main: '{scheme}://{host}{/base*}/{file}' },
 ])
 
+export const opencartJournalFeeds = defineFeedUrls('opencart-journal', feeds)
+
+export const opencartJournalPages = definePageUrls(pages)
+
 export const opencartJournal = definePlatform({
-  feeds: defineFeedUrls('opencart-journal', feeds),
-  pages: definePageUrls(pages),
+  feeds: opencartJournalFeeds,
+  pages: opencartJournalPages,
 })

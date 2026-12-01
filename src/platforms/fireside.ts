@@ -25,8 +25,15 @@ const pages = pageRows([
   { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}' },
 ])
 
+export const firesideFeeds = defineFeedUrls('fireside', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const firesidePages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
 export const fireside = definePlatform({
   hosts,
-  feeds: defineFeedUrls('fireside', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: firesideFeeds,
+  pages: firesidePages,
 })

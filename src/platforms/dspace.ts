@@ -155,7 +155,11 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const dspaceFeeds = defineFeedUrls('dspace', feeds)
+
+export const dspacePages = definePageUrls(pages)
+
 export const dspace = definePlatform({
-  feeds: defineFeedUrls('dspace', feeds),
-  pages: definePageUrls(pages),
+  feeds: dspaceFeeds,
+  pages: dspacePages,
 })

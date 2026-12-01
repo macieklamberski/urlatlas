@@ -25,8 +25,12 @@ const pages = pageRows([
   },
 ])
 
+export const applePodcastsFeeds = defineFeedUrls('apple-podcasts', feeds)
+
+export const applePodcastsPages = definePageUrls(pages, { checks })
+
 export const applePodcasts = definePlatform({
   hosts,
-  feeds: defineFeedUrls('apple-podcasts', feeds),
-  pages: definePageUrls(pages, { checks }),
+  feeds: applePodcastsFeeds,
+  pages: applePodcastsPages,
 })

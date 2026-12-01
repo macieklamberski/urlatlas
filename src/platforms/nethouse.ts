@@ -22,8 +22,15 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const nethouseFeeds = defineFeedUrls('nethouse', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const nethousePages = definePageUrls(pages, { hosts: pageHosts })
+
 export const nethouse = definePlatform({
   hosts,
-  feeds: defineFeedUrls('nethouse', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  feeds: nethouseFeeds,
+  pages: nethousePages,
 })

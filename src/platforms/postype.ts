@@ -33,12 +33,18 @@ const favicons = faviconRows([
   },
 ])
 
+export const postypeFeeds = defineFeedUrls('postype', feeds, {
+  hosts: { tenant: hosts.tenant },
+  lenient: { trailingSlash: true },
+})
+
+export const postypePages = definePageUrls(pages, { hosts: { tenant: hosts.tenant } })
+
+export const postypeFavicons = defineFaviconUrls('postype', favicons)
+
 export const postype = definePlatform({
   hosts,
-  feeds: defineFeedUrls('postype', feeds, {
-    hosts: { tenant: hosts.tenant },
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
-  favicons: defineFaviconUrls('postype', favicons),
+  feeds: postypeFeeds,
+  pages: postypePages,
+  favicons: postypeFavicons,
 })

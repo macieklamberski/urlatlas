@@ -196,9 +196,15 @@ const favicons = faviconRows([
   { key: 'placeholder', main: 'https://assets.habr.com{/release*}/img/avatars/{number}.png' },
 ])
 
+export const habrFeeds = defineFeedUrls('habr', feeds, { checks, lenient: { trailingSlash: true } })
+
+export const habrPages = definePageUrls(pages, { checks })
+
+export const habrFavicons = defineFaviconUrls('habr', favicons)
+
 export const habr = definePlatform({
   hosts,
-  feeds: defineFeedUrls('habr', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks }),
-  favicons: defineFaviconUrls('habr', favicons),
+  feeds: habrFeeds,
+  pages: habrPages,
+  favicons: habrFavicons,
 })

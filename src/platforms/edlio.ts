@@ -29,8 +29,12 @@ const feeds = feedRows([
 // A school runs on its own domain, and a class page names the class.
 const pages = pageRows([{ key: 'class', main: '{scheme}://{host}/apps/classes/{classId}{/tail*}' }])
 
+export const edlioFeeds = defineFeedUrls('edlio', feeds, { hosts, checks })
+
+export const edlioPages = definePageUrls(pages, { hosts, checks })
+
 export const edlio = definePlatform({
   hosts,
-  feeds: defineFeedUrls('edlio', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: edlioFeeds,
+  pages: edlioPages,
 })

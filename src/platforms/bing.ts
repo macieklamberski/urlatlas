@@ -19,11 +19,15 @@ const pages = pageRows([
   { key: 'news', main: '{scheme}://{host}/news/search?q={query}' },
 ])
 
+export const bingFeeds = defineFeedUrls('bing', feeds, {
+  hosts,
+  lenient: { trailingSlash: true, fixedCase: true },
+})
+
+export const bingPages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
 export const bing = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bing', feeds, {
-    hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
-  }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: bingFeeds,
+  pages: bingPages,
 })

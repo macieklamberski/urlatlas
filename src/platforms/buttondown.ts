@@ -24,8 +24,12 @@ const pages = pageRows([
   },
 ])
 
+export const buttondownFeeds = defineFeedUrls('buttondown', feeds)
+
+export const buttondownPages = definePageUrls(pages)
+
 export const buttondown = definePlatform({
   hosts,
-  feeds: defineFeedUrls('buttondown', feeds),
-  pages: definePageUrls(pages),
+  feeds: buttondownFeeds,
+  pages: buttondownPages,
 })

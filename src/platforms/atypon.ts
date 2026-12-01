@@ -98,8 +98,12 @@ const pages = pageRows([
   },
 ])
 
+export const atyponFeeds = defineFeedUrls('atypon', feeds, { hosts, checks })
+
+export const atyponPages = definePageUrls(pages, { hosts, checks })
+
 export const atypon = definePlatform({
   hosts,
-  feeds: defineFeedUrls('atypon', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: atyponFeeds,
+  pages: atyponPages,
 })

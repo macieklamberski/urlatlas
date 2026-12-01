@@ -39,8 +39,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://www.behance.net{/tail*}' },
 ])
 
+export const behanceFeeds = defineFeedUrls('behance', feeds)
+
+export const behancePages = definePageUrls(pages, { lenient: { trailingSlash: true } })
+
 export const behance = definePlatform({
   hosts,
-  feeds: defineFeedUrls('behance', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  feeds: behanceFeeds,
+  pages: behancePages,
 })

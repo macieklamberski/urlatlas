@@ -22,8 +22,15 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
 
+export const podigeeFeeds = defineFeedUrls('podigee', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const podigeePages = definePageUrls(pages, { hosts })
+
 export const podigee = definePlatform({
   hosts,
-  feeds: defineFeedUrls('podigee', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: podigeeFeeds,
+  pages: podigeePages,
 })

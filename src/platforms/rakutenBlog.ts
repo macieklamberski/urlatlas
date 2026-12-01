@@ -21,8 +21,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'https://plaza.rakuten.co.jp/{username}{/tail*}' }])
 
+export const rakutenBlogFeeds = defineFeedUrls('rakuten-blog', feeds, { checks })
+
+export const rakutenBlogPages = definePageUrls(pages, { checks })
+
 export const rakutenBlog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('rakuten-blog', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: rakutenBlogFeeds,
+  pages: rakutenBlogPages,
 })

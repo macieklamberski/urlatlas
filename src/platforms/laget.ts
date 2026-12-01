@@ -37,8 +37,12 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },
 ])
 
+export const lagetFeeds = defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks })
+
+export const lagetPages = definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks })
+
 export const laget = definePlatform({
   hosts,
-  feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: lagetFeeds,
+  pages: lagetPages,
 })

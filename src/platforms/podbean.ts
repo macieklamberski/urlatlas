@@ -30,8 +30,12 @@ const pages = pageRows([
   { key: 'podcast', main: 'https://{show}.podbean.com{/tail*}' },
 ])
 
+export const podbeanFeeds = defineFeedUrls('podbean', feeds, { hosts })
+
+export const podbeanPages = definePageUrls(pages, { hosts })
+
 export const podbean = definePlatform({
   hosts,
-  feeds: defineFeedUrls('podbean', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: podbeanFeeds,
+  pages: podbeanPages,
 })

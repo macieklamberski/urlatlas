@@ -31,13 +31,17 @@ const pages = pageRows([
   { key: 'community', main: '{scheme}://{host}/community/{community}{/tail*}' },
 ])
 
+export const bubblelifeFeeds = defineFeedUrls('bubblelife', feeds, { hosts, checks })
+
+export const bubblelifePages = definePageUrls(pages, {
+  hosts,
+  checks,
+  lenient: { valueCase: ['community'] },
+  isWwwTenant: true,
+})
+
 export const bubblelife = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bubblelife', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks,
-    lenient: { valueCase: ['community'] },
-    isWwwTenant: true,
-  }),
+  feeds: bubblelifeFeeds,
+  pages: bubblelifePages,
 })

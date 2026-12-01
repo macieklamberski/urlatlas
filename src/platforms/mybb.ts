@@ -52,7 +52,11 @@ const pages = pageRows([
   { key: 'board', main: '{scheme}://{host}{/base*}' },
 ])
 
+export const mybbFeeds = defineFeedUrls('mybb', feeds, { checks })
+
+export const mybbPages = definePageUrls(pages, { checks })
+
 export const mybb = definePlatform({
-  feeds: defineFeedUrls('mybb', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: mybbFeeds,
+  pages: mybbPages,
 })

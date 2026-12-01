@@ -22,8 +22,15 @@ const pages = pageRows([
   { key: 'site', main: 'https://librivox.org{/tail*}' },
 ])
 
+export const librivoxFeeds = defineFeedUrls('librivox', feeds, {
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const librivoxPages = definePageUrls(pages, { checks, lenient: { trailingSlash: true } })
+
 export const librivox = definePlatform({
   hosts,
-  feeds: defineFeedUrls('librivox', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  feeds: librivoxFeeds,
+  pages: librivoxPages,
 })

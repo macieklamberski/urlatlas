@@ -33,8 +33,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const hautetfortFeeds = defineFeedUrls('hautetfort', feeds, { hosts })
+
+export const hautetfortPages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
 export const hautetfort = definePlatform({
   hosts,
-  feeds: defineFeedUrls('hautetfort', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: hautetfortFeeds,
+  pages: hautetfortPages,
 })

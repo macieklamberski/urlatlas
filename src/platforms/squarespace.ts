@@ -1,7 +1,7 @@
 import type { UrlReadOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
-import { definePlatform } from '../utils/platforms.js'
+import { definePlatform, withMethods } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { readPlusAsSpace } from '../utils/values.js'
 
@@ -139,8 +139,12 @@ const getMainFeedUrl = (url: string): string | undefined => {
   return table.getFeedUrl(read.key, { values: read.values, format: read.row.format })
 }
 
+export const squarespaceFeeds = withMethods(table, { readUrl, getMainFeedUrl })
+
+export const squarespacePages = withMethods(pageTable, { readUrl: readPageUrl })
+
 export const squarespace = definePlatform({
   hosts,
-  feeds: { ...table, readUrl, getMainFeedUrl },
-  pages: { ...pageTable, readUrl: readPageUrl },
+  feeds: squarespaceFeeds,
+  pages: squarespacePages,
 })

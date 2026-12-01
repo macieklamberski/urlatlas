@@ -63,12 +63,16 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const blogHuFeeds = defineFeedUrls('blog-hu', feeds, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const blogHuPages = definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks })
+
 export const blogHu = definePlatform({
   hosts,
-  feeds: defineFeedUrls('blog-hu', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: blogHuFeeds,
+  pages: blogHuPages,
 })

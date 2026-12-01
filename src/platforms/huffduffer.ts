@@ -78,11 +78,15 @@ const pages = pageRows([
   { key: 'profile', main: 'https://huffduffer.com/{username}{/tail*}' },
 ])
 
+export const huffdufferFeeds = defineFeedUrls('huffduffer', feeds, {
+  lenient: { valueCase: ['username'] },
+  checks,
+})
+
+export const huffdufferPages = definePageUrls(pages, { checks })
+
 export const huffduffer = definePlatform({
   hosts,
-  feeds: defineFeedUrls('huffduffer', feeds, {
-    lenient: { valueCase: ['username'] },
-    checks,
-  }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: huffdufferFeeds,
+  pages: huffdufferPages,
 })

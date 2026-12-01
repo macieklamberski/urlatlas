@@ -52,9 +52,15 @@ const favicons = faviconRows([
   },
 ])
 
+export const noteFeeds = defineFeedUrls('note', feeds, { checks })
+
+export const notePages = definePageUrls(pages, { hosts, checks })
+
+export const noteFavicons = defineFaviconUrls('note', favicons)
+
 export const note = definePlatform({
   hosts,
-  feeds: defineFeedUrls('note', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
-  favicons: defineFaviconUrls('note', favicons),
+  feeds: noteFeeds,
+  pages: notePages,
+  favicons: noteFavicons,
 })

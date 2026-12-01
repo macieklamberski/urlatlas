@@ -16,7 +16,11 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
+export const podloveFeeds = defineFeedUrls('podlove', feeds, { lenient: { trailingSlash: true } })
+
+export const podlovePages = definePageUrls(pages)
+
 export const podlove = definePlatform({
-  feeds: defineFeedUrls('podlove', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  feeds: podloveFeeds,
+  pages: podlovePages,
 })

@@ -25,8 +25,14 @@ const favicons = faviconRows([
   },
 ])
 
+export const pixelfedFeeds = defineFeedUrls('pixelfed', feeds)
+
+export const pixelfedPages = definePageUrls(pages)
+
+export const pixelfedFavicons = defineFaviconUrls('pixelfed', favicons)
+
 export const pixelfed = definePlatform({
-  feeds: defineFeedUrls('pixelfed', feeds),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('pixelfed', favicons),
+  feeds: pixelfedFeeds,
+  pages: pixelfedPages,
+  favicons: pixelfedFavicons,
 })

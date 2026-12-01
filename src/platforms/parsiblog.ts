@@ -36,11 +36,15 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'blog', main: 'http://{blog}.{domain}{/tail*}' }])
 
+export const parsiblogFeeds = defineFeedUrls('parsiblog', feeds, {
+  hosts,
+  lenient: { fixedCase: true },
+})
+
+export const parsiblogPages = definePageUrls(pages, { hosts })
+
 export const parsiblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('parsiblog', feeds, {
-    hosts,
-    lenient: { fixedCase: true },
-  }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: parsiblogFeeds,
+  pages: parsiblogPages,
 })

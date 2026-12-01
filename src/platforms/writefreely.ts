@@ -33,7 +33,13 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
+export const writefreelyFeeds = defineFeedUrls('writefreely', feeds, {
+  lenient: { trailingSlash: true },
+})
+
+export const writefreelyPages = definePageUrls(pages, { lenient: { trailingSlash: true } })
+
 export const writefreely = definePlatform({
-  feeds: defineFeedUrls('writefreely', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  feeds: writefreelyFeeds,
+  pages: writefreelyPages,
 })

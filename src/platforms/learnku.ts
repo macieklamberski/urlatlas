@@ -15,8 +15,12 @@ const pages = pageRows([
   { key: 'community', main: 'https://learnku.com/{community}{/tail*}' },
 ])
 
+export const learnkuFeeds = defineFeedUrls('learnku', feeds)
+
+export const learnkuPages = definePageUrls(pages)
+
 export const learnku = definePlatform({
   hosts,
-  feeds: defineFeedUrls('learnku', feeds),
-  pages: definePageUrls(pages),
+  feeds: learnkuFeeds,
+  pages: learnkuPages,
 })

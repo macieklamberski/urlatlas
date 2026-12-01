@@ -33,8 +33,12 @@ const pages = pageRows([
   { key: 'user', main: 'https://plurk.com/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
+export const plurkFeeds = defineFeedUrls('plurk', feeds)
+
+export const plurkPages = definePageUrls(pages)
+
 export const plurk = definePlatform({
   hosts,
-  feeds: defineFeedUrls('plurk', feeds),
-  pages: definePageUrls(pages),
+  feeds: plurkFeeds,
+  pages: plurkPages,
 })

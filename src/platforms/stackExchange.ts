@@ -75,12 +75,16 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://stackexchange.com/' },
 ])
 
+export const stackExchangeFeeds = defineFeedUrls('stackexchange', feeds, {
+  ...options,
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const stackExchangePages = definePageUrls(pages, { ...options, checks })
+
 export const stackExchange = definePlatform({
   hosts,
-  feeds: defineFeedUrls('stackexchange', feeds, {
-    ...options,
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { ...options, checks }),
+  feeds: stackExchangeFeeds,
+  pages: stackExchangePages,
 })

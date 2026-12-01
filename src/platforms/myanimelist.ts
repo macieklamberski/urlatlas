@@ -44,9 +44,15 @@ const favicons = faviconRows([
   { key: 'icon', main: 'https://cdn.myanimelist.net/s/common/userimages/{image}{?s}' },
 ])
 
+export const myanimelistFeeds = defineFeedUrls('myanimelist', feeds)
+
+export const myanimelistPages = definePageUrls(pages, { lenient: { trailingSlash: true } })
+
+export const myanimelistFavicons = defineFaviconUrls('myanimelist', favicons)
+
 export const myanimelist = definePlatform({
   hosts,
-  feeds: defineFeedUrls('myanimelist', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
-  favicons: defineFaviconUrls('myanimelist', favicons),
+  feeds: myanimelistFeeds,
+  pages: myanimelistPages,
+  favicons: myanimelistFavicons,
 })

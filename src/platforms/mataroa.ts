@@ -9,8 +9,15 @@ const feeds = feedRows([{ key: 'blog', main: '{scheme}://{host}/rss/' }])
 
 const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
+export const mataroaFeeds = defineFeedUrls('mataroa', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const mataroaPages = definePageUrls(pages, { hosts })
+
 export const mataroa = definePlatform({
   hosts,
-  feeds: defineFeedUrls('mataroa', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: mataroaFeeds,
+  pages: mataroaPages,
 })

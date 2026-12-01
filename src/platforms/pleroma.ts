@@ -19,7 +19,11 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/{username}' },
 ])
 
+export const pleromaFeeds = defineFeedUrls('pleroma', feeds)
+
+export const pleromaPages = definePageUrls(pages)
+
 export const pleroma = definePlatform({
-  feeds: defineFeedUrls('pleroma', feeds),
-  pages: definePageUrls(pages),
+  feeds: pleromaFeeds,
+  pages: pleromaPages,
 })

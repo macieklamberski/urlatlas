@@ -56,8 +56,12 @@ const pages = pageRows([
   },
 ])
 
+export const gcsWebFeeds = defineFeedUrls('gcs-web', feeds, { hosts })
+
+export const gcsWebPages = definePageUrls(pages, { hosts })
+
 export const gcsWeb = definePlatform({
   hosts,
-  feeds: defineFeedUrls('gcs-web', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: gcsWebFeeds,
+  pages: gcsWebPages,
 })

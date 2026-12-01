@@ -16,7 +16,11 @@ const pages = pageRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
+export const gnuboardFeeds = defineFeedUrls('gnuboard', feeds)
+
+export const gnuboardPages = definePageUrls(pages)
+
 export const gnuboard = definePlatform({
-  feeds: defineFeedUrls('gnuboard', feeds),
-  pages: definePageUrls(pages),
+  feeds: gnuboardFeeds,
+  pages: gnuboardPages,
 })

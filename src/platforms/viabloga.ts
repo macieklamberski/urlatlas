@@ -31,8 +31,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const viablogaFeeds = defineFeedUrls('viabloga', feeds, { hosts, checks })
+
+export const viablogaPages = definePageUrls(pages, { hosts, checks })
+
 export const viabloga = definePlatform({
   hosts,
-  feeds: defineFeedUrls('viabloga', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: viablogaFeeds,
+  pages: viablogaPages,
 })

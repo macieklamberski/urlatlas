@@ -64,9 +64,15 @@ const favicons = faviconRows([
   { key: 'icon', main: '{scheme}://{host}{/base*}/user/avatar/{owner}/512' },
 ])
 
+export const giteaFeeds = defineFeedUrls('gitea', feeds, { hosts })
+
+export const giteaPages = definePageUrls(pages, { hosts })
+
+export const giteaFavicons = defineFaviconUrls('gitea', favicons, { hosts })
+
 export const gitea = definePlatform({
   hosts,
-  feeds: defineFeedUrls('gitea', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
-  favicons: defineFaviconUrls('gitea', favicons, { hosts }),
+  feeds: giteaFeeds,
+  pages: giteaPages,
+  favicons: giteaFavicons,
 })

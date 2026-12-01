@@ -20,7 +20,11 @@ const pages = pageRows([
   { key: 'topics', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const homelandFeeds = defineFeedUrls('homeland', feeds)
+
+export const homelandPages = definePageUrls(pages)
+
 export const homeland = definePlatform({
-  feeds: defineFeedUrls('homeland', feeds),
-  pages: definePageUrls(pages),
+  feeds: homelandFeeds,
+  pages: homelandPages,
 })

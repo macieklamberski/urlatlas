@@ -85,8 +85,12 @@ const getJournalValues = (values: UrlValues): UrlValues => {
   return { ...values, journal: getHostLabel(values.journal) }
 }
 
+export const dreamwidthFeeds = withFeedBuildHooks(table, { values: getJournalValues })
+
+export const dreamwidthPages = definePageUrls(pages, { hosts, checks })
+
 export const dreamwidth = definePlatform({
   hosts,
-  feeds: withFeedBuildHooks(table, { values: getJournalValues }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: dreamwidthFeeds,
+  pages: dreamwidthPages,
 })

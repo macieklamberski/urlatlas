@@ -27,8 +27,12 @@ const pages = pageRows([
   { key: 'profile', main: 'https://artstation.com/{username}{/tail*}' },
 ])
 
+export const artstationFeeds = defineFeedUrls('artstation', feeds, { checks })
+
+export const artstationPages = definePageUrls(pages, { checks })
+
 export const artstation = definePlatform({
   hosts,
-  feeds: defineFeedUrls('artstation', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  feeds: artstationFeeds,
+  pages: artstationPages,
 })

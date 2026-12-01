@@ -58,8 +58,12 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/tail*}' }])
 
+export const openeditionFeeds = defineFeedUrls('openedition', feeds, { checks })
+
+export const openeditionPages = definePageUrls(pages, { hosts, checks })
+
 export const openedition = definePlatform({
   hosts,
-  feeds: defineFeedUrls('openedition', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: openeditionFeeds,
+  pages: openeditionPages,
 })

@@ -24,7 +24,11 @@ const pages = pageRows([
   { key: 'stylesheet', main: '{scheme}://{host}/ssi/css{/tail*}' },
 ])
 
+export const netcrewFeeds = defineFeedUrls('netcrew', feeds)
+
+export const netcrewPages = definePageUrls(pages)
+
 export const netcrew = definePlatform({
-  feeds: defineFeedUrls('netcrew', feeds),
-  pages: definePageUrls(pages),
+  feeds: netcrewFeeds,
+  pages: netcrewPages,
 })

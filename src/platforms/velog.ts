@@ -55,6 +55,10 @@ const favicons = faviconRows([
   },
 ])
 
+export const velogFeeds = defineFeedUrls('velog', feeds)
+
+export const velogPages = definePageUrls(pages)
+
 // The API row writes the name inside a GraphQL string, where a quote or a backslash ends or
 // escapes it.
 const getQueryValues = (values: UrlValues): UrlValues => {
@@ -65,11 +69,13 @@ const getQueryValues = (values: UrlValues): UrlValues => {
   return { ...values, username: JSON.stringify(values.username).slice(1, -1) }
 }
 
+export const velogFavicons = withFaviconBuildHooks(defineFaviconUrls('velog', favicons), {
+  values: getQueryValues,
+})
+
 export const velog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('velog', feeds),
-  pages: definePageUrls(pages),
-  favicons: withFaviconBuildHooks(defineFaviconUrls('velog', favicons), {
-    values: getQueryValues,
-  }),
+  feeds: velogFeeds,
+  pages: velogPages,
+  favicons: velogFavicons,
 })

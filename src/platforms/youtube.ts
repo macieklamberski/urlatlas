@@ -167,13 +167,19 @@ const favicons = faviconRows([
   },
 ])
 
+export const youtubeFeeds = defineFeedUrls('youtube', feeds, { checks: feedChecks })
+
+export const youtubePages = definePageUrls(pages, {
+  hosts,
+  checks: pageChecks,
+  lenient: { trailingSlash: true },
+})
+
+export const youtubeFavicons = defineFaviconUrls('youtube', favicons)
+
 export const youtube = definePlatform({
   hosts,
-  feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, {
-    hosts,
-    checks: pageChecks,
-    lenient: { trailingSlash: true },
-  }),
-  favicons: defineFaviconUrls('youtube', favicons),
+  feeds: youtubeFeeds,
+  pages: youtubePages,
+  favicons: youtubeFavicons,
 })

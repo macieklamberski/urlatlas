@@ -62,9 +62,13 @@ const sites = pageRows([
 
 const pages = pageRows([])
 
+export const bloggerFeeds = defineFeedUrls('blogger', feeds, { isQueryKept: false })
+
+export const bloggerPages = definePageUrls(pages)
+
 export const blogger = definePlatform({
   hosts,
-  feeds: defineFeedUrls('blogger', feeds, { isQueryKept: false }),
-  sites: defineTable(sites),
-  pages: definePageUrls(pages),
+  feeds: bloggerFeeds,
+  sites: /* @__PURE__ */ defineTable(sites),
+  pages: bloggerPages,
 })

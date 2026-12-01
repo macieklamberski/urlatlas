@@ -15,8 +15,12 @@ const pages = pageRows([
   { key: 'user', main: 'https://acomics.ru/-{username}{/tail*}' },
 ])
 
+export const acomicsFeeds = defineFeedUrls('acomics', feeds)
+
+export const acomicsPages = definePageUrls(pages)
+
 export const acomics = definePlatform({
   hosts,
-  feeds: defineFeedUrls('acomics', feeds),
-  pages: definePageUrls(pages),
+  feeds: acomicsFeeds,
+  pages: acomicsPages,
 })

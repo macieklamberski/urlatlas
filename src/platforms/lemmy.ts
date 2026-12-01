@@ -103,8 +103,14 @@ const getSortValues = (values: UrlValues): UrlValues => {
   return { ...values, sort: getAnyOf(values.sort, sorts) }
 }
 
+export const lemmyFeeds = withFeedBuildHooks(table, { values: getSortValues })
+
+export const lemmyPages = definePageUrls(pages)
+
+export const lemmyFavicons = defineFaviconUrls('lemmy', favicons)
+
 export const lemmy = definePlatform({
-  feeds: withFeedBuildHooks(table, { values: getSortValues }),
-  pages: definePageUrls(pages),
-  favicons: defineFaviconUrls('lemmy', favicons),
+  feeds: lemmyFeeds,
+  pages: lemmyPages,
+  favicons: lemmyFavicons,
 })

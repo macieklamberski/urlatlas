@@ -22,8 +22,12 @@ const pages = pageRows([
   { key: 'home', main: 'https://crates.io' },
 ])
 
+export const cratesIoFeeds = defineFeedUrls('crates-io', feeds)
+
+export const cratesIoPages = definePageUrls(pages)
+
 export const cratesIo = definePlatform({
   hosts,
-  feeds: defineFeedUrls('crates-io', feeds),
-  pages: definePageUrls(pages),
+  feeds: cratesIoFeeds,
+  pages: cratesIoPages,
 })

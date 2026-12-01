@@ -27,8 +27,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+export const pikaFeeds = defineFeedUrls('pika', feeds, { hosts, lenient: { trailingSlash: true } })
+
+export const pikaPages = definePageUrls(pages, { hosts })
+
 export const pika = definePlatform({
   hosts,
-  feeds: defineFeedUrls('pika', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: pikaFeeds,
+  pages: pikaPages,
 })

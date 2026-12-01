@@ -20,8 +20,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
+export const exblogFeeds = defineFeedUrls('exblog', feeds, { hosts, checks })
+
+export const exblogPages = definePageUrls(pages, { hosts, checks })
+
 export const exblog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('exblog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: exblogFeeds,
+  pages: exblogPages,
 })

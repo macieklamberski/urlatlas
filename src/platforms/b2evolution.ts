@@ -58,7 +58,11 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
+export const b2evolutionFeeds = defineFeedUrls('b2evolution', feeds, { checks })
+
+export const b2evolutionPages = definePageUrls(pages)
+
 export const b2evolution = definePlatform({
-  feeds: defineFeedUrls('b2evolution', feeds, { checks }),
-  pages: definePageUrls(pages),
+  feeds: b2evolutionFeeds,
+  pages: b2evolutionPages,
 })

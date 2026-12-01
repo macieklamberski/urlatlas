@@ -14,7 +14,11 @@ const feeds = feedRows([
 // The session cookie is scoped to the install root, which a page is read under.
 const pages = pageRows([{ key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' }])
 
+export const yeswikiFeeds = defineFeedUrls('yeswiki', feeds)
+
+export const yeswikiPages = definePageUrls(pages)
+
 export const yeswiki = definePlatform({
-  feeds: defineFeedUrls('yeswiki', feeds),
-  pages: definePageUrls(pages),
+  feeds: yeswikiFeeds,
+  pages: yeswikiPages,
 })

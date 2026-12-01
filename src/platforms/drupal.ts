@@ -9,7 +9,11 @@ const feeds = feedRows([{ key: 'site', main: '{scheme}://{host}{/base*}/rss.xml'
 
 const pages = pageRows([{ key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' }])
 
+export const drupalFeeds = defineFeedUrls('drupal', feeds)
+
+export const drupalPages = definePageUrls(pages)
+
 export const drupal = definePlatform({
-  feeds: defineFeedUrls('drupal', feeds),
-  pages: definePageUrls(pages),
+  feeds: drupalFeeds,
+  pages: drupalPages,
 })

@@ -14,8 +14,12 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
+export const statuspageFeeds = defineFeedUrls('statuspage', feeds, { hosts })
+
+export const statuspagePages = definePageUrls(pages, { hosts })
+
 export const statuspage = definePlatform({
   hosts,
-  feeds: defineFeedUrls('statuspage', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: statuspageFeeds,
+  pages: statuspagePages,
 })

@@ -75,8 +75,12 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
+export const jinboFeeds = defineFeedUrls('jinbo', feeds)
+
+export const jinboPages = definePageUrls(pages, { hosts })
+
 export const jinbo = definePlatform({
   hosts,
-  feeds: defineFeedUrls('jinbo', feeds),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: jinboFeeds,
+  pages: jinboPages,
 })

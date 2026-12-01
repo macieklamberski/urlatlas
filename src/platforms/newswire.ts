@@ -38,8 +38,15 @@ const pages = pageRows([
   { key: 'newsroom', main: '{scheme}://{newsroom}.{domain}{/tail*}' },
 ])
 
+export const newswireFeeds = defineFeedUrls('newswire', feeds, {
+  hosts,
+  lenient: { trailingSlash: true },
+})
+
+export const newswirePages = definePageUrls(pages, { hosts, lenient: { trailingSlash: true } })
+
 export const newswire = definePlatform({
   hosts,
-  feeds: defineFeedUrls('newswire', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  feeds: newswireFeeds,
+  pages: newswirePages,
 })

@@ -246,12 +246,16 @@ const pages = pageRows([
   },
 ])
 
+export const insanejournalFeeds = defineFeedUrls('insanejournal', feeds, {
+  hosts: { tenant: hosts.tenant },
+  checks,
+  lenient: { trailingSlash: true },
+})
+
+export const insanejournalPages = definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks })
+
 export const insanejournal = definePlatform({
   hosts,
-  feeds: defineFeedUrls('insanejournal', feeds, {
-    hosts: { tenant: hosts.tenant },
-    checks,
-    lenient: { trailingSlash: true },
-  }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  feeds: insanejournalFeeds,
+  pages: insanejournalPages,
 })
