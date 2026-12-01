@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { ucoz } from './ucoz.js'
@@ -227,7 +227,7 @@ describe('ucoz', () => {
 
     it('should return the forum feed under its name and as section 0', () => {
       const value = 'https://example.ucoz.ru/forum/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.ucoz.ru/forum/rss', 'https://example.ucoz.ru/forum/0-0-0-37'],
         hint: { key: 'ucoz:forum' },
       }

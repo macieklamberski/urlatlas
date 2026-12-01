@@ -8,12 +8,12 @@ A list of URL rules for platforms like YouTube, Substack and WordPress.com. Use 
 
 Each kind of URL is a table of its own on the platform:
 
-| Kind | What it answers | Since |
-|---|---|---|
-| `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it | 1.0 |
-| `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed | 1.0 |
-| `favicons` | Where a platform keeps the icon of a site or a profile | planned for 1.1 |
-| `embeds` | Which player URL plays a video, a track or a post | planned for 1.2 |
+| Kind | What it answers |
+|---|---|
+| `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it |
+| `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed |
+| `favicons` | Where a platform keeps the icon of a site or a profile, and which images are its generic placeholders |
+| `embeds` | Which player URL plays a video, a track or a post |
 
 ## Usage
 
@@ -53,30 +53,25 @@ youtube.pages.readUrl('https://youtu.be/dQw4w9WgXcQ')
 
 ### Write a feed URL
 
-The values a page read returns go straight into a feed build:
+The values a page read returns go straight into a feed build. On a platform where every site has its own host, `forSite` takes the feeds of one site, and `format` picks one where a feed comes in several:
 
 ```ts
-const page = youtube.pages.readUrl('https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw')
+import { bearblog, substack, youtube } from 'urlatlas'
+
+const channel = 'https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw'
+const page = youtube.pages.readUrl(channel)
 
 youtube.feeds.getFeedUrl('videos', { values: page.values })
 // 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuAXFkgsw1L7xaCfnd5JJOw'
-```
 
-On a platform where every site has its own host, take the feeds of one site:
+const post = 'https://example.substack.com/p/hello'
 
-```ts
-import { substack } from 'urlatlas'
-
-substack.feeds.forSite('https://example.substack.com/p/hello')?.getFeedUrl('newsletter')
+substack.feeds.forSite(post)?.getFeedUrl('newsletter')
 // 'https://example.substack.com/feed'
-```
 
-When a feed comes in several formats, `format` picks one:
+const blog = 'https://alice.bearblog.dev/'
 
-```ts
-import { bearblog } from 'urlatlas'
-
-bearblog.feeds.forSite('https://alice.bearblog.dev/')?.getFeedUrl('posts', { format: 'rss' })
+bearblog.feeds.forSite(blog)?.getFeedUrl('posts', { format: 'rss' })
 // 'https://alice.bearblog.dev/feed/?type=rss'
 ```
 
@@ -87,10 +82,12 @@ A hint names the kind of feed a URL is and, where the URL says it, its format. A
 ```ts
 import { wordpress, youtube } from 'urlatlas'
 
-wordpress.feeds.getFeedHint('https://alice.wordpress.com/category/news/feed/atom/')
+const feed = 'https://alice.wordpress.com/category/news/feed/atom/'
+
+wordpress.feeds.getFeedHint(feed)
 // { key: 'wordpress:category', format: 'atom' }
 
-wordpress.feeds.readUrl('https://alice.wordpress.com/category/news/feed/atom/')
+wordpress.feeds.readUrl(feed)
 // {
 //   key: 'category',
 //   values: { scheme: 'https', host: 'alice.wordpress.com', category: ['news'] },
@@ -105,7 +102,9 @@ wordpress.feeds.readUrl('https://alice.wordpress.com/category/news/feed/atom/')
 //   isLenientMatch: false,
 // }
 
-youtube.feeds.getFeedHint('https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHuAXFkgsw1L7xaCfnd5JJOw')
+const shorts = 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHuAXFkgsw1L7xaCfnd5JJOw'
+
+youtube.feeds.getFeedHint(shorts)
 // { key: 'youtube:shorts' }
 ```
 
@@ -116,17 +115,70 @@ One feed often answers at several URLs. `getMainFeedUrl` returns the one spellin
 ```ts
 import { defaultPlatforms, getMainFeedUrl } from 'urlatlas'
 
-getMainFeedUrl('http://www.alice.blogspot.co.uk/feeds/posts/default', defaultPlatforms)
+const blogspot = 'http://www.alice.blogspot.co.uk/feeds/posts/default'
+
+getMainFeedUrl(blogspot, defaultPlatforms)
 // 'https://alice.blogspot.com/feeds/posts/default'
 
-getMainFeedUrl('https://alice.wordpress.com/?feed=rss2', defaultPlatforms)
-// 'https://alice.wordpress.com/feed/'
+const reddit = 'https://old.reddit.com/r/rss/.rss?limit=10'
 
-getMainFeedUrl('https://old.reddit.com/r/rss/.rss?limit=10', defaultPlatforms)
+getMainFeedUrl(reddit, defaultPlatforms)
 // 'https://www.reddit.com/r/rss/.rss?limit=10'
 
-getMainFeedUrl('http://Example.substack.com//feed/', defaultPlatforms)
+const substack = 'http://Example.substack.com//feed/'
+
+getMainFeedUrl(substack, defaultPlatforms)
 // 'http://example.substack.com/feed'
+```
+
+### Find a favicon
+
+A favicon row has one of three roles. `icon` is an image URL. `api` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. `placeholder` is the generic image a platform shows for an account with no picture.
+
+```ts
+import { github, gitlab, reddit } from 'urlatlas'
+
+github.favicons.getFaviconUrl('icon', { values: { owner: 'octocat' } })
+// 'https://github.com/octocat.png'
+
+reddit.favicons.getFaviconEntry('api', { values: { subreddit: 'rust' } })
+// {
+//   uri: 'https://www.reddit.com/r/rust/about.json',
+//   key: 'api',
+//   pointers: ['/data/community_icon', '/data/icon_img'],
+// }
+
+const site = gitlab.favicons.forSite('https://gitlab.gnome.org/GNOME')
+
+site?.getFaviconEntry('api', { values: { namespace: 'GNOME' }, variant: 'group' })
+// {
+//   uri: 'https://gitlab.gnome.org/api/v4/groups/GNOME',
+//   key: 'api',
+//   pointers: ['/avatar_url'],
+// }
+```
+
+`getMainFaviconUrl` writes any size of an image as the size its row names. A self-hosted platform lists no hosts, so its rows read only with `isAnyHost`:
+
+```ts
+import { defaultPlatforms, getMainFaviconUrl, pixelfed } from 'urlatlas'
+
+const avatar = 'https://yt3.ggpht.com/ytc/AIdro_kX4=s88-c-k-c0x00ffffff-no-rj'
+
+getMainFaviconUrl(avatar, defaultPlatforms)
+// 'https://yt3.ggpht.com/ytc/AIdro_kX4=s900-c-k-c0x00ffffff-no-rj'
+
+const image = 'https://pixelfed.social/storage/avatars/default.jpg'
+
+pixelfed.favicons.readUrl(image, { isAnyHost: true })
+// {
+//   key: 'placeholder',
+//   values: { scheme: 'https', host: 'pixelfed.social', base: ['storage'], extension: 'jpg' },
+//   row: { key: 'placeholder', main: '{scheme}://{host}{/base*}/avatars/default.{extension}' },
+//   isAliasMatch: false,
+//   isExactMatch: false,
+//   isLenientMatch: false,
+// }
 ```
 
 ### Check whether a URL is on a platform

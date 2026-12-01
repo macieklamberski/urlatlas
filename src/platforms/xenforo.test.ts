@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { xenforo } from './xenforo.js'
@@ -225,7 +225,7 @@ describe('xenforo', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/forums/-/index.rss', 'https://example.com/f/-/index.rss'],
         hint: { key: 'xenforo:site' },
       }
@@ -239,7 +239,7 @@ describe('xenforo', () => {
         host: 'example.com',
         base: ['community'],
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/community/forums/-/index.rss',
           'https://example.com/community/f/-/index.rss',

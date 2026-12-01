@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { nebula } from './nebula.js'
@@ -231,6 +231,19 @@ describe('nebula', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(nebula.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the content API URL of a channel with its pointer', () => {
+      const value = { slug: 'realengineering' }
+      const expected: FaviconEntry = {
+        uri: 'https://content.api.nebula.app/content/realengineering/',
+        key: 'api',
+        pointers: ['/images/avatar/src'],
+      }
+
+      expect(nebula.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

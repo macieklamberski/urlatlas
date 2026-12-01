@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buttondown } from './buttondown.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -105,7 +105,7 @@ describe('buttondown', () => {
   describe('getFeedSpellings', () => {
     it('should return the newsletter feed on buttondown.com and on buttondown.email', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://buttondown.com/alice/rss', 'https://buttondown.email/alice/rss'],
         hint: { key: 'buttondown:newsletter' },
       }

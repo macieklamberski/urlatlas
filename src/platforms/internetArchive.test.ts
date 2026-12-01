@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { internetArchive } from './internetArchive.js'
@@ -358,7 +358,7 @@ describe('internetArchive', () => {
       const value = internetArchive.feeds.getFeedSpellings('search', {
         values: { query: 'example' },
       })
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://archive.org/services/collection-rss.php?query=example',
           'https://cors.archive.org/services/collection-rss.php?query=example',

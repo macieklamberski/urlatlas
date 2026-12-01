@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
 
@@ -59,8 +60,13 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/{owner}' },
 ])
 
+const favicons = faviconRows([
+  { key: 'icon', main: '{scheme}://{host}{/base*}/user/avatar/{owner}/512' },
+])
+
 export const gitea = definePlatform({
   hosts,
   feeds: defineFeedUrls('gitea', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
+  favicons: defineFaviconUrls('gitea', favicons, { hosts }),
 })

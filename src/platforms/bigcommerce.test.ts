@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
-import type { FeedEntry, FeedFormat } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigcommerce } from './bigcommerce.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -379,7 +379,7 @@ describe('bigcommerce', () => {
   describe('getFeedSpellings', () => {
     it('should return the RSS feed with and without its type', () => {
       const value = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://www.example.com/rss.php?type=rss', 'https://www.example.com/rss.php'],
         hint: { key: 'bigcommerce:new-products', format: 'rss' },
       }

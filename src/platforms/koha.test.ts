@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { koha } from './koha.js'
@@ -298,7 +298,7 @@ describe('koha', () => {
         scheme: 'https',
         host: 'example.kohacatalog.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc',
           'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss2&count=50&sort_by=acqdate_dsc',

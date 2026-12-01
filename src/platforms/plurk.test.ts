@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { plurk } from './plurk.js'
@@ -120,7 +120,7 @@ describe('plurk', () => {
   describe('getFeedSpellings', () => {
     it('should return the plurks feed at the root and under /user/', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://www.plurk.com/alice.xml', 'https://www.plurk.com/user/alice.xml'],
         hint: { key: 'plurk:plurks' },
       }

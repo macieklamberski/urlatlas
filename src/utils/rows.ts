@@ -1,5 +1,5 @@
 import type { UrlRow } from 'urlmason'
-import type { FeedUrlRow } from '../types.js'
+import type { FaviconUrlRow, FeedUrlRow } from '../types.js'
 
 // A row with no field its type does not name.
 export type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, never>
@@ -16,6 +16,14 @@ export const feedRows = <const Row extends FeedUrlRow>(
 // take and each template a literal type its reads are typed from.
 export const pageRows = <const Row extends UrlRow>(
   rows: Array<ExactRow<Row, UrlRow>>,
+): Array<Row> => {
+  return rows
+}
+
+// The rows of a favicon table as given, each key a role the table's methods take and each template
+// a literal type its reads are typed from.
+export const faviconRows = <const Row extends FaviconUrlRow>(
+  rows: Array<ExactRow<Row, FaviconUrlRow>>,
 ): Array<Row> => {
   return rows
 }

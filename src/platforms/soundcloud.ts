@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
@@ -38,8 +39,14 @@ const pages = pageRows([
   },
 ])
 
+const imageHosts = { exact: [/^i\d+\.sndcdn\.com$/] }
+
+// A track or playlist with its own artwork carries an `artworks-` image instead.
+const favicons = faviconRows([{ key: 'icon', main: '{scheme}://{host}/avatars-{image}' }])
+
 export const soundcloud = definePlatform({
   hosts,
   feeds: defineFeedUrls('soundcloud', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
+  favicons: defineFaviconUrls('soundcloud', favicons, { hosts: imageHosts }),
 })

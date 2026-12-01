@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { twoday } from './twoday.js'
@@ -282,7 +282,7 @@ describe('twoday', () => {
   describe('getFeedSpellings', () => {
     it('should return the posts feed as rss, index.rdf and rss.xml', () => {
       const value = 'https://alice.twoday.net/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.twoday.net/rss',
           'https://alice.twoday.net/index.rdf',
@@ -298,7 +298,7 @@ describe('twoday', () => {
     it('should return the topic feed as index.rdf and rss', () => {
       const value = 'https://alice.twoday.net/topics/Reisen/'
       const params = { topic: 'Reisen' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.twoday.net/topics/Reisen/index.rdf',
           'https://alice.twoday.net/topics/Reisen/rss',

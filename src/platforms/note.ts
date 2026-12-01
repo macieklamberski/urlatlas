@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['note.com', 'note.mu'] }
@@ -42,8 +43,18 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: 'https://note.com/api/v2/creators/{username}',
+    isBuildOnly: true,
+    pointers: ['/data/profileImageUrl'],
+  },
+])
+
 export const note = definePlatform({
   hosts,
   feeds: defineFeedUrls('note', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
+  favicons: defineFaviconUrls('note', favicons),
 })

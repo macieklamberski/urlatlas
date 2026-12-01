@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { qiita } from './qiita.js'
@@ -182,7 +182,7 @@ describe('qiita', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the popular items feed with and without the extension', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://qiita.com/popular-items/feed', 'https://qiita.com/popular-items/feed.atom'],
         hint: { key: 'qiita:popular' },
       }
@@ -192,7 +192,7 @@ describe('qiita', () => {
 
     it('should return the tag feed with and without the extension', () => {
       const value = { tag: 'iac' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://qiita.com/tags/iac/feed', 'https://qiita.com/tags/iac/feed.atom'],
         hint: { key: 'qiita:tag' },
       }
@@ -202,7 +202,7 @@ describe('qiita', () => {
 
     it('should return the posts feed with and without the extension', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://qiita.com/alice/feed', 'https://qiita.com/alice/feed.atom'],
         hint: { key: 'qiita:posts' },
       }

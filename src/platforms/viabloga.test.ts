@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { viabloga } from './viabloga.js'
@@ -227,7 +227,7 @@ describe('viabloga', () => {
     it('should return the Atom posts feed with and without its extension', () => {
       const value = 'http://alice.viabloga.com/'
       const params = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['http://alice.viabloga.com/atom.xml', 'http://alice.viabloga.com/atom'],
         hint: { key: 'viabloga:posts', format: 'atom' },
       }

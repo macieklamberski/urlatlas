@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { mastodon } from './mastodon.js'
@@ -367,6 +367,20 @@ describe('mastodon', () => {
       const options = { base: [] }
 
       expect(mastodon.pages.readUrl(value, options)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the lookup URL of an account on its instance', () => {
+      const value = { username: 'Gargron' }
+      const expected: FaviconEntry = {
+        uri: 'https://mastodon.social/api/v1/accounts/lookup?acct=Gargron',
+        key: 'api',
+        pointers: ['/avatar'],
+      }
+      const site = mastodon.favicons.forSite('https://mastodon.social/@Gargron')
+
+      expect(site?.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

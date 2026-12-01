@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { atypon } from './atypon.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -317,7 +317,7 @@ describe('atypon', () => {
   describe('getFeedSpellings', () => {
     it('should return the Wiley journal feed under each of its spellings', () => {
       const value = { code: '12345678' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://onlinelibrary.wiley.com/feed/12345678/most-recent',
           'https://onlinelibrary.wiley.com/action/showFeed?type=etoc&feed=rss&jc=12345678',
@@ -333,7 +333,7 @@ describe('atypon', () => {
 
     it('should return the most cited feed under each of its spellings', () => {
       const value = { code: '12345678' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://onlinelibrary.wiley.com/feed/12345678/most-cited',
           'https://onlinelibrary.wiley.com/action/showMostCitedArticlesFeed?journalCode=12345678',

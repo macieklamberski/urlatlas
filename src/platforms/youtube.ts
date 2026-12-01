@@ -1,8 +1,9 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
-import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -150,6 +151,22 @@ const pages = pageRows([
   { key: 'other', main: '{scheme}://{host}{/tail*}' },
 ])
 
+// A channel avatar names its size after `=s`.
+const favicons = faviconRows([
+  {
+    key: 'icon',
+    main: 'https://yt3.googleusercontent.com/{+image}=s900-{options}',
+    aliases: ['https://yt3.googleusercontent.com/{+image}=s{size}-{options}'],
+    checks: { size: digitsRegex },
+  },
+  {
+    key: 'icon',
+    main: 'https://yt3.ggpht.com/{+image}=s900-{options}',
+    aliases: ['https://yt3.ggpht.com/{+image}=s{size}-{options}'],
+    checks: { size: digitsRegex },
+  },
+])
+
 export const youtube = definePlatform({
   hosts,
   feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
@@ -158,4 +175,5 @@ export const youtube = definePlatform({
     checks: pageChecks,
     lenient: { trailingSlash: true },
   }),
+  favicons: defineFaviconUrls('youtube', favicons),
 })

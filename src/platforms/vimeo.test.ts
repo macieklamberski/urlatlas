@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { vimeo } from './vimeo.js'
@@ -242,7 +242,7 @@ describe('vimeo', () => {
   describe('getFeedSpellings', () => {
     it('should return the videos feed under videos and under videos/all', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://vimeo.com/alice/videos/rss', 'https://vimeo.com/alice/videos/all/rss'],
         hint: { key: 'vimeo:videos' },
       }

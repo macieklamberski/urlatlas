@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { listed } from './listed.js'
@@ -112,7 +112,7 @@ describe('listed', () => {
   describe('getFeedSpellings', () => {
     it('should return the blog feed under feed.rss and under feed', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed'],
         hint: { key: 'listed:blog' },
       }
@@ -125,7 +125,7 @@ describe('listed', () => {
         username: 'alice',
         id: '12345',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed'],
         hint: { key: 'listed:blog' },
       }

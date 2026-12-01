@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { opencartJournal } from './opencartJournal.js'
@@ -102,7 +102,7 @@ describe('opencartJournal', () => {
         base: ['shop'],
         version: 'journal3',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/shop/index.php?route=journal3/blog/feed',
           'https://example.com/shop/index.php?route=journal3/blog.feed',

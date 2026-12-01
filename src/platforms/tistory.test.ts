@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { tistory } from './tistory.js'
@@ -121,7 +121,7 @@ describe('tistory', () => {
   describe('getFeedSpellings', () => {
     it('should return the blog feed at /rss, /feed and /index.xml', () => {
       const value = 'https://alice.tistory.com/123'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.tistory.com/rss',
           'https://alice.tistory.com/feed',

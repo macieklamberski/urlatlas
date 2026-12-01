@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { parsiblog } from './parsiblog.js'
@@ -148,7 +148,7 @@ describe('parsiblog', () => {
   describe('getFeedSpellings', () => {
     it('should return the rss feed under /rss/ and its two .aspx paths', () => {
       const value = { blog: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'http://alice.parsiblog.com/rss/',
           'http://alice.parsiblog.com/RSS.aspx',
@@ -164,7 +164,7 @@ describe('parsiblog', () => {
 
     it('should return the atom feed under /atom/ and its .aspx path', () => {
       const value = { blog: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['http://alice.parsiblog.com/atom/', 'http://alice.parsiblog.com/ATOM.aspx'],
         hint: { key: 'parsiblog:posts', format: 'atom' },
       }

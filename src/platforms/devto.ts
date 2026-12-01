@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['dev.to', 'www.dev.to'] }
 
@@ -27,8 +28,27 @@ const pages = pageRows([
   { key: 'profile', main: 'https://dev.to/{owner}{/tail*}' },
 ])
 
+// An organization's name answers 404 from the users API, and the organizations API has it.
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: 'https://dev.to/api/users/by_username?url={owner}',
+    isBuildOnly: true,
+    variant: 'user',
+    pointers: ['/profile_image'],
+  },
+  {
+    key: 'api',
+    main: 'https://dev.to/api/organizations/{owner}',
+    isBuildOnly: true,
+    variant: 'organization',
+    pointers: ['/profile_image'],
+  },
+])
+
 export const devto = definePlatform({
   hosts,
   feeds: defineFeedUrls('devto', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('devto', favicons),
 })

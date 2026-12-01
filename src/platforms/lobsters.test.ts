@@ -271,4 +271,13 @@ describe('lobsters', () => {
       expect(lobsters.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should build the avatar of a user', () => {
+      const value = { username: 'pushcx' }
+      const expected = 'https://lobste.rs/avatars/pushcx-100.png'
+
+      expect(lobsters.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
+    })
+  })
 })

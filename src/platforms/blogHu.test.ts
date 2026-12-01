@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogHu } from './blogHu.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -364,7 +364,7 @@ describe('blogHu', () => {
   describe('getFeedSpellings', () => {
     it('should return the RSS posts feed at /rss2, /rss and /xml/rss2', () => {
       const value = 'https://example.blog.hu/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.blog.hu/rss2',
           'https://example.blog.hu/rss',
@@ -379,7 +379,7 @@ describe('blogHu', () => {
 
     it('should return the RSS comments feed at its four paths', () => {
       const value = 'https://example.blog.hu/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.blog.hu/comments/rss2',
           'https://example.blog.hu/comments/rss',

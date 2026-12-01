@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { libsyn } from './libsyn.js'
@@ -256,7 +256,7 @@ describe('libsyn', () => {
   describe('getFeedSpellings', () => {
     it('should return the feed of a show id with and without the feed path', () => {
       const value = { showId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://feeds.libsyn.com/12345/rss', 'https://feeds.libsyn.com/12345'],
         hint: { key: 'libsyn:podcast' },
       }

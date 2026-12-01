@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
-import type { FeedEntry, FeedFormat } from '../types.js'
+import type { FeedEntry, FeedFormat, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { flickr, isFlickrNsid } from './flickr.js'
@@ -893,7 +893,7 @@ describe('flickr', () => {
 
     it('should add the spelling on the host and scheme of a bare-host page over http', () => {
       const value = 'http://flickr.com/photos/87654321@N07/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.flickr.com/services/feeds/forums.gne',
           'http://flickr.com/services/feeds/forums.gne',
@@ -907,7 +907,7 @@ describe('flickr', () => {
 
     it('should add the spelling on the API host of a feed there', () => {
       const value = 'https://api.flickr.com/services/feeds/forums.gne'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.flickr.com/services/feeds/forums.gne?format=rss_200',
           'https://api.flickr.com/services/feeds/forums.gne?format=rss_200',

@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { noLeadingAtRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['medium.com', 'www.medium.com'], tenant: ['medium.com'] }
@@ -41,10 +42,21 @@ const pages = pageRows([
   { key: 'subdomain', main: '{scheme}://{subdomain}.{domain}{/tail*}' },
 ])
 
+// The CDN crops to a square only under `/fit/c/{size}/{size}/`. A publication without a logo
+// carries Medium's 545 by 106 wordmark.
+const favicons = faviconRows([
+  {
+    key: 'placeholder',
+    main: 'https://cdn-images-1.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
+  },
+  { key: 'icon', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
+])
+
 export const medium = definePlatform({
   hosts,
   feeds: defineFeedUrls('medium', feeds, { hosts: { tenant: hosts.tenant } }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
   }),
+  favicons: defineFaviconUrls('medium', favicons),
 })

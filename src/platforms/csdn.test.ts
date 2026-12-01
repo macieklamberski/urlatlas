@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { csdn } from './csdn.js'
@@ -111,7 +111,7 @@ describe('csdn', () => {
   describe('getFeedSpellings', () => {
     it('should return the feed on rss.csdn.net and its two spellings on blog.csdn.net', () => {
       const value = { username: 'alice_dev' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://rss.csdn.net/alice_dev/rss/map',
           'https://blog.csdn.net/alice_dev/rss/map',

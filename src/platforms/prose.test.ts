@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { prose } from './prose.js'
@@ -223,7 +223,7 @@ describe('prose', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the discovery feed at rss and at rss.atom', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://prose.sh/rss', 'https://prose.sh/rss.atom'],
         hint: { key: 'prose:discovery' },
       }
@@ -233,7 +233,7 @@ describe('prose', () => {
 
     it('should return the blog feed under its five spellings', () => {
       const value = 'https://alice.prose.sh/some-article-slug'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.prose.sh/rss',
           'https://alice.prose.sh/atom',
@@ -251,7 +251,7 @@ describe('prose', () => {
     it('should return the tag feed under its five spellings', () => {
       const value = 'https://alice.prose.sh/?tag=go'
       const params = { tag: 'go' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.prose.sh/rss?tag=go',
           'https://alice.prose.sh/atom?tag=go',

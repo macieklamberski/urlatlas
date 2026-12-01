@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hatenaBookmark } from './hatenaBookmark.js'
@@ -528,7 +528,7 @@ describe('hatenaBookmark', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the hot entries feed under its bare path and under the all category', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://b.hatena.ne.jp/hotentry.rss', 'https://b.hatena.ne.jp/hotentry/all.rss'],
         hint: { key: 'hatena-bookmark:hot' },
       }
@@ -537,7 +537,7 @@ describe('hatenaBookmark', () => {
     })
 
     it('should return the new entries feed under its bare path and under the all category', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://b.hatena.ne.jp/entrylist.rss', 'https://b.hatena.ne.jp/entrylist/all.rss'],
         hint: { key: 'hatena-bookmark:new' },
       }
@@ -611,6 +611,25 @@ describe('hatenaBookmark', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hatenaBookmark.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the icon of a user', () => {
+      const value = { username: 'hatenabookmark' }
+      const expected =
+        'https://cdn.profile-image.st-hatena.com/users/hatenabookmark/profile_256x256.png'
+
+      expect(hatenaBookmark.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
+    })
+
+    it('should read the default image as a placeholder', () => {
+      const value =
+        'https://cdn.profile-image.st-hatena.com/default_profile_images/profile_256x256.png'
+      const expected = 'placeholder'
+      const key = hatenaBookmark.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
     })
   })
 })

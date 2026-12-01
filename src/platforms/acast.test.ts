@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
 import type {
@@ -207,7 +207,7 @@ describe('acast', () => {
   describe('getFeedSpellings', () => {
     it('should return the show feed on feeds.acast.com and on rss.acast.com', () => {
       const value = { slug: 'bobseapodcast' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feeds.acast.com/public/shows/bobseapodcast',
           'https://rss.acast.com/bobseapodcast',

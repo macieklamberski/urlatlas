@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bookwyrm } from './bookwyrm.js'
 import type { PageCase } from './cases.js'
@@ -264,6 +264,28 @@ describe('bookwyrm', () => {
       const options = { isAnyHost: true }
 
       expect(bookwyrm.pages.readUrl(value, options)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the actor URL of a user on its instance', () => {
+      const value = { username: 'mouse' }
+      const expected: FaviconEntry = {
+        uri: 'https://bookwyrm.social/user/mouse.json',
+        key: 'api',
+        pointers: ['/icon/url'],
+      }
+      const site = bookwyrm.favicons.forSite('https://bookwyrm.social/user/mouse')
+
+      expect(site?.getFaviconEntry('api', { values: value })).toEqual(expected)
+    })
+
+    it('should read the default avatar on any instance as a placeholder', () => {
+      const value = 'https://bookwyrm.social/static/images/default_avi.jpg'
+      const expected = 'placeholder'
+      const key = bookwyrm.favicons.readUrl(value, { isAnyHost: true })?.key
+
+      expect(key).toBe(expected)
     })
   })
 })

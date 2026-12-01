@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { fireside } from './fireside.js'
@@ -231,7 +231,7 @@ describe('fireside', () => {
     it('should return the RSS feed on the feed host and the show host when the slug is known', () => {
       const value = 'https://alicecast.fireside.fm/'
       const params = { slug: 'alicecast' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://feeds.fireside.fm/alicecast/rss', 'https://alicecast.fireside.fm/rss'],
         hint: { key: 'fireside:podcast', format: 'rss' },
       }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { omeka } from './omeka.js'
@@ -392,7 +392,7 @@ describe('omeka', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/items/browse?output=rss2',
           'https://example.com/items?output=rss2',
@@ -411,7 +411,7 @@ describe('omeka', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/items/browse?output=atom',
           'https://example.com/items?output=atom',
@@ -432,7 +432,7 @@ describe('omeka', () => {
         id: '123',
         exhibit: 'maps',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/items/show/123?output=atom',
           'https://example.com/exhibits/show/maps/item/123?output=atom',

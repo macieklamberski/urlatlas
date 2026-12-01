@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { ning } from './ning.js'
@@ -717,7 +717,7 @@ describe('ning', () => {
         topic: 'a-trail',
         group: 'hikers',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/forum/topics/a-trail?groupUrl=hikers&feed=yes&xn_auth=no',
           'https://example.com/group/hikers/forum/topics/a-trail?feed=yes&xn_auth=no',
@@ -731,7 +731,7 @@ describe('ning', () => {
     })
 
     it('should return the forum feed under each of its paths', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/forum/topic/list?feed=yes&xn_auth=no',
           'https://example.com/forum?feed=yes&xn_auth=no',
@@ -746,7 +746,7 @@ describe('ning', () => {
 
     it('should return the group forum feed under each of its paths', () => {
       const value = { group: 'hikers' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/group/hikers/forum?feed=yes&xn_auth=no',
           'https://example.com/groups/group/forum?groupUrl=hikers&feed=yes&xn_auth=no',
@@ -762,7 +762,7 @@ describe('ning', () => {
     })
 
     it('should return the videos feed with and without xn_auth', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/video/video/rss?xn_auth=no',
           'https://example.com/video/video/rss',
