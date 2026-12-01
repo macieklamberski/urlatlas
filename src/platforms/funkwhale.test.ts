@@ -32,6 +32,11 @@ const pageCases: Array<PageCase> = [
     { name: 'alice', domain: 'tanukitunes.com', scheme: 'http', host: 'example.org' },
   ],
   [
+    'https://example.org/channels/alice@remote.example%2Fx',
+    'channel',
+    { channel: 'alice@remote.example/x', scheme: 'https', host: 'example.org' },
+  ],
+  [
     'https://open.audio/channels/@alice',
     'channel',
     { channel: '@alice', scheme: 'https', host: 'open.audio' },

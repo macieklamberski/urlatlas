@@ -248,7 +248,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/example/files/Win%2064/Release/',
     'files',
-    { host: 'sourceforge.net', project: 'example', path: 'Win%2064/Release', scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', path: 'Win 64/Release', scheme: 'https' },
   ],
   [
     'https://sourceforge.net/projects/example/files/',
@@ -284,7 +284,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://sourceforge.net/projects/example/files/Win%2064/',
     'files',
-    { host: 'sourceforge.net', project: 'example', path: 'Win%2064', scheme: 'https' },
+    { host: 'sourceforge.net', project: 'example', path: 'Win 64', scheme: 'https' },
   ],
   [
     'https://sourceforge.net/projects/example/files/Win64/Release?source=navbar',

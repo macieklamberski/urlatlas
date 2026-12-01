@@ -6,9 +6,9 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['kohacatalog.com'] }
 
-// A search names its terms in `q` or `limit`, and a search page with neither is a catalog page. A
-// check sees the query as its names and values joined by commas.
-const searchTermsRegex = /(?:^|,)(?:q|limit),/
+// A search names its terms in a non-empty `q` or `limit`, and a search page with neither is a
+// catalog page. A check sees the query as its names and values joined by commas.
+const searchTermsRegex = /(?:^|,)(?:q|limit),(?!,|$)/
 
 const hasSearchTerms = (_host: string, values: Record<string, string | undefined>): boolean => {
   return searchTermsRegex.test(values.query ?? '')

@@ -6,6 +6,11 @@ import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
 
+// A Gitea name never starts with a dot, so `/.rss` names no user.
+const noLeadingDotRegex = /^[^.].*$/
+
+const checks = { owner: noLeadingDotRegex }
+
 // Every feed comes as Atom and RSS, emitted as two entries, so validation keeps the one a host
 // serves. The table claims a feed only on Codeberg and gitea.com: a self-hosted instance is known
 // by its session cookie, which a feed URL does not carry. A slashed branch, such as v11.0/forgejo,
@@ -67,6 +72,6 @@ const favicons = faviconRows([
 export const gitea = definePlatform({
   hosts,
   feeds: defineFeedUrls('gitea', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, checks }),
   favicons: defineFaviconUrls('gitea', favicons, { hosts }),
 })

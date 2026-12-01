@@ -54,64 +54,88 @@ const feedMainUrls = [
 const feedLeftAloneUrls = ['http://blogs.sapo.pt/commentsrss.bml', 'https://example.com/data/rss']
 
 const pageCases: Array<PageCase> = [
-  ['https://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
+  [
+    'https://alice.blogs.sapo.pt/',
+    'blog',
+    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
+  ],
   [
     'https://alice.blogs.sapo.pt/2024/05/',
     'blog',
-    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/a-new-address-1234567',
     'post',
-    { host: 'alice.blogs.sapo.pt', slug: 'a-new-address', postId: '1234567', scheme: 'https' },
+    {
+      blog: 'alice',
+      domain: 'blogs.sapo.pt',
+      slug: 'a-new-address',
+      postId: '1234567',
+      scheme: 'https',
+    },
   ],
   [
     'https://alice.blogs.sapo.pt/12345.html',
     'post',
-    { host: 'alice.blogs.sapo.pt', postId: '12345', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', postId: '12345', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/tag/blogs',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/tag/ant%C3%B3nio+costa',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'ant%C3%B3nio costa', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/TAG/blogs',
     'blog',
-    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/?skip=20&tag=ant%C3%B3nio+costa',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/?skip=20&tag=',
     'blog',
-    { host: 'alice.blogs.sapo.pt', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/a-new-address-123',
     'post',
-    { host: 'alice.blogs.sapo.pt', slug: 'a-new-address', postId: '123', scheme: 'https' },
+    {
+      blog: 'alice',
+      domain: 'blogs.sapo.pt',
+      slug: 'a-new-address',
+      postId: '123',
+      scheme: 'https',
+    },
   ],
-  ['http://alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'http' }],
+  [
+    'http://alice.blogs.sapo.pt/',
+    'blog',
+    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'http' },
+  ],
   [
     'https://alice.blogs.sapo.pt/tag/don%27t+kill+%28me%29%21',
     'tag',
-    { host: 'alice.blogs.sapo.pt', tag: 'don%27t kill %28me%29%21', scheme: 'https' },
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: "don't kill (me)!", scheme: 'https' },
   ],
-  ['https://www.alice.blogs.sapo.pt/', 'blog', { host: 'alice.blogs.sapo.pt', scheme: 'https' }],
+  [
+    'https://www.alice.blogs.sapo.pt/',
+    'blog',
+    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

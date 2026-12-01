@@ -1,7 +1,11 @@
+import { isHostname } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+
+// The domain of a remote channel is the host its feed is fetched from.
+const checks = { domain: isHostname }
 
 // A pod is self-hosted on any domain, so the table only builds its feed. v2 answers 404 on some
 // instances that still serve v1.
@@ -19,5 +23,5 @@ const pages = pageRows([
 
 export const funkwhale = definePlatform({
   feeds: defineFeedUrls('funkwhale', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { checks }),
 })

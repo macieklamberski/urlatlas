@@ -24,13 +24,13 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'post',
-    main: '{scheme}://{host}/{slug}-{postId}',
-    aliases: ['{scheme}://{host}/{postId}.html'],
+    main: '{scheme}://{blog}.{domain}/{slug}-{postId}',
+    aliases: ['{scheme}://{blog}.{domain}/{postId}.html'],
     checks: { postId: digitsRegex },
   },
-  { key: 'tag', main: '{scheme}://{host}/tag/{+tag}' },
-  { key: 'tag', main: '{scheme}://{host}?tag={tag}' },
-  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
+  { key: 'tag', main: '{scheme}://{blog}.{domain}/tag/{+tag}' },
+  { key: 'tag', main: '{scheme}://{blog}.{domain}?tag={tag}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 const pageTable = definePageUrls(pages, { hosts })
