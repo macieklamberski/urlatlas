@@ -234,20 +234,20 @@ describe('buzzsprout', () => {
     })
   })
 
-  describe('players', () => {
+  describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = buzzsprout.players.readUrl(value)
+      const player: UrlMatch<string, UrlRow> | undefined = buzzsprout.embeds.readUrl(value)
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(buzzsprout.players.readUrl(value)).toBeUndefined()
+      expect(buzzsprout.embeds.readUrl(value)).toBeUndefined()
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(buzzsprout.players.getMainUrl(value)).toBe(expected)
+      expect(buzzsprout.embeds.getMainUrl(value)).toBe(expected)
     })
 
     it('should build the player of an episode', () => {
@@ -257,14 +257,14 @@ describe('buzzsprout', () => {
       }
       const expected = 'https://www.buzzsprout.com/1765577/12345678?iframe=true'
 
-      expect(buzzsprout.players.buildUrl('episode', value)).toBe(expected)
+      expect(buzzsprout.embeds.buildUrl('episode', value)).toBe(expected)
     })
 
     it('should build the player of a show', () => {
       const value = { podcastId: '1765577' }
       const expected = 'https://www.buzzsprout.com/1765577?iframe=true'
 
-      expect(buzzsprout.players.buildUrl('show', value)).toBe(expected)
+      expect(buzzsprout.embeds.buildUrl('show', value)).toBe(expected)
     })
 
     it('should build the player of a show by its tags', () => {
@@ -274,7 +274,7 @@ describe('buzzsprout', () => {
       }
       const expected = 'https://www.buzzsprout.com/1765577?iframe=true&tags=bonus'
 
-      expect(buzzsprout.players.buildUrl('show', value)).toBe(expected)
+      expect(buzzsprout.embeds.buildUrl('show', value)).toBe(expected)
     })
 
     it('should return undefined for an episode id that is not digits', () => {
@@ -283,7 +283,7 @@ describe('buzzsprout', () => {
         episodeId: 'about',
       }
 
-      expect(buzzsprout.players.buildUrl('episode', value)).toBeUndefined()
+      expect(buzzsprout.embeds.buildUrl('episode', value)).toBeUndefined()
     })
   })
 })

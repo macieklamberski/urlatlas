@@ -499,41 +499,41 @@ describe('dailymotion', () => {
     })
   })
 
-  describe('players', () => {
+  describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = dailymotion.players.readUrl(value)
+      const player: UrlMatch<string, UrlRow> | undefined = dailymotion.embeds.readUrl(value)
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(dailymotion.players.readUrl(value)).toBeUndefined()
+      expect(dailymotion.embeds.readUrl(value)).toBeUndefined()
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(dailymotion.players.getMainUrl(value)).toBe(expected)
+      expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)
     })
 
     it('should build the player of a video', () => {
       const value = { id: 'x7tgad0' }
       const expected = 'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0'
 
-      expect(dailymotion.players.buildUrl('video', value)).toBe(expected)
+      expect(dailymotion.embeds.buildUrl('video', value)).toBe(expected)
     })
 
     it('should build the player of a playlist', () => {
       const value = { id: 'x6zqmk' }
       const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
 
-      expect(dailymotion.players.buildUrl('playlist', value)).toBe(expected)
+      expect(dailymotion.embeds.buildUrl('playlist', value)).toBe(expected)
     })
 
     it('should build the player from the values of a playlist page', () => {
       const value = dailymotion.pages.readUrl('https://www.dailymotion.com/playlist/x6zqmk')?.values
       const expected = 'https://geo.dailymotion.com/player/xpiw2.html?playlist=x6zqmk'
 
-      expect(dailymotion.players.buildUrl('playlist', value)).toBe(expected)
+      expect(dailymotion.embeds.buildUrl('playlist', value)).toBe(expected)
     })
 
     it.todo('should read a start time written as start', () => {

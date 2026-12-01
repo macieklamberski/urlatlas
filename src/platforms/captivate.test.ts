@@ -252,29 +252,29 @@ describe('captivate', () => {
     })
   })
 
-  describe('players', () => {
+  describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = captivate.players.readUrl(value)
+      const player: UrlMatch<string, UrlRow> | undefined = captivate.embeds.readUrl(value)
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(captivate.players.readUrl(value)).toBeUndefined()
+      expect(captivate.embeds.readUrl(value)).toBeUndefined()
     })
 
     it('should build the player of an episode', () => {
       const value = { id: '01234567-89ab-4cde-8f01-23456789abcd' }
       const expected = 'https://player.captivate.fm/episode/01234567-89ab-4cde-8f01-23456789abcd'
 
-      expect(captivate.players.buildUrl('episode', value)).toBe(expected)
+      expect(captivate.embeds.buildUrl('episode', value)).toBe(expected)
     })
 
     it('should return undefined for an id that is no uuid', () => {
       const value = { id: 'some-episode' }
 
-      expect(captivate.players.buildUrl('show', value)).toBeUndefined()
+      expect(captivate.embeds.buildUrl('show', value)).toBeUndefined()
     })
   })
 })

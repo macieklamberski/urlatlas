@@ -229,16 +229,16 @@ describe('bluesky', () => {
     })
   })
 
-  describe('players', () => {
+  describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = bluesky.players.readUrl(value)
+      const player: UrlMatch<string, UrlRow> | undefined = bluesky.embeds.readUrl(value)
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(bluesky.players.readUrl(value)).toBeUndefined()
+      expect(bluesky.embeds.readUrl(value)).toBeUndefined()
     })
 
     it('should build the player of a post', () => {
@@ -249,7 +249,7 @@ describe('bluesky', () => {
       const expected =
         'https://embed.bsky.app/embed/did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3kgaz2bsxbs2y'
 
-      expect(bluesky.players.buildUrl('post', value)).toBe(expected)
+      expect(bluesky.embeds.buildUrl('post', value)).toBe(expected)
     })
   })
 })

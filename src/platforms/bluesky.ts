@@ -21,7 +21,7 @@ const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{hand
 
 // The player lives on embed.bsky.app alone, whatever host the post was read on. It answers 400 to
 // a handle and takes a DID.
-const players = pageRows([
+const embeds = pageRows([
   { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
 ])
 
@@ -29,5 +29,5 @@ export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts }),
-  players: defineTable(players),
+  embeds: defineTable(embeds),
 })

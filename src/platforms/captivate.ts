@@ -29,10 +29,10 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'show', main: 'https://{slug}.captivate.fm{/tail*}' }])
 
-const playerChecks = { id: uuidRegex }
+const embedChecks = { id: uuidRegex }
 
 // The player lives on player.captivate.fm, which is no show, by a route word and a uuid.
-const players = pageRows([
+const embeds = pageRows([
   { key: 'episode', main: 'https://player.captivate.fm/episode/{id}' },
   { key: 'show', main: 'https://player.captivate.fm/show/{id}' },
 ])
@@ -41,5 +41,5 @@ export const captivate = definePlatform({
   hosts,
   feeds: defineFeedUrls('captivate', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-  players: defineTable(players, { checks: playerChecks }),
+  embeds: defineTable(embeds, { checks: embedChecks }),
 })

@@ -48,11 +48,11 @@ const pages = pageRows([
   },
 ])
 
-const playerChecks = { slug: slugRegex }
+const embedChecks = { slug: slugRegex }
 
 // player.acast.com answers 302 to embed.acast.com, and the retired player wrote `episodes` in front
 // of the episode. The show rows sit above the episode rows, so `$/{slug}` reads as a show.
-const players = pageRows([
+const embeds = pageRows([
   {
     key: 'show',
     main: 'https://embed.acast.com/{slug}',
@@ -78,5 +78,5 @@ export const acast = definePlatform({
   hosts,
   feeds: defineFeedUrls('acast', feeds),
   pages: definePageUrls(pages),
-  players: defineTable(players, { checks: playerChecks }),
+  embeds: defineTable(embeds, { checks: embedChecks }),
 })

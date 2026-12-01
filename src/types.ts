@@ -74,7 +74,7 @@ export type PlatformBase = {
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
   pages: AnyUrlTable
   // The player URLs of the platform's embed code, each row one kind of player.
-  players?: AnyUrlTable
+  embeds?: AnyUrlTable
 }
 
 type AnyUrlTable = Omit<UrlTable<never, UrlRow>, 'rows' | 'readUrl'> & {

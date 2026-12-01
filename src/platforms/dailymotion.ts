@@ -27,7 +27,7 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
 
 // A share URL appends `_` and a title slug to an id, and an id has no `_`.
-const playerChecks = { language: isLocaleOrRegion, id: /^[^_]+$/ }
+const embedChecks = { language: isLocaleOrRegion, id: /^[^_]+$/ }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = feedRows([
@@ -85,7 +85,7 @@ const videoAltQuery = '{&startTime,loop,playlist}'
 // The embed route answers 302 to geo.dailymotion.com/player.html, which answers 403 off
 // Dailymotion's allowlist. The player id `xpiw2`, the one in Dailymotion's documentation, plays
 // anywhere. The video rows sit above the playlist rows, so a video inside a playlist is a video.
-const players = pageRows([
+const embeds = pageRows([
   {
     key: 'video',
     main: `https://geo.dailymotion.com/player/xpiw2.html?video={id}${videoAltQuery}`,
@@ -115,9 +115,9 @@ const players = pageRows([
 ])
 
 // A player keeps no parameter its rows do not name.
-const playerOptions = {
+const embedOptions = {
   hosts: playerHosts,
-  checks: playerChecks,
+  checks: embedChecks,
   isQueryKept: false,
 }
 
@@ -125,5 +125,5 @@ export const dailymotion = definePlatform({
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-  players: defineTable(players, playerOptions),
+  embeds: defineTable(embeds, embedOptions),
 })
