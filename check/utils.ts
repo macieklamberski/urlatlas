@@ -18,6 +18,7 @@ const browserFallbackStatuses = [...fallbackStatuses, 404]
 
 type FetchResult = {
   status: number
+  contentType: string
   body: string
 }
 
@@ -61,6 +62,7 @@ const fetchWithRetry = async (url: string): Promise<FetchResult> => {
 
   return {
     status: response.status,
+    contentType: response.headers.get('content-type') ?? '',
     body: await response.text(),
   }
 }
@@ -80,6 +82,7 @@ const fetchWithBrowser = async (url: string): Promise<FetchResult> => {
 
     return {
       status: response.status(),
+      contentType: (await response.headerValue('content-type')) ?? '',
       body: await response.text(),
     }
   } finally {
