@@ -87,7 +87,7 @@ describe('writefreely', () => {
       }
       const expected = 'https://example.com/alice/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the feed of the one blog at the root of a single-user instance', () => {
@@ -97,7 +97,7 @@ describe('writefreely', () => {
       }
       const expected = 'https://example.com/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed under a base', () => {
@@ -109,13 +109,13 @@ describe('writefreely', () => {
       }
       const expected = 'http://example.org/write/alice/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a host', () => {
       const value = {}
 
-      expect(writefreely.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(writefreely.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a tag of a blog', () => {
@@ -127,7 +127,7 @@ describe('writefreely', () => {
       }
       const expected = 'https://example.com/alice/tag:travel/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag at the root of a single-user instance', () => {
@@ -138,7 +138,7 @@ describe('writefreely', () => {
       }
       const expected = 'https://example.com/tag:travel/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a space and a non-ASCII letter in a tag', () => {
@@ -149,7 +149,7 @@ describe('writefreely', () => {
       }
       const expected = 'https://example.com/tag:caf%C3%A9%20au%20lait/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -159,7 +159,7 @@ describe('writefreely', () => {
         blog: 'alice',
       }
 
-      expect(writefreely.feeds.getFeedUrl('tag', value)).toBeUndefined()
+      expect(writefreely.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
 
     it('should build the reader feed of an instance', () => {
@@ -169,13 +169,13 @@ describe('writefreely', () => {
       }
       const expected = 'https://example.com/read/feed/'
 
-      expect(writefreely.feeds.getFeedUrl('reader', value)).toBe(expected)
+      expect(writefreely.feeds.getFeedUrl('reader', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the reader feed without a host', () => {
       const value = {}
 
-      expect(writefreely.feeds.getFeedUrl('reader', value)).toBeUndefined()
+      expect(writefreely.feeds.getFeedUrl('reader', { values: value })).toBeUndefined()
     })
   })
 
@@ -192,7 +192,7 @@ describe('writefreely', () => {
         hint: { key: 'writefreely:tag' },
       }
 
-      expect(writefreely.feeds.getFeedEntry('tag', value)).toEqual(expected)
+      expect(writefreely.feeds.getFeedEntry('tag', { values: value })).toEqual(expected)
     })
 
     it('should return the feed of the one blog at the root with its hint', () => {
@@ -205,7 +205,7 @@ describe('writefreely', () => {
         hint: { key: 'writefreely:blog' },
       }
 
-      expect(writefreely.feeds.getFeedEntry('blog', value)).toEqual(expected)
+      expect(writefreely.feeds.getFeedEntry('blog', { values: value })).toEqual(expected)
     })
   })
 
@@ -216,7 +216,7 @@ describe('writefreely', () => {
       const expected = 'https://example.com/alice/feed/'
       const pageFeeds = writefreely.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should build the feed of the one blog at the origin of a page', () => {
@@ -236,7 +236,7 @@ describe('writefreely', () => {
       const expected = 'https://example.com/alice/tag:travel/feed/'
       const pageFeeds = writefreely.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should keep the http scheme of the page', () => {

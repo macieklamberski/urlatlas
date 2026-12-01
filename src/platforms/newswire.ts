@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
@@ -38,8 +38,8 @@ const pages = pageRows([
   { key: 'newsroom', main: '{scheme}://{newsroom}.{domain}{/tail*}' },
 ])
 
-export const newswire = {
+export const newswire = definePlatform({
   hosts,
   feeds: defineFeedUrls('newswire', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

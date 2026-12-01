@@ -113,7 +113,7 @@ describe('kktix', () => {
       }
       const expected = 'https://example.kktix.cc/events.atom'
 
-      expect(kktix.feeds.getFeedUrl('events', value)).toBe(expected)
+      expect(kktix.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme', () => {
@@ -123,13 +123,13 @@ describe('kktix', () => {
       }
       const expected = 'http://example.kktix.cc/events.atom'
 
-      expect(kktix.feeds.getFeedUrl('events', value)).toBe(expected)
+      expect(kktix.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the events feed without a scheme', () => {
       const value = { host: 'example.kktix.cc' }
 
-      expect(kktix.feeds.getFeedUrl('events', value)).toBeUndefined()
+      expect(kktix.feeds.getFeedUrl('events', { values: value })).toBeUndefined()
     })
   })
 
@@ -144,7 +144,7 @@ describe('kktix', () => {
         hint: { key: 'kktix:events' },
       }
 
-      expect(kktix.feeds.getFeedEntry('events', value)).toEqual(expected)
+      expect(kktix.feeds.getFeedEntry('events', { values: value })).toEqual(expected)
     })
   })
 
@@ -159,7 +159,7 @@ describe('kktix', () => {
         hint: { key: 'kktix:events' },
       }
 
-      expect(kktix.feeds.getFeedSpellings('events', value)).toEqual(expected)
+      expect(kktix.feeds.getFeedSpellings('events', { values: value })).toEqual(expected)
     })
 
     it('should add the spelling of a locale passed', () => {
@@ -176,7 +176,7 @@ describe('kktix', () => {
         hint: { key: 'kktix:events' },
       }
 
-      expect(kktix.feeds.getFeedSpellings('events', value)).toEqual(expected)
+      expect(kktix.feeds.getFeedSpellings('events', { values: value })).toEqual(expected)
     })
   })
 

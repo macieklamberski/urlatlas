@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['twoday.net'] }
@@ -29,11 +29,11 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
-export const twoday = {
+export const twoday = definePlatform({
   hosts,
   feeds: defineFeedUrls('twoday', feeds, {
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

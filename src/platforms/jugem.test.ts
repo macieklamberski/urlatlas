@@ -153,7 +153,7 @@ describe('jugem', () => {
       const expected = 'https://alice.jugem.jp/?mode=rss'
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom feed of the blog a post page is on', () => {
@@ -161,7 +161,7 @@ describe('jugem', () => {
       const expected = 'https://alice.jugem.jp/?mode=atom'
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'atom' })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog on jugem.cc', () => {
@@ -169,7 +169,7 @@ describe('jugem', () => {
       const expected = 'http://alice.jugem.cc/?mode=rss'
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS 1.0 feed of a blog on a custom domain', () => {
@@ -177,7 +177,7 @@ describe('jugem', () => {
       const expected = 'http://blog.example.com/?mode=rss'
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom feed of a blog on a custom domain', () => {
@@ -185,7 +185,7 @@ describe('jugem', () => {
       const expected = 'http://blog.example.com/?mode=atom'
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed of a theme', () => {
@@ -195,7 +195,7 @@ describe('jugem', () => {
       }
       const expected = 'http://jugem.jp/theme/c12/3456/rss'
 
-      expect(jugem.feeds.getFeedUrl('theme', value)).toBe(expected)
+      expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBe(expected)
     })
 
     it('should build the theme feed over http for a theme page over https', () => {
@@ -207,7 +207,7 @@ describe('jugem', () => {
       const expected = 'http://jugem.jp/theme/c12/3456/rss'
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('theme', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('theme', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should return undefined for the theme feed of a word in place of the category', () => {
@@ -216,7 +216,7 @@ describe('jugem', () => {
         theme: '3456',
       }
 
-      expect(jugem.feeds.getFeedUrl('theme', value)).toBeUndefined()
+      expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the theme feed of a word in place of the theme id', () => {
@@ -225,19 +225,19 @@ describe('jugem', () => {
         theme: 'cooking',
       }
 
-      expect(jugem.feeds.getFeedUrl('theme', value)).toBeUndefined()
+      expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the theme feed without a theme', () => {
       const value = { category: 'c12' }
 
-      expect(jugem.feeds.getFeedUrl('theme', value)).toBeUndefined()
+      expect(jugem.feeds.getFeedUrl('theme', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(jugem.feeds.getFeedUrl('posts', value, 'rdf')).toBeUndefined()
+      expect(jugem.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 
@@ -253,7 +253,7 @@ describe('jugem', () => {
       }
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rdf')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { format: 'rdf' })).toEqual(expected)
     })
 
     it('should return the Atom feed under ?mode=atom and at /atom.xml', () => {
@@ -267,7 +267,7 @@ describe('jugem', () => {
       }
       const pageFeeds = jugem.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', {}, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { format: 'atom' })).toEqual(expected)
     })
   })
 

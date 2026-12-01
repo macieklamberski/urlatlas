@@ -41,7 +41,7 @@ describe('publii', () => {
       }
       const expected = 'https://example.com/feed.xml'
 
-      expect(publii.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the json feed under a root', () => {
@@ -51,7 +51,7 @@ describe('publii', () => {
       }
       const expected = 'https://example.com/feed.json'
 
-      expect(publii.feeds.getFeedUrl('posts', value, 'json')).toBe(expected)
+      expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'json' })).toBe(expected)
     })
 
     it('should build the feed under a base', () => {
@@ -62,7 +62,7 @@ describe('publii', () => {
       }
       const expected = 'https://example.com/blog/feed.json'
 
-      expect(publii.feeds.getFeedUrl('posts', value, 'json')).toBe(expected)
+      expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'json' })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -72,13 +72,13 @@ describe('publii', () => {
       }
       const expected = 'http://example.org/feed.json'
 
-      expect(publii.feeds.getFeedUrl('posts', value, 'json')).toBe(expected)
+      expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'json' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
 
-      expect(publii.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(publii.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -94,7 +94,9 @@ describe('publii', () => {
         hint: { key: 'publii:posts', format: 'atom' },
       }
 
-      expect(publii.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+      expect(publii.feeds.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the json feed with its format in the hint', () => {
@@ -108,7 +110,9 @@ describe('publii', () => {
         hint: { key: 'publii:posts', format: 'json' },
       }
 
-      expect(publii.feeds.getFeedEntry('posts', value, 'json')).toEqual(expected)
+      expect(publii.feeds.getFeedEntry('posts', { values: value, format: 'json' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -116,7 +120,7 @@ describe('publii', () => {
     it('should build the atom feed at the origin of a page', () => {
       const value = 'https://example.com/about.html'
       const expected = 'https://example.com/feed.xml'
-      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', {}, 'atom')
+      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', { format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -124,7 +128,7 @@ describe('publii', () => {
     it('should build the json feed at the origin of a page', () => {
       const value = 'https://example.com/about.html'
       const expected = 'https://example.com/feed.json'
-      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', {}, 'json')
+      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', { format: 'json' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -132,7 +136,7 @@ describe('publii', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.org/blog/post.html'
       const expected = 'http://example.org/feed.xml'
-      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', {}, 'atom')
+      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', { format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -145,7 +149,9 @@ describe('publii', () => {
         base: ['blog'],
       }
       const expected = 'https://example.com/blog/feed.xml'
-      const feedUrl = publii.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = publii.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: params, format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })

@@ -156,28 +156,28 @@ describe('lobsters', () => {
       const value = { tags: 'kotlin' }
       const expected = 'https://lobste.rs/t/kotlin.rss'
 
-      expect(lobsters.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(lobsters.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of several tags', () => {
       const value = { tags: 'programming,security' }
       const expected = 'https://lobste.rs/t/programming,security.rss'
 
-      expect(lobsters.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(lobsters.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a domain', () => {
       const value = { domain: 'example.com' }
       const expected = 'https://lobste.rs/domains/example.com.rss'
 
-      expect(lobsters.feeds.getFeedUrl('domain', value)).toBe(expected)
+      expect(lobsters.feeds.getFeedUrl('domain', { values: value })).toBe(expected)
     })
 
     it('should build the stories feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://lobste.rs/~alice/stories.rss'
 
-      expect(lobsters.feeds.getFeedUrl('user-stories', value)).toBe(expected)
+      expect(lobsters.feeds.getFeedUrl('user-stories', { values: value })).toBe(expected)
     })
 
     it('should build the stories feed', () => {
@@ -190,14 +190,16 @@ describe('lobsters', () => {
       const value = { period: '1w' }
       const expected = 'https://lobste.rs/top/1w.rss'
 
-      expect(lobsters.feeds.getFeedUrl('top', value)).toBe(expected)
+      expect(lobsters.feeds.getFeedUrl('top', { values: value })).toBe(expected)
     })
 
     it('should build the one-week top feed for a top page without a period', () => {
       const value = {}
       const expected = 'https://lobste.rs/top/1w.rss'
 
-      expect(lobsters.feeds.getFeedUrl('top', value, undefined, 'default-period')).toBe(expected)
+      expect(lobsters.feeds.getFeedUrl('top', { values: value, variant: 'default-period' })).toBe(
+        expected,
+      )
     })
 
     it('should build the newest feed', () => {
@@ -215,7 +217,7 @@ describe('lobsters', () => {
     it('should return undefined for the tag feed without tags', () => {
       const value = {}
 
-      expect(lobsters.feeds.getFeedUrl('tag', value)).toBeUndefined()
+      expect(lobsters.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
   })
 

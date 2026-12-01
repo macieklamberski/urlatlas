@@ -76,7 +76,7 @@ describe('pukiwiki', () => {
       const expected = 'http://example.com/examplewiki/index.php?cmd=rss'
       const pageFeeds = pukiwiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent-changes', { values: params })).toBe(expected)
     })
 
     it('should build the recent changes feed on the directory of a wiki without a script', () => {
@@ -89,7 +89,7 @@ describe('pukiwiki', () => {
       const expected = 'http://example.com/examplewiki/?cmd=rss'
       const pageFeeds = pukiwiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent-changes', { values: params })).toBe(expected)
     })
 
     it('should build the recent changes feed on a wiki at the root of its site', () => {
@@ -101,7 +101,7 @@ describe('pukiwiki', () => {
       const expected = 'https://example.com/?cmd=rss'
       const pageFeeds = pukiwiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent-changes', { values: params })).toBe(expected)
     })
 
     it('should build the recent changes feed on the origin of the page without a host', () => {

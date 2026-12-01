@@ -172,7 +172,7 @@ describe('greasyFork', () => {
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
 
-      expect(greasyFork.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the user feed without a user id', () => {
@@ -182,7 +182,7 @@ describe('greasyFork', () => {
         locale: 'en',
       }
 
-      expect(greasyFork.feeds.getFeedUrl('user', value)).toBeUndefined()
+      expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the user feed of a name in place of the user id', () => {
@@ -193,7 +193,7 @@ describe('greasyFork', () => {
         userId: 'alice',
       }
 
-      expect(greasyFork.feeds.getFeedUrl('user', value)).toBeUndefined()
+      expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a route word as the locale', () => {
@@ -203,7 +203,7 @@ describe('greasyFork', () => {
         locale: 'scripts',
       }
 
-      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBeUndefined()
+      expect(greasyFork.feeds.getFeedUrl('updated', { values: value })).toBeUndefined()
     })
 
     it('should build the new scripts feed', () => {
@@ -214,7 +214,7 @@ describe('greasyFork', () => {
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=created'
 
-      expect(greasyFork.feeds.getFeedUrl('new', value)).toBe(expected)
+      expect(greasyFork.feeds.getFeedUrl('new', { values: value })).toBe(expected)
     })
 
     it('should build the updated scripts feed on Sleazy Fork', () => {
@@ -225,7 +225,7 @@ describe('greasyFork', () => {
       }
       const expected = 'https://api.sleazyfork.org/zh-CN/scripts.atom?sort=updated'
 
-      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBe(expected)
+      expect(greasyFork.feeds.getFeedUrl('updated', { values: value })).toBe(expected)
     })
 
     it('should build the updated scripts feed under en without a locale', () => {
@@ -235,7 +235,7 @@ describe('greasyFork', () => {
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=updated'
 
-      expect(greasyFork.feeds.getFeedUrl('updated', value)).toBe(expected)
+      expect(greasyFork.feeds.getFeedUrl('updated', { values: value })).toBe(expected)
     })
 
     it('should build the user feed of every locale under en without a locale', () => {
@@ -246,7 +246,7 @@ describe('greasyFork', () => {
       }
       const expected = 'https://api.greasyfork.org/en/scripts.atom?by=12345&filter_locale=0'
 
-      expect(greasyFork.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(greasyFork.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
   })
 
@@ -263,7 +263,7 @@ describe('greasyFork', () => {
         hint: { key: 'greasy-fork:user' },
       }
 
-      expect(greasyFork.feeds.getFeedEntry('user', value)).toEqual(expected)
+      expect(greasyFork.feeds.getFeedEntry('user', { values: value })).toEqual(expected)
     })
   })
 
@@ -277,7 +277,7 @@ describe('greasyFork', () => {
       const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
       const pageFeeds = greasyFork.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('user', { values: params })).toBe(expected)
     })
 
     it('should build the updated scripts feed on the api host of a Sleazy Fork page', () => {
@@ -286,7 +286,7 @@ describe('greasyFork', () => {
       const expected = 'https://api.sleazyfork.org/en/scripts.atom?sort=updated'
       const pageFeeds = greasyFork.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('updated', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('updated', { values: params })).toBe(expected)
     })
 
     it('should build the new scripts feed under en for a page without a locale', () => {
@@ -295,7 +295,7 @@ describe('greasyFork', () => {
       const expected = 'https://api.greasyfork.org/en/scripts.atom?sort=created'
       const pageFeeds = greasyFork.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('new', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('new', { values: params })).toBe(expected)
     })
 
     it('should build the user feed on the api host of a page on www', () => {
@@ -307,7 +307,7 @@ describe('greasyFork', () => {
       const expected = 'https://api.greasyfork.org/en/scripts.atom?by=1&filter_locale=0'
       const pageFeeds = greasyFork.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('user', { values: params })).toBe(expected)
     })
   })
 

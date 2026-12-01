@@ -131,13 +131,14 @@ describe('fireside', () => {
       const value = { slug: 'alicecast' }
       const expected = 'https://feeds.fireside.fm/alicecast/rss'
 
-      expect(fireside.feeds.getFeedUrl('podcast', value, 'rss')).toBe(expected)
+      expect(fireside.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the JSON feed without a page', () => {
       const value = { slug: 'alicecast' }
+      const feedUrl = fireside.feeds.getFeedUrl('podcast', { values: value, format: 'json' })
 
-      expect(fireside.feeds.getFeedUrl('podcast', value, 'json')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a page', () => {
@@ -147,7 +148,7 @@ describe('fireside', () => {
     it('should return undefined for the RSS feed without a slug', () => {
       const value = {}
 
-      expect(fireside.feeds.getFeedUrl('podcast', value, 'rss')).toBeUndefined()
+      expect(fireside.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -159,7 +160,9 @@ describe('fireside', () => {
         hint: { key: 'fireside:podcast', format: 'rss' },
       }
 
-      expect(fireside.feeds.getFeedEntry('podcast', value, 'rss')).toEqual(expected)
+      expect(fireside.feeds.getFeedEntry('podcast', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -170,7 +173,7 @@ describe('fireside', () => {
       const expected = 'https://feeds.fireside.fm/alicecast/rss'
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the RSS feed over https for an http show page', () => {
@@ -179,7 +182,7 @@ describe('fireside', () => {
       const expected = 'https://feeds.fireside.fm/alicecast/rss'
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the JSON feed on the host of a show page', () => {
@@ -188,7 +191,7 @@ describe('fireside', () => {
       const expected = 'https://alicecast.fireside.fm/json'
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params, 'json')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'json' })).toBe(expected)
     })
 
     it('should keep the scheme of an http show page in the JSON feed', () => {
@@ -197,7 +200,7 @@ describe('fireside', () => {
       const expected = 'http://alicecast.fireside.fm/json'
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params, 'json')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'json' })).toBe(expected)
     })
 
     it('should build the blog feed on the host of a show page', () => {
@@ -214,7 +217,7 @@ describe('fireside', () => {
       const expected = 'https://alicecast.fireside.fm/tags/example%20tag/rss'
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -222,7 +225,7 @@ describe('fireside', () => {
       const params = {}
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should return the RSS feed on the feed host and the show host when the slug is known', () => {
@@ -234,7 +237,9 @@ describe('fireside', () => {
       }
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS feed on the show host without a slug', () => {
@@ -246,7 +251,9 @@ describe('fireside', () => {
       }
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the JSON feed of a show page with its hint', () => {
@@ -258,7 +265,9 @@ describe('fireside', () => {
       }
       const pageFeeds = fireside.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('podcast', params, 'json')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('podcast', { values: params, format: 'json' })).toEqual(
+        expected,
+      )
     })
   })
 

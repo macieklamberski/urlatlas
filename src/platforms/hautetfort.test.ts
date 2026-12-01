@@ -178,7 +178,7 @@ describe('hautetfort', () => {
       const expected = 'http://alice.hautetfort.com/atom.xml'
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS posts feed of the blog a page is on', () => {
@@ -187,7 +187,7 @@ describe('hautetfort', () => {
       const expected = 'http://alice.hautetfort.com/index.rss'
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the feed over http for an https page', () => {
@@ -196,7 +196,7 @@ describe('hautetfort', () => {
       const expected = 'http://alice.hautetfort.com/atom.xml'
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -205,7 +205,7 @@ describe('hautetfort', () => {
       const expected = 'http://alice.hautetfort.com/histoire/index.rss'
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
     it('should encode a space in a category', () => {
@@ -214,7 +214,7 @@ describe('hautetfort', () => {
       const expected = 'http://grace.blogspirit.com/dans%20le%2018eme/index.rss'
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
     it('should build the posts feed of a business blog', () => {
@@ -223,7 +223,7 @@ describe('hautetfort', () => {
       const expected = 'http://dave.blog.blogspirit-business.com/index.rss'
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -231,13 +231,13 @@ describe('hautetfort', () => {
       const params = {}
       const pageFeeds = hautetfort.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(hautetfort.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(hautetfort.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

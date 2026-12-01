@@ -91,7 +91,7 @@ describe('openstatus', () => {
       const expected = 'https://status.example.com/feed/rss'
       const pageFeeds = openstatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('updates', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('updates', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a status page on a custom domain', () => {
@@ -99,7 +99,7 @@ describe('openstatus', () => {
       const expected = 'https://status.example.com/feed/atom'
       const pageFeeds = openstatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('updates', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('updates', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed of a status page on the short domain', () => {
@@ -107,7 +107,7 @@ describe('openstatus', () => {
       const expected = 'https://example.stpg.dev/feed/rss'
       const pageFeeds = openstatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('updates', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('updates', { format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme of an http status page', () => {
@@ -115,13 +115,14 @@ describe('openstatus', () => {
       const expected = 'http://example.openstatus.dev/feed/rss'
       const pageFeeds = openstatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('updates', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('updates', { format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined without a page', () => {
       const value = {}
+      const feedUrl = openstatus.feeds.getFeedUrl('updates', { values: value, format: 'rss' })
 
-      expect(openstatus.feeds.getFeedUrl('updates', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -134,7 +135,7 @@ describe('openstatus', () => {
       }
       const pageFeeds = openstatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('updates', {}, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('updates', { format: 'atom' })).toEqual(expected)
     })
   })
 

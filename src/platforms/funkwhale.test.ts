@@ -66,7 +66,7 @@ describe('funkwhale', () => {
       const expected = 'https://example.org/api/v1/channels/alice/rss'
       const pageFeeds = funkwhale.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
     })
 
     it('should build the channel feed under a root given', () => {
@@ -77,7 +77,7 @@ describe('funkwhale', () => {
       }
       const expected = 'https://example.org/api/v1/channels/alice/rss'
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should keep the scheme of an http site', () => {
@@ -88,7 +88,7 @@ describe('funkwhale', () => {
       }
       const expected = 'http://example.org/api/v1/channels/alice/rss'
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a remote channel on the root given over the page', () => {
@@ -101,7 +101,7 @@ describe('funkwhale', () => {
       const expected = 'https://example.com/api/v1/channels/alice/rss'
       const pageFeeds = funkwhale.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('channel', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('channel', { values: params })).toBe(expected)
     })
 
     it('should encode a stray percent sign in a channel name', () => {
@@ -112,7 +112,7 @@ describe('funkwhale', () => {
       }
       const expected = 'https://example.org/api/v1/channels/100%25/rss'
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should escape a slash in a channel name', () => {
@@ -123,7 +123,7 @@ describe('funkwhale', () => {
       }
       const expected = 'https://example.com/api/v1/channels/news%2Fdaily/rss'
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a channel name', () => {
@@ -134,13 +134,13 @@ describe('funkwhale', () => {
       }
       const expected = 'https://example.org/api/v1/channels/alice%20bob/rss'
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a channel without a host', () => {
       const value = { channel: 'alice' }
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a root without a channel', () => {
@@ -149,7 +149,7 @@ describe('funkwhale', () => {
         host: 'example.org',
       }
 
-      expect(funkwhale.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
   })
 
@@ -165,7 +165,7 @@ describe('funkwhale', () => {
         hint: { key: 'funkwhale:channel' },
       }
 
-      expect(funkwhale.feeds.getFeedEntry('channel', value)).toEqual(expected)
+      expect(funkwhale.feeds.getFeedEntry('channel', { values: value })).toEqual(expected)
     })
   })
 
@@ -203,7 +203,7 @@ describe('funkwhale', () => {
         channel: page?.values.name,
       }
 
-      expect(funkwhale.feeds.getFeedUrl('channel', params)).toBe(expected)
+      expect(funkwhale.feeds.getFeedUrl('channel', { values: params })).toBe(expected)
     })
   })
 })

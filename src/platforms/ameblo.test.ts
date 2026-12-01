@@ -132,21 +132,21 @@ describe('ameblo', () => {
       const value = { username: 'bob6262' }
       const expected = 'https://rssblog.ameba.jp/bob6262/rss20.xml'
 
-      expect(ameblo.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(ameblo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a blog on rssblog.ameba.jp', () => {
       const value = { username: 'bob6262' }
       const expected = 'https://rssblog.ameba.jp/bob6262/atom.xml'
 
-      expect(ameblo.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(ameblo.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RDF posts feed of a blog on rssblog.ameba.jp', () => {
       const value = { username: 'bob6262' }
       const expected = 'https://rssblog.ameba.jp/bob6262/rss.html'
 
-      expect(ameblo.feeds.getFeedUrl('posts', value, 'rdf')).toBe(expected)
+      expect(ameblo.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the feed on rssblog.ameba.jp from a blog page on ameblo.jp', () => {
@@ -155,13 +155,13 @@ describe('ameblo', () => {
       const expected = 'https://rssblog.ameba.jp/bob6262/rss20.xml'
       const pageFeeds = ameblo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(ameblo.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(ameblo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -178,7 +178,9 @@ describe('ameblo', () => {
       }
       const pageFeeds = ameblo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should keep the scheme and the www host of the page in the second spelling', () => {
@@ -196,7 +198,9 @@ describe('ameblo', () => {
       }
       const pageFeeds = ameblo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 

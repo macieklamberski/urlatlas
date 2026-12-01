@@ -178,40 +178,40 @@ describe('naverBlog', () => {
       const value = { blogId: 'alice' }
       const expected = 'https://rss.blog.naver.com/alice.xml'
 
-      expect(naverBlog.feeds.getFeedUrl('blog', value, 'rss')).toBe(expected)
+      expect(naverBlog.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS 1.0 feed of a blog', () => {
       const value = { blogId: 'alice' }
       const expected = 'https://rss.blog.naver.com/alice.xml?rss=1.0'
 
-      expect(naverBlog.feeds.getFeedUrl('blog', value, 'rdf')).toBe(expected)
+      expect(naverBlog.feeds.getFeedUrl('blog', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom feed of a blog', () => {
       const value = { blogId: 'alice' }
       const expected = 'https://rss.blog.naver.com/alice.xml?atom=0.3'
 
-      expect(naverBlog.feeds.getFeedUrl('blog', value, 'atom')).toBe(expected)
+      expect(naverBlog.feeds.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a blog when no format is named', () => {
       const value = { blogId: 'alice' }
       const expected = 'https://rss.blog.naver.com/alice.xml'
 
-      expect(naverBlog.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(naverBlog.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a blog id', () => {
       const value = {}
 
-      expect(naverBlog.feeds.getFeedUrl('blog', value, 'rss')).toBeUndefined()
+      expect(naverBlog.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for a blog id with a dot', () => {
       const value = { blogId: 'robots.txt' }
 
-      expect(naverBlog.feeds.getFeedUrl('blog', value, 'rss')).toBeUndefined()
+      expect(naverBlog.feeds.getFeedUrl('blog', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -230,7 +230,9 @@ describe('naverBlog', () => {
         },
       }
 
-      expect(naverBlog.feeds.getFeedSpellings('blog', value, 'rss')).toEqual(expected)
+      expect(naverBlog.feeds.getFeedSpellings('blog', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS 1.0 feed at .xml, at the bare path and under blogRss.nhn', () => {
@@ -247,7 +249,9 @@ describe('naverBlog', () => {
         },
       }
 
-      expect(naverBlog.feeds.getFeedSpellings('blog', value, 'rdf')).toEqual(expected)
+      expect(naverBlog.feeds.getFeedSpellings('blog', { values: value, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom feed at .xml, at the bare path and under blogRss.nhn', () => {
@@ -264,7 +268,9 @@ describe('naverBlog', () => {
         },
       }
 
-      expect(naverBlog.feeds.getFeedSpellings('blog', value, 'atom')).toEqual(expected)
+      expect(naverBlog.feeds.getFeedSpellings('blog', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

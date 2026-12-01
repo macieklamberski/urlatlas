@@ -210,47 +210,47 @@ describe('douban', () => {
       const value = { username: 'alicebean' }
       const expected = 'https://www.douban.com/feed/people/alicebean/interests'
 
-      expect(douban.feeds.getFeedUrl('interests', value)).toBe(expected)
+      expect(douban.feeds.getFeedUrl('interests', { values: value })).toBe(expected)
     })
 
     it('should build the reviews feed of a user', () => {
       const value = { username: '12345678' }
       const expected = 'https://www.douban.com/feed/people/12345678/reviews'
 
-      expect(douban.feeds.getFeedUrl('reviews', value)).toBe(expected)
+      expect(douban.feeds.getFeedUrl('reviews', { values: value })).toBe(expected)
     })
 
     it('should build the notes feed of a user', () => {
       const value = { username: 'alicebean' }
       const expected = 'https://www.douban.com/feed/people/alicebean/notes'
 
-      expect(douban.feeds.getFeedUrl('notes', value)).toBe(expected)
+      expect(douban.feeds.getFeedUrl('notes', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII username', () => {
       const value = { username: '爱丽丝' }
       const expected = 'https://www.douban.com/feed/people/%E7%88%B1%E4%B8%BD%E4%B8%9D/notes'
 
-      expect(douban.feeds.getFeedUrl('notes', value)).toBe(expected)
+      expect(douban.feeds.getFeedUrl('notes', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the notes feed without a username', () => {
       const value = {}
 
-      expect(douban.feeds.getFeedUrl('notes', value)).toBeUndefined()
+      expect(douban.feeds.getFeedUrl('notes', { values: value })).toBeUndefined()
     })
 
     it('should build the reviews feed of a subject', () => {
       const value = { subjectId: '1092183' }
       const expected = 'https://www.douban.com/feed/subject/1092183/reviews'
 
-      expect(douban.feeds.getFeedUrl('subject-reviews', value)).toBe(expected)
+      expect(douban.feeds.getFeedUrl('subject-reviews', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the subject reviews feed without a subject', () => {
       const value = {}
 
-      expect(douban.feeds.getFeedUrl('subject-reviews', value)).toBeUndefined()
+      expect(douban.feeds.getFeedUrl('subject-reviews', { values: value })).toBeUndefined()
     })
 
     it('should build the book reviews feed', () => {
@@ -292,7 +292,7 @@ describe('douban', () => {
     it('should return undefined for the subject reviews feed of an id that is not digits', () => {
       const value = { subjectId: 'the-hobbit' }
 
-      expect(douban.feeds.getFeedUrl('subject-reviews', value)).toBeUndefined()
+      expect(douban.feeds.getFeedUrl('subject-reviews', { values: value })).toBeUndefined()
     })
   })
 
@@ -309,7 +309,7 @@ describe('douban', () => {
         hint: { key: 'douban:subject-reviews' },
       }
 
-      expect(douban.feeds.getFeedSpellings('subject-reviews', value)).toEqual(expected)
+      expect(douban.feeds.getFeedSpellings('subject-reviews', { values: value })).toEqual(expected)
     })
 
     it('should return the interests feed alone', () => {
@@ -319,7 +319,7 @@ describe('douban', () => {
         hint: { key: 'douban:interests' },
       }
 
-      expect(douban.feeds.getFeedSpellings('interests', value)).toEqual(expected)
+      expect(douban.feeds.getFeedSpellings('interests', { values: value })).toEqual(expected)
     })
   })
 

@@ -107,7 +107,7 @@ describe('mybb', () => {
       }
       const expected = 'https://example.com/community/syndication.php'
 
-      expect(mybb.feeds.getFeedUrl('threads', value, 'rss')).toBe(expected)
+      expect(mybb.feeds.getFeedUrl('threads', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom threads feed under a board URL', () => {
@@ -118,7 +118,7 @@ describe('mybb', () => {
       }
       const expected = 'https://example.com/community/syndication.php?type=atom1.0'
 
-      expect(mybb.feeds.getFeedUrl('threads', value, 'atom')).toBe(expected)
+      expect(mybb.feeds.getFeedUrl('threads', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a forum', () => {
@@ -130,7 +130,7 @@ describe('mybb', () => {
       }
       const expected = 'https://example.com/community/syndication.php?fid=12'
 
-      expect(mybb.feeds.getFeedUrl('forum', value, 'rss')).toBe(expected)
+      expect(mybb.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a forum', () => {
@@ -142,7 +142,7 @@ describe('mybb', () => {
       }
       const expected = 'https://example.com/community/syndication.php?type=atom1.0&fid=12'
 
-      expect(mybb.feeds.getFeedUrl('forum', value, 'atom')).toBe(expected)
+      expect(mybb.feeds.getFeedUrl('forum', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should drop the trailing slash of a board URL', () => {
@@ -153,7 +153,7 @@ describe('mybb', () => {
       }
       const expected = 'https://example.com/community/syndication.php'
 
-      expect(mybb.feeds.getFeedUrl('threads', value, 'rss')).toBe(expected)
+      expect(mybb.feeds.getFeedUrl('threads', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should encode an ampersand in a forum id', () => {
@@ -165,7 +165,7 @@ describe('mybb', () => {
       }
       const expected = 'https://example.com/community/syndication.php?fid=1%262'
 
-      expect(mybb.feeds.getFeedUrl('forum', value, 'rss')).toBe(expected)
+      expect(mybb.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
@@ -175,19 +175,19 @@ describe('mybb', () => {
         base: ['community'],
       }
 
-      expect(mybb.feeds.getFeedUrl('forum', value, 'rss')).toBeUndefined()
+      expect(mybb.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the forum feed without a board URL', () => {
       const value = { forumId: '12' }
 
-      expect(mybb.feeds.getFeedUrl('forum', value, 'rss')).toBeUndefined()
+      expect(mybb.feeds.getFeedUrl('forum', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the threads feed without a board URL', () => {
       const value = {}
 
-      expect(mybb.feeds.getFeedUrl('threads', value, 'rss')).toBeUndefined()
+      expect(mybb.feeds.getFeedUrl('threads', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -204,7 +204,7 @@ describe('mybb', () => {
         hint: { key: 'mybb:forum', format: 'atom' },
       }
 
-      expect(mybb.feeds.getFeedEntry('forum', value, 'atom')).toEqual(expected)
+      expect(mybb.feeds.getFeedEntry('forum', { values: value, format: 'atom' })).toEqual(expected)
     })
   })
 
@@ -215,7 +215,7 @@ describe('mybb', () => {
       const expected = 'https://example.org/syndication.php'
       const pageFeeds = mybb.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('threads', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('threads', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the http scheme of the page', () => {
@@ -224,7 +224,7 @@ describe('mybb', () => {
       const expected = 'http://example.org/syndication.php?type=atom1.0&fid=12'
       const pageFeeds = mybb.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build under the board URL given over the origin of the page', () => {
@@ -238,7 +238,7 @@ describe('mybb', () => {
       const expected = 'https://example.com/community/syndication.php?fid=12'
       const pageFeeds = mybb.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for a URL that does not parse', () => {

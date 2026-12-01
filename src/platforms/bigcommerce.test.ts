@@ -317,7 +317,7 @@ describe('bigcommerce', () => {
     it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
-      expect(pageFeeds?.getFeedUrl(key, value, format)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl(key, { values: value, format })).toBe(expected)
     })
 
     it('should keep the scheme of an http store', () => {
@@ -325,7 +325,7 @@ describe('bigcommerce', () => {
       const expected = 'http://alice.mybigcommerce.com/rss.php?type=rss'
       const pageFeeds = bigcommerce.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('new-products', undefined, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('new-products', { format: 'rss' })).toBe(expected)
     })
 
     it('should escape a space in the search query as %20', () => {
@@ -334,7 +334,7 @@ describe('bigcommerce', () => {
         'https://www.example.com/rss.php?action=searchproducts&search_query=red%20hat&type=rss'
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
-      expect(pageFeeds?.getFeedUrl('search', value, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should encode an & in the search query', () => {
@@ -343,27 +343,36 @@ describe('bigcommerce', () => {
         'https://www.example.com/rss.php?action=searchproducts&search_query=hats%20%26%20caps&type=atom'
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
-      expect(pageFeeds?.getFeedUrl('search', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for a category feed without a category id', () => {
       const value = {}
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
+      const feedUrl = pageFeeds?.getFeedUrl('category-new-products', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the category id', () => {
       const value = { categoryId: 'shoes' }
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
+      const feedUrl = pageFeeds?.getFeedUrl('category-new-products', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(pageFeeds?.getFeedUrl('category-new-products', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for a feed without the page of a store', () => {
       const value = {}
+      const feedUrl = bigcommerce.feeds.getFeedUrl('new-products', { values: value, format: 'rss' })
 
-      expect(bigcommerce.feeds.getFeedUrl('new-products', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -376,7 +385,9 @@ describe('bigcommerce', () => {
       }
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
 
-      expect(pageFeeds?.getFeedSpellings('new-products', value, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('new-products', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the one spelling of the Atom feed', () => {
@@ -386,8 +397,12 @@ describe('bigcommerce', () => {
         hint: { key: 'bigcommerce:new-products', format: 'atom' },
       }
       const pageFeeds = bigcommerce.feeds.forSite(storeUrl)
+      const spellings = pageFeeds?.getFeedSpellings('new-products', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(pageFeeds?.getFeedSpellings('new-products', value, 'atom')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
   })
 

@@ -115,7 +115,7 @@ describe('postype', () => {
       const value = { channel: 'example' }
       const expected = 'https://www.postype.com/@example/rss'
 
-      expect(postype.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(postype.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the posts feed on the channel subdomain a page is on', () => {
@@ -140,13 +140,13 @@ describe('postype', () => {
       const expected = 'https://www.postype.com/@example/rss'
       const pageFeeds = postype.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a channel or a page', () => {
       const value = {}
 
-      expect(postype.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(postype.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -158,7 +158,7 @@ describe('postype', () => {
         hint: { key: 'postype:posts' },
       }
 
-      expect(postype.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(postype.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
 
     it('should add the feed of the channel subdomain a page is on', () => {
@@ -170,7 +170,7 @@ describe('postype', () => {
       }
       const pageFeeds = postype.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params })).toEqual(expected)
     })
   })
 

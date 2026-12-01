@@ -128,7 +128,7 @@ describe('odoo', () => {
       const expected = 'https://acme.odoo.com/blog/news-1/feed'
       const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/blog/news-1/a-post-12')
 
-      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the http scheme and drop the language prefix of the page', () => {
@@ -136,7 +136,7 @@ describe('odoo', () => {
       const expected = 'http://acme.odoo.com/blog/news-1/feed'
       const pageFeeds = odoo.feeds.forSite('http://acme.odoo.com/fr/blog/news-1')
 
-      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the blog feed on a custom domain', () => {
@@ -144,7 +144,7 @@ describe('odoo', () => {
       const expected = 'https://www.example.com/blog/news-1/feed'
       const pageFeeds = odoo.feeds.forSite('https://www.example.com/blog/news-1')
 
-      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a space in a blog', () => {
@@ -152,20 +152,20 @@ describe('odoo', () => {
       const expected = 'https://acme.odoo.com/blog/our%20news-1/feed'
       const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
 
-      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a blog', () => {
       const value = {}
       const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/')
 
-      expect(pageFeeds?.getFeedUrl('blog', value, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('blog', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for a feed without the page of a site', () => {
       const value = { blog: 'news-1' }
 
-      expect(odoo.feeds.getFeedUrl('blog', value, 'atom')).toBeUndefined()
+      expect(odoo.feeds.getFeedUrl('blog', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -178,7 +178,7 @@ describe('odoo', () => {
       }
       const pageFeeds = odoo.feeds.forSite('https://acme.odoo.com/blog/news-1')
 
-      expect(pageFeeds?.getFeedEntry('blog', value, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('blog', { values: value, format: 'atom' })).toEqual(expected)
     })
   })
 

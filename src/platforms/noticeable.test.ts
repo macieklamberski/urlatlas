@@ -203,7 +203,7 @@ describe('noticeable', () => {
         const params = {}
         const pageFeeds = noticeable.feeds.forSite(value)
 
-        expect(pageFeeds?.getFeedUrl('posts', params, format)).toBe(expected)
+        expect(pageFeeds?.getFeedUrl('posts', { values: params, format })).toBe(expected)
       },
     )
 
@@ -212,7 +212,7 @@ describe('noticeable', () => {
       const params = { label: 'bug-fix' }
       const pageFeeds = noticeable.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('label', params, format)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('label', { values: params, format })).toBe(expected)
     })
 
     it.each(feedCustomDomainCases)(
@@ -222,7 +222,7 @@ describe('noticeable', () => {
         const params = {}
         const pageFeeds = noticeable.feeds.forSite(value)
 
-        expect(pageFeeds?.getFeedUrl('posts', params, format)).toBe(expected)
+        expect(pageFeeds?.getFeedUrl('posts', { values: params, format })).toBe(expected)
       },
     )
 
@@ -232,7 +232,7 @@ describe('noticeable', () => {
       const expected = 'https://example.noticeable.news/new%20features.rss'
       const pageFeeds = noticeable.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('label', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme of an http newspage', () => {
@@ -241,7 +241,7 @@ describe('noticeable', () => {
       const expected = 'http://example.noticeable.news/feed.atom'
       const pageFeeds = noticeable.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the label feed without a label', () => {
@@ -249,13 +249,13 @@ describe('noticeable', () => {
       const params = {}
       const pageFeeds = noticeable.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('label', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(noticeable.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(noticeable.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return no page for an invalid URL', () => {
@@ -269,7 +269,7 @@ describe('noticeable', () => {
       const params = { label: 'releases,fixes' }
       const pageFeeds = noticeable.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('label', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('label', { values: params, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -283,7 +283,7 @@ describe('noticeable', () => {
       }
       const pageFeeds = noticeable.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('label', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('label', { values: params, format: 'atom' })).toEqual(expected)
     })
   })
 

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // Podlove Podcast Publisher is a WordPress plugin, so a podcast sits on any domain and in any
@@ -16,7 +16,7 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
-export const podlove = {
+export const podlove = definePlatform({
   feeds: defineFeedUrls('podlove', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

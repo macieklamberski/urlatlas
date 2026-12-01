@@ -121,7 +121,7 @@ describe('tumblr', () => {
       }
       const expected = 'https://example.tumblr.com/rss'
 
-      expect(tumblr.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should write the blog host in lowercase', () => {
@@ -131,7 +131,7 @@ describe('tumblr', () => {
       }
       const expected = 'https://example.tumblr.com/rss'
 
-      expect(tumblr.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a blog name that is no host label', () => {
@@ -140,19 +140,19 @@ describe('tumblr', () => {
         blog: 'alice@example.org',
       }
 
-      expect(tumblr.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a scheme', () => {
       const value = { blog: 'example' }
 
-      expect(tumblr.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a blog', () => {
       const value = { scheme: 'https' }
 
-      expect(tumblr.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(tumblr.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -162,7 +162,7 @@ describe('tumblr', () => {
       const expected = 'https://example.tumblr.com/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'example' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'example' } })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog', () => {
@@ -170,7 +170,7 @@ describe('tumblr', () => {
       const expected = 'http://example.tumblr.com/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'example' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'example' } })).toBe(expected)
     })
 
     it('should build the feed of a tag', () => {
@@ -182,7 +182,7 @@ describe('tumblr', () => {
       const expected = 'https://example.tumblr.com/tagged/updates/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should encode a non-ASCII tag', () => {
@@ -194,7 +194,7 @@ describe('tumblr', () => {
       const expected = 'https://example.tumblr.com/tagged/caf%C3%A9/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -202,7 +202,7 @@ describe('tumblr', () => {
       const params = { blog: 'example' }
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should build the theme posts feed of a blog', () => {
@@ -210,7 +210,7 @@ describe('tumblr', () => {
       const expected = 'https://example.tumblr.com/?format=rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('theme-posts', { blog: 'example' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('theme-posts', { values: { blog: 'example' } })).toBe(expected)
     })
 
     it('should build the podcast feed of a blog', () => {
@@ -218,7 +218,7 @@ describe('tumblr', () => {
       const expected = 'https://example.tumblr.com/podcast'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', { blog: 'example' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: { blog: 'example' } })).toBe(expected)
     })
 
     it('should build the posts feed on the blog host for a www.tumblr.com page', () => {
@@ -226,7 +226,7 @@ describe('tumblr', () => {
       const expected = 'https://example.tumblr.com/rss'
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'example' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'example' } })).toBe(expected)
     })
 
     it('should return the posts feed of a blog with its hint', () => {
@@ -237,7 +237,7 @@ describe('tumblr', () => {
       }
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('posts', { blog: 'example' })).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('posts', { values: { blog: 'example' } })).toEqual(expected)
     })
 
     it('should return the podcast feed at /podcast and at /podcast/rss', () => {
@@ -248,7 +248,9 @@ describe('tumblr', () => {
       }
       const pageFeeds = tumblr.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', { blog: 'example' })).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: { blog: 'example' } })).toEqual(
+        expected,
+      )
     })
   })
 

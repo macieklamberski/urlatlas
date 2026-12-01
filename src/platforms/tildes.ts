@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['tildes.net', 'www.tildes.net'] }
@@ -33,8 +33,8 @@ const pages = pageRows([
   { key: 'home', main: 'https://tildes.net{/tail*}' },
 ])
 
-export const tildes = {
+export const tildes = definePlatform({
   hosts,
   feeds: defineFeedUrls('tildes', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

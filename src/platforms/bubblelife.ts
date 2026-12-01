@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
@@ -31,7 +31,7 @@ const pages = pageRows([
   { key: 'community', main: '{scheme}://{host}/community/{community}{/tail*}' },
 ])
 
-export const bubblelife = {
+export const bubblelife = definePlatform({
   hosts,
   feeds: defineFeedUrls('bubblelife', feeds, { hosts, checks }),
   pages: definePageUrls(pages, {
@@ -40,4 +40,4 @@ export const bubblelife = {
     lenient: { valueCase: ['community'] },
     isWwwTenant: true,
   }),
-} satisfies Platform
+})

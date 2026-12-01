@@ -113,21 +113,21 @@ describe('cratesIo', () => {
       const value = { crate: 'example_crate' }
       const expected = 'https://static.crates.io/rss/crates/example_crate.xml'
 
-      expect(cratesIo.feeds.getFeedUrl('releases', value)).toBe(expected)
+      expect(cratesIo.feeds.getFeedUrl('releases', { values: value })).toBe(expected)
     })
 
     it('should build the releases feed of a crate with a hyphen in its name', () => {
       const value = { crate: 'example-crate' }
       const expected = 'https://static.crates.io/rss/crates/example-crate.xml'
 
-      expect(cratesIo.feeds.getFeedUrl('releases', value)).toBe(expected)
+      expect(cratesIo.feeds.getFeedUrl('releases', { values: value })).toBe(expected)
     })
 
     it('should keep the case of the crate name', () => {
       const value = { crate: 'Example' }
       const expected = 'https://static.crates.io/rss/crates/Example.xml'
 
-      expect(cratesIo.feeds.getFeedUrl('releases', value)).toBe(expected)
+      expect(cratesIo.feeds.getFeedUrl('releases', { values: value })).toBe(expected)
     })
 
     it('should build the new crates feed', () => {
@@ -147,7 +147,7 @@ describe('cratesIo', () => {
     it('should return undefined for a releases feed without a crate', () => {
       const value = {}
 
-      expect(cratesIo.feeds.getFeedUrl('releases', value)).toBeUndefined()
+      expect(cratesIo.feeds.getFeedUrl('releases', { values: value })).toBeUndefined()
     })
   })
 
@@ -159,7 +159,7 @@ describe('cratesIo', () => {
         hint: { key: 'crates-io:releases' },
       }
 
-      expect(cratesIo.feeds.getFeedEntry('releases', value)).toEqual(expected)
+      expect(cratesIo.feeds.getFeedEntry('releases', { values: value })).toEqual(expected)
     })
   })
 

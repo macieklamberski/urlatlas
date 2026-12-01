@@ -61,7 +61,7 @@ describe('castopod', () => {
       }
       const expected = 'https://example.com/@alice/feed.xml'
 
-      expect(castopod.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a podcast under a base with a base path', () => {
@@ -73,7 +73,7 @@ describe('castopod', () => {
       }
       const expected = 'https://example.com/podcasts/@alice/feed.xml'
 
-      expect(castopod.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
@@ -85,7 +85,7 @@ describe('castopod', () => {
       }
       const expected = 'https://example.com/podcasts/@alice/feed.xml'
 
-      expect(castopod.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
@@ -96,13 +96,13 @@ describe('castopod', () => {
       }
       const expected = 'http://example.org/@alice/feed.xml'
 
-      expect(castopod.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a host', () => {
       const value = { handle: 'alice' }
 
-      expect(castopod.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a handle', () => {
@@ -111,7 +111,7 @@ describe('castopod', () => {
         host: 'example.com',
       }
 
-      expect(castopod.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(castopod.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -127,7 +127,7 @@ describe('castopod', () => {
         hint: { key: 'castopod:podcast' },
       }
 
-      expect(castopod.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(castopod.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 
@@ -135,7 +135,9 @@ describe('castopod', () => {
     it('should build the feed at the origin of a podcast page', () => {
       const value = 'https://example.com/@alice/episodes'
       const expected = 'https://example.com/@alice/feed.xml'
-      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast', { handle: 'alice' })
+      const feedUrl = castopod.feeds
+        .forSite(value)
+        ?.getFeedUrl('podcast', { values: { handle: 'alice' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -143,14 +145,16 @@ describe('castopod', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.org/@alice'
       const expected = 'http://example.org/@alice/feed.xml'
-      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast', { handle: 'alice' })
+      const feedUrl = castopod.feeds
+        .forSite(value)
+        ?.getFeedUrl('podcast', { values: { handle: 'alice' } })
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a handle', () => {
       const value = 'https://example.com/@alice'
-      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast', {})
+      const feedUrl = castopod.feeds.forSite(value)?.getFeedUrl('podcast')
 
       expect(feedUrl).toBeUndefined()
     })

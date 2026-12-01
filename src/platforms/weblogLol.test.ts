@@ -104,7 +104,7 @@ describe('weblogLol', () => {
       const expected = 'https://alice.weblog.lol/rss.xml'
       const pageFeeds = weblogLol.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of the blog a page is on', () => {
@@ -112,7 +112,7 @@ describe('weblogLol', () => {
       const expected = 'https://alice.weblog.lol/atom.xml'
       const pageFeeds = weblogLol.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the JSON feed of the blog a page is on', () => {
@@ -120,7 +120,7 @@ describe('weblogLol', () => {
       const expected = 'https://alice.weblog.lol/feed.json'
       const pageFeeds = weblogLol.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'json')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'json' })).toBe(expected)
     })
 
     it('should build the https feed for an http page', () => {
@@ -128,13 +128,13 @@ describe('weblogLol', () => {
       const expected = 'https://alice.weblog.lol/rss.xml'
       const pageFeeds = weblogLol.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(weblogLol.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(weblogLol.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 

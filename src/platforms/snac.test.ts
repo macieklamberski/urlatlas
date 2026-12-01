@@ -69,7 +69,7 @@ describe('snac', () => {
       const expected = 'https://example.org/alice.rss'
       const pageFeeds = snac.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should build the posts feed under a root given', () => {
@@ -80,7 +80,7 @@ describe('snac', () => {
       }
       const expected = 'https://example.org/alice.rss'
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the posts feed under a root that holds a sub-path', () => {
@@ -92,7 +92,7 @@ describe('snac', () => {
       }
       const expected = 'https://example.org/snac/alice.rss'
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the posts feed on the root given over the page', () => {
@@ -106,7 +106,7 @@ describe('snac', () => {
       const expected = 'https://example.org/snac/alice.rss'
       const pageFeeds = snac.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http site', () => {
@@ -117,7 +117,7 @@ describe('snac', () => {
       }
       const expected = 'http://example.org/alice.rss'
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a user name', () => {
@@ -128,7 +128,7 @@ describe('snac', () => {
       }
       const expected = 'https://example.org/alice%20bob.rss'
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a stray percent sign in a user name', () => {
@@ -139,13 +139,13 @@ describe('snac', () => {
       }
       const expected = 'https://example.org/100%25.rss'
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a user without a host', () => {
       const value = { user: 'alice' }
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a root without a user', () => {
@@ -154,7 +154,7 @@ describe('snac', () => {
         host: 'example.org',
       }
 
-      expect(snac.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(snac.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -171,7 +171,7 @@ describe('snac', () => {
         hint: { key: 'snac:posts' },
       }
 
-      expect(snac.feeds.getFeedEntry('posts', value)).toEqual(expected)
+      expect(snac.feeds.getFeedEntry('posts', { values: value })).toEqual(expected)
     })
   })
 

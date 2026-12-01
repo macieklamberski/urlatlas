@@ -86,20 +86,20 @@ describe('heyWorld', () => {
       const value = { username: 'alice' }
       const expected = 'https://world.hey.com/alice/feed.atom'
 
-      expect(heyWorld.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII username', () => {
       const value = { username: 'ålice' }
       const expected = 'https://world.hey.com/%C3%A5lice/feed.atom'
 
-      expect(heyWorld.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a username', () => {
       const value = {}
 
-      expect(heyWorld.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(heyWorld.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

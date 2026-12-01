@@ -129,55 +129,55 @@ describe('myanimelist', () => {
       const value = { username: 'AliceFox' }
       const expected = 'https://myanimelist.net/rss.php?type=rw&u=AliceFox'
 
-      expect(myanimelist.feeds.getFeedUrl('anime', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBe(expected)
     })
 
     it('should build the manga list feed of a user', () => {
       const value = { username: 'AliceFox' }
       const expected = 'https://myanimelist.net/rss.php?type=rm&u=AliceFox'
 
-      expect(myanimelist.feeds.getFeedUrl('manga', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('manga', { values: value })).toBe(expected)
     })
 
     it('should build the recently watched feed of a user', () => {
       const value = { username: 'AliceFox' }
       const expected = 'https://myanimelist.net/rss.php?type=rwe&u=AliceFox'
 
-      expect(myanimelist.feeds.getFeedUrl('recently-watched', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('recently-watched', { values: value })).toBe(expected)
     })
 
     it('should build the recently read feed of a user', () => {
       const value = { username: 'Bob-san' }
       const expected = 'https://myanimelist.net/rss.php?type=rrm&u=Bob-san'
 
-      expect(myanimelist.feeds.getFeedUrl('recently-read', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('recently-read', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed of a user', () => {
       const value = { username: 'Bob-san' }
       const expected = 'https://myanimelist.net/rss.php?type=blog&u=Bob-san'
 
-      expect(myanimelist.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should keep a username with & inside the u query value', () => {
       const value = { username: 'alice&type=rm' }
       const expected = 'https://myanimelist.net/rss.php?type=rw&u=alice%26type=rm'
 
-      expect(myanimelist.feeds.getFeedUrl('anime', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBe(expected)
     })
 
     it('should escape a + in a username', () => {
       const value = { username: 'a+b' }
       const expected = 'https://myanimelist.net/rss.php?type=rw&u=a%2Bb'
 
-      expect(myanimelist.feeds.getFeedUrl('anime', value)).toBe(expected)
+      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the anime list feed without a username', () => {
       const value = {}
 
-      expect(myanimelist.feeds.getFeedUrl('anime', value)).toBeUndefined()
+      expect(myanimelist.feeds.getFeedUrl('anime', { values: value })).toBeUndefined()
     })
   })
 

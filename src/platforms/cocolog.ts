@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = {
@@ -37,8 +37,8 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const cocolog = {
+export const cocolog = definePlatform({
   hosts,
   feeds: defineFeedUrls('cocolog', feeds, { hosts, checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

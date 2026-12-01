@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['campaign-archive.com'] }
@@ -16,8 +16,8 @@ const pages = pageRows([
   { key: 'campaign', main: '{scheme}://{host}{/tail*}?u={userId}&id={campaignId}' },
 ])
 
-export const mailchimp = {
+export const mailchimp = definePlatform({
   hosts,
   feeds: defineFeedUrls('mailchimp', feeds, { hosts: { tenant: feedDomains } }),
   pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

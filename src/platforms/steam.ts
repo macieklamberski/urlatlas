@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -88,8 +88,8 @@ const pages = pageRows([
   },
 ])
 
-export const steam = {
+export const steam = definePlatform({
   hosts,
   feeds: defineFeedUrls('steam', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

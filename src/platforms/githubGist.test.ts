@@ -182,33 +182,33 @@ describe('githubGist', () => {
       const value = { username: 'alice' }
       const expected = 'https://gist.github.com/alice/starred.atom'
 
-      expect(githubGist.feeds.getFeedUrl('starred', value)).toBe(expected)
+      expect(githubGist.feeds.getFeedUrl('starred', { values: value })).toBe(expected)
     })
 
     it('should build the forks feed of a user at /forked.atom', () => {
       const value = { username: 'alice' }
       const expected = 'https://gist.github.com/alice/forked.atom'
 
-      expect(githubGist.feeds.getFeedUrl('forks', value)).toBe(expected)
+      expect(githubGist.feeds.getFeedUrl('forks', { values: value })).toBe(expected)
     })
 
     it('should build the gists feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://gist.github.com/alice.atom'
 
-      expect(githubGist.feeds.getFeedUrl('gists', value)).toBe(expected)
+      expect(githubGist.feeds.getFeedUrl('gists', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the gists feed without a username', () => {
       const value = {}
 
-      expect(githubGist.feeds.getFeedUrl('gists', value)).toBeUndefined()
+      expect(githubGist.feeds.getFeedUrl('gists', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the gists feed of a name with a dot', () => {
       const value = { username: 'robots.txt' }
 
-      expect(githubGist.feeds.getFeedUrl('gists', value)).toBeUndefined()
+      expect(githubGist.feeds.getFeedUrl('gists', { values: value })).toBeUndefined()
     })
   })
 
@@ -220,7 +220,7 @@ describe('githubGist', () => {
         hint: { key: 'github-gist:gists' },
       }
 
-      expect(githubGist.feeds.getFeedEntry('gists', value)).toEqual(expected)
+      expect(githubGist.feeds.getFeedEntry('gists', { values: value })).toEqual(expected)
     })
   })
 
@@ -232,7 +232,7 @@ describe('githubGist', () => {
         hint: { key: 'github-gist:gists' },
       }
 
-      expect(githubGist.feeds.getFeedSpellings('gists', value)).toEqual(expected)
+      expect(githubGist.feeds.getFeedSpellings('gists', { values: value })).toEqual(expected)
     })
 
     it('should return the forks feed in its one spelling', () => {
@@ -242,7 +242,7 @@ describe('githubGist', () => {
         hint: { key: 'github-gist:forks' },
       }
 
-      expect(githubGist.feeds.getFeedSpellings('forks', value)).toEqual(expected)
+      expect(githubGist.feeds.getFeedSpellings('forks', { values: value })).toEqual(expected)
     })
   })
 

@@ -130,7 +130,7 @@ describe('pika', () => {
       const expected = 'https://alice.pika.page/posts_feed'
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS posts feed of a blog', () => {
@@ -139,7 +139,7 @@ describe('pika', () => {
       const expected = 'https://alice.pika.page/posts_feed.rss'
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a tag', () => {
@@ -148,7 +148,7 @@ describe('pika', () => {
       const expected = 'https://alice.pika.page/tag/tech/feed'
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a tag', () => {
@@ -157,7 +157,7 @@ describe('pika', () => {
       const expected = 'https://alice.pika.page/tag/tech/feed.rss'
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should encode a space in a tag', () => {
@@ -166,7 +166,7 @@ describe('pika', () => {
       const expected = 'https://alice.pika.page/tag/web%20dev/feed'
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog', () => {
@@ -175,7 +175,7 @@ describe('pika', () => {
       const expected = 'http://alice.pika.page/posts_feed'
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -183,13 +183,13 @@ describe('pika', () => {
       const params = {}
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(pika.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(pika.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -203,7 +203,7 @@ describe('pika', () => {
       }
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('tag', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('tag', { values: params, format: 'rss' })).toEqual(expected)
     })
   })
 
@@ -221,7 +221,9 @@ describe('pika', () => {
       }
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom tag feed with and without its extension', () => {
@@ -236,7 +238,9 @@ describe('pika', () => {
       }
       const pageFeeds = pika.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('tag', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('tag', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

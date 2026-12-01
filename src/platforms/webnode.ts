@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
@@ -34,8 +34,8 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const webnode = {
+export const webnode = definePlatform({
   hosts,
   feeds: defineFeedUrls('webnode', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

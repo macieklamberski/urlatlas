@@ -221,7 +221,7 @@ describe('twoday', () => {
       const expected = 'https://alice.twoday.net/topics/Reisen/index.rdf'
       const pageFeeds = twoday.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should keep a plus in a topic', () => {
@@ -230,7 +230,7 @@ describe('twoday', () => {
       const expected = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf'
       const pageFeeds = twoday.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should encode a space in a topic', () => {
@@ -239,7 +239,7 @@ describe('twoday', () => {
       const expected = 'https://alice.twoday.net/topics/Wo%20der%20Hase%20hinlief/index.rdf'
       const pageFeeds = twoday.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic', () => {
@@ -247,7 +247,7 @@ describe('twoday', () => {
       const params = {}
       const pageFeeds = twoday.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBeUndefined()
     })
 
     it('should build the comments feed of the blog a page is on', () => {
@@ -307,7 +307,7 @@ describe('twoday', () => {
       }
       const pageFeeds = twoday.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('topic', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('topic', { values: params })).toEqual(expected)
     })
   })
 

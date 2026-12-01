@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // An instance is known only by its markup, so its feeds are built on the page's origin and claimed
@@ -19,7 +19,7 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/{username}' },
 ])
 
-export const pleroma = {
+export const pleroma = definePlatform({
   feeds: defineFeedUrls('pleroma', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

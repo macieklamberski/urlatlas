@@ -28,7 +28,7 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/blogs/index.php?tempskin=_rss2&blog=3'
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a blog under its script and query', () => {
@@ -41,7 +41,9 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/blogs/index.php?tempskin=_atom&blog=3'
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS comments feed of a blog under its script and query', () => {
@@ -54,7 +56,9 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/blogs/index.php?tempskin=_rss2&disp=comments&blog=3'
 
-      expect(b2evolution.feeds.getFeedUrl('comments', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('comments', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom comments feed of a blog under its script and query', () => {
@@ -67,7 +71,9 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/blogs/index.php?tempskin=_atom&disp=comments&blog=3'
 
-      expect(b2evolution.feeds.getFeedUrl('comments', value, 'atom')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('comments', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the posts feed of a blog whose link ends in a slash', () => {
@@ -78,7 +84,7 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/news/?tempskin=_rss2'
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the comments feed of a blog whose link ends in a slash', () => {
@@ -89,7 +95,9 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/news/?tempskin=_atom&disp=comments'
 
-      expect(b2evolution.feeds.getFeedUrl('comments', value, 'atom')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('comments', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the posts feed of a blog named by its path behind the script', () => {
@@ -100,7 +108,7 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/blogs/index.php/a-blog/?tempskin=_rss2'
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the posts feed of a blog at the root of its domain', () => {
@@ -111,7 +119,7 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/?tempskin=_rss2&blog=2'
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -123,7 +131,9 @@ describe('b2evolution', () => {
       }
       const expected = 'http://example.org/index.php?tempskin=_atom&blog=2'
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the comments feed of a post under its script and query', () => {
@@ -136,7 +146,9 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/index.php?tempskin=_rss2&disp=comments&p=914&blog=2'
 
-      expect(b2evolution.feeds.getFeedUrl('post-comments', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('post-comments', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the comments feed of a post whose link ends in a slash', () => {
@@ -147,7 +159,9 @@ describe('b2evolution', () => {
       }
       const expected = 'https://example.com/?tempskin=_rss2&disp=comments&p=44'
 
-      expect(b2evolution.feeds.getFeedUrl('post-comments', value, 'rss')).toBe(expected)
+      expect(b2evolution.feeds.getFeedUrl('post-comments', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the comments feed of a post whose id is not digits', () => {
@@ -157,8 +171,12 @@ describe('b2evolution', () => {
         script: 'index.php',
         postId: 'a-post',
       }
+      const feedUrl = b2evolution.feeds.getFeedUrl('post-comments', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(b2evolution.feeds.getFeedUrl('post-comments', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for a query that names the skin', () => {
@@ -168,20 +186,23 @@ describe('b2evolution', () => {
         script: 'index.php',
         query: { tempskin: '_atom' },
       }
+      const feedUrl = b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = { query: { blog: '2' } }
+      const feedUrl = b2evolution.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
 
-      expect(b2evolution.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the comments feed without a host', () => {
       const value = { query: { blog: '2' } }
+      const feedUrl = b2evolution.feeds.getFeedUrl('comments', { values: value, format: 'atom' })
 
-      expect(b2evolution.feeds.getFeedUrl('comments', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -199,7 +220,9 @@ describe('b2evolution', () => {
         hint: { key: 'b2evolution:posts', format: 'atom' },
       }
 
-      expect(b2evolution.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+      expect(b2evolution.feeds.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS comments feed of a blog with its hint', () => {
@@ -215,7 +238,9 @@ describe('b2evolution', () => {
         hint: { key: 'b2evolution:comments', format: 'rss' },
       }
 
-      expect(b2evolution.feeds.getFeedEntry('comments', value, 'rss')).toEqual(expected)
+      expect(b2evolution.feeds.getFeedEntry('comments', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -294,7 +319,7 @@ describe('b2evolution', () => {
       const expected = 'https://example.com/blogs/index.php/a-blog/?tempskin=_rss2'
       const pageFeeds = b2evolution.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
   })
 

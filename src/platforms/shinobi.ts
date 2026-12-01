@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['blog.shinobi.jp'] }
@@ -45,7 +45,7 @@ const pages = pageRows([
   { key: 'blog', main: 'https://{blog}.blog.shinobi.jp{/tail*}' },
 ])
 
-export const shinobi = {
+export const shinobi = definePlatform({
   hosts,
   feeds: defineFeedUrls('shinobi', feeds, {
     hosts,
@@ -55,4 +55,4 @@ export const shinobi = {
     hosts: pageHosts,
     lenient: { fixedCase: true },
   }),
-} satisfies Platform
+})

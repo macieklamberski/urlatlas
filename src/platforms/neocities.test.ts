@@ -93,14 +93,14 @@ describe('neocities', () => {
 
   describe('getFeedUrl', () => {
     it('should build the updates feed of a site', () => {
-      const value = neocities.feeds.getFeedUrl('updates', { username: 'example-site' })
+      const value = neocities.feeds.getFeedUrl('updates', { values: { username: 'example-site' } })
       const expected = 'https://neocities.org/site/example-site.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should encode a space in a site name', () => {
-      const value = neocities.feeds.getFeedUrl('updates', { username: 'example site' })
+      const value = neocities.feeds.getFeedUrl('updates', { values: { username: 'example site' } })
       const expected = 'https://neocities.org/site/example%20site.rss'
 
       expect(value).toBe(expected)

@@ -64,7 +64,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/RSS'
 
-      expect(plone.feeds.getFeedUrl('site', value, 'rdf')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS 2.0 feed of a site', () => {
@@ -74,7 +74,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/rss.xml'
 
-      expect(plone.feeds.getFeedUrl('site', value, 'rss')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a site', () => {
@@ -84,7 +84,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/atom.xml'
 
-      expect(plone.feeds.getFeedUrl('site', value, 'atom')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the feed of a site under a base', () => {
@@ -95,7 +95,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/agency/rss.xml'
 
-      expect(plone.feeds.getFeedUrl('site', value, 'rss')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -105,13 +105,13 @@ describe('plone', () => {
       }
       const expected = 'http://example.com/atom.xml'
 
-      expect(plone.feeds.getFeedUrl('site', value, 'atom')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(plone.feeds.getFeedUrl('site', value, 'rss')).toBeUndefined()
+      expect(plone.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS 1.0 feed of a folder', () => {
@@ -122,7 +122,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/news/region-news/RSS'
 
-      expect(plone.feeds.getFeedUrl('folder', value, 'rdf')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('folder', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS 2.0 feed of a folder', () => {
@@ -133,7 +133,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/news/region-news/rss.xml'
 
-      expect(plone.feeds.getFeedUrl('folder', value, 'rss')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('folder', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a folder', () => {
@@ -144,7 +144,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/news/region-news/atom.xml'
 
-      expect(plone.feeds.getFeedUrl('folder', value, 'atom')).toBe(expected)
+      expect(plone.feeds.getFeedUrl('folder', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the folder feed without a path', () => {
@@ -153,7 +153,7 @@ describe('plone', () => {
         host: 'example.org',
       }
 
-      expect(plone.feeds.getFeedUrl('folder', value, 'rdf')).toBeUndefined()
+      expect(plone.feeds.getFeedUrl('folder', { values: value, format: 'rdf' })).toBeUndefined()
     })
 
     it('should build the search feed with the query of the search page', () => {
@@ -165,7 +165,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/agency/search_rss?SearchableText=privacy'
 
-      expect(plone.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should keep the colon of a query name', () => {
@@ -177,7 +177,7 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/varietytrials/search_rss?Subject:list=Variety'
 
-      expect(plone.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should build the search feed without a query', () => {
@@ -188,13 +188,13 @@ describe('plone', () => {
       }
       const expected = 'https://example.org/agency/search_rss'
 
-      expect(plone.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(plone.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the search feed without a host', () => {
       const value = { query: { SearchableText: 'privacy' } }
 
-      expect(plone.feeds.getFeedUrl('search', value)).toBeUndefined()
+      expect(plone.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a base given on the table of a page', () => {
@@ -203,7 +203,7 @@ describe('plone', () => {
       const expected = 'https://example.org/agency/rss.xml'
       const pageFeeds = plone.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('site', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('site', { values: params, format: 'rss' })).toBe(expected)
     })
   })
 
@@ -220,7 +220,7 @@ describe('plone', () => {
         hint: { key: 'plone:search' },
       }
 
-      expect(plone.feeds.getFeedEntry('search', value)).toEqual(expected)
+      expect(plone.feeds.getFeedEntry('search', { values: value })).toEqual(expected)
     })
 
     it('should return the RSS 1.0 feed of a site with its hint', () => {
@@ -233,7 +233,7 @@ describe('plone', () => {
         hint: { key: 'plone:site', format: 'rdf' },
       }
 
-      expect(plone.feeds.getFeedEntry('site', value, 'rdf')).toEqual(expected)
+      expect(plone.feeds.getFeedEntry('site', { values: value, format: 'rdf' })).toEqual(expected)
     })
 
     it('should return the Atom feed of a folder with its hint', () => {
@@ -247,7 +247,9 @@ describe('plone', () => {
         hint: { key: 'plone:folder', format: 'atom' },
       }
 
-      expect(plone.feeds.getFeedEntry('folder', value, 'atom')).toEqual(expected)
+      expect(plone.feeds.getFeedEntry('folder', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

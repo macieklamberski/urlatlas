@@ -52,7 +52,9 @@ describe('netcrew', () => {
 
   describe('getFeedUrl', () => {
     it('should build the RSS 1.0 spelling of the updates feed under a root', () => {
-      const value = netcrew.feeds.getFeedUrl('updates', { scheme: 'https', host: 'example.com' })
+      const value = netcrew.feeds.getFeedUrl('updates', {
+        values: { scheme: 'https', host: 'example.com' },
+      })
       const expected = 'https://example.com/rss/10/list1.xml'
 
       expect(value).toBe(expected)
@@ -68,8 +70,10 @@ describe('netcrew', () => {
   describe('getFeedSpellings', () => {
     it('should list the RSS 1.0 and RSS 2.0 spellings under a root', () => {
       const value = netcrew.feeds.getFeedSpellings('updates', {
-        scheme: 'https',
-        host: 'example.com',
+        values: {
+          scheme: 'https',
+          host: 'example.com',
+        },
       })
       const expected: FeedEntry = {
         uri: ['https://example.com/rss/10/list1.xml', 'https://example.com/rss/20/list1.xml'],

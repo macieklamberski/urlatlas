@@ -161,7 +161,7 @@ describe('estranky', () => {
         host: 'example.estranky.cz',
       }
 
-      expect(estranky.feeds.getFeedUrl(key, value)).toBe(expected)
+      expect(estranky.feeds.getFeedUrl(key, { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme and the host of a custom domain', () => {
@@ -171,13 +171,13 @@ describe('estranky', () => {
       }
       const expected = 'http://www.example.com/rss/articles/data.xml'
 
-      expect(estranky.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(estranky.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a scheme', () => {
       const value = { host: 'example.estranky.cz' }
 
-      expect(estranky.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(estranky.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a section', () => {
@@ -188,7 +188,7 @@ describe('estranky', () => {
       }
       const expected = 'https://example.estranky.cz/rss/section/12/data.xml'
 
-      expect(estranky.feeds.getFeedUrl('section', value)).toBe(expected)
+      expect(estranky.feeds.getFeedUrl('section', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the section feed without a section', () => {
@@ -197,7 +197,7 @@ describe('estranky', () => {
         host: 'example.estranky.cz',
       }
 
-      expect(estranky.feeds.getFeedUrl('section', value)).toBeUndefined()
+      expect(estranky.feeds.getFeedUrl('section', { values: value })).toBeUndefined()
     })
 
     it('should build the Web Slice of an article', () => {
@@ -208,7 +208,7 @@ describe('estranky', () => {
       }
       const expected = 'https://example.estranky.cz/rss/slices/a/604/data.xml'
 
-      expect(estranky.feeds.getFeedUrl('article-slice', value)).toBe(expected)
+      expect(estranky.feeds.getFeedUrl('article-slice', { values: value })).toBe(expected)
     })
 
     it('should build the Web Slice of a section', () => {
@@ -219,7 +219,7 @@ describe('estranky', () => {
       }
       const expected = 'https://example.estranky.cz/rss/slices/s/118/data.xml'
 
-      expect(estranky.feeds.getFeedUrl('section-slice', value)).toBe(expected)
+      expect(estranky.feeds.getFeedUrl('section-slice', { values: value })).toBe(expected)
     })
 
     it('should build the Web Slice of a photo folder', () => {
@@ -230,7 +230,7 @@ describe('estranky', () => {
       }
       const expected = 'https://example.estranky.cz/rss/slices/d/9/data.xml'
 
-      expect(estranky.feeds.getFeedUrl('photo-folder-slice', value)).toBe(expected)
+      expect(estranky.feeds.getFeedUrl('photo-folder-slice', { values: value })).toBe(expected)
     })
   })
 
@@ -245,7 +245,7 @@ describe('estranky', () => {
         hint: { key: 'estranky:photos-slice' },
       }
 
-      expect(estranky.feeds.getFeedEntry('photos-slice', value)).toEqual(expected)
+      expect(estranky.feeds.getFeedEntry('photos-slice', { values: value })).toEqual(expected)
     })
   })
 
@@ -264,7 +264,7 @@ describe('estranky', () => {
         hint: { key: 'estranky:posts' },
       }
 
-      expect(estranky.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(estranky.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
   })
 

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['postype.com', 'www.postype.com'], tenant: ['postype.com'] }
@@ -22,11 +22,11 @@ const pages = pageRows([
   { key: 'subdomain', main: '{scheme}://{channel}.{domain}{/tail*}' },
 ])
 
-export const postype = {
+export const postype = definePlatform({
   hosts,
   feeds: defineFeedUrls('postype', feeds, {
     hosts: { tenant: hosts.tenant },
     lenient: { trailingSlash: true },
   }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
-} satisfies Platform
+})

@@ -58,7 +58,7 @@ describe('pixelfed', () => {
       const expected = 'https://example.com/users/alice.atom'
       const pageFeeds = pixelfed.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http instance', () => {
@@ -67,7 +67,7 @@ describe('pixelfed', () => {
       const expected = 'http://example.com/users/alice.atom'
       const pageFeeds = pixelfed.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep a dot in the username', () => {
@@ -76,7 +76,7 @@ describe('pixelfed', () => {
       const expected = 'https://example.com/users/bob.photo.atom'
       const pageFeeds = pixelfed.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should encode a slash in the username', () => {
@@ -85,7 +85,7 @@ describe('pixelfed', () => {
       const expected = 'https://example.com/users/..%2Falice.atom'
       const pageFeeds = pixelfed.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
@@ -93,13 +93,13 @@ describe('pixelfed', () => {
       const params = {}
       const pageFeeds = pixelfed.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = { username: 'alice' }
 
-      expect(pixelfed.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(pixelfed.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

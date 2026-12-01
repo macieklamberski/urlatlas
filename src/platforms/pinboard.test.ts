@@ -154,20 +154,20 @@ describe('pinboard', () => {
       const value = { username: 'alice' }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/'
 
-      expect(pinboard.feeds.getFeedUrl('bookmarks', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('bookmarks', { values: value })).toBe(expected)
     })
 
     it('should keep the case of a username', () => {
       const value = { username: 'Alice' }
       const expected = 'https://feeds.pinboard.in/rss/u:Alice/'
 
-      expect(pinboard.feeds.getFeedUrl('bookmarks', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('bookmarks', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the bookmarks feed without a username', () => {
       const value = {}
 
-      expect(pinboard.feeds.getFeedUrl('bookmarks', value)).toBeUndefined()
+      expect(pinboard.feeds.getFeedUrl('bookmarks', { values: value })).toBeUndefined()
     })
 
     it('should build the recent feed', () => {
@@ -189,7 +189,7 @@ describe('pinboard', () => {
       }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/from:twitter/'
 
-      expect(pinboard.feeds.getFeedUrl('source', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('source', { values: value })).toBe(expected)
     })
 
     it('should build the source feed of a user with several tags', () => {
@@ -200,7 +200,7 @@ describe('pinboard', () => {
       }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/t:rss/t:atom/from:twitter/'
 
-      expect(pinboard.feeds.getFeedUrl('source', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('source', { values: value })).toBe(expected)
     })
 
     it('should build the source feed without tags for an empty tags list', () => {
@@ -211,7 +211,7 @@ describe('pinboard', () => {
       }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/from:twitter/'
 
-      expect(pinboard.feeds.getFeedUrl('source', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('source', { values: value })).toBe(expected)
     })
 
     it('should build the tag feed of a user', () => {
@@ -221,7 +221,7 @@ describe('pinboard', () => {
       }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/t:Programming/'
 
-      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
     it('should build the tag feed of a user with several tags', () => {
@@ -231,7 +231,7 @@ describe('pinboard', () => {
       }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/'
 
-      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a tag', () => {
@@ -241,7 +241,7 @@ describe('pinboard', () => {
       }
       const expected = 'https://feeds.pinboard.in/rss/u:alice/t:c%20sharp/'
 
-      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a tag without its prefix', () => {
@@ -250,27 +250,27 @@ describe('pinboard', () => {
         tags: ['programming'],
       }
 
-      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the tag feed of a user without tags', () => {
       const value = { username: 'alice' }
 
-      expect(pinboard.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+      expect(pinboard.feeds.getFeedUrl('user-tag', { values: value })).toBeUndefined()
     })
 
     it('should build the site-wide tag feed', () => {
       const value = { tags: ['t:programming'] }
       const expected = 'https://feeds.pinboard.in/rss/t:programming/'
 
-      expect(pinboard.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the site-wide tag feed of several tags', () => {
       const value = { tags: ['t:programming', 't:rust'] }
       const expected = 'https://feeds.pinboard.in/rss/t:programming/t:rust/'
 
-      expect(pinboard.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(pinboard.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
   })
 

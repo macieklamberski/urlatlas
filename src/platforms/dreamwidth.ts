@@ -1,8 +1,8 @@
 import { isString } from 'trousse'
 import type { UrlValues } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 import { getHostLabel } from '../utils/values.js'
@@ -85,8 +85,8 @@ const getJournalValues = (values: UrlValues): UrlValues => {
   return { ...values, journal: getHostLabel(values.journal) }
 }
 
-export const dreamwidth = {
+export const dreamwidth = definePlatform({
   hosts,
   feeds: withFeedBuildHooks(table, { values: getJournalValues }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

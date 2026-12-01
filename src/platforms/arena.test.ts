@@ -141,7 +141,7 @@ describe('arena', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.are.na/alice/feed/rss'
 
-      expect(arena.feeds.getFeedUrl('profile', value)).toBe(expected)
+      expect(arena.feeds.getFeedUrl('profile', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a channel', () => {
@@ -151,19 +151,19 @@ describe('arena', () => {
       }
       const expected = 'https://www.are.na/bob/reading-notes/feed/rss'
 
-      expect(arena.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(arena.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the channel feed without a channel', () => {
       const value = { username: 'bob' }
 
-      expect(arena.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(arena.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the profile feed without a username', () => {
       const value = {}
 
-      expect(arena.feeds.getFeedUrl('profile', value)).toBeUndefined()
+      expect(arena.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
     })
   })
 

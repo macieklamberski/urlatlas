@@ -173,7 +173,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://askubuntu.com/feeds/tag/shadow'
 
-      expect(stackExchange.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the sorted feed of a tag', () => {
@@ -185,7 +185,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://stackoverflow.com/feeds/tag/javascript?sort=newest'
 
-      expect(stackExchange.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a hash in a tag', () => {
@@ -196,7 +196,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://stackoverflow.com/feeds/tag/c%23'
 
-      expect(stackExchange.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -205,7 +205,7 @@ describe('stackExchange', () => {
         host: 'stackoverflow.com',
       }
 
-      expect(stackExchange.feeds.getFeedUrl('tag', value)).toBeUndefined()
+      expect(stackExchange.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a question', () => {
@@ -216,7 +216,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://askubuntu.com/feeds/question/282319'
 
-      expect(stackExchange.feeds.getFeedUrl('question', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('question', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a user', () => {
@@ -227,7 +227,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://askubuntu.com/feeds/user/1193941'
 
-      expect(stackExchange.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should build the starred messages feed of a chat room', () => {
@@ -238,7 +238,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://chat.stackexchange.com/feeds/rooms/starred/12345'
 
-      expect(stackExchange.feeds.getFeedUrl('chat-starred', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('chat-starred', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an Area 51 proposal', () => {
@@ -249,7 +249,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://area51.stackexchange.com/feeds/proposal/12345'
 
-      expect(stackExchange.feeds.getFeedUrl('proposal', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('proposal', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a network tag set', () => {
@@ -261,7 +261,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://stackexchange.com/feeds/tagsets/12345/example'
 
-      expect(stackExchange.feeds.getFeedUrl('tagset', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('tagset', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a collective', () => {
@@ -272,7 +272,7 @@ describe('stackExchange', () => {
       }
       const expected = 'https://stackoverflow.com/feeds/collectives/aws'
 
-      expect(stackExchange.feeds.getFeedUrl('collective', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('collective', { values: value })).toBe(expected)
     })
 
     it('should build the newest questions feed', () => {
@@ -282,13 +282,13 @@ describe('stackExchange', () => {
       }
       const expected = 'https://askubuntu.com/feeds'
 
-      expect(stackExchange.feeds.getFeedUrl('newest', value)).toBe(expected)
+      expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the newest questions feed without a host', () => {
       const value = {}
 
-      expect(stackExchange.feeds.getFeedUrl('newest', value)).toBeUndefined()
+      expect(stackExchange.feeds.getFeedUrl('newest', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the question feed of an id that is not digits', () => {
@@ -298,7 +298,7 @@ describe('stackExchange', () => {
         questionId: 'ask',
       }
 
-      expect(stackExchange.feeds.getFeedUrl('question', value)).toBeUndefined()
+      expect(stackExchange.feeds.getFeedUrl('question', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the user feed of an id that is not digits', () => {
@@ -308,7 +308,7 @@ describe('stackExchange', () => {
         userId: 'alice',
       }
 
-      expect(stackExchange.feeds.getFeedUrl('user', value)).toBeUndefined()
+      expect(stackExchange.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
   })
 
@@ -327,7 +327,7 @@ describe('stackExchange', () => {
         hint: { key: 'stackexchange:tag' },
       }
 
-      expect(stackExchange.feeds.getFeedSpellings('tag', value)).toEqual(expected)
+      expect(stackExchange.feeds.getFeedSpellings('tag', { values: value })).toEqual(expected)
     })
   })
 
@@ -341,7 +341,7 @@ describe('stackExchange', () => {
       const expected = 'https://stackoverflow.com/feeds/tag/javascript?sort=active'
       const pageFeeds = stackExchange.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should build the newest questions feed under the scheme of an http page', () => {

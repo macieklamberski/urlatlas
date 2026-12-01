@@ -93,13 +93,13 @@ describe('ausha', () => {
       const value = { feedId: 'abc123' }
       const expected = 'https://feed.ausha.co/abc123'
 
-      expect(ausha.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(ausha.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a feed id', () => {
       const value = {}
 
-      expect(ausha.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(ausha.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

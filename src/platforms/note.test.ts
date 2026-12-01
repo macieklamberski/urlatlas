@@ -148,20 +148,20 @@ describe('note', () => {
       const value = { tag: 'AI' }
       const expected = 'https://note.com/hashtag/AI/rss'
 
-      expect(note.feeds.getFeedUrl('hashtag', value)).toBe(expected)
+      expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII hashtag', () => {
       const value = { tag: '松屋' }
       const expected = 'https://note.com/hashtag/%E6%9D%BE%E5%B1%8B/rss'
 
-      expect(note.feeds.getFeedUrl('hashtag', value)).toBe(expected)
+      expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the hashtag feed without a tag', () => {
       const value = {}
 
-      expect(note.feeds.getFeedUrl('hashtag', value)).toBeUndefined()
+      expect(note.feeds.getFeedUrl('hashtag', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a magazine', () => {
@@ -171,32 +171,32 @@ describe('note', () => {
       }
       const expected = 'https://note.com/notemag/m/m7244518f06ae/rss'
 
-      expect(note.feeds.getFeedUrl('magazine', value)).toBe(expected)
+      expect(note.feeds.getFeedUrl('magazine', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the magazine feed without a magazine', () => {
       const value = { username: 'notemag' }
 
-      expect(note.feeds.getFeedUrl('magazine', value)).toBeUndefined()
+      expect(note.feeds.getFeedUrl('magazine', { values: value })).toBeUndefined()
     })
 
     it('should build the blog feed of a user', () => {
       const value = { username: 'bob_smith' }
       const expected = 'https://note.com/bob_smith/rss'
 
-      expect(note.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(note.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed of a file in place of the username', () => {
       const value = { username: 'robots.txt' }
 
-      expect(note.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(note.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a username', () => {
       const value = {}
 
-      expect(note.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(note.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -217,7 +217,7 @@ describe('note', () => {
         hint: { key: 'note:hashtag' },
       }
 
-      expect(note.feeds.getFeedSpellings('hashtag', value)).toEqual(expected)
+      expect(note.feeds.getFeedSpellings('hashtag', { values: value })).toEqual(expected)
     })
 
     it('should return the magazine feed on note.com and on note.mu', () => {
@@ -233,7 +233,7 @@ describe('note', () => {
         hint: { key: 'note:magazine' },
       }
 
-      expect(note.feeds.getFeedSpellings('magazine', value)).toEqual(expected)
+      expect(note.feeds.getFeedSpellings('magazine', { values: value })).toEqual(expected)
     })
 
     it('should return the blog feed on note.com and on note.mu', () => {
@@ -243,7 +243,7 @@ describe('note', () => {
         hint: { key: 'note:blog' },
       }
 
-      expect(note.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(note.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
   })
 

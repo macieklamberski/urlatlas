@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['velog.io', 'www.velog.io'] }
@@ -21,8 +21,8 @@ const pages = pageRows([
   { key: 'home', main: 'https://velog.io{/tail*}' },
 ])
 
-export const velog = {
+export const velog = definePlatform({
   hosts,
   feeds: defineFeedUrls('velog', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

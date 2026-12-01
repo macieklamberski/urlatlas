@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A wiki runs on its own domain, under its install path, and is known only by its marker, so its
@@ -14,7 +14,7 @@ const feeds = feedRows([
 
 const pages = pageRows([])
 
-export const dokuwiki = {
+export const dokuwiki = definePlatform({
   feeds: defineFeedUrls('dokuwiki', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

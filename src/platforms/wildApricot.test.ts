@@ -126,7 +126,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://example.com/page-12345/BlogPost/67890/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an events module under a base', () => {
@@ -138,7 +138,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://example.com/page-12345/EventModule/67890/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('events', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a blog module under its path', () => {
@@ -149,7 +149,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://example.com/news/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an events module under its path', () => {
@@ -160,7 +160,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://example.com/Events/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('events', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a module under a path of several segments', () => {
@@ -171,7 +171,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://example.com/about/news/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed of an empty path', () => {
@@ -181,7 +181,7 @@ describe('wildApricot', () => {
         path: [],
       }
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a blog on the home page under the root', () => {
@@ -191,7 +191,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://example.com/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
@@ -203,7 +203,7 @@ describe('wildApricot', () => {
       }
       const expected = 'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS'
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a module id', () => {
@@ -213,7 +213,7 @@ describe('wildApricot', () => {
         page: '12345',
       }
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the events feed without a page id', () => {
@@ -223,7 +223,7 @@ describe('wildApricot', () => {
         id: '67890',
       }
 
-      expect(wildApricot.feeds.getFeedUrl('events', value)).toBeUndefined()
+      expect(wildApricot.feeds.getFeedUrl('events', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a host', () => {
@@ -232,13 +232,13 @@ describe('wildApricot', () => {
         id: '67890',
       }
 
-      expect(wildApricot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(wildApricot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the page feed of an id without the page of a site', () => {
       const value = { page: '12345' }
 
-      expect(wildApricot.feeds.getFeedUrl('page', value)).toBeUndefined()
+      expect(wildApricot.feeds.getFeedUrl('page', { values: value })).toBeUndefined()
     })
   })
 
@@ -255,7 +255,7 @@ describe('wildApricot', () => {
         hint: { key: 'wild-apricot:events' },
       }
 
-      expect(wildApricot.feeds.getFeedEntry('events', value)).toEqual(expected)
+      expect(wildApricot.feeds.getFeedEntry('events', { values: value })).toEqual(expected)
     })
   })
 
@@ -269,7 +269,7 @@ describe('wildApricot', () => {
       const expected = 'https://alice.wildapricot.org/page-12345/BlogPost/67890/RSS'
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should build the feed of an events module of a site on a custom domain', () => {
@@ -281,7 +281,7 @@ describe('wildApricot', () => {
       const expected = 'http://example.org/page-12345/EventModule/67890/RSS'
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('events', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('events', { values: params })).toBe(expected)
     })
 
     it('should build the feed of a page under its id', () => {
@@ -290,7 +290,7 @@ describe('wildApricot', () => {
       const expected = 'https://alice.wildapricot.org/page-12345/RSS'
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http page in its feed', () => {
@@ -299,7 +299,7 @@ describe('wildApricot', () => {
       const expected = 'http://example.org/page-12345/RSS'
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page', { values: params })).toBe(expected)
     })
   })
 
@@ -316,7 +316,7 @@ describe('wildApricot', () => {
       }
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('page', { values: params })).toEqual(expected)
     })
 
     it('should return the feed of a page under its path without its id', () => {
@@ -328,7 +328,7 @@ describe('wildApricot', () => {
       }
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('page', { values: params })).toEqual(expected)
     })
 
     it('should build the root spelling alone under a path given as a list of segments', () => {
@@ -340,7 +340,7 @@ describe('wildApricot', () => {
       }
       const pageFeeds = wildApricot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('page', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('page', { values: params })).toEqual(expected)
     })
   })
 

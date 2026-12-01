@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A site is known only by its markup, so its feeds are built under the portal or folder URL the
@@ -28,7 +28,7 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}' },
 ])
 
-export const plone = {
+export const plone = definePlatform({
   feeds: defineFeedUrls('plone', feeds),
   pages: definePageUrls(pages, { lenient: { fixedCase: true, trailingSlash: true } }),
-} satisfies Platform
+})

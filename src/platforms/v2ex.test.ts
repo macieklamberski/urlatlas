@@ -124,53 +124,53 @@ describe('v2ex', () => {
       const value = { node: 'markdown' }
       const expected = 'https://www.v2ex.com/feed/markdown.xml'
 
-      expect(v2ex.feeds.getFeedUrl('node', value)).toBe(expected)
+      expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
     })
 
     it('should encode a space and a slash in a node', () => {
       const value = { node: 'a b/c' }
       const expected = 'https://www.v2ex.com/feed/a%20b%2Fc.xml'
 
-      expect(v2ex.feeds.getFeedUrl('node', value)).toBe(expected)
+      expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the node feed without a node', () => {
       const value = {}
 
-      expect(v2ex.feeds.getFeedUrl('node', value)).toBeUndefined()
+      expect(v2ex.feeds.getFeedUrl('node', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a member', () => {
       const value = { username: 'bob1993' }
       const expected = 'https://www.v2ex.com/feed/member/bob1993.xml'
 
-      expect(v2ex.feeds.getFeedUrl('member', value)).toBe(expected)
+      expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a username', () => {
       const value = { username: 'bob 1993' }
       const expected = 'https://www.v2ex.com/feed/member/bob%201993.xml'
 
-      expect(v2ex.feeds.getFeedUrl('member', value)).toBe(expected)
+      expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the member feed without a username', () => {
       const value = {}
 
-      expect(v2ex.feeds.getFeedUrl('member', value)).toBeUndefined()
+      expect(v2ex.feeds.getFeedUrl('member', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a tab', () => {
       const value = { tab: 'qna' }
       const expected = 'https://www.v2ex.com/feed/tab/qna.xml'
 
-      expect(v2ex.feeds.getFeedUrl('tab', value)).toBe(expected)
+      expect(v2ex.feeds.getFeedUrl('tab', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tab feed without a tab', () => {
       const value = {}
 
-      expect(v2ex.feeds.getFeedUrl('tab', value)).toBeUndefined()
+      expect(v2ex.feeds.getFeedUrl('tab', { values: value })).toBeUndefined()
     })
 
     it('should build the index feed', () => {
@@ -188,7 +188,7 @@ describe('v2ex', () => {
         hint: { key: 'v2ex:member' },
       }
 
-      expect(v2ex.feeds.getFeedEntry('member', value)).toEqual(expected)
+      expect(v2ex.feeds.getFeedEntry('member', { values: value })).toEqual(expected)
     })
   })
 

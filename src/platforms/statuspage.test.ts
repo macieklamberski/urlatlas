@@ -78,7 +78,7 @@ describe('statuspage', () => {
       const expected = 'https://example.statuspage.io/history.rss'
       const pageFeeds = statuspage.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom history feed of the status page an incident is on', () => {
@@ -87,7 +87,7 @@ describe('statuspage', () => {
       const expected = 'https://example.statuspage.io/history.atom'
       const pageFeeds = statuspage.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS history feed of a status page on a custom domain', () => {
@@ -96,7 +96,7 @@ describe('statuspage', () => {
       const expected = 'https://status.example.com/history.rss'
       const pageFeeds = statuspage.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme of an http status page', () => {
@@ -105,13 +105,14 @@ describe('statuspage', () => {
       const expected = 'http://example.org/history.atom'
       const pageFeeds = statuspage.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined without a page', () => {
       const value = {}
+      const feedUrl = statuspage.feeds.getFeedUrl('history', { values: value, format: 'rss' })
 
-      expect(statuspage.feeds.getFeedUrl('history', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -125,7 +126,9 @@ describe('statuspage', () => {
       }
       const pageFeeds = statuspage.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('history', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('history', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

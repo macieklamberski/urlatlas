@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
@@ -150,7 +150,7 @@ const pages = pageRows([
   { key: 'other', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const youtube = {
+export const youtube = definePlatform({
   hosts,
   feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
   pages: definePageUrls(pages, {
@@ -158,4 +158,4 @@ export const youtube = {
     checks: pageChecks,
     lenient: { trailingSlash: true },
   }),
-} satisfies Platform
+})

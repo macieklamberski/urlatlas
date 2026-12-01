@@ -1,7 +1,7 @@
 import { isLocale } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -42,8 +42,8 @@ const pages = pageRows([
   { key: 'officialBlog', main: 'https://lichess.org/blog' },
 ])
 
-export const lichess = {
+export const lichess = definePlatform({
   hosts,
   feeds: defineFeedUrls('lichess', feeds, { checks }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['ameblo.jp', 'www.ameblo.jp'] }
@@ -35,8 +35,8 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
-export const ameblo = {
+export const ameblo = definePlatform({
   hosts,
   feeds: defineFeedUrls('ameblo', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

@@ -96,20 +96,20 @@ describe('smeBlog', () => {
       const value = { username: 'alice' }
       const expected = 'https://blog.sme.sk/alice/rss'
 
-      expect(smeBlog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a username', () => {
       const value = { username: 'alice novak' }
       const expected = 'https://blog.sme.sk/alice%20novak/rss'
 
-      expect(smeBlog.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(smeBlog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(smeBlog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -121,7 +121,7 @@ describe('smeBlog', () => {
         hint: { key: 'sme-blog:posts' },
       }
 
-      expect(smeBlog.feeds.getFeedEntry('posts', value)).toEqual(expected)
+      expect(smeBlog.feeds.getFeedEntry('posts', { values: value })).toEqual(expected)
     })
   })
 

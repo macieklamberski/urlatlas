@@ -24,7 +24,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/feed.php'
 
-      expect(dokuwiki.feeds.getFeedUrl('recent-changes', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
     it('should build the recent changes feed under a base', () => {
@@ -35,7 +35,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/tools/dokuwiki/feed.php'
 
-      expect(dokuwiki.feeds.getFeedUrl('recent-changes', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -46,13 +46,13 @@ describe('dokuwiki', () => {
       }
       const expected = 'http://example.org/wiki/feed.php'
 
-      expect(dokuwiki.feeds.getFeedUrl('recent-changes', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the recent changes feed without a host', () => {
       const value = {}
 
-      expect(dokuwiki.feeds.getFeedUrl('recent-changes', value)).toBeUndefined()
+      expect(dokuwiki.feeds.getFeedUrl('recent-changes', { values: value })).toBeUndefined()
     })
 
     it('should build the changes feed of a namespace', () => {
@@ -64,7 +64,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/wiki/feed.php?ns=manual'
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
     })
 
     it('should keep the colon of a nested namespace', () => {
@@ -75,7 +75,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/feed.php?ns=de:wiki'
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII namespace', () => {
@@ -86,7 +86,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/feed.php?ns=%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B'
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the namespace feed without a namespace', () => {
@@ -95,13 +95,13 @@ describe('dokuwiki', () => {
         host: 'example.com',
       }
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace', value)).toBeUndefined()
+      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the namespace feed without a host', () => {
       const value = { namespace: 'manual' }
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace', value)).toBeUndefined()
+      expect(dokuwiki.feeds.getFeedUrl('namespace', { values: value })).toBeUndefined()
     })
 
     it('should build the pages feed of a namespace', () => {
@@ -113,7 +113,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/wiki/feed.php?mode=list&ns=manual'
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
     })
 
     it('should keep the colon of a nested namespace in its pages feed', () => {
@@ -124,7 +124,7 @@ describe('dokuwiki', () => {
       }
       const expected = 'https://example.com/feed.php?mode=list&ns=de:wiki'
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', value)).toBe(expected)
+      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the namespace pages feed without a namespace', () => {
@@ -133,7 +133,7 @@ describe('dokuwiki', () => {
         host: 'example.com',
       }
 
-      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', value)).toBeUndefined()
+      expect(dokuwiki.feeds.getFeedUrl('namespace-pages', { values: value })).toBeUndefined()
     })
   })
 
@@ -150,7 +150,7 @@ describe('dokuwiki', () => {
         hint: { key: 'dokuwiki:namespace' },
       }
 
-      expect(dokuwiki.feeds.getFeedEntry('namespace', value)).toEqual(expected)
+      expect(dokuwiki.feeds.getFeedEntry('namespace', { values: value })).toEqual(expected)
     })
 
     it('should return the pages feed of a namespace with its hint', () => {
@@ -165,7 +165,7 @@ describe('dokuwiki', () => {
         hint: { key: 'dokuwiki:namespace-pages' },
       }
 
-      expect(dokuwiki.feeds.getFeedEntry('namespace-pages', value)).toEqual(expected)
+      expect(dokuwiki.feeds.getFeedEntry('namespace-pages', { values: value })).toEqual(expected)
     })
   })
 
@@ -189,7 +189,7 @@ describe('dokuwiki', () => {
       const expected = 'https://example.com/wiki/feed.php?ns=manual'
       const pageFeeds = dokuwiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('namespace', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('namespace', { values: params })).toBe(expected)
     })
   })
 

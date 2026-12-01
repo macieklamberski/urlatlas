@@ -44,7 +44,9 @@ describe('mediawiki', () => {
       }
       const expected = 'https://example.com/w/index.php?title=Main_Page&action=history&feed=atom'
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBe(expected)
+      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the history feed of a page under the origin', () => {
@@ -55,7 +57,9 @@ describe('mediawiki', () => {
       }
       const expected = 'https://example.com/index.php?title=Main_Page&action=history&feed=atom'
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBe(expected)
+      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should keep a namespace colon and encode a space in a title', () => {
@@ -68,7 +72,9 @@ describe('mediawiki', () => {
       const expected =
         'https://example.com/w/index.php?title=Talk:Main%20Page&action=history&feed=atom'
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBe(expected)
+      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should keep parentheses in a title', () => {
@@ -81,7 +87,9 @@ describe('mediawiki', () => {
       const expected =
         'https://example.com/w/index.php?title=Atom_(web_standard)&action=history&feed=atom'
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBe(expected)
+      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should keep a slash and encode quotes in a title', () => {
@@ -94,7 +102,9 @@ describe('mediawiki', () => {
       const expected =
         'https://example.com/w/index.php?title=AC/DC_%22Live%22&action=history&feed=atom'
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBe(expected)
+      expect(mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the history feed without a title', () => {
@@ -103,14 +113,16 @@ describe('mediawiki', () => {
         host: 'example.com',
         base: ['w'],
       }
+      const feedUrl = mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the history feed without a host', () => {
       const value = { title: 'Main_Page' }
+      const feedUrl = mediawiki.feeds.getFeedUrl('history', { values: value, format: 'atom' })
 
-      expect(mediawiki.feeds.getFeedUrl('history', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the recent changes feed under a script path', () => {
@@ -121,13 +133,19 @@ describe('mediawiki', () => {
       }
       const expected = 'https://example.com/w/index.php?title=Special:RecentChanges&feed=atom'
 
-      expect(mediawiki.feeds.getFeedUrl('recent-changes', value, 'atom')).toBe(expected)
+      expect(mediawiki.feeds.getFeedUrl('recent-changes', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the recent changes feed without a host', () => {
       const value = {}
+      const feedUrl = mediawiki.feeds.getFeedUrl('recent-changes', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(mediawiki.feeds.getFeedUrl('recent-changes', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -153,7 +171,7 @@ describe('mediawiki', () => {
       const expected = 'https://example.com/index.php?title=Special:RecentChanges&feed=atom'
       const pageFeeds = mediawiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('recent-changes', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('recent-changes', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the recent changes feed with its hint under a base the caller names', () => {
@@ -165,7 +183,9 @@ describe('mediawiki', () => {
       }
       const pageFeeds = mediawiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('recent-changes', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('recent-changes', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should build the history feed with its hint under a base the caller names', () => {
@@ -180,7 +200,9 @@ describe('mediawiki', () => {
       }
       const pageFeeds = mediawiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('history', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('history', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should keep the http scheme of the page', () => {
@@ -189,7 +211,7 @@ describe('mediawiki', () => {
       const expected = 'http://example.com/index.php?title=Main_Page&action=history&feed=atom'
       const pageFeeds = mediawiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for a value that is no URL', () => {

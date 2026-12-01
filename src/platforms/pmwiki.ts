@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A wiki is known only by its markup, so its feeds are built on the script URL and claimed on no
@@ -40,7 +40,7 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/base*}' },
 ])
 
-export const pmwiki = {
+export const pmwiki = definePlatform({
   feeds: defineFeedUrls('pmwiki', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

@@ -1,7 +1,7 @@
 import { isAnyOf } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
@@ -389,7 +389,7 @@ const pages = pageRows([
   { key: 'group', main: 'https://flickr.com/groups/{id}{/tail*}' },
 ])
 
-export const flickr = {
+export const flickr = definePlatform({
   hosts,
   feeds: defineFeedUrls('flickr', feeds, {
     hosts: { exact: feedHosts },
@@ -401,4 +401,4 @@ export const flickr = {
     checks,
     lenient: { trailingSlash: true },
   }),
-} satisfies Platform
+})

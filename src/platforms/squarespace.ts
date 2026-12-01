@@ -1,7 +1,7 @@
 import type { UrlReadOptions } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { readPlusAsSpace } from '../utils/values.js'
 
@@ -136,11 +136,11 @@ const getMainFeedUrl = (url: string): string | undefined => {
     return table.getMainFeedUrl(url)
   }
 
-  return table.getFeedUrl(read.key, read.values, read.row.format)
+  return table.getFeedUrl(read.key, { values: read.values, format: read.row.format })
 }
 
-export const squarespace = {
+export const squarespace = definePlatform({
   hosts,
   feeds: { ...table, readUrl, getMainFeedUrl },
   pages: { ...pageTable, readUrl: readPageUrl },
-} satisfies Platform
+})

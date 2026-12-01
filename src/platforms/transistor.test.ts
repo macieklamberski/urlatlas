@@ -75,27 +75,27 @@ describe('transistor', () => {
       const value = { slug: 'bob-podcast' }
       const expected = 'https://feeds.transistor.fm/bob-podcast'
 
-      expect(transistor.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should keep a dot in a slug', () => {
       const value = { slug: 'alice.show' }
       const expected = 'https://feeds.transistor.fm/alice.show'
 
-      expect(transistor.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a slug', () => {
       const value = { slug: 'bob podcast' }
       const expected = 'https://feeds.transistor.fm/bob%20podcast'
 
-      expect(transistor.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a slug', () => {
       const value = {}
 
-      expect(transistor.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(transistor.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -107,7 +107,7 @@ describe('transistor', () => {
         hint: { key: 'transistor:podcast' },
       }
 
-      expect(transistor.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(transistor.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 

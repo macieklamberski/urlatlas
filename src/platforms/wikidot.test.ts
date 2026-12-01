@@ -192,7 +192,7 @@ describe('wikidot', () => {
       const expected = 'https://alice.wikidot.com/feed/forum/t-12345.xml'
       const pageFeeds = wikidot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum-thread', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum-thread', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the forum thread feed without a thread id', () => {
@@ -200,7 +200,7 @@ describe('wikidot', () => {
       const params = {}
       const pageFeeds = wikidot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum-thread', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('forum-thread', { values: params })).toBeUndefined()
     })
 
     it('should build the threads feed of a forum category', () => {
@@ -209,7 +209,7 @@ describe('wikidot', () => {
       const expected = 'https://example.com/feed/forum/ct-678.xml'
       const pageFeeds = wikidot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum-category-threads', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum-category-threads', { values: params })).toBe(expected)
     })
 
     it('should build the posts feed of a forum category', () => {
@@ -218,13 +218,13 @@ describe('wikidot', () => {
       const expected = 'https://example.com/feed/forum/cp-678.xml'
       const pageFeeds = wikidot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum-category-posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum-category-posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined without a page', () => {
       const value = {}
 
-      expect(wikidot.feeds.getFeedUrl('site-changes', value)).toBeUndefined()
+      expect(wikidot.feeds.getFeedUrl('site-changes', { values: value })).toBeUndefined()
     })
   })
 

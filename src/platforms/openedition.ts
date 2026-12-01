@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -58,8 +58,8 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/tail*}' }])
 
-export const openedition = {
+export const openedition = definePlatform({
   hosts,
   feeds: defineFeedUrls('openedition', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

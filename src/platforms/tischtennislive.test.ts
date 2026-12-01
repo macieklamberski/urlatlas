@@ -218,7 +218,7 @@ describe('tischtennislive', () => {
       const expected =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=0'
 
-      expect(tischtennislive.feeds.getFeedUrl('group-results', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('group-results', { values: value })).toBe(expected)
     })
 
     it('should build the fixtures feed of a group', () => {
@@ -230,7 +230,7 @@ describe('tischtennislive', () => {
       const expected =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=1'
 
-      expect(tischtennislive.feeds.getFeedUrl('group-fixtures', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('group-fixtures', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the group results feed without a group', () => {
@@ -239,7 +239,7 @@ describe('tischtennislive', () => {
         host: 'musterkreis.tischtennislive.de',
       }
 
-      expect(tischtennislive.feeds.getFeedUrl('group-results', value)).toBeUndefined()
+      expect(tischtennislive.feeds.getFeedUrl('group-results', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the group id', () => {
@@ -249,7 +249,7 @@ describe('tischtennislive', () => {
         group: 'herren',
       }
 
-      expect(tischtennislive.feeds.getFeedUrl('group-results', value)).toBeUndefined()
+      expect(tischtennislive.feeds.getFeedUrl('group-results', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the league id', () => {
@@ -259,7 +259,7 @@ describe('tischtennislive', () => {
         league: 'herren',
       }
 
-      expect(tischtennislive.feeds.getFeedUrl('league-fixtures', value)).toBeUndefined()
+      expect(tischtennislive.feeds.getFeedUrl('league-fixtures', { values: value })).toBeUndefined()
     })
 
     it('should build the results feed of a league', () => {
@@ -271,7 +271,7 @@ describe('tischtennislive', () => {
       const expected =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=56789&Next=0'
 
-      expect(tischtennislive.feeds.getFeedUrl('league-results', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('league-results', { values: value })).toBe(expected)
     })
 
     it('should build the fixtures feed of a league', () => {
@@ -283,7 +283,7 @@ describe('tischtennislive', () => {
       const expected =
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=56789&Next=1'
 
-      expect(tischtennislive.feeds.getFeedUrl('league-fixtures', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('league-fixtures', { values: value })).toBe(expected)
     })
 
     it('should build the news feed of an association', () => {
@@ -293,7 +293,7 @@ describe('tischtennislive', () => {
       }
       const expected = 'https://musterkreis.tischtennislive.de/Export/RSS.aspx'
 
-      expect(tischtennislive.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of an association', () => {
@@ -303,13 +303,13 @@ describe('tischtennislive', () => {
       }
       const expected = 'http://musterkreis.tischtennislive.de/Export/RSS.aspx'
 
-      expect(tischtennislive.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the news feed without a host', () => {
       const value = { scheme: 'https' }
 
-      expect(tischtennislive.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(tischtennislive.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
 
     it('should build the dates feed of an association', () => {
@@ -319,7 +319,7 @@ describe('tischtennislive', () => {
       }
       const expected = 'https://musterkreis.tischtennislive.de/Export/RSS_Termine.aspx'
 
-      expect(tischtennislive.feeds.getFeedUrl('dates', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('dates', { values: value })).toBe(expected)
     })
 
     it('should build the documents feed of an association', () => {
@@ -329,7 +329,7 @@ describe('tischtennislive', () => {
       }
       const expected = 'https://musterkreis.tischtennislive.de/Export/RSS_Dokumente.aspx'
 
-      expect(tischtennislive.feeds.getFeedUrl('documents', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('documents', { values: value })).toBe(expected)
     })
 
     it('should build the tournaments feed of an association', () => {
@@ -339,7 +339,7 @@ describe('tischtennislive', () => {
       }
       const expected = 'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS_Turniere.aspx'
 
-      expect(tischtennislive.feeds.getFeedUrl('tournaments', value)).toBe(expected)
+      expect(tischtennislive.feeds.getFeedUrl('tournaments', { values: value })).toBe(expected)
     })
   })
 
@@ -367,7 +367,7 @@ describe('tischtennislive', () => {
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=0'
       const pageFeeds = tischtennislive.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('group-results', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('group-results', { values: params })).toBe(expected)
     })
 
     it('should build the fixtures feed of a league on the host of a page', () => {
@@ -377,7 +377,7 @@ describe('tischtennislive', () => {
         'https://musterkreis.tischtennislive.de/Export/Tischtennis/RSS.aspx?Typ=Wett&ID=56789&Next=1'
       const pageFeeds = tischtennislive.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('league-fixtures', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('league-fixtures', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the group results feed of a page without a group', () => {

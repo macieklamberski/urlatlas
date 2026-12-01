@@ -105,7 +105,7 @@ describe('instatus', () => {
       }
       const expected = 'https://example.instatus.com/history.rss'
 
-      expect(instatus.feeds.getFeedUrl('history', value, 'rss')).toBe(expected)
+      expect(instatus.feeds.getFeedUrl('history', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom history feed', () => {
@@ -115,7 +115,7 @@ describe('instatus', () => {
       }
       const expected = 'https://example.instatus.com/history.atom'
 
-      expect(instatus.feeds.getFeedUrl('history', value, 'atom')).toBe(expected)
+      expect(instatus.feeds.getFeedUrl('history', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the history feed of a page on its own domain over http', () => {
@@ -125,13 +125,13 @@ describe('instatus', () => {
       }
       const expected = 'http://status.example.com/history.rss'
 
-      expect(instatus.feeds.getFeedUrl('history', value, 'rss')).toBe(expected)
+      expect(instatus.feeds.getFeedUrl('history', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the history feed without a host', () => {
       const value = {}
 
-      expect(instatus.feeds.getFeedUrl('history', value, 'rss')).toBeUndefined()
+      expect(instatus.feeds.getFeedUrl('history', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -153,7 +153,9 @@ describe('instatus', () => {
         },
       }
 
-      expect(instatus.feeds.getFeedSpellings('history', value, 'rss')).toEqual(expected)
+      expect(instatus.feeds.getFeedSpellings('history', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return undefined for a code that names no language', () => {
@@ -162,8 +164,12 @@ describe('instatus', () => {
         host: 'example.instatus.com',
         language: 'xx',
       }
+      const spellings = instatus.feeds.getFeedSpellings('history', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(instatus.feeds.getFeedSpellings('history', value, 'atom')).toBeUndefined()
+      expect(spellings).toBeUndefined()
     })
   })
 
@@ -173,7 +179,7 @@ describe('instatus', () => {
       const expected = 'https://status.example.com/history.rss'
       const pageFeeds = instatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the history feed without the language of a translated page', () => {
@@ -181,7 +187,7 @@ describe('instatus', () => {
       const expected = 'https://status.example.com/history.atom'
       const pageFeeds = instatus.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('history', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('history', { format: 'atom' })).toBe(expected)
     })
   })
 

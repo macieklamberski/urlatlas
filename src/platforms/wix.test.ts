@@ -143,7 +143,7 @@ describe('wix', () => {
       }
       const expected = 'https://alice.wixsite.com/mysite/blog-feed.xml'
 
-      expect(wix.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the site path', () => {
@@ -154,7 +154,7 @@ describe('wix', () => {
       }
       const expected = 'https://alice.wixsite.com/my%20site/blog-feed.xml'
 
-      expect(wix.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed at the root of a site without a site path', () => {
@@ -164,13 +164,13 @@ describe('wix', () => {
       }
       const expected = 'https://www.example.com/blog-feed.xml'
 
-      expect(wix.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a host', () => {
       const value = {}
 
-      expect(wix.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(wix.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -186,7 +186,7 @@ describe('wix', () => {
         hint: { key: 'wix:blog' },
       }
 
-      expect(wix.feeds.getFeedEntry('blog', value)).toEqual(expected)
+      expect(wix.feeds.getFeedEntry('blog', { values: value })).toEqual(expected)
     })
   })
 
@@ -197,7 +197,7 @@ describe('wix', () => {
       const expected = 'https://alice.wixsite.com/mysite/blog-feed.xml'
       const pageFeeds = wix.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should build the blog feed under the site path of a Wix Studio free site page', () => {
@@ -206,7 +206,7 @@ describe('wix', () => {
       const expected = 'https://alice.wixstudio.com/mysite/blog-feed.xml'
       const pageFeeds = wix.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should build the blog feed at the root of a page on its own domain', () => {

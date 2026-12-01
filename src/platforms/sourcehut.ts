@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['git.sr.ht'] }
@@ -31,8 +31,8 @@ const pages = pageRows([
   },
 ])
 
-export const sourcehut = {
+export const sourcehut = definePlatform({
   hosts,
   feeds: defineFeedUrls('sourcehut', feeds, { checks }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

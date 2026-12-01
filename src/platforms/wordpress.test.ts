@@ -972,8 +972,13 @@ describe('wordpress', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/feed/'
+      const feedUrl = wordpress.feeds.getFeedUrl('posts', {
+        values: value,
+        format: 'rss',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('posts', value, 'rss', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the Atom posts feed of a site', () => {
@@ -982,8 +987,13 @@ describe('wordpress', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/feed/atom/'
+      const feedUrl = wordpress.feeds.getFeedUrl('posts', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('posts', value, 'atom', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the RDF posts feed of a site', () => {
@@ -992,8 +1002,13 @@ describe('wordpress', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/feed/rdf/'
+      const feedUrl = wordpress.feeds.getFeedUrl('posts', {
+        values: value,
+        format: 'rdf',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('posts', value, 'rdf', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the posts feed under a base with a site path', () => {
@@ -1003,14 +1018,19 @@ describe('wordpress', () => {
         base: ['blog'],
       }
       const expected = 'http://example.org/blog/feed/atom/'
+      const feedUrl = wordpress.feeds.getFeedUrl('posts', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('posts', value, 'atom', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
 
-      expect(wordpress.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(wordpress.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS comments feed of a site', () => {
@@ -1019,8 +1039,13 @@ describe('wordpress', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/comments/feed/'
+      const feedUrl = wordpress.feeds.getFeedUrl('comments', {
+        values: value,
+        format: 'rss',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('comments', value, 'rss', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the Atom comments feed of a site', () => {
@@ -1029,8 +1054,13 @@ describe('wordpress', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/comments/feed/atom/'
+      const feedUrl = wordpress.feeds.getFeedUrl('comments', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('comments', value, 'atom', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it.each(archiveFeedCases)(
@@ -1042,7 +1072,9 @@ describe('wordpress', () => {
           path: '/category/news',
         }
 
-        expect(wordpress.feeds.getFeedUrl(key, value, format, 'site')).toBe(expected)
+        expect(wordpress.feeds.getFeedUrl(key, { values: value, format, variant: 'site' })).toBe(
+          expected,
+        )
       },
     )
 
@@ -1053,8 +1085,13 @@ describe('wordpress', () => {
         path: 'category/news/local',
       }
       const expected = 'https://example.com/category/news/local/feed/'
+      const feedUrl = wordpress.feeds.getFeedUrl('category', {
+        values: value,
+        format: 'rss',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('category', value, 'rss', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should keep a percent-encoded category path as written', () => {
@@ -1064,8 +1101,13 @@ describe('wordpress', () => {
         path: '/category/caf%C3%A9',
       }
       const expected = 'https://example.com/category/caf%C3%A9/feed/atom/'
+      const feedUrl = wordpress.feeds.getFeedUrl('category', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('category', value, 'atom', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should encode a category path with spaces and non-ASCII letters', () => {
@@ -1075,8 +1117,13 @@ describe('wordpress', () => {
         path: '/category/café au lait',
       }
       const expected = 'https://example.com/category/caf%C3%A9%20au%20lait/feed/atom/'
+      const feedUrl = wordpress.feeds.getFeedUrl('category', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('category', value, 'atom', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the category feed without a path', () => {
@@ -1084,8 +1131,13 @@ describe('wordpress', () => {
         scheme: 'https',
         host: 'example.com',
       }
+      const feedUrl = wordpress.feeds.getFeedUrl('category', {
+        values: value,
+        format: 'rss',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('category', value, 'rss', 'site')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it.each(tenantFeedCases)(
@@ -1094,7 +1146,7 @@ describe('wordpress', () => {
         const value = 'https://example.wordpress.com/about/'
         const pageFeeds = wordpress.feeds.forSite(value)
 
-        expect(pageFeeds?.getFeedUrl(key, params, format)).toBe(expected)
+        expect(pageFeeds?.getFeedUrl(key, { values: params, format })).toBe(expected)
       },
     )
 
@@ -1102,8 +1154,9 @@ describe('wordpress', () => {
       const value = 'https://example.hypotheses.org/about/'
       const params = { date: '2024' }
       const pageFeeds = wordpress.feeds.forSite(value)
+      const feedUrl = pageFeeds?.getFeedUrl('date-archive', { values: params, format: 'rss' })
 
-      expect(pageFeeds?.getFeedUrl('date-archive', params, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the date archive of a year under /date/ on hypotheses.org', () => {
@@ -1112,7 +1165,9 @@ describe('wordpress', () => {
       const expected = 'https://example.hypotheses.org/date/2024/feed/'
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('date-archive', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('date-archive', { values: params, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the post comments feed of a hypotheses.org post id of four digits', () => {
@@ -1121,7 +1176,9 @@ describe('wordpress', () => {
       const expected = 'https://example.hypotheses.org/1009/feed/'
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should keep the http scheme of a tenant page', () => {
@@ -1130,7 +1187,7 @@ describe('wordpress', () => {
       const expected = 'http://example.unblog.fr/tag/news/feed/'
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it.each(feedRefusedValueCases)(
@@ -1139,7 +1196,7 @@ describe('wordpress', () => {
         const value = 'https://example.wordpress.com/about/'
         const pageFeeds = wordpress.feeds.forSite(value)
 
-        expect(pageFeeds?.getFeedUrl(key, params, 'rss')).toBeUndefined()
+        expect(pageFeeds?.getFeedUrl(key, { values: params, format: 'rss' })).toBeUndefined()
       },
     )
 
@@ -1149,7 +1206,7 @@ describe('wordpress', () => {
       const expected = 'https://example.wordpress.com/category/feed/feed/'
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the category feed of a tenant page from a root and a path', () => {
@@ -1161,8 +1218,13 @@ describe('wordpress', () => {
       }
       const expected = 'https://example.wordpress.com/category/news/feed/'
       const pageFeeds = wordpress.feeds.forSite(value)
+      const feedUrl = pageFeeds?.getFeedUrl('category', {
+        values: params,
+        format: 'rss',
+        variant: 'site',
+      })
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
   })
 
@@ -1180,8 +1242,13 @@ describe('wordpress', () => {
           format: 'atom',
         },
       }
+      const entry = wordpress.feeds.getFeedEntry('tag', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedEntry('tag', value, 'atom', 'site')).toEqual(expected)
+      expect(entry).toEqual(expected)
     })
   })
 
@@ -1193,8 +1260,13 @@ describe('wordpress', () => {
           scheme: 'https',
           host: 'example.com',
         }
+        const spellings = wordpress.feeds.getFeedSpellings(key, {
+          values: value,
+          format,
+          variant: 'site',
+        })
 
-        expect(wordpress.feeds.getFeedSpellings(key, value, format, 'site')).toEqual(expected)
+        expect(spellings).toEqual(expected)
       },
     )
 
@@ -1206,8 +1278,13 @@ describe('wordpress', () => {
           host: 'example.com',
           path: '/category/news/local',
         }
+        const spellings = wordpress.feeds.getFeedSpellings(key, {
+          values: value,
+          format,
+          variant: 'site',
+        })
 
-        expect(wordpress.feeds.getFeedSpellings(key, value, format, 'site')).toEqual(expected)
+        expect(spellings).toEqual(expected)
       },
     )
 
@@ -1223,8 +1300,13 @@ describe('wordpress', () => {
           format: 'atom',
         },
       }
+      const spellings = wordpress.feeds.getFeedSpellings('posts', {
+        values: value,
+        format: 'atom',
+        variant: 'site',
+      })
 
-      expect(wordpress.feeds.getFeedSpellings('posts', value, 'atom', 'site')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
   })
 
@@ -1234,7 +1316,7 @@ describe('wordpress', () => {
       const expected = 'https://example.wordpress.com/feed/atom/'
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the category feed under a base passed for a page', () => {
@@ -1247,8 +1329,13 @@ describe('wordpress', () => {
       }
       const expected = 'https://example.com/blog/category/news/feed/'
       const pageFeeds = wordpress.feeds.forSite(value)
+      const feedUrl = pageFeeds?.getFeedUrl('category', {
+        values: params,
+        format: 'rss',
+        variant: 'site',
+      })
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss', 'site')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build no /feed/rss/ spelling of the posts feed on hypotheses.org', () => {
@@ -1267,7 +1354,7 @@ describe('wordpress', () => {
       }
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', {}, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { format: 'rss' })).toEqual(expected)
     })
 
     it('should build no /comments/feed/rss/ spelling of the comments feed on hypotheses.org', () => {
@@ -1285,7 +1372,7 @@ describe('wordpress', () => {
       }
       const pageFeeds = wordpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('comments', {}, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('comments', { format: 'rss' })).toEqual(expected)
     })
   })
 
@@ -1355,16 +1442,24 @@ describe('wordpress', () => {
       const value = 'https://example.wordpress.com/category/news/local/page/2/'
       const page = wordpress.pages.readUrl(value)
       const expected = 'https://example.wordpress.com/category/news/local/feed/'
+      const feedUrl = wordpress.feeds.getFeedUrl('category', {
+        values: page?.values ?? {},
+        format: 'rss',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('category', page?.values ?? {}, 'rss')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the comments feed of the post an AMP page names', () => {
       const value = 'https://example.wordpress.com/2024/05/a-post/amp/'
       const page = wordpress.pages.readUrl(value)
       const expected = 'https://example.wordpress.com/2024/05/a-post/feed/'
+      const feedUrl = wordpress.feeds.getFeedUrl('post-comments', {
+        values: page?.values ?? {},
+        format: 'rss',
+      })
 
-      expect(wordpress.feeds.getFeedUrl('post-comments', page?.values ?? {}, 'rss')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
   })
 })

@@ -89,7 +89,7 @@ describe('misskey', () => {
         host: 'example.com',
         username: 'alice',
       }
-      const value = misskey.feeds.getFeedUrl('posts', params, 'atom')
+      const value = misskey.feeds.getFeedUrl('posts', { values: params, format: 'atom' })
       const expected = 'https://example.com/@alice.atom'
 
       expect(value).toBe(expected)
@@ -101,7 +101,7 @@ describe('misskey', () => {
         host: 'example.com',
         username: 'alice',
       }
-      const value = misskey.feeds.getFeedUrl('posts', params, 'rss')
+      const value = misskey.feeds.getFeedUrl('posts', { values: params, format: 'rss' })
       const expected = 'https://example.com/@alice.rss'
 
       expect(value).toBe(expected)
@@ -113,14 +113,17 @@ describe('misskey', () => {
         host: 'example.com',
         username: 'alice',
       }
-      const value = misskey.feeds.getFeedUrl('posts', params, 'json')
+      const value = misskey.feeds.getFeedUrl('posts', { values: params, format: 'json' })
       const expected = 'https://example.com/@alice.json'
 
       expect(value).toBe(expected)
     })
 
     it('should return undefined for a profile feed without a host', () => {
-      const value = misskey.feeds.getFeedUrl('posts', { username: 'alice' }, 'atom')
+      const value = misskey.feeds.getFeedUrl('posts', {
+        values: { username: 'alice' },
+        format: 'atom',
+      })
 
       expect(value).toBeUndefined()
     })
@@ -135,7 +138,7 @@ describe('misskey', () => {
       }
       const feed = misskey.feeds
         .forSite(value)
-        ?.getFeedEntry('posts', { username: 'alice' }, 'atom')
+        ?.getFeedEntry('posts', { values: { username: 'alice' }, format: 'atom' })
 
       expect(feed).toEqual(expected)
     })
@@ -146,7 +149,9 @@ describe('misskey', () => {
         uri: 'https://example.com/@alice.rss',
         hint: { key: 'misskey:posts', format: 'rss' },
       }
-      const feed = misskey.feeds.forSite(value)?.getFeedEntry('posts', { username: 'alice' }, 'rss')
+      const feed = misskey.feeds
+        .forSite(value)
+        ?.getFeedEntry('posts', { values: { username: 'alice' }, format: 'rss' })
 
       expect(feed).toEqual(expected)
     })
@@ -159,7 +164,7 @@ describe('misskey', () => {
       }
       const feed = misskey.feeds
         .forSite(value)
-        ?.getFeedEntry('posts', { username: 'alice' }, 'json')
+        ?.getFeedEntry('posts', { values: { username: 'alice' }, format: 'json' })
 
       expect(feed).toEqual(expected)
     })
@@ -168,7 +173,9 @@ describe('misskey', () => {
       const value = 'http://example.com/@alice'
       const params = { username: 'alice' }
       const expected = 'http://example.com/@alice.atom'
-      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = misskey.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: params, format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -177,7 +184,9 @@ describe('misskey', () => {
       const value = 'https://example.com/@alice@social.example.org'
       const params = { username: 'alice@social.example.org' }
       const expected = 'https://example.com/@alice@social.example.org.atom'
-      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = misskey.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: params, format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -186,7 +195,9 @@ describe('misskey', () => {
       const value = 'https://example.com/@first.last@social.example.org'
       const params = { username: 'first.last@social.example.org' }
       const expected = 'https://example.com/@first.last@social.example.org.rss'
-      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'rss')
+      const feedUrl = misskey.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: params, format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -195,14 +206,16 @@ describe('misskey', () => {
       const value = 'https://example.com/@alice'
       const params = { username: 'alice example' }
       const expected = 'https://example.com/@alice%20example.atom'
-      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = misskey.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: params, format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for a profile feed without a username', () => {
       const value = 'https://example.com/explore'
-      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', {}, 'atom')
+      const feedUrl = misskey.feeds.forSite(value)?.getFeedUrl('posts', { format: 'atom' })
 
       expect(feedUrl).toBeUndefined()
     })

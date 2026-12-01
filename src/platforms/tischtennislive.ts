@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -48,8 +48,8 @@ const pages = pageRows([
   { key: 'association', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const tischtennislive = {
+export const tischtennislive = definePlatform({
   hosts,
   feeds: defineFeedUrls('tischtennislive', feeds, { hosts, checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-} satisfies Platform
+})

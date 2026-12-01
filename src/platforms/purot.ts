@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['purot.net'] }
@@ -28,8 +28,8 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'wiki', main: '{scheme}://{wiki}.{domain}{/tail*}' }])
 
-export const purot = {
+export const purot = definePlatform({
   hosts,
   feeds: defineFeedUrls('purot', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
-} satisfies Platform
+})

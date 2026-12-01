@@ -199,7 +199,7 @@ describe('koha', () => {
       const expected =
         'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc'
 
-      expect(koha.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(koha.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should build the search feed of a search page in a folder with its query', () => {
@@ -212,13 +212,13 @@ describe('koha', () => {
       const expected =
         'https://example.org/opac/cgi-bin/koha/opac-search.pl?format=rss&count=50&sort_by=acqdate_dsc&q=water&q=river&idx=kw'
 
-      expect(koha.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(koha.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the search feed without a host', () => {
       const value = {}
 
-      expect(koha.feeds.getFeedUrl('search', value)).toBeUndefined()
+      expect(koha.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a list', () => {
@@ -230,7 +230,7 @@ describe('koha', () => {
       const expected =
         'https://example.org/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
 
-      expect(koha.feeds.getFeedUrl('list', value)).toBe(expected)
+      expect(koha.feeds.getFeedUrl('list', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a list of an install under a base path', () => {
@@ -243,7 +243,7 @@ describe('koha', () => {
       const expected =
         'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
 
-      expect(koha.feeds.getFeedUrl('list', value)).toBe(expected)
+      expect(koha.feeds.getFeedUrl('list', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the list feed without a shelf number', () => {
@@ -252,7 +252,7 @@ describe('koha', () => {
         host: 'example.org',
       }
 
-      expect(koha.feeds.getFeedUrl('list', value)).toBeUndefined()
+      expect(koha.feeds.getFeedUrl('list', { values: value })).toBeUndefined()
     })
 
     it('should build the comments feed', () => {
@@ -262,7 +262,7 @@ describe('koha', () => {
       }
       const expected = 'https://example.org/cgi-bin/koha/opac-showreviews.pl?format=rss'
 
-      expect(koha.feeds.getFeedUrl('comments', value)).toBe(expected)
+      expect(koha.feeds.getFeedUrl('comments', { values: value })).toBe(expected)
     })
 
     it('should build the news feed', () => {
@@ -272,13 +272,13 @@ describe('koha', () => {
       }
       const expected = 'https://example.org/cgi-bin/koha/opac-news-rss.pl'
 
-      expect(koha.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(koha.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the news feed without a host', () => {
       const value = {}
 
-      expect(koha.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(koha.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the list feed of a shelf number that is not digits', () => {
@@ -288,7 +288,7 @@ describe('koha', () => {
         shelfNumber: 'favourites',
       }
 
-      expect(koha.feeds.getFeedUrl('list', value)).toBeUndefined()
+      expect(koha.feeds.getFeedUrl('list', { values: value })).toBeUndefined()
     })
   })
 
@@ -306,7 +306,7 @@ describe('koha', () => {
         hint: { key: 'koha:search' },
       }
 
-      expect(koha.feeds.getFeedSpellings('search', value)).toEqual(expected)
+      expect(koha.feeds.getFeedSpellings('search', { values: value })).toEqual(expected)
     })
   })
 
@@ -331,7 +331,7 @@ describe('koha', () => {
         'https://example.org/opac/cgi-bin/koha/opac-shelves.pl?rss=1&op=view&shelfnumber=12'
       const pageFeeds = koha.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('list', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('list', { values: params })).toBe(expected)
     })
 
     it('should build the search feed under the scheme and host of a page', () => {

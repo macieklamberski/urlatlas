@@ -321,7 +321,7 @@ describe('jinbo', () => {
       (value, format, expected) => {
         const params = { username: 'alice' }
 
-        expect(jinbo.feeds.getFeedUrl(value, params, format)).toBe(expected)
+        expect(jinbo.feeds.getFeedUrl(value, { values: params, format })).toBe(expected)
       },
     )
 
@@ -332,7 +332,7 @@ describe('jinbo', () => {
       }
       const expected = 'https://blog.jinbo.net/alice/rss/category/5'
 
-      expect(jinbo.feeds.getFeedUrl('category', value, 'rss')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('category', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a category', () => {
@@ -342,13 +342,13 @@ describe('jinbo', () => {
       }
       const expected = 'https://blog.jinbo.net/alice/atom/category/5'
 
-      expect(jinbo.feeds.getFeedUrl('category', value, 'atom')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('category', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category id', () => {
       const value = { username: 'alice' }
 
-      expect(jinbo.feeds.getFeedUrl('category', value, 'rss')).toBeUndefined()
+      expect(jinbo.feeds.getFeedUrl('category', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the Atom feed of a tag', () => {
@@ -358,7 +358,7 @@ describe('jinbo', () => {
       }
       const expected = 'https://blog.jinbo.net/alice/atom/tag/32745'
 
-      expect(jinbo.feeds.getFeedUrl('tag', value, 'atom')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode the spaces of a tag named by text', () => {
@@ -369,7 +369,7 @@ describe('jinbo', () => {
       const expected =
         'https://blog.jinbo.net/alice/atom/tag/toward%20a%20global%20autonomous%20university'
 
-      expect(jinbo.feeds.getFeedUrl('tag', value, 'atom')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a non-ASCII tag', () => {
@@ -379,7 +379,7 @@ describe('jinbo', () => {
       }
       const expected = 'https://blog.jinbo.net/alice/atom/tag/%EC%A1%B0%EB%AF%B8'
 
-      expect(jinbo.feeds.getFeedUrl('tag', value, 'atom')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS responses feed of a post', () => {
@@ -389,7 +389,9 @@ describe('jinbo', () => {
       }
       const expected = 'https://blog.jinbo.net/alice/rss/response/1234'
 
-      expect(jinbo.feeds.getFeedUrl('post-responses', value, 'rss')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('post-responses', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom responses feed of a post', () => {
@@ -399,20 +401,22 @@ describe('jinbo', () => {
       }
       const expected = 'https://blog.jinbo.net/alice/atom/response/1234'
 
-      expect(jinbo.feeds.getFeedUrl('post-responses', value, 'atom')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('post-responses', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should escape a number sign in a username', () => {
       const value = { username: 'alice#b' }
       const expected = 'https://blog.jinbo.net/alice%23b/rss'
 
-      expect(jinbo.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(jinbo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(jinbo.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(jinbo.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -427,7 +431,7 @@ describe('jinbo', () => {
         },
       }
 
-      expect(jinbo.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+      expect(jinbo.feeds.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(expected)
     })
 
     it('should return the RSS responses feed of a post with its hint and format', () => {
@@ -443,7 +447,9 @@ describe('jinbo', () => {
         },
       }
 
-      expect(jinbo.feeds.getFeedEntry('post-responses', value, 'rss')).toEqual(expected)
+      expect(jinbo.feeds.getFeedEntry('post-responses', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 

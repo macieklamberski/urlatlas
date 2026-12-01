@@ -89,7 +89,7 @@ describe('vbulletin', () => {
       }
       const expected = 'https://example.com/external?type=rss2&nodeid=12'
 
-      expect(vbulletin.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a forum under a base', () => {
@@ -101,7 +101,7 @@ describe('vbulletin', () => {
       }
       const expected = 'https://example.com/forum/external?type=rss2&nodeid=12'
 
-      expect(vbulletin.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
@@ -110,13 +110,13 @@ describe('vbulletin', () => {
         host: 'example.com',
       }
 
-      expect(vbulletin.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the forum feed without a host', () => {
       const value = { forumId: '12' }
 
-      expect(vbulletin.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(vbulletin.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a site', () => {
@@ -126,7 +126,7 @@ describe('vbulletin', () => {
       }
       const expected = 'https://example.com/external?type=rss2'
 
-      expect(vbulletin.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(vbulletin.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -137,13 +137,13 @@ describe('vbulletin', () => {
       }
       const expected = 'http://example.org/forum/external?type=rss2'
 
-      expect(vbulletin.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(vbulletin.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(vbulletin.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(vbulletin.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -159,7 +159,7 @@ describe('vbulletin', () => {
         hint: { key: 'vbulletin:forum' },
       }
 
-      expect(vbulletin.feeds.getFeedEntry('forum', value)).toEqual(expected)
+      expect(vbulletin.feeds.getFeedEntry('forum', { values: value })).toEqual(expected)
     })
 
     it('should return the feed of a site with its hint', () => {
@@ -172,7 +172,7 @@ describe('vbulletin', () => {
         hint: { key: 'vbulletin:site' },
       }
 
-      expect(vbulletin.feeds.getFeedEntry('site', value)).toEqual(expected)
+      expect(vbulletin.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
     })
   })
 
@@ -196,7 +196,7 @@ describe('vbulletin', () => {
       const expected = 'https://example.com/forum/external?type=rss2&nodeid=12'
       const pageFeeds = vbulletin.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum', { values: params })).toBe(expected)
     })
   })
 
@@ -223,7 +223,7 @@ describe('vbulletinLegacy', () => {
       }
       const expected = 'https://example.com/external.php?type=RSS2&forumids=12'
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a forum under a base', () => {
@@ -235,7 +235,7 @@ describe('vbulletinLegacy', () => {
       }
       const expected = 'https://example.com/forum/external.php?type=RSS2&forumids=12'
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
@@ -244,7 +244,7 @@ describe('vbulletinLegacy', () => {
         host: 'example.com',
       }
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a site', () => {
@@ -254,7 +254,7 @@ describe('vbulletinLegacy', () => {
       }
       const expected = 'https://example.com/external.php?type=RSS2'
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(vbulletinLegacy.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -265,13 +265,13 @@ describe('vbulletinLegacy', () => {
       }
       const expected = 'http://example.org/forum/external.php?type=RSS2'
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(vbulletinLegacy.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(vbulletinLegacy.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -287,7 +287,7 @@ describe('vbulletinLegacy', () => {
         hint: { key: 'vbulletin:forum' },
       }
 
-      expect(vbulletinLegacy.feeds.getFeedEntry('forum', value)).toEqual(expected)
+      expect(vbulletinLegacy.feeds.getFeedEntry('forum', { values: value })).toEqual(expected)
     })
 
     it('should return the feed of a site with the hint of the platform', () => {
@@ -300,7 +300,7 @@ describe('vbulletinLegacy', () => {
         hint: { key: 'vbulletin:site' },
       }
 
-      expect(vbulletinLegacy.feeds.getFeedEntry('site', value)).toEqual(expected)
+      expect(vbulletinLegacy.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
     })
   })
 
@@ -332,7 +332,9 @@ describe('vbulletinLegacy', () => {
       const page = vbulletinLegacy.pages.readUrl(value, options)
       const expected = 'https://example.com/forum/external.php?type=RSS2&forumids=12'
 
-      expect(vbulletinLegacy.feeds.getFeedUrl('forum', page?.values ?? {})).toBe(expected)
+      expect(vbulletinLegacy.feeds.getFeedUrl('forum', { values: page?.values ?? {} })).toBe(
+        expected,
+      )
     })
   })
 })

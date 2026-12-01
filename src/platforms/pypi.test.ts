@@ -99,20 +99,20 @@ describe('pypi', () => {
       const value = { project: 'md5util' }
       const expected = 'https://pypi.org/rss/project/md5util/releases.xml'
 
-      expect(pypi.feeds.getFeedUrl('releases', value)).toBe(expected)
+      expect(pypi.feeds.getFeedUrl('releases', { values: value })).toBe(expected)
     })
 
     it('should keep a dot in a project name', () => {
       const value = { project: 'zope.interface' }
       const expected = 'https://pypi.org/rss/project/zope.interface/releases.xml'
 
-      expect(pypi.feeds.getFeedUrl('releases', value)).toBe(expected)
+      expect(pypi.feeds.getFeedUrl('releases', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the releases feed without a project', () => {
       const value = {}
 
-      expect(pypi.feeds.getFeedUrl('releases', value)).toBeUndefined()
+      expect(pypi.feeds.getFeedUrl('releases', { values: value })).toBeUndefined()
     })
 
     it('should build the new packages feed', () => {

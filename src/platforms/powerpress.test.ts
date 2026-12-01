@@ -44,7 +44,7 @@ describe('powerpress', () => {
       }
       const expected = 'https://example.com/feed/podcast/'
 
-      expect(powerpress.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(powerpress.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should build the podcast feed under a base with a base path', () => {
@@ -55,7 +55,7 @@ describe('powerpress', () => {
       }
       const expected = 'https://example.com/blog/feed/podcast/'
 
-      expect(powerpress.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(powerpress.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should build the podcast feed under a base with a trailing slash', () => {
@@ -66,13 +66,13 @@ describe('powerpress', () => {
       }
       const expected = 'https://example.com/blog/feed/podcast/'
 
-      expect(powerpress.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(powerpress.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a host', () => {
       const value = {}
 
-      expect(powerpress.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(powerpress.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -98,7 +98,7 @@ describe('powerpress', () => {
       const expected = 'https://example.com/blog/feed/podcast/'
       const pageFeeds = powerpress.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
     })
 
     it('should keep the http scheme of the page', () => {

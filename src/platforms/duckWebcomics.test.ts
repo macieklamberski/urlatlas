@@ -115,7 +115,7 @@ describe('duckWebcomics', () => {
       const expected = 'https://theduckwebcomics.com/alice_tales/rss/'
       const pageFeeds = duckWebcomics.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme and the www host of an http page', () => {
@@ -124,7 +124,7 @@ describe('duckWebcomics', () => {
       const expected = 'http://www.theduckwebcomics.com/alice_tales/rss/'
       const pageFeeds = duckWebcomics.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
     it('should write the comic in lowercase', () => {
@@ -133,7 +133,7 @@ describe('duckWebcomics', () => {
       const expected = 'https://www.theduckwebcomics.com/alice_tales/rss/'
       const pageFeeds = duckWebcomics.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a page without a comic', () => {
@@ -148,13 +148,13 @@ describe('duckWebcomics', () => {
       const params = { comic: 'favicon.ico' }
       const pageFeeds = duckWebcomics.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a comic without the page of the site', () => {
       const value = { comic: 'Alice_Tales' }
 
-      expect(duckWebcomics.feeds.getFeedUrl('comic', value)).toBeUndefined()
+      expect(duckWebcomics.feeds.getFeedUrl('comic', { values: value })).toBeUndefined()
     })
   })
 
@@ -168,7 +168,7 @@ describe('duckWebcomics', () => {
       }
       const pageFeeds = duckWebcomics.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('comic', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('comic', { values: params })).toEqual(expected)
     })
   })
 

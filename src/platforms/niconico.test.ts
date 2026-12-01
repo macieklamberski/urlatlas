@@ -117,39 +117,39 @@ describe('niconico', () => {
       const value = { channel: 'examplechannel' }
       const expected = 'https://ch.nicovideo.jp/examplechannel/video?rss=2.0'
 
-      expect(niconico.feeds.getFeedUrl('videos', value)).toBe(expected)
+      expect(niconico.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
     it('should build the live feed of a channel', () => {
       const value = { channel: 'examplechannel' }
       const expected = 'https://ch.nicovideo.jp/examplechannel/live?rss=2.0'
 
-      expect(niconico.feeds.getFeedUrl('live', value)).toBe(expected)
+      expect(niconico.feeds.getFeedUrl('live', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed of a channel', () => {
       const value = { channel: 'examplechannel' }
       const expected = 'https://ch.nicovideo.jp/examplechannel/blomaga/nico/feed'
 
-      expect(niconico.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(niconico.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the videos feed without a channel', () => {
       const value = {}
 
-      expect(niconico.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(niconico.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the live feed without a channel', () => {
       const value = {}
 
-      expect(niconico.feeds.getFeedUrl('live', value)).toBeUndefined()
+      expect(niconico.feeds.getFeedUrl('live', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a channel', () => {
       const value = {}
 
-      expect(niconico.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(niconico.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -161,7 +161,7 @@ describe('niconico', () => {
         hint: { key: 'niconico:live' },
       }
 
-      expect(niconico.feeds.getFeedEntry('live', value)).toEqual(expected)
+      expect(niconico.feeds.getFeedEntry('live', { values: value })).toEqual(expected)
     })
   })
 

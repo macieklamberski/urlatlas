@@ -1,8 +1,8 @@
 import { defineTable } from 'urlmason'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
-import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { definePlatform } from '../utils/platforms.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -21,13 +21,13 @@ const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{hand
 
 // The player lives on embed.bsky.app alone, whatever host the post was read on. It answers 400 to
 // a handle and takes a DID.
-const players = playerRows([
+const embeds = pageRows([
   { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
 ])
 
-export const bluesky = {
+export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts }),
-  players: defineTable(players),
-} satisfies Platform
+  embeds: defineTable(embeds),
+})

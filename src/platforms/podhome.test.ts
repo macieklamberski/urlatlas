@@ -72,19 +72,19 @@ describe('podhome', () => {
       const value = { feedId: '00000000-0000-4000-8000-000000000000' }
       const expected = 'https://serve.podhome.fm/rss/00000000-0000-4000-8000-000000000000'
 
-      expect(podhome.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed of a word in place of the feed id', () => {
       const value = { feedId: 'xslsheet' }
 
-      expect(podhome.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a feed id', () => {
       const value = {}
 
-      expect(podhome.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(podhome.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -96,7 +96,7 @@ describe('podhome', () => {
         hint: { key: 'podhome:podcast' },
       }
 
-      expect(podhome.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(podhome.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 

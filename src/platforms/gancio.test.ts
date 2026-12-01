@@ -60,7 +60,7 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/feed/rss'
 
-      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag', () => {
@@ -71,7 +71,7 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/feed/rss/tag/music'
 
-      expect(gancio.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a place', () => {
@@ -82,7 +82,7 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/feed/rss/place/12'
 
-      expect(gancio.feeds.getFeedUrl('place', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('place', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a collection', () => {
@@ -93,7 +93,7 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/feed/rss/collection/Concerts'
 
-      expect(gancio.feeds.getFeedUrl('collection', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('collection', { values: value })).toBe(expected)
     })
 
     it('should build the site feed under a base', () => {
@@ -104,7 +104,7 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/events/feed/rss'
 
-      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -114,7 +114,7 @@ describe('gancio', () => {
       }
       const expected = 'http://example.org/feed/rss'
 
-      expect(gancio.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a tag', () => {
@@ -125,7 +125,7 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/feed/rss/tag/live%20music'
 
-      expect(gancio.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a slash in a tag', () => {
@@ -136,13 +136,13 @@ describe('gancio', () => {
       }
       const expected = 'https://example.com/feed/rss/tag/rock%2Fpop'
 
-      expect(gancio.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(gancio.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(gancio.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -151,7 +151,7 @@ describe('gancio', () => {
         host: 'example.com',
       }
 
-      expect(gancio.feeds.getFeedUrl('tag', value)).toBeUndefined()
+      expect(gancio.feeds.getFeedUrl('tag', { values: value })).toBeUndefined()
     })
   })
 
@@ -167,7 +167,7 @@ describe('gancio', () => {
         hint: { key: 'gancio:tag' },
       }
 
-      expect(gancio.feeds.getFeedEntry('tag', value)).toEqual(expected)
+      expect(gancio.feeds.getFeedEntry('tag', { values: value })).toEqual(expected)
     })
   })
 
@@ -186,7 +186,7 @@ describe('gancio', () => {
       const expected = 'http://example.org/feed/rss/tag/music'
       const pageFeeds = gancio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should build under the root given for a page below a base path', () => {
@@ -199,7 +199,7 @@ describe('gancio', () => {
       const expected = 'https://example.com/events/feed/rss'
       const pageFeeds = gancio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('site', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('site', { values: params })).toBe(expected)
     })
   })
 

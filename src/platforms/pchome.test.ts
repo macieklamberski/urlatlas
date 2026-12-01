@@ -146,7 +146,7 @@ describe('pchome', () => {
       const value = { username: 'carol123' }
       const expected = 'https://mypaper.pchome.com.tw/carol123/rss'
 
-      expect(pchome.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(pchome.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -156,25 +156,25 @@ describe('pchome', () => {
       }
       const expected = 'https://mypaper.pchome.com.tw/carol123/rss?cid=31'
 
-      expect(pchome.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(pchome.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
       const value = { username: 'carol123' }
 
-      expect(pchome.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(pchome.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(pchome.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(pchome.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed of a file at the root', () => {
       const value = { username: 'oops.htm' }
 
-      expect(pchome.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(pchome.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the feed of a category that is not digits', () => {
@@ -183,7 +183,7 @@ describe('pchome', () => {
         category: 'travel',
       }
 
-      expect(pchome.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(pchome.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
   })
 
@@ -198,7 +198,7 @@ describe('pchome', () => {
         hint: { key: 'pchome:category' },
       }
 
-      expect(pchome.feeds.getFeedEntry('category', value)).toEqual(expected)
+      expect(pchome.feeds.getFeedEntry('category', { values: value })).toEqual(expected)
     })
   })
 

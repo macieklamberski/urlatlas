@@ -112,19 +112,19 @@ describe('spreaker', () => {
       const value = { showId: '12345' }
       const expected = 'https://www.spreaker.com/show/12345/episodes/feed'
 
-      expect(spreaker.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(spreaker.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed of a word in place of the show id', () => {
       const value = { showId: 'my-show' }
 
-      expect(spreaker.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(spreaker.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a show id', () => {
       const value = {}
 
-      expect(spreaker.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(spreaker.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

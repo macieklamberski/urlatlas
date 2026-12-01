@@ -134,20 +134,20 @@ describe('togetter', () => {
       const value = { username: 'alice_blue' }
       const expected = 'https://posfie.com/@alice_blue/rss'
 
-      expect(togetter.feeds.getFeedUrl('curator', value)).toBe(expected)
+      expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the username', () => {
       const value = { username: 'alice blue' }
       const expected = 'https://posfie.com/@alice%20blue/rss'
 
-      expect(togetter.feeds.getFeedUrl('curator', value)).toBe(expected)
+      expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the curator feed without a username', () => {
       const value = {}
 
-      expect(togetter.feeds.getFeedUrl('curator', value)).toBeUndefined()
+      expect(togetter.feeds.getFeedUrl('curator', { values: value })).toBeUndefined()
     })
   })
 
@@ -159,7 +159,7 @@ describe('togetter', () => {
         hint: { key: 'togetter:curator' },
       }
 
-      expect(togetter.feeds.getFeedSpellings('curator', value)).toEqual(expected)
+      expect(togetter.feeds.getFeedSpellings('curator', { values: value })).toEqual(expected)
     })
   })
 

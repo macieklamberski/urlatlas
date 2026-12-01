@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
@@ -29,8 +29,8 @@ const pages = pageRows([
   },
 ])
 
-export const spreaker = {
+export const spreaker = definePlatform({
   hosts,
   feeds: defineFeedUrls('spreaker', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-} satisfies Platform
+})

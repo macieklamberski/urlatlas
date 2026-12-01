@@ -128,7 +128,7 @@ describe('bing', () => {
       const expected = 'https://www.bing.com/search?format=rss&q=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
     })
 
     it('should build the news search feed on the host of a page', () => {
@@ -137,7 +137,7 @@ describe('bing', () => {
       const expected = 'https://www.bing.com/news/search?q=rss&format=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news', { values: params })).toBe(expected)
     })
 
     it('should keep the apex host of a page', () => {
@@ -146,7 +146,7 @@ describe('bing', () => {
       const expected = 'https://bing.com/search?format=rss&q=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
     })
 
     it('should keep the cn.bing.com host of a page', () => {
@@ -155,7 +155,7 @@ describe('bing', () => {
       const expected = 'https://cn.bing.com/news/search?q=rss&format=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http page', () => {
@@ -164,7 +164,7 @@ describe('bing', () => {
       const expected = 'http://www.bing.com/search?format=rss&q=rss'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
     })
 
     it('should encode a space and a plus in the query', () => {
@@ -173,7 +173,7 @@ describe('bing', () => {
       const expected = 'https://www.bing.com/search?format=rss&q=site:github.io%20c%2B%2B'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
     })
 
     it('should encode an ampersand and a hash in the query', () => {
@@ -182,7 +182,7 @@ describe('bing', () => {
       const expected = 'https://www.bing.com/search?format=rss&q=a%26b=c%23d'
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('search', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('search', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the news search feed without a query', () => {
@@ -190,13 +190,13 @@ describe('bing', () => {
       const params = {}
       const pageFeeds = bing.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('news', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the search feed without a page', () => {
       const value = { query: 'rss' }
 
-      expect(bing.feeds.getFeedUrl('search', value)).toBeUndefined()
+      expect(bing.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
   })
 

@@ -128,26 +128,26 @@ describe('nebula', () => {
       const value = { slug: 'alice-film-club' }
       const expected = 'https://rss.nebula.app/video/channels/alice-film-club.rss'
 
-      expect(nebula.feeds.getFeedUrl('videos', value)).toBe(expected)
+      expect(nebula.feeds.getFeedUrl('videos', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the videos feed without a slug', () => {
       const value = {}
 
-      expect(nebula.feeds.getFeedUrl('videos', value)).toBeUndefined()
+      expect(nebula.feeds.getFeedUrl('videos', { values: value })).toBeUndefined()
     })
 
     it('should build the Plus videos feed of a channel', () => {
       const value = { slug: 'alice-film-club' }
       const expected = 'https://rss.nebula.app/video/channels/alice-film-club.rss?plus=true'
 
-      expect(nebula.feeds.getFeedUrl('videos-plus', value)).toBe(expected)
+      expect(nebula.feeds.getFeedUrl('videos-plus', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the Plus videos feed without a slug', () => {
       const value = {}
 
-      expect(nebula.feeds.getFeedUrl('videos-plus', value)).toBeUndefined()
+      expect(nebula.feeds.getFeedUrl('videos-plus', { values: value })).toBeUndefined()
     })
 
     it('should build the Originals feed', () => {
@@ -160,20 +160,20 @@ describe('nebula', () => {
       const value = { category: 'technology' }
       const expected = 'https://rss.nebula.app/video/categories/technology.rss'
 
-      expect(nebula.feeds.getFeedUrl('category', value)).toBe(expected)
+      expect(nebula.feeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
       const value = {}
 
-      expect(nebula.feeds.getFeedUrl('category', value)).toBeUndefined()
+      expect(nebula.feeds.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should build the Plus feed of a category', () => {
       const value = { category: 'technology' }
       const expected = 'https://rss.nebula.app/video/categories/technology.rss?plus=true'
 
-      expect(nebula.feeds.getFeedUrl('category-plus', value)).toBe(expected)
+      expect(nebula.feeds.getFeedUrl('category-plus', { values: value })).toBe(expected)
     })
 
     it('should build the all videos feed', () => {
@@ -203,7 +203,7 @@ describe('nebula', () => {
         hint: { key: 'nebula:videos-plus' },
       }
 
-      expect(nebula.feeds.getFeedEntry('videos-plus', value)).toEqual(expected)
+      expect(nebula.feeds.getFeedEntry('videos-plus', { values: value })).toEqual(expected)
     })
   })
 

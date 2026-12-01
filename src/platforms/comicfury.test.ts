@@ -198,7 +198,7 @@ describe('comicfury', () => {
       const expected = 'https://alice.thecomicseries.com/rss'
       const pageFeeds = comicfury.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
     it('should build the comic feed on thecomicseries.com from the comic name of a profile page', () => {
@@ -207,7 +207,7 @@ describe('comicfury', () => {
       const expected = 'https://alice.thecomicseries.com/rss'
       const pageFeeds = comicfury.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http profile page with the comic name', () => {
@@ -216,7 +216,7 @@ describe('comicfury', () => {
       const expected = 'http://alice.thecomicseries.com/rss'
       const pageFeeds = comicfury.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the comic feed without the page of a comic', () => {
@@ -229,7 +229,7 @@ describe('comicfury', () => {
       const value = { comic: 'alice' }
       const expected = 'https://comicfury.com/read/alice/rss'
 
-      expect(comicfury.feeds.getFeedUrl('reader', value)).toBe(expected)
+      expect(comicfury.feeds.getFeedUrl('reader', { values: value })).toBe(expected)
     })
 
     it('should build the reader feed on comicfury.com over https from an http www page', () => {
@@ -238,19 +238,19 @@ describe('comicfury', () => {
       const expected = 'https://comicfury.com/read/alice/rss'
       const pageFeeds = comicfury.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('reader', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('reader', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the reader feed without a comic', () => {
       const value = {}
 
-      expect(comicfury.feeds.getFeedUrl('reader', value)).toBeUndefined()
+      expect(comicfury.feeds.getFeedUrl('reader', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the reader feed of a comic name with an underscore', () => {
       const value = { comic: 'alice_comic' }
 
-      expect(comicfury.feeds.getFeedUrl('reader', value)).toBeUndefined()
+      expect(comicfury.feeds.getFeedUrl('reader', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the comic feed on a comic host with an underscore', () => {
@@ -258,7 +258,7 @@ describe('comicfury', () => {
       const params = { host: 'alice_comic.thecomicseries.com' }
       const pageFeeds = comicfury.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comic', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('comic', { values: params })).toBeUndefined()
     })
   })
 

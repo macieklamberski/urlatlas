@@ -1,7 +1,7 @@
 import { isHostOrSubdomainOf } from 'trousse'
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['noticeable.news'] }
@@ -38,8 +38,8 @@ const pages = pageRows([
   { key: 'newspage', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const noticeable = {
+export const noticeable = definePlatform({
   hosts,
   feeds: defineFeedUrls('noticeable', feeds, { hosts, checks }),
   pages: definePageUrls(pages, { hosts: pageHosts, checks }),
-} satisfies Platform
+})

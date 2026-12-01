@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // An instance is self-hosted on any domain, so the table only builds its feeds.
@@ -22,7 +22,7 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-export const gancio = {
+export const gancio = definePlatform({
   feeds: defineFeedUrls('gancio', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

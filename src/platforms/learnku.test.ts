@@ -89,13 +89,13 @@ describe('learnku', () => {
       const value = { community: 'example' }
       const expected = 'https://learnku.com/example/feed'
 
-      expect(learnku.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(learnku.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the community feed without a community', () => {
       const value = {}
 
-      expect(learnku.feeds.getFeedUrl('community', value)).toBeUndefined()
+      expect(learnku.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
     })
   })
 
@@ -116,7 +116,7 @@ describe('learnku', () => {
         hint: { key: 'learnku:community' },
       }
 
-      expect(learnku.feeds.getFeedEntry('community', value)).toEqual(expected)
+      expect(learnku.feeds.getFeedEntry('community', { values: value })).toEqual(expected)
     })
   })
 

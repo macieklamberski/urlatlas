@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
@@ -37,8 +37,8 @@ const pages = pageRows([
   { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },
 ])
 
-export const laget = {
+export const laget = definePlatform({
   hosts,
   feeds: defineFeedUrls('laget', feeds, { hosts: { exact: hosts.exact }, checks }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
-} satisfies Platform
+})

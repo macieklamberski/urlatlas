@@ -54,7 +54,7 @@ describe('mobilizon', () => {
       const expected = 'https://example.org/@group/feed/atom'
       const pageFeeds = mobilizon.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('group', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('group', { values: params })).toBe(expected)
     })
 
     it('should build the instance feed on the instance of a group page', () => {
@@ -87,7 +87,7 @@ describe('mobilizon', () => {
       const expected = 'https://example.org/@my%20group%2Fx/feed/atom'
       const pageFeeds = mobilizon.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('group', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('group', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the group feed without a group', () => {
@@ -95,7 +95,7 @@ describe('mobilizon', () => {
       const params = {}
       const pageFeeds = mobilizon.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('group', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('group', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the instance feed without a page', () => {

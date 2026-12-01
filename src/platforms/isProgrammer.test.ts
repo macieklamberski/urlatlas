@@ -147,13 +147,13 @@ describe('isProgrammer', () => {
       const value = { host: 'joe.is-programmer.com' }
       const expected = 'http://joe.is-programmer.com/feed'
 
-      expect(isProgrammer.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(isProgrammer.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
 
-      expect(isProgrammer.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(isProgrammer.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -188,7 +188,7 @@ describe('isProgrammer', () => {
       const expected = 'http://joe.is-programmer.com/posts/17753.rss'
       const pageFeeds = isProgrammer.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the post comments feed without a post id', () => {
@@ -196,7 +196,7 @@ describe('isProgrammer', () => {
       const params = {}
       const pageFeeds = isProgrammer.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a word in place of the post id', () => {
@@ -204,7 +204,7 @@ describe('isProgrammer', () => {
       const params = { postId: 'first-post' }
       const pageFeeds = isProgrammer.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBeUndefined()
     })
 
     it('should build the comments feed of a blog', () => {

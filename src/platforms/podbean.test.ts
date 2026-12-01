@@ -108,14 +108,14 @@ describe('podbean', () => {
       const value = { show: 'alice' }
       const expected = 'https://feed.podbean.com/alice/feed.xml'
 
-      expect(podbean.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(podbean.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should build the latest episode feed of a show', () => {
       const value = { show: 'alice' }
       const expected = 'https://feed.podbean.com/alice/last1/feed.xml'
 
-      expect(podbean.feeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(podbean.feeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should build the podcast feed on the feed host from a show page', () => {
@@ -124,19 +124,19 @@ describe('podbean', () => {
       const expected = 'https://feed.podbean.com/alice/feed.xml'
       const pageFeeds = podbean.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a show', () => {
       const value = {}
 
-      expect(podbean.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(podbean.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the latest episode feed without a show', () => {
       const value = {}
 
-      expect(podbean.feeds.getFeedUrl('latest', value)).toBeUndefined()
+      expect(podbean.feeds.getFeedUrl('latest', { values: value })).toBeUndefined()
     })
   })
 
@@ -151,7 +151,7 @@ describe('podbean', () => {
         hint: { key: 'podbean:podcast' },
       }
 
-      expect(podbean.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(podbean.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
 
     it('should include the old feed path of the show subdomain', () => {
@@ -167,7 +167,7 @@ describe('podbean', () => {
       }
       const pageFeeds = podbean.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: params })).toEqual(expected)
     })
 
     it('should return the old feed path of the show subdomain without a show', () => {
@@ -179,7 +179,7 @@ describe('podbean', () => {
       }
       const pageFeeds = podbean.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: params })).toEqual(expected)
     })
   })
 

@@ -156,14 +156,14 @@ describe('laget', () => {
 
   describe('getFeedUrl', () => {
     it('should build the news feed of a team and keep the case of its name', () => {
-      const value = laget.feeds.getFeedUrl('news', { team: 'ExempelIF-P14' })
+      const value = laget.feeds.getFeedUrl('news', { values: { team: 'ExempelIF-P14' } })
       const expected = 'https://www.laget.se/ExempelIF-P14/Home/NewsRss'
 
       expect(value).toBe(expected)
     })
 
     it('should encode a space in a team name', () => {
-      const value = laget.feeds.getFeedUrl('news', { team: 'Exempel IF' })
+      const value = laget.feeds.getFeedUrl('news', { values: { team: 'Exempel IF' } })
       const expected = 'https://www.laget.se/Exempel%20IF/Home/NewsRss'
 
       expect(value).toBe(expected)
@@ -178,7 +178,7 @@ describe('laget', () => {
     it('should return undefined for a dot in the team name', () => {
       const value = { team: 'robots.txt' }
 
-      expect(laget.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(laget.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
   })
 
@@ -205,7 +205,9 @@ describe('laget', () => {
     it('should build the team feed on www.laget.se for a team given on any page', () => {
       const value = 'https://www.example.com/News/1234567/Valkomna-till-traningen'
       const expected = 'https://www.laget.se/ExempelIF/Home/NewsRss'
-      const feedUrl = laget.feeds.forSite(value)?.getFeedUrl('news', { team: 'ExempelIF' })
+      const feedUrl = laget.feeds
+        .forSite(value)
+        ?.getFeedUrl('news', { values: { team: 'ExempelIF' } })
 
       expect(feedUrl).toBe(expected)
     })

@@ -87,19 +87,19 @@ describe('megaphone', () => {
       const value = { showId: 'ABC1234567890' }
       const expected = 'https://feeds.megaphone.fm/ABC1234567890'
 
-      expect(megaphone.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(megaphone.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a show id', () => {
       const value = {}
 
-      expect(megaphone.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(megaphone.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed of a show id with a dot', () => {
       const value = { showId: 'robots.txt' }
 
-      expect(megaphone.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(megaphone.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -111,7 +111,7 @@ describe('megaphone', () => {
         hint: { key: 'megaphone:podcast' },
       }
 
-      expect(megaphone.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(megaphone.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 

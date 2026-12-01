@@ -103,7 +103,7 @@ describe('publicInbox', () => {
       const value = { inbox: 'example' }
       const expected = 'https://lore.kernel.org/example/new.atom'
 
-      expect(publicInbox.feeds.getFeedUrl('messages', value)).toBe(expected)
+      expect(publicInbox.feeds.getFeedUrl('messages', { values: value })).toBe(expected)
     })
 
     it('should build the thread feed of a lore.kernel.org message', () => {
@@ -114,7 +114,7 @@ describe('publicInbox', () => {
       const expected =
         'https://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom'
 
-      expect(publicInbox.feeds.getFeedUrl('thread', value)).toBe(expected)
+      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
     })
 
     it('should encode a slash in a message id', () => {
@@ -125,7 +125,7 @@ describe('publicInbox', () => {
       const expected =
         'https://lore.kernel.org/example/alice%2Fexample%2Fissues%2F1%2F12345@github.com/t.atom'
 
-      expect(publicInbox.feeds.getFeedUrl('thread', value)).toBe(expected)
+      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
     })
 
     it('should build the messages feed under an inbox root', () => {
@@ -136,7 +136,7 @@ describe('publicInbox', () => {
       }
       const expected = 'https://lore.example.org/example/new.atom'
 
-      expect(publicInbox.feeds.getFeedUrl('messages', value)).toBe(expected)
+      expect(publicInbox.feeds.getFeedUrl('messages', { values: value })).toBe(expected)
     })
 
     it('should build the messages feed under a two-level inbox root', () => {
@@ -147,7 +147,7 @@ describe('publicInbox', () => {
       }
       const expected = 'https://lore.kernel.org/example/lists/new.atom'
 
-      expect(publicInbox.feeds.getFeedUrl('messages', value)).toBe(expected)
+      expect(publicInbox.feeds.getFeedUrl('messages', { values: value })).toBe(expected)
     })
 
     it('should build the thread feed under an inbox root over http', () => {
@@ -160,13 +160,13 @@ describe('publicInbox', () => {
       const expected =
         'http://lore.example.org/example/20260101000000.12345-1-alice@example.com/t.atom'
 
-      expect(publicInbox.feeds.getFeedUrl('thread', value)).toBe(expected)
+      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the messages feed without an inbox or a root', () => {
       const value = {}
 
-      expect(publicInbox.feeds.getFeedUrl('messages', value)).toBeUndefined()
+      expect(publicInbox.feeds.getFeedUrl('messages', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the thread feed without a message id', () => {
@@ -176,7 +176,7 @@ describe('publicInbox', () => {
         base: ['example'],
       }
 
-      expect(publicInbox.feeds.getFeedUrl('thread', value)).toBeUndefined()
+      expect(publicInbox.feeds.getFeedUrl('thread', { values: value })).toBeUndefined()
     })
   })
 
@@ -191,7 +191,7 @@ describe('publicInbox', () => {
       const expected = 'https://lore.example.org/example/new.atom'
       const pageFeeds = publicInbox.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('messages', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('messages', { values: params })).toBe(expected)
     })
 
     it('should build the thread feed under the scheme of a lore.kernel.org page over http', () => {
@@ -206,7 +206,7 @@ describe('publicInbox', () => {
         'http://lore.kernel.org/example/20260101000000.12345-1-alice@example.com/t.atom'
       const pageFeeds = publicInbox.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('thread', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('thread', { values: params })).toBe(expected)
     })
   })
 

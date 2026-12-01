@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 // A pod runs on its own domain and is known only by its marker, so its feed is built here but not
@@ -18,7 +18,7 @@ const pages = pageRows([
   { key: 'people', main: '{scheme}://{host}/people/{username}{/tail*}' },
 ])
 
-export const diaspora = {
+export const diaspora = definePlatform({
   feeds: defineFeedUrls('diaspora', feeds),
   pages: definePageUrls(pages),
-} satisfies Platform
+})

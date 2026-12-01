@@ -315,7 +315,7 @@ describe('legistar', () => {
         'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('legislation', { values: params })).toBe(expected)
     })
 
     it('should build the meeting feed of a record on a Legistar host', () => {
@@ -329,7 +329,7 @@ describe('legistar', () => {
         'https://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('meeting', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http page', () => {
@@ -342,7 +342,7 @@ describe('legistar', () => {
         'http://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('meeting', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('meeting', { values: params })).toBe(expected)
     })
 
     it('should build the legislation feed of a record on a custom domain', () => {
@@ -355,7 +355,7 @@ describe('legistar', () => {
         'https://example.com/Feed.ashx?M=LD&ID=1234567&GUID=0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('legislation', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('legislation', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the legislation feed without a GUID', () => {
@@ -363,7 +363,7 @@ describe('legistar', () => {
       const params = { id: '1234567' }
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('legislation', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('legislation', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a record id that is not digits', () => {
@@ -374,7 +374,7 @@ describe('legistar', () => {
       }
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('legislation', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('legislation', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a GUID that is not hex digits and hyphens', () => {
@@ -385,7 +385,7 @@ describe('legistar', () => {
       }
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('meeting', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('meeting', { values: params })).toBeUndefined()
     })
 
     it('should return undefined without the page of a site', () => {
@@ -394,7 +394,7 @@ describe('legistar', () => {
         guid: '0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
       }
 
-      expect(legistar.feeds.getFeedUrl('legislation', value)).toBeUndefined()
+      expect(legistar.feeds.getFeedUrl('legislation', { values: value })).toBeUndefined()
     })
   })
 
@@ -411,7 +411,7 @@ describe('legistar', () => {
       }
       const pageFeeds = legistar.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('meeting', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('meeting', { values: params })).toEqual(expected)
     })
   })
 

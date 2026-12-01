@@ -118,13 +118,13 @@ describe('hatenaAntenna', () => {
       const value = { username: 'alice' }
       const expected = 'http://a.hatena.ne.jp/alice/rss'
 
-      expect(hatenaAntenna.feeds.getFeedUrl('antenna', value)).toBe(expected)
+      expect(hatenaAntenna.feeds.getFeedUrl('antenna', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the antenna feed without a username', () => {
       const value = {}
 
-      expect(hatenaAntenna.feeds.getFeedUrl('antenna', value)).toBeUndefined()
+      expect(hatenaAntenna.feeds.getFeedUrl('antenna', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a group over http', () => {
@@ -134,7 +134,7 @@ describe('hatenaAntenna', () => {
       }
       const expected = 'http://a.hatena.ne.jp/alice/rss?gid=12345'
 
-      expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBe(expected)
+      expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
     it('should build the feed of the ungrouped pages', () => {
@@ -144,19 +144,19 @@ describe('hatenaAntenna', () => {
       }
       const expected = 'http://a.hatena.ne.jp/alice/rss?gid=null'
 
-      expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBe(expected)
+      expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the group feed without a group id', () => {
       const value = { username: 'alice' }
 
-      expect(hatenaAntenna.feeds.getFeedUrl('group', value)).toBeUndefined()
+      expect(hatenaAntenna.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the antenna feed of a file of the site', () => {
       const value = { username: 'robots.txt' }
 
-      expect(hatenaAntenna.feeds.getFeedUrl('antenna', value)).toBeUndefined()
+      expect(hatenaAntenna.feeds.getFeedUrl('antenna', { values: value })).toBeUndefined()
     })
   })
 
@@ -168,7 +168,7 @@ describe('hatenaAntenna', () => {
         hint: { key: 'hatena-antenna:antenna' },
       }
 
-      expect(hatenaAntenna.feeds.getFeedEntry('antenna', value)).toEqual(expected)
+      expect(hatenaAntenna.feeds.getFeedEntry('antenna', { values: value })).toEqual(expected)
     })
 
     it('should return the feed of a group with its hint', () => {
@@ -181,7 +181,7 @@ describe('hatenaAntenna', () => {
         hint: { key: 'hatena-antenna:group' },
       }
 
-      expect(hatenaAntenna.feeds.getFeedEntry('group', value)).toEqual(expected)
+      expect(hatenaAntenna.feeds.getFeedEntry('group', { values: value })).toEqual(expected)
     })
   })
 

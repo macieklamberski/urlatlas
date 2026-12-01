@@ -175,20 +175,20 @@ describe('acast', () => {
       const value = { slug: 'bob-sea-podcast' }
       const expected = 'https://feeds.acast.com/public/shows/bob-sea-podcast'
 
-      expect(acast.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a slug', () => {
       const value = { slug: 'bob sea' }
       const expected = 'https://feeds.acast.com/public/shows/bob%20sea'
 
-      expect(acast.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the show feed without a slug', () => {
       const value = {}
 
-      expect(acast.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -200,7 +200,7 @@ describe('acast', () => {
         hint: { key: 'acast:podcast' },
       }
 
-      expect(acast.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(acast.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 
@@ -215,7 +215,7 @@ describe('acast', () => {
         hint: { key: 'acast:podcast' },
       }
 
-      expect(acast.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(acast.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
   })
 
@@ -260,20 +260,20 @@ describe('acast', () => {
     })
   })
 
-  describe('players', () => {
+  describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = acast.players.readUrl(value)
+      const player: UrlMatch<string, UrlRow> | undefined = acast.embeds.readUrl(value)
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(acast.players.readUrl(value)).toBeUndefined()
+      expect(acast.embeds.readUrl(value)).toBeUndefined()
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(acast.players.getMainUrl(value)).toBe(expected)
+      expect(acast.embeds.getMainUrl(value)).toBe(expected)
     })
 
     it('should build the player of an episode', () => {
@@ -283,14 +283,14 @@ describe('acast', () => {
       }
       const expected = 'https://embed.acast.com/my-show/some-episode'
 
-      expect(acast.players.buildUrl('episode', value)).toBe(expected)
+      expect(acast.embeds.buildUrl('episode', value)).toBe(expected)
     })
 
     it('should build the player of a show', () => {
       const value = { slug: 'my-show' }
       const expected = 'https://embed.acast.com/my-show'
 
-      expect(acast.players.buildUrl('show', value)).toBe(expected)
+      expect(acast.embeds.buildUrl('show', value)).toBe(expected)
     })
 
     it('should encode a slash in an episode', () => {
@@ -300,14 +300,14 @@ describe('acast', () => {
       }
       const expected = 'https://embed.acast.com/my-show/a%2Fb'
 
-      expect(acast.players.buildUrl('episode', value)).toBe(expected)
+      expect(acast.embeds.buildUrl('episode', value)).toBe(expected)
     })
 
     it('should build the player from the values of a page', () => {
       const value = acast.pages.readUrl('https://shows.acast.com/my-show')?.values
       const expected = 'https://embed.acast.com/my-show'
 
-      expect(acast.players.buildUrl('show', value)).toBe(expected)
+      expect(acast.embeds.buildUrl('show', value)).toBe(expected)
     })
   })
 })

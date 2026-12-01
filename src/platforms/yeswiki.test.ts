@@ -27,7 +27,7 @@ describe('yeswiki', () => {
       }
       const expected = 'https://example.com/?BazaR/rss&id=3'
 
-      expect(yeswiki.feeds.getFeedUrl('form-entries', value)).toBe(expected)
+      expect(yeswiki.feeds.getFeedUrl('form-entries', { values: value })).toBe(expected)
     })
 
     it('should build the feed of every entry under a root', () => {
@@ -37,7 +37,7 @@ describe('yeswiki', () => {
       }
       const expected = 'https://example.com/?BazaR/rss'
 
-      expect(yeswiki.feeds.getFeedUrl('entries', value)).toBe(expected)
+      expect(yeswiki.feeds.getFeedUrl('entries', { values: value })).toBe(expected)
     })
 
     it('should build the feed of recent changes under a root', () => {
@@ -47,7 +47,7 @@ describe('yeswiki', () => {
       }
       const expected = 'https://example.com/?DerniersChangementsRSS/xml'
 
-      expect(yeswiki.feeds.getFeedUrl('recent-changes', value)).toBe(expected)
+      expect(yeswiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
     it('should build a feed under a base', () => {
@@ -58,7 +58,7 @@ describe('yeswiki', () => {
       }
       const expected = 'https://example.com/wiki/?DerniersChangementsRSS/xml'
 
-      expect(yeswiki.feeds.getFeedUrl('recent-changes', value)).toBe(expected)
+      expect(yeswiki.feeds.getFeedUrl('recent-changes', { values: value })).toBe(expected)
     })
 
     it('should keep one slash after a root that ends in a slash', () => {
@@ -69,7 +69,7 @@ describe('yeswiki', () => {
       }
       const expected = 'https://example.com/33.bordeaux/?BazaR/rss'
 
-      expect(yeswiki.feeds.getFeedUrl('entries', value)).toBe(expected)
+      expect(yeswiki.feeds.getFeedUrl('entries', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -79,7 +79,7 @@ describe('yeswiki', () => {
       }
       const expected = 'http://example.org/?BazaR/rss'
 
-      expect(yeswiki.feeds.getFeedUrl('entries', value)).toBe(expected)
+      expect(yeswiki.feeds.getFeedUrl('entries', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the form entries feed without a form id', () => {
@@ -88,13 +88,13 @@ describe('yeswiki', () => {
         host: 'example.com',
       }
 
-      expect(yeswiki.feeds.getFeedUrl('form-entries', value)).toBeUndefined()
+      expect(yeswiki.feeds.getFeedUrl('form-entries', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the entries feed without a host', () => {
       const value = {}
 
-      expect(yeswiki.feeds.getFeedUrl('entries', value)).toBeUndefined()
+      expect(yeswiki.feeds.getFeedUrl('entries', { values: value })).toBeUndefined()
     })
   })
 
@@ -110,7 +110,7 @@ describe('yeswiki', () => {
         hint: { key: 'yeswiki:form-entries' },
       }
 
-      expect(yeswiki.feeds.getFeedEntry('form-entries', value)).toEqual(expected)
+      expect(yeswiki.feeds.getFeedEntry('form-entries', { values: value })).toEqual(expected)
     })
   })
 
@@ -137,7 +137,7 @@ describe('yeswiki', () => {
       const expected = 'https://example.com/?BazaR/rss&id=3'
       const pageFeeds = yeswiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('form-entries', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('form-entries', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the form entries feed without a form id', () => {
@@ -145,7 +145,7 @@ describe('yeswiki', () => {
       const params = {}
       const pageFeeds = yeswiki.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('form-entries', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('form-entries', { values: params })).toBeUndefined()
     })
   })
 

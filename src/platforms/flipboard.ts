@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['flipboard.com', 'www.flipboard.com'] }
@@ -36,8 +36,8 @@ const pages = pageRows([
   { key: 'magazine', main: 'https://flipboard.com/@{username}/{magazine}' },
 ])
 
-export const flipboard = {
+export const flipboard = definePlatform({
   hosts,
   feeds: defineFeedUrls('flipboard', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
-} satisfies Platform
+})

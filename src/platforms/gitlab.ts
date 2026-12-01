@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
@@ -98,11 +98,11 @@ const pages = pageRows([
   },
 ])
 
-export const gitlab = {
+export const gitlab = definePlatform({
   hosts,
   feeds: defineFeedUrls('gitlab', feeds, { hosts, checks }),
   pages: definePageUrls(pages, {
     hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
     checks,
   }),
-} satisfies Platform
+})

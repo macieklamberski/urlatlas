@@ -75,13 +75,13 @@ describe('prlog', () => {
       const value = { pressroomId: 'Example_Co' }
       const expected = 'https://pressroom.prlog.org/example_co/latest.xml'
 
-      expect(prlog.feeds.getFeedUrl('press-releases', value)).toBe(expected)
+      expect(prlog.feeds.getFeedUrl('press-releases', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the press releases feed without a pressroom id', () => {
       const value = {}
 
-      expect(prlog.feeds.getFeedUrl('press-releases', value)).toBeUndefined()
+      expect(prlog.feeds.getFeedUrl('press-releases', { values: value })).toBeUndefined()
     })
   })
 
@@ -93,7 +93,7 @@ describe('prlog', () => {
         hint: { key: 'prlog:press-releases' },
       }
 
-      expect(prlog.feeds.getFeedEntry('press-releases', value)).toEqual(expected)
+      expect(prlog.feeds.getFeedEntry('press-releases', { values: value })).toEqual(expected)
     })
   })
 

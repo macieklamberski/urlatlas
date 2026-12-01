@@ -1,6 +1,6 @@
-import type { Platform } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
+import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
@@ -89,8 +89,8 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
-export const goope = {
+export const goope = definePlatform({
   hosts,
   feeds: defineFeedUrls('goope', feeds, { hosts: { exact: hosts.exact }, checks }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
-} satisfies Platform
+})

@@ -178,7 +178,7 @@ describe('opus', () => {
       }
       const expected = 'https://example.com/opus4/rss/index/index/searchtype/collection/id/55'
 
-      expect(opus.feeds.getFeedUrl('collection', value)).toBe(expected)
+      expect(opus.feeds.getFeedUrl('collection', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the collection feed without a collection id', () => {
@@ -188,7 +188,7 @@ describe('opus', () => {
         pairs: ['searchtype', 'collection'],
       }
 
-      expect(opus.feeds.getFeedUrl('collection', value)).toBeUndefined()
+      expect(opus.feeds.getFeedUrl('collection', { values: value })).toBeUndefined()
     })
   })
 
@@ -204,7 +204,7 @@ describe('opus', () => {
         hint: { key: 'opus:search', format: 'rss' },
       }
 
-      expect(opus.feeds.getFeedEntry('search', value, 'rss')).toEqual(expected)
+      expect(opus.feeds.getFeedEntry('search', { values: value, format: 'rss' })).toEqual(expected)
     })
   })
 
