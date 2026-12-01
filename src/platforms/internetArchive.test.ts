@@ -89,7 +89,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://archive.org/advancedsearch.php?output=rss&q=creator%3Aalice',
-    'https://archive.org/advancedsearch.php?q=creator%3Aalice&output=rss',
+    'https://archive.org/advancedsearch.php?q=creator:alice&output=rss',
   ],
   [
     'https://cors.archive.org/services/collection-rss.php?mediatype=movies',
@@ -101,11 +101,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
-    'https://archive.org/services/collection-rss.php?query=subject%3Aexample',
+    'https://archive.org/services/collection-rss.php?query=subject:example',
   ],
   [
     'http://archive.org/services/collection-rss.php?query=subject%3Aexample',
-    'https://archive.org/services/collection-rss.php?query=subject%3Aexample',
+    'https://archive.org/services/collection-rss.php?query=subject:example',
   ],
   [
     'http://www.archive.org/services/collection-rss.php?mediatype=audio',
@@ -244,8 +244,10 @@ describe('internetArchive', () => {
     it('should keep an advanced search feed with a row count on its own endpoint', () => {
       const value =
         'https://archive.org/advancedsearch.php?q=creator%3Aalice&output=rss&fl%5B%5D=identifier&rows=50'
+      const expected =
+        'https://archive.org/advancedsearch.php?q=creator:alice&output=rss&fl%5B%5D=identifier&rows=50'
 
-      expect(getMainFeedUrl(value, [internetArchive])).toBe(value)
+      expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
     })
 
     it('should return undefined for a collection page', () => {
