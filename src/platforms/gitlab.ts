@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
 
@@ -98,6 +99,24 @@ const pages = pageRows([
   },
 ])
 
+// The users API answers a list of one user, and the groups API one group.
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: '{scheme}://{host}/api/v4/users?username={namespace}',
+    isBuildOnly: true,
+    variant: 'user',
+    pointers: ['/0/avatar_url'],
+  },
+  {
+    key: 'api',
+    main: '{scheme}://{host}/api/v4/groups/{namespace}',
+    isBuildOnly: true,
+    variant: 'group',
+    pointers: ['/avatar_url'],
+  },
+])
+
 export const gitlab = definePlatform({
   hosts,
   feeds: defineFeedUrls('gitlab', feeds, { hosts, checks }),
@@ -105,4 +124,5 @@ export const gitlab = definePlatform({
     hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
     checks,
   }),
+  favicons: defineFaviconUrls('gitlab', favicons, { hosts }),
 })

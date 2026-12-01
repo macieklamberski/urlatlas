@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
 import { kktix } from './kktix.js'
@@ -168,7 +168,7 @@ describe('kktix', () => {
         host: 'example.kktix.cc',
         locale: 'en',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.kktix.cc/events.atom',
           'https://example.kktix.cc/events.atom?locale=en',

@@ -1,11 +1,18 @@
 export { defaultPlatforms } from './defaults.js'
 export * from './platforms.js'
 export type {
+  FaviconBuildOptions,
+  FaviconEntry,
+  FaviconKey,
+  FaviconSpellings,
+  FaviconUrlTable,
   FeedBuildOptions,
   FeedEntry,
   FeedFormat,
   FeedHint,
+  FeedSpellings,
   FeedUrlTable,
   Platform,
 } from './types.js'
+export { getMainFaviconUrl } from './utils/favicons.js'
 export { getMainFeedUrl, getMainSiteUrl } from './utils/feeds.js'

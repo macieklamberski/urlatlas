@@ -1,8 +1,9 @@
 import { defineTable } from 'urlmason'
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -19,6 +20,15 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{handle}{/tail*}' }])
 
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: 'https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={handle}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
+])
+
 // The player lives on embed.bsky.app alone, whatever host the post was read on. It answers 400 to
 // a handle and takes a DID.
 const embeds = pageRows([
@@ -30,4 +40,5 @@ export const bluesky = definePlatform({
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts }),
   embeds: defineTable(embeds),
+  favicons: defineFaviconUrls('bluesky', favicons),
 })

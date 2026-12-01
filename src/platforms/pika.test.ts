@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pika } from './pika.js'
@@ -211,7 +211,7 @@ describe('pika', () => {
     it('should return the Atom posts feed under its three paths', () => {
       const value = 'https://alice.pika.page/'
       const params = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.pika.page/posts_feed',
           'https://alice.pika.page/posts_feed.atom',
@@ -229,7 +229,7 @@ describe('pika', () => {
     it('should return the Atom tag feed with and without its extension', () => {
       const value = 'https://alice.pika.page/'
       const params = { tag: 'tech' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.pika.page/tag/tech/feed',
           'https://alice.pika.page/tag/tech/feed.atom',

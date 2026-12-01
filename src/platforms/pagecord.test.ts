@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { pagecord } from './pagecord.js'
@@ -175,7 +175,7 @@ describe('pagecord', () => {
 
     it('should return the blog feed under its three spellings', () => {
       const value = 'https://alice.pagecord.com/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.pagecord.com/feed.xml',
           'https://alice.pagecord.com/feed',
@@ -191,7 +191,7 @@ describe('pagecord', () => {
     it('should return the tag feed under its three spellings', () => {
       const value = 'https://alice.pagecord.com/'
       const params = { tag: 'photography' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.pagecord.com/feed.xml?tag=photography',
           'https://alice.pagecord.com/feed?tag=photography',

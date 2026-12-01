@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { naverBlog } from './naverBlog.js'
@@ -218,7 +218,7 @@ describe('naverBlog', () => {
   describe('getFeedSpellings', () => {
     it('should return the RSS feed at .xml, at the bare path and under blogRss.nhn', () => {
       const value = { blogId: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://rss.blog.naver.com/alice.xml',
           'https://rss.blog.naver.com/alice',
@@ -237,7 +237,7 @@ describe('naverBlog', () => {
 
     it('should return the RSS 1.0 feed at .xml, at the bare path and under blogRss.nhn', () => {
       const value = { blogId: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://rss.blog.naver.com/alice.xml?rss=1.0',
           'https://rss.blog.naver.com/alice?rss=1.0',
@@ -256,7 +256,7 @@ describe('naverBlog', () => {
 
     it('should return the Atom feed at .xml, at the bare path and under blogRss.nhn', () => {
       const value = { blogId: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://rss.blog.naver.com/alice.xml?atom=0.3',
           'https://rss.blog.naver.com/alice?atom=0.3',
@@ -310,6 +310,23 @@ describe('naverBlog', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(naverBlog.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should keep a profile image with its size', () => {
+      const value =
+        'https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.PNG.alice/Profile.png?type=f204_204'
+      const expected =
+        'https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.PNG.alice/Profile.png?type=f204_204'
+
+      expect(naverBlog.favicons.getMainFaviconUrl(value)).toBe(expected)
+    })
+
+    it('should not read the generic image of a missing blog', () => {
+      const value = 'https://ssl.pstatic.net/static/blog/icon/og_270x270.png'
+
+      expect(naverBlog.favicons.readUrl(value)).toBeUndefined()
     })
   })
 })

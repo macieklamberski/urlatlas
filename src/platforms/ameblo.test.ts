@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ameblo } from './ameblo.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -169,7 +169,7 @@ describe('ameblo', () => {
     it('should return the RSS feed on rssblog.ameba.jp and on the host of the page', () => {
       const value = 'https://ameblo.jp/bob6262/'
       const params = { username: 'bob6262' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://rssblog.ameba.jp/bob6262/rss20.xml', 'https://ameblo.jp/bob6262/rss20.xml'],
         hint: {
           key: 'ameblo:posts',
@@ -186,7 +186,7 @@ describe('ameblo', () => {
     it('should keep the scheme and the www host of the page in the second spelling', () => {
       const value = 'http://www.ameblo.jp/bob6262/'
       const params = { username: 'bob6262' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://rssblog.ameba.jp/bob6262/rss20.xml',
           'http://www.ameblo.jp/bob6262/rss20.xml',
@@ -228,6 +228,26 @@ describe('ameblo', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ameblo.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should write a profile image as its square crop', () => {
+      const value =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg'
+      const expected =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200'
+
+      expect(ameblo.favicons.getMainFaviconUrl(value)).toBe(expected)
+    })
+
+    it('should write a crop of another size as the square crop', () => {
+      const value =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=100'
+      const expected =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200'
+
+      expect(ameblo.favicons.getMainFaviconUrl(value)).toBe(expected)
     })
   })
 })

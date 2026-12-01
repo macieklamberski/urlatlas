@@ -3,6 +3,7 @@ import type {
   FeedEntry,
   FeedFormat,
   FeedHint,
+  FeedSpellings,
   FeedUrlRow,
   FeedUrlTable,
   Platform,
@@ -132,6 +133,17 @@ export const withFeedBuildHooks = <Key extends string, Row>(
       return
     }
 
+    return { ...entry, uri: respellUrl(key, entry.uri) }
+  }
+
+  const respellSpellings = (
+    key: string,
+    entry: FeedSpellings | undefined,
+  ): FeedSpellings | undefined => {
+    if (!entry) {
+      return
+    }
+
     const { uri } = entry
 
     return {
@@ -160,7 +172,7 @@ export const withFeedBuildHooks = <Key extends string, Row>(
           variant,
         })
 
-        return respellEntry(key, entry)
+        return respellSpellings(key, entry)
       },
     }
   }

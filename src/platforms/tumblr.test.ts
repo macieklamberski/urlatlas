@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { tumblr } from './tumblr.js'
@@ -242,7 +242,7 @@ describe('tumblr', () => {
 
     it('should return the podcast feed at /podcast and at /podcast/rss', () => {
       const value = 'https://example.tumblr.com/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.tumblr.com/podcast', 'https://example.tumblr.com/podcast/rss'],
         hint: { key: 'tumblr:podcast' },
       }
@@ -298,6 +298,15 @@ describe('tumblr', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(tumblr.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the avatar of a blog', () => {
+      const value = { blog: 'staff' }
+      const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+      expect(tumblr.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
     })
   })
 })

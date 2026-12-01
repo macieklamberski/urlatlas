@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { togetter } from './togetter.js'
@@ -154,7 +154,7 @@ describe('togetter', () => {
   describe('getFeedSpellings', () => {
     it('should return the curator feed on posfie.com and on togetter.com', () => {
       const value = { username: 'alice_blue' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://posfie.com/@alice_blue/rss', 'https://togetter.com/rss/id/alice_blue'],
         hint: { key: 'togetter:curator' },
       }

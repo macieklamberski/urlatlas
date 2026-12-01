@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { podlove } from './podlove.js'
 
@@ -90,7 +90,7 @@ describe('podlove', () => {
         host: 'example.com',
         slug: 'mp3',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/feed/mp3/', 'https://example.com/?feed=mp3'],
         hint: { key: 'podlove:podcast' },
       }

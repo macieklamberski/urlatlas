@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['letterboxd.com', 'www.letterboxd.com'] }
@@ -23,8 +24,18 @@ const pages = pageRows([
   { key: 'member', main: 'https://letterboxd.com/{username}{/tail*}' },
 ])
 
+// A resized avatar carries its crop box in the file name.
+const favicons = faviconRows([
+  {
+    key: 'icon',
+    main: 'https://a.ltrbxd.com/resized/{+path}-0-1000-0-1000-crop.{extension}{?v}',
+    aliases: ['https://a.ltrbxd.com/resized/{+path}-0-{width}-0-{height}-crop.{extension}{?v}'],
+  },
+])
+
 export const letterboxd = definePlatform({
   hosts,
   feeds: defineFeedUrls('letterboxd', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
+  favicons: defineFaviconUrls('letterboxd', favicons),
 })

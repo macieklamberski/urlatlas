@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { hearthis } from './hearthis.js'
@@ -152,7 +152,7 @@ describe('hearthis', () => {
   describe('getFeedSpellings', () => {
     it('should return the tracks feed under podcast/ and under podcast.xml', () => {
       const value = { username: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://hearthis.at/alice/podcast/', 'https://hearthis.at/alice/podcast.xml'],
         hint: { key: 'hearthis:tracks' },
       }

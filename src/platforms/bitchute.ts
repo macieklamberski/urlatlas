@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com'] }
 
@@ -19,8 +20,22 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'channel', main: '{scheme}://{host}/channel/{channel}{/tail*}' }])
 
+const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/] }
+
+// The `_large` rendition is 570 by 556, the `_medium` one a 400 by 400 square.
+const favicons = faviconRows([
+  {
+    key: 'icon',
+    main: '{scheme}://{host}/live/channel_images/{channel}/{image}_medium.{extension}',
+    aliases: ['{scheme}://{host}/live/channel_images/{channel}/{image}_large.{extension}'],
+  },
+])
+
 export const bitchute = definePlatform({
   hosts,
   feeds: defineFeedUrls('bitchute', feeds),
   pages: definePageUrls(pages, { hosts }),
+  favicons: defineFaviconUrls('bitchute', favicons, {
+    hosts: channelImageHosts,
+  }),
 })

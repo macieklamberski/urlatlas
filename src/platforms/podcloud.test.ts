@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { podcloud } from './podcloud.js'
@@ -128,7 +128,7 @@ describe('podcloud', () => {
   describe('getFeedSpellings', () => {
     it('should return the podcast feed under /rss and under /feed', () => {
       const value = 'https://alice-podcast.lepodcast.fr/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://alice-podcast.lepodcast.fr/rss', 'https://alice-podcast.lepodcast.fr/feed'],
         hint: { key: 'podcloud:podcast' },
       }

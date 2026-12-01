@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { stackExchange } from './stackExchange.js'
@@ -319,7 +319,7 @@ describe('stackExchange', () => {
         host: 'stackoverflow.com',
         tag: 'javascript',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://stackoverflow.com/feeds/tag/javascript',
           'https://stackoverflow.com/feeds/tag?tagnames=javascript',

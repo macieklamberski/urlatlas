@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { soundcloud } from './soundcloud.js'
@@ -191,7 +191,7 @@ describe('soundcloud', () => {
   describe('getFeedSpellings', () => {
     it('should return the tracks feed with and without sounds.rss', () => {
       const value = { userId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss',
           'https://feeds.soundcloud.com/users/soundcloud:users:12345',
@@ -204,7 +204,7 @@ describe('soundcloud', () => {
 
     it('should return the playlist feed under sets and under playlists', () => {
       const value = { playlistId: '12345' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345/sounds.rss',
           'https://feeds.soundcloud.com/playlists/soundcloud:sets:12345',
@@ -251,6 +251,22 @@ describe('soundcloud', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(soundcloud.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should read an avatar', () => {
+      const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-t500x500.jpg'
+      const expected = 'icon'
+      const key = soundcloud.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should not read the artwork of a track', () => {
+      const value = 'https://i1.sndcdn.com/artworks-000098765432-ghijkl-t500x500.jpg'
+
+      expect(soundcloud.favicons.readUrl(value)).toBeUndefined()
     })
   })
 })

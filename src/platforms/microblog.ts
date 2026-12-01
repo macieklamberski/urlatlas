@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['micro.blog'] }
 
@@ -39,8 +40,11 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{username}.{domain}{/tail*}' },
 ])
 
+const favicons = faviconRows([{ key: 'icon', main: 'https://micro.blog/{username}/avatar.jpg' }])
+
 export const microblog = definePlatform({
   hosts,
   feeds: defineFeedUrls('microblog', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
+  favicons: defineFaviconUrls('microblog', favicons),
 })

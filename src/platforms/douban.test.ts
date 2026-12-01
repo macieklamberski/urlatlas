@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { douban } from './douban.js'
@@ -299,7 +299,7 @@ describe('douban', () => {
   describe('getFeedSpellings', () => {
     it('should return the subject reviews feed on www and on each section host', () => {
       const value = { subjectId: '1092183' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://www.douban.com/feed/subject/1092183/reviews',
           'https://book.douban.com/feed/subject/1092183/reviews',

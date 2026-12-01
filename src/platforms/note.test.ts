@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { note } from './note.js'
@@ -202,7 +202,7 @@ describe('note', () => {
 
   describe('getFeedSpellings', () => {
     it('should return the featured feed on note.com and on note.mu', () => {
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://note.com/rss', 'https://note.mu/rss'],
         hint: { key: 'note:featured' },
       }
@@ -212,7 +212,7 @@ describe('note', () => {
 
     it('should return the hashtag feed on note.com and on note.mu', () => {
       const value = { tag: 'AI' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://note.com/hashtag/AI/rss', 'https://note.mu/hashtag/AI/rss'],
         hint: { key: 'note:hashtag' },
       }
@@ -225,7 +225,7 @@ describe('note', () => {
         username: 'notemag',
         magazine: 'm7244518f06ae',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://note.com/notemag/m/m7244518f06ae/rss',
           'https://note.mu/notemag/m/m7244518f06ae/rss',
@@ -238,7 +238,7 @@ describe('note', () => {
 
     it('should return the blog feed on note.com and on note.mu', () => {
       const value = { username: 'bob_smith' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://note.com/bob_smith/rss', 'https://note.mu/bob_smith/rss'],
         hint: { key: 'note:blog' },
       }
@@ -291,6 +291,19 @@ describe('note', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(note.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the creators API URL of a user with its pointer', () => {
+      const value = { username: 'info' }
+      const expected: FaviconEntry = {
+        uri: 'https://note.com/api/v2/creators/info',
+        key: 'api',
+        pointers: ['/data/profileImageUrl'],
+      }
+
+      expect(note.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

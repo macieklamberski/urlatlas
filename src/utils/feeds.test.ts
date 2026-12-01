@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
 import { defineTable, type UrlValue } from 'urlmason'
-import type { FeedEntry, FeedHint, FeedUrlRow } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings, FeedUrlRow } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
 import { definePlatform } from './platforms.js'
 
@@ -663,7 +663,7 @@ describe('defineFeedUrls', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/feed/',
           'https://example.com/?feed=rss',
@@ -681,7 +681,7 @@ describe('defineFeedUrls', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/feed/atom/', 'https://example.com/?feed=atom'],
         hint: { key: 'example:posts', format: 'atom' },
       }
@@ -697,7 +697,7 @@ describe('defineFeedUrls', () => {
         host: 'example.com',
         forum: 'news.2',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/forums/news.2/index.rss',
           'https://example.com/f/news.2/index.rss',
@@ -713,7 +713,7 @@ describe('defineFeedUrls', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/forums/index.rss', 'https://example.com/f/index.rss'],
         hint: { key: 'example:forum' },
       }
@@ -740,7 +740,7 @@ describe('defineFeedUrls', () => {
         host: 'example.com',
         id: '13',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.com/feed/13/',
           'https://example.com/index.php/feed/',
@@ -1654,7 +1654,7 @@ describe('defineFeedUrls', () => {
         },
       ])
       const value = 'https://example.com/archives/13/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/feed/', 'https://example.com/index.php/feed/'],
         hint: { key: 'example:posts' },
       }
@@ -1758,9 +1758,9 @@ describe('defineFeedUrls', () => {
         expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
-      it('should keep the escape of a reserved character', () => {
+      it('should decode the escape of a character a segment allows', () => {
         const value = { path: 'docs/%40alice' }
-        const expected = 'https://www.example.com/docs/%40alice/feed'
+        const expected = 'https://www.example.com/docs/@alice/feed'
 
         expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
@@ -2284,7 +2284,7 @@ describe('withFeedBuildHooks', () => {
       scheme: 'https',
       host: 'alice.example.net',
     }
-    const expected: FeedEntry = {
+    const expected: FeedSpellings = {
       uri: ['https://alice.example.net/feed#posts', 'https://alice.example.net/rss#posts'],
       hint: { key: 'example:posts' },
     }

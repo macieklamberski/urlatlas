@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { travellerspoint } from './travellerspoint.js'
@@ -148,7 +148,7 @@ describe('travellerspoint', () => {
   describe('getFeedSpellings', () => {
     it('should return the posts feed at atom.xml and at rss.xml', () => {
       const value = 'https://alicetravels.travellerspoint.com/426/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alicetravels.travellerspoint.com/atom.xml',
           'https://alicetravels.travellerspoint.com/rss.xml',

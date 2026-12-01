@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
+import type { FaviconEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { observable } from './observable.js'
@@ -204,6 +205,19 @@ describe('observable', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(observable.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the API URL of a user with its pointer', () => {
+      const value = { owner: 'mbostock' }
+      const expected: FaviconEntry = {
+        uri: 'https://api.observablehq.com/user/@mbostock',
+        key: 'api',
+        pointers: ['/avatar_url'],
+      }
+
+      expect(observable.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

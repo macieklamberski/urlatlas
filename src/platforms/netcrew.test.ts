@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { netcrew } from './netcrew.js'
@@ -75,7 +75,7 @@ describe('netcrew', () => {
           host: 'example.com',
         },
       })
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/rss/10/list1.xml', 'https://example.com/rss/20/list1.xml'],
         hint: { key: 'netcrew:updates' },
       }
@@ -87,7 +87,7 @@ describe('netcrew', () => {
   describe('forUrl', () => {
     it('should list both spellings at the origin of the home page', () => {
       const value = 'https://example.com/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/rss/10/list1.xml', 'https://example.com/rss/20/list1.xml'],
         hint: { key: 'netcrew:updates' },
       }
@@ -98,7 +98,7 @@ describe('netcrew', () => {
 
     it('should keep the scheme and host of the index page', () => {
       const value = 'http://www.example.com/index.html'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['http://www.example.com/rss/10/list1.xml', 'http://www.example.com/rss/20/list1.xml'],
         hint: { key: 'netcrew:updates' },
       }

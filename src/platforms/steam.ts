@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `www.steamcommunity.com` answers 301 to the same page on the apex.
@@ -88,8 +89,24 @@ const pages = pageRows([
   },
 ])
 
+// The API gives the hash of an app's icon, which fills the icon row.
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: 'https://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]={appId}',
+    isBuildOnly: true,
+    pointers: ['/response/apps/0/icon'],
+    value: 'icon',
+  },
+  {
+    key: 'icon',
+    main: 'https://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{icon}.jpg',
+  },
+])
+
 export const steam = definePlatform({
   hosts,
   feeds: defineFeedUrls('steam', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks }),
+  favicons: defineFaviconUrls('steam', favicons),
 })

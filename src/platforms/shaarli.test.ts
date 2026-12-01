@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { shaarli } from './shaarli.js'
@@ -106,7 +106,7 @@ describe('shaarli', () => {
         scheme: 'https',
         host: 'example.com',
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/feed/rss', 'https://example.com/?do=rss'],
         hint: { key: 'shaarli:posts', format: 'rss' },
       }
@@ -122,7 +122,7 @@ describe('shaarli', () => {
         host: 'example.com',
         base: ['links'],
       }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['https://example.com/links/feed/rss', 'https://example.com/links/?do=rss'],
         hint: { key: 'shaarli:posts', format: 'rss' },
       }
@@ -163,7 +163,7 @@ describe('shaarli', () => {
 
     it('should keep the http scheme of the page in both rss spellings', () => {
       const value = 'http://example.com/?searchtags=web'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: ['http://example.com/feed/rss', 'http://example.com/?do=rss'],
         hint: { key: 'shaarli:posts', format: 'rss' },
       }

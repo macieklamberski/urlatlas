@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bearblog } from './bearblog.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
@@ -269,7 +269,7 @@ describe('bearblog', () => {
     it('should return the Atom posts feed under its five paths', () => {
       const value = 'https://alice.bearblog.dev/'
       const params = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.bearblog.dev/feed/',
           'https://alice.bearblog.dev/atom/',
@@ -289,7 +289,7 @@ describe('bearblog', () => {
     it('should return the RSS posts feed under its three paths', () => {
       const value = 'https://alice.bearblog.dev/'
       const params = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.bearblog.dev/feed/?type=rss',
           'https://alice.bearblog.dev/rss/',
@@ -307,7 +307,7 @@ describe('bearblog', () => {
     it('should return the RSS tag feed under its three paths', () => {
       const value = 'https://alice.bearblog.dev/'
       const params = { tag: 'example' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://alice.bearblog.dev/feed/?type=rss&q=example',
           'https://alice.bearblog.dev/rss/?q=example',

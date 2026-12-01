@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 // An instance runs on its own domain and is known only by its marker, so its feeds are built here
 // but not claimed.
@@ -29,7 +30,19 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/user/{username}{/tail*}' },
 ])
 
+// A user who never uploaded an avatar is served default_avi.jpg.
+const favicons = faviconRows([
+  { key: 'placeholder', main: '{scheme}://{host}{/base*}/images/default_avi.jpg' },
+  {
+    key: 'api',
+    main: '{scheme}://{host}{/base*}/user/{username}.json',
+    isBuildOnly: true,
+    pointers: ['/icon/url'],
+  },
+])
+
 export const bookwyrm = definePlatform({
   feeds: defineFeedUrls('bookwyrm', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
+  favicons: defineFaviconUrls('bookwyrm', favicons),
 })

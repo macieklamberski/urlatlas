@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { isProgrammer } from './isProgrammer.js'
@@ -233,7 +233,7 @@ describe('isProgrammer', () => {
 
     it('should return the posts feed in every spelling the blog serves', () => {
       const value = 'http://joe.is-programmer.com/'
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'http://joe.is-programmer.com/feed',
           'http://joe.is-programmer.com/posts.rss',

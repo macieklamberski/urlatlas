@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { podbean } from './podbean.js'
@@ -143,7 +143,7 @@ describe('podbean', () => {
   describe('getFeedSpellings', () => {
     it('should return the podcast feed on the feed host and in its S3 bucket', () => {
       const value = { show: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',
@@ -157,7 +157,7 @@ describe('podbean', () => {
     it('should include the old feed path of the show subdomain', () => {
       const value = 'https://alice.podbean.com/e/some-episode'
       const params = { show: 'alice' }
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://feed.podbean.com/alice/feed.xml',
           'https://s3.amazonaws.com/feed.podbean.com/alice/feed.xml',

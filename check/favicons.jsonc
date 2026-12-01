@@ -1,0 +1,156 @@
+{
+  "ameblo": {
+    "ameblo:icon": "https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200"
+  },
+  "arena": {
+    "arena:api": false, // api.are.na answers 403 to clients that are not browsers.
+    "arena:icon": "https://static.avatars.are.na/4094/large_f3db7f44de1bb70e00b733c71b6ac80e.jpg?1496713662"
+  },
+  "bitchute": {
+    "bitchute:icon": "https://static-3.bitchute.com/live/channel_images/1VBwRfyNcKdX/71RTQndat5ej61dmZgc6v9zc_medium.jpg"
+  },
+  "bluesky": {
+    "bluesky:api": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=bsky.app"
+  },
+  "bookwyrm": {
+    "bookwyrm:api": false, // bookwyrm.social answers clients that are not browsers with a bot check.
+    "bookwyrm:placeholder": false // bookwyrm.social answers clients that are not browsers with a bot check.
+  },
+  "dailymotion": {
+    "dailymotion:api": [
+      "https://api.dailymotion.com/user/dailymotion?fields=avatar_720_url",
+      "https://api.dailymotion.com/playlist/xbpg7o?fields=owner.avatar_720_url"
+    ],
+    "dailymotion:placeholder": "https://s1.dmcdn.net/d/5000002HraHpp/720x720"
+  },
+  "deviantart": {
+    "deviantart:icon": "https://a.deviantart.net/avatars-big/y/u/yuumei.jpg"
+  },
+  "devto": {
+    "devto:api:organization": "https://dev.to/api/organizations/devteam",
+    "devto:api:user": "https://dev.to/api/users/by_username?url=ben"
+  },
+  "gitea": {
+    "gitea:icon": "https://gitea.com/user/avatar/gitea/512"
+  },
+  "github": {
+    "github:icon": ["https://github.com/octocat.png", "https://github.com/github.png"]
+  },
+  "githubGist": {
+    "github-gist:icon": "https://github.com/octocat.png"
+  },
+  "gitlab": {
+    "gitlab:api:group": "https://gitlab.com/api/v4/groups/gitlab-org",
+    "gitlab:api:user": "https://gitlab.com/api/v4/users?username=sytses"
+  },
+  "goodreads": {
+    "goodreads:icon": "https://images.gr-assets.com/users/1506617226p8/1.jpg",
+    "goodreads:placeholder": "https://s.gr-assets.com/assets/nophoto/user/u_200x266-e183445fd1a1b5cc7075bb1cf7043306.png"
+  },
+  "gravatar": {
+    "gravatar:icon": "https://secure.gravatar.com/avatar/b7b59a60d69cdb2ff36f363fb953cdbc?size=500&default=404&rating=PG"
+  },
+  "habr": {
+    "habr:placeholder": false // The path names Habr's current release, so a sample breaks with each deploy.
+  },
+  "hatenaBookmark": {
+    "hatena-bookmark:icon": "https://cdn.profile-image.st-hatena.com/users/hatenabookmark/profile_256x256.png",
+    "hatena-bookmark:placeholder": "https://cdn.profile-image.st-hatena.com/default_profile_images/profile_256x256.png"
+  },
+  "lemmy": {
+    "lemmy:api": [
+      "https://lemmy.ml/api/v3/community?name=asklemmy",
+      "https://lemmy.ml/api/v3/user?username=nutomic&limit=1"
+    ]
+  },
+  "letterboxd": {
+    "letterboxd:icon": "https://a.ltrbxd.com/resized/avatar/twitter/4/9/0/4/5/7/shard/http___pbs.twimg.com_profile_images_1001935353740177414_9ZQ0Noe4-0-1000-0-1000-crop.jpg?v=2627a755b4"
+  },
+  "lobsters": {
+    "lobsters:icon": "https://lobste.rs/avatars/pushcx-100.png"
+  },
+  "mastodon": {
+    "mastodon:api": "https://mastodon.social/api/v1/accounts/lookup?acct=Gargron"
+  },
+  "medium": {
+    "medium:icon": "https://cdn-images-1.medium.com/fit/c/150/150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg",
+    "medium:placeholder": "https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png"
+  },
+  "microblog": {
+    "microblog:icon": "https://micro.blog/manton/avatar.jpg"
+  },
+  "myanimelist": {
+    "myanimelist:icon": "https://cdn.myanimelist.net/s/common/userimages/c3f4dc4a-ef1f-48d2-970b-cd23a8cc37ad_225w?s=012c053fba954194fcef80b68f1e13c3"
+  },
+  "naverBlog": {
+    "naver-blog:icon": "https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.jdhCkBBFGYJyrnyuHtf1qqqqnLiKKw8aIaWqFvpeixcg.uy2YoZsakoinNOSSDOlxopn2Q-0uYnA1MZdNA09DDTQg.PNG.naver_diary/Profile.png/Profile.png?type=f204_204"
+  },
+  "nebula": {
+    "nebula:api": "https://content.api.nebula.app/content/realengineering/"
+  },
+  "note": {
+    "note:api": "https://note.com/api/v2/creators/info"
+  },
+  "observable": {
+    "observable:api": "https://api.observablehq.com/user/@mbostock"
+  },
+  "peertube": {
+    "peertube:api:account": "https://framatube.org/api/v1/accounts/framasoft",
+    "peertube:api:channel": "https://framatube.org/api/v1/video-channels/framaconf",
+    "peertube:icon": "https://framatube.org/lazy-static/avatars/5bcda318-5274-4682-9220-307f378f4382.png"
+  },
+  "pinterest": {
+    "pinterest:placeholder": "https://s.pinimg.com/images/user/default_280.png"
+  },
+  "pixelfed": {
+    "pixelfed:api": "https://pixelfed.social/api/v1/accounts/lookup?acct=dansup",
+    "pixelfed:placeholder": "https://pixelfed.social/storage/avatars/default.jpg"
+  },
+  "postype": {
+    "postype:icon": "https://d3mcojo3jv0dbr.cloudfront.net/2026/02/16/10/42/1a2ffc17168638878779956409.jpg?w=200&h=200"
+  },
+  "producthunt": {
+    "producthunt:icon": [
+      "https://ph-files.imgix.net/5e906c86-5776-4ef0-9841-2b76dea8e255.jpeg",
+      "https://ph-files.imgix.net/5e906c86-5776-4ef0-9841-2b76dea8e255.jpeg?fit=crop&w=256&h=256"
+    ]
+  },
+  "reddit": {
+    "reddit:api": false, // Reddit answers 403 to clients that are not browsers.
+    "reddit:icon": false // No sample picked yet: it comes from the about.json the api rows build.
+  },
+  "soundcloud": {
+    "soundcloud:icon": "https://i1.sndcdn.com/avatars-000012778523-59quu3-t500x500.jpg"
+  },
+  "sourceforge": {
+    "sourceforge:icon": "https://a.fsdn.com/allura/p/sevenzip/icon"
+  },
+  "steam": {
+    "steam:api": "https://api.steampowered.com/ICommunityService/GetApps/v1/?appids[0]=620",
+    "steam:icon": "https://shared.fastly.steamstatic.com/community_assets/images/apps/620/25a5a16b2423bf7487ac5340b5b0948cef48c5f8.jpg"
+  },
+  "tumblr": {
+    "tumblr:icon": "https://api.tumblr.com/v2/blog/staff/avatar/512"
+  },
+  "velog": {
+    "velog:api": "https://v2.velog.io/graphql?query={user(username:%22alice%22){profile{thumbnail}}}",
+    "velog:icon": [
+      "https://velog.velcdn.com/cdn-cgi/image/width=256,height=256,fit=cover/images/velopert/profile/ccab49cd-098c-4bb4-87dd-38044a403b61/17202261.png",
+      "https://velog.velcdn.com/cdn-cgi/image/width=256,height=256,fit=cover/profiles/alice/thumbnails/1545967641.548.jpeg"
+    ],
+    // user-thumbnail.png answered 404 on velog.velcdn.com and 403 on images.velog.io on 2026-12-01.
+    "velog:placeholder": false
+  },
+  "x": {
+    "x:icon": "https://pbs.twimg.com/profile_images/1577593821516693504/Gf8Clizb_400x400.jpg"
+  },
+  "youtube": {
+    "youtube:icon": false // No sample picked yet: youtube.com answered the probe with a consent redirect.
+  },
+  "zenn": {
+    "zenn:placeholder": [
+      "https://static.zenn.studio/images/logo-only-dark.png",
+      "https://zenn.dev/images/topic.png"
+    ]
+  }
+}

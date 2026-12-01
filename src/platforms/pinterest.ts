@@ -1,8 +1,9 @@
 import { getSubdomain, isHostOf, isRegion, parseUrl } from 'trousse'
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenant: ['pinterest.com'] }
@@ -45,8 +46,14 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
 ])
 
+// A user without an avatar gets a generic image.
+const favicons = faviconRows([
+  { key: 'placeholder', main: 'https://s.pinimg.com/images/user/default_{size}.png' },
+])
+
 export const pinterest = definePlatform({
   hosts,
   feeds: defineFeedUrls('pinterest', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('pinterest', favicons),
 })

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { shinobi } from './shinobi.js'
@@ -209,7 +209,7 @@ describe('shinobi', () => {
     it('should return every path the RSS feed answers under', () => {
       const value = 'https://example.blog.shinobi.jp/'
       const params = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.blog.shinobi.jp/RSS/',
           'https://example.blog.shinobi.jp/RSS/200/',
@@ -231,7 +231,7 @@ describe('shinobi', () => {
     it('should return every path the RSS 1.0 feed answers under', () => {
       const value = 'https://example.blog.shinobi.jp/'
       const params = {}
-      const expected: FeedEntry = {
+      const expected: FeedSpellings = {
         uri: [
           'https://example.blog.shinobi.jp/RSS/100/',
           'https://example.blog.shinobi.jp/RSS/100/RSS/',

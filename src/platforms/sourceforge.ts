@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['sourceforge.net', 'www.sourceforge.net'] }
 
@@ -167,8 +168,11 @@ const pages = pageRows([
   { key: 'project', main: '{scheme}://{host}/p/{project}' },
 ])
 
+const favicons = faviconRows([{ key: 'icon', main: 'https://a.fsdn.com/allura/p/{project}/icon' }])
+
 export const sourceforge = definePlatform({
   hosts,
   feeds: defineFeedUrls('sourceforge', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('sourceforge', favicons),
 })

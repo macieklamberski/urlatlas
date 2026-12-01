@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['goodreads.com', 'www.goodreads.com'] }
@@ -46,8 +47,21 @@ const pages = pageRows([
   },
 ])
 
+// An avatar carries a size token before its file name, and p8 is the largest. A user without a
+// photo gets a silhouette under /nophoto/.
+const favicons = faviconRows([
+  { key: 'placeholder', main: 'https://s.gr-assets.com/assets/nophoto{/path*}' },
+  {
+    key: 'icon',
+    main: 'https://images.gr-assets.com/users/{stamp}p8/{file}',
+    aliases: ['https://images.gr-assets.com/users/{stamp}p{size}/{file}'],
+    checks: { stamp: digitsRegex },
+  },
+])
+
 export const goodreads = definePlatform({
   hosts,
   feeds: defineFeedUrls('goodreads', feeds),
   pages: definePageUrls(pages, { hosts, checks }),
+  favicons: defineFaviconUrls('goodreads', favicons),
 })
