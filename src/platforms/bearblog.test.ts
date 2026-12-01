@@ -184,14 +184,16 @@ describe('bearblog', () => {
       const value = {}
       const expected = 'https://bearblog.dev/discover/feed/'
 
-      expect(bearblog.feeds.getFeedUrl('discover', value, 'atom')).toBe(expected)
+      expect(bearblog.feeds.getFeedUrl('discover', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS discover feed without a page', () => {
       const value = {}
       const expected = 'https://bearblog.dev/discover/feed/?type=rss'
 
-      expect(bearblog.feeds.getFeedUrl('discover', value, 'rss')).toBe(expected)
+      expect(bearblog.feeds.getFeedUrl('discover', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of the blog a page is on', () => {
@@ -200,7 +202,7 @@ describe('bearblog', () => {
       const expected = 'https://alice.bearblog.dev/feed/'
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS posts feed of a blog', () => {
@@ -209,7 +211,7 @@ describe('bearblog', () => {
       const expected = 'https://alice.bearblog.dev/feed/?type=rss'
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a tag', () => {
@@ -218,7 +220,7 @@ describe('bearblog', () => {
       const expected = 'https://alice.bearblog.dev/feed/?q=psychology'
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a tag with its query sorted by name', () => {
@@ -227,7 +229,7 @@ describe('bearblog', () => {
       const expected = 'https://alice.bearblog.dev/feed/?type=rss&q=psychology'
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should encode a plus, a space and an ampersand in a tag', () => {
@@ -236,7 +238,7 @@ describe('bearblog', () => {
       const expected = 'https://alice.bearblog.dev/feed/?q=c%2B%2B%20%26%20rust'
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog', () => {
@@ -245,7 +247,7 @@ describe('bearblog', () => {
       const expected = 'http://alice.bearblog.dev/feed/'
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -253,13 +255,13 @@ describe('bearblog', () => {
       const params = {}
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('tag', { values: params, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(bearblog.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(bearblog.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -279,7 +281,9 @@ describe('bearblog', () => {
       }
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS posts feed under its three paths', () => {
@@ -295,7 +299,9 @@ describe('bearblog', () => {
       }
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS tag feed under its three paths', () => {
@@ -311,7 +317,9 @@ describe('bearblog', () => {
       }
       const pageFeeds = bearblog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('tag', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('tag', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 

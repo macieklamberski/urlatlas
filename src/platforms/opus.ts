@@ -115,7 +115,9 @@ const getMainFeedUrl = (url: string, options?: UrlReadOptions): string | undefin
     .filter(([key]) => !droppedKeys.includes(key))
     .toSorted(comparePairs)
 
-  return table.getFeedUrl(match.key, { ...match.values, pairs: flattenPathPairs(mainPairs) })
+  return table.getFeedUrl(match.key, {
+    values: { ...match.values, pairs: flattenPathPairs(mainPairs) },
+  })
 }
 
 export const opus = definePlatform({

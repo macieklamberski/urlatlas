@@ -94,20 +94,20 @@ describe('art19', () => {
       const value = { slug: 'alice-show' }
       const expected = 'https://rss.art19.com/alice-show'
 
-      expect(art19.feeds.getFeedUrl('show', value)).toBe(expected)
+      expect(art19.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a show under its uuid', () => {
       const value = { slug: '01234567-89ab-4cde-8f01-23456789abcd' }
       const expected = 'https://rss.art19.com/01234567-89ab-4cde-8f01-23456789abcd'
 
-      expect(art19.feeds.getFeedUrl('show', value)).toBe(expected)
+      expect(art19.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the show feed without a slug', () => {
       const value = {}
 
-      expect(art19.feeds.getFeedUrl('show', value)).toBeUndefined()
+      expect(art19.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
     })
 
     it('should build the private feed of a show', () => {
@@ -117,13 +117,13 @@ describe('art19', () => {
       }
       const expected = 'https://rss.art19.com/alternate_feeds/user/example-show/abc123'
 
-      expect(art19.feeds.getFeedUrl('private', value)).toBe(expected)
+      expect(art19.feeds.getFeedUrl('private', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the private feed without a token', () => {
       const value = { slug: 'example-show' }
 
-      expect(art19.feeds.getFeedUrl('private', value)).toBeUndefined()
+      expect(art19.feeds.getFeedUrl('private', { values: value })).toBeUndefined()
     })
   })
 
@@ -135,7 +135,7 @@ describe('art19', () => {
         hint: { key: 'art19:show' },
       }
 
-      expect(art19.feeds.getFeedEntry('show', value)).toEqual(expected)
+      expect(art19.feeds.getFeedEntry('show', { values: value })).toEqual(expected)
     })
   })
 

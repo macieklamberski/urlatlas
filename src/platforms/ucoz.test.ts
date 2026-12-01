@@ -197,7 +197,7 @@ describe('ucoz', () => {
     it('should return undefined for the news feed without a page', () => {
       const value = {}
 
-      expect(ucoz.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(ucoz.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
   })
 
@@ -240,7 +240,7 @@ describe('ucoz', () => {
       const value = 'https://example.ucoz.ru/forum/12-345-1'
       const params = { sectionId: '12' }
       const expected = 'https://example.ucoz.ru/forum/12-0-0-37'
-      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -255,7 +255,7 @@ describe('ucoz', () => {
     it('should return undefined for a forum section id that is not a number', () => {
       const value = 'https://example.ucoz.ru/forum/'
       const params = { sectionId: 'general' }
-      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', { values: params })
 
       expect(feedUrl).toBeUndefined()
     })
@@ -263,7 +263,7 @@ describe('ucoz', () => {
     it('should return undefined for section 0, which is the forum index', () => {
       const value = 'https://example.ucoz.ru/forum/'
       const params = { sectionId: '0' }
-      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', { values: params })
 
       expect(feedUrl).toBeUndefined()
     })
@@ -299,7 +299,7 @@ describe('ucoz', () => {
       const value = 'https://example.at.ua/forum/12'
       const params = { sectionId: '12' }
       const expected = 'https://example.at.ua/forum/12-0-0-37'
-      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', params)
+      const feedUrl = ucoz.feeds.forSite(value)?.getFeedUrl('forum-section', { values: params })
 
       expect(feedUrl).toBe(expected)
     })

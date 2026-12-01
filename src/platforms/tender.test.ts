@@ -179,7 +179,7 @@ describe('tender', () => {
       }
       const expected = 'https://support.example.com/discussions.atom'
 
-      expect(tender.feeds.getFeedUrl('discussions', value)).toBe(expected)
+      expect(tender.feeds.getFeedUrl('discussions', { values: value })).toBe(expected)
     })
 
     it('should build the discussions feed of a site under /help', () => {
@@ -190,7 +190,7 @@ describe('tender', () => {
       }
       const expected = 'https://alice.tenderapp.com/help/discussions.atom'
 
-      expect(tender.feeds.getFeedUrl('discussions', value)).toBe(expected)
+      expect(tender.feeds.getFeedUrl('discussions', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a site', () => {
@@ -200,7 +200,7 @@ describe('tender', () => {
       }
       const expected = 'https://support.example.com/comments/recent.atom'
 
-      expect(tender.feeds.getFeedUrl('comments', value)).toBe(expected)
+      expect(tender.feeds.getFeedUrl('comments', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a discussion with the discussion repeated as its id', () => {
@@ -213,7 +213,7 @@ describe('tender', () => {
       const expected =
         'https://support.example.com/discussions/questions/123-printing.atom?discussion_id=123-printing'
 
-      expect(tender.feeds.getFeedUrl('discussion', value)).toBe(expected)
+      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBe(expected)
     })
 
     it('should build the feed of the discussion a page names', () => {
@@ -222,7 +222,7 @@ describe('tender', () => {
       const expected =
         'https://alice.tenderapp.com/discussions/questions/123-caf%C3%A9.atom?discussion_id=123-caf%C3%A9'
 
-      expect(tender.feeds.getFeedUrl('discussion', page?.values ?? {})).toBe(expected)
+      expect(tender.feeds.getFeedUrl('discussion', { values: page?.values ?? {} })).toBe(expected)
     })
 
     it('should encode a non-ASCII discussion', () => {
@@ -235,7 +235,7 @@ describe('tender', () => {
       const expected =
         'https://support.example.com/discussions/questions/123-caf%C3%A9.atom?discussion_id=123-caf%C3%A9'
 
-      expect(tender.feeds.getFeedUrl('discussion', value)).toBe(expected)
+      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBe(expected)
     })
 
     it('should build the discussions feed of the site a page is on', () => {
@@ -257,7 +257,7 @@ describe('tender', () => {
     it('should return undefined for the discussions feed without a host', () => {
       const value = {}
 
-      expect(tender.feeds.getFeedUrl('discussions', value)).toBeUndefined()
+      expect(tender.feeds.getFeedUrl('discussions', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a discussion feed of the new discussion form', () => {
@@ -268,7 +268,7 @@ describe('tender', () => {
         discussion: 'new',
       }
 
-      expect(tender.feeds.getFeedUrl('discussion', value)).toBeUndefined()
+      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a discussion feed without a discussion', () => {
@@ -278,7 +278,7 @@ describe('tender', () => {
         category: 'questions',
       }
 
-      expect(tender.feeds.getFeedUrl('discussion', value)).toBeUndefined()
+      expect(tender.feeds.getFeedUrl('discussion', { values: value })).toBeUndefined()
     })
   })
 
@@ -295,7 +295,7 @@ describe('tender', () => {
         hint: { key: 'tender:discussion' },
       }
 
-      expect(tender.feeds.getFeedSpellings('discussion', value)).toEqual(expected)
+      expect(tender.feeds.getFeedSpellings('discussion', { values: value })).toEqual(expected)
     })
   })
 

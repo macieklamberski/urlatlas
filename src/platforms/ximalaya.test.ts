@@ -90,19 +90,19 @@ describe('ximalaya', () => {
       const value = { albumId: '12345' }
       const expected = 'https://www.ximalaya.com/album/12345.xml'
 
-      expect(ximalaya.feeds.getFeedUrl('album', value)).toBe(expected)
+      expect(ximalaya.feeds.getFeedUrl('album', { values: value })).toBe(expected)
     })
 
     it('should return undefined without an album id', () => {
       const value = {}
 
-      expect(ximalaya.feeds.getFeedUrl('album', value)).toBeUndefined()
+      expect(ximalaya.feeds.getFeedUrl('album', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for an album id that is not digits', () => {
       const value = { albumId: 'abc' }
 
-      expect(ximalaya.feeds.getFeedUrl('album', value)).toBeUndefined()
+      expect(ximalaya.feeds.getFeedUrl('album', { values: value })).toBeUndefined()
     })
   })
 

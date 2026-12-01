@@ -175,20 +175,20 @@ describe('acast', () => {
       const value = { slug: 'bob-sea-podcast' }
       const expected = 'https://feeds.acast.com/public/shows/bob-sea-podcast'
 
-      expect(acast.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a slug', () => {
       const value = { slug: 'bob sea' }
       const expected = 'https://feeds.acast.com/public/shows/bob%20sea'
 
-      expect(acast.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the show feed without a slug', () => {
       const value = {}
 
-      expect(acast.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(acast.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -200,7 +200,7 @@ describe('acast', () => {
         hint: { key: 'acast:podcast' },
       }
 
-      expect(acast.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(acast.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 
@@ -215,7 +215,7 @@ describe('acast', () => {
         hint: { key: 'acast:podcast' },
       }
 
-      expect(acast.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(acast.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
   })
 

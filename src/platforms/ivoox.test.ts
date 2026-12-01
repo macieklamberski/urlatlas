@@ -161,7 +161,7 @@ describe('ivoox', () => {
 
   describe('getFeedUrl', () => {
     it('should build the podcast feed on the feed host', () => {
-      const value = ivoox.feeds.getFeedUrl('podcast', { podcastId: '12345' })
+      const value = ivoox.feeds.getFeedUrl('podcast', { values: { podcastId: '12345' } })
       const expected = 'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml'
 
       expect(value).toBe(expected)
@@ -169,8 +169,10 @@ describe('ivoox', () => {
 
     it('should build the group feed without a locale', () => {
       const value = ivoox.feeds.getFeedUrl('group', {
-        groupId: '12345',
-        page: '1',
+        values: {
+          groupId: '12345',
+          page: '1',
+        },
       })
       const expected = 'https://www.ivoox.com/feed_fl_12345_1.xml'
 
@@ -179,10 +181,12 @@ describe('ivoox', () => {
 
     it('should build the playlist feed without the locale given', () => {
       const value = ivoox.feeds.getFeedUrl('playlist', {
-        locale: 'es',
-        playlistId: '12345',
-        date: '24062013',
-        page: '1',
+        values: {
+          locale: 'es',
+          playlistId: '12345',
+          date: '24062013',
+          page: '1',
+        },
       })
       const expected = 'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml'
 
@@ -190,7 +194,7 @@ describe('ivoox', () => {
     })
 
     it('should return undefined for a group feed without a page', () => {
-      const value = ivoox.feeds.getFeedUrl('group', { groupId: '12345' })
+      const value = ivoox.feeds.getFeedUrl('group', { values: { groupId: '12345' } })
 
       expect(value).toBeUndefined()
     })
@@ -204,7 +208,7 @@ describe('ivoox', () => {
 
   describe('getFeedSpellings', () => {
     it('should list only the feed host spelling of a podcast known by its id', () => {
-      const value = ivoox.feeds.getFeedSpellings('podcast', { podcastId: '12345' })
+      const value = ivoox.feeds.getFeedSpellings('podcast', { values: { podcastId: '12345' } })
       const expected: FeedEntry = {
         uri: 'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
         hint: { key: 'ivoox:podcast' },
@@ -215,9 +219,11 @@ describe('ivoox', () => {
 
     it('should list the slug spellings of a podcast known by its slug and locale', () => {
       const value = ivoox.feeds.getFeedSpellings('podcast', {
-        podcastId: '12345',
-        slug: 'example',
-        locale: 'en',
+        values: {
+          podcastId: '12345',
+          slug: 'example',
+          locale: 'en',
+        },
       })
       const expected: FeedEntry = {
         uri: [

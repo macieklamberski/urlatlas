@@ -149,7 +149,7 @@ describe('mailArchive', () => {
     it('should return undefined for the list feed without a page', () => {
       const value = { list: 'alice@example.org' }
 
-      expect(mailArchive.feeds.getFeedUrl('list', value, 'rss')).toBeUndefined()
+      expect(mailArchive.feeds.getFeedUrl('list', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -158,7 +158,9 @@ describe('mailArchive', () => {
       const value = 'https://www.mail-archive.com/alice@example.org/msg1.html'
       const params = { list: 'alice@example.org' }
       const expected = 'https://www.mail-archive.com/alice@example.org/maillist.xml'
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', params, 'rss')
+      const feedUrl = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedUrl('list', { values: params, format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -167,7 +169,9 @@ describe('mailArchive', () => {
       const value = 'https://www.mail-archive.com/alice@example.org/msg1.html'
       const params = { list: 'alice@example.org' }
       const expected = 'https://www.mail-archive.com/alice@example.org/maillist.rdf'
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', params, 'rdf')
+      const feedUrl = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedUrl('list', { values: params, format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -176,7 +180,9 @@ describe('mailArchive', () => {
       const value = 'http://mail-archive.com/alice@example.org/'
       const params = { list: 'alice@example.org' }
       const expected = 'http://mail-archive.com/alice@example.org/maillist.xml'
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', params, 'rss')
+      const feedUrl = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedUrl('list', { values: params, format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -185,7 +191,9 @@ describe('mailArchive', () => {
       const value = 'https://www.mail-archive.com/alice%40example.org/'
       const params = { list: 'alice%40example.org' }
       const expected = 'https://www.mail-archive.com/alice@example.org/maillist.xml'
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', params, 'rss')
+      const feedUrl = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedUrl('list', { values: params, format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -193,14 +201,16 @@ describe('mailArchive', () => {
     it('should return undefined for the list feed of a name without an at sign', () => {
       const value = 'https://www.mail-archive.com/faq/'
       const params = { list: 'faq' }
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', params, 'rss')
+      const feedUrl = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedUrl('list', { values: params, format: 'rss' })
 
       expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the list feed without a list', () => {
       const value = 'https://www.mail-archive.com/alice@example.org/'
-      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', {}, 'rss')
+      const feedUrl = mailArchive.feeds.forSite(value)?.getFeedUrl('list', { format: 'rss' })
 
       expect(feedUrl).toBeUndefined()
     })
@@ -212,7 +222,9 @@ describe('mailArchive', () => {
         uri: 'https://www.mail-archive.com/alice@example.org/maillist.xml',
         hint: { key: 'mail-archive:list', format: 'rss' },
       }
-      const feed = mailArchive.feeds.forSite(value)?.getFeedEntry('list', params, 'rss')
+      const feed = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedEntry('list', { values: params, format: 'rss' })
 
       expect(feed).toEqual(expected)
     })
@@ -224,7 +236,9 @@ describe('mailArchive', () => {
         uri: 'https://www.mail-archive.com/alice@example.org/maillist.rdf',
         hint: { key: 'mail-archive:list', format: 'rdf' },
       }
-      const feed = mailArchive.feeds.forSite(value)?.getFeedEntry('list', params, 'rdf')
+      const feed = mailArchive.feeds
+        .forSite(value)
+        ?.getFeedEntry('list', { values: params, format: 'rdf' })
 
       expect(feed).toEqual(expected)
     })

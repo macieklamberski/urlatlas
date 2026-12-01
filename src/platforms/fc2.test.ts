@@ -180,7 +180,7 @@ describe('fc2', () => {
     it.each(feedBuildCases)('should build the %s feed of a blog', (key, value, expected) => {
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/blog-entry-1.html')
 
-      expect(pageFeeds?.getFeedUrl(key, value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl(key, { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a numbered blog host', () => {
@@ -204,27 +204,27 @@ describe('fc2', () => {
       const expected = 'https://alice.blog.fc2.com/?xml&utag=black%20cats%26dogs'
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
-      expect(pageFeeds?.getFeedUrl('tag', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
       const value = {}
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
-      expect(pageFeeds?.getFeedUrl('category', value)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a feed without the page of a blog', () => {
       const value = {}
 
-      expect(fc2.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(fc2.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the category feed of a category that is not digits', () => {
       const value = { category: 'news' }
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/')
 
-      expect(pageFeeds?.getFeedUrl('category', value)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: value })).toBeUndefined()
     })
   })
 
@@ -237,7 +237,7 @@ describe('fc2', () => {
       }
       const pageFeeds = fc2.feeds.forSite('https://alice.blog.fc2.com/blog-category-12.html')
 
-      expect(pageFeeds?.getFeedEntry('category', value)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('category', { values: value })).toEqual(expected)
     })
   })
 

@@ -93,19 +93,19 @@ describe('letterboxd', () => {
       const value = { username: 'alice' }
       const expected = 'https://letterboxd.com/alice/rss/'
 
-      expect(letterboxd.feeds.getFeedUrl('diary', value)).toBe(expected)
+      expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the diary feed of a file name in place of the member', () => {
       const value = { username: 'robots.txt' }
 
-      expect(letterboxd.feeds.getFeedUrl('diary', value)).toBeUndefined()
+      expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the diary feed without a username', () => {
       const value = {}
 
-      expect(letterboxd.feeds.getFeedUrl('diary', value)).toBeUndefined()
+      expect(letterboxd.feeds.getFeedUrl('diary', { values: value })).toBeUndefined()
     })
   })
 
@@ -117,7 +117,7 @@ describe('letterboxd', () => {
         hint: { key: 'letterboxd:diary' },
       }
 
-      expect(letterboxd.feeds.getFeedSpellings('diary', value)).toEqual(expected)
+      expect(letterboxd.feeds.getFeedSpellings('diary', { values: value })).toEqual(expected)
     })
 
     it('should return the journal feed in its one spelling', () => {

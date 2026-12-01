@@ -238,7 +238,7 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice-b.livejournal.com/data/rss'
 
-      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the feed of a journal whose name starts and ends with _ on the users host', () => {
@@ -248,7 +248,7 @@ describe('livejournal', () => {
       }
       const expected = 'https://users.livejournal.com/-alice-/data/rss'
 
-      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the tag feed of a journal whose name ends with _ on the users host', () => {
@@ -259,7 +259,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://users.livejournal.com/alice-/data/atom?tag=music'
 
-      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'atom')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS posts feed from the root of a journal', () => {
@@ -269,7 +271,7 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice.livejournal.com/data/rss'
 
-      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed from the root of a journal', () => {
@@ -279,7 +281,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice.livejournal.com/data/atom'
 
-      expect(livejournal.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the userpics feed from the root of a journal', () => {
@@ -289,7 +293,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice.livejournal.com/data/userpics'
 
-      expect(livejournal.feeds.getFeedUrl('userpics', value, 'atom')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('userpics', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS feed of a tag', () => {
@@ -300,7 +306,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice.livejournal.com/data/rss?tag=music'
 
-      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'rss')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should keep a colon and encode a space in the tag of an Atom tag feed', () => {
@@ -311,7 +319,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice.livejournal.com/data/atom?tag=title:%20example'
 
-      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'atom')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should encode a non-ASCII letter in a tag', () => {
@@ -322,7 +332,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://alice.livejournal.com/data/rss?tag=caf%C3%A9'
 
-      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'rss')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the posts feed under the path of a journal on the users host', () => {
@@ -333,7 +345,7 @@ describe('livejournal', () => {
       }
       const expected = 'https://users.livejournal.com/-alice-/data/rss'
 
-      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the tag feed under the path of a journal on the users host', () => {
@@ -345,7 +357,9 @@ describe('livejournal', () => {
       }
       const expected = 'https://users.livejournal.com/-alice-/data/atom?tag=film'
 
-      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'atom')).toBe(expected)
+      expect(livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build on the origin of a journal page with its http scheme', () => {
@@ -354,7 +368,7 @@ describe('livejournal', () => {
       const expected = 'http://alice-b.livejournal.com/data/rss'
       const pageFeeds = livejournal.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build on the root given for a page on the www host', () => {
@@ -367,7 +381,7 @@ describe('livejournal', () => {
       const expected = 'https://users.livejournal.com/alice-/data/rss'
       const pageFeeds = livejournal.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -375,14 +389,16 @@ describe('livejournal', () => {
         scheme: 'https',
         host: 'alice.livejournal.com',
       }
+      const feedUrl = livejournal.feeds.getFeedUrl('posts-tag', { values: value, format: 'rss' })
 
-      expect(livejournal.feeds.getFeedUrl('posts-tag', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
+      const feedUrl = livejournal.feeds.getFeedUrl('posts', { values: value, format: 'rss' })
 
-      expect(livejournal.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -397,7 +413,9 @@ describe('livejournal', () => {
         hint: { key: 'livejournal:userpics', format: 'atom' },
       }
 
-      expect(livejournal.feeds.getFeedEntry('userpics', value, 'atom')).toEqual(expected)
+      expect(livejournal.feeds.getFeedEntry('userpics', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

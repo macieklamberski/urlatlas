@@ -254,7 +254,7 @@ describe('deviantart', () => {
       const expected =
         'https://backend.deviantart.com/rss.xml?type=deviation&q=by:alice%20sort:time%20meta:all'
 
-      expect(deviantart.feeds.getFeedUrl('deviations', value)).toBe(expected)
+      expect(deviantart.feeds.getFeedUrl('deviations', { values: value })).toBe(expected)
     })
 
     it('should build the gallery feed of a folder', () => {
@@ -265,21 +265,21 @@ describe('deviantart', () => {
       const expected =
         'https://backend.deviantart.com/rss.xml?type=deviation&q=gallery:alice/123456'
 
-      expect(deviantart.feeds.getFeedUrl('gallery', value)).toBe(expected)
+      expect(deviantart.feeds.getFeedUrl('gallery', { values: value })).toBe(expected)
     })
 
     it('should build the favorites feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://backend.deviantart.com/rss.xml?type=deviation&q=favby:alice'
 
-      expect(deviantart.feeds.getFeedUrl('favorites', value)).toBe(expected)
+      expect(deviantart.feeds.getFeedUrl('favorites', { values: value })).toBe(expected)
     })
 
     it('should build the tag feed', () => {
       const value = { tag: 'photography' }
       const expected = 'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:photography'
 
-      expect(deviantart.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(deviantart.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a space and an ampersand in a tag', () => {
@@ -287,14 +287,14 @@ describe('deviantart', () => {
       const expected =
         'https://backend.deviantart.com/rss.xml?type=deviation&q=tag:black%20%26%20white'
 
-      expect(deviantart.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(deviantart.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the journal feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://backend.deviantart.com/rss.xml?type=journal&q=by:alice'
 
-      expect(deviantart.feeds.getFeedUrl('journal', value)).toBe(expected)
+      expect(deviantart.feeds.getFeedUrl('journal', { values: value })).toBe(expected)
     })
 
     it('should build the daily deviations feed', () => {
@@ -307,13 +307,13 @@ describe('deviantart', () => {
     it('should return undefined for a gallery feed without a folder', () => {
       const value = { username: 'alice' }
 
-      expect(deviantart.feeds.getFeedUrl('gallery', value)).toBeUndefined()
+      expect(deviantart.feeds.getFeedUrl('gallery', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a deviations feed without a username', () => {
       const value = {}
 
-      expect(deviantart.feeds.getFeedUrl('deviations', value)).toBeUndefined()
+      expect(deviantart.feeds.getFeedUrl('deviations', { values: value })).toBeUndefined()
     })
   })
 
@@ -325,7 +325,7 @@ describe('deviantart', () => {
         hint: { key: 'deviantart:favorites' },
       }
 
-      expect(deviantart.feeds.getFeedEntry('favorites', value)).toEqual(expected)
+      expect(deviantart.feeds.getFeedEntry('favorites', { values: value })).toEqual(expected)
     })
   })
 
@@ -343,7 +343,7 @@ describe('deviantart', () => {
         hint: { key: 'deviantart:deviations' },
       }
 
-      expect(deviantart.feeds.getFeedSpellings('deviations', value)).toEqual(expected)
+      expect(deviantart.feeds.getFeedSpellings('deviations', { values: value })).toEqual(expected)
     })
 
     it('should return a folder feed with and without the deviation type', () => {
@@ -359,7 +359,7 @@ describe('deviantart', () => {
         hint: { key: 'deviantart:gallery' },
       }
 
-      expect(deviantart.feeds.getFeedSpellings('gallery', value)).toEqual(expected)
+      expect(deviantart.feeds.getFeedSpellings('gallery', { values: value })).toEqual(expected)
     })
 
     it('should return the daily deviations feed without and with the deviation type', () => {

@@ -289,26 +289,28 @@ describe('atypon', () => {
       const value = { code: '12345678' }
       const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-recent'
 
-      expect(atypon.feeds.getFeedUrl('journal', value, 'rss')).toBe(expected)
+      expect(atypon.feeds.getFeedUrl('journal', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the most cited feed on Wiley', () => {
       const value = { code: '12345678' }
       const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-cited'
 
-      expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBe(expected)
+      expect(atypon.feeds.getFeedUrl('most-cited', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the most cited feed without a journal code', () => {
       const value = {}
+      const feedUrl = atypon.feeds.getFeedUrl('most-cited', { values: value, format: 'rss' })
 
-      expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for a journal code with a hyphen', () => {
       const value = { code: 'tprs-20' }
+      const feedUrl = atypon.feeds.getFeedUrl('most-cited', { values: value, format: 'rss' })
 
-      expect(atypon.feeds.getFeedUrl('most-cited', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -324,7 +326,9 @@ describe('atypon', () => {
         hint: { key: 'atypon:journal', format: 'rss' },
       }
 
-      expect(atypon.feeds.getFeedSpellings('journal', value, 'rss')).toEqual(expected)
+      expect(atypon.feeds.getFeedSpellings('journal', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the most cited feed under each of its spellings', () => {
@@ -337,7 +341,9 @@ describe('atypon', () => {
         hint: { key: 'atypon:most-cited', format: 'rss' },
       }
 
-      expect(atypon.feeds.getFeedSpellings('most-cited', value, 'rss')).toEqual(expected)
+      expect(atypon.feeds.getFeedSpellings('most-cited', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -346,7 +352,9 @@ describe('atypon', () => {
       const value = 'https://www.tandfonline.com/toc/example/current'
       const params = { code: 'example' }
       const expected = 'https://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example'
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rdf')
+      const feedUrl = atypon.feeds
+        .forSite(value)
+        ?.getFeedUrl('journal', { values: params, format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -355,7 +363,9 @@ describe('atypon', () => {
       const value = 'http://www.tandfonline.com/toc/example/current'
       const params = { code: 'example' }
       const expected = 'http://www.tandfonline.com/action/showFeed?type=etoc&feed=rss&jc=example'
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rdf')
+      const feedUrl = atypon.feeds
+        .forSite(value)
+        ?.getFeedUrl('journal', { values: params, format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -364,7 +374,9 @@ describe('atypon', () => {
       const value = 'http://onlinelibrary.wiley.com/journal/12345678'
       const params = { code: '12345678' }
       const expected = 'https://onlinelibrary.wiley.com/feed/12345678/most-recent'
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('journal', params, 'rss')
+      const feedUrl = atypon.feeds
+        .forSite(value)
+        ?.getFeedUrl('journal', { values: params, format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -378,7 +390,7 @@ describe('atypon', () => {
       }
       const aheadOfPrint = atypon.feeds
         .forSite(value)
-        ?.getFeedEntry('ahead-of-print', params, 'rdf')
+        ?.getFeedEntry('ahead-of-print', { values: params, format: 'rdf' })
 
       expect(aheadOfPrint).toEqual(expected)
     })
@@ -388,7 +400,9 @@ describe('atypon', () => {
       const params = { code: '12345678' }
       const expected =
         'http://onlinelibrary.wiley.com/action/showFeed?type=axatoc&feed=rss&jc=12345678'
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('ahead-of-print', params, 'rdf')
+      const feedUrl = atypon.feeds
+        .forSite(value)
+        ?.getFeedUrl('ahead-of-print', { values: params, format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -398,7 +412,9 @@ describe('atypon', () => {
       const params = { query: '&AllField=example search' }
       const expected =
         'https://dl.acm.org/action/showFeed?type=search&feed=rss&query=%26AllField=example%20search'
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('search', params, 'rdf')
+      const feedUrl = atypon.feeds
+        .forSite(value)
+        ?.getFeedUrl('search', { values: params, format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -411,7 +427,7 @@ describe('atypon', () => {
       }
       const expected =
         'https://epubs.siam.org/action/showFeed?type=searchTopic&taxonomyCode=topics&tagCode=topic-example'
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', params)
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -419,7 +435,7 @@ describe('atypon', () => {
     it('should return undefined for the topic feed without a tag', () => {
       const value = 'https://epubs.siam.org/journal/example'
       const params = { taxonomy: 'topics' }
-      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', params)
+      const feedUrl = atypon.feeds.forSite(value)?.getFeedUrl('topic', { values: params })
 
       expect(feedUrl).toBeUndefined()
     })

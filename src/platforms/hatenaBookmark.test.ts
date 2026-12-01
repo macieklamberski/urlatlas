@@ -326,13 +326,13 @@ describe('hatenaBookmark', () => {
       const value = { category: 'it' }
       const expected = 'https://b.hatena.ne.jp/hotentry/it.rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the hot category feed without a category', () => {
       const value = {}
 
-      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', { values: value })).toBeUndefined()
     })
 
     it('should build the new entries feed', () => {
@@ -345,20 +345,20 @@ describe('hatenaBookmark', () => {
       const value = { category: 'game' }
       const expected = 'https://b.hatena.ne.jp/entrylist/game.rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('new-category', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('new-category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the new category feed without a category', () => {
       const value = {}
 
-      expect(hatenaBookmark.feeds.getFeedUrl('new-category', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('new-category', { values: value })).toBeUndefined()
     })
 
     it('should build the search feed of a query with no filters', () => {
       const value = { query: 'rpg' }
       const expected = 'https://b.hatena.ne.jp/q/rpg?mode=rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should build the search feed with the filters of the page', () => {
@@ -370,7 +370,7 @@ describe('hatenaBookmark', () => {
       }
       const expected = 'https://b.hatena.ne.jp/q/rpg?mode=rss&target=tag&sort=recent&users=5'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should encode a space and keep a plus sign in a search query', () => {
@@ -380,21 +380,21 @@ describe('hatenaBookmark', () => {
       }
       const expected = 'https://b.hatena.ne.jp/q/c++%20web?mode=rss&target=title'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should write a colon in a search query as is', () => {
       const value = { query: 'Re:Zero' }
       const expected = 'https://b.hatena.ne.jp/q/Re:Zero?mode=rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should write an at sign in a search query as is', () => {
       const value = { query: '@nifty' }
       const expected = 'https://b.hatena.ne.jp/q/@nifty?mode=rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII search query', () => {
@@ -402,26 +402,26 @@ describe('hatenaBookmark', () => {
       const expected =
         'https://b.hatena.ne.jp/q/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3?mode=rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the search feed without a query', () => {
       const value = { target: 'title' }
 
-      expect(hatenaBookmark.feeds.getFeedUrl('search', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
 
     it('should build the bookmarks feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://b.hatena.ne.jp/alice/bookmark.rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the bookmarks feed without a username', () => {
       const value = {}
 
-      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a tag of a user', () => {
@@ -431,7 +431,7 @@ describe('hatenaBookmark', () => {
       }
       const expected = 'https://b.hatena.ne.jp/alice/bookmark.rss?tag=javascript'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII tag', () => {
@@ -441,20 +441,20 @@ describe('hatenaBookmark', () => {
       }
       const expected = 'https://b.hatena.ne.jp/alice/bookmark.rss?tag=%E4%BD%90%E8%97%A4'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
       const value = { username: 'alice' }
 
-      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a site', () => {
       const value = { site: ['example.com'] }
       const expected = 'https://b.hatena.ne.jp/site/example.com?mode=rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a site with a sort', () => {
@@ -464,32 +464,32 @@ describe('hatenaBookmark', () => {
       }
       const expected = 'https://b.hatena.ne.jp/site/example.com?mode=rss&sort=eid'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a site with a path', () => {
       const value = { site: ['example.com', 'news'] }
       const expected = 'https://b.hatena.ne.jp/site/example.com/news?mode=rss'
 
-      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(hatenaBookmark.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a site', () => {
       const value = { sort: 'eid' }
 
-      expect(hatenaBookmark.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a hot entries category that is no word', () => {
       const value = { category: 'it-2' }
 
-      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('hot-category', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a username that starts with a digit', () => {
       const value = { username: '1alice' }
 
-      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('bookmarks', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the tag feed of a username with a dot', () => {
@@ -498,7 +498,7 @@ describe('hatenaBookmark', () => {
         tag: 'atom',
       }
 
-      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', value)).toBeUndefined()
+      expect(hatenaBookmark.feeds.getFeedUrl('user-tag', { values: value })).toBeUndefined()
     })
   })
 
@@ -513,7 +513,7 @@ describe('hatenaBookmark', () => {
         hint: { key: 'hatena-bookmark:search' },
       }
 
-      expect(hatenaBookmark.feeds.getFeedEntry('search', value)).toEqual(expected)
+      expect(hatenaBookmark.feeds.getFeedEntry('search', { values: value })).toEqual(expected)
     })
 
     it('should return the hot entries feed under its main URL only', () => {

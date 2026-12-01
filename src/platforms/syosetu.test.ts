@@ -111,14 +111,14 @@ describe('syosetu', () => {
       const value = { writerId: '12345' }
       const expected = 'https://api.syosetu.com/writernovel/12345.Atom'
 
-      expect(syosetu.feeds.getFeedUrl('author', value)).toBe(expected)
+      expect(syosetu.feeds.getFeedUrl('author', { values: value })).toBe(expected)
     })
 
     it('should build the activity feed of a writer', () => {
       const value = { writerId: '12345' }
       const expected = 'https://api.syosetu.com/writer/12345.Atom'
 
-      expect(syosetu.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(syosetu.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should build the all novels feed', () => {
@@ -130,19 +130,19 @@ describe('syosetu', () => {
     it('should return undefined for the author feed of a writer id with letters', () => {
       const value = { writerId: 'x1234a' }
 
-      expect(syosetu.feeds.getFeedUrl('author', value)).toBeUndefined()
+      expect(syosetu.feeds.getFeedUrl('author', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the author feed without a writer id', () => {
       const value = {}
 
-      expect(syosetu.feeds.getFeedUrl('author', value)).toBeUndefined()
+      expect(syosetu.feeds.getFeedUrl('author', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the activity feed without a writer id', () => {
       const value = {}
 
-      expect(syosetu.feeds.getFeedUrl('activity', value)).toBeUndefined()
+      expect(syosetu.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
     })
   })
 
@@ -154,7 +154,7 @@ describe('syosetu', () => {
         hint: { key: 'syosetu:author' },
       }
 
-      expect(syosetu.feeds.getFeedEntry('author', value)).toEqual(expected)
+      expect(syosetu.feeds.getFeedEntry('author', { values: value })).toEqual(expected)
     })
   })
 

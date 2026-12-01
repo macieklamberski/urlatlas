@@ -100,7 +100,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php?t=42'
 
-      expect(phpbb.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a topic under a base with a board path', () => {
@@ -112,7 +112,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/forum/feed.php?t=42'
 
-      expect(phpbb.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic id', () => {
@@ -121,13 +121,13 @@ describe('phpbb', () => {
         host: 'example.com',
       }
 
-      expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the topic feed without a host', () => {
       const value = { topicId: '42' }
 
-      expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the topic feed of a topic id that is not digits', () => {
@@ -137,7 +137,7 @@ describe('phpbb', () => {
         topicId: '42abc',
       }
 
-      expect(phpbb.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(phpbb.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a forum', () => {
@@ -148,7 +148,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php?f=7'
 
-      expect(phpbb.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the forum feed without a forum id', () => {
@@ -157,7 +157,7 @@ describe('phpbb', () => {
         host: 'example.com',
       }
 
-      expect(phpbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(phpbb.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the forum feed of a forum id that is not digits', () => {
@@ -167,7 +167,7 @@ describe('phpbb', () => {
         forumId: 'general',
       }
 
-      expect(phpbb.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(phpbb.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should build the site feed of a board', () => {
@@ -177,7 +177,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php'
 
-      expect(phpbb.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a root', () => {
@@ -188,13 +188,13 @@ describe('phpbb', () => {
       }
       const expected = 'http://example.org/community/feed.php'
 
-      expect(phpbb.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(phpbb.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(phpbb.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
 
     it('should build the news feed of a board', () => {
@@ -204,7 +204,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php?mode=news'
 
-      expect(phpbb.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should build the new topics feed of a board', () => {
@@ -214,7 +214,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php?mode=topics'
 
-      expect(phpbb.feeds.getFeedUrl('new-topics', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('new-topics', { values: value })).toBe(expected)
     })
 
     it('should build the active topics feed of a board', () => {
@@ -224,7 +224,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php?mode=topics_active'
 
-      expect(phpbb.feeds.getFeedUrl('active-topics', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('active-topics', { values: value })).toBe(expected)
     })
 
     it('should build the forums feed of a board', () => {
@@ -234,7 +234,7 @@ describe('phpbb', () => {
       }
       const expected = 'https://example.com/feed.php?mode=forums'
 
-      expect(phpbb.feeds.getFeedUrl('forums', value)).toBe(expected)
+      expect(phpbb.feeds.getFeedUrl('forums', { values: value })).toBe(expected)
     })
   })
 
@@ -250,7 +250,7 @@ describe('phpbb', () => {
         hint: { key: 'phpbb:topic' },
       }
 
-      expect(phpbb.feeds.getFeedEntry('topic', value)).toEqual(expected)
+      expect(phpbb.feeds.getFeedEntry('topic', { values: value })).toEqual(expected)
     })
 
     it('should return the active topics feed with its hint', () => {
@@ -263,7 +263,7 @@ describe('phpbb', () => {
         hint: { key: 'phpbb:active-topics' },
       }
 
-      expect(phpbb.feeds.getFeedEntry('active-topics', value)).toEqual(expected)
+      expect(phpbb.feeds.getFeedEntry('active-topics', { values: value })).toEqual(expected)
     })
   })
 
@@ -282,7 +282,7 @@ describe('phpbb', () => {
       const expected = 'https://example.com/feed.php?t=42'
       const pageFeeds = phpbb.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('topic', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
     it('should build the forum feed under a base passed for a page', () => {
@@ -296,7 +296,7 @@ describe('phpbb', () => {
       const expected = 'https://example.com/community/feed.php?f=7'
       const pageFeeds = phpbb.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum', { values: params })).toBe(expected)
     })
   })
 

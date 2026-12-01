@@ -82,7 +82,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/blog/feed/'
 
-      expect(typecho.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS 1.0 posts feed under a site root', () => {
@@ -93,7 +93,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/blog/feed/rss/'
 
-      expect(typecho.feeds.getFeedUrl('posts', value, 'rdf')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom posts feed under a site root', () => {
@@ -104,7 +104,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/blog/feed/atom/'
 
-      expect(typecho.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS comments feed under a site root', () => {
@@ -114,7 +114,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/comments/'
 
-      expect(typecho.feeds.getFeedUrl('comments', value, 'rss')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('comments', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS 1.0 comments feed under a site root', () => {
@@ -124,7 +124,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/rss/comments/'
 
-      expect(typecho.feeds.getFeedUrl('comments', value, 'rdf')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('comments', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom comments feed under a site root', () => {
@@ -134,7 +134,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/atom/comments/'
 
-      expect(typecho.feeds.getFeedUrl('comments', value, 'atom')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('comments', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a page whose path ends in a slash', () => {
@@ -145,7 +145,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/archives/13/'
 
-      expect(typecho.feeds.getFeedUrl('page', value, 'rss')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS feed of a page whose path ends without a slash', () => {
@@ -156,7 +156,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/archives/13.html'
 
-      expect(typecho.feeds.getFeedUrl('page', value, 'rss')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS 1.0 feed of a page whose path ends in a slash', () => {
@@ -167,7 +167,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/rss/archives/13/'
 
-      expect(typecho.feeds.getFeedUrl('page', value, 'rdf')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the Atom feed of a page whose path ends without a slash', () => {
@@ -178,7 +178,7 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/atom/archives/13.html'
 
-      expect(typecho.feeds.getFeedUrl('page', value, 'atom')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a space in a page path', () => {
@@ -189,13 +189,13 @@ describe('typecho', () => {
       }
       const expected = 'https://example.com/feed/archives/hello%20world.html'
 
-      expect(typecho.feeds.getFeedUrl('page', value, 'rss')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
 
-      expect(typecho.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(typecho.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the page feed without a path', () => {
@@ -204,7 +204,7 @@ describe('typecho', () => {
         host: 'example.com',
       }
 
-      expect(typecho.feeds.getFeedUrl('page', value, 'rss')).toBeUndefined()
+      expect(typecho.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -220,7 +220,9 @@ describe('typecho', () => {
         hint: { key: 'typecho:posts', format: 'rss' },
       }
 
-      expect(typecho.feeds.getFeedSpellings('posts', value, 'rss')).toEqual(expected)
+      expect(typecho.feeds.getFeedSpellings('posts', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS 1.0 comments feed with and without the index script', () => {
@@ -237,7 +239,9 @@ describe('typecho', () => {
         hint: { key: 'typecho:comments', format: 'rdf' },
       }
 
-      expect(typecho.feeds.getFeedSpellings('comments', value, 'rdf')).toEqual(expected)
+      expect(typecho.feeds.getFeedSpellings('comments', { values: value, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the RSS feed of a page ending in a slash with and without the index script', () => {
@@ -255,7 +259,9 @@ describe('typecho', () => {
         hint: { key: 'typecho:page', format: 'rss' },
       }
 
-      expect(typecho.feeds.getFeedSpellings('page', value, 'rss')).toEqual(expected)
+      expect(typecho.feeds.getFeedSpellings('page', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom feed of a page ending without a slash with and without the index script', () => {
@@ -273,7 +279,9 @@ describe('typecho', () => {
         hint: { key: 'typecho:page', format: 'atom' },
       }
 
-      expect(typecho.feeds.getFeedSpellings('page', value, 'atom')).toEqual(expected)
+      expect(typecho.feeds.getFeedSpellings('page', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return undefined for the page feed without a path', () => {
@@ -282,8 +290,9 @@ describe('typecho', () => {
         host: 'example.com',
         base: ['blog'],
       }
+      const spellings = typecho.feeds.getFeedSpellings('page', { values: value, format: 'rss' })
 
-      expect(typecho.feeds.getFeedSpellings('page', value, 'rss')).toBeUndefined()
+      expect(spellings).toBeUndefined()
     })
   })
 
@@ -294,7 +303,7 @@ describe('typecho', () => {
         uri: ['http://example.org/feed/', 'http://example.org/index.php/feed/'],
         hint: { key: 'typecho:posts', format: 'rss' },
       }
-      const posts = typecho.feeds.forSite(value)?.getFeedSpellings('posts', {}, 'rss')
+      const posts = typecho.feeds.forSite(value)?.getFeedSpellings('posts', { format: 'rss' })
 
       expect(posts).toEqual(expected)
     })
@@ -307,7 +316,9 @@ describe('typecho', () => {
         base: ['blog'],
       }
       const expected = 'http://example.org/blog/feed/atom/'
-      const feedUrl = typecho.feeds.forSite(value)?.getFeedUrl('posts', params, 'atom')
+      const feedUrl = typecho.feeds
+        .forSite(value)
+        ?.getFeedUrl('posts', { values: params, format: 'atom' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -372,7 +383,9 @@ describe('typecho', () => {
       const page = typecho.pages.readUrl(value, options)
       const expected = 'https://example.com/feed/archives/13/'
 
-      expect(typecho.feeds.getFeedUrl('page', page?.values ?? {}, 'rss')).toBe(expected)
+      expect(typecho.feeds.getFeedUrl('page', { values: page?.values ?? {}, format: 'rss' })).toBe(
+        expected,
+      )
     })
   })
 })

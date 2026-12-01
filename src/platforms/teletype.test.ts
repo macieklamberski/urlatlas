@@ -88,27 +88,27 @@ describe('teletype', () => {
       const value = { username: 'bob' }
       const expected = 'https://teletype.in/rss/bob'
 
-      expect(teletype.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a blog', () => {
       const value = { username: 'bob' }
       const expected = 'https://teletype.in/atom/bob'
 
-      expect(teletype.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a non-ASCII username', () => {
       const value = { username: 'алиса' }
       const expected = 'https://teletype.in/rss/%D0%B0%D0%BB%D0%B8%D1%81%D0%B0'
 
-      expect(teletype.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(teletype.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(teletype.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -123,7 +123,9 @@ describe('teletype', () => {
         },
       }
 
-      expect(teletype.feeds.getFeedEntry('posts', value, 'atom')).toEqual(expected)
+      expect(teletype.feeds.getFeedEntry('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

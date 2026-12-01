@@ -153,19 +153,19 @@ describe('buzzsprout', () => {
       const value = { podcastId: '12345' }
       const expected = 'https://rss.buzzsprout.com/12345.rss'
 
-      expect(buzzsprout.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed of a word in place of the podcast id', () => {
       const value = { podcastId: 'my-show' }
 
-      expect(buzzsprout.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the podcast feed without a podcast id', () => {
       const value = {}
 
-      expect(buzzsprout.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(buzzsprout.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -177,7 +177,7 @@ describe('buzzsprout', () => {
         hint: { key: 'buzzsprout:podcast' },
       }
 
-      expect(buzzsprout.feeds.getFeedEntry('podcast', value)).toEqual(expected)
+      expect(buzzsprout.feeds.getFeedEntry('podcast', { values: value })).toEqual(expected)
     })
   })
 
@@ -193,7 +193,7 @@ describe('buzzsprout', () => {
         hint: { key: 'buzzsprout:podcast' },
       }
 
-      expect(buzzsprout.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(buzzsprout.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
   })
 

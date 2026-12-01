@@ -92,7 +92,7 @@ describe('discuz', () => {
       }
       const expected = 'https://example.com/forum.php?mod=rss&fid=22&auth=0'
 
-      expect(discuz.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(discuz.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a board under a base', () => {
@@ -104,7 +104,7 @@ describe('discuz', () => {
       }
       const expected = 'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0'
 
-      expect(discuz.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(discuz.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the board feed without a board id', () => {
@@ -113,13 +113,13 @@ describe('discuz', () => {
         host: 'example.com',
       }
 
-      expect(discuz.feeds.getFeedUrl('board', value)).toBeUndefined()
+      expect(discuz.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the board feed without a host', () => {
       const value = { boardId: '22' }
 
-      expect(discuz.feeds.getFeedUrl('board', value)).toBeUndefined()
+      expect(discuz.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a site', () => {
@@ -129,7 +129,7 @@ describe('discuz', () => {
       }
       const expected = 'https://example.com/forum.php?mod=rss'
 
-      expect(discuz.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(discuz.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -140,13 +140,13 @@ describe('discuz', () => {
       }
       const expected = 'http://example.org/forum/forum.php?mod=rss'
 
-      expect(discuz.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(discuz.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(discuz.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(discuz.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -162,7 +162,7 @@ describe('discuz', () => {
         hint: { key: 'discuz:board' },
       }
 
-      expect(discuz.feeds.getFeedEntry('board', value)).toEqual(expected)
+      expect(discuz.feeds.getFeedEntry('board', { values: value })).toEqual(expected)
     })
 
     it('should return the feed of a site with its hint', () => {
@@ -175,7 +175,7 @@ describe('discuz', () => {
         hint: { key: 'discuz:site' },
       }
 
-      expect(discuz.feeds.getFeedEntry('site', value)).toEqual(expected)
+      expect(discuz.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
     })
   })
 
@@ -199,7 +199,7 @@ describe('discuz', () => {
       const expected = 'https://example.com/forum/forum.php?mod=rss&fid=22&auth=0'
       const pageFeeds = discuz.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('board', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('board', { values: params })).toBe(expected)
     })
   })
 
@@ -242,7 +242,7 @@ describe('discuzLegacy', () => {
       }
       const expected = 'https://example.com/rss.php?fid=22&auth=0'
 
-      expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(discuzLegacy.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a board under a base', () => {
@@ -254,7 +254,7 @@ describe('discuzLegacy', () => {
       }
       const expected = 'https://example.com/forum/rss.php?fid=22&auth=0'
 
-      expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(discuzLegacy.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the board feed without a board id', () => {
@@ -263,7 +263,7 @@ describe('discuzLegacy', () => {
         host: 'example.com',
       }
 
-      expect(discuzLegacy.feeds.getFeedUrl('board', value)).toBeUndefined()
+      expect(discuzLegacy.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a site', () => {
@@ -273,7 +273,7 @@ describe('discuzLegacy', () => {
       }
       const expected = 'https://example.com/rss.php?auth=0'
 
-      expect(discuzLegacy.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(discuzLegacy.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -284,13 +284,13 @@ describe('discuzLegacy', () => {
       }
       const expected = 'http://example.org/forum/rss.php?auth=0'
 
-      expect(discuzLegacy.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(discuzLegacy.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(discuzLegacy.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(discuzLegacy.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -306,7 +306,7 @@ describe('discuzLegacy', () => {
         hint: { key: 'discuz:board' },
       }
 
-      expect(discuzLegacy.feeds.getFeedEntry('board', value)).toEqual(expected)
+      expect(discuzLegacy.feeds.getFeedEntry('board', { values: value })).toEqual(expected)
     })
 
     it('should return the feed of a site with the hint of the platform', () => {
@@ -319,7 +319,7 @@ describe('discuzLegacy', () => {
         hint: { key: 'discuz:site' },
       }
 
-      expect(discuzLegacy.feeds.getFeedEntry('site', value)).toEqual(expected)
+      expect(discuzLegacy.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
     })
   })
 

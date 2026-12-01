@@ -119,56 +119,60 @@ describe('lichess', () => {
       const value = { username: 'alice' }
       const expected = 'https://lichess.org/@/alice/blog.atom'
 
-      expect(lichess.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the official blog feed as the blog of the user Lichess', () => {
       const value = {}
       const expected = 'https://lichess.org/@/Lichess/blog.atom'
 
-      expect(lichess.feeds.getFeedUrl('blog', value, undefined, 'official')).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('blog', { values: value, variant: 'official' })).toBe(
+        expected,
+      )
     })
 
     it('should build the official blog feed and not the blog of a user passed with it', () => {
       const value = { username: 'alice' }
       const expected = 'https://lichess.org/@/Lichess/blog.atom'
 
-      expect(lichess.feeds.getFeedUrl('blog', value, undefined, 'official')).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('blog', { values: value, variant: 'official' })).toBe(
+        expected,
+      )
     })
 
     it('should keep the case of a username', () => {
       const value = { username: 'Al-I_Ce' }
       const expected = 'https://lichess.org/@/Al-I_Ce/blog.atom'
 
-      expect(lichess.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should encode a space and a slash in a username', () => {
       const value = { username: 'alice b/c' }
       const expected = 'https://lichess.org/@/alice%20b%2Fc/blog.atom'
 
-      expect(lichess.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the community feed', () => {
       const value = {}
       const expected = 'https://lichess.org/blog/community.atom'
 
-      expect(lichess.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should build the community feed of a language', () => {
       const value = { language: 'de' }
       const expected = 'https://lichess.org/blog/community.atom?lang=de'
 
-      expect(lichess.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should keep the case of an uppercase language code', () => {
       const value = { language: 'FR' }
       const expected = 'https://lichess.org/blog/community.atom?lang=FR'
 
-      expect(lichess.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lichess.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
   })
 
@@ -180,7 +184,7 @@ describe('lichess', () => {
         hint: { key: 'lichess:community' },
       }
 
-      expect(lichess.feeds.getFeedEntry('community', value)).toEqual(expected)
+      expect(lichess.feeds.getFeedEntry('community', { values: value })).toEqual(expected)
     })
   })
 

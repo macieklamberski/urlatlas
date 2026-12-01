@@ -123,7 +123,7 @@ describe('castos', () => {
       const value = { feedId: 'abc12' }
       const expected = 'https://feeds.castos.com/abc12'
 
-      expect(castos.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(castos.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should build the podcast feed of a feed id from a show page', () => {
@@ -132,7 +132,7 @@ describe('castos', () => {
       const expected = 'https://feeds.castos.com/x8k2p'
       const pageFeeds = castos.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
     })
 
     it('should build the show site feed from a show page without a feed id', () => {
@@ -154,13 +154,13 @@ describe('castos', () => {
     it('should return undefined without a feed id or the page of a show', () => {
       const value = {}
 
-      expect(castos.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(castos.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a hyphen in the feed id', () => {
       const value = { feedId: 'abc-12' }
 
-      expect(castos.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(castos.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -174,7 +174,7 @@ describe('castos', () => {
       }
       const pageFeeds = castos.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: params })).toEqual(expected)
     })
   })
 

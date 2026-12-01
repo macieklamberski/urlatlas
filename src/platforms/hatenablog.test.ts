@@ -207,7 +207,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/rss'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a blog', () => {
@@ -216,7 +216,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/feed'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should encode a non-ASCII category in the RSS category feed', () => {
@@ -225,7 +225,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep a percent-encoded category encoded once', () => {
@@ -234,7 +234,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/rss/category/%E3%81%8A%E7%B1%B3'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep a dot in the category of the Atom category feed', () => {
@@ -243,7 +243,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/feed/category/Newtonsoft.Json'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of an author', () => {
@@ -252,7 +252,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/rss/author/dave'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('author', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('author', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of an author', () => {
@@ -261,7 +261,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenablog.com/feed/author/erin-editors'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('author', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('author', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog', () => {
@@ -270,7 +270,7 @@ describe('hatenablog', () => {
       const expected = 'http://alice.hatenablog.com/rss'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build on the hateblo.jp domain of a blog', () => {
@@ -279,7 +279,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hateblo.jp/feed'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build on the hatenadiary.org domain of a blog', () => {
@@ -288,7 +288,7 @@ describe('hatenablog', () => {
       const expected = 'https://alice.hatenadiary.org/rss'
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -296,13 +296,13 @@ describe('hatenablog', () => {
       const params = {}
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(hatenablog.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(hatenablog.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -316,7 +316,7 @@ describe('hatenablog', () => {
       }
       const pageFeeds = hatenablog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('author', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('author', { values: params, format: 'rss' })).toEqual(expected)
     })
   })
 

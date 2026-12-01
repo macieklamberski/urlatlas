@@ -136,7 +136,7 @@ const getMainFeedUrl = (url: string): string | undefined => {
     return table.getMainFeedUrl(url)
   }
 
-  return table.getFeedUrl(read.key, read.values, read.row.format)
+  return table.getFeedUrl(read.key, { values: read.values, format: read.row.format })
 }
 
 export const squarespace = definePlatform({

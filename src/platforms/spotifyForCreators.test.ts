@@ -107,19 +107,19 @@ describe('spotifyForCreators', () => {
       const value = { stationId: '1a2b3c4d' }
       const expected = 'https://anchor.fm/s/1a2b3c4d/podcast/rss'
 
-      expect(spotifyForCreators.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(spotifyForCreators.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a station id', () => {
       const value = {}
 
-      expect(spotifyForCreators.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(spotifyForCreators.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a station id that starts with no hex digit', () => {
       const value = { stationId: 'podcast' }
 
-      expect(spotifyForCreators.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(spotifyForCreators.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 

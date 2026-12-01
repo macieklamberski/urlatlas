@@ -71,7 +71,7 @@ describe('skycms', () => {
       const expected = 'https://example.com/rss/2503/miasto-i-gmina.html'
       const pageFeeds = skycms.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme and host of an http page', () => {
@@ -83,7 +83,7 @@ describe('skycms', () => {
       const expected = 'http://bip.example.org/rss/2571/ogloszenia.html'
       const pageFeeds = skycms.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should encode a non-ASCII slug', () => {
@@ -95,7 +95,7 @@ describe('skycms', () => {
       const expected = 'https://example.com/rss/2503/za%C5%BC%C3%B3%C5%82%C4%87.html'
       const pageFeeds = skycms.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for a page without a slug', () => {
@@ -103,7 +103,7 @@ describe('skycms', () => {
       const params = { pageId: '2503' }
       const pageFeeds = skycms.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('page', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined without a page', () => {
@@ -112,7 +112,7 @@ describe('skycms', () => {
         slug: 'miasto-i-gmina',
       }
 
-      expect(skycms.feeds.getFeedUrl('page', value, 'rss')).toBeUndefined()
+      expect(skycms.feeds.getFeedUrl('page', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -129,7 +129,7 @@ describe('skycms', () => {
       }
       const pageFeeds = skycms.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('page', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('page', { values: params, format: 'rss' })).toEqual(expected)
     })
   })
 

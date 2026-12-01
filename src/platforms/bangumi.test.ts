@@ -81,14 +81,14 @@ describe('bangumi', () => {
       }
       const expected = 'https://bgm.tv/feed/blog/all'
 
-      expect(bangumi.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(bangumi.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed on bgm.tv without a host', () => {
       const value = {}
       const expected = 'https://bgm.tv/feed/blog/all'
 
-      expect(bangumi.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(bangumi.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should encode a username that would change the path', () => {
@@ -99,7 +99,7 @@ describe('bangumi', () => {
       }
       const expected = 'https://bgm.tv/feed/user/alice%20smith%2F2/timeline'
 
-      expect(bangumi.feeds.getFeedUrl('timeline', value)).toBe(expected)
+      expect(bangumi.feeds.getFeedUrl('timeline', { values: value })).toBe(expected)
     })
   })
 
@@ -108,7 +108,7 @@ describe('bangumi', () => {
       const value = 'https://bgm.tv/user/alice'
       const params = { username: 'alice' }
       const expected = 'https://bgm.tv/feed/user/alice/interests'
-      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('collections', params)
+      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('collections', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -117,7 +117,7 @@ describe('bangumi', () => {
       const value = 'https://bangumi.tv/user/alice'
       const params = { username: 'alice' }
       const expected = 'https://bgm.tv/feed/user/alice/timeline'
-      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('timeline', params)
+      const feedUrl = bangumi.feeds.forSite(value)?.getFeedUrl('timeline', { values: params })
 
       expect(feedUrl).toBe(expected)
     })

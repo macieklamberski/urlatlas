@@ -113,7 +113,7 @@ describe('sakuraBlog', () => {
       const expected = 'http://alice.sblo.jp/index20.rdf'
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RDF feed over http for a page opened over https', () => {
@@ -122,7 +122,7 @@ describe('sakuraBlog', () => {
       const expected = 'http://alice.sblo.jp/index.rdf'
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a page', () => {
@@ -140,7 +140,9 @@ describe('sakuraBlog', () => {
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return rss.xml over https under the redesign variant', () => {
@@ -151,8 +153,13 @@ describe('sakuraBlog', () => {
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)
+      const spellings = pageFeeds?.getFeedSpellings('posts', {
+        values: params,
+        format: 'rss',
+        variant: 'redesign',
+      })
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss', 'redesign')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
 
     it('should build rss.xml over https for a page opened over http', () => {
@@ -163,8 +170,13 @@ describe('sakuraBlog', () => {
         hint: { key: 'sakura-blog:posts', format: 'rss' },
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)
+      const spellings = pageFeeds?.getFeedSpellings('posts', {
+        values: params,
+        format: 'rss',
+        variant: 'redesign',
+      })
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss', 'redesign')).toEqual(expected)
+      expect(spellings).toEqual(expected)
     })
 
     it('should return the RDF feed alone', () => {
@@ -176,7 +188,9 @@ describe('sakuraBlog', () => {
       }
       const pageFeeds = sakuraBlog.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rdf')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
   })
 

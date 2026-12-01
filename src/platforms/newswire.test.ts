@@ -211,7 +211,7 @@ describe('newswire', () => {
       const expected = 'https://acme.newswire.com/browse/rss/beat/industries-travel'
       const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
-      expect(pageFeeds?.getFeedUrl('beat', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('beat', { values: value })).toBe(expected)
     })
 
     it('should build the newsroom feed', () => {
@@ -291,7 +291,7 @@ describe('newswire', () => {
       const expected = 'https://acme.newswire.com/browse/rss/social/twitter'
       const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
-      expect(pageFeeds?.getFeedUrl('social-network', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('social-network', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the newsroom feed without the page of a newsroom', () => {
@@ -304,7 +304,7 @@ describe('newswire', () => {
       const value = {}
       const pageFeeds = newswire.feeds.forSite('https://acme.newswire.com/')
 
-      expect(pageFeeds?.getFeedUrl('beat', value)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('beat', { values: value })).toBeUndefined()
     })
   })
 

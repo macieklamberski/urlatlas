@@ -156,7 +156,7 @@ describe('shopify', () => {
       }
       const expected = 'https://example.myshopify.com/blogs/news.atom'
 
-      expect(shopify.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a blog on a store domain over http', () => {
@@ -167,7 +167,7 @@ describe('shopify', () => {
       }
       const expected = 'http://example.com/blogs/journal.atom'
 
-      expect(shopify.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a handle', () => {
@@ -176,7 +176,7 @@ describe('shopify', () => {
         host: 'example.myshopify.com',
       }
 
-      expect(shopify.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(shopify.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a blog tag', () => {
@@ -188,7 +188,7 @@ describe('shopify', () => {
       }
       const expected = 'https://example.myshopify.com/blogs/news/tagged/travel.atom'
 
-      expect(shopify.feeds.getFeedUrl('blog-tag', value)).toBe(expected)
+      expect(shopify.feeds.getFeedUrl('blog-tag', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a blog tag', () => {
@@ -200,7 +200,7 @@ describe('shopify', () => {
       }
       const expected = 'https://example.myshopify.com/blogs/news/tagged/summer%20sale.atom'
 
-      expect(shopify.feeds.getFeedUrl('blog-tag', value)).toBe(expected)
+      expect(shopify.feeds.getFeedUrl('blog-tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a collection', () => {
@@ -211,7 +211,7 @@ describe('shopify', () => {
       }
       const expected = 'https://example.myshopify.com/collections/shirts.atom'
 
-      expect(shopify.feeds.getFeedUrl('collection', value)).toBe(expected)
+      expect(shopify.feeds.getFeedUrl('collection', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a collection narrowed to a tag', () => {
@@ -223,7 +223,7 @@ describe('shopify', () => {
       }
       const expected = 'https://example.myshopify.com/collections/all/blue.atom'
 
-      expect(shopify.feeds.getFeedUrl('collection-tag', value)).toBe(expected)
+      expect(shopify.feeds.getFeedUrl('collection-tag', { values: value })).toBe(expected)
     })
   })
 
@@ -234,7 +234,7 @@ describe('shopify', () => {
       const expected = 'https://example.com/blogs/journal.atom'
       const pageFeeds = shopify.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should build the bare blog tag feed for a market page', () => {
@@ -246,7 +246,7 @@ describe('shopify', () => {
       const expected = 'http://example.com/blogs/news/tagged/travel.atom'
       const pageFeeds = shopify.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog-tag', { values: params })).toBe(expected)
     })
   })
 

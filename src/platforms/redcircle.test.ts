@@ -96,19 +96,19 @@ describe('redcircle', () => {
       const value = { showUuid: '00000000-0000-4000-8000-000000000000' }
       const expected = 'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000'
 
-      expect(redcircle.feeds.getFeedUrl('show', value)).toBe(expected)
+      expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the show feed without a show uuid', () => {
       const value = {}
 
-      expect(redcircle.feeds.getFeedUrl('show', value)).toBeUndefined()
+      expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the show feed of a show slug', () => {
       const value = { showUuid: 'alice-show' }
 
-      expect(redcircle.feeds.getFeedUrl('show', value)).toBeUndefined()
+      expect(redcircle.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
     })
   })
 
@@ -120,7 +120,7 @@ describe('redcircle', () => {
         hint: { key: 'redcircle:show' },
       }
 
-      expect(redcircle.feeds.getFeedEntry('show', value)).toEqual(expected)
+      expect(redcircle.feeds.getFeedEntry('show', { values: value })).toEqual(expected)
     })
   })
 

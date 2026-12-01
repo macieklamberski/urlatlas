@@ -134,7 +134,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/index.xml'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom posts feed of a blog', () => {
@@ -143,7 +143,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/atom.xml'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RDF posts feed of a blog', () => {
@@ -152,7 +152,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/index.rdf'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the comments feed of a blog', () => {
@@ -161,7 +161,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/comments.xml'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comments', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comments', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the wiki feed of a blog', () => {
@@ -170,7 +170,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/wiki.rdf'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('wiki', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('wiki', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -179,7 +179,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/cinema.xml'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should encode a non-ASCII letter in a category', () => {
@@ -188,7 +188,7 @@ describe('viabloga', () => {
       const expected = 'http://alice.viabloga.com/cin%C3%A9ma.xml'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the scheme of an https blog', () => {
@@ -197,7 +197,7 @@ describe('viabloga', () => {
       const expected = 'https://alice.viabloga.com/index.xml'
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the category feed of a dotted name', () => {
@@ -205,7 +205,7 @@ describe('viabloga', () => {
       const params = { category: 'sitemap.old' }
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -213,13 +213,13 @@ describe('viabloga', () => {
       const params = {}
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(viabloga.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(viabloga.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -233,7 +233,9 @@ describe('viabloga', () => {
       }
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the category feed without its full text feed, a row of its own', () => {
@@ -245,7 +247,9 @@ describe('viabloga', () => {
       }
       const pageFeeds = viabloga.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('category', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('category', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 

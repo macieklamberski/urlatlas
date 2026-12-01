@@ -149,7 +149,7 @@ describe('posthaven', () => {
       const value = 'https://erin.posthaven.com/tag/travel'
       const params = { tag: 'travel' }
       const expected = 'https://erin.posthaven.com/tag/travel.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', params)
+      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -158,7 +158,7 @@ describe('posthaven', () => {
       const value = 'https://erin.posthaven.com/'
       const params = { tag: 'Bill Everett' }
       const expected = 'https://erin.posthaven.com/tag/Bill%20Everett.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', params)
+      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -167,7 +167,7 @@ describe('posthaven', () => {
       const value = 'https://erin.posthaven.com/tag/Bill%20Everett'
       const params = { tag: 'Bill%20Everett' }
       const expected = 'https://erin.posthaven.com/tag/Bill%20Everett.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', params)
+      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
@@ -176,14 +176,14 @@ describe('posthaven', () => {
       const value = 'https://erin.posthaven.com/'
       const params = { tag: 'NEST U.S.A' }
       const expected = 'https://erin.posthaven.com/tag/NEST%20U.S.A.atom'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', params)
+      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
       const value = 'https://erin.posthaven.com/'
-      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag', {})
+      const feedUrl = posthaven.feeds.forSite(value)?.getFeedUrl('tag')
 
       expect(feedUrl).toBeUndefined()
     })
@@ -195,7 +195,7 @@ describe('posthaven', () => {
         uri: 'https://erin.posthaven.com/tag/travel.atom',
         hint: { key: 'posthaven:tag' },
       }
-      const feed = posthaven.feeds.forSite(value)?.getFeedEntry('tag', params)
+      const feed = posthaven.feeds.forSite(value)?.getFeedEntry('tag', { values: params })
 
       expect(feed).toEqual(expected)
     })

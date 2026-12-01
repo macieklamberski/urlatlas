@@ -264,7 +264,7 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/items/browse?output=rss2'
 
-      expect(omeka.feeds.getFeedUrl('items', value, 'rss')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom items feed of a site on a custom domain', () => {
@@ -274,7 +274,7 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/items/browse?output=atom'
 
-      expect(omeka.feeds.getFeedUrl('items', value, 'atom')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the items feed of a site installed in a folder', () => {
@@ -285,7 +285,7 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/archive/items/browse?output=rss2'
 
-      expect(omeka.feeds.getFeedUrl('items', value, 'rss')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the items feed of a browse page with its query', () => {
@@ -298,7 +298,7 @@ describe('omeka', () => {
       const expected =
         'https://example.com/archive/items/browse?output=atom&collection=3&sort_field=added'
 
-      expect(omeka.feeds.getFeedUrl('items', value, 'atom')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the items feed of the site a page is on', () => {
@@ -306,7 +306,7 @@ describe('omeka', () => {
       const expected = 'https://alice.omeka.net/items/browse?output=rss2'
       const pageFeeds = omeka.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('items', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('items', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS feed of a tag', () => {
@@ -317,7 +317,9 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/items/browse/tag/maps?output=rss2'
 
-      expect(omeka.feeds.getFeedUrl('filtered-items', value, 'rss')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom feed of a tag', () => {
@@ -328,7 +330,9 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/items/browse/tag/maps?output=atom'
 
-      expect(omeka.feeds.getFeedUrl('filtered-items', value, 'atom')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should encode a space in a tag', () => {
@@ -339,7 +343,9 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/items/browse/tag/Hyde%20Park?output=atom'
 
-      expect(omeka.feeds.getFeedUrl('filtered-items', value, 'atom')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the feed of an item', () => {
@@ -350,13 +356,13 @@ describe('omeka', () => {
       }
       const expected = 'https://example.com/items/show/123?output=atom'
 
-      expect(omeka.feeds.getFeedUrl('item', value, 'atom')).toBe(expected)
+      expect(omeka.feeds.getFeedUrl('item', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the items feed without a host', () => {
       const value = {}
 
-      expect(omeka.feeds.getFeedUrl('items', value, 'rss')).toBeUndefined()
+      expect(omeka.feeds.getFeedUrl('items', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the filtered items feed without a tag', () => {
@@ -364,8 +370,9 @@ describe('omeka', () => {
         scheme: 'https',
         host: 'example.com',
       }
+      const feedUrl = omeka.feeds.getFeedUrl('filtered-items', { values: value, format: 'atom' })
 
-      expect(omeka.feeds.getFeedUrl('filtered-items', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for an item id that is not digits', () => {
@@ -375,7 +382,7 @@ describe('omeka', () => {
         id: 'maps',
       }
 
-      expect(omeka.feeds.getFeedUrl('item', value, 'atom')).toBeUndefined()
+      expect(omeka.feeds.getFeedUrl('item', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -394,7 +401,9 @@ describe('omeka', () => {
         hint: { key: 'omeka:items', format: 'rss' },
       }
 
-      expect(omeka.feeds.getFeedSpellings('items', value, 'rss')).toEqual(expected)
+      expect(omeka.feeds.getFeedSpellings('items', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom items feed on the browse, the short route and the root', () => {
@@ -411,7 +420,9 @@ describe('omeka', () => {
         hint: { key: 'omeka:items', format: 'atom' },
       }
 
-      expect(omeka.feeds.getFeedSpellings('items', value, 'atom')).toEqual(expected)
+      expect(omeka.feeds.getFeedSpellings('items', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the feed of an item on its own page and inside an exhibit', () => {
@@ -429,7 +440,9 @@ describe('omeka', () => {
         hint: { key: 'omeka:item', format: 'atom' },
       }
 
-      expect(omeka.feeds.getFeedSpellings('item', value, 'atom')).toEqual(expected)
+      expect(omeka.feeds.getFeedSpellings('item', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

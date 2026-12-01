@@ -179,21 +179,23 @@ describe('goope', () => {
       const value = { site: 'example' }
       const expected = 'https://r.goope.jp/example/feed.rss'
 
-      expect(goope.feeds.getFeedUrl('news', value, 'rdf')).toBe(expected)
+      expect(goope.feeds.getFeedUrl('news', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the member news feed of a free site', () => {
       const value = { site: 'example' }
       const expected = 'https://r.goope.jp/example/shokokai/member/feed.rss'
 
-      expect(goope.feeds.getFeedUrl('member-news', value, 'rdf')).toBe(expected)
+      expect(goope.feeds.getFeedUrl('member-news', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the association news feed of a free site', () => {
       const value = { site: 'example' }
       const expected = 'https://r.goope.jp/example/shokokai/feed.rss'
 
-      expect(goope.feeds.getFeedUrl('association-news', value, 'rdf')).toBe(expected)
+      expect(goope.feeds.getFeedUrl('association-news', { values: value, format: 'rdf' })).toBe(
+        expected,
+      )
     })
 
     it('should build the news feed of a site on its own domain over http', () => {
@@ -203,7 +205,7 @@ describe('goope', () => {
       }
       const expected = 'http://example.com/feed.rss'
 
-      expect(goope.feeds.getFeedUrl('news', value, 'rdf')).toBe(expected)
+      expect(goope.feeds.getFeedUrl('news', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the member news feed of a site on its own domain', () => {
@@ -213,7 +215,7 @@ describe('goope', () => {
       }
       const expected = 'https://example.com/shokokai/member/feed.rss'
 
-      expect(goope.feeds.getFeedUrl('member-news', value, 'rdf')).toBe(expected)
+      expect(goope.feeds.getFeedUrl('member-news', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the association news feed of a site on its own domain', () => {
@@ -223,13 +225,15 @@ describe('goope', () => {
       }
       const expected = 'https://example.com/shokokai/feed.rss'
 
-      expect(goope.feeds.getFeedUrl('association-news', value, 'rdf')).toBe(expected)
+      expect(goope.feeds.getFeedUrl('association-news', { values: value, format: 'rdf' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the news feed without a site or a host', () => {
       const value = {}
 
-      expect(goope.feeds.getFeedUrl('news', value, 'rdf')).toBeUndefined()
+      expect(goope.feeds.getFeedUrl('news', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 
@@ -250,7 +254,9 @@ describe('goope', () => {
         },
       }
 
-      expect(goope.feeds.getFeedSpellings('news', value, 'rdf')).toEqual(expected)
+      expect(goope.feeds.getFeedSpellings('news', { values: value, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -261,7 +267,7 @@ describe('goope', () => {
       const expected = 'https://r.goope.jp/example/feed.rss'
       const pageFeeds = goope.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the news feed under the scheme of a custom domain page over http', () => {
@@ -269,7 +275,7 @@ describe('goope', () => {
       const expected = 'http://example.com/feed.rss'
       const pageFeeds = goope.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news', {}, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news', { format: 'rdf' })).toBe(expected)
     })
 
     it('should build the plain member news feed for a template page of a custom domain', () => {
@@ -277,7 +283,7 @@ describe('goope', () => {
       const expected = 'https://example.com/shokokai/member/feed.rss'
       const pageFeeds = goope.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('member-news', {}, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('member-news', { format: 'rdf' })).toBe(expected)
     })
   })
 

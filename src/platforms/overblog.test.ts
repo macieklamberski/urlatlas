@@ -96,7 +96,7 @@ describe('overblog', () => {
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(overblog.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(overblog.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 

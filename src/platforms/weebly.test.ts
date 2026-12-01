@@ -145,7 +145,7 @@ describe('weebly', () => {
       const expected = 'https://example.weebly.com/blog/feed'
       const pageFeeds = weebly.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http site', () => {
@@ -154,7 +154,7 @@ describe('weebly', () => {
       const expected = 'http://alice.weebly.com/5/feed'
       const pageFeeds = weebly.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should encode a space in the page slug', () => {
@@ -163,7 +163,7 @@ describe('weebly', () => {
       const expected = 'https://example.weebly.com/wish%20you%20were%20here/feed'
       const pageFeeds = weebly.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should build the feed of the default blog without a page slug', () => {
@@ -172,13 +172,13 @@ describe('weebly', () => {
       const expected = 'https://example.weebly.com/blog/feed'
       const pageFeeds = weebly.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a site', () => {
       const value = { page: 'blog' }
 
-      expect(weebly.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(weebly.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 

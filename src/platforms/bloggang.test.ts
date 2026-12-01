@@ -142,7 +142,7 @@ describe('bloggang', () => {
       const expected = 'https://alice.bloggang.com/rss'
       const pageFeeds = bloggang.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should build the posts feed from the blog name for a page on www', () => {
@@ -151,7 +151,7 @@ describe('bloggang', () => {
       const expected = 'https://alice.bloggang.com/rss'
       const pageFeeds = bloggang.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http page on www with the blog name', () => {
@@ -160,7 +160,7 @@ describe('bloggang', () => {
       const expected = 'http://alice.bloggang.com/rss'
       const pageFeeds = bloggang.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http page on www', () => {
@@ -169,7 +169,7 @@ describe('bloggang', () => {
       const expected = 'http://alice.bloggang.com/rss'
       const pageFeeds = bloggang.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return undefined without the page of a blog', () => {

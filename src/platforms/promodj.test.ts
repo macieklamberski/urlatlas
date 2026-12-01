@@ -91,48 +91,48 @@ describe('promodj', () => {
       const value = { username: 'dj.someartist' }
       const expected = 'https://promodj.com/dj.someartist/podcast.xml'
 
-      expect(promodj.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should keep the case of a username', () => {
       const value = { username: 'SomeArtist' }
       const expected = 'https://promodj.com/SomeArtist/podcast.xml'
 
-      expect(promodj.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a username', () => {
       const value = {}
 
-      expect(promodj.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(promodj.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should build the content feed of a user', () => {
       const value = { username: 'dj.someartist' }
       const expected = 'https://promodj.com/dj.someartist/rss.xml'
 
-      expect(promodj.feeds.getFeedUrl('content', value)).toBe(expected)
+      expect(promodj.feeds.getFeedUrl('content', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed of a user', () => {
       const value = { username: 'dj.someartist' }
       const expected = 'https://promodj.com/dj.someartist/blog.xml'
 
-      expect(promodj.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(promodj.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the favorites feed of a user at bookmarks.xml', () => {
       const value = { username: 'dj.someartist' }
       const expected = 'https://promodj.com/dj.someartist/bookmarks.xml'
 
-      expect(promodj.feeds.getFeedUrl('favorites', value)).toBe(expected)
+      expect(promodj.feeds.getFeedUrl('favorites', { values: value })).toBe(expected)
     })
 
     it('should build the events feed of a user at avisha.xml', () => {
       const value = { username: 'dj.someartist' }
       const expected = 'https://promodj.com/dj.someartist/avisha.xml'
 
-      expect(promodj.feeds.getFeedUrl('events', value)).toBe(expected)
+      expect(promodj.feeds.getFeedUrl('events', { values: value })).toBe(expected)
     })
   })
 
@@ -147,7 +147,7 @@ describe('promodj', () => {
         hint: { key: 'promodj:podcast' },
       }
 
-      expect(promodj.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(promodj.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
 
     it('should return the blog feed in its one spelling', () => {
@@ -157,7 +157,7 @@ describe('promodj', () => {
         hint: { key: 'promodj:blog' },
       }
 
-      expect(promodj.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(promodj.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
   })
 

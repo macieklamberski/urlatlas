@@ -88,7 +88,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/user/alice/rss'
 
-      expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should build the reviews feed of a user', () => {
@@ -99,7 +99,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/user/alice/rss-reviews'
 
-      expect(bookwyrm.feeds.getFeedUrl('reviews', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('reviews', { values: value })).toBe(expected)
     })
 
     it('should build the quotes feed of a user', () => {
@@ -110,7 +110,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/user/alice/rss-quotes'
 
-      expect(bookwyrm.feeds.getFeedUrl('quotes', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('quotes', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a user', () => {
@@ -121,7 +121,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/user/alice/rss-comments'
 
-      expect(bookwyrm.feeds.getFeedUrl('comments', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('comments', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a shelf', () => {
@@ -133,7 +133,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/user/alice/books/to-read/rss'
 
-      expect(bookwyrm.feeds.getFeedUrl('shelf', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('shelf', { values: value })).toBe(expected)
     })
 
     it('should keep the @ in the name of a remote user', () => {
@@ -144,7 +144,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/user/alice@example.org/rss'
 
-      expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should build the activity feed under a base', () => {
@@ -156,7 +156,7 @@ describe('bookwyrm', () => {
       }
       const expected = 'https://example.com/books/user/alice/rss'
 
-      expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -167,13 +167,13 @@ describe('bookwyrm', () => {
       }
       const expected = 'http://example.org/user/alice/rss'
 
-      expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the activity feed without a host', () => {
       const value = { username: 'alice' }
 
-      expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBeUndefined()
+      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the activity feed without a username', () => {
@@ -182,7 +182,7 @@ describe('bookwyrm', () => {
         host: 'example.com',
       }
 
-      expect(bookwyrm.feeds.getFeedUrl('activity', value)).toBeUndefined()
+      expect(bookwyrm.feeds.getFeedUrl('activity', { values: value })).toBeUndefined()
     })
 
     it('should build the shelf feed under books from a shelf read under shelf', () => {
@@ -190,7 +190,7 @@ describe('bookwyrm', () => {
       const expected = 'https://example.com/user/alice/books/to-read/rss'
       const match = bookwyrm.feeds.readUrl(value, { isAnyHost: true })
 
-      expect(bookwyrm.feeds.getFeedUrl('shelf', match?.values ?? {})).toBe(expected)
+      expect(bookwyrm.feeds.getFeedUrl('shelf', { values: match?.values ?? {} })).toBe(expected)
     })
 
     it('should return undefined for the shelf feed without a shelf', () => {
@@ -200,7 +200,7 @@ describe('bookwyrm', () => {
         username: 'alice',
       }
 
-      expect(bookwyrm.feeds.getFeedUrl('shelf', value)).toBeUndefined()
+      expect(bookwyrm.feeds.getFeedUrl('shelf', { values: value })).toBeUndefined()
     })
   })
 
@@ -216,7 +216,7 @@ describe('bookwyrm', () => {
         hint: { key: 'bookwyrm:reviews' },
       }
 
-      expect(bookwyrm.feeds.getFeedEntry('reviews', value)).toEqual(expected)
+      expect(bookwyrm.feeds.getFeedEntry('reviews', { values: value })).toEqual(expected)
     })
   })
 
@@ -230,7 +230,7 @@ describe('bookwyrm', () => {
       const expected = 'https://example.com/user/alice/books/to-read/rss'
       const pageFeeds = bookwyrm.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('shelf', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('shelf', { values: params })).toBe(expected)
     })
 
     it('should keep the http scheme of the page', () => {
@@ -239,7 +239,7 @@ describe('bookwyrm', () => {
       const expected = 'http://example.org/user/alice/rss'
       const pageFeeds = bookwyrm.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('activity', { values: params })).toBe(expected)
     })
   })
 

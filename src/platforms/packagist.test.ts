@@ -177,7 +177,9 @@ describe('packagist', () => {
       }
       const expected = 'https://packagist.org/feeds/package.alice/example-package.rss'
 
-      expect(packagist.feeds.getFeedUrl('releases', value, 'rss')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('releases', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom releases feed of a package', () => {
@@ -187,7 +189,9 @@ describe('packagist', () => {
       }
       const expected = 'https://packagist.org/feeds/package.alice/example-package.atom'
 
-      expect(packagist.feeds.getFeedUrl('releases', value, 'atom')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('releases', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should keep the dots of a vendor and a package name', () => {
@@ -197,89 +201,112 @@ describe('packagist', () => {
       }
       const expected = 'https://packagist.org/feeds/package.example.net/example.net-bs5.rss'
 
-      expect(packagist.feeds.getFeedUrl('releases', value, 'rss')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('releases', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should return undefined for the releases feed without a package name', () => {
       const value = { vendor: 'alice' }
+      const feedUrl = packagist.feeds.getFeedUrl('releases', { values: value, format: 'rss' })
 
-      expect(packagist.feeds.getFeedUrl('releases', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should build the RSS feed of a vendor', () => {
       const value = { vendor: 'alice' }
       const expected = 'https://packagist.org/feeds/vendor.alice.rss'
 
-      expect(packagist.feeds.getFeedUrl('vendor', value, 'rss')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('vendor', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a vendor', () => {
       const value = { vendor: 'alice' }
       const expected = 'https://packagist.org/feeds/vendor.alice.atom'
 
-      expect(packagist.feeds.getFeedUrl('vendor', value, 'atom')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('vendor', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for the vendor feed without a vendor', () => {
       const value = {}
 
-      expect(packagist.feeds.getFeedUrl('vendor', value, 'rss')).toBeUndefined()
+      expect(packagist.feeds.getFeedUrl('vendor', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the RSS new packages feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/packages.rss'
 
-      expect(packagist.feeds.getFeedUrl('new-packages', value, 'rss')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('new-packages', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom new packages feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/packages.atom'
 
-      expect(packagist.feeds.getFeedUrl('new-packages', value, 'atom')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('new-packages', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS new releases feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/releases.rss'
 
-      expect(packagist.feeds.getFeedUrl('new-releases', value, 'rss')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('new-releases', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom new releases feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/releases.atom'
 
-      expect(packagist.feeds.getFeedUrl('new-releases', value, 'atom')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('new-releases', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS new extensions feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/extensions.rss'
 
-      expect(packagist.feeds.getFeedUrl('new-extensions', value, 'rss')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('new-extensions', { values: value, format: 'rss' })).toBe(
+        expected,
+      )
     })
 
     it('should build the Atom new extensions feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/extensions.atom'
 
-      expect(packagist.feeds.getFeedUrl('new-extensions', value, 'atom')).toBe(expected)
+      expect(packagist.feeds.getFeedUrl('new-extensions', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS extension releases feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/extension-releases.rss'
+      const feedUrl = packagist.feeds.getFeedUrl('extension-releases', {
+        values: value,
+        format: 'rss',
+      })
 
-      expect(packagist.feeds.getFeedUrl('extension-releases', value, 'rss')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the Atom extension releases feed', () => {
       const value = {}
       const expected = 'https://packagist.org/feeds/extension-releases.atom'
+      const feedUrl = packagist.feeds.getFeedUrl('extension-releases', {
+        values: value,
+        format: 'atom',
+      })
 
-      expect(packagist.feeds.getFeedUrl('extension-releases', value, 'atom')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
   })
 
@@ -291,7 +318,9 @@ describe('packagist', () => {
         hint: { key: 'packagist:vendor', format: 'atom' },
       }
 
-      expect(packagist.feeds.getFeedEntry('vendor', value, 'atom')).toEqual(expected)
+      expect(packagist.feeds.getFeedEntry('vendor', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

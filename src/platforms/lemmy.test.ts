@@ -57,7 +57,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/all.xml?sort=TopWeek'
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should leave out a word that is no sort', () => {
@@ -69,7 +69,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/c/technology.xml'
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a community with a sort and a limit', () => {
@@ -82,7 +82,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/c/technology.xml?sort=Hot&limit=20'
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a community with a sort', () => {
@@ -94,7 +94,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/c/technology.xml?sort=Hot'
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a community with a limit', () => {
@@ -106,7 +106,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/c/technology.xml?limit=20'
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a community', () => {
@@ -117,7 +117,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/c/technology.xml'
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should write the at sign of a community on another instance as is', () => {
@@ -128,7 +128,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/c/technology@example.org.xml'
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the community feed without a community', () => {
@@ -138,13 +138,13 @@ describe('lemmy', () => {
         sort: 'Hot',
       }
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBeUndefined()
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the community feed without a host', () => {
       const value = { community: 'technology' }
 
-      expect(lemmy.feeds.getFeedUrl('community', value)).toBeUndefined()
+      expect(lemmy.feeds.getFeedUrl('community', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a user with a sort and a limit', () => {
@@ -157,7 +157,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/u/alice.xml?sort=New&limit=20'
 
-      expect(lemmy.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a user with a sort', () => {
@@ -169,7 +169,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/u/alice.xml?sort=New'
 
-      expect(lemmy.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a user with a limit', () => {
@@ -181,7 +181,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/u/alice.xml?limit=20'
 
-      expect(lemmy.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a user', () => {
@@ -192,7 +192,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/u/alice.xml'
 
-      expect(lemmy.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should write the at sign of a user on another instance as is', () => {
@@ -203,7 +203,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/u/alice@example.org.xml'
 
-      expect(lemmy.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the user feed without a username', () => {
@@ -212,7 +212,7 @@ describe('lemmy', () => {
         host: 'example.com',
       }
 
-      expect(lemmy.feeds.getFeedUrl('user', value)).toBeUndefined()
+      expect(lemmy.feeds.getFeedUrl('user', { values: value })).toBeUndefined()
     })
 
     it('should build the all feed with a sort and a limit', () => {
@@ -224,7 +224,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/all.xml?sort=TopDay&limit=50'
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should build the all feed with a sort', () => {
@@ -235,7 +235,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/all.xml?sort=TopDay'
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should build the all feed with a limit', () => {
@@ -246,7 +246,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/all.xml?limit=50'
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should build the all feed of an instance', () => {
@@ -256,7 +256,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/all.xml'
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme and the path of a root', () => {
@@ -267,13 +267,13 @@ describe('lemmy', () => {
       }
       const expected = 'http://example.org/lemmy/feeds/all.xml'
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the all feed without a host', () => {
       const value = {}
 
-      expect(lemmy.feeds.getFeedUrl('all', value)).toBeUndefined()
+      expect(lemmy.feeds.getFeedUrl('all', { values: value })).toBeUndefined()
     })
 
     it('should build the local feed with a sort and a limit', () => {
@@ -285,7 +285,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/local.xml?sort=TopDay&limit=50'
 
-      expect(lemmy.feeds.getFeedUrl('local', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('local', { values: value })).toBe(expected)
     })
 
     it('should build the local feed with a sort', () => {
@@ -296,7 +296,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/local.xml?sort=TopDay'
 
-      expect(lemmy.feeds.getFeedUrl('local', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('local', { values: value })).toBe(expected)
     })
 
     it('should build the local feed with a limit', () => {
@@ -307,7 +307,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/local.xml?limit=50'
 
-      expect(lemmy.feeds.getFeedUrl('local', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('local', { values: value })).toBe(expected)
     })
 
     it('should build the local feed of an instance', () => {
@@ -317,7 +317,7 @@ describe('lemmy', () => {
       }
       const expected = 'https://example.com/feeds/local.xml'
 
-      expect(lemmy.feeds.getFeedUrl('local', value)).toBe(expected)
+      expect(lemmy.feeds.getFeedUrl('local', { values: value })).toBe(expected)
     })
   })
 
@@ -334,7 +334,7 @@ describe('lemmy', () => {
         hint: { key: 'lemmy:community' },
       }
 
-      expect(lemmy.feeds.getFeedEntry('community', value)).toEqual(expected)
+      expect(lemmy.feeds.getFeedEntry('community', { values: value })).toEqual(expected)
     })
 
     it('should return the local feed with its hint', () => {
@@ -347,7 +347,7 @@ describe('lemmy', () => {
         hint: { key: 'lemmy:local' },
       }
 
-      expect(lemmy.feeds.getFeedEntry('local', value)).toEqual(expected)
+      expect(lemmy.feeds.getFeedEntry('local', { values: value })).toEqual(expected)
     })
   })
 
@@ -362,7 +362,7 @@ describe('lemmy', () => {
       const expected = 'https://example.com/feeds/c/technology.xml?sort=Hot'
       const pageFeeds = lemmy.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('community', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('community', { values: params })).toBe(expected)
     })
 
     it('should build the user feed at the origin of a page', () => {
@@ -371,7 +371,7 @@ describe('lemmy', () => {
       const expected = 'https://example.com/feeds/u/alice.xml'
       const pageFeeds = lemmy.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('user', { values: params })).toBe(expected)
     })
 
     it('should build the all feed at the origin of a page without a sort or a limit', () => {
@@ -383,7 +383,7 @@ describe('lemmy', () => {
       const expected = 'https://example.com/feeds/all.xml'
       const pageFeeds = lemmy.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('all', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('all', { values: params })).toBe(expected)
     })
 
     it('should build the local feed at the origin of a page with a sort and a limit', () => {
@@ -395,7 +395,7 @@ describe('lemmy', () => {
       const expected = 'https://example.com/feeds/local.xml?sort=New&limit=10'
       const pageFeeds = lemmy.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('local', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('local', { values: params })).toBe(expected)
     })
 
     it('should keep the http scheme of the page', () => {

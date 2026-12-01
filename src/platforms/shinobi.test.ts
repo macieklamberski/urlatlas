@@ -145,7 +145,7 @@ describe('shinobi', () => {
       const expected = 'https://example.blog.shinobi.jp/RSS/'
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of the blog an entry is on', () => {
@@ -154,7 +154,7 @@ describe('shinobi', () => {
       const expected = 'https://example.blog.shinobi.jp/atom'
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS 1.0 feed of the blog an entry is on', () => {
@@ -163,7 +163,7 @@ describe('shinobi', () => {
       const expected = 'https://example.blog.shinobi.jp/RSS/100/'
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should keep the scheme of an http blog', () => {
@@ -172,7 +172,7 @@ describe('shinobi', () => {
       const expected = 'http://example.blog.shinobi.jp/RSS/'
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS feed of a blog on a Ninja Blog domain off the list', () => {
@@ -181,13 +181,13 @@ describe('shinobi', () => {
       const expected = 'https://example.3rin.net/RSS/'
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined without the page of a blog', () => {
       const value = {}
 
-      expect(shinobi.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(shinobi.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -201,7 +201,7 @@ describe('shinobi', () => {
       }
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('posts', params, 'rdf')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('posts', { values: params, format: 'rdf' })).toEqual(expected)
     })
   })
 
@@ -223,7 +223,9 @@ describe('shinobi', () => {
       }
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return every path the RSS 1.0 feed answers under', () => {
@@ -238,7 +240,9 @@ describe('shinobi', () => {
       }
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'rdf')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'rdf' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the one path the Atom feed answers under', () => {
@@ -250,7 +254,9 @@ describe('shinobi', () => {
       }
       const pageFeeds = shinobi.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('posts', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('posts', { values: params, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 

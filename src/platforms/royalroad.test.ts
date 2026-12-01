@@ -102,19 +102,19 @@ describe('royalroad', () => {
       const value = { fictionId: '12345' }
       const expected = 'https://www.royalroad.com/syndication/12345'
 
-      expect(royalroad.feeds.getFeedUrl('fiction', value)).toBe(expected)
+      expect(royalroad.feeds.getFeedUrl('fiction', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the fiction feed without a fiction id', () => {
       const value = {}
 
-      expect(royalroad.feeds.getFeedUrl('fiction', value)).toBeUndefined()
+      expect(royalroad.feeds.getFeedUrl('fiction', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a fiction id that is not digits', () => {
       const value = { fictionId: 'example-story' }
 
-      expect(royalroad.feeds.getFeedUrl('fiction', value)).toBeUndefined()
+      expect(royalroad.feeds.getFeedUrl('fiction', { values: value })).toBeUndefined()
     })
   })
 
@@ -126,7 +126,7 @@ describe('royalroad', () => {
         hint: { key: 'royalroad:fiction' },
       }
 
-      expect(royalroad.feeds.getFeedEntry('fiction', value)).toEqual(expected)
+      expect(royalroad.feeds.getFeedEntry('fiction', { values: value })).toEqual(expected)
     })
   })
 
@@ -141,7 +141,7 @@ describe('royalroad', () => {
         hint: { key: 'royalroad:fiction' },
       }
 
-      expect(royalroad.feeds.getFeedSpellings('fiction', value)).toEqual(expected)
+      expect(royalroad.feeds.getFeedSpellings('fiction', { values: value })).toEqual(expected)
     })
   })
 

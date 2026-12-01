@@ -121,7 +121,7 @@ describe('seesaa', () => {
       }
       const expected = 'https://alice.seesaa.net/index20.rdf'
 
-      expect(seesaa.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(seesaa.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RDF posts feed of a blog', () => {
@@ -131,7 +131,7 @@ describe('seesaa', () => {
       }
       const expected = 'https://alice.seesaa.net/index.rdf'
 
-      expect(seesaa.feeds.getFeedUrl('posts', value, 'rdf')).toBe(expected)
+      expect(seesaa.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the posts feed of a stablo.jp blog over http', () => {
@@ -141,7 +141,7 @@ describe('seesaa', () => {
       }
       const expected = 'http://alice.stablo.jp/index20.rdf'
 
-      expect(seesaa.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(seesaa.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the podcast feed of a blog', () => {
@@ -151,13 +151,13 @@ describe('seesaa', () => {
       }
       const expected = 'https://alice.seesaa.net/index_custom.rdf'
 
-      expect(seesaa.feeds.getFeedUrl('podcast', value, 'rss')).toBe(expected)
+      expect(seesaa.feeds.getFeedUrl('podcast', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a host', () => {
       const value = {}
 
-      expect(seesaa.feeds.getFeedUrl('posts', value, 'rss')).toBeUndefined()
+      expect(seesaa.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBeUndefined()
     })
   })
 
@@ -175,7 +175,7 @@ describe('seesaa', () => {
         },
       }
 
-      expect(seesaa.feeds.getFeedEntry('posts', value, 'rdf')).toEqual(expected)
+      expect(seesaa.feeds.getFeedEntry('posts', { values: value, format: 'rdf' })).toEqual(expected)
     })
   })
 
@@ -185,7 +185,7 @@ describe('seesaa', () => {
       const expected = 'https://alice.seesaa.net/index20.rdf'
       const pageFeeds = seesaa.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the posts feed over http for an https stablo.jp page', () => {
@@ -193,7 +193,7 @@ describe('seesaa', () => {
       const expected = 'http://alice.stablo.jp/index20.rdf'
       const pageFeeds = seesaa.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
 
     it('should build the podcast feed under a scheme passed for an http page', () => {
@@ -202,7 +202,7 @@ describe('seesaa', () => {
       const expected = 'https://alice.xblog.jp/index_custom.rdf'
       const pageFeeds = seesaa.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the posts feed over http for a stablo.jp page whatever scheme is passed', () => {
@@ -211,7 +211,7 @@ describe('seesaa', () => {
       const expected = 'http://alice.stablo.jp/index20.rdf'
       const pageFeeds = seesaa.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'rss' })).toBe(expected)
     })
   })
 

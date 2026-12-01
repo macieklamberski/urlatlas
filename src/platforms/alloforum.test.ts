@@ -169,7 +169,7 @@ describe('alloforum', () => {
       const expected = 'https://example.alloforum.com/derniers-sujets-sample-category-c12.xml'
       const pageFeeds = alloforum.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBe(expected)
     })
 
     it('should build the subcategory feed from both slugs and ids', () => {
@@ -184,7 +184,7 @@ describe('alloforum', () => {
         'https://example.alloforum.com/derniers-sujets-sample-category-c12-sample-board-s34.xml'
       const pageFeeds = alloforum.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('subcategory', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('subcategory', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a category without its id', () => {
@@ -192,7 +192,7 @@ describe('alloforum', () => {
       const params = { slug: 'sample-category' }
       const pageFeeds = alloforum.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a subcategory without its own slug and id', () => {
@@ -203,7 +203,7 @@ describe('alloforum', () => {
       }
       const pageFeeds = alloforum.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('subcategory', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('subcategory', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a subcategory with a word in place of its id', () => {
@@ -216,7 +216,7 @@ describe('alloforum', () => {
       }
       const pageFeeds = alloforum.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('subcategory', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('subcategory', { values: params })).toBeUndefined()
     })
 
     it('should return undefined without the page of a forum', () => {
@@ -239,7 +239,7 @@ describe('alloforum', () => {
       }
       const pageFeeds = alloforum.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('category', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('category', { values: params })).toEqual(expected)
     })
   })
 

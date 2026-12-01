@@ -217,60 +217,60 @@ describe('steam', () => {
       const value = { appId: '12345' }
       const expected = 'https://store.steampowered.com/feeds/news/app/12345/'
 
-      expect(steam.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(steam.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the news feed of a word in place of the app id', () => {
       const value = { appId: 'example' }
 
-      expect(steam.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(steam.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
 
     it('should build the community news feed of an app id', () => {
       const value = { game: '12345' }
       const expected = 'https://steamcommunity.com/games/12345/rss'
 
-      expect(steam.feeds.getFeedUrl('community-news', value)).toBe(expected)
+      expect(steam.feeds.getFeedUrl('community-news', { values: value })).toBe(expected)
     })
 
     it('should build the community news feed of a game name', () => {
       const value = { game: 'ExampleGame' }
       const expected = 'https://steamcommunity.com/games/ExampleGame/rss'
 
-      expect(steam.feeds.getFeedUrl('community-news', value)).toBe(expected)
+      expect(steam.feeds.getFeedUrl('community-news', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a group', () => {
       const value = { group: 'ExampleGroup' }
       const expected = 'https://steamcommunity.com/groups/ExampleGroup/rss'
 
-      expect(steam.feeds.getFeedUrl('group', value)).toBe(expected)
+      expect(steam.feeds.getFeedUrl('group', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the group feed without a group', () => {
       const value = {}
 
-      expect(steam.feeds.getFeedUrl('group', value)).toBeUndefined()
+      expect(steam.feeds.getFeedUrl('group', { values: value })).toBeUndefined()
     })
 
     it('should build the news feed of a group', () => {
       const value = { clanId: '12345' }
       const expected = 'https://store.steampowered.com/feeds/news/group/12345'
 
-      expect(steam.feeds.getFeedUrl('group-news', value)).toBe(expected)
+      expect(steam.feeds.getFeedUrl('group-news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the group news feed of a word in place of the clan id', () => {
       const value = { clanId: 'example' }
 
-      expect(steam.feeds.getFeedUrl('group-news', value)).toBeUndefined()
+      expect(steam.feeds.getFeedUrl('group-news', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a news collection', () => {
       const value = { collection: 'sales' }
       const expected = 'https://store.steampowered.com/feeds/news/collection/sales'
 
-      expect(steam.feeds.getFeedUrl('news-collection', value)).toBe(expected)
+      expect(steam.feeds.getFeedUrl('news-collection', { values: value })).toBe(expected)
     })
 
     it('should build the daily deals feed', () => {
@@ -303,7 +303,7 @@ describe('steam', () => {
         hint: { key: 'steam:news' },
       }
 
-      expect(steam.feeds.getFeedSpellings('news', value)).toEqual(expected)
+      expect(steam.feeds.getFeedSpellings('news', { values: value })).toEqual(expected)
     })
 
     it('should return the group news feed under news and under newshub', () => {
@@ -316,7 +316,7 @@ describe('steam', () => {
         hint: { key: 'steam:group-news' },
       }
 
-      expect(steam.feeds.getFeedSpellings('group-news', value)).toEqual(expected)
+      expect(steam.feeds.getFeedSpellings('group-news', { values: value })).toEqual(expected)
     })
 
     it('should return the collection feed under news and under newshub', () => {
@@ -329,7 +329,7 @@ describe('steam', () => {
         hint: { key: 'steam:news-collection' },
       }
 
-      expect(steam.feeds.getFeedSpellings('news-collection', value)).toEqual(expected)
+      expect(steam.feeds.getFeedSpellings('news-collection', { values: value })).toEqual(expected)
     })
   })
 

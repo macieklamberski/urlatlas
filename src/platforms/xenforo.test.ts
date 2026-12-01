@@ -58,7 +58,7 @@ describe('xenforo', () => {
       }
       const expected = 'https://example.com/forums/general.17/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a forum on the f route', () => {
@@ -70,7 +70,7 @@ describe('xenforo', () => {
       }
       const expected = 'https://example.com/f/general.17/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a forum under the sub-path the board is mounted under', () => {
@@ -83,7 +83,7 @@ describe('xenforo', () => {
       }
       const expected = 'https://example.com/community/forums/general.2/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a forum from a forum page', () => {
@@ -95,7 +95,7 @@ describe('xenforo', () => {
       const expected = 'https://example.com/forums/general.17/index.rss'
       const pageFeeds = xenforo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('forum', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('forum', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http site', () => {
@@ -107,7 +107,7 @@ describe('xenforo', () => {
       }
       const expected = 'http://example.com/forums/general.17/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII forum path', () => {
@@ -119,7 +119,7 @@ describe('xenforo', () => {
       }
       const expected = 'https://example.com/forums/g%C3%A9n%C3%A9ral.17/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the forum feed without a forum path', () => {
@@ -129,7 +129,7 @@ describe('xenforo', () => {
         route: 'forums',
       }
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the forum feed without a route', () => {
@@ -139,7 +139,7 @@ describe('xenforo', () => {
         forumPath: 'general.17',
       }
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the forum feed without a host', () => {
@@ -148,7 +148,7 @@ describe('xenforo', () => {
         forumPath: 'general.17',
       }
 
-      expect(xenforo.feeds.getFeedUrl('forum', value)).toBeUndefined()
+      expect(xenforo.feeds.getFeedUrl('forum', { values: value })).toBeUndefined()
     })
 
     it('should build the site feed on the route given', () => {
@@ -159,7 +159,7 @@ describe('xenforo', () => {
       }
       const expected = 'https://example.com/f/-/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should build the site feed on the default route without a route', () => {
@@ -169,7 +169,7 @@ describe('xenforo', () => {
       }
       const expected = 'https://example.com/forums/-/index.rss'
 
-      expect(xenforo.feeds.getFeedUrl('site', value)).toBe(expected)
+      expect(xenforo.feeds.getFeedUrl('site', { values: value })).toBe(expected)
     })
 
     it('should build the site feed from a thread page', () => {
@@ -183,7 +183,7 @@ describe('xenforo', () => {
     it('should return undefined for the site feed without a host', () => {
       const value = { route: 'forums' }
 
-      expect(xenforo.feeds.getFeedUrl('site', value)).toBeUndefined()
+      expect(xenforo.feeds.getFeedUrl('site', { values: value })).toBeUndefined()
     })
   })
 
@@ -200,7 +200,7 @@ describe('xenforo', () => {
         hint: { key: 'xenforo:forum' },
       }
 
-      expect(xenforo.feeds.getFeedEntry('forum', value)).toEqual(expected)
+      expect(xenforo.feeds.getFeedEntry('forum', { values: value })).toEqual(expected)
     })
 
     it('should return the site feed on the route of a forum page', () => {
@@ -215,7 +215,7 @@ describe('xenforo', () => {
         hint: { key: 'xenforo:site' },
       }
 
-      expect(xenforo.feeds.getFeedEntry('site', value)).toEqual(expected)
+      expect(xenforo.feeds.getFeedEntry('site', { values: value })).toEqual(expected)
     })
   })
 
@@ -230,7 +230,7 @@ describe('xenforo', () => {
         hint: { key: 'xenforo:site' },
       }
 
-      expect(xenforo.feeds.getFeedSpellings('site', value)).toEqual(expected)
+      expect(xenforo.feeds.getFeedSpellings('site', { values: value })).toEqual(expected)
     })
 
     it('should return the site feed on both routes under a sub-path', () => {
@@ -247,7 +247,7 @@ describe('xenforo', () => {
         hint: { key: 'xenforo:site' },
       }
 
-      expect(xenforo.feeds.getFeedSpellings('site', value)).toEqual(expected)
+      expect(xenforo.feeds.getFeedSpellings('site', { values: value })).toEqual(expected)
     })
 
     it('should return the site feed on the one route given', () => {
@@ -261,7 +261,7 @@ describe('xenforo', () => {
         hint: { key: 'xenforo:site' },
       }
 
-      expect(xenforo.feeds.getFeedSpellings('site', value)).toEqual(expected)
+      expect(xenforo.feeds.getFeedSpellings('site', { values: value })).toEqual(expected)
     })
   })
 

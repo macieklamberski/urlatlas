@@ -98,13 +98,13 @@ describe('paragraph', () => {
       const value = { username: 'alice' }
       const expected = 'https://paragraph.com/@alice/rss.xml'
 
-      expect(paragraph.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(paragraph.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a username', () => {
       const value = {}
 
-      expect(paragraph.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(paragraph.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -121,7 +121,7 @@ describe('paragraph', () => {
         hint: { key: 'paragraph:blog' },
       }
 
-      expect(paragraph.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(paragraph.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
   })
 

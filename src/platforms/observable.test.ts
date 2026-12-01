@@ -150,8 +150,10 @@ describe('observable', () => {
 
     it('should build the collection feed of an owner', () => {
       const value = observable.feeds.getFeedUrl('collection', {
-        owner: 'acme',
-        collection: 'visualization',
+        values: {
+          owner: 'acme',
+          collection: 'visualization',
+        },
       })
       const expected = 'https://api.observablehq.com/collection/@acme/visualization.rss'
 
@@ -160,8 +162,10 @@ describe('observable', () => {
 
     it('should encode a space in a collection name', () => {
       const value = observable.feeds.getFeedUrl('collection', {
-        owner: 'acme',
-        collection: 'data viz',
+        values: {
+          owner: 'acme',
+          collection: 'data viz',
+        },
       })
       const expected = 'https://api.observablehq.com/collection/@acme/data%20viz.rss'
 
@@ -169,14 +173,16 @@ describe('observable', () => {
     })
 
     it('should build the notebooks feed of an owner', () => {
-      const value = observable.feeds.getFeedUrl('notebooks', { owner: 'alice' })
+      const value = observable.feeds.getFeedUrl('notebooks', { values: { owner: 'alice' } })
       const expected = 'https://api.observablehq.com/documents/@alice.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should return undefined for a collection feed without an owner', () => {
-      const value = observable.feeds.getFeedUrl('collection', { collection: 'visualization' })
+      const value = observable.feeds.getFeedUrl('collection', {
+        values: { collection: 'visualization' },
+      })
 
       expect(value).toBeUndefined()
     })

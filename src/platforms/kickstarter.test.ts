@@ -151,32 +151,32 @@ describe('kickstarter', () => {
       }
       const expected = 'https://www.kickstarter.com/projects/alice/example/posts.atom'
 
-      expect(kickstarter.feeds.getFeedUrl('updates', value)).toBe(expected)
+      expect(kickstarter.feeds.getFeedUrl('updates', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the updates feed without a project', () => {
       const value = { creator: 'alice' }
 
-      expect(kickstarter.feeds.getFeedUrl('updates', value)).toBeUndefined()
+      expect(kickstarter.feeds.getFeedUrl('updates', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the updates feed without a creator', () => {
       const value = { project: 'example' }
 
-      expect(kickstarter.feeds.getFeedUrl('updates', value)).toBeUndefined()
+      expect(kickstarter.feeds.getFeedUrl('updates', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a curated page', () => {
       const value = { name: 'tees' }
       const expected = 'https://www.kickstarter.com/pages/tees.atom'
 
-      expect(kickstarter.feeds.getFeedUrl('page', value)).toBe(expected)
+      expect(kickstarter.feeds.getFeedUrl('page', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the curated page feed without a name', () => {
       const value = {}
 
-      expect(kickstarter.feeds.getFeedUrl('page', value)).toBeUndefined()
+      expect(kickstarter.feeds.getFeedUrl('page', { values: value })).toBeUndefined()
     })
   })
 
@@ -191,7 +191,7 @@ describe('kickstarter', () => {
         hint: { key: 'kickstarter:updates' },
       }
 
-      expect(kickstarter.feeds.getFeedEntry('updates', value)).toEqual(expected)
+      expect(kickstarter.feeds.getFeedEntry('updates', { values: value })).toEqual(expected)
     })
   })
 

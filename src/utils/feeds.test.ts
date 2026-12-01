@@ -255,110 +255,112 @@ describe('defineFeedUrls', () => {
 
   describe('getFeedUrl', () => {
     it('should write a path value into the template', () => {
-      const value = feeds.getFeedUrl('posts', { username: 'alice' })
+      const value = feeds.getFeedUrl('posts', { values: { username: 'alice' } })
       const expected = 'https://www.example.com/alice/feed.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should encode a path value', () => {
-      const value = feeds.getFeedUrl('posts', { username: 'c#' })
+      const value = feeds.getFeedUrl('posts', { values: { username: 'c#' } })
       const expected = 'https://www.example.com/c%23/feed.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should percent-encode a non-ASCII path value', () => {
-      const value = feeds.getFeedUrl('posts', { username: '技術' })
+      const value = feeds.getFeedUrl('posts', { values: { username: '技術' } })
       const expected = 'https://www.example.com/%E6%8A%80%E8%A1%93/feed.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should write a percent sign that starts no escape as %25', () => {
-      const value = feeds.getFeedUrl('posts', { username: '100%off' })
+      const value = feeds.getFeedUrl('posts', { values: { username: '100%off' } })
       const expected = 'https://www.example.com/100%25off/feed.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should write a percent-encoded path value with uppercase escapes', () => {
-      const value = feeds.getFeedUrl('posts', { username: '%e6%8a%80%e8%a1%93' })
+      const value = feeds.getFeedUrl('posts', { values: { username: '%e6%8a%80%e8%a1%93' } })
       const expected = 'https://www.example.com/%E6%8A%80%E8%A1%93/feed.rss'
 
       expect(value).toBe(expected)
     })
 
     it('should return undefined for a lone surrogate of a path value', () => {
-      const value = feeds.getFeedUrl('posts', { username: 'alice\ud800' })
+      const value = feeds.getFeedUrl('posts', { values: { username: 'alice\ud800' } })
 
       expect(value).toBeUndefined()
     })
 
     it('should write a query value through composeQuery', () => {
-      const value = feeds.getFeedUrl('search', { username: 'alice' })
+      const value = feeds.getFeedUrl('search', { values: { username: 'alice' } })
       const expected = 'https://feeds.example.com/rss.xml?type=item&q=by:alice%20sort:time'
 
       expect(value).toBe(expected)
     })
 
     it('should write a query flag with no value', () => {
-      const value = feeds.getFeedUrl('profile', { username: 'alice' })
+      const value = feeds.getFeedUrl('profile', { values: { username: 'alice' } })
       const expected = 'https://www.example.com/-alice/?rss'
 
       expect(value).toBe(expected)
     })
 
     it('should write a query flag written with an empty value as a flag', () => {
-      const value = feeds.getFeedUrl('member', { username: 'alice' })
+      const value = feeds.getFeedUrl('member', { values: { username: 'alice' } })
       const expected = 'https://www.example.com/members/alice?rss'
 
       expect(value).toBe(expected)
     })
 
     it('should write a query flag beside a query value', () => {
-      const value = feeds.getFeedUrl('page', { username: 'alice', page: '2' })
+      const value = feeds.getFeedUrl('page', { values: { username: 'alice', page: '2' } })
       const expected = 'https://www.example.com/pages/alice?rss&page=2'
 
       expect(value).toBe(expected)
     })
 
     it('should percent-encode a non-ASCII query value', () => {
-      const value = feeds.getFeedUrl('tag', { tag: '技術' })
+      const value = feeds.getFeedUrl('tag', { values: { tag: '技術' } })
       const expected = 'https://feeds.example.com/rss.xml?q=tag:%E6%8A%80%E8%A1%93'
 
       expect(value).toBe(expected)
     })
 
     it('should write a host value as given', () => {
-      const value = feeds.getFeedUrl('site', { host: 'example.com' })
+      const value = feeds.getFeedUrl('site', { values: { host: 'example.com' } })
       const expected = 'https://example.com/feeds/site'
 
       expect(value).toBe(expected)
     })
 
     it('should write the scheme value as given', () => {
-      const value = feeds.getFeedUrl('site-feed', { scheme: 'http', host: 'example.com' })
+      const value = feeds.getFeedUrl('site-feed', {
+        values: { scheme: 'http', host: 'example.com' },
+      })
       const expected = 'http://example.com/feed'
 
       expect(value).toBe(expected)
     })
 
     it('should build the first template of a key whose placeholders the values fill', () => {
-      const value = feeds.getFeedUrl('channel', { subdomain: 'alice' })
+      const value = feeds.getFeedUrl('channel', { values: { subdomain: 'alice' } })
       const expected = 'https://alice.example.org/feed'
 
       expect(value).toBe(expected)
     })
 
     it('should return undefined when the values fill no template of a key', () => {
-      const value = feeds.getFeedUrl('channel', {})
+      const value = feeds.getFeedUrl('channel')
 
       expect(value).toBeUndefined()
     })
 
     it('should pick the template of the format', () => {
-      const value = feeds.getFeedUrl('posts', { username: 'alice' }, 'atom')
+      const value = feeds.getFeedUrl('posts', { values: { username: 'alice' }, format: 'atom' })
       const expected = 'https://www.example.com/alice/feed.atom'
 
       expect(value).toBe(expected)
@@ -367,7 +369,7 @@ describe('defineFeedUrls', () => {
     it('should return undefined for a format no row of the key has', () => {
       const value = { username: 'alice' }
 
-      expect(feeds.getFeedUrl('posts', value, 'json')).toBeUndefined()
+      expect(feeds.getFeedUrl('posts', { values: value, format: 'json' })).toBeUndefined()
     })
 
     it('should pick the row of the variant among rows with the same placeholders', () => {
@@ -376,8 +378,13 @@ describe('defineFeedUrls', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/api/feed'
+      const feedUrl = variantFeeds.getFeedUrl('site', {
+        values: value,
+        format: 'rss',
+        variant: 'api',
+      })
 
-      expect(variantFeeds.getFeedUrl('site', value, 'rss', 'api')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the first row of the key without a variant', () => {
@@ -387,7 +394,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/feed'
 
-      expect(variantFeeds.getFeedUrl('site', value, 'rss')).toBe(expected)
+      expect(variantFeeds.getFeedUrl('site', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for a variant no row of the key has', () => {
@@ -396,7 +403,7 @@ describe('defineFeedUrls', () => {
         host: 'example.com',
       }
 
-      expect(variantFeeds.getFeedUrl('site', value, undefined, 'legacy')).toBeUndefined()
+      expect(variantFeeds.getFeedUrl('site', { values: value, variant: 'legacy' })).toBeUndefined()
     })
 
     it('should throw for an unknown key', () => {
@@ -409,13 +416,13 @@ describe('defineFeedUrls', () => {
     it('should throw for an unknown key with a format', () => {
       const value = { username: 'alice' }
       // @ts-expect-error: A key the table does not hold fails the typecheck too.
-      const throwing = () => feeds.getFeedUrl('unknown', value, 'atom')
+      const throwing = () => feeds.getFeedUrl('unknown', { values: value, format: 'atom' })
 
       expect(throwing).toThrow('No row for unknown')
     })
 
     it('should write a reserved character of the template as written', () => {
-      const value = feeds.getFeedUrl('handle', { username: 'alice' })
+      const value = feeds.getFeedUrl('handle', { values: { username: 'alice' } })
       const expected = 'https://www.example.com/rss/@alice'
 
       expect(value).toBe(expected)
@@ -434,7 +441,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/latest.rss'
 
-      expect(rootFeeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(rootFeeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should write a root with a base path unencoded', () => {
@@ -445,7 +452,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/forum/latest.rss'
 
-      expect(rootFeeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(rootFeeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should drop the trailing slash of a root', () => {
@@ -456,13 +463,13 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/forum/latest.rss'
 
-      expect(rootFeeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(rootFeeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a root placeholder with no value', () => {
       const value = {}
 
-      expect(rootFeeds.getFeedUrl('latest', value)).toBeUndefined()
+      expect(rootFeeds.getFeedUrl('latest', { values: value })).toBeUndefined()
     })
 
     it('should write a slash before the query of a root with no path', () => {
@@ -472,7 +479,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/?format=feed&type=rss'
 
-      expect(pathlessFeeds.getFeedUrl('view', value)).toBe(expected)
+      expect(pathlessFeeds.getFeedUrl('view', { values: value })).toBe(expected)
     })
 
     it('should write one slash before the query of a root that ends in the slash', () => {
@@ -482,7 +489,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/?format=feed&type=rss'
 
-      expect(pathlessFeeds.getFeedUrl('view', value)).toBe(expected)
+      expect(pathlessFeeds.getFeedUrl('view', { values: value })).toBe(expected)
     })
 
     it('should write one slash before the query of a root that ends in two slashes', () => {
@@ -492,7 +499,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/?format=feed&type=rss'
 
-      expect(pathlessFeeds.getFeedUrl('view', value)).toBe(expected)
+      expect(pathlessFeeds.getFeedUrl('view', { values: value })).toBe(expected)
     })
 
     it('should write the query after the base path of a root', () => {
@@ -503,7 +510,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/wiki?format=feed&type=rss'
 
-      expect(pathlessFeeds.getFeedUrl('view', value)).toBe(expected)
+      expect(pathlessFeeds.getFeedUrl('view', { values: value })).toBe(expected)
     })
 
     it('should drop the trailing slash of a base path before the query', () => {
@@ -514,7 +521,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://example.com/wiki?format=feed&type=rss'
 
-      expect(pathlessFeeds.getFeedUrl('view', value)).toBe(expected)
+      expect(pathlessFeeds.getFeedUrl('view', { values: value })).toBe(expected)
     })
 
     it('should write a slash before the query of a fixed host with no path', () => {
@@ -530,25 +537,25 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://www.example.com/c/news.rss'
 
-      expect(categoryFeeds.getFeedUrl('category', value)).toBe(expected)
+      expect(categoryFeeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a placeholder whose value is undefined', () => {
       const value = { username: undefined }
 
-      expect(feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for an empty path segment', () => {
       const value = { username: '' }
 
-      expect(feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for an empty host label', () => {
       const value = { username: '' }
 
-      expect(feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the row without the placeholder whose value is empty', () => {
@@ -558,7 +565,7 @@ describe('defineFeedUrls', () => {
       }
       const expected = 'https://www.example.com/c/news.rss'
 
-      expect(categoryFeeds.getFeedUrl('category', value)).toBe(expected)
+      expect(categoryFeeds.getFeedUrl('category', { values: value })).toBe(expected)
     })
 
     it('should return undefined for an empty query value', () => {
@@ -567,7 +574,7 @@ describe('defineFeedUrls', () => {
         page: '',
       }
 
-      expect(feeds.getFeedUrl('page', value)).toBeUndefined()
+      expect(feeds.getFeedUrl('page', { values: value })).toBeUndefined()
     })
   })
 
@@ -578,7 +585,7 @@ describe('defineFeedUrls', () => {
     ])
 
     it('should return the feed with its hint', () => {
-      const value = plurkFeeds.getFeedEntry('plurks', { username: 'alice' })
+      const value = plurkFeeds.getFeedEntry('plurks', { values: { username: 'alice' } })
       const expected: FeedEntry = {
         uri: 'https://www.example.com/alice.xml',
         hint: { key: 'example:plurks' },
@@ -588,13 +595,16 @@ describe('defineFeedUrls', () => {
     })
 
     it('should return undefined for a placeholder with no value', () => {
-      const value = plurkFeeds.getFeedEntry('plurks', {})
+      const value = plurkFeeds.getFeedEntry('plurks')
 
       expect(value).toBeUndefined()
     })
 
     it('should return the feed of the format with the format in its hint', () => {
-      const value = plurkFeeds.getFeedEntry('plurks', { username: 'alice' }, 'atom')
+      const value = plurkFeeds.getFeedEntry('plurks', {
+        values: { username: 'alice' },
+        format: 'atom',
+      })
       const expected: FeedEntry = {
         uri: 'https://www.example.com/alice.atom',
         hint: { key: 'example:plurks', format: 'atom' },
@@ -606,7 +616,7 @@ describe('defineFeedUrls', () => {
     it('should return undefined for a format no row of the key has', () => {
       const value = { username: 'alice' }
 
-      expect(plurkFeeds.getFeedEntry('plurks', value, 'json')).toBeUndefined()
+      expect(plurkFeeds.getFeedEntry('plurks', { values: value, format: 'json' })).toBeUndefined()
     })
   })
 
@@ -663,7 +673,7 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:posts' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
 
     it('should return the rows of the format with the format in its hint', () => {
@@ -676,7 +686,9 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:posts', format: 'atom' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('posts', value, 'atom')).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
 
     it('should stop at the next feed of the key', () => {
@@ -693,7 +705,7 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:forum' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('forum', value)).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('forum', { values: value })).toEqual(expected)
     })
 
     it('should return the next feed when the values fill no row of the first', () => {
@@ -706,7 +718,7 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:forum' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('forum', value)).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('forum', { values: value })).toEqual(expected)
     })
 
     it('should start at an alias when the values do not fill the main URL', () => {
@@ -719,7 +731,7 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:archive' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('archive', value)).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('archive', { values: value })).toEqual(expected)
     })
 
     it('should list every alias the values fill', () => {
@@ -737,7 +749,7 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:archive' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('archive', value)).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('archive', { values: value })).toEqual(expected)
     })
 
     it('should return one spelling as a string', () => {
@@ -751,7 +763,7 @@ describe('defineFeedUrls', () => {
         hint: { key: 'example:page' },
       }
 
-      expect(spellingFeeds.getFeedSpellings('page', value)).toEqual(expected)
+      expect(spellingFeeds.getFeedSpellings('page', { values: value })).toEqual(expected)
     })
 
     it('should return undefined when the values fill no row of the key', () => {
@@ -760,7 +772,7 @@ describe('defineFeedUrls', () => {
         host: 'example.com',
       }
 
-      expect(spellingFeeds.getFeedSpellings('page', value)).toBeUndefined()
+      expect(spellingFeeds.getFeedSpellings('page', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a format no row of the key has', () => {
@@ -768,8 +780,9 @@ describe('defineFeedUrls', () => {
         scheme: 'https',
         host: 'example.com',
       }
+      const spellings = spellingFeeds.getFeedSpellings('posts', { values: value, format: 'json' })
 
-      expect(spellingFeeds.getFeedSpellings('posts', value, 'json')).toBeUndefined()
+      expect(spellings).toBeUndefined()
     })
 
     it('should throw for an unknown key', () => {
@@ -1213,7 +1226,7 @@ describe('defineFeedUrls', () => {
     })
 
     it('should return the key of a feed built from an encoded value', () => {
-      const value = feeds.getFeedUrl('posts', { username: 'c#' }) as string
+      const value = feeds.getFeedUrl('posts', { values: { username: 'c#' } }) as string
       const expected = 'example:posts'
       const hint = feeds.getFeedHint(value)
 
@@ -1520,7 +1533,7 @@ describe('defineFeedUrls', () => {
       const expected = 'http://alice.example.net/feed'
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' } })).toBe(expected)
     })
 
     it('should fill the scheme of an https page', () => {
@@ -1528,7 +1541,7 @@ describe('defineFeedUrls', () => {
       const expected = 'https://alice.example.net/feed'
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' } })).toBe(expected)
     })
 
     it('should fill the host of the page', () => {
@@ -1552,7 +1565,7 @@ describe('defineFeedUrls', () => {
       const expected = 'https://alice.example.org/feed'
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', { blog: 'alice' })).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: { blog: 'alice' } })).toBe(expected)
     })
 
     it('should return undefined for a tenant label with a dot', () => {
@@ -1560,7 +1573,7 @@ describe('defineFeedUrls', () => {
       const params = { blog: 'my.blog' }
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
     })
 
     it('should fill the domain a pattern matches', () => {
@@ -1569,7 +1582,7 @@ describe('defineFeedUrls', () => {
       const expected = 'https://alice.example.co.uk/feed'
       const pageFeeds = domainPatternFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should return undefined for a tenant label with a dot under a pattern', () => {
@@ -1577,7 +1590,7 @@ describe('defineFeedUrls', () => {
       const params = { username: 'my.blog' }
       const pageFeeds = domainPatternFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBeUndefined()
     })
 
     it('should fill the domain placeholder on the apex of a pattern', () => {
@@ -1586,7 +1599,7 @@ describe('defineFeedUrls', () => {
       const expected = 'https://alice.example.de/feed'
       const pageFeeds = domainPatternFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the domain placeholder on a host under no domain', () => {
@@ -1594,7 +1607,7 @@ describe('defineFeedUrls', () => {
       const params = { blog: 'alice' }
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBeUndefined()
     })
 
     it('should write a value the handler passes over the one of the page', () => {
@@ -1606,7 +1619,7 @@ describe('defineFeedUrls', () => {
       const expected = 'http://alice.example.net/feed'
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should keep the value of the page over an undefined value the handler passes', () => {
@@ -1618,7 +1631,7 @@ describe('defineFeedUrls', () => {
       const expected = 'http://alice.example.net/feed'
       const pageFeeds = siteFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params })).toBe(expected)
     })
 
     it('should return the feed with its hint', () => {
@@ -1676,7 +1689,7 @@ describe('defineFeedUrls', () => {
       const expected = 'https://example.com/forum/latest.rss'
       const pageFeeds = rootFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('latest', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('latest', { values: params })).toBe(expected)
     })
 
     it('should write a slash before the query of a root filled from the page', () => {
@@ -1691,7 +1704,7 @@ describe('defineFeedUrls', () => {
       const value = 'https://example.com/forum/t/1'
       const pageFeeds = rootFeeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('latest', {}, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('latest', { format: 'atom' })).toBeUndefined()
     })
 
     it('should fill the root on a table without hosts', () => {
@@ -1721,68 +1734,68 @@ describe('defineFeedUrls', () => {
         const value = { path: 'docs' }
         const expected = 'https://www.example.com/docs/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should write two segments with the slash kept', () => {
         const value = { path: 'docs/api' }
         const expected = 'https://www.example.com/docs/api/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should write four segments with the slashes kept', () => {
         const value = { path: 'docs/api/v2/guides' }
         const expected = 'https://www.example.com/docs/api/v2/guides/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should encode each segment', () => {
         const value = { path: 'docs/c# notes' }
         const expected = 'https://www.example.com/docs/c%23%20notes/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should keep the escape of a reserved character', () => {
         const value = { path: 'docs/%40alice' }
         const expected = 'https://www.example.com/docs/%40alice/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should return undefined for an empty value', () => {
         const value = { path: '' }
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBeUndefined()
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBeUndefined()
       })
 
       it('should return undefined for a value of slashes only', () => {
         const value = { path: '//' }
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBeUndefined()
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBeUndefined()
       })
 
       it('should write a value with an empty segment without it', () => {
         const value = { path: 'archives//13' }
         const expected = 'https://www.example.com/archives/13/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should write a value with a leading and a trailing slash without them', () => {
         const value = { path: '/archives/13/' }
         const expected = 'https://www.example.com/archives/13/feed'
 
-        expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
       it('should build the first row of a key for a value with an empty segment', () => {
         const value = { directory: 'archives//13' }
         const expected = 'https://www.example.com/feed/archives/13/'
 
-        expect(directoryFeeds.getFeedUrl('page', value)).toBe(expected)
+        expect(directoryFeeds.getFeedUrl('page', { values: value })).toBe(expected)
       })
 
       it('should build the row after it for an empty value', () => {
@@ -1792,7 +1805,7 @@ describe('defineFeedUrls', () => {
         }
         const expected = 'https://www.example.com/feed/archives/13.html'
 
-        expect(directoryFeeds.getFeedUrl('page', value)).toBe(expected)
+        expect(directoryFeeds.getFeedUrl('page', { values: value })).toBe(expected)
       })
 
       it('should write the query of a query row', () => {
@@ -1802,11 +1815,11 @@ describe('defineFeedUrls', () => {
         }
         const expected = 'https://www.example.com/c/news/local.rss?q=jobs'
 
-        expect(pathFeeds.getFeedUrl('search', value)).toBe(expected)
+        expect(pathFeeds.getFeedUrl('search', { values: value })).toBe(expected)
       })
 
       it('should return the feed with its hint', () => {
-        const value = pathFeeds.getFeedEntry('category', { path: 'news/local' })
+        const value = pathFeeds.getFeedEntry('category', { values: { path: 'news/local' } })
         const expected: FeedEntry = {
           uri: 'https://www.example.com/c/news/local.rss',
           hint: { key: 'example:category' },
@@ -1903,7 +1916,7 @@ describe('defineFeedUrls', () => {
         const expected = 'https://example.com/site/docs/api.rss'
         const pageFeeds = pathFeeds.forSite(value)
 
-        expect(pageFeeds?.getFeedUrl('site', params)).toBe(expected)
+        expect(pageFeeds?.getFeedUrl('site', { values: params })).toBe(expected)
       })
 
       it('should keep the port of the page', () => {
@@ -1912,7 +1925,7 @@ describe('defineFeedUrls', () => {
         const expected = 'http://example.com:8080/site/docs/api.rss'
         const pageFeeds = pathFeeds.forSite(value)
 
-        expect(pageFeeds?.getFeedUrl('site', params)).toBe(expected)
+        expect(pageFeeds?.getFeedUrl('site', { values: params })).toBe(expected)
       })
     })
   })
@@ -1963,7 +1976,7 @@ describe('defineFeedUrls', () => {
         }
         const expected = 'https://www.example.com/fr/blogs/news.atom'
 
-        expect(checkedFeeds.getFeedUrl('blog', value)).toBe(expected)
+        expect(checkedFeeds.getFeedUrl('blog', { values: value })).toBe(expected)
       })
 
       it('should return undefined for a value a table check refuses', () => {
@@ -1972,13 +1985,13 @@ describe('defineFeedUrls', () => {
           handle: 'news',
         }
 
-        expect(checkedFeeds.getFeedUrl('blog', value)).toBeUndefined()
+        expect(checkedFeeds.getFeedUrl('blog', { values: value })).toBeUndefined()
       })
 
       it('should return undefined for a query value a table check refuses', () => {
         const value = { locale: 'abcd' }
 
-        expect(checkedFeeds.getFeedUrl('community', value)).toBeUndefined()
+        expect(checkedFeeds.getFeedUrl('community', { values: value })).toBeUndefined()
       })
 
       it('should return undefined for a tenant label its check refuses', () => {
@@ -1987,7 +2000,7 @@ describe('defineFeedUrls', () => {
           username: 'alice',
         }
 
-        expect(checkedFeeds.getFeedUrl('country', value)).toBeUndefined()
+        expect(checkedFeeds.getFeedUrl('country', { values: value })).toBeUndefined()
       })
 
       it('should check a multi-segment value under its bare name', () => {
@@ -1996,7 +2009,7 @@ describe('defineFeedUrls', () => {
           path: 'api/v2',
         }
 
-        expect(checkedFeeds.getFeedUrl('docs', value)).toBeUndefined()
+        expect(checkedFeeds.getFeedUrl('docs', { values: value })).toBeUndefined()
       })
     })
 
@@ -2007,7 +2020,7 @@ describe('defineFeedUrls', () => {
           handle: 'news',
         }
 
-        expect(checkedFeeds.getFeedSpellings('blog', value)).toBeUndefined()
+        expect(checkedFeeds.getFeedSpellings('blog', { values: value })).toBeUndefined()
       })
     })
 
@@ -2128,7 +2141,7 @@ describe('defineFeedUrls', () => {
     it('should build no feed URL from a value the check of the row refuses', () => {
       const value = { id: 'alice' }
 
-      expect(rowCheckedFeeds.getFeedUrl('item', value)).toBeUndefined()
+      expect(rowCheckedFeeds.getFeedUrl('item', { values: value })).toBeUndefined()
     })
   })
 
@@ -2249,7 +2262,7 @@ describe('withFeedBuildHooks', () => {
     }
     const expected = 'https://alice.example.net/tag/default/feed#tag'
 
-    expect(hooked.getFeedUrl('tag', value)).toBe(expected)
+    expect(hooked.getFeedUrl('tag', { values: value })).toBe(expected)
   })
 
   it('should respell the URL of an entry', () => {
@@ -2263,7 +2276,7 @@ describe('withFeedBuildHooks', () => {
       hint: { key: 'example:tag' },
     }
 
-    expect(hooked.getFeedEntry('tag', value)).toEqual(expected)
+    expect(hooked.getFeedEntry('tag', { values: value })).toEqual(expected)
   })
 
   it('should respell each spelling of a feed', () => {
@@ -2276,7 +2289,7 @@ describe('withFeedBuildHooks', () => {
       hint: { key: 'example:posts' },
     }
 
-    expect(hooked.getFeedSpellings('posts', value)).toEqual(expected)
+    expect(hooked.getFeedSpellings('posts', { values: value })).toEqual(expected)
   })
 
   it('should run the hooks on the table of a site', () => {
@@ -2284,7 +2297,7 @@ describe('withFeedBuildHooks', () => {
     const expected = 'https://alice.example.net/tag/default/feed#tag'
     const siteFeeds = hooked.forSite(value)
 
-    expect(siteFeeds?.getFeedUrl('tag', {})).toBe(expected)
+    expect(siteFeeds?.getFeedUrl('tag')).toBe(expected)
   })
 
   it('should keep the reads of the table', () => {
@@ -2297,6 +2310,6 @@ describe('withFeedBuildHooks', () => {
   it('should return undefined for a build the values do not fill', () => {
     const value = { scheme: 'https' }
 
-    expect(hooked.getFeedUrl('tag', value)).toBeUndefined()
+    expect(hooked.getFeedUrl('tag', { values: value })).toBeUndefined()
   })
 })

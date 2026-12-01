@@ -58,7 +58,7 @@ describe('podlove', () => {
       }
       const expected = 'https://einschlafen-podcast.de/feed/mp3/'
 
-      expect(podlove.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(podlove.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should build a feed of a site in a folder', () => {
@@ -70,7 +70,7 @@ describe('podlove', () => {
       }
       const expected = 'https://example.com/podcast/feed/opus/'
 
-      expect(podlove.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(podlove.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined without a slug', () => {
@@ -79,7 +79,7 @@ describe('podlove', () => {
         host: 'example.com',
       }
 
-      expect(podlove.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(podlove.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
   })
 
@@ -95,7 +95,7 @@ describe('podlove', () => {
         hint: { key: 'podlove:podcast' },
       }
 
-      expect(podlove.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(podlove.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
   })
 

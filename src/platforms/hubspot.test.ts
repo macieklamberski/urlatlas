@@ -143,7 +143,7 @@ describe('hubspot', () => {
       }
       const expected = 'https://12345.hs-sites.com/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should build the blog feed under a blog root on a custom domain', () => {
@@ -154,13 +154,13 @@ describe('hubspot', () => {
       }
       const expected = 'https://example.com/blog/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a host', () => {
       const value = {}
 
-      expect(hubspot.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(hubspot.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of an author', () => {
@@ -172,7 +172,7 @@ describe('hubspot', () => {
       }
       const expected = 'https://example.com/blog/author/alice/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('author', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('author', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a tag', () => {
@@ -184,7 +184,7 @@ describe('hubspot', () => {
       }
       const expected = 'https://example.com/blog/tag/news/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should encode a tag name that would change the path', () => {
@@ -196,7 +196,7 @@ describe('hubspot', () => {
       }
       const expected = 'https://example.com/blog/tag/film%20noir%2F1940s/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a topic', () => {
@@ -208,7 +208,7 @@ describe('hubspot', () => {
       }
       const expected = 'https://example.com/blog/topic/news/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('tag', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('tag', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a podcast', () => {
@@ -219,7 +219,7 @@ describe('hubspot', () => {
       }
       const expected = 'https://12345.hs-sites.com/podcasts/67890/rss.xml'
 
-      expect(hubspot.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(hubspot.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
   })
 
@@ -236,7 +236,7 @@ describe('hubspot', () => {
         hint: { key: 'hubspot:author' },
       }
 
-      expect(hubspot.feeds.getFeedEntry('author', value)).toEqual(expected)
+      expect(hubspot.feeds.getFeedEntry('author', { values: value })).toEqual(expected)
     })
   })
 
@@ -266,7 +266,7 @@ describe('hubspot', () => {
         name: 'news',
       }
       const expected = 'https://www.example.com/blog/tag/news/rss.xml'
-      const feedUrl = hubspot.feeds.forSite(value)?.getFeedUrl('tag', params)
+      const feedUrl = hubspot.feeds.forSite(value)?.getFeedUrl('tag', { values: params })
 
       expect(feedUrl).toBe(expected)
     })

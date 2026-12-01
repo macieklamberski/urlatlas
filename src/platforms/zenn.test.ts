@@ -120,59 +120,59 @@ describe('zenn', () => {
       const value = { topic: 'react' }
       const expected = 'https://zenn.dev/topics/react/feed'
 
-      expect(zenn.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(zenn.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should encode a hash in a topic', () => {
       const value = { topic: 'c#' }
       const expected = 'https://zenn.dev/topics/c%23/feed'
 
-      expect(zenn.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(zenn.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic', () => {
       const value = {}
 
-      expect(zenn.feeds.getFeedUrl('topic', value)).toBeUndefined()
+      expect(zenn.feeds.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a publication', () => {
       const value = { publication: 'team_zenn' }
       const expected = 'https://zenn.dev/p/team_zenn/feed'
 
-      expect(zenn.feeds.getFeedUrl('publication', value)).toBe(expected)
+      expect(zenn.feeds.getFeedUrl('publication', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the publication feed without a publication', () => {
       const value = {}
 
-      expect(zenn.feeds.getFeedUrl('publication', value)).toBeUndefined()
+      expect(zenn.feeds.getFeedUrl('publication', { values: value })).toBeUndefined()
     })
 
     it('should build the posts feed of a user', () => {
       const value = { username: 'alice99' }
       const expected = 'https://zenn.dev/alice99/feed'
 
-      expect(zenn.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(zenn.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(zenn.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(zenn.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should build the all posts feed of a user', () => {
       const value = { username: 'alice99' }
       const expected = 'https://zenn.dev/alice99/feed?all=1'
 
-      expect(zenn.feeds.getFeedUrl('all-posts', value)).toBe(expected)
+      expect(zenn.feeds.getFeedUrl('all-posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the all posts feed without a username', () => {
       const value = {}
 
-      expect(zenn.feeds.getFeedUrl('all-posts', value)).toBeUndefined()
+      expect(zenn.feeds.getFeedUrl('all-posts', { values: value })).toBeUndefined()
     })
 
     it('should build the trending feed', () => {
@@ -190,7 +190,7 @@ describe('zenn', () => {
         hint: { key: 'zenn:all-posts' },
       }
 
-      expect(zenn.feeds.getFeedEntry('all-posts', value)).toEqual(expected)
+      expect(zenn.feeds.getFeedEntry('all-posts', { values: value })).toEqual(expected)
     })
   })
 

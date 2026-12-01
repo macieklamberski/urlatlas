@@ -193,13 +193,13 @@ describe('launchpad', () => {
       const value = { project: 'example' }
       const expected = 'http://feeds.launchpad.net/example/announcements.atom'
 
-      expect(launchpad.feeds.getFeedUrl('project-announcements', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('project-announcements', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the project announcements feed without a project', () => {
       const value = {}
 
-      expect(launchpad.feeds.getFeedUrl('project-announcements', value)).toBeUndefined()
+      expect(launchpad.feeds.getFeedUrl('project-announcements', { values: value })).toBeUndefined()
     })
 
     it('should build the site latest bugs feed', () => {
@@ -212,14 +212,14 @@ describe('launchpad', () => {
       const value = { project: 'example' }
       const expected = 'http://feeds.launchpad.net/example/latest-bugs.atom'
 
-      expect(launchpad.feeds.getFeedUrl('project-bugs', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('project-bugs', { values: value })).toBe(expected)
     })
 
     it('should build the latest bugs feed of a person', () => {
       const value = { username: 'example' }
       const expected = 'http://feeds.launchpad.net/~example/latest-bugs.atom'
 
-      expect(launchpad.feeds.getFeedUrl('person-bugs', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('person-bugs', { values: value })).toBe(expected)
     })
 
     it('should build the latest bugs feed of a source package', () => {
@@ -229,20 +229,20 @@ describe('launchpad', () => {
       }
       const expected = 'http://feeds.launchpad.net/example/+source/package/latest-bugs.atom'
 
-      expect(launchpad.feeds.getFeedUrl('package-bugs', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('package-bugs', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a bug', () => {
       const value = { bugId: '123' }
       const expected = 'http://feeds.launchpad.net/bugs/123/bug.atom'
 
-      expect(launchpad.feeds.getFeedUrl('bug', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('bug', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the feed of a bug whose id is not digits', () => {
       const value = { bugId: 'bugtrackers' }
 
-      expect(launchpad.feeds.getFeedUrl('bug', value)).toBeUndefined()
+      expect(launchpad.feeds.getFeedUrl('bug', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a project branch', () => {
@@ -253,7 +253,7 @@ describe('launchpad', () => {
       }
       const expected = 'http://feeds.launchpad.net/~example/project/trunk/branch.atom'
 
-      expect(launchpad.feeds.getFeedUrl('branch', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('branch', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a source package branch', () => {
@@ -267,35 +267,35 @@ describe('launchpad', () => {
       const expected =
         'http://feeds.launchpad.net/~example/distro/series/package/branch/branch.atom'
 
-      expect(launchpad.feeds.getFeedUrl('branch', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('branch', { values: value })).toBe(expected)
     })
 
     it('should build the branches feed of a project', () => {
       const value = { project: 'example' }
       const expected = 'http://feeds.launchpad.net/example/branches.atom'
 
-      expect(launchpad.feeds.getFeedUrl('project-branches', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('project-branches', { values: value })).toBe(expected)
     })
 
     it('should build the branches feed of a person', () => {
       const value = { username: 'example' }
       const expected = 'http://feeds.launchpad.net/~example/branches.atom'
 
-      expect(launchpad.feeds.getFeedUrl('person-branches', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('person-branches', { values: value })).toBe(expected)
     })
 
     it('should build the revisions feed of a project', () => {
       const value = { project: 'example' }
       const expected = 'http://feeds.launchpad.net/example/revisions.atom'
 
-      expect(launchpad.feeds.getFeedUrl('project-revisions', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('project-revisions', { values: value })).toBe(expected)
     })
 
     it('should build the revisions feed of a person', () => {
       const value = { username: 'example' }
       const expected = 'http://feeds.launchpad.net/~example/revisions.atom'
 
-      expect(launchpad.feeds.getFeedUrl('person-revisions', value)).toBe(expected)
+      expect(launchpad.feeds.getFeedUrl('person-revisions', { values: value })).toBe(expected)
     })
   })
 
@@ -307,7 +307,7 @@ describe('launchpad', () => {
         hint: { key: 'launchpad:bug' },
       }
 
-      expect(launchpad.feeds.getFeedEntry('bug', value)).toEqual(expected)
+      expect(launchpad.feeds.getFeedEntry('bug', { values: value })).toEqual(expected)
     })
   })
 

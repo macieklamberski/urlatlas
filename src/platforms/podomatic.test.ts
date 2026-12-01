@@ -122,7 +122,7 @@ describe('podomatic', () => {
       const expected = 'https://example-show.podomatic.com/rss2.xml'
       const pageFeeds = podomatic.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('show', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('show', { values: params })).toBe(expected)
     })
 
     it('should build the show feed on the subdomain of a show label', () => {
@@ -132,7 +132,7 @@ describe('podomatic', () => {
       }
       const expected = 'https://example-show.podomatic.com/rss2.xml'
 
-      expect(podomatic.feeds.getFeedUrl('show', value)).toBe(expected)
+      expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a show label that holds a URL delimiter', () => {
@@ -141,7 +141,7 @@ describe('podomatic', () => {
         show: 'alice@example.org',
       }
 
-      expect(podomatic.feeds.getFeedUrl('show', value)).toBeUndefined()
+      expect(podomatic.feeds.getFeedUrl('show', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the show feed without a page', () => {

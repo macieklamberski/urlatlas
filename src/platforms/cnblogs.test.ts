@@ -86,7 +86,7 @@ describe('cnblogs', () => {
       const value = { username: 'example' }
       const expected = 'https://www.cnblogs.com/example/rss'
 
-      expect(cnblogs.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the posts feed under the username when the blog id is known too', () => {
@@ -96,26 +96,26 @@ describe('cnblogs', () => {
       }
       const expected = 'https://www.cnblogs.com/example/rss'
 
-      expect(cnblogs.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should encode a space and a slash in the username', () => {
       const value = { username: 'ex ample/x' }
       const expected = 'https://www.cnblogs.com/ex%20ample%2Fx/rss'
 
-      expect(cnblogs.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the posts feed without a username', () => {
       const value = {}
 
-      expect(cnblogs.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a username with a dot', () => {
       const value = { username: 'skins.aspx' }
 
-      expect(cnblogs.feeds.getFeedUrl('posts', value)).toBeUndefined()
+      expect(cnblogs.feeds.getFeedUrl('posts', { values: value })).toBeUndefined()
     })
   })
 
@@ -130,7 +130,7 @@ describe('cnblogs', () => {
         hint: { key: 'cnblogs:posts' },
       }
 
-      expect(cnblogs.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(cnblogs.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
 
     it('should return the posts feed under the blog id without a username', () => {
@@ -140,7 +140,7 @@ describe('cnblogs', () => {
         hint: { key: 'cnblogs:posts' },
       }
 
-      expect(cnblogs.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(cnblogs.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
 
     it('should return only the feed under the username without a blog id', () => {
@@ -150,7 +150,7 @@ describe('cnblogs', () => {
         hint: { key: 'cnblogs:posts' },
       }
 
-      expect(cnblogs.feeds.getFeedSpellings('posts', value)).toEqual(expected)
+      expect(cnblogs.feeds.getFeedSpellings('posts', { values: value })).toEqual(expected)
     })
   })
 

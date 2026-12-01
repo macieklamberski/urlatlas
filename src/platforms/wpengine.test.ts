@@ -104,7 +104,9 @@ describe('wpengine', () => {
         },
       }
 
-      expect(wpengine.feeds.getFeedSpellings('posts', value, 'atom')).toEqual(expected)
+      expect(wpengine.feeds.getFeedSpellings('posts', { values: value, format: 'atom' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -114,7 +116,7 @@ describe('wpengine', () => {
       const expected = 'https://example.wpengine.com/feed/'
       const pageFeeds = wpengine.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'rss' })).toBe(expected)
     })
   })
 

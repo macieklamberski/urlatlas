@@ -53,7 +53,7 @@ describe('dspace', () => {
       }
       const expected = 'https://example.com/server/opensearch/search?format=atom&query=*'
 
-      expect(dspace.feeds.getFeedUrl('site', value, 'atom')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('site', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a repository under its REST API root', () => {
@@ -64,7 +64,7 @@ describe('dspace', () => {
       }
       const expected = 'https://example.com/server/opensearch/search?format=rss&query=*'
 
-      expect(dspace.feeds.getFeedUrl('site', value, 'rss')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -75,13 +75,13 @@ describe('dspace', () => {
       }
       const expected = 'http://example.org/api/opensearch/search?format=rss&query=*'
 
-      expect(dspace.feeds.getFeedUrl('site', value, 'rss')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('site', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the site feed without a host', () => {
       const value = {}
 
-      expect(dspace.feeds.getFeedUrl('site', value, 'atom')).toBeUndefined()
+      expect(dspace.feeds.getFeedUrl('site', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should build the Atom feed of a collection', () => {
@@ -94,7 +94,9 @@ describe('dspace', () => {
       const expected =
         'https://example.com/server/opensearch/search?format=atom&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
-      expect(dspace.feeds.getFeedUrl('collection', value, 'atom')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('collection', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the RSS feed of a collection', () => {
@@ -107,7 +109,7 @@ describe('dspace', () => {
       const expected =
         'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
-      expect(dspace.feeds.getFeedUrl('collection', value, 'rss')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('collection', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a community', () => {
@@ -120,7 +122,7 @@ describe('dspace', () => {
       const expected =
         'https://example.com/server/opensearch/search?format=atom&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
-      expect(dspace.feeds.getFeedUrl('community', value, 'atom')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('community', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RSS feed of a community', () => {
@@ -133,7 +135,7 @@ describe('dspace', () => {
       const expected =
         'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
 
-      expect(dspace.feeds.getFeedUrl('community', value, 'rss')).toBe(expected)
+      expect(dspace.feeds.getFeedUrl('community', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the collection feed without a uuid', () => {
@@ -142,14 +144,15 @@ describe('dspace', () => {
         host: 'example.com',
         base: ['server'],
       }
+      const feedUrl = dspace.feeds.getFeedUrl('collection', { values: value, format: 'atom' })
 
-      expect(dspace.feeds.getFeedUrl('collection', value, 'atom')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
 
     it('should return undefined for the community feed without a host', () => {
       const value = { uuid: '1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b' }
 
-      expect(dspace.feeds.getFeedUrl('community', value, 'rss')).toBeUndefined()
+      expect(dspace.feeds.getFeedUrl('community', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the site feed under the default REST API path of a site root', () => {
@@ -158,8 +161,13 @@ describe('dspace', () => {
         host: 'example.com',
       }
       const expected = 'https://example.com/server/opensearch/search?format=atom&query=*'
+      const feedUrl = dspace.feeds.getFeedUrl('site', {
+        values: value,
+        format: 'atom',
+        variant: 'server',
+      })
 
-      expect(dspace.feeds.getFeedUrl('site', value, 'atom', 'server')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the collection feed under the default REST API path of a site root', () => {
@@ -170,8 +178,13 @@ describe('dspace', () => {
       }
       const expected =
         'https://example.com/server/opensearch/search?format=rss&scope=1f0a8a4c-2b7d-4e6f-9a3b-5c8d7e6f1a2b&query=*'
+      const feedUrl = dspace.feeds.getFeedUrl('collection', {
+        values: value,
+        format: 'rss',
+        variant: 'server',
+      })
 
-      expect(dspace.feeds.getFeedUrl('collection', value, 'rss', 'server')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the DSpace 6 RSS 1.0 feed of a site', () => {
@@ -181,8 +194,13 @@ describe('dspace', () => {
         base: ['jspui'],
       }
       const expected = 'https://example.com/jspui/feed/rss_1.0/site'
+      const feedUrl = dspace.feeds.getFeedUrl('site', {
+        values: value,
+        format: 'rdf',
+        variant: 'legacy',
+      })
 
-      expect(dspace.feeds.getFeedUrl('site', value, 'rdf', 'legacy')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
 
     it('should build the DSpace 6 Atom feed of a community by its handle', () => {
@@ -194,8 +212,13 @@ describe('dspace', () => {
         suffix: '12',
       }
       const expected = 'https://example.com/xmlui/feed/atom_1.0/123456789/12'
+      const feedUrl = dspace.feeds.getFeedUrl('community', {
+        values: value,
+        format: 'atom',
+        variant: 'legacy',
+      })
 
-      expect(dspace.feeds.getFeedUrl('community', value, 'atom', 'legacy')).toBe(expected)
+      expect(feedUrl).toBe(expected)
     })
   })
 
@@ -215,7 +238,9 @@ describe('dspace', () => {
         },
       }
 
-      expect(dspace.feeds.getFeedEntry('collection', value, 'rss')).toEqual(expected)
+      expect(dspace.feeds.getFeedEntry('collection', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the Atom feed of a repository with its hint and format', () => {
@@ -232,7 +257,7 @@ describe('dspace', () => {
         },
       }
 
-      expect(dspace.feeds.getFeedEntry('site', value, 'atom')).toEqual(expected)
+      expect(dspace.feeds.getFeedEntry('site', { values: value, format: 'atom' })).toEqual(expected)
     })
   })
 
@@ -247,7 +272,7 @@ describe('dspace', () => {
       const expected = 'https://example.com/server/opensearch/search?format=rss&query=*'
       const pageFeeds = dspace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('site', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('site', { values: params, format: 'rss' })).toBe(expected)
     })
   })
 

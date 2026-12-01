@@ -636,7 +636,7 @@ describe('ning', () => {
     it.each(feedBuildCases)('should build the %s feed', (key, value, expected) => {
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl(key, value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl(key, { values: value })).toBe(expected)
     })
 
     it('should build the topic feed without groupUrl for a topic outside a group', () => {
@@ -644,21 +644,21 @@ describe('ning', () => {
       const expected = 'https://example.com/forum/topics/a-trail?feed=yes&xn_auth=no'
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl('topic', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the topic feed without a topic', () => {
       const value = {}
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl('topic', value)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('topic', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the group forum feed when the group is undefined', () => {
       const value = { group: undefined }
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl('forum-group', value)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('forum-group', { values: value })).toBeUndefined()
     })
 
     it('should encode a blog tag that holds & and spaces', () => {
@@ -667,7 +667,7 @@ describe('ning', () => {
         'https://example.com/profiles/blog/feed?tag=road%20trips%20%26%20hikes&xn_auth=no'
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl('blog-tag', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog-tag', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a video location', () => {
@@ -676,7 +676,7 @@ describe('ning', () => {
         'https://example.com/video/video/listForLocation?rss=yes&xn_auth=no&location=New%20York'
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl('videos-location', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('videos-location', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a section tag', () => {
@@ -687,7 +687,7 @@ describe('ning', () => {
       const expected = 'https://example.com/blog/feed/tag/road%20trips'
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedUrl('section-tag', value)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('section-tag', { values: value })).toBe(expected)
     })
 
     it('should build a feed on the host of a network subdomain', () => {
@@ -727,7 +727,7 @@ describe('ning', () => {
       }
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedSpellings('topic', value)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('topic', { values: value })).toEqual(expected)
     })
 
     it('should return the forum feed under each of its paths', () => {
@@ -758,7 +758,7 @@ describe('ning', () => {
       }
       const pageFeeds = ning.feeds.forSite(networkUrl)
 
-      expect(pageFeeds?.getFeedSpellings('forum-group', value)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('forum-group', { values: value })).toEqual(expected)
     })
 
     it('should return the videos feed with and without xn_auth', () => {

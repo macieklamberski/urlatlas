@@ -518,7 +518,7 @@ describe('reddit', () => {
       const value = { sort: 'top' }
       const expected = 'https://www.reddit.com/top/.rss'
 
-      expect(reddit.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the site feed of a sort and a timeframe', () => {
@@ -528,14 +528,14 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/top/.rss?t=week'
 
-      expect(reddit.feeds.getFeedUrl('posts', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('posts', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a subreddit', () => {
       const value = { subreddit: 'examplesub' }
       const expected = 'https://www.reddit.com/r/examplesub/.rss'
 
-      expect(reddit.feeds.getFeedUrl('subreddit', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddit', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a subreddit and a sort', () => {
@@ -545,7 +545,7 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/r/examplesub/top/.rss'
 
-      expect(reddit.feeds.getFeedUrl('subreddit', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddit', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a subreddit, a sort and a timeframe', () => {
@@ -556,7 +556,7 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/r/examplesub/top/.rss?t=month'
 
-      expect(reddit.feeds.getFeedUrl('subreddit', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddit', { values: value })).toBe(expected)
     })
 
     it('should build the plain subreddit feed for an undefined sort and timeframe', () => {
@@ -567,14 +567,14 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/r/examplesub/.rss'
 
-      expect(reddit.feeds.getFeedUrl('subreddit', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddit', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a subreddit', () => {
       const value = { subreddit: 'examplesub' }
       const expected = 'https://www.reddit.com/r/examplesub/comments/.rss'
 
-      expect(reddit.feeds.getFeedUrl('comments', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('comments', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a subreddit post', () => {
@@ -584,7 +584,7 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/r/examplesub/comments/abc123/.rss'
 
-      expect(reddit.feeds.getFeedUrl('post-comments', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('post-comments', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a profile post', () => {
@@ -594,7 +594,7 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/user/alice/comments/abc123/.rss'
 
-      expect(reddit.feeds.getFeedUrl('post-comments', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('post-comments', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a multireddit', () => {
@@ -604,35 +604,35 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/user/alice/m/examplemulti/.rss'
 
-      expect(reddit.feeds.getFeedUrl('multireddit', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('multireddit', { values: value })).toBe(expected)
     })
 
     it('should build the submitted feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.reddit.com/user/alice/submitted/.rss'
 
-      expect(reddit.feeds.getFeedUrl('user-submitted', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('user-submitted', { values: value })).toBe(expected)
     })
 
     it('should build the comments feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.reddit.com/user/alice/comments/.rss'
 
-      expect(reddit.feeds.getFeedUrl('user-comments', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('user-comments', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a user', () => {
       const value = { username: 'alice' }
       const expected = 'https://www.reddit.com/user/alice/.rss'
 
-      expect(reddit.feeds.getFeedUrl('user', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('user', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a domain', () => {
       const value = { domain: 'example.com' }
       const expected = 'https://www.reddit.com/domain/example.com/.rss'
 
-      expect(reddit.feeds.getFeedUrl('domain', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('domain', { values: value })).toBe(expected)
     })
 
     it('should build the feed of the subreddit list', () => {
@@ -645,28 +645,28 @@ describe('reddit', () => {
       const value = { sort: 'new' }
       const expected = 'https://www.reddit.com/subreddits/new/.rss'
 
-      expect(reddit.feeds.getFeedUrl('subreddits', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddits', { values: value })).toBe(expected)
     })
 
     it('should build the wiki feed of a subreddit', () => {
       const value = { subreddit: 'examplesub' }
       const expected = 'https://www.reddit.com/r/examplesub/wiki/index.rss'
 
-      expect(reddit.feeds.getFeedUrl('wiki', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('wiki', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a site search', () => {
       const value = { query: 'typescript' }
       const expected = 'https://www.reddit.com/search.rss?q=typescript'
 
-      expect(reddit.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should encode a site search query', () => {
       const value = { query: 'rust & go' }
       const expected = 'https://www.reddit.com/search.rss?q=rust%20%26%20go'
 
-      expect(reddit.feeds.getFeedUrl('search', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a subreddit search', () => {
@@ -676,7 +676,7 @@ describe('reddit', () => {
       }
       const expected = 'https://www.reddit.com/r/examplesub/search.rss?q=rust&restrict_sr=on'
 
-      expect(reddit.feeds.getFeedUrl('subreddit-search', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddit-search', { values: value })).toBe(expected)
     })
 
     it('should encode a subreddit search query', () => {
@@ -687,25 +687,25 @@ describe('reddit', () => {
       const expected =
         'https://www.reddit.com/r/examplesub/search.rss?q=rust%20%26%20go&restrict_sr=on'
 
-      expect(reddit.feeds.getFeedUrl('subreddit-search', value)).toBe(expected)
+      expect(reddit.feeds.getFeedUrl('subreddit-search', { values: value })).toBe(expected)
     })
 
     it('should return undefined for a subreddit feed without a subreddit', () => {
       const value = {}
 
-      expect(reddit.feeds.getFeedUrl('subreddit', value)).toBeUndefined()
+      expect(reddit.feeds.getFeedUrl('subreddit', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a post comments feed without a subreddit or a username', () => {
       const value = { postId: 'abc123' }
 
-      expect(reddit.feeds.getFeedUrl('post-comments', value)).toBeUndefined()
+      expect(reddit.feeds.getFeedUrl('post-comments', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for a site search without a query', () => {
       const value = {}
 
-      expect(reddit.feeds.getFeedUrl('search', value)).toBeUndefined()
+      expect(reddit.feeds.getFeedUrl('search', { values: value })).toBeUndefined()
     })
   })
 
@@ -717,7 +717,7 @@ describe('reddit', () => {
         hint: { key: 'reddit:subreddit' },
       }
 
-      expect(reddit.feeds.getFeedEntry('subreddit', value)).toEqual(expected)
+      expect(reddit.feeds.getFeedEntry('subreddit', { values: value })).toEqual(expected)
     })
   })
 
@@ -732,7 +732,7 @@ describe('reddit', () => {
         hint: { key: 'reddit:subreddit' },
       }
 
-      expect(reddit.feeds.getFeedSpellings('subreddit', value)).toEqual(expected)
+      expect(reddit.feeds.getFeedSpellings('subreddit', { values: value })).toEqual(expected)
     })
 
     it('should return the one spelling of a user feed', () => {
@@ -742,7 +742,7 @@ describe('reddit', () => {
         hint: { key: 'reddit:user' },
       }
 
-      expect(reddit.feeds.getFeedSpellings('user', value)).toEqual(expected)
+      expect(reddit.feeds.getFeedSpellings('user', { values: value })).toEqual(expected)
     })
   })
 

@@ -140,7 +140,7 @@ describe('flipboard', () => {
       const value = { username: 'BobWrites' }
       const expected = 'https://flipboard.com/@BobWrites.rss'
 
-      expect(flipboard.feeds.getFeedUrl('profile', value)).toBe(expected)
+      expect(flipboard.feeds.getFeedUrl('profile', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a magazine', () => {
@@ -150,7 +150,7 @@ describe('flipboard', () => {
       }
       const expected = 'https://flipboard.com/@erincooks/sourdough-k3w8q2xvr.rss'
 
-      expect(flipboard.feeds.getFeedUrl('magazine', value)).toBe(expected)
+      expect(flipboard.feeds.getFeedUrl('magazine', { values: value })).toBe(expected)
     })
 
     it('should encode a non-ASCII letter in a magazine slug', () => {
@@ -160,33 +160,33 @@ describe('flipboard', () => {
       }
       const expected = 'https://flipboard.com/@carol3abc/cocina-espa%C3%B1ola.rss'
 
-      expect(flipboard.feeds.getFeedUrl('magazine', value)).toBe(expected)
+      expect(flipboard.feeds.getFeedUrl('magazine', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a topic', () => {
       const value = { topic: 'africanculture' }
       const expected = 'https://flipboard.com/topic/africanculture.rss'
 
-      expect(flipboard.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(flipboard.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a topic', () => {
       const value = { topic: 'street food' }
       const expected = 'https://flipboard.com/topic/street%20food.rss'
 
-      expect(flipboard.feeds.getFeedUrl('topic', value)).toBe(expected)
+      expect(flipboard.feeds.getFeedUrl('topic', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the magazine feed without a magazine', () => {
       const value = { username: 'erincooks' }
 
-      expect(flipboard.feeds.getFeedUrl('magazine', value)).toBeUndefined()
+      expect(flipboard.feeds.getFeedUrl('magazine', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the profile feed without a username', () => {
       const value = {}
 
-      expect(flipboard.feeds.getFeedUrl('profile', value)).toBeUndefined()
+      expect(flipboard.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
     })
   })
 

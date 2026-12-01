@@ -83,7 +83,7 @@ describe('dasauge', () => {
       }
       const expected = 'https://dasauge.de/jobs/feed'
 
-      expect(dasauge.feeds.getFeedUrl('jobs', value, 'atom')).toBe(expected)
+      expect(dasauge.feeds.getFeedUrl('jobs', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the workspaces feed over http', () => {
@@ -93,7 +93,9 @@ describe('dasauge', () => {
       }
       const expected = 'http://dasauge.co.uk/workspaces/feed'
 
-      expect(dasauge.feeds.getFeedUrl('workspaces', value, 'atom')).toBe(expected)
+      expect(dasauge.feeds.getFeedUrl('workspaces', { values: value, format: 'atom' })).toBe(
+        expected,
+      )
     })
 
     it('should build the feed of a profile', () => {
@@ -104,7 +106,7 @@ describe('dasauge', () => {
       }
       const expected = 'https://dasauge.de/-alice/?rss'
 
-      expect(dasauge.feeds.getFeedUrl('profile', value)).toBe(expected)
+      expect(dasauge.feeds.getFeedUrl('profile', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the profile feed without a username', () => {
@@ -113,13 +115,13 @@ describe('dasauge', () => {
         host: 'dasauge.de',
       }
 
-      expect(dasauge.feeds.getFeedUrl('profile', value)).toBeUndefined()
+      expect(dasauge.feeds.getFeedUrl('profile', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the jobs feed without a host', () => {
       const value = {}
 
-      expect(dasauge.feeds.getFeedUrl('jobs', value, 'atom')).toBeUndefined()
+      expect(dasauge.feeds.getFeedUrl('jobs', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -129,7 +131,7 @@ describe('dasauge', () => {
       const expected = 'https://dasauge.at/jobs/feed'
       const pageFeeds = dasauge.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('jobs', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('jobs', { format: 'atom' })).toBe(expected)
     })
 
     it('should build the workspaces feed under the scheme of an http page', () => {
@@ -137,7 +139,7 @@ describe('dasauge', () => {
       const expected = 'http://dasauge.de/workspaces/feed'
       const pageFeeds = dasauge.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('workspaces', {}, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('workspaces', { format: 'atom' })).toBe(expected)
     })
   })
 

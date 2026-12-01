@@ -78,27 +78,27 @@ describe('buttondown', () => {
       const value = { username: 'alice' }
       const expected = 'https://buttondown.com/alice/rss'
 
-      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+      expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a newsletter with a dotted username', () => {
       const value = { username: 'alice.example' }
       const expected = 'https://buttondown.com/alice.example/rss'
 
-      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+      expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
 
     it('should encode a slash in the username', () => {
       const value = { username: 'alice/bob' }
       const expected = 'https://buttondown.com/alice%2Fbob/rss'
 
-      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBe(expected)
+      expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the newsletter feed without a username', () => {
       const value = {}
 
-      expect(buttondown.feeds.getFeedUrl('newsletter', value)).toBeUndefined()
+      expect(buttondown.feeds.getFeedUrl('newsletter', { values: value })).toBeUndefined()
     })
   })
 
@@ -110,7 +110,7 @@ describe('buttondown', () => {
         hint: { key: 'buttondown:newsletter' },
       }
 
-      expect(buttondown.feeds.getFeedSpellings('newsletter', value)).toEqual(expected)
+      expect(buttondown.feeds.getFeedSpellings('newsletter', { values: value })).toEqual(expected)
     })
   })
 

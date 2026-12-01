@@ -204,7 +204,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/examplewiki?mode=rss&messages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
     })
 
     it('should build the discussions feed of a page', () => {
@@ -213,7 +213,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/examplewiki?mode=rss&pages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-discussions', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-discussions', { values: params })).toBe(expected)
     })
 
     it('should build the activity feed of a page', () => {
@@ -222,7 +222,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/examplewiki?mode=rss'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-activity', { values: params })).toBe(expected)
     })
 
     it('should encode non-ASCII letters in a page id', () => {
@@ -231,7 +231,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/p%C3%A4%C3%A4sivu?mode=rss&messages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
     })
 
     it('should encode a space in a page id a feed link read decoded', () => {
@@ -240,7 +240,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/kevat%20juhla?mode=rss&messages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
     })
 
     it('should encode a slash in a page id a feed link read decoded', () => {
@@ -249,7 +249,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/a%2Fb?mode=rss&messages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
     })
 
     it('should keep a page id that is already encoded', () => {
@@ -258,7 +258,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/p%C3%A4%C3%A4sivu?mode=rss&messages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBe(expected)
     })
 
     it('should build the changes feed of a user', () => {
@@ -267,7 +267,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/profile/alice?mode=rss&messages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user-changes', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('user-changes', { values: params })).toBe(expected)
     })
 
     it('should build the discussions feed of a user', () => {
@@ -276,7 +276,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/profile/alice?mode=rss&pages=0'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user-discussions', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('user-discussions', { values: params })).toBe(expected)
     })
 
     it('should build the activity feed of a user', () => {
@@ -285,7 +285,7 @@ describe('purot', () => {
       const expected = 'https://example.purot.net/changes/profile/alice?mode=rss'
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user-activity', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('user-activity', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http wiki', () => {
@@ -301,7 +301,7 @@ describe('purot', () => {
       const params = {}
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('page-changes', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('page-changes', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the user activity feed without a user', () => {
@@ -309,7 +309,7 @@ describe('purot', () => {
       const params = {}
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('user-activity', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('user-activity', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the recent changes feed without a page', () => {
@@ -327,7 +327,7 @@ describe('purot', () => {
       }
       const pageFeeds = purot.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('page-activity', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('page-activity', { values: params })).toEqual(expected)
     })
   })
 

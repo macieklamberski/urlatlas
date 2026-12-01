@@ -136,27 +136,27 @@ describe('captivate', () => {
       const value = { slug: 'bobcast' }
       const expected = 'https://feeds.captivate.fm/bobcast/'
 
-      expect(captivate.feeds.getFeedUrl('podcast', value)).toBe(expected)
+      expect(captivate.feeds.getFeedUrl('podcast', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the podcast feed without a slug', () => {
       const value = {}
 
-      expect(captivate.feeds.getFeedUrl('podcast', value)).toBeUndefined()
+      expect(captivate.feeds.getFeedUrl('podcast', { values: value })).toBeUndefined()
     })
 
     it('should build the latest episode feed of a show', () => {
       const value = { slug: 'bobcast' }
       const expected = 'https://feeds.captivate.fm/bobcast/latest/'
 
-      expect(captivate.feeds.getFeedUrl('latest', value)).toBe(expected)
+      expect(captivate.feeds.getFeedUrl('latest', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a network', () => {
       const value = { network: 'example-network' }
       const expected = 'https://feeds.captivate.fm/n/example-network/'
 
-      expect(captivate.feeds.getFeedUrl('network', value)).toBe(expected)
+      expect(captivate.feeds.getFeedUrl('network', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a collection', () => {
@@ -166,13 +166,13 @@ describe('captivate', () => {
       }
       const expected = 'https://feeds.captivate.fm/bobcast/season-1/'
 
-      expect(captivate.feeds.getFeedUrl('collection', value)).toBe(expected)
+      expect(captivate.feeds.getFeedUrl('collection', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the collection feed without a collection', () => {
       const value = { slug: 'bobcast' }
 
-      expect(captivate.feeds.getFeedUrl('collection', value)).toBeUndefined()
+      expect(captivate.feeds.getFeedUrl('collection', { values: value })).toBeUndefined()
     })
 
     it('should build the feed of a show on feeds.captivate.fm for a page on the show host', () => {
@@ -181,7 +181,7 @@ describe('captivate', () => {
       const expected = 'https://feeds.captivate.fm/bobcast/'
       const pageFeeds = captivate.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('podcast', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('podcast', { values: params })).toBe(expected)
     })
   })
 
@@ -193,7 +193,7 @@ describe('captivate', () => {
         hint: { key: 'captivate:latest' },
       }
 
-      expect(captivate.feeds.getFeedEntry('latest', value)).toEqual(expected)
+      expect(captivate.feeds.getFeedEntry('latest', { values: value })).toEqual(expected)
     })
   })
 
@@ -205,7 +205,7 @@ describe('captivate', () => {
         hint: { key: 'captivate:podcast' },
       }
 
-      expect(captivate.feeds.getFeedSpellings('podcast', value)).toEqual(expected)
+      expect(captivate.feeds.getFeedSpellings('podcast', { values: value })).toEqual(expected)
     })
 
     it('should return the podcast feed on feeds.captivate.fm and on the show host of a page', () => {
@@ -217,7 +217,7 @@ describe('captivate', () => {
       }
       const pageFeeds = captivate.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('podcast', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('podcast', { values: params })).toEqual(expected)
     })
   })
 

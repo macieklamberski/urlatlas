@@ -208,7 +208,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/news.atom'
 
-      expect(redmine.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should build the site news feed of an install under a sub-path', () => {
@@ -219,13 +219,13 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/redmine/news.atom'
 
-      expect(redmine.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the site news feed without a host', () => {
       const value = {}
 
-      expect(redmine.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(redmine.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
 
     it('should build the news feed of a project', () => {
@@ -236,7 +236,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/news.atom'
 
-      expect(redmine.feeds.getFeedUrl('project-news', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the project', () => {
@@ -247,7 +247,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.org/projects/acme%20widgets/news.atom'
 
-      expect(redmine.feeds.getFeedUrl('project-news', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the project news feed without a project', () => {
@@ -256,7 +256,7 @@ describe('redmine', () => {
         host: 'example.com',
       }
 
-      expect(redmine.feeds.getFeedUrl('project-news', value)).toBeUndefined()
+      expect(redmine.feeds.getFeedUrl('project-news', { values: value })).toBeUndefined()
     })
 
     it('should build the site activity feed', () => {
@@ -266,7 +266,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/activity.atom'
 
-      expect(redmine.feeds.getFeedUrl('activity', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('activity', { values: value })).toBe(expected)
     })
 
     it('should build the activity feed of a user', () => {
@@ -277,7 +277,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/activity.atom?user_id=42'
 
-      expect(redmine.feeds.getFeedUrl('user-activity', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('user-activity', { values: value })).toBe(expected)
     })
 
     it('should build the activity feed of a project', () => {
@@ -288,7 +288,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/activity.atom'
 
-      expect(redmine.feeds.getFeedUrl('project-activity', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('project-activity', { values: value })).toBe(expected)
     })
 
     it('should build the activity feed of a user in a project', () => {
@@ -300,7 +300,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/activity.atom?user_id=42'
 
-      expect(redmine.feeds.getFeedUrl('project-user-activity', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('project-user-activity', { values: value })).toBe(expected)
     })
 
     it('should build the projects feed', () => {
@@ -310,7 +310,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects.atom'
 
-      expect(redmine.feeds.getFeedUrl('projects', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('projects', { values: value })).toBe(expected)
     })
 
     it('should build the site issues feed', () => {
@@ -320,7 +320,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/issues.atom'
 
-      expect(redmine.feeds.getFeedUrl('issues', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
     })
 
     it('should build the issues feed of a project', () => {
@@ -331,7 +331,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/issues.atom'
 
-      expect(redmine.feeds.getFeedUrl('project-issues', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('project-issues', { values: value })).toBe(expected)
     })
 
     it('should build the feed of an issue', () => {
@@ -342,7 +342,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/issues/12345.atom'
 
-      expect(redmine.feeds.getFeedUrl('issue', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('issue', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a forum', () => {
@@ -354,7 +354,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/boards/2.atom'
 
-      expect(redmine.feeds.getFeedUrl('board', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('board', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the feed of an issue whose id is not digits', () => {
@@ -364,7 +364,7 @@ describe('redmine', () => {
         issueId: 'gantt',
       }
 
-      expect(redmine.feeds.getFeedUrl('issue', value)).toBeUndefined()
+      expect(redmine.feeds.getFeedUrl('issue', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the activity feed of a user whose id is not digits', () => {
@@ -374,7 +374,7 @@ describe('redmine', () => {
         userId: 'alice',
       }
 
-      expect(redmine.feeds.getFeedUrl('user-activity', value)).toBeUndefined()
+      expect(redmine.feeds.getFeedUrl('user-activity', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the feed of a forum whose id is not digits', () => {
@@ -385,7 +385,7 @@ describe('redmine', () => {
         boardId: 'general',
       }
 
-      expect(redmine.feeds.getFeedUrl('board', value)).toBeUndefined()
+      expect(redmine.feeds.getFeedUrl('board', { values: value })).toBeUndefined()
     })
 
     it('should build the forums feed of a project', () => {
@@ -396,7 +396,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/boards.atom'
 
-      expect(redmine.feeds.getFeedUrl('boards', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('boards', { values: value })).toBe(expected)
     })
 
     it('should build the revisions feed of a repository', () => {
@@ -408,7 +408,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/repository/main/revisions.atom'
 
-      expect(redmine.feeds.getFeedUrl('revisions', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('revisions', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the repository', () => {
@@ -420,7 +420,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.org/projects/acme/repository/main%20repo/revisions.atom'
 
-      expect(redmine.feeds.getFeedUrl('revisions', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('revisions', { values: value })).toBe(expected)
     })
 
     it('should build the changes feed of a repository', () => {
@@ -432,7 +432,7 @@ describe('redmine', () => {
       }
       const expected = 'https://example.com/projects/acme/repository/main/changes.atom'
 
-      expect(redmine.feeds.getFeedUrl('changes', value)).toBe(expected)
+      expect(redmine.feeds.getFeedUrl('changes', { values: value })).toBe(expected)
     })
   })
 
@@ -448,7 +448,7 @@ describe('redmine', () => {
         hint: { key: 'redmine:project-news' },
       }
 
-      expect(redmine.feeds.getFeedEntry('project-news', value)).toEqual(expected)
+      expect(redmine.feeds.getFeedEntry('project-news', { values: value })).toEqual(expected)
     })
   })
 
@@ -467,7 +467,7 @@ describe('redmine', () => {
       const expected = 'https://example.org/projects/acme/news.atom'
       const pageFeeds = redmine.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('project-news', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('project-news', { values: params })).toBe(expected)
     })
 
     it('should build the project news feed under a root passed for a page', () => {
@@ -481,7 +481,7 @@ describe('redmine', () => {
       const expected = 'https://example.org/redmine/projects/acme/news.atom'
       const pageFeeds = redmine.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('project-news', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('project-news', { values: params })).toBe(expected)
     })
   })
 

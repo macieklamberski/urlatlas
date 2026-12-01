@@ -116,7 +116,7 @@ describe('jimdo', () => {
       const expected = 'https://example.jimdofree.com/rss/blog/news'
       const pageFeeds = jimdo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog-tag', { values: params })).toBe(expected)
     })
 
     it('should encode spaces and a non-ASCII letter in the tag', () => {
@@ -125,7 +125,7 @@ describe('jimdo', () => {
       const expected = 'https://example.jimdofree.com/rss/blog/caf%C3%A9%20au%20lait'
       const pageFeeds = jimdo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('blog-tag', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -133,7 +133,7 @@ describe('jimdo', () => {
       const params = {}
       const pageFeeds = jimdo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('blog-tag', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('blog-tag', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the blog feed without a page', () => {

@@ -266,14 +266,14 @@ describe('openedition', () => {
       const value = { journal: 'example' }
       const expected = 'https://journals.openedition.org/example/backend?format=rssdocuments'
 
-      expect(openedition.feeds.getFeedUrl('documents', value)).toBe(expected)
+      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBe(expected)
     })
 
     it('should build the issues feed of a journal', () => {
       const value = { journal: 'example' }
       const expected = 'https://journals.openedition.org/example/backend?format=rssnumeros'
 
-      expect(openedition.feeds.getFeedUrl('issues', value)).toBe(expected)
+      expect(openedition.feeds.getFeedUrl('issues', { values: value })).toBe(expected)
     })
 
     it('should build the reviews feed of a journal', () => {
@@ -281,7 +281,7 @@ describe('openedition', () => {
       const expected =
         'https://journals.openedition.org/example/backend?format=rssdocuments&type=review'
 
-      expect(openedition.feeds.getFeedUrl('reviews', value)).toBe(expected)
+      expect(openedition.feeds.getFeedUrl('reviews', { values: value })).toBe(expected)
     })
 
     it('should build the documents feed of one entity', () => {
@@ -292,7 +292,7 @@ describe('openedition', () => {
       const expected =
         'https://journals.openedition.org/example/backend?format=rssdocuments&identity=12345'
 
-      expect(openedition.feeds.getFeedUrl('entity', value)).toBe(expected)
+      expect(openedition.feeds.getFeedUrl('entity', { values: value })).toBe(expected)
     })
 
     it('should build the documents feed of one index entry', () => {
@@ -303,32 +303,32 @@ describe('openedition', () => {
       const expected =
         'https://journals.openedition.org/example/backend?format=rssdocuments&idcontainer=12345'
 
-      expect(openedition.feeds.getFeedUrl('index-entry', value)).toBe(expected)
+      expect(openedition.feeds.getFeedUrl('index-entry', { values: value })).toBe(expected)
     })
 
     it('should encode a space in the journal', () => {
       const value = { journal: 'revue test' }
       const expected = 'https://journals.openedition.org/revue%20test/backend?format=rssdocuments'
 
-      expect(openedition.feeds.getFeedUrl('documents', value)).toBe(expected)
+      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the documents feed of a file in place of the journal', () => {
       const value = { journal: 'feed.php' }
 
-      expect(openedition.feeds.getFeedUrl('documents', value)).toBeUndefined()
+      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the documents feed without a journal', () => {
       const value = {}
 
-      expect(openedition.feeds.getFeedUrl('documents', value)).toBeUndefined()
+      expect(openedition.feeds.getFeedUrl('documents', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the entity feed without an entity', () => {
       const value = { journal: 'example' }
 
-      expect(openedition.feeds.getFeedUrl('entity', value)).toBeUndefined()
+      expect(openedition.feeds.getFeedUrl('entity', { values: value })).toBeUndefined()
     })
   })
 
@@ -344,7 +344,7 @@ describe('openedition', () => {
         hint: { key: 'openedition:documents' },
       }
 
-      expect(openedition.feeds.getFeedSpellings('documents', value)).toEqual(expected)
+      expect(openedition.feeds.getFeedSpellings('documents', { values: value })).toEqual(expected)
     })
   })
 

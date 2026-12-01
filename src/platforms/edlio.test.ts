@@ -123,7 +123,7 @@ describe('edlio', () => {
       const expected = 'https://example.edlio.com/apps/news/rss?categoryid=12345'
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news-category', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news-category', { values: params })).toBe(expected)
     })
 
     it('should build the assignments feed of a class', () => {
@@ -132,7 +132,7 @@ describe('edlio', () => {
       const expected = 'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890'
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('assignments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBe(expected)
     })
 
     it('should keep the scheme of an http school', () => {
@@ -157,7 +157,7 @@ describe('edlio', () => {
       const expected = 'https://www.example.org/apps/classes/assignment_rss.jsp?classREC_ID=67890'
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('assignments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the category feed without a category id', () => {
@@ -165,7 +165,7 @@ describe('edlio', () => {
       const params = {}
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news-category', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('news-category', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the assignments feed without a class id', () => {
@@ -173,7 +173,7 @@ describe('edlio', () => {
       const params = {}
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('assignments', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a category id that is not digits', () => {
@@ -181,7 +181,7 @@ describe('edlio', () => {
       const params = { categoryId: 'sports' }
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news-category', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('news-category', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for a class id that is not digits', () => {
@@ -189,7 +189,7 @@ describe('edlio', () => {
       const params = { classId: 'algebra' }
       const pageFeeds = edlio.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('assignments', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('assignments', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the news feed without a page', () => {

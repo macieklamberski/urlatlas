@@ -124,20 +124,20 @@ describe('rubygems', () => {
       const value = { gem: 'example' }
       const expected = 'https://rubygems.org/gems/example/versions.atom'
 
-      expect(rubygems.feeds.getFeedUrl('versions', value)).toBe(expected)
+      expect(rubygems.feeds.getFeedUrl('versions', { values: value })).toBe(expected)
     })
 
     it('should keep the case of a gem name', () => {
       const value = { gem: 'RedCloth' }
       const expected = 'https://rubygems.org/gems/RedCloth/versions.atom'
 
-      expect(rubygems.feeds.getFeedUrl('versions', value)).toBe(expected)
+      expect(rubygems.feeds.getFeedUrl('versions', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the versions feed without a gem', () => {
       const value = {}
 
-      expect(rubygems.feeds.getFeedUrl('versions', value)).toBeUndefined()
+      expect(rubygems.feeds.getFeedUrl('versions', { values: value })).toBeUndefined()
     })
 
     it('should build the latest gems feed', () => {
@@ -150,13 +150,13 @@ describe('rubygems', () => {
       const value = { apiKey: '0123456789abcdef' }
       const expected = 'https://rubygems.org/dashboard.atom?api_key=0123456789abcdef'
 
-      expect(rubygems.feeds.getFeedUrl('dashboard', value)).toBe(expected)
+      expect(rubygems.feeds.getFeedUrl('dashboard', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the dashboard feed without an API key', () => {
       const value = {}
 
-      expect(rubygems.feeds.getFeedUrl('dashboard', value)).toBeUndefined()
+      expect(rubygems.feeds.getFeedUrl('dashboard', { values: value })).toBeUndefined()
     })
   })
 
@@ -168,7 +168,7 @@ describe('rubygems', () => {
         hint: { key: 'rubygems:versions' },
       }
 
-      expect(rubygems.feeds.getFeedEntry('versions', value)).toEqual(expected)
+      expect(rubygems.feeds.getFeedEntry('versions', { values: value })).toEqual(expected)
     })
 
     it('should return the latest gems feed with its hint', () => {

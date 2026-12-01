@@ -50,7 +50,7 @@ describe('hubzilla', () => {
       }
       const expected = 'https://example.org/feed/alice'
 
-      expect(hubzilla.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should build the feed of a channel under a base', () => {
@@ -62,7 +62,7 @@ describe('hubzilla', () => {
       }
       const expected = 'https://example.org/hub/feed/alice'
 
-      expect(hubzilla.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a channel name', () => {
@@ -73,13 +73,13 @@ describe('hubzilla', () => {
       }
       const expected = 'https://example.org/feed/alice%20example'
 
-      expect(hubzilla.feeds.getFeedUrl('channel', value)).toBe(expected)
+      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the channel feed without a host', () => {
       const value = { channel: 'alice' }
 
-      expect(hubzilla.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
 
     it('should return undefined for the channel feed without a channel', () => {
@@ -88,7 +88,7 @@ describe('hubzilla', () => {
         host: 'example.org',
       }
 
-      expect(hubzilla.feeds.getFeedUrl('channel', value)).toBeUndefined()
+      expect(hubzilla.feeds.getFeedUrl('channel', { values: value })).toBeUndefined()
     })
   })
 
@@ -96,7 +96,9 @@ describe('hubzilla', () => {
     it('should build the feed at the origin of a channel page', () => {
       const value = 'https://example.org/channel/alice'
       const expected = 'https://example.org/feed/alice'
-      const feedUrl = hubzilla.feeds.forSite(value)?.getFeedUrl('channel', { channel: 'alice' })
+      const feedUrl = hubzilla.feeds
+        .forSite(value)
+        ?.getFeedUrl('channel', { values: { channel: 'alice' } })
 
       expect(feedUrl).toBe(expected)
     })
@@ -107,7 +109,9 @@ describe('hubzilla', () => {
         uri: 'https://example.org/feed/alice',
         hint: { key: 'hubzilla:channel' },
       }
-      const feed = hubzilla.feeds.forSite(value)?.getFeedEntry('channel', { channel: 'alice' })
+      const feed = hubzilla.feeds
+        .forSite(value)
+        ?.getFeedEntry('channel', { values: { channel: 'alice' } })
 
       expect(feed).toEqual(expected)
     })
@@ -115,14 +119,16 @@ describe('hubzilla', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.org/profile/alice'
       const expected = 'http://example.org/feed/alice'
-      const feedUrl = hubzilla.feeds.forSite(value)?.getFeedUrl('channel', { channel: 'alice' })
+      const feedUrl = hubzilla.feeds
+        .forSite(value)
+        ?.getFeedUrl('channel', { values: { channel: 'alice' } })
 
       expect(feedUrl).toBe(expected)
     })
 
     it('should return undefined for the channel feed without a channel', () => {
       const value = 'https://example.org/'
-      const feedUrl = hubzilla.feeds.forSite(value)?.getFeedUrl('channel', {})
+      const feedUrl = hubzilla.feeds.forSite(value)?.getFeedUrl('channel')
 
       expect(feedUrl).toBeUndefined()
     })

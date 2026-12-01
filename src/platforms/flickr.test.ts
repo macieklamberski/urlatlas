@@ -831,7 +831,7 @@ describe('flickr', () => {
 
   describe('getFeedUrl', () => {
     it.each(feedBuildCases)('should build the %s feed as %s', (key, format, value, expected) => {
-      expect(flickr.feeds.getFeedUrl(key, value, format)).toBe(expected)
+      expect(flickr.feeds.getFeedUrl(key, { values: value, format })).toBe(expected)
     })
 
     it('should build the Atom feed where no format is asked for', () => {
@@ -845,25 +845,25 @@ describe('flickr', () => {
       const expected =
         'https://www.flickr.com/services/feeds/photos_public.gne?tags=black%20cats%26dogs&format=rss_200'
 
-      expect(flickr.feeds.getFeedUrl('tag', value, 'rss')).toBe(expected)
+      expect(flickr.feeds.getFeedUrl('tag', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
       const value = {}
 
-      expect(flickr.feeds.getFeedUrl('tag', value, 'atom')).toBeUndefined()
+      expect(flickr.feeds.getFeedUrl('tag', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the album feed without a set', () => {
       const value = { id: '87654321@N07' }
 
-      expect(flickr.feeds.getFeedUrl('photoset', value, 'rss')).toBeUndefined()
+      expect(flickr.feeds.getFeedUrl('photoset', { values: value, format: 'rss' })).toBeUndefined()
     })
 
     it('should return undefined for the photostream feed of a path alias', () => {
       const value = { id: 'alicephotos' }
 
-      expect(flickr.feeds.getFeedUrl('photos', value, 'atom')).toBeUndefined()
+      expect(flickr.feeds.getFeedUrl('photos', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -875,7 +875,9 @@ describe('flickr', () => {
         hint: { key: 'flickr:photos', format: 'rss' },
       }
 
-      expect(flickr.feeds.getFeedEntry('photos', value, 'rss')).toEqual(expected)
+      expect(flickr.feeds.getFeedEntry('photos', { values: value, format: 'rss' })).toEqual(
+        expected,
+      )
     })
   })
 
@@ -886,7 +888,7 @@ describe('flickr', () => {
         hint: { key: 'flickr:forum', format: 'atom' },
       }
 
-      expect(flickr.feeds.getFeedSpellings('forum', {}, 'atom')).toEqual(expected)
+      expect(flickr.feeds.getFeedSpellings('forum', { format: 'atom' })).toEqual(expected)
     })
 
     it('should add the spelling on the host and scheme of a bare-host page over http', () => {
@@ -898,7 +900,7 @@ describe('flickr', () => {
         ],
         hint: { key: 'flickr:forum', format: 'atom' },
       }
-      const spellings = flickr.feeds.forSite(value)?.getFeedSpellings('forum', {}, 'atom')
+      const spellings = flickr.feeds.forSite(value)?.getFeedSpellings('forum', { format: 'atom' })
 
       expect(spellings).toEqual(expected)
     })
@@ -912,7 +914,7 @@ describe('flickr', () => {
         ],
         hint: { key: 'flickr:forum', format: 'rss' },
       }
-      const spellings = flickr.feeds.forSite(value)?.getFeedSpellings('forum', {}, 'rss')
+      const spellings = flickr.feeds.forSite(value)?.getFeedSpellings('forum', { format: 'rss' })
 
       expect(spellings).toEqual(expected)
     })

@@ -138,7 +138,7 @@ describe('bloggo', () => {
       const expected = 'https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/'
       const pageFeeds = bloggo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBe(expected)
     })
 
     it('should encode a space and non-ASCII letters in the post slug', () => {
@@ -147,7 +147,7 @@ describe('bloggo', () => {
       const expected = 'https://dave.bloggo.nu/M%C3%B6rkbladiga%20fl%C3%A4der/feed/'
       const pageFeeds = bloggo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the post comments feed without a slug', () => {
@@ -155,7 +155,7 @@ describe('bloggo', () => {
       const params = {}
       const pageFeeds = bloggo.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('post-comments', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('post-comments', { values: params })).toBeUndefined()
     })
 
     it('should return undefined for the posts feed without a page', () => {

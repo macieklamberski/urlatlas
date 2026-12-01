@@ -371,7 +371,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/blog?format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a collection', () => {
@@ -380,7 +380,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/blog/atom.xml'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RDF feed of a collection', () => {
@@ -389,7 +389,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/blog/rdf.xml'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should build the RSS feed of the site root without a collection', () => {
@@ -397,7 +397,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/?format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', {}, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { format: 'rss' })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -406,7 +406,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/podcast?format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the collection feed of a site on its own domain', () => {
@@ -415,7 +415,7 @@ describe('squarespace', () => {
       const expected = 'https://example.com/blog?format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('collection', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('collection', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the feed of a category', () => {
@@ -427,7 +427,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/blog?category=News&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should encode a space in a category name', () => {
@@ -439,7 +439,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/resources?category=Bible%20Talks&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the feed of a category of the site root', () => {
@@ -448,7 +448,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/?category=Podcast&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the RSS feed of a category id', () => {
@@ -460,7 +460,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/blog/rss.xml?categoryId=12345'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBe(expected)
     })
 
     it('should build the Atom feed of a category id', () => {
@@ -472,7 +472,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/blog/atom.xml?categoryId=12345'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should build the RDF feed of a category id', () => {
@@ -484,7 +484,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/blog/rdf.xml?categoryId=12345'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rdf')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rdf' })).toBe(expected)
     })
 
     it('should return undefined for the Atom feed of a category name', () => {
@@ -495,7 +495,7 @@ describe('squarespace', () => {
       }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for the category feed without a category', () => {
@@ -503,7 +503,7 @@ describe('squarespace', () => {
       const params = { collection: 'blog' }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('category', params, 'rss')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('category', { values: params, format: 'rss' })).toBeUndefined()
     })
 
     it('should build the feed of a tag', () => {
@@ -515,7 +515,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/blog?tag=example&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should encode a plus and a space in a tag', () => {
@@ -527,7 +527,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/blog?tag=c%2B%2B%20tips&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should build the feed of a tag of the site root', () => {
@@ -536,7 +536,7 @@ describe('squarespace', () => {
       const expected = 'https://alice.squarespace.com/?tag=podcast&format=rss'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the tag feed without a tag', () => {
@@ -544,7 +544,7 @@ describe('squarespace', () => {
       const params = { collection: 'blog' }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('tag', params)).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('tag', { values: params })).toBeUndefined()
     })
 
     it('should build the comments feed of a collection', () => {
@@ -553,7 +553,7 @@ describe('squarespace', () => {
       const expected = 'http://alice.squarespace.com/blog/rss-comments.xml'
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('comments', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('comments', { values: params })).toBe(expected)
     })
 
     it('should return undefined for the comments feed without a collection', () => {
@@ -565,8 +565,9 @@ describe('squarespace', () => {
 
     it('should return undefined without the page of a site', () => {
       const value = { collection: 'blog' }
+      const feedUrl = squarespace.feeds.getFeedUrl('collection', { values: value, format: 'rss' })
 
-      expect(squarespace.feeds.getFeedUrl('collection', value, 'rss')).toBeUndefined()
+      expect(feedUrl).toBeUndefined()
     })
   })
 
@@ -583,7 +584,9 @@ describe('squarespace', () => {
       }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('category', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('category', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the feed of a tag with its hint', () => {
@@ -598,7 +601,7 @@ describe('squarespace', () => {
       }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('tag', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('tag', { values: params })).toEqual(expected)
     })
   })
 
@@ -618,7 +621,9 @@ describe('squarespace', () => {
       }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('category', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('category', { values: params, format: 'rss' })).toEqual(
+        expected,
+      )
     })
 
     it('should return the tag feed by query and by path', () => {
@@ -636,7 +641,7 @@ describe('squarespace', () => {
       }
       const pageFeeds = squarespace.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedSpellings('tag', params)).toEqual(expected)
+      expect(pageFeeds?.getFeedSpellings('tag', { values: params })).toEqual(expected)
     })
   })
 

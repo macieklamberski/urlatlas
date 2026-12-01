@@ -81,7 +81,7 @@ describe('blogalia', () => {
     it('should return undefined for the posts feed without a page', () => {
       const value = {}
 
-      expect(blogalia.feeds.getFeedUrl('posts', value, 'rdf')).toBeUndefined()
+      expect(blogalia.feeds.getFeedUrl('posts', { values: value, format: 'rdf' })).toBeUndefined()
     })
   })
 
@@ -89,7 +89,7 @@ describe('blogalia', () => {
     it('should build the rdf feed of the blog a story page is on', () => {
       const value = 'https://example.blogalia.com/historias/12345'
       const expected = 'https://example.blogalia.com/rdf.xml'
-      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rdf')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -97,7 +97,7 @@ describe('blogalia', () => {
     it('should build the rss feed of the blog a story page is on', () => {
       const value = 'https://example.blogalia.com/historias/12345'
       const expected = 'https://example.blogalia.com/rss20.xml'
-      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rss')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', { format: 'rss' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -105,7 +105,7 @@ describe('blogalia', () => {
     it('should keep the http scheme of the page', () => {
       const value = 'http://example.blogalia.com/'
       const expected = 'http://example.blogalia.com/rdf.xml'
-      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rdf')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -113,7 +113,7 @@ describe('blogalia', () => {
     it('should build the feed of the blog on www', () => {
       const value = 'https://www.blogalia.com/'
       const expected = 'https://www.blogalia.com/rdf.xml'
-      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', {}, 'rdf')
+      const feedUrl = blogalia.feeds.forSite(value)?.getFeedUrl('posts', { format: 'rdf' })
 
       expect(feedUrl).toBe(expected)
     })
@@ -124,7 +124,7 @@ describe('blogalia', () => {
         uri: 'https://example.blogalia.com/rdf.xml',
         hint: { key: 'blogalia:posts', format: 'rdf' },
       }
-      const feed = blogalia.feeds.forSite(value)?.getFeedEntry('posts', {}, 'rdf')
+      const feed = blogalia.feeds.forSite(value)?.getFeedEntry('posts', { format: 'rdf' })
 
       expect(feed).toEqual(expected)
     })
@@ -135,7 +135,7 @@ describe('blogalia', () => {
         uri: 'https://example.blogalia.com/rss20.xml',
         hint: { key: 'blogalia:posts', format: 'rss' },
       }
-      const feed = blogalia.feeds.forSite(value)?.getFeedEntry('posts', {}, 'rss')
+      const feed = blogalia.feeds.forSite(value)?.getFeedEntry('posts', { format: 'rss' })
 
       expect(feed).toEqual(expected)
     })

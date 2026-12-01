@@ -27,28 +27,21 @@ export type FeedUrlRow<Key extends string = string> = UrlRow<Key> & {
 // The options of a feed table or a page table.
 export type PlatformTableOptions = UrlTableOptions
 
+// The values a build fills its template with, and the format and variant that pick its row when
+// one key has several.
+export type FeedBuildOptions = {
+  values?: UrlValues
+  format?: FeedFormat
+  variant?: string
+}
+
 export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   // The platform's name, the part of a hint key before the colon.
   platform: string
   rows: Array<Row>
-  getFeedUrl: (
-    key: Key,
-    values?: UrlValues,
-    format?: FeedFormat,
-    variant?: string,
-  ) => string | undefined
-  getFeedEntry: (
-    key: Key,
-    values?: UrlValues,
-    format?: FeedFormat,
-    variant?: string,
-  ) => FeedEntry | undefined
-  getFeedSpellings: (
-    key: Key,
-    values?: UrlValues,
-    format?: FeedFormat,
-    variant?: string,
-  ) => FeedEntry | undefined
+  getFeedUrl: (key: Key, options?: FeedBuildOptions) => string | undefined
+  getFeedEntry: (key: Key, options?: FeedBuildOptions) => FeedEntry | undefined
+  getFeedSpellings: (key: Key, options?: FeedBuildOptions) => FeedEntry | undefined
   getFeedHint: (url: string) => FeedHint | undefined
   getMainFeedUrl: (url: string) => string | undefined
   // A feed on a host no row names gets no hint and no main URL: only `readUrl` takes the options.

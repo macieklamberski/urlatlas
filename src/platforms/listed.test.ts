@@ -80,20 +80,20 @@ describe('listed', () => {
       const value = { username: 'alice' }
       const expected = 'https://listed.to/@alice/feed.rss'
 
-      expect(listed.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(listed.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should encode a space in a username', () => {
       const value = { username: 'alice example' }
       const expected = 'https://listed.to/@alice%20example/feed.rss'
 
-      expect(listed.feeds.getFeedUrl('blog', value)).toBe(expected)
+      expect(listed.feeds.getFeedUrl('blog', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the blog feed without a username', () => {
       const value = {}
 
-      expect(listed.feeds.getFeedUrl('blog', value)).toBeUndefined()
+      expect(listed.feeds.getFeedUrl('blog', { values: value })).toBeUndefined()
     })
   })
 
@@ -105,7 +105,7 @@ describe('listed', () => {
         hint: { key: 'listed:blog' },
       }
 
-      expect(listed.feeds.getFeedEntry('blog', value)).toEqual(expected)
+      expect(listed.feeds.getFeedEntry('blog', { values: value })).toEqual(expected)
     })
   })
 
@@ -117,7 +117,7 @@ describe('listed', () => {
         hint: { key: 'listed:blog' },
       }
 
-      expect(listed.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(listed.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
 
     it('should leave out the author feed, a row of its own, when the author id is known', () => {
@@ -130,7 +130,7 @@ describe('listed', () => {
         hint: { key: 'listed:blog' },
       }
 
-      expect(listed.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(listed.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
 
     it('should return the author feed from the author id alone', () => {
@@ -140,7 +140,7 @@ describe('listed', () => {
         hint: { key: 'listed:blog' },
       }
 
-      expect(listed.feeds.getFeedSpellings('blog', value)).toEqual(expected)
+      expect(listed.feeds.getFeedSpellings('blog', { values: value })).toEqual(expected)
     })
   })
 

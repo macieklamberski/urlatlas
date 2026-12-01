@@ -58,7 +58,7 @@ describe('pleroma', () => {
       }
       const expected = 'https://example.com/users/alice/feed.atom'
 
-      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should build the rss feed of a profile under a root', () => {
@@ -69,7 +69,7 @@ describe('pleroma', () => {
       }
       const expected = 'https://example.com/users/alice/feed.rss'
 
-      expect(pleroma.feeds.getFeedUrl('posts', value, 'rss')).toBe(expected)
+      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'rss' })).toBe(expected)
     })
 
     it('should encode a space in a username', () => {
@@ -80,7 +80,7 @@ describe('pleroma', () => {
       }
       const expected = 'https://example.com/users/alice%20example/feed.atom'
 
-      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBe(expected)
+      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for a profile feed without a username', () => {
@@ -89,13 +89,13 @@ describe('pleroma', () => {
         host: 'example.com',
       }
 
-      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for a profile feed without a host', () => {
       const value = { username: 'alice' }
 
-      expect(pleroma.feeds.getFeedUrl('posts', value, 'atom')).toBeUndefined()
+      expect(pleroma.feeds.getFeedUrl('posts', { values: value, format: 'atom' })).toBeUndefined()
     })
   })
 
@@ -109,7 +109,7 @@ describe('pleroma', () => {
       }
       const pageFeeds = pleroma.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('posts', params, 'atom')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('posts', { values: params, format: 'atom' })).toEqual(expected)
     })
 
     it('should build the rss feed with its hint at the origin of a profile subpage', () => {
@@ -121,7 +121,7 @@ describe('pleroma', () => {
       }
       const pageFeeds = pleroma.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedEntry('posts', params, 'rss')).toEqual(expected)
+      expect(pageFeeds?.getFeedEntry('posts', { values: params, format: 'rss' })).toEqual(expected)
     })
 
     it('should keep the http scheme of the page', () => {
@@ -130,14 +130,14 @@ describe('pleroma', () => {
       const expected = 'http://example.com/users/alice/feed.atom'
       const pageFeeds = pleroma.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', params, 'atom')).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('posts', { values: params, format: 'atom' })).toBe(expected)
     })
 
     it('should return undefined for a profile feed without a username', () => {
       const value = 'https://example.com/main/all'
       const pageFeeds = pleroma.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('posts', {}, 'atom')).toBeUndefined()
+      expect(pageFeeds?.getFeedUrl('posts', { format: 'atom' })).toBeUndefined()
     })
 
     it('should return undefined for a value that is no URL', () => {

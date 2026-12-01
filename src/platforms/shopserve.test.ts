@@ -48,7 +48,7 @@ describe('shopserve', () => {
       }
       const expected = 'https://example.com/hpgen/HPB/rss.xml'
 
-      expect(shopserve.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(shopserve.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should build the news feed of a shop under a base', () => {
@@ -59,7 +59,7 @@ describe('shopserve', () => {
       }
       const expected = 'https://example.com/shop/hpgen/HPB/rss.xml'
 
-      expect(shopserve.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(shopserve.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should keep the http scheme of a site', () => {
@@ -69,13 +69,13 @@ describe('shopserve', () => {
       }
       const expected = 'http://example.org/hpgen/HPB/rss.xml'
 
-      expect(shopserve.feeds.getFeedUrl('news', value)).toBe(expected)
+      expect(shopserve.feeds.getFeedUrl('news', { values: value })).toBe(expected)
     })
 
     it('should return undefined for the news feed without a host', () => {
       const value = {}
 
-      expect(shopserve.feeds.getFeedUrl('news', value)).toBeUndefined()
+      expect(shopserve.feeds.getFeedUrl('news', { values: value })).toBeUndefined()
     })
   })
 
@@ -90,7 +90,7 @@ describe('shopserve', () => {
         hint: { key: 'shopserve:news' },
       }
 
-      expect(shopserve.feeds.getFeedEntry('news', value)).toEqual(expected)
+      expect(shopserve.feeds.getFeedEntry('news', { values: value })).toEqual(expected)
     })
   })
 
@@ -121,7 +121,7 @@ describe('shopserve', () => {
       const expected = 'https://example.com/shop/hpgen/HPB/rss.xml'
       const pageFeeds = shopserve.feeds.forSite(value)
 
-      expect(pageFeeds?.getFeedUrl('news', params)).toBe(expected)
+      expect(pageFeeds?.getFeedUrl('news', { values: params })).toBe(expected)
     })
   })
 
