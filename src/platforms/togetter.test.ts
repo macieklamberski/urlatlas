@@ -43,7 +43,7 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://togetter.com/id/example', 'user', { username: 'example' }],
-  ['https://togetter.com/Id/example', 'home', {}],
+  ['https://togetter.com/Id/example', 'user', { username: 'example' }],
   ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
   ['https://togetter.com/recent', 'recent', {}],
   ['https://togetter.com/li/123456', 'home', {}],
@@ -187,6 +187,14 @@ describe('togetter', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(togetter.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://togetter.com/Id/example'
+      const page = togetter.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

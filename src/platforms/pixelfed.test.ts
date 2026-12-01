@@ -7,6 +7,11 @@ import { pixelfed } from './pixelfed.js'
 
 const pageCases: Array<PageCase> = [
   [
+    'https://example.com/Users/alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/alice',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
@@ -38,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/p/alice/123',
   'https://example.com/',
   'not-a-url',
-  'https://example.com/Users/alice',
 ]
 
 describe('pixelfed', () => {
@@ -125,6 +129,15 @@ describe('pixelfed', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Users/alice'
+      const options = { base: [] }
+      const page = pixelfed.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
       const page: UrlMatch<string, UrlRow> | undefined = pixelfed.pages.readUrl(value, options)

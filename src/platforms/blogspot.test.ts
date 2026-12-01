@@ -621,6 +621,14 @@ describe('blogspot', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.blogspot.com/Search/label/technology'
+      const page = blogspot.pages.readUrl(value)
+
+      expect(page?.key).toBe('label')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value)
 

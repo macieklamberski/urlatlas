@@ -61,7 +61,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://ameblo.jp/P/Embed/alice/Image-12345678901-12345678901.html',
     'blog',
-    { host: 'ameblo.jp', username: 'P', scheme: 'https' },
+    { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
   ],
   [
     'https://www.ameblo.jp/shibuya',
@@ -228,6 +228,14 @@ describe('ameblo', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ameblo.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://ameblo.jp/S/embed/reblog-card/alice/entry-12345678901.html'
+      const page = ameblo.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

@@ -33,5 +33,5 @@ export const spotifyForCreators = definePlatform({
     checks,
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, fixedCase: true } }),
 })

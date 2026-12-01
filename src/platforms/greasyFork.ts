@@ -65,5 +65,9 @@ export const greasyFork = definePlatform({
     hosts: feedHosts,
     checks: feedChecks,
   }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks: pageChecks,
+    lenient: { fixedCase: true },
+  }),
 })

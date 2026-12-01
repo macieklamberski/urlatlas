@@ -66,8 +66,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.noticeable.news/Labels/bug-fix',
-    'newspage',
-    { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
   ],
   [
     'https://example.noticeable.news/',
@@ -319,5 +319,13 @@ describe('noticeable', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.noticeable.news/Labels/bug-fix'
+      const page = noticeable.pages.readUrl(value)
+
+      expect(page?.key).toBe('label')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

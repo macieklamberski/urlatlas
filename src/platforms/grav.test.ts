@@ -199,6 +199,15 @@ describe('grav', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/blog/Page:2'
+      const options = { base: [] }
+      const page = grav.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('page')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {

@@ -101,5 +101,5 @@ const pages = pageRows([
 export const atypon = definePlatform({
   hosts,
   feeds: defineFeedUrls('atypon', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

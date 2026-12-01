@@ -366,5 +366,14 @@ describe('ucoz', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Forum/108-107-1'
+      const options = { isAnyHost: true }
+      const page = ucoz.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('forum-section')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

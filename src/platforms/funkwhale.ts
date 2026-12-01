@@ -23,5 +23,5 @@ const pages = pageRows([
 
 export const funkwhale = definePlatform({
   feeds: defineFeedUrls('funkwhale', feeds),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

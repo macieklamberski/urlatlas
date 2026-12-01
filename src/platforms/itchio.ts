@@ -118,5 +118,9 @@ const pages = pageRows([
 export const itchio = definePlatform({
   hosts,
   feeds: defineFeedUrls('itchio', feeds, { hosts, checks: { section: isSection } }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { trailingSlash: true, fixedCase: true },
+  }),
 })

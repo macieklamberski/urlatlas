@@ -26,5 +26,5 @@ const pages = pageRows([
 export const togetter = definePlatform({
   hosts,
   feeds: defineFeedUrls('togetter', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

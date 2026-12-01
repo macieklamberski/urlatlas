@@ -833,5 +833,13 @@ describe('ning', () => {
 
       expect(ning.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.ning.com/Forum/topics/tour-and-travel'
+      const page = ning.pages.readUrl(value)
+
+      expect(page?.key).toBe('topic')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

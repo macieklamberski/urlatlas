@@ -23,6 +23,7 @@ const pageCases: Array<PageCase> = [
   ['https://static.neocities.org/', 'site', { username: 'static' }],
   ['https://example-site.neocities.org/about.html', 'site', { username: 'example-site' }],
   ['https://www.example-site.neocities.org/', 'site', { username: 'example-site' }],
+  ['https://neocities.org/Site/example-site', 'site', { username: 'example-site' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -33,7 +34,6 @@ const refusedPageValues: Array<string> = [
   'https://neocities.org/',
   'https://example.com/',
   'not-a-url',
-  'https://neocities.org/Site/example-site',
 ]
 
 describe('neocities', () => {
@@ -123,6 +123,14 @@ describe('neocities', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(neocities.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://neocities.org/Site/example-site'
+      const page = neocities.pages.readUrl(value)
+
+      expect(page?.key).toBe('site')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

@@ -36,5 +36,5 @@ const pages = pageRows([
 export const cppblog = definePlatform({
   hosts,
   feeds: defineFeedUrls('cppblog', feeds, { checks, lenient: { fixedCase: true } }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

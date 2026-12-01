@@ -21,5 +21,5 @@ const pages = pageRows([
 
 export const pleroma = definePlatform({
   feeds: defineFeedUrls('pleroma', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

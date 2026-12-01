@@ -169,5 +169,13 @@ describe('redcircle', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(redcircle.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://redcircle.com/Shows/japanese-with-alice'
+      const page = redcircle.pages.readUrl(value)
+
+      expect(page?.key).toBe('slug')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

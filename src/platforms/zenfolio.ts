@@ -28,5 +28,8 @@ const pages = pageRows([
 export const zenfolio = definePlatform({
   hosts,
   feeds: defineFeedUrls('zenfolio', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  pages: definePageUrls(pages, {
+    hosts: pageHosts,
+    lenient: { fixedCase: true },
+  }),
 })

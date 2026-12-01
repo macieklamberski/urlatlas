@@ -87,6 +87,6 @@ export const sportsregions = definePlatform({
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     checks,
-    lenient: { trailingSlash: true },
+    lenient: { trailingSlash: true, fixedCase: true },
   }),
 })

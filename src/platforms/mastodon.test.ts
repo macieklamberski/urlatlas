@@ -45,11 +45,6 @@ const pageCases: Array<PageCase> = [
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/@user.RSS',
-    'profile',
-    { username: 'user.RSS', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/users/user.json',
     'profile',
     { username: 'user', scheme: 'https', host: 'example.com' },
@@ -76,7 +71,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/@user/With_replies',
-    'profile',
+    'replies',
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
@@ -86,7 +81,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/@user/Media',
-    'profile',
+    'media',
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
@@ -96,8 +91,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/@user/Tagged/news',
-    'profile',
-    { username: 'user', scheme: 'https', host: 'example.com' },
+    'tagged',
+    { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/@user/tagged',
@@ -134,6 +129,16 @@ const pageCases: Array<PageCase> = [
     'tag',
     { tag: 'javascript', scheme: 'https', host: 'example.com' },
   ],
+  [
+    'https://example.com/Users/Bob',
+    'profile',
+    { username: 'Bob', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/Tags/javascript',
+    'tag',
+    { tag: 'javascript', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -144,8 +149,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com/blog/@user',
   'not-a-url',
-  'https://example.com/Users/Bob',
-  'https://example.com/Tags/javascript',
 ]
 
 describe('mastodon', () => {
@@ -355,6 +358,16 @@ describe('mastodon', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/@user.RSS'
+      const options = { base: [] }
+      const expected = 'profile'
+      const page = mastodon.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
       const options = { base: [] }
       const page: UrlMatch<string, UrlRow> | undefined = mastodon.pages.readUrl(value, options)

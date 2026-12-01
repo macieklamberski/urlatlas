@@ -43,7 +43,7 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://ch.nicovideo.jp/examplechannel', 'channel', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/examplechannel/live', 'live', { channel: 'examplechannel' }],
-  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'channel', { channel: 'examplechannel' }],
+  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'blomaga', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/examplechannel/blomaga', 'blomaga', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/live', 'channel', { channel: 'live' }],
   ['https://ch.nicovideo.jp/ExampleChannel/video', 'channel', { channel: 'ExampleChannel' }],
@@ -189,6 +189,14 @@ describe('niconico', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(niconico.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://ch.nicovideo.jp/examplechannel/Live'
+      const page = niconico.pages.readUrl(value)
+
+      expect(page?.key).toBe('live')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

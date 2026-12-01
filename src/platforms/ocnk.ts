@@ -24,5 +24,8 @@ const pages = pageRows([
 export const ocnk = definePlatform({
   hosts,
   feeds: defineFeedUrls('ocnk', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts: pageHosts }),
+  pages: definePageUrls(pages, {
+    hosts: pageHosts,
+    lenient: { fixedCase: true },
+  }),
 })

@@ -43,7 +43,11 @@ const pageCases: Array<PageCase> = [
   ['https://pypi.org/', 'home', {}],
   ['https://pypi.org/help/', 'home', {}],
   ['https://pypi.org/project/example-package/1.0.0/', 'project', { project: 'example-package' }],
-  ['https://www.pypi.org/Project/Example_Package.Core', 'home', {}],
+  [
+    'https://www.pypi.org/Project/Example_Package.Core',
+    'project',
+    { project: 'Example_Package.Core' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -152,6 +156,14 @@ describe('pypi', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pypi.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.pypi.org/PRoject/Example_Package.Core'
+      const page = pypi.pages.readUrl(value)
+
+      expect(page?.key).toBe('project')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

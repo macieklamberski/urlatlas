@@ -259,6 +259,6 @@ const favicons = faviconRows([
 export const reddit = definePlatform({
   hosts,
   feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('reddit', favicons),
 })

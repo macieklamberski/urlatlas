@@ -238,5 +238,13 @@ describe('zenfolio', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(zenfolio.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://cdn.zenfolio.com/Zf'
+      const page = zenfolio.pages.readUrl(value)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

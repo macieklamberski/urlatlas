@@ -36,7 +36,7 @@ const favicons = faviconRows([
 export const bitchute = definePlatform({
   hosts,
   feeds: defineFeedUrls('bitchute', feeds),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('bitchute', favicons, {
     hosts: channelImageHosts,
   }),

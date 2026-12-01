@@ -73,8 +73,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.micro.blog/Categories/test',
-    'blog',
-    { username: 'example', domain: 'micro.blog', scheme: 'https' },
+    'category',
+    { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/categories/test',
@@ -103,12 +103,12 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.micro.blog/Archive',
-    'blog',
+    'archive',
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
     'https://example.micro.blog/Photos',
-    'blog',
+    'photos',
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
@@ -394,6 +394,14 @@ describe('microblog', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(microblog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.micro.blog/Photos'
+      const page = microblog.pages.readUrl(value)
+
+      expect(page?.key).toBe('photos')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

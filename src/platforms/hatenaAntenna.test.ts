@@ -216,5 +216,13 @@ describe('hatenaAntenna', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hatenaAntenna.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://a.hatena.ne.jp/alice/?Gid=390986'
+      const page = hatenaAntenna.pages.readUrl(value)
+
+      expect(page?.key).toBe('group')
+      expect(page?.values).toEqual({ username: 'alice', groupId: '390986' })
+    })
   })
 })

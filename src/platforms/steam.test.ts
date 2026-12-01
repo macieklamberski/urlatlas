@@ -99,7 +99,7 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/newshub/app/730', 'storeApp', { appId: '730' }],
-  ['https://store.steampowered.com/news/App/730', 'news', {}],
+  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
   [
     'https://steamcommunity.com/app/730',
     'app',
@@ -380,6 +380,14 @@ describe('steam', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(steam.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.steamcommunity.com/Groups/Valve'
+      const page = steam.pages.readUrl(value)
+
+      expect(page?.key).toBe('group')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

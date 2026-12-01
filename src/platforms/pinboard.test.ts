@@ -317,5 +317,13 @@ describe('pinboard', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pinboard.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.pinboard.in/U:alice'
+      const page = pinboard.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

@@ -346,5 +346,13 @@ describe('douban', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(douban.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://www.douban.com/People/alice/'
+      const page = douban.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.values).toEqual({ host: 'www.douban.com', username: 'alice', scheme: 'https' })
+    })
   })
 })

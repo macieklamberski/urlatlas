@@ -29,13 +29,13 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/community/VIEWFORUM.PHP?f=12',
-    'board',
-    { scheme: 'https', host: 'example.com', base: ['community'], script: 'VIEWFORUM.PHP' },
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/viewforum.php?F=12',
-    'board',
-    { scheme: 'https', host: 'example.com', base: ['community'], script: 'viewforum.php' },
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/viewforum.php?f=12abc',
@@ -55,7 +55,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/community/viewtopic.php?T=345',
     'topic',
-    { scheme: 'https', host: 'example.com', base: ['community'] },
+    { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
   ],
   [
     'https://example.com/community/viewtopic.php?f=12&p=678',
@@ -342,6 +342,15 @@ describe('phpbb', () => {
       const value = 'https://example.com/community/viewtopic.php?t=345'
 
       expect(phpbb.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/community/Viewforum.php?f=12'
+      const options = { isAnyHost: true }
+      const page = phpbb.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('forum')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

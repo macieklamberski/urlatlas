@@ -49,5 +49,9 @@ export const bloggang = definePlatform({
     checks,
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant }, checks }),
+  pages: definePageUrls(pages, {
+    hosts: { tenant: hosts.tenant },
+    checks,
+    lenient: { fixedCase: true },
+  }),
 })

@@ -40,14 +40,22 @@ const pageCases: Array<PageCase> = [
     'people',
     { username: 'a6d160218ed02ee7', scheme: 'https', host: 'example.org' },
   ],
+  [
+    'https://example.org/U/alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/People/a6d160218ed02ee7',
+    'people',
+    { username: 'a6d160218ed02ee7', scheme: 'https', host: 'example.org' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://example.org/stream',
   'https://example.org/',
   'not-a-url',
-  'https://example.org/U/alice',
-  'https://example.org/People/a6d160218ed02ee7',
 ]
 
 describe('diaspora', () => {
@@ -146,6 +154,15 @@ describe('diaspora', () => {
       const options = { isAnyHost: true }
 
       expect(diaspora.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/U/alice'
+      const options = { isAnyHost: true }
+      const page = diaspora.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

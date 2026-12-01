@@ -315,5 +315,14 @@ describe('chambermaster', () => {
 
       expect(chambermaster.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://business.example.com/Events'
+      const options = { isAnyHost: true }
+      const page = chambermaster.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('events')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

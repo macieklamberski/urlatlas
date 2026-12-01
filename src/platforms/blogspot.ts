@@ -303,5 +303,6 @@ export const blogspot = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
+    lenient: { fixedCase: true },
   }),
 })

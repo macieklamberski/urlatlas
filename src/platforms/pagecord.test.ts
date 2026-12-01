@@ -230,5 +230,13 @@ describe('pagecord', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pagecord.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.pagecord.com/?Tag=photography'
+      const page = pagecord.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

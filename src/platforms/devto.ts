@@ -49,6 +49,6 @@ const favicons = faviconRows([
 export const devto = definePlatform({
   hosts,
   feeds: defineFeedUrls('devto', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, fixedCase: true } }),
   favicons: defineFaviconUrls('devto', favicons),
 })

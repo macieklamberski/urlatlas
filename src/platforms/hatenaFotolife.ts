@@ -100,5 +100,5 @@ const escapeFeedUrl = (url: string, key: string): string => {
 export const hatenaFotolife = definePlatform({
   hosts,
   feeds: withFeedBuildHooks(table, { url: escapeFeedUrl }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

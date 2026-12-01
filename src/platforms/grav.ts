@@ -31,5 +31,5 @@ const pages = pageRows([
 
 export const grav = definePlatform({
   feeds: defineFeedUrls('grav', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

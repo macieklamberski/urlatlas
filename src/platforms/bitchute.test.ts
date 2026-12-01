@@ -167,6 +167,14 @@ describe('bitchute', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bitchute.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://bitchute.com/Channel/example'
+      const page = bitchute.pages.readUrl(value)
+
+      expect(page?.key).toBe('channel')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 
   describe('favicons', () => {

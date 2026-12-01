@@ -27,6 +27,8 @@ const pageCases: Array<PageCase> = [
   ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://art19.com/shows/example-show/episodes/abc123', 'show', { slug: 'example-show' }],
+  ['https://www.art19.com/Shows/my-show', 'show', { slug: 'my-show' }],
+  ['https://art19.com/Shows/example-show', 'show', { slug: 'example-show' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -36,8 +38,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/shows/example-show',
   'https://example.com/',
   'not-a-url',
-  'https://www.art19.com/Shows/my-show',
-  'https://art19.com/Shows/example-show',
 ]
 
 describe('art19', () => {
@@ -179,6 +179,14 @@ describe('art19', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(art19.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://art19.com/Shows/my-show'
+      const page = art19.pages.readUrl(value)
+
+      expect(page?.key).toBe('show')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

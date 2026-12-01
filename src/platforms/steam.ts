@@ -107,6 +107,6 @@ const favicons = faviconRows([
 export const steam = definePlatform({
   hosts,
   feeds: defineFeedUrls('steam', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('steam', favicons),
 })

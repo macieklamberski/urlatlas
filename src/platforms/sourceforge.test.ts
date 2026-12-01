@@ -206,6 +206,11 @@ const feedUnchangedValues: Array<string> = ['https://sourceforge.net/projects/ex
 
 const pageCases: Array<PageCase> = [
   [
+    'https://sourceforge.net/P/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
     'https://sourceforge.net/projects/SevenZip/',
     'project',
     { host: 'sourceforge.net', project: 'SevenZip', scheme: 'https' },
@@ -333,7 +338,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://sourceforge.net/mirror/example/activity/feed.atom',
   'not-a-url',
-  'https://sourceforge.net/P/nmap',
 ]
 
 describe('sourceforge', () => {
@@ -827,6 +831,14 @@ describe('sourceforge', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://sourceforge.net/P/nmap'
+      const page = sourceforge.pages.readUrl(value)
+
+      expect(page?.key).toBe('project')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = sourceforge.pages.readUrl(value)
 

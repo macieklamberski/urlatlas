@@ -336,5 +336,13 @@ describe('twoday', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(twoday.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.twoday.net/Topics/kreative+einsatzm%C3%B6glichkeiten'
+      const page = twoday.pages.readUrl(value)
+
+      expect(page?.key).toBe('topic')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

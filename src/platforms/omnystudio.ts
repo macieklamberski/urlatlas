@@ -27,5 +27,5 @@ const pages = pageRows([
 export const omnystudio = definePlatform({
   hosts,
   feeds: defineFeedUrls('omnystudio', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

@@ -261,5 +261,14 @@ describe('gancio', () => {
 
       expect(gancio.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/Tag/book%20fair'
+      const options = { isAnyHost: true }
+      const page = gancio.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

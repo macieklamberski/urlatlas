@@ -225,5 +225,18 @@ describe('ojs', () => {
 
       expect(ojs.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/index.php/journal/$$$Call$$$/page/page/css?name=stylesheet'
+      const options = { isAnyHost: true }
+      const page = ojs.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('component')
+      expect(page?.values).toEqual({
+        scheme: 'https',
+        host: 'example.com',
+        base: ['index.php', 'journal'],
+      })
+    })
   })
 })

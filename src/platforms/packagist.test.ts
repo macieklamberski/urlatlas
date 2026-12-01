@@ -349,5 +349,13 @@ describe('packagist', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(packagist.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://packagist.org/Packages/acme/logger'
+      const page = packagist.pages.readUrl(value)
+
+      expect(page?.key).toBe('package')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

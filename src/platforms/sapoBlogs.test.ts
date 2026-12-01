@@ -97,8 +97,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.blogs.sapo.pt/TAG/blogs',
-    'blog',
-    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
   ],
   [
     'https://alice.blogs.sapo.pt/?skip=20&tag=ant%C3%B3nio+costa',
@@ -369,6 +369,14 @@ describe('sapoBlogs', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.blogs.sapo.pt/TAG/blogs'
+      const page = sapoBlogs.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = sapoBlogs.pages.readUrl(value)
 

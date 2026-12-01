@@ -191,5 +191,14 @@ describe('bigCartel', () => {
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://shop.example.com/Theme_stylesheets/217471873/1704246899/theme.css'
+      const options = { isAnyHost: true }
+      const page = bigCartel.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

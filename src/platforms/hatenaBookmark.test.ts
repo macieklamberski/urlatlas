@@ -607,6 +607,14 @@ describe('hatenaBookmark', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://b.hatena.ne.jp/Entrylist'
+      const page = hatenaBookmark.pages.readUrl(value)
+
+      expect(page?.key).toBe('entrylist')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = hatenaBookmark.pages.readUrl(value)
 

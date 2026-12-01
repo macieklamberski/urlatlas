@@ -185,8 +185,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://blog.jinbo.net/alice/Category/9',
-    'blog',
-    { host: 'blog.jinbo.net', username: 'alice', scheme: 'https' },
+    'category',
+    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
   ],
   [
     'https://blog.jinbo.net/alice/category/',
@@ -497,6 +497,14 @@ describe('jinbo', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jinbo.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://blog.jinbo.net/alice/Category/9'
+      const page = jinbo.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

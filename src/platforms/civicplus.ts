@@ -24,5 +24,5 @@ const pages = pageRows([{ key: 'asset', main: '{scheme}://{host}/Areas/Layout/As
 
 export const civicplus = definePlatform({
   feeds: defineFeedUrls('civicplus', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

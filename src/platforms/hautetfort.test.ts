@@ -262,5 +262,18 @@ describe('hautetfort', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hautetfort.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'http://alice.hautetfort.com/Archives/category/histoire/index-2.html'
+      const page = hautetfort.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.values).toEqual({
+        blog: 'alice',
+        domain: 'hautetfort.com',
+        category: 'histoire',
+        scheme: 'http',
+      })
+    })
   })
 })

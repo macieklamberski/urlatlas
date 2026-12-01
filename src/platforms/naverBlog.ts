@@ -65,6 +65,6 @@ const favicons = faviconRows([
 export const naverBlog = definePlatform({
   hosts,
   feeds: defineFeedUrls('naver-blog', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('naver-blog', favicons),
 })

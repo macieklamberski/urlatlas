@@ -30,5 +30,5 @@ const pages = pageRows([
 export const artstation = definePlatform({
   hosts,
   feeds: defineFeedUrls('artstation', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

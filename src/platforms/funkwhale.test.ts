@@ -183,6 +183,15 @@ describe('funkwhale', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/Channels/alice'
+      const options = { base: [] }
+      const page = funkwhale.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('channel')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
       const page: UrlMatch<string, UrlRow> | undefined = funkwhale.pages.readUrl(value, options)

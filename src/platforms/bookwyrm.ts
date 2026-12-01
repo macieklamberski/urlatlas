@@ -43,6 +43,6 @@ const favicons = faviconRows([
 
 export const bookwyrm = definePlatform({
   feeds: defineFeedUrls('bookwyrm', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('bookwyrm', favicons),
 })

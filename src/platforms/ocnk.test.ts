@@ -169,5 +169,14 @@ describe('ocnk', () => {
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.example.com/Res/touch018/js/pack/ocnk-min.js?1613362012'
+      const options = { isAnyHost: true }
+      const page = ocnk.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

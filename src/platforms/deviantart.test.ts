@@ -122,14 +122,14 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://deviantart.com/alice/Gallery/123456/folder-name', 'profile', { username: 'alice' }],
   ['https://deviantart.com/alice/favourites', 'favourites', { username: 'alice' }],
-  ['https://deviantart.com/alice/Favourites', 'profile', { username: 'alice' }],
+  ['https://deviantart.com/alice/Favourites', 'favourites', { username: 'alice' }],
   ['https://deviantart.com/alice/journal', 'journal', { username: 'alice' }],
-  ['https://deviantart.com/alice/Journal', 'profile', { username: 'alice' }],
+  ['https://deviantart.com/alice/Journal', 'journal', { username: 'alice' }],
   ['https://deviantart.com/alice/journal/some-post-slug', 'journal', { username: 'alice' }],
   ['https://deviantart.com/tag/photography', 'tag', { tag: 'photography' }],
-  ['https://deviantart.com/Tag/photography', 'profile', { username: 'Tag' }],
+  ['https://deviantart.com/Tag/photography', 'tag', { tag: 'photography' }],
   ['https://deviantart.com/tag/caf%C3%A9', 'tag', { tag: 'café' }],
-  ['https://www.deviantart.com/Daily-Deviations/', 'profile', { username: 'Daily-Deviations' }],
+  ['https://www.deviantart.com/Daily-Deviations/', 'dailyDeviations', {}],
   ['https://deviantart.com/daily-deviations', 'dailyDeviations', {}],
 ]
 
@@ -406,6 +406,14 @@ describe('deviantart', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://deviantart.com/Tag/photography'
+      const page = deviantart.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = deviantart.pages.readUrl(value)
 

@@ -25,5 +25,5 @@ const pages = pageRows([
 export const cratesIo = definePlatform({
   hosts,
   feeds: defineFeedUrls('crates-io', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

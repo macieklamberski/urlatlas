@@ -72,6 +72,6 @@ const favicons = faviconRows([
 export const gitea = definePlatform({
   hosts,
   feeds: defineFeedUrls('gitea', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('gitea', favicons, { hosts }),
 })

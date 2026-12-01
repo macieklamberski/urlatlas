@@ -33,7 +33,7 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
-const pageTable = definePageUrls(pages, { hosts })
+const pageTable = definePageUrls(pages, { hosts, lenient: { fixedCase: true } })
 
 // A tag path writes a space as `+`, and the tag feed names the tag in the query.
 const readPageUrl = (url: string, options?: UrlReadOptions) => {

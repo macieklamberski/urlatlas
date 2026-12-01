@@ -130,5 +130,14 @@ describe('civicplus', () => {
 
       expect(civicplus.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/AReas/Layout/Assets/Scripts/Search.js'
+      const options = { isAnyHost: true }
+      const page = civicplus.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.values).toEqual({ scheme: 'https', host: 'example.com' })
+    })
   })
 })

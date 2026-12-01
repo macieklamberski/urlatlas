@@ -52,6 +52,6 @@ const favicons = faviconRows([
 export const nebula = definePlatform({
   hosts,
   feeds: defineFeedUrls('nebula', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('nebula', favicons),
 })

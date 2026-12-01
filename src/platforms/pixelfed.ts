@@ -27,6 +27,6 @@ const favicons = faviconRows([
 
 export const pixelfed = definePlatform({
   feeds: defineFeedUrls('pixelfed', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true, fixedCase: true } }),
   favicons: defineFaviconUrls('pixelfed', favicons),
 })

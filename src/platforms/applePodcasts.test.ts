@@ -25,6 +25,11 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { locale: 'us', name: 'the-daily', id: '1200361736' },
   ],
+  [
+    'https://podcasts.apple.com/US/Podcast/the-daily/id1200361736',
+    'podcast',
+    { locale: 'US', name: 'the-daily', id: '1200361736' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -34,7 +39,6 @@ const refusedPageValues: Array<string> = [
   'https://podcasts.apple.com/',
   'https://music.apple.com/us/album/something/id123',
   'not-a-url',
-  'https://podcasts.apple.com/US/Podcast/the-daily/id1200361736',
 ]
 
 describe('applePodcasts', () => {
@@ -48,6 +52,14 @@ describe('applePodcasts', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(applePodcasts.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://podcasts.apple.com/us/Podcast/the-daily/id1200361736'
+      const page = applePodcasts.pages.readUrl(value)
+
+      expect(page?.key).toBe('podcast')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

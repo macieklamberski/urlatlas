@@ -64,15 +64,19 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.ghost.io/Tag/getting-started',
-    'blog',
-    { host: 'alice.ghost.io', scheme: 'https' },
+    'tag',
+    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
   ],
   [
     'https://alice.ghost.io/author/ghost',
     'author',
     { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
   ],
-  ['https://alice.ghost.io/Author/ghost', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
+  [
+    'https://alice.ghost.io/Author/ghost',
+    'author',
+    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
+  ],
   [
     'http://alice.ghost.io/tag/news/',
     'tag',
@@ -311,6 +315,14 @@ describe('ghost', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ghost.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.ghost.io/Tag/getting-started'
+      const page = ghost.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

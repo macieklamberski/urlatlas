@@ -30,5 +30,5 @@ const pages = pageRows([
 export const hubspot = definePlatform({
   hosts,
   feeds: defineFeedUrls('hubspot', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
 })

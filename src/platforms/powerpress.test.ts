@@ -138,5 +138,14 @@ describe('powerpress', () => {
 
       expect(powerpress.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/blog/?Powerpress_pinw=123-podcast'
+      const options = { isAnyHost: true }
+      const page = powerpress.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('player')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

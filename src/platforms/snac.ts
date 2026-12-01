@@ -17,5 +17,5 @@ const pages = pageRows([
 
 export const snac = definePlatform({
   feeds: defineFeedUrls('snac', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

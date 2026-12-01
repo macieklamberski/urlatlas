@@ -399,6 +399,15 @@ describe('koha', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/cgi-bin/koha/opac-shelves.pl?ShelfNumber=12'
+      const options = { base: [] }
+      const page = koha.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('list')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
       const page: UrlMatch<string, UrlRow> | undefined = koha.pages.readUrl(value, options)

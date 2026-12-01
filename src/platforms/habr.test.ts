@@ -370,6 +370,14 @@ describe('habr', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(habr.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://habr.com/ru/Hubs/javascript/'
+      const page = habr.pages.readUrl(value)
+
+      expect(page?.key).toBe('hub')
+      expect(page?.values).toEqual({ language: 'ru', hub: 'javascript' })
+    })
   })
 
   describe('favicons', () => {

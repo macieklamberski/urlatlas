@@ -618,5 +618,13 @@ describe('substack', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(substack.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.substack.com/S/mutual-aid'
+      const page = substack.pages.readUrl(value)
+
+      expect(page?.key).toBe('section')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

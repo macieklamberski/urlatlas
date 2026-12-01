@@ -38,8 +38,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/Category/news',
-    'section',
-    { scheme: 'https', host: 'example.com', section: 'Category' },
+    'category',
+    { category: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/index.php?c=news',
@@ -371,6 +371,15 @@ describe('textpattern', () => {
 
     it('should return undefined for a page read without a host', () => {
       expect(textpattern.pages.readUrl('https://example.com/articles/1/hello')).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/CAtegory/news'
+      const options = { isAnyHost: true }
+      const page = textpattern.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

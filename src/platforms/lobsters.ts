@@ -71,6 +71,6 @@ const favicons = faviconRows([
 export const lobsters = definePlatform({
   hosts,
   feeds: defineFeedUrls('lobsters', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
   favicons: defineFaviconUrls('lobsters', favicons),
 })

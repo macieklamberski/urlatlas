@@ -331,5 +331,13 @@ describe('sverigesRadio', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sverigesRadio.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.sverigesradio.se/Poddar/p3-dokumentar'
+      const page = sverigesRadio.pages.readUrl(value)
+
+      expect(page?.key).toBe('program')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

@@ -453,5 +453,13 @@ describe('blogHu', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(blogHu.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.blog.hu/Tags/example%20tag'
+      const page = blogHu.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

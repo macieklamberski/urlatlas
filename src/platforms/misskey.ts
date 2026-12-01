@@ -27,5 +27,5 @@ const pages = pageRows([
 
 export const misskey = definePlatform({
   feeds: defineFeedUrls('misskey', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

@@ -61,6 +61,11 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { podcastId: '0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F' },
   ],
+  [
+    'https://player.soundon.fm/P/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F',
+    'podcast',
+    { podcastId: '0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -74,7 +79,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/p/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
   'https://example.com/',
   'not-a-url',
-  'https://player.soundon.fm/P/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F',
 ]
 
 describe('soundon', () => {
@@ -173,6 +177,14 @@ describe('soundon', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(soundon.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://player.soundon.fm/P/2b3a8f6c-1234-4abc-9def-0123456789ab'
+      const page = soundon.pages.readUrl(value)
+
+      expect(page?.key).toBe('podcast')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

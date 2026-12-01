@@ -287,5 +287,18 @@ describe('gcsWeb', () => {
 
       expect(gcsWeb.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://investors.example.com/Sites/g/files/knoqqb12345/files/css/css_abc.css'
+      const options = { isAnyHost: true }
+      const page = gcsWeb.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.values).toEqual({
+        bucket: 'knoqqb12345',
+        scheme: 'https',
+        host: 'investors.example.com',
+      })
+    })
   })
 })

@@ -32,6 +32,11 @@ const feedLeftAloneUrls = ['http://example.myshopify.com/blogs/journal.atom/']
 
 const rootPageCases: Array<PageCase> = [
   [
+    'https://example.com/Blogs/news',
+    'blog',
+    { handle: 'news', scheme: 'https', host: 'example.com' },
+  ],
+  [
     'https://example.com/blogs/news',
     'blog',
     { handle: 'news', scheme: 'https', host: 'example.com' },
@@ -89,7 +94,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/collections/shoes.atom',
   'https://example.myshopify.com/en-us/collections/all/blue.atom',
   'not-a-url',
-  'https://example.com/Blogs/news',
 ]
 
 describe('shopify', () => {
@@ -275,6 +279,14 @@ describe('shopify', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.myshopify.com/Blogs/news'
+      const page = shopify.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {

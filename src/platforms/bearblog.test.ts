@@ -348,5 +348,18 @@ describe('bearblog', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bearblog.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://bob.bearblog.dev/blog/?Q=python'
+      const page = bearblog.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.values).toEqual({
+        blog: 'bob',
+        domain: 'bearblog.dev',
+        tag: 'python',
+        scheme: 'https',
+      })
+    })
   })
 })

@@ -17,8 +17,16 @@ const anyHostPageCases: Array<PageCase> = [
     'node',
     { node: '41', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/topics/Node41', 'topics', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Topics/node41', 'topics', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.org/topics/Node41',
+    'node',
+    { node: '41', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/Topics/node41',
+    'node',
+    { node: '41', scheme: 'https', host: 'example.org' },
+  ],
   ['https://example.org/topics/node41x', 'topics', { scheme: 'https', host: 'example.org' }],
 ]
 
@@ -113,6 +121,15 @@ describe('homeland', () => {
       const options = { isAnyHost: true }
 
       expect(homeland.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Topics/node12'
+      const options = { isAnyHost: true }
+      const page = homeland.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('node')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

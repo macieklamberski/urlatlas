@@ -322,5 +322,14 @@ describe('dspace', () => {
 
       expect(dspace.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/Collections/0a1b2c3d-4e5f-6789-abcd-ef0123456789'
+      const options = { isAnyHost: true }
+      const page = dspace.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('collection')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

@@ -623,7 +623,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://api.flickr.com/services/feeds/photos_public.gne?format=atom&id=87654321%40N07&lang=en-us',
-    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&lang=en-us',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321%40N07&lang=en-us',
   ],
   [
     'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss2',
@@ -664,8 +664,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  ['https://www.flickr.com/Photos/alice', 'photostream', { userId: 'alice' }],
   ['https://www.flickr.com/help/forum/en-us/', 'forum', {}],
+  ['https://www.flickr.com/Help/forum/en-us/', 'forum', {}],
   ['https://flickr.com/photos/tags/cats', 'tag', { tags: 'cats' }],
+  ['https://flickr.com/Photos/tags/cats', 'tag', { tags: 'cats' }],
   ['https://www.flickr.com/photos/tags/rock&roll', 'tag', { tags: 'rock&roll' }],
   ['https://www.flickr.com/photos/tags/c%2B%2B', 'tag', { tags: 'c++' }],
   ['https://www.flickr.com/photos/87654321@N07', 'photostream', { userId: '87654321@N07' }],
@@ -675,11 +678,11 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/photos/87654321@N07/favorites', 'favorites', { userId: '87654321@N07' }],
   [
     'https://www.flickr.com/photos/87654321@N07/Favorites/page2',
-    'subpage',
+    'favorites',
     { userId: '87654321@N07' },
   ],
   ['https://www.flickr.com/photos/alice/albums', 'albums', { userId: 'alice' }],
-  ['https://www.flickr.com/photos/alice/Albums/', 'subpage', { userId: 'alice' }],
+  ['https://www.flickr.com/photos/alice/Albums/', 'albums', { userId: 'alice' }],
   [
     'https://www.flickr.com/photos/alice/albums/72177720335744738',
     'album',
@@ -699,8 +702,9 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/photos/alice/53012345678', 'subpage', { userId: 'alice' }],
   ['https://www.flickr.com/photos/alice/sets', 'subpage', { userId: 'alice' }],
   ['https://www.flickr.com/groups/42097308@N00/', 'group', { id: '42097308@N00' }],
+  ['https://www.flickr.com/Groups/42097308@N00/members', 'group', { id: '42097308@N00' }],
   ['https://www.flickr.com/groups/42097308@N00/pool/', 'group-pool', { id: '42097308@N00' }],
-  ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group', { id: '42097308@N00' }],
+  ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group-discuss', { id: '42097308@N00' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -711,11 +715,7 @@ const refusedPageValues: Array<string> = [
   'https://www.flickr.com/groups/42097308@n00/pool',
   'https://api.flickr.com/photos/alice',
   'https://flickr.com.example.com/photos/alice',
-  'https://www.flickr.com/Help/forum/en-us/',
-  'https://flickr.com/Photos/tags/cats',
-  'https://www.flickr.com/Groups/42097308@N00/members',
   'not-a-url',
-  'https://www.flickr.com/Photos/alice',
 ]
 
 const nsids: Array<string> = ['12345678@N00', '98765432@N07']
@@ -970,6 +970,14 @@ describe('flickr', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.flickr.com/Photos/alice'
+      const page = flickr.pages.readUrl(value)
+
+      expect(page?.key).toBe('photostream')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = flickr.pages.readUrl(value)
 

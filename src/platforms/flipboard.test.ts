@@ -34,6 +34,7 @@ const feedMainUrls = [
 const feedLeftAloneUrls = ['https://flipboard.com/@BobWrites', 'https://example.com/@BobWrites.rss']
 
 const pageCases: Array<PageCase> = [
+  ['https://flipboard.com/Topic/technology', 'topic', { topic: 'technology' }],
   ['https://flipboard.com/@example', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/', 'profile', { username: 'example' }],
   ['https://www.flipboard.com/@example', 'profile', { username: 'example' }],
@@ -41,11 +42,7 @@ const pageCases: Array<PageCase> = [
   ['https://flipboard.com/@example/followers', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/following', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/magazines', 'profile', { username: 'example' }],
-  [
-    'https://flipboard.com/@example/Followers',
-    'magazine',
-    { username: 'example', magazine: 'Followers' },
-  ],
+  ['https://flipboard.com/@example/Followers', 'profile', { username: 'example' }],
   [
     'https://flipboard.com/@example/business-arsskhdiz',
     'magazine',
@@ -69,7 +66,6 @@ const refusedPageValues: Array<string> = [
   'https://flipboard.com/',
   'https://example.com/@example',
   'not-a-url',
-  'https://flipboard.com/Topic/technology',
 ]
 
 describe('flipboard', () => {
@@ -212,6 +208,14 @@ describe('flipboard', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://flipboard.com/Topic/technology'
+      const page = flipboard.pages.readUrl(value)
+
+      expect(page?.key).toBe('topic')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = flipboard.pages.readUrl(value)
 

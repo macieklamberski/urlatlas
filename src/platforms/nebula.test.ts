@@ -55,9 +55,9 @@ const pageCases: Array<PageCase> = [
   ['https://nebula.tv/videos', 'explore', {}],
   ['https://nebula.tv/videos/alicescience-why-ships-float', 'explore', {}],
   ['https://nebula.tv/explore?category=Science', 'explore', { category: 'Science' }],
-  ['https://nebula.tv/Explore', 'channel', { slug: 'Explore' }],
+  ['https://nebula.tv/Explore', 'explore', {}],
   ['https://nebula.tv', 'explore', {}],
-  ['https://nebula.tv/Videos', 'channel', { slug: 'Videos' }],
+  ['https://nebula.tv/Videos', 'explore', {}],
   ['https://nebula.tv/explore', 'explore', {}],
   ['https://nebula.tv/explore/podcasts', 'explore', {}],
   ['https://nebula.tv/videos?category=technology', 'explore', { category: 'technology' }],
@@ -231,6 +231,14 @@ describe('nebula', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(nebula.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://nebula.tv/Videos'
+      const page = nebula.pages.readUrl(value)
+
+      expect(page?.key).toBe('explore')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

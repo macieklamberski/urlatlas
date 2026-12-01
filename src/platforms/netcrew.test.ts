@@ -24,13 +24,13 @@ const pageCases: Array<PageCase> = [
     'stylesheet',
     { scheme: 'https', host: 'example.com' },
   ],
+  ['https://example.com/INDEX.HTML', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://example.com/soshiki/12/',
   'https://example.com/site/news/1234.html',
   'not-a-url',
-  'https://example.com/INDEX.HTML',
   'https://example.com/ssi/js/search.js',
   'https://example.com/theme/ssi/css/common.css',
 ]
@@ -129,6 +129,15 @@ describe('netcrew', () => {
       const options = { base: [] }
 
       expect(netcrew.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Index.html'
+      const options = { isAnyHost: true }
+      const page = netcrew.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('home')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

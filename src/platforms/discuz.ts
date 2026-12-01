@@ -36,10 +36,10 @@ const pages = pageRows([
 
 export const discuz = definePlatform({
   feeds: defineFeedUrls('discuz', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })
 
 export const discuzLegacy = definePlatform({
   feeds: defineFeedUrls('discuz', legacyFeeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

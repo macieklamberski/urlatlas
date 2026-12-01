@@ -22,5 +22,5 @@ const pages = pageRows([
 export const writeas = definePlatform({
   hosts,
   feeds: defineFeedUrls('writeas', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

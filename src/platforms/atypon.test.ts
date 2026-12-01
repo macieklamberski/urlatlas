@@ -496,5 +496,13 @@ describe('atypon', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(atypon.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://onlinelibrary.wiley.com/Journal/15214095'
+      const page = atypon.pages.readUrl(value)
+
+      expect(page?.key).toBe('wiley-journal')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

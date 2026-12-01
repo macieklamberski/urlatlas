@@ -410,5 +410,13 @@ describe('forumotion', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.forumotion.com/F104-the-nexus'
+      const page = forumotion.pages.readUrl(value)
+
+      expect(page?.key).toBe('forum')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

@@ -91,6 +91,16 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+    'legislation',
+    {
+      host: 'madison.legistar.com',
+      id: '1065902',
+      guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -112,7 +122,6 @@ const refusedPageValues: Array<string> = [
   'https://springfield.legistar.com/Feed.ashx?M=LD&amp;ID=1234567&amp;GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
   'https://springfield.legistar.com/Feed.ashx?M=CalendarDetail&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D&Title=City+of+Springfield+-+Meeting+of+Park+Advisory+Commission+on+9%2f15%2f2026+at+4%3a00+PM',
   'not-a-url',
-  'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -216,11 +225,19 @@ const rootPageCases: Array<PageCase> = [
       host: 'example.com',
     },
   ],
+  [
+    'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+    'legislation',
+    {
+      id: '1065902',
+      guid: 'EFE087C2-C62A-40F9-B1F9-6E2975E86217',
+      scheme: 'https',
+      host: 'madison.legistar.com',
+    },
+  ],
 ]
 
-const refusedRootPageValues: Array<string> = [
-  'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
-]
+const refusedRootPageValues: Array<string> = []
 
 describe('legistar', () => {
   describe('getFeedHint', () => {
@@ -546,6 +563,15 @@ describe('legistar', () => {
       const options = { base: [] }
 
       expect(legistar.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value =
+        'https://madison.legistar.com/LEgislationDetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217'
+      const page = legistar.pages.readUrl(value)
+
+      expect(page?.key).toBe('legislation')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

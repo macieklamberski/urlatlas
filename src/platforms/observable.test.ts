@@ -38,8 +38,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://observablehq.com/@observablehq/Collection/visualization',
-    'user',
-    { owner: 'observablehq' },
+    'collection',
+    { owner: 'observablehq', collection: 'visualization' },
   ],
   [
     'https://observablehq.com/@observablehq/-/collection/working-with-data',
@@ -50,10 +50,12 @@ const pageCases: Array<PageCase> = [
   ['https://observablehq.com/public?sort=publish_time', 'recent', {}],
   ['https://observablehq.com/trending', 'trending', {}],
   ['https://observablehq.com/public', 'trending', {}],
-  ['https://observablehq.com/public?sort=Publish_Time', 'trending', { sort: 'Publish_Time' }],
+  ['https://observablehq.com/public?sort=Publish_Time', 'recent', {}],
   ['https://observablehq.com/public/', 'trending', {}],
   ['https://observablehq.com/recent/', 'recent', {}],
   ['https://observablehq.com/trending/', 'trending', {}],
+  ['https://observablehq.com/Public', 'trending', {}],
+  ['https://observablehq.com/Trending', 'trending', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -62,9 +64,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/@alice',
   'https://example.com',
   'not-a-url',
-  'https://observablehq.com/Public',
-  'https://observablehq.com/Recent',
-  'https://observablehq.com/Trending',
 ]
 
 describe('observable', () => {
@@ -196,6 +195,15 @@ describe('observable', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://observablehq.com/Recent'
+      const expected = 'recent'
+      const page = observable.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = observable.pages.readUrl(value)
 

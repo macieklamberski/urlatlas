@@ -174,5 +174,13 @@ describe('plurk', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(plurk.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.plurk.com/P/abc123'
+      const page = plurk.pages.readUrl(value)
+
+      expect(page?.key).toBe('post')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

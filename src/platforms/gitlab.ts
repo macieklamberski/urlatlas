@@ -123,6 +123,7 @@ export const gitlab = definePlatform({
   pages: definePageUrls(pages, {
     hosts: { exact: hosts.exact, tenant: ['gitlab.com'] },
     checks,
+    lenient: { fixedCase: true },
   }),
   favicons: defineFaviconUrls('gitlab', favicons, { hosts }),
 })

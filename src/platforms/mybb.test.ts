@@ -46,8 +46,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/community/Forum-12.html',
-    'board',
-    { scheme: 'https', host: 'example.com', base: ['community'], script: 'Forum-12.html' },
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
     'https://example.com/community/showthread.php?tid=345',
@@ -269,6 +269,15 @@ describe('mybb', () => {
       const options = { isAnyHost: true }
 
       expect(mybb.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/community/Forumdisplay.php?fid=12'
+      const options = { isAnyHost: true }
+      const page = mybb.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('forum')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })
