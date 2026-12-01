@@ -373,6 +373,8 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'forum', main: 'https://flickr.com/help/forum{/tail*}' },
   { key: 'tag', main: 'https://flickr.com/photos/tags/{tags}{/tail*}' },
+  // The tag index lists popular tags and names no member.
+  { key: 'tags', main: 'https://flickr.com/photos/tags' },
   { key: 'photostream', main: 'https://flickr.com/photos/{userId}' },
   { key: 'favorites', main: 'https://flickr.com/photos/{userId}/favorites{/tail*}' },
   { key: 'albums', main: 'https://flickr.com/photos/{userId}/albums' },

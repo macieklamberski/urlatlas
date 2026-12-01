@@ -670,7 +670,8 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/photos/tags/c%2B%2B', 'tag', { tags: 'c++' }],
   ['https://www.flickr.com/photos/87654321@N07', 'photostream', { userId: '87654321@N07' }],
   ['https://flickr.com/photos/alice/', 'photostream', { userId: 'alice' }],
-  ['https://www.flickr.com/photos/tags/', 'photostream', { userId: 'tags' }],
+  ['https://www.flickr.com/photos/tags/', 'tags', {}],
+  ['https://www.flickr.com/photos/tags', 'tags', {}],
   ['https://www.flickr.com/photos/87654321@N07/favorites', 'favorites', { userId: '87654321@N07' }],
   [
     'https://www.flickr.com/photos/87654321@N07/Favorites/page2',

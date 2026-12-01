@@ -46,7 +46,10 @@ const feeds = feedRows([
 ])
 
 // A community and a user page carry their sort and limit in the query, as the home page does.
+// A feed URL names the community or the user its feed is built from.
 const pages = pageRows([
+  { key: 'community', main: '{scheme}://{host}{/base*}/feeds/c/{community}.xml{?sort,limit}' },
+  { key: 'user', main: '{scheme}://{host}{/base*}/feeds/u/{username}.xml{?sort,limit}' },
   { key: 'community', main: '{scheme}://{host}{/base*}/c/{community}{/tail*}{?sort,limit}' },
   { key: 'user', main: '{scheme}://{host}{/base*}/u/{username}{/tail*}{?sort,limit}' },
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}{?sort,limit}' },

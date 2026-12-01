@@ -39,11 +39,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://alice.bloggo.nu/category/resa/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['https://alice.bloggo.nu/2024/01/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
-  [
-    'https://alice.bloggo.nu/about/',
-    'post',
-    { host: 'alice.bloggo.nu', slug: 'about', scheme: 'https' },
-  ],
+  ['https://alice.bloggo.nu/about/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
 ]
 

@@ -12,6 +12,8 @@ const feeds = feedRows([
 
 // A post sits one segment deep.
 const pages = pageRows([
+  // The about page belongs to the blog, not to a post.
+  { key: 'blog', main: '{scheme}://{host}/about' },
   { key: 'post', main: '{scheme}://{host}/{slug}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])

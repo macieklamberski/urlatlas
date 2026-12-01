@@ -37,6 +37,21 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.com/?sort=Hot', 'home', { scheme: 'https', host: 'example.com', sort: 'Hot' }],
   ['https://example.com/post/123', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/c', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/feeds/c/programming.xml',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'programming' },
+  ],
+  [
+    'https://example.com/feeds/c/programming.xml?sort=TopWeek',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'programming', sort: 'TopWeek' },
+  ],
+  [
+    'https://example.com/feeds/u/alice.xml',
+    'user',
+    { scheme: 'https', host: 'example.com', username: 'alice' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/c/technology', 'not-a-url']

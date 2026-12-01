@@ -93,19 +93,24 @@ const pageCases: Array<PageCase> = [
   [
     'https://b.hatena.ne.jp/q/%E7%8C%AB?target=text&sort=popular&page=2',
     'search',
-    { query: '猫', target: 'text', sort: 'popular', scheme: 'https', host: 'b.hatena.ne.jp' },
+    { query: ['猫'], target: 'text', sort: 'popular', scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
   [
     'https://b.hatena.ne.jp/q/rpg?date_range=5y&safe=on&users=5',
     'search',
     {
-      query: 'rpg',
+      query: ['rpg'],
       date_range: '5y',
       safe: 'on',
       users: '5',
       scheme: 'https',
       host: 'b.hatena.ne.jp',
     },
+  ],
+  [
+    'https://b.hatena.ne.jp/q/rss/atom',
+    'search',
+    { query: ['rss', 'atom'], scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
   ['https://b.hatena.ne.jp/q/', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   [

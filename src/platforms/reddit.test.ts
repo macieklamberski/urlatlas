@@ -322,6 +322,22 @@ const pageCases: Array<PageCase> = [
     { host: 'reddit.com', subreddit: 'programming', query: 'rust', scheme: 'https' },
   ],
   [
+    'https://www.reddit.com/r/programming/search.rss?q=rust&restrict_sr=on',
+    'search',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'programming',
+      query: 'rust',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/r/programming/wiki.rss',
+    'wiki',
+    { host: 'www.reddit.com', subreddit: 'programming', extension: 'rss', scheme: 'https' },
+  ],
+  [
     'https://reddit.com/r/programming/search',
     'search',
     { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },

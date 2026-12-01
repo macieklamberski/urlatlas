@@ -262,8 +262,37 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.blogspot.com.br/search/label/News',
-    'blog',
-    { blog: 'example', domain: 'blogspot.com.br', scheme: 'https' },
+    'label',
+    { blog: 'example', domain: 'blogspot.com.br', label: 'News', scheme: 'https' },
+  ],
+  [
+    'https://example.blogspot.com/search/label/technology',
+    'label',
+    { blog: 'example', domain: 'blogspot.com', label: 'technology', scheme: 'https' },
+  ],
+  [
+    'https://example.blogspot.com/2024/01/hello.html',
+    'post',
+    {
+      blog: 'example',
+      domain: 'blogspot.com',
+      year: '2024',
+      month: '01',
+      slug: 'hello',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://example.blogspot.com/2024/01/some-post.html',
+    'post',
+    {
+      blog: 'example',
+      domain: 'blogspot.com',
+      year: '2024',
+      month: '01',
+      slug: 'some-post',
+      scheme: 'https',
+    },
   ],
   [
     'https://www.example.blogspot.com/',

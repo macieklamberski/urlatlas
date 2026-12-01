@@ -51,6 +51,7 @@ const pages = pageRows([
   { key: 'user', main: 'https://f.hatena.ne.jp/{username}/t{/tail*}' },
   { key: 'favorite', main: 'https://f.hatena.ne.jp/{username}/favorite{/tail*}' },
   { key: 'star-friends', main: 'https://f.hatena.ne.jp/{username}/starfriends{/tail*}' },
+  { key: 'model', main: 'https://f.hatena.ne.jp/{username}/rss?model={model}' },
   { key: 'user', main: 'https://f.hatena.ne.jp/{username}/rss{/tail*}' },
   { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/' },
   { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },

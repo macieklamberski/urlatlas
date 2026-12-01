@@ -19,6 +19,9 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/user/themes{/tail*}' },
   { key: 'asset', main: '{scheme}://{host}{/base*}/user/plugins{/tail*}' },
+  // A page with a trailing slash is the page, not the folder of an install: its feed is
+  // `/blog.rss`, never `/blog/.rss`.
+  { key: 'page', main: '{scheme}://{host}{/base*}{/path*}/' },
   { key: 'home', main: '{scheme}://{host}{/base*}' },
   { key: 'home', main: '{scheme}://{host}{/base*}/page:{n}', checks: { n: digitsRegex } },
   { key: 'page', main: '{scheme}://{host}{/base*}{/path*}/page:{n}', checks: { n: digitsRegex } },

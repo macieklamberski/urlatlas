@@ -31,6 +31,7 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://example.com/page:2', 'home', { n: '2', scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
+  ['https://example.com/blog/', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
 ]
 
 const assetPageCases: Array<PageCase> = [
@@ -51,7 +52,7 @@ const assetPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url', 'https://example.com/blog/']
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('grav', () => {
   describe('getFeedHint', () => {
@@ -219,6 +220,20 @@ describe('grav', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a page with a trailing slash on any host as the page, not a base', () => {
+      const value = 'https://example.com/blog/'
+      const options = { isAnyHost: true }
+      const expected = {
+        path: ['blog'],
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const page: UrlMatch<string, UrlRow> | undefined = grav.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('page')
+      expect(page?.values).toEqual(expected)
+    })
 
     it('should read a page under the user folder outside themes and plugins as a page', () => {
       const value = 'https://example.com/user/pages/01.home'

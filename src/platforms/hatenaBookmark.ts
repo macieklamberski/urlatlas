@@ -55,7 +55,9 @@ const pages = pageRows([
   { key: 'entrylist', main: '{scheme}://{host}/entrylist/all' },
   { key: 'entrylist', main: '{scheme}://{host}/entrylist/{category}' },
   { key: 'entrylist', main: '{scheme}://{host}/entrylist' },
-  { key: 'search', main: '{scheme}://{host}/q/{query}{?target,sort,users,date_range,safe}' },
+  // A query can hold a slash, as `/q/rss/atom`, which searches `rss/atom`, so it is read as the
+  // list of its segments.
+  { key: 'search', main: '{scheme}://{host}/q{/query*}{?target,sort,users,date_range,safe}' },
   { key: 'home', main: '{scheme}://{host}/q' },
   { key: 'search', main: '{scheme}://{host}/search/tag{?q,target,sort,users,date_range,safe}' },
   {

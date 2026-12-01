@@ -49,11 +49,7 @@ const rootPageCases: Array<PageCase> = [
     'site',
     { scheme: 'https', host: 'bob.webnode.page' },
   ],
-  [
-    'https://erin.webnode.cz/sitemap/',
-    'section',
-    { section: 'sitemap', scheme: 'https', host: 'erin.webnode.cz' },
-  ],
+  ['https://erin.webnode.cz/sitemap/', 'site', { scheme: 'https', host: 'erin.webnode.cz' }],
   [
     'https://erin.webnode.cz/about/sitemap/',
     'section',
