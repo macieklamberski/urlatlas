@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
 import { defineTable, type UrlValue } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedUrlRow, Platform } from '../types.js'
-import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
+import { defineFeedUrls, getMainFeedUrl, isPlatformHost, withFeedBuildHooks } from './feeds.js'
 
 const feeds = defineFeedUrls(
   'example',
@@ -1098,10 +1098,12 @@ describe('defineFeedUrls', () => {
       expect(wwwPrefixStrictFeeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a feed whose path opens on a value behind a doubled slash', () => {
+    it('should return the key of a feed whose path opens on a value behind a doubled slash', () => {
       const value = 'https://www.example.com//alice/feed.rss'
+      const expected = 'example:posts'
+      const hint = feeds.getFeedHint(value)
 
-      expect(feeds.getFeedHint(value)).toBeUndefined()
+      expect(hint?.key).toBe(expected)
     })
 
     it('should return the key of a feed on a tenant with a doubled slash after the host', () => {
@@ -1742,9 +1744,9 @@ describe('defineFeedUrls', () => {
         expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
       })
 
-      it('should decode the escape of a character a segment allows', () => {
+      it('should keep the escape of a reserved character', () => {
         const value = { path: 'docs/%40alice' }
-        const expected = 'https://www.example.com/docs/@alice/feed'
+        const expected = 'https://www.example.com/docs/%40alice/feed'
 
         expect(pathFeeds.getFeedUrl('folder', value)).toBe(expected)
       })
@@ -1852,10 +1854,12 @@ describe('defineFeedUrls', () => {
         expect(pathFeeds.getFeedHint(value)).toBeUndefined()
       })
 
-      it('should return undefined for a feed with an empty segment', () => {
+      it('should return the key of a feed with a run of slashes between segments', () => {
         const value = 'https://www.example.com/docs//api/feed'
+        const expected = 'example:folder'
+        const hint = pathFeeds.getFeedHint(value)
 
-        expect(pathFeeds.getFeedHint(value)).toBeUndefined()
+        expect(hint?.key).toBe(expected)
       })
 
       it('should return the key of a row before it', () => {
@@ -2293,5 +2297,39 @@ describe('withFeedBuildHooks', () => {
     const value = { scheme: 'https' }
 
     expect(hooked.getFeedUrl('tag', value)).toBeUndefined()
+  })
+})
+
+describe('isPlatformHost', () => {
+  const isLabelHost = (host: string) => host.endsWith('.example.org')
+  const platform: Platform = {
+    feeds: defineFeedUrls('example', [{ key: 'posts', main: 'https://example.com/feed' }]),
+    pages: defineTable([{ key: 'tenant', main: '{scheme}://{host}{/tail*}' }], {
+      hosts: { exact: [isLabelHost] },
+    }),
+  }
+
+  it('should return true for a host of a feed row', () => {
+    const value = 'https://example.com/about'
+
+    expect(isPlatformHost(value, platform)).toBe(true)
+  })
+
+  it('should return true for a host a check function takes', () => {
+    const value = 'https://alice.example.org/'
+
+    expect(isPlatformHost(value, platform)).toBe(true)
+  })
+
+  it('should return false for a host of no table', () => {
+    const value = 'https://example.net/feed'
+
+    expect(isPlatformHost(value, platform)).toBe(false)
+  })
+
+  it('should return false for a value that is not a URL', () => {
+    const value = 'not a url'
+
+    expect(isPlatformHost(value, platform)).toBe(false)
   })
 })
