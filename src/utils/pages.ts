@@ -10,7 +10,7 @@ export const definePageUrls = <const Row extends UrlRow>(
 ): UrlTable<Row['key'], Row> => {
   return defineTable<Row>(rows, {
     ...options,
-    lenient: { tenantWww: true, ...options.lenient },
+    lenient: { tenantWww: true, slashRun: true, ...options.lenient },
     isFallThrough: true,
   })
 }
