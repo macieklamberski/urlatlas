@@ -26,7 +26,7 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 
   const urls = defineTable<Row>(rows, {
     ...options,
-    lenient: { tenantWww: true, ...options.lenient },
+    lenient: { tenantWww: true, slashRun: true, ...options.lenient },
   })
 
   const composeHint = (key: string, format?: FeedFormat): FeedHint => {
@@ -93,6 +93,7 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
     },
     getMainFeedUrl: urls.getMainUrl,
     readUrl: urls.readUrl,
+    isOwnHost: urls.isOwnHost,
     forSite: (url) => {
       const page = urls.forSite(url)
 
@@ -200,4 +201,10 @@ export const getMainSiteUrl = (url: string, platforms: Array<Platform>): string 
       return mainUrl
     }
   }
+}
+
+// Whether a URL is on a host of a platform, as its feed or page table reads hosts. A host given as
+// a check function is matched too, which a plain list of hosts cannot say.
+export const isPlatformHost = (url: string, platform: Platform): boolean => {
+  return platform.feeds.isOwnHost(url) || platform.pages.isOwnHost(url)
 }

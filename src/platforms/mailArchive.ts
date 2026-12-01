@@ -1,5 +1,7 @@
+import { isString } from 'trousse'
+import type { UrlValues } from 'urlmason'
 import type { Platform } from '../types.js'
-import { defineFeedUrls } from '../utils/feeds.js'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
@@ -15,10 +17,20 @@ const feeds = feedRows([
   { key: 'list', main: '{scheme}://{host}/{list}/maillist.rdf', format: 'rdf' },
 ])
 
+// A build keeps a value's escapes, so a list given as `%40` is written back with the `@` the site
+// links to.
+const decodeAtSign = (values: UrlValues): UrlValues => {
+  const { list } = values
+
+  return isString(list) ? { ...values, list: list.replaceAll('%40', '@') } : values
+}
+
 const pages = pageRows([{ key: 'list', main: '{scheme}://{host}/{list}{/tail*}' }])
 
 export const mailArchive = {
   hosts,
-  feeds: defineFeedUrls('mail-archive', feeds, { hosts, checks }),
+  feeds: withFeedBuildHooks(defineFeedUrls('mail-archive', feeds, { hosts, checks }), {
+    values: decodeAtSign,
+  }),
   pages: definePageUrls(pages, { hosts, checks }),
 } satisfies Platform

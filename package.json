@@ -49,6 +49,6 @@
     "check"
   ],
   "dependencies": {
-    "urlmason": "1.3.0"
+    "urlmason": "1.4.0"
   }
 }

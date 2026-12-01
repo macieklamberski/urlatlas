@@ -53,6 +53,8 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   getMainFeedUrl: (url: string) => string | undefined
   // A feed on a host no row names gets no hint and no main URL: only `readUrl` takes the options.
   readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, Row> | undefined
+  // Whether a URL is on a host the table's rows or hosts name, by the host matching of its reads.
+  isOwnHost: (url: string) => boolean
   forSite: (
     url: string,
   ) => Pick<FeedUrlTable<Key, Row>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
@@ -70,7 +72,7 @@ export type Platform = {
   // and scheme facts that hold on every page and not only on a feed.
   sites?: Pick<UrlTable<string, UrlRow>, 'getMainUrl'>
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
-  pages: Pick<UrlTable<string, UrlRow>, 'readUrl'>
+  pages: Pick<UrlTable<string, UrlRow>, 'readUrl' | 'isOwnHost'>
   // The player URLs of the platform's embed code, each row one kind of player. A table takes only
   // its own keys, so only a table of no keys stands for every table.
   players?: Pick<UrlTable<never, UrlRow>, 'buildUrl' | 'getMainUrl'> & {
