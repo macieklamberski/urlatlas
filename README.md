@@ -25,14 +25,30 @@ Every platform is a named export, and `defaultPlatforms` holds all of them.
 
 ### Read a page URL
 
+A read returns the key of the row that took the URL, the values in it, the row itself, and how it matched: exactly as the row writes it, through an alias, or leniently.
+
 ```ts
 import { youtube } from 'urlatlas'
 
 youtube.pages.readUrl('https://www.youtube.com/@mkbhd/videos')
-// { key: 'handle', values: { scheme: 'https', host: 'www.youtube.com', handle: 'mkbhd' }, ... }
+// {
+//   key: 'handle',
+//   values: { scheme: 'https', host: 'www.youtube.com', handle: 'mkbhd' },
+//   row: { key: 'handle', main: '{scheme}://{host}/@{handle}{/tail*}{?list,listType}' },
+//   isAliasMatch: false,
+//   isExactMatch: false,
+//   isLenientMatch: false,
+// }
 
 youtube.pages.readUrl('https://youtu.be/dQw4w9WgXcQ')
-// { key: 'watch', values: { scheme: 'https', videoId: 'dQw4w9WgXcQ' }, ... }
+// {
+//   key: 'watch',
+//   values: { scheme: 'https', videoId: 'dQw4w9WgXcQ' },
+//   row: { key: 'watch', main: '{scheme}://youtu.be/{videoId}{/tail*}{?list,listType}' },
+//   isAliasMatch: false,
+//   isExactMatch: true,
+//   isLenientMatch: false,
+// }
 ```
 
 ### Write a feed URL
@@ -78,9 +94,15 @@ wordpress.feeds.readUrl('https://alice.wordpress.com/category/news/feed/atom/')
 // {
 //   key: 'category',
 //   values: { scheme: 'https', host: 'alice.wordpress.com', category: ['news'] },
-//   isExactMatch: true,
+//   row: {
+//     key: 'category',
+//     main: '{scheme}://{host}/category{/category*}/feed/atom/',
+//     format: 'atom',
+//     aliases: ['{scheme}://{host}/category{/category*}/?feed=atom'],
+//   },
 //   isAliasMatch: false,
-//   ...
+//   isExactMatch: true,
+//   isLenientMatch: false,
 // }
 
 youtube.feeds.getFeedHint('https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHuAXFkgsw1L7xaCfnd5JJOw')
