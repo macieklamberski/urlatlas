@@ -132,6 +132,10 @@ const refusedPageValues: Array<string> = [
   'https://syndicated.livejournal.com/feed/',
   'https://ic.pics.livejournal.com/alice/12345/original.jpg',
   'https://livejournal.com/',
+  'https://users.livejournal.com',
+  'https://users.livejournal.com/',
+  'https://users.livejournal.com/robots.txt',
+  'https://community.livejournal.com',
   'https://example.com/users/alice/',
   'not-a-url',
 ]

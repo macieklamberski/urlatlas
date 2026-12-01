@@ -38,6 +38,16 @@ const refusedPageValues: Array<string> = [
 ]
 
 describe('megaphone', () => {
+  describe('hosts', () => {
+    it('should list the feed host and the two player hosts', () => {
+      const expected = {
+        exact: ['feeds.megaphone.fm', 'playlist.megaphone.fm', 'player.megaphone.fm'],
+      }
+
+      expect(megaphone.hosts).toEqual(expected)
+    })
+  })
+
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
       const expected: FeedHint = { key: 'megaphone:podcast' }

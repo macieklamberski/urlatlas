@@ -1,4 +1,4 @@
-import { isLocale } from 'trousse'
+import { isAnyOf, isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -11,9 +11,12 @@ const hosts = { tenant: ['estranky.cz', 'estranky.sk'] }
 const assetHostRegex = /^s3[a-z]\.(?:estranky\.(?:cz|sk)|eoldal\.hu)$/i
 
 // The apex and `www` run Estranky itself.
-const pageHosts = {
-  exact: ['estranky.cz', 'estranky.sk', 'www.estranky.cz', 'www.estranky.sk', assetHostRegex],
-  tenant: hosts.tenant,
+const platformHosts = ['estranky.cz', 'estranky.sk', 'www.estranky.cz', 'www.estranky.sk']
+
+const pageHosts = { exact: [...platformHosts, assetHostRegex], tenant: hosts.tenant }
+
+const isPlatformHost = (host: string): boolean => {
+  return isAnyOf(host, platformHosts)
 }
 
 const checks = { language: isLocale }
@@ -74,7 +77,9 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'asset', main: '{scheme}://{host}{/tail*}', checks: { host: assetHostRegex } },
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
-  { key: 'platform', main: '{scheme}://{host}{/tail*}' },
+  { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: isPlatformHost } },
+  // A site on its own domain is known only by its markers, so it reads only on any host.
+  { key: 'site', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const estranky = definePlatform({

@@ -20,6 +20,11 @@ const isJournalHost = (host: string): boolean => {
   return !isAnyOf(host, pathOnlyHosts)
 }
 
+// The users and community hosts name a journal in the path, so their bare host is no journal.
+const isJournalSubdomain = (host: string): boolean => {
+  return !isAnyOf(host, [...pathOnlyHosts, ...hosts.exact])
+}
+
 // A journal name carries no dot, so a dotted segment such as `robots.txt` is a file of the
 // site.
 const checks = { host: isJournalHost, journal: dotlessRegex }
@@ -92,8 +97,12 @@ const pages = pageRows([
   { key: 'journal', main: '{scheme}://users.livejournal.com/{journal}{/tail*}' },
   { key: 'tag', main: '{scheme}://community.livejournal.com/{journal}/tag/{tag}{/tail*}' },
   { key: 'journal', main: '{scheme}://community.livejournal.com/{journal}{/tail*}' },
-  { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
-  { key: 'journal', main: '{scheme}://{host}{/tail*}' },
+  {
+    key: 'tag',
+    main: '{scheme}://{host}/tag/{tag}{/tail*}',
+    checks: { host: isJournalSubdomain },
+  },
+  { key: 'journal', main: '{scheme}://{host}{/tail*}', checks: { host: isJournalSubdomain } },
 ])
 
 const table = defineFeedUrls('livejournal', feeds, {
