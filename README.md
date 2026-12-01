@@ -42,7 +42,7 @@ The values a page read returns go straight into a feed build:
 ```ts
 const page = youtube.pages.readUrl('https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw')
 
-youtube.feeds.getFeedUrl('videos', page.values)
+youtube.feeds.getFeedUrl('videos', { values: page.values })
 // 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuAXFkgsw1L7xaCfnd5JJOw'
 ```
 
@@ -53,6 +53,15 @@ import { substack } from 'urlatlas'
 
 substack.feeds.forSite('https://example.substack.com/p/hello')?.getFeedUrl('newsletter')
 // 'https://example.substack.com/feed'
+```
+
+When a feed comes in several formats, `format` picks one:
+
+```ts
+import { bearblog } from 'urlatlas'
+
+bearblog.feeds.forSite('https://alice.bearblog.dev/')?.getFeedUrl('posts', { format: 'rss' })
+// 'https://alice.bearblog.dev/feed/?type=rss'
 ```
 
 ### Recognize a feed URL
