@@ -4,22 +4,125 @@
 [![npm version](https://img.shields.io/npm/v/urlatlas.svg)](https://www.npmjs.com/package/urlatlas)
 [![license](https://img.shields.io/npm/l/urlatlas.svg)](https://github.com/macieklamberski/urlatlas/blob/main/LICENSE)
 
-Per-platform feed URL knowledge: the feeds a platform serves, the spellings that are one feed, and how to read its URLs.
+A list of URL rules for platforms like YouTube, Substack and WordPress.com. Use it to read a platform's URLs and to build its feed URLs.
 
-## Installation
+Each kind of URL is a table of its own on the platform:
+
+| Kind | What it answers | Since |
+|---|---|---|
+| `pages` | What a page URL points to, as a channel, a profile or a post, and the ids in it | 1.0 |
+| `feeds` | Which feeds a platform serves, how to write their URLs, and which spellings are one feed | 1.0 |
+| `favicons` | Where a platform keeps the icon of a site or a profile | planned for 1.1 |
+| `embeds` | Which player URL plays a video, a track or a post | planned for 1.2 |
+
+## Usage
 
 ```bash
 npm install urlatlas
 ```
 
-## URL patterns
+Every platform is a named export, and `defaultPlatforms` holds all of them.
 
-A table is a [urlmason](https://github.com/macieklamberski/urlmason) table, and its rows write their URLs in urlmason's templates, the syntax of URI Templates, [RFC 6570](https://www.rfc-editor.org/rfc/rfc6570):
+### Read a page URL
+
+```ts
+import { youtube } from 'urlatlas'
+
+youtube.pages.readUrl('https://www.youtube.com/@mkbhd/videos')
+// { key: 'handle', values: { scheme: 'https', host: 'www.youtube.com', handle: 'mkbhd' }, ... }
+
+youtube.pages.readUrl('https://youtu.be/dQw4w9WgXcQ')
+// { key: 'watch', values: { scheme: 'https', videoId: 'dQw4w9WgXcQ' }, ... }
+```
+
+### Write a feed URL
+
+The values a page read returns go straight into a feed build:
+
+```ts
+const page = youtube.pages.readUrl('https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw')
+
+youtube.feeds.getFeedUrl('videos', { values: page.values })
+// 'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFuAXFkgsw1L7xaCfnd5JJOw'
+```
+
+On a platform where every site has its own host, take the feeds of one site:
+
+```ts
+import { substack } from 'urlatlas'
+
+substack.feeds.forSite('https://example.substack.com/p/hello')?.getFeedUrl('newsletter')
+// 'https://example.substack.com/feed'
+```
+
+When a feed comes in several formats, `format` picks one:
+
+```ts
+import { bearblog } from 'urlatlas'
+
+bearblog.feeds.forSite('https://alice.bearblog.dev/')?.getFeedUrl('posts', { format: 'rss' })
+// 'https://alice.bearblog.dev/feed/?type=rss'
+```
+
+### Recognize a feed URL
+
+A hint names the kind of feed a URL is and, where the URL says it, its format. A read adds the values the URL carries:
+
+```ts
+import { wordpress, youtube } from 'urlatlas'
+
+wordpress.feeds.getFeedHint('https://alice.wordpress.com/category/news/feed/atom/')
+// { key: 'wordpress:category', format: 'atom' }
+
+wordpress.feeds.readUrl('https://alice.wordpress.com/category/news/feed/atom/')
+// {
+//   key: 'category',
+//   values: { scheme: 'https', host: 'alice.wordpress.com', category: ['news'] },
+//   isExactMatch: true,
+//   isAliasMatch: false,
+//   ...
+// }
+
+youtube.feeds.getFeedHint('https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHuAXFkgsw1L7xaCfnd5JJOw')
+// { key: 'youtube:shorts' }
+```
+
+### Find the main spelling of a feed URL
+
+One feed often answers at several URLs. `getMainFeedUrl` returns the one spelling a platform uses, so two URLs of the same feed compare equal:
+
+```ts
+import { defaultPlatforms, getMainFeedUrl } from 'urlatlas'
+
+getMainFeedUrl('http://www.alice.blogspot.co.uk/feeds/posts/default', defaultPlatforms)
+// 'https://alice.blogspot.com/feeds/posts/default'
+
+getMainFeedUrl('https://alice.wordpress.com/?feed=rss2', defaultPlatforms)
+// 'https://alice.wordpress.com/feed/'
+
+getMainFeedUrl('https://old.reddit.com/r/rss/.rss?limit=10', defaultPlatforms)
+// 'https://www.reddit.com/r/rss/.rss?limit=10'
+
+getMainFeedUrl('http://Example.substack.com//feed/', defaultPlatforms)
+// 'http://example.substack.com/feed'
+```
+
+### Check whether a URL is on a platform
+
+```ts
+import { substack } from 'urlatlas'
+
+substack.isOwnHost('https://example.substack.com/p/hello') // true
+substack.isOwnHost('https://example.com/') // false
+```
+
+## How it's built
+
+Every platform's URLs are [urlmason](https://github.com/macieklamberski/urlmason) tables, written as URI Templates, [RFC 6570](https://www.rfc-editor.org/rfc/rfc6570):
 
 ```
-https://example.com/{owner}/feed?tag={tag}
-{scheme}://{host}{/base*}/forum{/path*}/feed.xml
-https://example.com/{owner}{/tail*}
+{scheme}://{host}/feed/
+https://www.youtube.com/feeds/videos.xml?channel_id={channelId}
 ```
 
-urlmason's README covers what each placeholder takes, how a value is encoded and how a URL is read back.
+[urlmason's README](https://github.com/macieklamberski/urlmason#readme) covers how a template reads a URL and writes it back.
