@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = {
   exact: ['shows.acast.com', 'play.acast.com', 'embed.acast.com', 'player.acast.com'],
@@ -52,7 +52,7 @@ const playerChecks = { slug: slugRegex }
 
 // player.acast.com answers 302 to embed.acast.com, and the retired player wrote `episodes` in front
 // of the episode. The show rows sit above the episode rows, so `$/{slug}` reads as a show.
-const players = playerRows([
+const players = pageRows([
   {
     key: 'show',
     main: 'https://embed.acast.com/{slug}',

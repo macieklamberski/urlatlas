@@ -3,7 +3,7 @@ import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
@@ -85,7 +85,7 @@ const videoAltQuery = '{&startTime,loop,playlist}'
 // The embed route answers 302 to geo.dailymotion.com/player.html, which answers 403 off
 // Dailymotion's allowlist. The player id `xpiw2`, the one in Dailymotion's documentation, plays
 // anywhere. The video rows sit above the playlist rows, so a video inside a playlist is a video.
-const players = playerRows([
+const players = pageRows([
   {
     key: 'video',
     main: `https://geo.dailymotion.com/player/xpiw2.html?video={id}${videoAltQuery}`,

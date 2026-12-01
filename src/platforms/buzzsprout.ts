@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['buzzsprout.com', 'www.buzzsprout.com'] }
@@ -28,7 +28,7 @@ const playerChecks = { ...checks, episodeId: digitsRegex, slug: dotlessRegex }
 // The player takes `?iframe=true`. The script of the WordPress shortcode names the same player
 // with `.js`. A slug has no dot, so the episode's `.mp3` is no player. A refused value goes to no
 // other spelling, so a `.js` spelling sits above the one without and a slug row above the bare row.
-const players = playerRows([
+const players = pageRows([
   {
     key: 'show',
     main: 'https://www.buzzsprout.com/{podcastId}?iframe=true&tags={tags}',

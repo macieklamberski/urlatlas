@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['captivate.fm'] }
@@ -32,7 +32,7 @@ const pages = pageRows([{ key: 'show', main: 'https://{slug}.captivate.fm{/tail*
 const playerChecks = { id: uuidRegex }
 
 // The player lives on player.captivate.fm, which is no show, by a route word and a uuid.
-const players = playerRows([
+const players = pageRows([
   { key: 'episode', main: 'https://player.captivate.fm/episode/{id}' },
   { key: 'show', main: 'https://player.captivate.fm/show/{id}' },
 ])

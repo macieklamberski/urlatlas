@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows, playerRows } from '../utils/rows.js'
+import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -21,7 +21,7 @@ const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{hand
 
 // The player lives on embed.bsky.app alone, whatever host the post was read on. It answers 400 to
 // a handle and takes a DID.
-const players = playerRows([
+const players = pageRows([
   { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
 ])
 
