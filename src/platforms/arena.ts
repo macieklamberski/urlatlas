@@ -24,7 +24,9 @@ const pages = pageRows([
 
 // The API gives the `medium_` rendition of an avatar, and the same path serves `large_`. An
 // avatar URL ends in a bare cache key, as `?1496713662`, which `{+file}` keeps as written.
+// A profile without an avatar shows the site's share image.
 const favicons = faviconRows([
+  { key: 'placeholder', main: 'https://www.are.na/og-image.png' },
   {
     key: 'api',
     main: 'https://api.are.na/v2/channels/{channel}?per=1',
