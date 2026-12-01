@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['producthunt.com', 'www.producthunt.com'] }
 
@@ -17,8 +18,20 @@ const pages = pageRows([
   { key: 'home', main: 'https://www.producthunt.com{/tail*}' },
 ])
 
+// A product's logo is built from the `logoUuid` of its page. A topic image comes in any shape, and
+// imgix crops it to a square.
+const favicons = faviconRows([
+  { key: 'icon', main: 'https://ph-files.imgix.net/{logoUuid}', isBuildOnly: true },
+  {
+    key: 'icon',
+    main: 'https://ph-files.imgix.net/{image}?fit=crop&w=256&h=256',
+    aliases: ['https://ph-files.imgix.net/{image}{?fit,w,h}'],
+  },
+])
+
 export const producthunt = definePlatform({
   hosts,
   feeds: defineFeedUrls('producthunt', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('producthunt', favicons),
 })

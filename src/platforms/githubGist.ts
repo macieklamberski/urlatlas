@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['gist.github.com'] }
@@ -39,8 +40,11 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
+const favicons = faviconRows([{ key: 'icon', main: 'https://github.com/{username}.png' }])
+
 export const githubGist = definePlatform({
   hosts,
   feeds: defineFeedUrls('github-gist', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('github-gist', favicons),
 })

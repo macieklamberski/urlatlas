@@ -253,4 +253,20 @@ describe('soundcloud', () => {
       expect(soundcloud.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should read an avatar', () => {
+      const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-t500x500.jpg'
+      const expected = 'icon'
+      const key = soundcloud.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should not read the artwork of a track', () => {
+      const value = 'https://i1.sndcdn.com/artworks-000098765432-ghijkl-t500x500.jpg'
+
+      expect(soundcloud.favicons.readUrl(value)).toBeUndefined()
+    })
+  })
 })

@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['lobste.rs'] }
@@ -63,8 +64,13 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+const favicons = faviconRows([
+  { key: 'icon', main: 'https://lobste.rs/avatars/{username}-100.png' },
+])
+
 export const lobsters = definePlatform({
   hosts,
   feeds: defineFeedUrls('lobsters', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('lobsters', favicons),
 })

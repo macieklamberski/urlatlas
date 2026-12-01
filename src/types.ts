@@ -53,6 +53,55 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   ) => Pick<FeedUrlTable<Key, Row>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
 }
 
+// The role of a favicon row: an image URL, a JSON URL that holds the image, or a generic image to
+// refuse.
+export type FaviconKey = 'icon' | 'api' | 'placeholder'
+
+export type FaviconUrlRow<Key extends FaviconKey = FaviconKey> = UrlRow<Key> & {
+  // RFC 6901 JSON Pointers to the image field of an `api` row's response, tried in order.
+  pointers?: Array<string>
+  // The value of an `icon` row that the pointed field fills, where the field holds no URL.
+  value?: string
+}
+
+// The values a build fills its template with, and the variant that picks its row when two rows
+// take the same values.
+export type FaviconBuildOptions = {
+  values?: UrlValues
+  variant?: string
+}
+
+export type FaviconEntry = {
+  uri: string
+  key: FaviconKey
+  pointers?: Array<string>
+  value?: string
+}
+
+// An entry with every spelling a row builds, one spelling as a string.
+export type FaviconSpellings = Omit<FaviconEntry, 'uri'> & {
+  uri: string | Array<string>
+}
+
+export type FaviconUrlTable<Key extends FaviconKey = FaviconKey, Row = FaviconUrlRow<Key>> = {
+  platform: string
+  rows: Array<Row>
+  getFaviconUrl: (key: Key, options?: FaviconBuildOptions) => string | undefined
+  getFaviconEntry: (key: Key, options?: FaviconBuildOptions) => FaviconEntry | undefined
+  getFaviconSpellings: (key: Key, options?: FaviconBuildOptions) => FaviconSpellings | undefined
+  // An image URL an `icon` row reads, written as that row's main URL.
+  getMainFaviconUrl: (url: string) => string | undefined
+  // A table with no hosts, as a self-hosted platform's, reads its `{host}` rows only with
+  // `{ isAnyHost: true }`, so a placeholder check on BookWyrm, Pixelfed or PeerTube passes it.
+  readUrl: (url: string, options?: UrlReadOptions) => UrlMatch<Key, Row> | undefined
+  isOwnHost: (url: string) => boolean
+  forSite: (
+    url: string,
+  ) =>
+    | Pick<FaviconUrlTable<Key, Row>, 'getFaviconUrl' | 'getFaviconEntry' | 'getFaviconSpellings'>
+    | undefined
+}
+
 // The tables of a platform, as its file writes them. A table takes only its own keys, so only a
 // table of no keys stands for every table, and what a table reads comes back under any key.
 export type PlatformBase = {
@@ -68,6 +117,18 @@ export type PlatformBase = {
   pages: AnyUrlTable
   // The player URLs of the platform's embed code, each row one kind of player.
   embeds?: AnyUrlTable
+  // The favicon and avatar URLs of the platform, each row keyed by its role.
+  favicons?: AnyFaviconUrlTable
+}
+
+// Any favicon table. A table takes only its own keys, so only a table of no keys stands for every
+// table, and what a table reads comes back under any key.
+export type AnyFaviconUrlTable = Omit<FaviconUrlTable<never>, 'rows' | 'readUrl'> & {
+  rows: Array<FaviconUrlRow>
+  readUrl: (
+    url: string,
+    options?: UrlReadOptions,
+  ) => UrlMatch<FaviconKey, FaviconUrlRow> | undefined
 }
 
 type AnyUrlTable = Omit<UrlTable<never, UrlRow>, 'rows' | 'readUrl'> & {

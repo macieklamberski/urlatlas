@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['github.com', 'www.github.com'] }
@@ -70,8 +71,15 @@ const pages = pageRows([
   { key: 'repo', main: 'https://github.com/{owner}/{repo}{/tail*}' },
 ])
 
+// An organization's discussions page names the organization `org`.
+const favicons = faviconRows([
+  { key: 'icon', main: 'https://github.com/{owner}.png' },
+  { key: 'icon', main: 'https://github.com/{org}.png', isBuildOnly: true },
+])
+
 export const github = definePlatform({
   hosts,
   feeds: defineFeedUrls('github', feeds, { checks }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
+  favicons: defineFaviconUrls('github', favicons),
 })

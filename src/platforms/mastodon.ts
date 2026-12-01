@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 // Mastodon is self-hosted and known only by its page marker, so nothing in a feed URL names it and
 // the table only builds.
@@ -73,7 +74,17 @@ const pages = pageRows([
   { key: 'profile', main: '{scheme}://{host}/@{username}{/tail*}' },
 ])
 
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: '{scheme}://{host}/api/v1/accounts/lookup?acct={username}',
+    isBuildOnly: true,
+    pointers: ['/avatar'],
+  },
+])
+
 export const mastodon = definePlatform({
   feeds: defineFeedUrls('mastodon', feeds),
   pages: definePageUrls(pages),
+  favicons: defineFaviconUrls('mastodon', favicons),
 })

@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['b.hatena.ne.jp'] }
@@ -68,6 +69,18 @@ const pages = pageRows([
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])
 
+// The CDN redirects a user without an icon, or an unknown name, to a generic image.
+const favicons = faviconRows([
+  {
+    key: 'placeholder',
+    main: 'https://cdn.profile-image.st-hatena.com/default_profile_images/{file}',
+  },
+  {
+    key: 'icon',
+    main: 'https://cdn.profile-image.st-hatena.com/users/{username}/profile_256x256.png',
+  },
+])
+
 export const hatenaBookmark = definePlatform({
   hosts,
   feeds: defineFeedUrls('hatena-bookmark', feeds, { checks, lenient: { trailingSlash: true } }),
@@ -76,4 +89,5 @@ export const hatenaBookmark = definePlatform({
     checks,
     lenient: { trailingSlash: true },
   }),
+  favicons: defineFaviconUrls('hatena-bookmark', favicons),
 })

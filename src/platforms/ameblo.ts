@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['ameblo.jp', 'www.ameblo.jp'] }
 
@@ -35,8 +36,18 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
+// The image server crops a profile image to a square of the size `cpd` names.
+const favicons = faviconRows([
+  {
+    key: 'icon',
+    main: 'https://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
+    aliases: ['https://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
+  },
+])
+
 export const ameblo = definePlatform({
   hosts,
   feeds: defineFeedUrls('ameblo', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
+  favicons: defineFaviconUrls('ameblo', favicons),
 })

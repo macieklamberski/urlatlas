@@ -838,4 +838,13 @@ describe('sourceforge', () => {
       expect(sourceforge.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should build the icon of a project', () => {
+      const value = { project: 'sevenzip' }
+      const expected = 'https://a.fsdn.com/allura/p/sevenzip/icon'
+
+      expect(sourceforge.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
+    })
+  })
 })

@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
@@ -54,8 +55,14 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}/{blogId}' },
 ])
 
+// A blog that does not exist carries a generic image off this host.
+const favicons = faviconRows([
+  { key: 'icon', main: 'https://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
+])
+
 export const naverBlog = definePlatform({
   hosts,
   feeds: defineFeedUrls('naver-blog', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
+  favicons: defineFaviconUrls('naver-blog', favicons),
 })

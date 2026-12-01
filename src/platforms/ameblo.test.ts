@@ -230,4 +230,24 @@ describe('ameblo', () => {
       expect(ameblo.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should write a profile image as its square crop', () => {
+      const value =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg'
+      const expected =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200'
+
+      expect(ameblo.favicons.getMainFaviconUrl(value)).toBe(expected)
+    })
+
+    it('should write a crop of another size as the square crop', () => {
+      const value =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=100'
+      const expected =
+        'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200'
+
+      expect(ameblo.favicons.getMainFaviconUrl(value)).toBe(expected)
+    })
+  })
 })

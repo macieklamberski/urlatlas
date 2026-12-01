@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['are.na', 'www.are.na'] }
 
@@ -21,8 +22,25 @@ const pages = pageRows([
   { key: 'profile', main: 'https://www.are.na/{username}{/tail*}' },
 ])
 
+// The API gives the `medium_` rendition of an avatar, and the same path serves `large_`. An
+// avatar URL ends in a bare cache key, as `?1496713662`, which `{+file}` keeps as written.
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: 'https://api.are.na/v2/channels/{channel}?per=1',
+    isBuildOnly: true,
+    pointers: ['/user/avatar_image/display'],
+  },
+  {
+    key: 'icon',
+    main: 'https://static.avatars.are.na/{id}/large_{+file}',
+    aliases: ['https://static.avatars.are.na/{id}/medium_{+file}'],
+  },
+])
+
 export const arena = definePlatform({
   hosts,
   feeds: defineFeedUrls('arena', feeds),
   pages: definePageUrls(pages),
+  favicons: defineFaviconUrls('arena', favicons),
 })

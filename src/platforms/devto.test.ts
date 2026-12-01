@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { devto } from './devto.js'
@@ -246,6 +246,36 @@ describe('devto', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(devto.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the users API URL of a user', () => {
+      const value = {
+        values: { owner: 'ben' },
+        variant: 'user',
+      }
+      const expected: FaviconEntry = {
+        uri: 'https://dev.to/api/users/by_username?url=ben',
+        key: 'api',
+        pointers: ['/profile_image'],
+      }
+
+      expect(devto.favicons.getFaviconEntry('api', value)).toEqual(expected)
+    })
+
+    it('should build the organizations API URL of an organization', () => {
+      const value = {
+        values: { owner: 'devteam' },
+        variant: 'organization',
+      }
+      const expected: FaviconEntry = {
+        uri: 'https://dev.to/api/organizations/devteam',
+        key: 'api',
+        pointers: ['/profile_image'],
+      }
+
+      expect(devto.favicons.getFaviconEntry('api', value)).toEqual(expected)
     })
   })
 })

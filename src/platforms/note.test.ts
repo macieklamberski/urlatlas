@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry } from '../types.js'
+import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { note } from './note.js'
@@ -291,6 +291,19 @@ describe('note', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(note.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('favicons', () => {
+    it('should build the creators API URL of a user with its pointer', () => {
+      const value = { username: 'info' }
+      const expected: FaviconEntry = {
+        uri: 'https://note.com/api/v2/creators/info',
+        key: 'api',
+        pointers: ['/data/profileImageUrl'],
+      }
+
+      expect(note.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

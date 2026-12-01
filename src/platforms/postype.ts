@@ -1,7 +1,8 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['postype.com', 'www.postype.com'], tenant: ['postype.com'] }
 
@@ -22,6 +23,16 @@ const pages = pageRows([
   { key: 'subdomain', main: '{scheme}://{channel}.{domain}{/tail*}' },
 ])
 
+// The CDN crops to a square only when both sides fit inside the raw file, which is often under
+// 400 pixels on a side. A channel without an avatar carries an image off this host.
+const favicons = faviconRows([
+  {
+    key: 'icon',
+    main: 'https://d3mcojo3jv0dbr.cloudfront.net{/path*}?w=200&h=200',
+    aliases: ['https://d3mcojo3jv0dbr.cloudfront.net{/path*}{?w,h}'],
+  },
+])
+
 export const postype = definePlatform({
   hosts,
   feeds: defineFeedUrls('postype', feeds, {
@@ -29,4 +40,5 @@ export const postype = definePlatform({
     lenient: { trailingSlash: true },
   }),
   pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
+  favicons: defineFaviconUrls('postype', favicons),
 })

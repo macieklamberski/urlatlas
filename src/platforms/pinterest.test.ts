@@ -254,4 +254,20 @@ describe('pinterest', () => {
       expect(pinterest.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should read the default avatar as a placeholder', () => {
+      const value = 'https://s.pinimg.com/images/user/default_280.png'
+      const expected = 'placeholder'
+      const key = pinterest.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should not read an uploaded avatar', () => {
+      const value = 'https://i.pinimg.com/280x280_RS/37/a1/75/37a175e6d2431425576f0b8f81389394.jpg'
+
+      expect(pinterest.favicons.readUrl(value)).toBeUndefined()
+    })
+  })
 })

@@ -300,4 +300,13 @@ describe('tumblr', () => {
       expect(tumblr.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should build the avatar of a blog', () => {
+      const value = { blog: 'staff' }
+      const expected = 'https://api.tumblr.com/v2/blog/staff/avatar/512'
+
+      expect(tumblr.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
+    })
+  })
 })

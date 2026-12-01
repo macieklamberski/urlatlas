@@ -1,8 +1,9 @@
 import { isAnyOf } from 'trousse'
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const mirrorHosts = ['old.reddit.com', 'new.reddit.com']
@@ -235,8 +236,26 @@ const pages = pageRows([
   },
 ])
 
+// A subreddit without a community icon has an `icon_img`, and a user without one a Snoovatar.
+const favicons = faviconRows([
+  {
+    key: 'api',
+    main: 'https://www.reddit.com/r/{subreddit}/about.json',
+    isBuildOnly: true,
+    pointers: ['/data/community_icon', '/data/icon_img'],
+  },
+  {
+    key: 'api',
+    main: 'https://www.reddit.com/user/{username}/about.json',
+    isBuildOnly: true,
+    pointers: ['/data/icon_img', '/data/snoovatar_img'],
+  },
+  { key: 'icon', main: 'https://styles.redditmedia.com{/path*}' },
+])
+
 export const reddit = definePlatform({
   hosts,
   feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
   pages: definePageUrls(pages, { hosts }),
+  favicons: defineFaviconUrls('reddit', favicons),
 })

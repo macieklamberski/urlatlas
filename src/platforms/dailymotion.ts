@@ -1,9 +1,10 @@
 import { isLocale, isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
+import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
@@ -76,6 +77,26 @@ const pages = pageRows([
   },
 ])
 
+const imageHosts = { exact: [/^s\d+\.dmcdn\.net$/] }
+
+// An account without an avatar gets the generic silhouette under /d/.
+const favicons = faviconRows([
+  { key: 'placeholder', main: '{scheme}://{host}/d/{image}/{size}' },
+  {
+    key: 'api',
+    main: 'https://api.dailymotion.com/user/{username}?fields=avatar_720_url',
+    isBuildOnly: true,
+    pointers: ['/avatar_720_url'],
+  },
+  // The API answers with the literal key `owner.avatar_720_url`, not a nested owner.
+  {
+    key: 'api',
+    main: 'https://api.dailymotion.com/playlist/{id}?fields=owner.avatar_720_url',
+    isBuildOnly: true,
+    pointers: ['/owner.avatar_720_url'],
+  },
+])
+
 // The parameters a video player keeps: where it starts, whether it loops, and the playlist it
 // plays in.
 const videoQuery = '{?startTime,loop,playlist}'
@@ -126,4 +147,5 @@ export const dailymotion = definePlatform({
   feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true } }),
   embeds: defineTable(embeds, embedOptions),
+  favicons: defineFaviconUrls('dailymotion', favicons, { hosts: imageHosts }),
 })

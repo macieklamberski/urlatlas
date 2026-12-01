@@ -446,4 +446,28 @@ describe('medium', () => {
       expect(medium.pages.readUrl(value)).toBeUndefined()
     })
   })
+
+  describe('favicons', () => {
+    it('should read a square image', () => {
+      const value = 'https://cdn-images-1.medium.com/fit/c/150/150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg'
+      const expected = 'icon'
+      const key = medium.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should not read an image that is not square', () => {
+      const value = 'https://cdn-images-1.medium.com/fit/c/300/100/0*def456.jpeg'
+
+      expect(medium.favicons.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read the wordmark as a placeholder', () => {
+      const value = 'https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png'
+      const expected = 'placeholder'
+      const key = medium.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+  })
 })
