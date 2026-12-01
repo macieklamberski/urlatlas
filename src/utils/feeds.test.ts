@@ -1758,9 +1758,9 @@ describe('defineFeedUrls', () => {
         expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
 
-      it('should keep the escape of a reserved character', () => {
+      it('should decode the escape of a character a segment allows', () => {
         const value = { path: 'docs/%40alice' }
-        const expected = 'https://www.example.com/docs/%40alice/feed'
+        const expected = 'https://www.example.com/docs/@alice/feed'
 
         expect(pathFeeds.getFeedUrl('folder', { values: value })).toBe(expected)
       })
