@@ -110,14 +110,10 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'alice', domain: 'bearblog.dev', tag: 'tips', scheme: 'https' },
   ],
-  [
-    'https://www.alice.bearblog.dev',
-    'blog',
-    { blog: 'alice', domain: 'bearblog.dev', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.bearblog.dev',
   'https://example.com/',
   'https://blog.example.bearblog.dev',
   'https://example.com',

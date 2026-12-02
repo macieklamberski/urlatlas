@@ -103,7 +103,11 @@ const pages = pageRows([
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
 
-const table = defineFeedUrls('omeka', feeds, { hosts, checks })
+const table = defineFeedUrls('omeka', feeds, {
+  hosts,
+  checks,
+  lenient: { tenantWww: true },
+})
 
 // Omeka drops the page, the search button and the output from the browse query when it prints a
 // feed link, and a sorted feed stays the items feed. Any other parameter filters the items:
@@ -131,6 +135,6 @@ export const omeka = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { textCase: true },
+    lenient: { textCase: true, tenantWww: true },
   }),
 })

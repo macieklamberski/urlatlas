@@ -24,14 +24,10 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'alice', domain: 'blogia.com', scheme: 'http' },
   ],
-  [
-    'https://www.alice.blogia.com/',
-    'blog',
-    { blog: 'alice', domain: 'blogia.com', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.blogia.com/',
   'https://blogia.com/',
   'https://www.blogia.com/',
   'https://example.com/',

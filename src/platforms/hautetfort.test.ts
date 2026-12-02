@@ -20,7 +20,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'hautetfort:posts', format: 'atom' },
   ],
   ['http://dave.blogspirit-business.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
-  ['http://www.alice.hautetfort.com/index.rss', { key: 'hautetfort:posts', format: 'rss' }],
 ]
 
 const feedMainUrls = [
@@ -88,19 +87,11 @@ const pageCases: Array<PageCase> = [
     'blog',
     { blog: 'carol', domain: 'blogspirit.com', scheme: 'http' },
   ],
-  [
-    'https://www.alice.hautetfort.com/',
-    'blog',
-    { blog: 'alice', domain: 'hautetfort.com', scheme: 'https' },
-  ],
-  [
-    'https://www.alice.blogspirit.com/',
-    'blog',
-    { blog: 'alice', domain: 'blogspirit.com', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.blogspirit.com/',
+  'https://www.alice.hautetfort.com/',
   'https://www.hautetfort.com/',
   'https://www.hautetfort.com/explore/posts/tag/graveyard',
   'https://www.blogspirit.com/en/index.php',

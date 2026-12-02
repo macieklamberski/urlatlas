@@ -50,6 +50,7 @@ const pageCases: Array<PageCase> = [
   ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
   ['https://zenn.dev/', 'home', {}],
   ['https://zenn.dev', 'home', {}],
+  ['https://zenn.dev/alice99/', 'user', { username: 'alice99' }],
 ]
 
 const refusedPageValues: Array<string> = [

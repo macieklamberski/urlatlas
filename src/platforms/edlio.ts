@@ -31,6 +31,14 @@ const pages = pageRows([{ key: 'class', main: '{scheme}://{host}/apps/classes/{c
 
 export const edlio = definePlatform({
   hosts,
-  feeds: defineFeedUrls('edlio', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds: defineFeedUrls('edlio', feeds, {
+    hosts,
+    checks,
+    lenient: { tenantWww: true },
+  }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { textCase: true, tenantWww: true },
+  }),
 })

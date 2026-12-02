@@ -67,14 +67,10 @@ const pageCases: Array<PageCase> = [
     'club',
     { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
   ],
-  [
-    'https://www.exampleclub.web.sportadmin.se/start/?ID=2001',
-    'club',
-    { host: 'exampleclub.web.sportadmin.se', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.exampleclub.web.sportadmin.se/start/?ID=2001',
   'https://web.sportadmin.se/',
   'https://www.web.sportadmin.se/',
   'https://example.com/?SID=1002',

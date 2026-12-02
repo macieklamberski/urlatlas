@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
-  ['https://www.alice.eklablog.com/rss', { key: 'eklablog:posts' }],
 ]
 
 const feedMainUrls = [
@@ -21,7 +20,6 @@ const feedMainUrls = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.eklablog.com/rss/', 'https://alice.eklablog.com/rss'],
-  ['https://www.alice.eklablog.com/rss', 'https://alice.eklablog.com/rss'],
 ]
 
 const feedLeftAloneUrls = [
@@ -47,11 +45,6 @@ const pageCases: Array<PageCase> = [
   ['http://alice.eklablog.com/', 'blog', { blog: 'alice', domain: 'eklablog.com', scheme: 'http' }],
   ['https://eklablog.com/', 'platform', { host: 'eklablog.com', scheme: 'https' }],
   ['https://www.eklablog.com/', 'platform', { host: 'www.eklablog.com', scheme: 'https' }],
-  [
-    'https://www.alice.eklablog.com/',
-    'blog',
-    { blog: 'alice', domain: 'eklablog.com', scheme: 'https' },
-  ],
   ['https://connect.eklablog.com/fr/login', 'connect', { scheme: 'https' }],
   ['https://connect.eklablog.com/ping/123456/isConnected', 'connect', { scheme: 'https' }],
 ]

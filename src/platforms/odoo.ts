@@ -30,6 +30,14 @@ const pages = pageRows([
 
 export const odoo = definePlatform({
   hosts,
-  feeds: defineFeedUrls('odoo', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds: defineFeedUrls('odoo', feeds, {
+    hosts,
+    checks,
+    lenient: { trailingSlash: true, tenantWww: true },
+  }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { textCase: true, tenantWww: true },
+  }),
 })

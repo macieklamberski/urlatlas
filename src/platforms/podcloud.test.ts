@@ -28,10 +28,10 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.lepodcast.fr', scheme: 'https' },
   ],
   ['http://alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'http' }],
-  ['https://www.alice.lepodcast.fr/', 'show', { host: 'alice.lepodcast.fr', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.lepodcast.fr/',
   'https://lepodcast.fr/',
   'https://www.lepodcast.fr/',
   'https://a.b.lepodcast.fr/',

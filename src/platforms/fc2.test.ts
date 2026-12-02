@@ -24,7 +24,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.blog.fc2.com/?xml&utag=travel', { key: 'fc2:tag' }],
   ['https://alice.fc2.net/?utag=travel&xml', { key: 'fc2:tag' }],
   ['http://alice.blog26.fc2.com/?xml&utag=travel', { key: 'fc2:tag' }],
-  ['https://www.alice.blog.fc2.com/?xml', { key: 'fc2:posts' }],
 ]
 
 const feedBuildCases: Array<[Fc2Key, UrlValues, string]> = [
@@ -39,7 +38,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.blog.fc2.com/?xml=', 'https://alice.blog.fc2.com/?xml'],
   ['http://alice.blog26.fc2.com/?xml=', 'http://alice.blog26.fc2.com/?xml'],
   ['https://alice.blog26.fc2.com/?comment=&xml=', 'https://alice.blog26.fc2.com/?xml&comment'],
-  ['https://www.alice.blog.fc2.com/?xml', 'https://alice.blog.fc2.com/?xml'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -77,11 +75,11 @@ const pageCases: Array<PageCase> = [
     'tag',
     { host: 'example.fc2.net', tag: 'example', scheme: 'https' },
   ],
-  ['https://www.someone.blog.fc2.com/', 'blog', { host: 'someone.blog.fc2.com', scheme: 'https' }],
-  ['https://www.someone.fc2.net/', 'blog', { host: 'someone.fc2.net', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.someone.fc2.net/',
+  'https://www.someone.blog.fc2.com/',
   'https://www.blog.fc2.com/',
   'https://blog.fc2.com/',
   'http://someone.blog126.fc2blog.us/',

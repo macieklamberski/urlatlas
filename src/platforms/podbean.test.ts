@@ -31,10 +31,10 @@ const pageCases: Array<PageCase> = [
   ['http://alice.podbean.com/e/some-episode', 'podcast', { show: 'alice' }],
   ['https://feed.podbean.com/myshow/feed.xml', 'feedHost', {}],
   ['https://feed.podbean.com', 'feedHost', {}],
-  ['https://www.example.podbean.com/', 'podcast', { show: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.podbean.com/',
   'https://podbean.com/',
   'https://www.podbean.com/',
   'https://blog.example.podbean.com/',

@@ -10,13 +10,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
   ['http://alice-podcast.jellypod.com/rss/', { key: 'jellypod:podcast' }],
-  ['https://www.alice-podcast.jellypod.com/rss', { key: 'jellypod:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.jellypod.com/rss/', 'https://alice-podcast.jellypod.com/rss'],
   ['http://alice-podcast.jellypod.com/rss/', 'http://alice-podcast.jellypod.com/rss'],
-  ['https://www.alice-podcast.jellypod.com/rss', 'https://alice-podcast.jellypod.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -43,14 +41,10 @@ const pageCases: Array<PageCase> = [
     'show',
     { host: 'alice-podcast.jellypod.com', scheme: 'https' },
   ],
-  [
-    'https://www.alice-podcast.jellypod.com/',
-    'show',
-    { host: 'alice-podcast.jellypod.com', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice-podcast.jellypod.com/',
   'https://jellypod.com/',
   'https://www.jellypod.com/',
   'https://example.com/',

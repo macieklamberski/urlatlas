@@ -101,6 +101,7 @@ const pageCases: Array<PageCase> = [
     { username: 'carolshots', model: 'SC-04F' },
   ],
   ['https://f.hatena.ne.jp/alice_photos/20201010101010', 'user', { username: 'alice_photos' }],
+  ['https://f.hatena.ne.jp/alice/anime/rss/', 'folder', { username: 'alice', folder: 'anime' }],
 ]
 
 const refusedPageValues: Array<string> = [

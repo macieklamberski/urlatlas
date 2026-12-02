@@ -139,6 +139,16 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+  [
+    'https://denver.bubblelife.com/community/denver_ireporter/library/35828711/type/rssinfo/',
+    'library-rssinfo',
+    {
+      host: 'denver.bubblelife.com',
+      community: 'denver_ireporter',
+      id: '35828711',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

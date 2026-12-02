@@ -23,10 +23,10 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.canalblog.com', scheme: 'https' },
   ],
   ['http://alice.canalblog.com/', 'blog', { host: 'alice.canalblog.com', scheme: 'http' }],
-  ['https://www.alice.canalblog.com/', 'blog', { host: 'alice.canalblog.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.canalblog.com/',
   'https://www.canalblog.com/',
   'https://canalblog.com/',
   'https://example.com/',

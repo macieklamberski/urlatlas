@@ -438,6 +438,11 @@ const pageCases: Array<PageCase> = [
     'user',
     { host: 'www.reddit.com', username: 'alice', extension: 'rss', scheme: 'https' },
   ],
+  [
+    'https://www.reddit.com/new/',
+    'site-sort',
+    { host: 'www.reddit.com', sort: 'new', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

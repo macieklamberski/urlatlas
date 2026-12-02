@@ -28,12 +28,14 @@ const pages = pageRows([
     aliases: ['{scheme}://{blog}.{domain}/{postId}.html'],
     checks: { postId: digitsRegex },
   },
+  // A tag can hold a slash, so a trailing slash takes a row of its own to stay out of the tag.
+  { key: 'tag', main: '{scheme}://{blog}.{domain}/tag/{+tag}/' },
   { key: 'tag', main: '{scheme}://{blog}.{domain}/tag/{+tag}' },
   { key: 'tag', main: '{scheme}://{blog}.{domain}?tag={tag}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
-const pageTable = definePageUrls(pages, { hosts, lenient: { textCase: true } })
+const pageTable = definePageUrls(pages, { hosts, lenient: { textCase: true, trailingSlash: true } })
 
 // A tag path writes a space as `+`, and the tag feed names the tag in the query.
 const readPageUrl = (url: string, options?: UrlReadOptions) => {

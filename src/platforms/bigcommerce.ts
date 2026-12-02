@@ -224,6 +224,14 @@ const pages = pageRows([
 
 export const bigcommerce = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bigcommerce', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds: defineFeedUrls('bigcommerce', feeds, {
+    hosts,
+    checks,
+    lenient: { tenantWww: true },
+  }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { textCase: true, tenantWww: true },
+  }),
 })

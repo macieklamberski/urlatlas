@@ -54,7 +54,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'redmine:changes' },
   ],
   ['https://example.plan.io/projects/acme/boards.atom', { key: 'redmine:boards' }],
-  ['https://www.example.plan.io/news.atom', { key: 'redmine:news' }],
 ]
 
 const pageCases: Array<PageCase> = [

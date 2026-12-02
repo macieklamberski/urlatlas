@@ -15,7 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.tumblr.com/?format=rss', { key: 'tumblr:theme-posts' }],
   ['https://example.tumblr.com/podcast', { key: 'tumblr:podcast' }],
   ['https://example.tumblr.com/podcast/rss', { key: 'tumblr:podcast' }],
-  ['https://www.example.tumblr.com/rss', { key: 'tumblr:posts' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -30,10 +29,10 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.tumblr.com/Blog/view/example', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://www.tumblr.com/blog/view', 'blog', { scheme: 'https', blog: 'blog' }],
-  ['https://www.example.tumblr.com/', 'blog', { blog: 'example', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.tumblr.com/',
   'https://tumblr.com',
   'https://www.tumblr.com/',
   'https://www.tumblr.com/robots.txt',
@@ -281,13 +280,6 @@ describe('tumblr', () => {
       const value = 'https://example.tumblr.com/podcast'
 
       expect(getMainFeedUrl(value, [tumblr])).toBe(value)
-    })
-
-    it('should drop www in front of a blog', () => {
-      const value = 'https://www.example.tumblr.com/rss'
-      const expected = 'https://example.tumblr.com/rss'
-
-      expect(getMainFeedUrl(value, [tumblr])).toBe(expected)
     })
   })
 

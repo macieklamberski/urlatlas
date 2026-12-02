@@ -15,7 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.webnode.page/rss/blog.xml', { key: 'webnode:section' }],
   ['http://example.webnode.cz/rss/aktuality.xml', { key: 'webnode:section' }],
   ['https://example.webnode.sk/rss/aktualne.xml', { key: 'webnode:section' }],
-  ['https://www.example.webnode.page/rss/all.xml', { key: 'webnode:articles' }],
 ]
 
 const feedMainUrlCases = ['https://example.com/rss/all.xml']

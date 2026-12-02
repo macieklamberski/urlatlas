@@ -26,13 +26,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://carol1.micro.blog/archive/index.json', { key: 'microblog:archive' }],
   ['https://alice.micro.blog/photos/index.json', { key: 'microblog:photos' }],
-  ['https://www.alice.micro.blog/feed.xml', { key: 'microblog:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.micro.blog/replies.xml', 'https://alice.micro.blog/feed.xml'],
   ['http://alice.micro.blog/replies.xml', 'http://alice.micro.blog/feed.xml'],
-  ['https://www.alice.micro.blog/feed.xml', 'https://alice.micro.blog/feed.xml'],
 ]
 
 const pageCases: Array<PageCase> = [

@@ -88,6 +88,11 @@ const pageCases: Array<PageCase> = [
     'post',
     { host: 'blog.naver.com', blogId: 'prologue', logNo: '223000000000', scheme: 'https' },
   ],
+  [
+    'https://blog.naver.com/prologue/',
+    'blog',
+    { host: 'blog.naver.com', blogId: 'prologue', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

@@ -25,7 +25,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.myshopify.com/collections/collections/blue.atom',
     { key: 'shopify:collection-tag' },
   ],
-  ['https://www.example.myshopify.com/blogs/news.atom', { key: 'shopify:blog' }],
 ]
 
 const feedLeftAloneUrls = ['http://example.myshopify.com/blogs/journal.atom/']

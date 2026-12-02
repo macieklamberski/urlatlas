@@ -36,15 +36,11 @@ const pageCases: Array<PageCase> = [
     { show: 'alice@example.org' },
   ],
   ['https://www.podomatic.com/podcasts/Example-Show', 'podcast', { show: 'Example-Show' }],
-  [
-    'https://www.example.podomatic.com/',
-    'podcast',
-    { show: 'example', domain: 'podomatic.com', scheme: 'https' },
-  ],
   ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.podomatic.com/',
   'https://www.podomatic.com/podcasts',
   'https://example.com/podcasts/example-show',
   'not-a-url',

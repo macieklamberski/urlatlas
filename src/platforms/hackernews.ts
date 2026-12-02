@@ -24,5 +24,5 @@ const pages = pageRows([
 export const hackernews = definePlatform({
   hosts,
   feeds: defineFeedUrls('hackernews', feeds),
-  pages: definePageUrls(pages, { lenient: { textCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true, trailingSlash: true } }),
 })

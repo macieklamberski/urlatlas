@@ -14,7 +14,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
   ['http://example.exblog.jp/i12/index.xml', { key: 'exblog:category', format: 'rss' }],
   ['http://example.exblog.jp/i12/atom.xml', { key: 'exblog:category', format: 'atom' }],
-  ['https://www.example.exblog.jp/index.xml', { key: 'exblog:posts', format: 'rss' }],
 ]
 
 const feedMainUrls = [

@@ -64,6 +64,11 @@ const pageCases: Array<PageCase> = [
   ['https://example.weebly.com/Blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['https://example.weebly.com/BLOG/feed', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['http://alice.weebly.com/5', 'page', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],
+  [
+    'https://example.weebly.com/articles/',
+    'page',
+    { host: 'example.weebly.com', page: 'articles', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
