@@ -268,5 +268,25 @@ describe('soundcloud', () => {
 
       expect(soundcloud.favicons.readUrl(value)).toBeUndefined()
     })
+
+    it('should write a large avatar at 500 pixels', () => {
+      const value = 'https://i1.sndcdn.com/avatars-1jBSOhYXPHd4flnl-arz4BA-large.jpg'
+      const expected = 'https://i1.sndcdn.com/avatars-1jBSOhYXPHd4flnl-arz4BA-t500x500.jpg'
+
+      expect(soundcloud.favicons.getMainFaviconUrl(value)).toBe(expected)
+    })
+
+    it('should keep a 500 pixel avatar as written', () => {
+      const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-t500x500.jpg'
+
+      expect(soundcloud.favicons.getMainFaviconUrl(value)).toBe(value)
+    })
+
+    it('should keep an original avatar as written', () => {
+      const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-original.png'
+
+      expect(soundcloud.favicons.getMainFaviconUrl(value)).toBe(value)
+      expect(soundcloud.favicons.readUrl(value)?.key).toBe('icon')
+    })
   })
 })
