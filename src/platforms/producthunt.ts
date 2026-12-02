@@ -32,6 +32,6 @@ const favicons = faviconRows([
 export const producthunt = definePlatform({
   hosts,
   feeds: defineFeedUrls('producthunt', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
   favicons: defineFaviconUrls('producthunt', favicons),
 })

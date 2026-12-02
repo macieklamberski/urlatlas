@@ -116,5 +116,5 @@ const pages = pageRows([
 export const launchpad = definePlatform({
   hosts,
   feeds: defineFeedUrls('launchpad', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

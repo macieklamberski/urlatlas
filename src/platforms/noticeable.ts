@@ -44,6 +44,6 @@ export const noticeable = definePlatform({
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     checks,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

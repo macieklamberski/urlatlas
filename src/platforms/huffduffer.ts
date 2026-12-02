@@ -84,5 +84,5 @@ export const huffduffer = definePlatform({
     lenient: { valueCase: ['username'] },
     checks,
   }),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

@@ -141,5 +141,5 @@ export const forumotion = definePlatform({
     hosts: { tenant: hosts.tenant },
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

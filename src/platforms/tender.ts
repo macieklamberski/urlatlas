@@ -55,6 +55,6 @@ export const tender = definePlatform({
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     checks,
-    lenient: { fixedCase: true, trailingSlash: true },
+    lenient: { textCase: true, trailingSlash: true },
   }),
 })

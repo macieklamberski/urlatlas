@@ -256,6 +256,6 @@ export const insanejournal = definePlatform({
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
     checks,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

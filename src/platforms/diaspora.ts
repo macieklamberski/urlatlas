@@ -20,5 +20,5 @@ const pages = pageRows([
 
 export const diaspora = definePlatform({
   feeds: defineFeedUrls('diaspora', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

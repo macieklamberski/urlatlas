@@ -30,6 +30,6 @@ export const zenfolio = definePlatform({
   feeds: defineFeedUrls('zenfolio', feeds, { hosts }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

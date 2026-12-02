@@ -34,5 +34,5 @@ const pages = pageRows([
 export const rubygems = definePlatform({
   hosts,
   feeds: defineFeedUrls('rubygems', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

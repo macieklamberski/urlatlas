@@ -120,7 +120,7 @@ const readUrl = (url: string, options?: UrlReadOptions) => {
   return readPlusAsSpace(table.readUrl(url, options), valueNames)
 }
 
-const pageTable = definePageUrls(pages, { hosts, lenient: { fixedCase: true } })
+const pageTable = definePageUrls(pages, { hosts, lenient: { textCase: true } })
 
 const readPageUrl = (url: string, options?: UrlReadOptions) => {
   return readPlusAsSpace(pageTable.readUrl(url, options), valueNames)

@@ -62,6 +62,6 @@ const favicons = faviconRows([
 export const goodreads = definePlatform({
   hosts,
   feeds: defineFeedUrls('goodreads', feeds),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
   favicons: defineFaviconUrls('goodreads', favicons),
 })

@@ -89,7 +89,7 @@ export const hatenaBookmark = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
   favicons: defineFaviconUrls('hatena-bookmark', favicons),
 })

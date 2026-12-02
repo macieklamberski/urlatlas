@@ -53,6 +53,6 @@ export const webtoons = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
 })

@@ -37,5 +37,5 @@ export const legistar = definePlatform({
     lenient: { valueCase: ['guid'], ampersandEntity: true },
     checks,
   }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

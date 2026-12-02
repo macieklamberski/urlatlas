@@ -26,5 +26,5 @@ const pages = pageRows([
 export const art19 = definePlatform({
   hosts,
   feeds: defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

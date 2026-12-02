@@ -55,6 +55,6 @@ const favicons = faviconRows([
 export const ameblo = definePlatform({
   hosts,
   feeds: defineFeedUrls('ameblo', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
   favicons: defineFaviconUrls('ameblo', favicons),
 })

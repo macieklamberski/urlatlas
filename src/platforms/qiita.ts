@@ -43,5 +43,5 @@ const pages = pageRows([
 export const qiita = definePlatform({
   hosts,
   feeds: defineFeedUrls('qiita', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

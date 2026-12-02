@@ -23,7 +23,7 @@ export const bing = definePlatform({
   hosts,
   feeds: defineFeedUrls('bing', feeds, {
     hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, textCase: true } }),
 })

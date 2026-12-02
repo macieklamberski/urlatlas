@@ -26,6 +26,6 @@ export const ocnk = definePlatform({
   feeds: defineFeedUrls('ocnk', feeds, { hosts }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

@@ -34,5 +34,5 @@ const pages = pageRows([
 export const viabloga = definePlatform({
   hosts,
   feeds: defineFeedUrls('viabloga', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

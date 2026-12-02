@@ -30,6 +30,6 @@ export const bigCartel = definePlatform({
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     checks,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

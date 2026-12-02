@@ -20,5 +20,5 @@ const pages = pageRows([
 
 export const friendica = definePlatform({
   feeds: defineFeedUrls('friendica', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

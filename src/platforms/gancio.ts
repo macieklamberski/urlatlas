@@ -24,5 +24,5 @@ const pages = pageRows([
 
 export const gancio = definePlatform({
   feeds: defineFeedUrls('gancio', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

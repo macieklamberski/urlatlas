@@ -24,5 +24,5 @@ const pages = pageRows([
 
 export const publii = definePlatform({
   feeds: defineFeedUrls('publii', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

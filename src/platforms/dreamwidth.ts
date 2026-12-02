@@ -88,5 +88,5 @@ const getJournalValues = (values: UrlValues): UrlValues => {
 export const dreamwidth = definePlatform({
   hosts,
   feeds: withFeedBuildHooks(table, { values: getJournalValues }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

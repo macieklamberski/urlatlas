@@ -40,7 +40,7 @@ export const parsiblog = definePlatform({
   hosts,
   feeds: defineFeedUrls('parsiblog', feeds, {
     hosts,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
   pages: definePageUrls(pages, { hosts }),
 })

@@ -113,5 +113,5 @@ const pages = pageRows([
 
 export const typecho = definePlatform({
   feeds: defineFeedUrls('typecho', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

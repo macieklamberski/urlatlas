@@ -37,7 +37,7 @@ export const bubblelife = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { valueCase: ['community'], fixedCase: true },
+    lenient: { valueCase: ['community'], textCase: true },
     isWwwTenant: true,
   }),
 })

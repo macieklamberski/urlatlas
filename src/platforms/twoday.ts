@@ -33,7 +33,7 @@ export const twoday = definePlatform({
   hosts,
   feeds: defineFeedUrls('twoday', feeds, {
     hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })

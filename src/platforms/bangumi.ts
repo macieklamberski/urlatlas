@@ -32,5 +32,5 @@ const pages = pageRows([
 export const bangumi = definePlatform({
   hosts,
   feeds: defineFeedUrls('bangumi', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })

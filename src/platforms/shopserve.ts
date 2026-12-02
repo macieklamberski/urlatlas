@@ -12,5 +12,5 @@ const pages = pageRows([{ key: 'asset', main: '{scheme}://{host}{/base*}/hpgen/H
 
 export const shopserve = definePlatform({
   feeds: defineFeedUrls('shopserve', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

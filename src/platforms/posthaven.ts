@@ -21,5 +21,5 @@ const pages = pageRows([
 export const posthaven = definePlatform({
   hosts,
   feeds: defineFeedUrls('posthaven', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })
