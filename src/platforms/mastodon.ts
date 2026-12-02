@@ -85,6 +85,6 @@ const favicons = faviconRows([
 
 export const mastodon = definePlatform({
   feeds: defineFeedUrls('mastodon', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
   favicons: defineFaviconUrls('mastodon', favicons),
 })

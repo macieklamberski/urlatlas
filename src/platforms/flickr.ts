@@ -401,6 +401,6 @@ export const flickr = definePlatform({
   pages: definePageUrls(pages, {
     hosts: { exact: feedHosts },
     checks,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
 })

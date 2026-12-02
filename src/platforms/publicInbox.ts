@@ -43,5 +43,5 @@ const pages = pageRows([
 export const publicInbox = definePlatform({
   hosts,
   feeds: defineFeedUrls('public-inbox', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

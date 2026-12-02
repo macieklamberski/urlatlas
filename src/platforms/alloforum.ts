@@ -41,6 +41,6 @@ export const alloforum = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks: pageChecks,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

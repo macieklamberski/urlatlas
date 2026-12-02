@@ -27,5 +27,5 @@ const pages = pageRows([
 export const pagecord = definePlatform({
   hosts,
   feeds: defineFeedUrls('pagecord', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })

@@ -34,5 +34,5 @@ const pages = pageRows([
 export const niconico = definePlatform({
   hosts,
   feeds: defineFeedUrls('niconico', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

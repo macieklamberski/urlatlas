@@ -51,5 +51,5 @@ const pages = pageRows([
 export const tischtennislive = definePlatform({
   hosts,
   feeds: defineFeedUrls('tischtennislive', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

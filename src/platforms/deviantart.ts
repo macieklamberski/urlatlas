@@ -107,7 +107,7 @@ const getAvatarValues = (values: UrlValues): UrlValues => {
 export const deviantart = definePlatform({
   hosts,
   feeds: defineFeedUrls('deviantart', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
   favicons: withFaviconBuildHooks(defineFaviconUrls('deviantart', favicons), {
     values: getAvatarValues,
   }),

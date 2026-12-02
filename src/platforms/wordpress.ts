@@ -234,7 +234,7 @@ export const wordpressSitePages = pageRows([
 // The checks and the marks of a page table that reads WordPress's page rows.
 export const wordpressPageOptions = {
   checks: pageChecks,
-  lenient: { fixedCase: true, trailingSlash: true },
+  lenient: { textCase: true, trailingSlash: true },
 }
 
 // An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. On

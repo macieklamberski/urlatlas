@@ -23,5 +23,5 @@ const pages = pageRows([
 export const exblog = definePlatform({
   hosts,
   feeds: defineFeedUrls('exblog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

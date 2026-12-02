@@ -108,6 +108,6 @@ const getSortValues = (values: UrlValues): UrlValues => {
 
 export const lemmy = definePlatform({
   feeds: withFeedBuildHooks(table, { values: getSortValues }),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
   favicons: defineFaviconUrls('lemmy', favicons),
 })

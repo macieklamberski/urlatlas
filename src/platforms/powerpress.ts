@@ -13,5 +13,5 @@ const pages = pageRows([
 
 export const powerpress = definePlatform({
   feeds: defineFeedUrls('powerpress', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

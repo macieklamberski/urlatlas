@@ -39,5 +39,5 @@ const pages = pageRows([
 export const webnode = definePlatform({
   hosts,
   feeds: defineFeedUrls('webnode', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

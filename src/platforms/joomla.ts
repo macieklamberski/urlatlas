@@ -47,5 +47,5 @@ const pages = pageRows([
 
 export const joomla = definePlatform({
   feeds: defineFeedUrls('joomla', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

@@ -22,5 +22,5 @@ const pages = pageRows([
 
 export const castopod = definePlatform({
   feeds: defineFeedUrls('castopod', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

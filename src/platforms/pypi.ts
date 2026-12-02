@@ -25,5 +25,5 @@ const pages = pageRows([
 export const pypi = definePlatform({
   hosts,
   feeds: defineFeedUrls('pypi', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

@@ -48,7 +48,7 @@ export const githubGist = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
   favicons: defineFaviconUrls('github-gist', favicons),
 })

@@ -80,6 +80,6 @@ const favicons = faviconRows([
 export const github = definePlatform({
   hosts,
   feeds: defineFeedUrls('github', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, textCase: true } }),
   favicons: defineFaviconUrls('github', favicons),
 })

@@ -30,5 +30,5 @@ const pages = pageRows([
 
 export const plone = definePlatform({
   feeds: defineFeedUrls('plone', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true, trailingSlash: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true, trailingSlash: true } }),
 })

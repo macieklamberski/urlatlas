@@ -40,5 +40,5 @@ const pages = pageRows([
 export const fc2 = definePlatform({
   hosts,
   feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
-  pages: definePageUrls(pages, { ...options, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
 })

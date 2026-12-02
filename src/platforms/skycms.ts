@@ -30,5 +30,5 @@ const pages = pageRows([
 
 export const skycms = definePlatform({
   feeds: defineFeedUrls('skycms', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

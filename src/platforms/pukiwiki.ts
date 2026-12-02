@@ -26,5 +26,5 @@ const pages = pageRows([
 
 export const pukiwiki = definePlatform({
   feeds: defineFeedUrls('pukiwiki', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

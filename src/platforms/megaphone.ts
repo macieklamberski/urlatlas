@@ -27,6 +27,6 @@ export const megaphone = definePlatform({
   feeds: defineFeedUrls('megaphone', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, {
     checks,
-    lenient: { fixedCase: true, trailingSlash: true },
+    lenient: { textCase: true, trailingSlash: true },
   }),
 })

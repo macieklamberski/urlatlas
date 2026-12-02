@@ -99,6 +99,6 @@ export const redmine = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { fixedCase: true, trailingSlash: true },
+    lenient: { textCase: true, trailingSlash: true },
   }),
 })

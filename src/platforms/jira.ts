@@ -76,5 +76,5 @@ const pages = pageRows([
 export const jira = definePlatform({
   hosts,
   feeds: defineFeedUrls('jira', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })

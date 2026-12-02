@@ -36,5 +36,5 @@ const pages = pageRows([
 
 export const nodebb = definePlatform({
   feeds: defineFeedUrls('nodebb', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

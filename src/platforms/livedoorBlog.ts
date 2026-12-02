@@ -26,5 +26,5 @@ const pages = pageRows([
 export const livedoorBlog = definePlatform({
   hosts,
   feeds: defineFeedUrls('livedoor-blog', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

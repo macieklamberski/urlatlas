@@ -49,10 +49,10 @@ export const shinobi = definePlatform({
   hosts,
   feeds: defineFeedUrls('shinobi', feeds, {
     hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })
