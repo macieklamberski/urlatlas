@@ -97,7 +97,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://habr.com/ru/hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
-  ['https://habr.com/ru/Hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
+  ['https://habr.com/ru/Hubs/javascript/', 'home', { language: 'ru' }],
   ['https://habr.com/ru/hub/python/', 'hub', { language: 'ru', hub: 'python' }],
   ['https://habr.com/hubs/python/', 'hub', { hub: 'python' }],
   ['https://habr.com/en/users/alice/posts/', 'user', { language: 'en', username: 'alice' }],

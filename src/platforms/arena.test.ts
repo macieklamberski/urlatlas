@@ -54,7 +54,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.are.na/bob-jones/blocks', 'channel', { username: 'bob-jones', channel: 'blocks' }],
   ['https://www.are.na/bob-jones/table', 'channel', { username: 'bob-jones', channel: 'table' }],
   ['https://www.are.na/bob-jones/feed/rss', 'profile', { username: 'bob-jones' }],
-  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/Feed/rss', 'channel', { username: 'bob-jones', channel: 'Feed' }],
   [
     'https://www.are.na/bob-jones/good-sign-offs',
     'channel',
@@ -66,7 +66,11 @@ const pageCases: Array<PageCase> = [
     { username: 'bob-jones', channel: 'good-sign-offs' },
   ],
   ['https://www.are.na/editorial', 'editorial', {}],
-  ['https://www.are.na/Editorial/learning-to-float', 'editorial', {}],
+  [
+    'https://www.are.na/Editorial/learning-to-float',
+    'channel',
+    { username: 'Editorial', channel: 'learning-to-float' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

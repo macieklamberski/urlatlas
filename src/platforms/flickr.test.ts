@@ -665,9 +665,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/help/forum/en-us/', 'forum', {}],
-  ['https://www.flickr.com/Help/forum/en-us/', 'forum', {}],
   ['https://flickr.com/photos/tags/cats', 'tag', { tags: 'cats' }],
-  ['https://flickr.com/Photos/tags/cats', 'subpage', { userId: 'tags' }],
   ['https://www.flickr.com/photos/tags/rock&roll', 'tag', { tags: 'rock&roll' }],
   ['https://www.flickr.com/photos/tags/c%2B%2B', 'tag', { tags: 'c++' }],
   ['https://www.flickr.com/photos/87654321@N07', 'photostream', { userId: '87654321@N07' }],
@@ -676,7 +674,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/photos/87654321@N07/favorites', 'favorites', { userId: '87654321@N07' }],
   [
     'https://www.flickr.com/photos/87654321@N07/Favorites/page2',
-    'favorites',
+    'subpage',
     { userId: '87654321@N07' },
   ],
   ['https://www.flickr.com/photos/alice/albums', 'albums', { userId: 'alice' }],
@@ -700,7 +698,6 @@ const pageCases: Array<PageCase> = [
   ['https://www.flickr.com/photos/alice/53012345678', 'subpage', { userId: 'alice' }],
   ['https://www.flickr.com/photos/alice/sets', 'subpage', { userId: 'alice' }],
   ['https://www.flickr.com/groups/42097308@N00/', 'group', { id: '42097308@N00' }],
-  ['https://www.flickr.com/Groups/42097308@N00/members', 'group', { id: '42097308@N00' }],
   ['https://www.flickr.com/groups/42097308@N00/pool/', 'group-pool', { id: '42097308@N00' }],
   ['https://www.flickr.com/groups/42097308@N00/Discuss', 'group', { id: '42097308@N00' }],
 ]
@@ -713,6 +710,9 @@ const refusedPageValues: Array<string> = [
   'https://www.flickr.com/groups/42097308@n00/pool',
   'https://api.flickr.com/photos/alice',
   'https://flickr.com.example.com/photos/alice',
+  'https://www.flickr.com/Help/forum/en-us/',
+  'https://flickr.com/Photos/tags/cats',
+  'https://www.flickr.com/Groups/42097308@N00/members',
   'not-a-url',
   'https://www.flickr.com/Photos/alice',
 ]

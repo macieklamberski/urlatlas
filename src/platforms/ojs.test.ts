@@ -24,11 +24,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com' },
   ],
   [
-    'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
-    'component',
-    { scheme: 'http', host: 'example.com', base: ['journal'] },
-  ],
-  [
     'https://example.com/index.php/index/$$$call$$$/page/page/css?name=stylesheet',
     'component',
     { scheme: 'https', host: 'example.com', base: ['index.php', 'index'] },
@@ -37,6 +32,7 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = [
   'https://example.com/index.php/journal/styles/main.css',
+  'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
   'not-a-url',
 ]
 

@@ -76,7 +76,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://github.com/owner/my%20repo', 'repo', { owner: 'owner', repo: 'my repo' }],
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
-  ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Wiki/Home', 'repo', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/Discussions', 'repo', { owner: 'acme', repo: 'app' }],
   [
@@ -101,7 +101,7 @@ const pageCases: Array<PageCase> = [
     { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
   ],
   ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/Orgs/acme/discussions', 'user', { owner: 'acme' }],
+  ['https://github.com/Orgs/acme/discussions', 'repo-discussions', { owner: 'Orgs', repo: 'acme' }],
   ['https://github.com/orgs/acme/Discussions', 'user', { owner: 'acme' }],
   ['https://github.com/orgs/Acme/discussions', 'discussions', { org: 'Acme' }],
   [
