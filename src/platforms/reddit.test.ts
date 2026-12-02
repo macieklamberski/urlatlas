@@ -372,11 +372,6 @@ const pageCases: Array<PageCase> = [
     { host: 'www.reddit.com', subreddit: 'programming', extension: 'rss', scheme: 'https' },
   ],
   [
-    'https://reddit.com/User/bob/M/sfwpornnetwork',
-    'user',
-    { host: 'reddit.com', username: 'bob', scheme: 'https' },
-  ],
-  [
     'https://www.reddit.com/u/bob/m/sfwpornnetwork.rss',
     'multireddit',
     {
@@ -386,11 +381,6 @@ const pageCases: Array<PageCase> = [
       extension: 'rss',
       scheme: 'https',
     },
-  ],
-  [
-    'https://reddit.com/U/alice/Submitted',
-    'user',
-    { host: 'reddit.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://www.reddit.com/user/alice/submitted.rss',
@@ -428,6 +418,8 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/r/.rss',
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
+  'https://reddit.com/User/bob/M/sfwpornnetwork',
+  'https://reddit.com/U/alice/Submitted',
   'not-a-url',
   'https://reddit.com/R/programming+javascript',
 ]

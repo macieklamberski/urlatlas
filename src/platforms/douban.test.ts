@@ -75,17 +75,7 @@ const pageCases: Array<PageCase> = [
   ['https://movie.douban.com/', 'home', { host: 'movie.douban.com', scheme: 'https' }],
   ['https://music.douban.com/', 'home', { host: 'music.douban.com', scheme: 'https' }],
   [
-    'https://www.douban.com/People/alice/',
-    'user',
-    { host: 'www.douban.com', username: 'alice', scheme: 'https' },
-  ],
-  [
     'https://book.douban.com/subject/1084336/',
-    'subject',
-    { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
-  ],
-  [
-    'https://book.douban.com/Subject/1084336/',
     'subject',
     { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
   ],
@@ -111,6 +101,8 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://example.com/',
   'https://www.douban.com/group/explore',
+  'https://www.douban.com/People/alice/',
+  'https://book.douban.com/Subject/1084336/',
   'not-a-url',
 ]
 
