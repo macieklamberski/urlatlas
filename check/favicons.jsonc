@@ -73,8 +73,14 @@
     "mastodon:api": "https://mastodon.social/api/v1/accounts/lookup?acct=Gargron"
   },
   "medium": {
-    "medium:icon": "https://cdn-images-1.medium.com/fit/c/150/150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg",
-    "medium:placeholder": "https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png"
+    "medium:icon": [
+      "https://miro.medium.com/v2/resize:fill:150:150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg",
+      "https://cdn-images-1.medium.com/fit/c/150/150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg"
+    ],
+    "medium:placeholder": [
+      "https://miro.medium.com/v2/resize:fill:150:150/1*TGH72Nnw24QL3iV9IOm4VA.png",
+      "https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png"
+    ]
   },
   "microblog": {
     "microblog:icon": "https://micro.blog/manton/avatar.jpg"
