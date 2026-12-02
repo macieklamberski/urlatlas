@@ -21,5 +21,5 @@ const pages = pageRows([
 export const bloggo = definePlatform({
   hosts,
   feeds: defineFeedUrls('bloggo', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, textCase: true } }),
 })

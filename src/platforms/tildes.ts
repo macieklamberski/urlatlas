@@ -36,5 +36,5 @@ const pages = pageRows([
 export const tildes = definePlatform({
   hosts,
   feeds: defineFeedUrls('tildes', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

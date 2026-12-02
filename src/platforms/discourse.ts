@@ -61,6 +61,6 @@ export const discourse = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks: pageChecks,
-    lenient: { valueCase: ['period'], trailingSlash: true, fixedCase: true },
+    lenient: { valueCase: ['period'], trailingSlash: true, textCase: true },
   }),
 })

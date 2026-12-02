@@ -49,5 +49,5 @@ const pages = pageRows([
 
 export const ojs = definePlatform({
   feeds: defineFeedUrls('ojs', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

@@ -26,6 +26,6 @@ export const podomatic = definePlatform({
   feeds: defineFeedUrls('podomatic', feeds, { hosts: { tenant: hosts.tenant } }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
 })

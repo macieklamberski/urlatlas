@@ -56,5 +56,5 @@ const pages = pageRows([
 export const internetArchive = definePlatform({
   hosts,
   feeds: defineFeedUrls('internet-archive', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, textCase: true } }),
 })

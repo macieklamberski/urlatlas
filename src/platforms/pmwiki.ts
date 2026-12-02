@@ -42,5 +42,5 @@ const pages = pageRows([
 
 export const pmwiki = definePlatform({
   feeds: defineFeedUrls('pmwiki', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

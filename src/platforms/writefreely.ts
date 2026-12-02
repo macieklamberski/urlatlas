@@ -35,5 +35,5 @@ const pages = pageRows([
 
 export const writefreely = definePlatform({
   feeds: defineFeedUrls('writefreely', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
 })

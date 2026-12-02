@@ -26,5 +26,5 @@ const pages = pageRows([
 
 export const netcrew = definePlatform({
   feeds: defineFeedUrls('netcrew', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

@@ -39,5 +39,5 @@ const pages = pageRows([
 export const flipboard = definePlatform({
   hosts,
   feeds: defineFeedUrls('flipboard', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true, fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
 })

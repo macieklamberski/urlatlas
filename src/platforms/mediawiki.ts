@@ -25,5 +25,5 @@ const pages = pageRows([{ key: 'rsd', main: '{scheme}://{host}{/base*}/api.php?a
 
 export const mediawiki = definePlatform({
   feeds: defineFeedUrls('mediawiki', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

@@ -40,10 +40,10 @@ const pages = pageRows([
 
 export const vbulletin = definePlatform({
   feeds: defineFeedUrls('vbulletin', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })
 
 export const vbulletinLegacy = definePlatform({
   feeds: defineFeedUrls('vbulletin', legacyFeeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

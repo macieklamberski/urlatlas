@@ -23,5 +23,5 @@ const pages = pageRows([
 export const v2ex = definePlatform({
   hosts,
   feeds: defineFeedUrls('v2ex', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

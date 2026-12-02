@@ -157,5 +157,5 @@ const pages = pageRows([
 
 export const dspace = definePlatform({
   feeds: defineFeedUrls('dspace', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
 })

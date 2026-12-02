@@ -39,6 +39,6 @@ const favicons = faviconRows([
 export const letterboxd = definePlatform({
   hosts,
   feeds: defineFeedUrls('letterboxd', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
   favicons: defineFaviconUrls('letterboxd', favicons),
 })

@@ -82,5 +82,5 @@ export const stackExchange = definePlatform({
     checks,
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { ...options, checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
 })

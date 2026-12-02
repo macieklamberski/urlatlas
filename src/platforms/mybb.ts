@@ -54,5 +54,5 @@ const pages = pageRows([
 
 export const mybb = definePlatform({
   feeds: defineFeedUrls('mybb', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

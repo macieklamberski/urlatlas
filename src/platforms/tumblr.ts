@@ -47,7 +47,7 @@ export const tumblr = definePlatform({
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
     checks,
-    lenient: { fixedCase: true },
+    lenient: { textCase: true },
   }),
   favicons: defineFaviconUrls('tumblr', favicons),
 })

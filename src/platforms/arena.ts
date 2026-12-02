@@ -56,6 +56,6 @@ const favicons = faviconRows([
 export const arena = definePlatform({
   hosts,
   feeds: defineFeedUrls('arena', feeds),
-  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { lenient: { textCase: true } }),
   favicons: defineFaviconUrls('arena', favicons),
 })

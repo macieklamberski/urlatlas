@@ -45,6 +45,6 @@ const favicons = faviconRows([{ key: 'icon', main: 'https://micro.blog/{username
 export const microblog = definePlatform({
   hosts,
   feeds: defineFeedUrls('microblog', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
   favicons: defineFaviconUrls('microblog', favicons),
 })

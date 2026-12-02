@@ -26,5 +26,5 @@ const pages = pageRows([
 export const hatenaAntenna = definePlatform({
   hosts,
   feeds: defineFeedUrls('hatena-antenna', feeds, { checks }),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

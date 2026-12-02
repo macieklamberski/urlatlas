@@ -76,7 +76,7 @@ export const wildApricot = definePlatform({
   hosts,
   feeds: defineFeedUrls('wild-apricot', feeds, {
     hosts,
-    lenient: { trailingSlash: true, fixedCase: true },
+    lenient: { trailingSlash: true, textCase: true },
   }),
   pages: definePageUrls(pages, { hosts }),
 })

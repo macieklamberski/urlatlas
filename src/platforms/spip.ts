@@ -40,5 +40,5 @@ const pages = pageRows([
 
 export const spip = definePlatform({
   feeds: defineFeedUrls('spip', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

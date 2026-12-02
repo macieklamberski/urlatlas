@@ -28,5 +28,5 @@ const pages = pageRows([
 export const applePodcasts = definePlatform({
   hosts,
   feeds: defineFeedUrls('apple-podcasts', feeds),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
 })

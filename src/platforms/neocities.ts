@@ -16,5 +16,5 @@ const pages = pageRows([
 export const neocities = definePlatform({
   hosts,
   feeds: defineFeedUrls('neocities', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })

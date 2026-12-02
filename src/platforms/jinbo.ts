@@ -78,5 +78,5 @@ const pages = pageRows([
 export const jinbo = definePlatform({
   hosts,
   feeds: defineFeedUrls('jinbo', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
 })
