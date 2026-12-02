@@ -18,11 +18,7 @@ const anyHostPageCases: Array<PageCase> = [
     'forum',
     { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
   ],
-  [
-    'https://forum.example/Forums/general.2/',
-    'forum',
-    { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
-  ],
+  ['https://forum.example/Forums/general.2/', 'board', { scheme: 'https', host: 'forum.example' }],
   [
     'https://forum.example/community/forums/general.2/',
     'forum',

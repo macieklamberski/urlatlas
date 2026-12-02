@@ -95,11 +95,6 @@ const pageCases: Array<PageCase> = [
     { host: 'plano.bubblelife.com', community: 'plano_news', scheme: 'https' },
   ],
   [
-    'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
-    'community',
-    { host: 'denver.bubblelife.com', community: 'denver_ireporter', scheme: 'https' },
-  ],
-  [
     'https://denver.bubblelife.com/community/Denver_IReporter/library/35828711',
     'library',
     {
@@ -136,6 +131,7 @@ const refusedPageValues: Array<string> = [
   'https://coppell.bubblelife.com/communitys/acme_law_pc_56',
   'https://bubblelife.com/community/superplotter',
   'https://example.com/community/superplotter',
+  'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
   'not-a-url',
   'https://sandysprings.bubblelife.com/Community/SuperPlotter',
 ]

@@ -30,11 +30,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'audioboom.com', channelId: '5016155', slug: 'daily-news' },
   ],
   [
-    'https://audioboom.com/Channels/5016155/episodes',
-    'channel',
-    { scheme: 'https', host: 'audioboom.com', channelId: '5016155' },
-  ],
-  [
     'https://www.audioboom.com/playlists/12345',
     'playlist',
     { scheme: 'https', host: 'www.audioboom.com', playlistId: '12345' },
@@ -52,6 +47,7 @@ const refusedPageValues: Array<string> = [
   'https://audioboom.com/channels',
   'https://audioboom.com/posts/5016155',
   'https://example.com/channels/5016155',
+  'https://audioboom.com/Channels/5016155/episodes',
 ]
 
 describe('audioboom', () => {

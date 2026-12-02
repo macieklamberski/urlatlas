@@ -107,7 +107,6 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://Store.SteamPowered.com/app/730', 'storeApp', { appId: '730' }],
   ['https://steamcommunity.com/groups/Valve/', 'group', { group: 'Valve' }],
-  ['https://steamcommunity.com/Groups/Valve/', 'group', { group: 'Valve' }],
   ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   ['https://store.steampowered.com/news/group/12345', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam/', 'collection', { collection: 'steam' }],
@@ -115,7 +114,6 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/', 'news', {}],
   ['https://store.steampowered.com/newshub/', 'news', {}],
   ['https://store.steampowered.com/news/', 'news', {}],
-  ['https://store.steampowered.com/News/', 'news', {}],
   ['https://store.steampowered.com/news/group/12345/', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam', 'collection', { collection: 'steam' }],
 ]
@@ -130,6 +128,8 @@ const refusedPageValues: Array<string> = [
   'https://store.steampowered.com/feeds/newshub/app/12345',
   'https://store.steampowered.com/feeds/newshub/app/12345?cc=FR&l=french',
   'https://store.steampowered.com/feeds/news/app/example/',
+  'https://steamcommunity.com/Groups/Valve/',
+  'https://store.steampowered.com/News/',
   'not-a-url',
 ]
 

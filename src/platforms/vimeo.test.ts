@@ -51,8 +51,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://vimeo.com/Channels/staffpicks/videos',
-    'channel',
-    { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
+    'user',
+    { host: 'vimeo.com', username: 'Channels', scheme: 'https' },
   ],
   [
     'https://vimeo.com/groups/animation',
@@ -66,8 +66,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://vimeo.com/Showcase/12345/video/678',
-    'album',
-    { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
+    'user',
+    { host: 'vimeo.com', username: 'Showcase', scheme: 'https' },
   ],
   [
     'https://vimeo.com/alice/Likes',

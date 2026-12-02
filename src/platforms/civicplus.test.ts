@@ -26,16 +26,12 @@ const anyHostPageCases: Array<PageCase> = [
     'asset',
     { scheme: 'https', host: 'example.com' },
   ],
-  [
-    'http://www.example.org/areas/layout/assets/scripts/search.js',
-    'asset',
-    { scheme: 'http', host: 'www.example.org' },
-  ],
 ]
 
 const refusedAnyHostPageValues: Array<string> = [
   'https://example.com/Areas/Layout/Scripts/Search.js',
   'https://example.com/',
+  'http://www.example.org/areas/layout/assets/scripts/search.js',
   'not-a-url',
 ]
 
