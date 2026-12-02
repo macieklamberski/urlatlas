@@ -378,12 +378,12 @@ describe('hatenaBookmark', () => {
       expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
 
-    it('should encode a space and keep a plus sign in a search query', () => {
+    it('should encode a space and a plus sign in a search query', () => {
       const value = {
         query: 'c++ web',
         target: 'title',
       }
-      const expected = 'https://b.hatena.ne.jp/q/c++%20web?mode=rss&target=title'
+      const expected = 'https://b.hatena.ne.jp/q/c%2B%2B%20web?mode=rss&target=title'
 
       expect(hatenaBookmark.feeds.getFeedUrl('search', { values: value })).toBe(expected)
     })
@@ -569,7 +569,7 @@ describe('hatenaBookmark', () => {
     })
 
     it('should keep a search feed already on its main URL', () => {
-      const value = 'https://b.hatena.ne.jp/q/c++%20web?mode=rss&target=title'
+      const value = 'https://b.hatena.ne.jp/q/c%2B%2B%20web?mode=rss&target=title'
 
       expect(getMainFeedUrl(value, [hatenaBookmark])).toBe(value)
     })

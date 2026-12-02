@@ -92,7 +92,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const feedMainUrls = [
   'https://huffduffer.com/new/rss',
   'https://huffduffer.com/popular/atom',
-  'https://huffduffer.com/search/rss?q=example+query',
+  'https://huffduffer.com/search/rss?q=example%20query',
   'https://huffduffer.com/alice/rss',
   'https://huffduffer.com/alice/12345/related/json',
   'https://huffduffer.com/alice/collective/atom',

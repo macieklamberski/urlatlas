@@ -145,6 +145,14 @@ const feedHostCases: Array<HostCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
+    'https://example.blogspot.com/feeds/posts/default/-/a%3Ab',
+    'https://example.blogspot.com/feeds/posts/default/-/a:b',
+  ],
+  [
+    'https://example.blogspot.com/feeds/posts/default/-/a%2Fb',
+    'https://example.blogspot.com/feeds/posts/default/-/a%2Fb',
+  ],
+  [
     'https://example.blogspot.de/feeds/posts/default',
     'https://example.blogspot.com/feeds/posts/default',
   ],

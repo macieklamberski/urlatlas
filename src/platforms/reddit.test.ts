@@ -70,7 +70,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.reddit.com/r/ExampleSub.rss', 'https://www.reddit.com/r/ExampleSub/.rss'],
   [
     'https://www.reddit.com/r/examplesub+othersub.rss',
-    'https://www.reddit.com/r/examplesub+othersub/.rss',
+    'https://www.reddit.com/r/examplesub%2Bothersub/.rss',
   ],
   [
     'https://www.reddit.com/r/examplesub.rss?limit=5',
@@ -230,7 +230,7 @@ const feedMainUrls: Array<string> = [
   'https://www.reddit.com/top/.rss?t=week',
   'https://www.reddit.com/r/examplesub/.rss',
   'https://www.reddit.com/r/examplesub/.rss?limit=5',
-  'https://www.reddit.com/r/examplesub+othersub/.rss',
+  'https://www.reddit.com/r/examplesub%2Bothersub/.rss',
   'https://www.reddit.com/r/examplesub/top/.rss',
   'https://www.reddit.com/r/examplesub/top/.rss?_=1782881925',
   'https://www.reddit.com/r/examplesub/top/.rss?t=month',
