@@ -462,6 +462,28 @@ describe('medium', () => {
       expect(medium.favicons.readUrl(value)).toBeUndefined()
     })
 
+    it('should read a square image on the image host pages link', () => {
+      const value = 'https://miro.medium.com/v2/resize:fill:150:150/1*Oa7aZoW8TPZrQjlKYzH5dg.jpeg'
+      const expected = 'icon'
+      const key = medium.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should not read an image that is not square on the image host pages link', () => {
+      const value = 'https://miro.medium.com/v2/resize:fill:160:106/1*NMXyOoeQu3L1ZAXqf8QIYw.jpeg'
+
+      expect(medium.favicons.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read the wordmark as a placeholder on the image host pages link', () => {
+      const value = 'https://miro.medium.com/v2/resize:fill:150:150/1*TGH72Nnw24QL3iV9IOm4VA.png'
+      const expected = 'placeholder'
+      const key = medium.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should read the wordmark as a placeholder', () => {
       const value = 'https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png'
       const expected = 'placeholder'
