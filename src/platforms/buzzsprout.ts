@@ -68,6 +68,7 @@ const embedOptions = {
   hosts,
   checks: embedChecks,
   isQueryKept: false,
+  lenient: { hostWww: true },
 }
 
 export const buzzsprout = definePlatform({

@@ -27,7 +27,7 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 
   const urls = defineTable<Row>(rows, {
     ...options,
-    lenient: { slashRun: true, ...options.lenient },
+    lenient: { slashRun: true, hostWww: true, ...options.lenient },
   })
 
   const composeHint = (key: string, format?: FeedFormat): FeedHint => {

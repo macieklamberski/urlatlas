@@ -573,6 +573,13 @@ describe('blogspot', () => {
 
       expect(getMainFeedUrl(value, [blogspot])).toBe(value)
     })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.example.blogspot.com/feeds/posts/default'
+      const expected = 'https://example.blogspot.com/feeds/posts/default'
+
+      expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
+    })
   })
 
   describe('getMainSiteUrl', () => {
@@ -600,6 +607,13 @@ describe('blogspot', () => {
       const value = 'https://example.blogspot.com/2020/01/post.html'
 
       expect(getMainSiteUrl(value, [blogspot])).toBe(value)
+    })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.example.blogspot.com/2020/01/post.html'
+      const expected = 'https://example.blogspot.com/2020/01/post.html'
+
+      expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
     })
 
     it('should return undefined for a nested host', () => {

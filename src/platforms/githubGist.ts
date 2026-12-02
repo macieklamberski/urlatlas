@@ -44,11 +44,11 @@ const favicons = faviconRows([{ key: 'icon', main: 'https://github.com/{username
 
 export const githubGist = definePlatform({
   hosts,
-  feeds: defineFeedUrls('github-gist', feeds, { checks }),
+  feeds: defineFeedUrls('github-gist', feeds, { checks, lenient: { hostWww: false } }),
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { trailingSlash: true, textCase: true },
+    lenient: { hostWww: false, trailingSlash: true, textCase: true },
   }),
-  favicons: defineFaviconUrls('github-gist', favicons),
+  favicons: defineFaviconUrls('github-gist', favicons, { lenient: { hostWww: false } }),
 })
