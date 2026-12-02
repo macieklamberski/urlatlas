@@ -65,6 +65,16 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
   ],
   [
+    'https://vimeo.com/album/not-a-number',
+    'album',
+    { scheme: 'https', host: 'vimeo.com', albumId: 'not-a-number' },
+  ],
+  [
+    'https://vimeo.com/showcase/not-a-number',
+    'album',
+    { scheme: 'https', host: 'vimeo.com', albumId: 'not-a-number' },
+  ],
+  [
     'https://vimeo.com/Showcase/12345/video/678',
     'album',
     { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
@@ -89,8 +99,6 @@ const pageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = [
   'https://vimeo.com/123456789',
   'https://vimeo.com/123456789/likes',
-  'https://vimeo.com/album/not-a-number',
-  'https://vimeo.com/showcase/not-a-number',
   'https://vimeo.com',
   'https://example.com/alice',
 ]
