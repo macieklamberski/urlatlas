@@ -196,6 +196,14 @@ describe('arena', () => {
   })
 
   describe('favicons', () => {
+    it('should read the share image as a placeholder', () => {
+      const value = 'https://www.are.na/og-image.png'
+      const expected = 'placeholder'
+      const key = arena.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should build the API URL of a channel with its pointer', () => {
       const value = { channel: 'arena-influences' }
       const expected: FaviconEntry = {

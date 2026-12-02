@@ -30,7 +30,10 @@ const favicons = faviconRows([
   {
     key: 'placeholder',
     main: 'https://velog.velcdn.com/images/user-thumbnail.png',
-    aliases: ['https://images.velog.io/images/user-thumbnail.png'],
+    aliases: [
+      'https://images.velog.io/images/user-thumbnail.png',
+      'https://velcdn.com/images/user-thumbnail.png',
+    ],
   },
   // The GraphQL query writes its braces as fixed text, and a build writes them raw.
   {
