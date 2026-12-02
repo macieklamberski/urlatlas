@@ -69,7 +69,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
   [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
-    'https://community.livejournal.com/-alice/data/rss?tag=title:+example',
+    'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
 ]
 

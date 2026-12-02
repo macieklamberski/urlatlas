@@ -30,7 +30,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.twoday.net/index.rdf', 'http://alice.twoday.net/rss'],
   [
     'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss',
-    'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf',
+    'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf',
   ],
 ]
 
@@ -38,7 +38,7 @@ const feedMainUrls = [
   'https://alice.twoday.net/rss',
   'http://alice.twoday.net/rss',
   'https://alice.twoday.net/summary.rdf',
-  'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf',
+  'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf',
   'https://alice.twoday.net/latestcomments.rdf',
   'https://alice.twoday.net/comments.rdf',
 ]
@@ -224,10 +224,10 @@ describe('twoday', () => {
       expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)
     })
 
-    it('should keep a plus in a topic', () => {
+    it('should escape a plus in a topic', () => {
       const value = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/'
       const params = { topic: 'Wo+der+Hase+hinlief' }
-      const expected = 'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf'
+      const expected = 'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf'
       const pageFeeds = twoday.feeds.forSite(value)
 
       expect(pageFeeds?.getFeedUrl('topic', { values: params })).toBe(expected)

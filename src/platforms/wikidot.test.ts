@@ -28,7 +28,7 @@ const feedMainUrls = [
   'https://alice.wikidot.com/feed/site-changes.xml',
   'http://alice.wikidot.com/feed/site-changes.xml',
   'http://alice.wikidot.com/feed/forum/t-12345.xml',
-  'http://alice.wikidot.com/feed/pages/tags/example/t/Example+Tag',
+  'http://alice.wikidot.com/feed/pages/tags/example/t/Example%2BTag',
 ]
 
 const feedCustomDomainCases = [

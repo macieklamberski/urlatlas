@@ -46,7 +46,7 @@ const feedMainUrls = [
   'http://bob.blogs.sapo.pt/data/rss',
   'https://bob.blogs.sapo.pt/data/atom',
   'https://bob.blogs.sapo.pt/data/rss?tag=compal',
-  'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio+costa',
+  'https://alice.blogs.sapo.pt/data/rss?tag=ant%C3%B3nio%20costa',
   'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
   'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
 ]
