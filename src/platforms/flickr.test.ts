@@ -623,7 +623,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'https://api.flickr.com/services/feeds/photos_public.gne?format=atom&id=87654321%40N07&lang=en-us',
-    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321%40N07&lang=en-us',
+    'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&lang=en-us',
   ],
   [
     'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss2',

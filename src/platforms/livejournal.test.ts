@@ -58,7 +58,6 @@ const feedMainUrls = [
   'https://alice.livejournal.com/data/userpics',
   'https://users.livejournal.com/-bob-/data/rss',
   'http://users.livejournal.com/-bob-/data/rss',
-  'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
 ]
 
 const feedLeftAloneUrls = [
@@ -68,6 +67,10 @@ const feedLeftAloneUrls = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
+  [
+    'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
+    'https://community.livejournal.com/-alice/data/rss?tag=title:+example',
+  ],
 ]
 
 const pageCases: Array<PageCase> = [
