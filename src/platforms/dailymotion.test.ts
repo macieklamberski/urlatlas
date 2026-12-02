@@ -43,10 +43,13 @@ const pageCases: Array<PageCase> = [
   ['https://www.dailymotion.com/search/cats', 'search', { query: 'cats' }],
   ['https://www.dailymotion.com/bfmtv/', 'user', { username: 'bfmtv' }],
   ['https://www.dailymotion.com/', 'trending', {}],
-  ['https://www.dailymotion.com/Trending/', 'user', { username: 'Trending' }],
+  ['https://www.dailymotion.com/Trending/', 'trending', {}],
   ['https://www.dailymotion.com/trending', 'trending', {}],
-  ['https://www.dailymotion.com/Trending', 'user', { username: 'Trending' }],
+  ['https://www.dailymotion.com/Trending', 'trending', {}],
   ['https://www.dailymotion.com/trending/', 'trending', {}],
+  ['https://www.dailymotion.com/Playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
+  ['https://www.dailymotion.com/Channel/news', 'channel', { channel: 'news' }],
+  ['https://www.dailymotion.com/Search/cats', 'search', { query: 'cats' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -59,9 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/bfmtv',
   'https://example.com/dailymotion',
   'not-a-url',
-  'https://www.dailymotion.com/Playlist/x7vjjm',
-  'https://www.dailymotion.com/Channel/news',
-  'https://www.dailymotion.com/Search/cats',
 ]
 
 const playerCases: Array<PlayerCase> = [
@@ -496,6 +496,14 @@ describe('dailymotion', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(dailymotion.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.dailymotion.com/User/france24'
+      const page = dailymotion.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

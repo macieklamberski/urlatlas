@@ -38,17 +38,13 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/TAG:coolify',
-    'blog',
-    { scheme: 'https', host: 'example.org', blog: 'TAG:coolify' },
+    'tag',
+    { tag: 'coolify', scheme: 'https', host: 'example.org' },
   ],
   ['https://example.org/page/2', 'blog', { page: '2', scheme: 'https', host: 'example.org' }],
   ['https://example.org/lang:en', 'blog', { lang: 'en', scheme: 'https', host: 'example.org' }],
   ['https://example.org/archive/', 'blog', { scheme: 'https', host: 'example.org' }],
-  [
-    'https://example.org/Archive',
-    'blog',
-    { scheme: 'https', host: 'example.org', blog: 'Archive' },
-  ],
+  ['https://example.org/Archive', 'blog', { scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/archive/post',
     'blog',
@@ -282,6 +278,15 @@ describe('writefreely', () => {
       const page = writefreely.pages.readUrl(value, options)
 
       expect(page?.key).toBe('blog')
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/alice/Page/2'
+      const options = { isAnyHost: true }
+      const page = writefreely.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

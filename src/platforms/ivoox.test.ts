@@ -250,5 +250,13 @@ describe('ivoox', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ivoox.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.ivoox.com/example-show_SQ_F1234567_1.html'
+      const page = ivoox.pages.readUrl(value)
+
+      expect(page?.key).toBe('podcast')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

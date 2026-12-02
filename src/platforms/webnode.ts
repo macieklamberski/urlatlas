@@ -28,6 +28,8 @@ const pages = pageRows([
   { key: 'site', main: '{scheme}://{host}/archive{/tail*}' },
   { key: 'site', main: '{scheme}://{host}/news{/tail*}' },
   { key: 'site', main: '{scheme}://{host}/products{/tail*}' },
+  // The built-in sitemap page at the top is no section: its `/rss/sitemap.xml` is the XML sitemap.
+  { key: 'site', main: '{scheme}://{host}/sitemap/' },
   // A section feed is named after the page's last segment at any depth.
   { key: 'section', main: '{scheme}://{host}{/parent*}/{section}/' },
   { key: 'section', main: '{scheme}://{host}/{section}/' },
@@ -37,5 +39,5 @@ const pages = pageRows([
 export const webnode = definePlatform({
   hosts,
   feeds: defineFeedUrls('webnode', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

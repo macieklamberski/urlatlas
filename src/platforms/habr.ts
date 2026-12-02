@@ -199,6 +199,6 @@ const favicons = faviconRows([
 export const habr = definePlatform({
   hosts,
   feeds: defineFeedUrls('habr', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('habr', favicons),
 })

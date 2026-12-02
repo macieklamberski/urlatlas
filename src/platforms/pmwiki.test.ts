@@ -218,5 +218,14 @@ describe('pmwiki', () => {
 
       expect(pmwiki.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/pmwiki.php?N=Main.HomePage'
+      const options = { isAnyHost: true }
+      const page = pmwiki.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('page')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

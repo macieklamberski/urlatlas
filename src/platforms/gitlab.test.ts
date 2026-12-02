@@ -108,7 +108,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://gitlab.com/alice.ATOM',
     'namespace',
-    { host: 'gitlab.com', namespace: 'alice.ATOM', scheme: 'https' },
+    { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
   ],
   [
     'https://gitlab.com/john.doe.atom',
@@ -171,13 +171,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
-    'project',
-    {
-      host: 'gitlab.com',
-      project: ['gitlab-org', 'gitlab'],
-      scheme: 'https',
-      feature: ['Tree', 'main'],
-    },
+    'branch',
+    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https' },
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
@@ -201,10 +196,11 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
-    'project',
+    'branch',
     {
       host: 'gitlab.com',
-      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep', 'Tree', 'main'],
+      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
+      branch: 'main',
       scheme: 'https',
     },
   ],
@@ -223,6 +219,16 @@ const pageCases: Array<PageCase> = [
     'namespace',
     { host: 'gitlab.com', namespace: '0xa', scheme: 'https' },
   ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/',
+    'project',
+    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
+    'project',
+    { host: 'gitlab.com', project: ['bobgroup', 'bobapp'], feature: ['tags'], scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -238,7 +244,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/group/project',
   'http://gitlab.example.com:8080/team',
   'not-a-url',
-  'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -280,7 +285,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://gitlab.com/alice.ATOM',
     'namespace',
-    { namespace: 'alice.ATOM', scheme: 'https', host: 'gitlab.com' },
+    { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/john.doe.atom',
@@ -328,13 +333,8 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
-    'project',
-    {
-      project: ['gitlab-org', 'gitlab'],
-      scheme: 'https',
-      host: 'gitlab.com',
-      feature: ['Tree', 'main'],
-    },
+    'branch',
+    { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
@@ -358,9 +358,10 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
-    'project',
+    'branch',
     {
-      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep', 'Tree', 'main'],
+      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
+      branch: 'main',
       scheme: 'https',
       host: 'gitlab.com',
     },
@@ -417,10 +418,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedRootPageValues: Array<string> = [
-  'https://about.gitlab.com/blog/2024/05/01/some-post/',
-  'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
-]
+const refusedRootPageValues: Array<string> = ['not-a-url']
 
 describe('gitlab', () => {
   describe('getFeedHint', () => {
@@ -767,6 +765,14 @@ describe('gitlab', () => {
       const options = { base: [] }
 
       expect(gitlab.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://gitlab.com/Groups/somegroup'
+      const page = gitlab.pages.readUrl(value)
+
+      expect(page?.key).toBe('group')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

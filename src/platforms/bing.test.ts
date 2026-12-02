@@ -27,6 +27,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   [
+    'https://www.bing.com/Search?q=feedscout',
+    'search',
+    { host: 'www.bing.com', query: 'feedscout', scheme: 'https' },
+  ],
+  [
     'https://www.bing.com/search?q=feedscout&form=QBLH',
     'search',
     { host: 'www.bing.com', query: 'feedscout', scheme: 'https' },
@@ -69,7 +74,6 @@ const refusedPageValues: Array<string> = [
   'https://www.bing.com/',
   'https://example.com/search?q=feedscout',
   'not-a-url',
-  'https://www.bing.com/Search?q=feedscout',
 ]
 
 describe('bing', () => {
@@ -225,6 +229,14 @@ describe('bing', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.bing.com/Search?q=feedscout'
+      const page = bing.pages.readUrl(value)
+
+      expect(page?.key).toBe('search')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = bing.pages.readUrl(value)
 

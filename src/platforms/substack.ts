@@ -72,5 +72,5 @@ const pages = pageRows([
 export const substack = definePlatform({
   hosts,
   feeds: defineFeedUrls('substack', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

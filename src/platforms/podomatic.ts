@@ -24,5 +24,8 @@ const pages = pageRows([
 export const podomatic = definePlatform({
   hosts,
   feeds: defineFeedUrls('podomatic', feeds, { hosts: { tenant: hosts.tenant } }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
+  pages: definePageUrls(pages, {
+    hosts: { tenant: hosts.tenant },
+    lenient: { fixedCase: true },
+  }),
 })

@@ -25,12 +25,13 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/social/alice/P/1790085034.546035',
-    'user',
+    'post',
     {
-      user: '1790085034.546035',
+      user: 'alice',
+      postId: '1790085034.546035',
       scheme: 'https',
       host: 'example.org',
-      base: ['social', 'alice', 'P'],
+      base: ['social'],
     },
   ],
   [
@@ -38,14 +39,24 @@ const anyHostPageCases: Array<PageCase> = [
     'history',
     { user: 'alice', month: '2026-05.html', scheme: 'https', host: 'example.org' },
   ],
+  [
+    'https://example.org/snac/alice/',
+    'user',
+    { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
+  ],
+  [
+    'https://example.org/alice.rss',
+    'user',
+    { user: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/snac/alice.rss',
+    'user',
+    { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
+  ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.org/',
-  'not-a-url',
-  'https://example.com/snac/alice/',
-  'https://example.org/snac/alice/',
-]
+const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
 
 describe('snac', () => {
   describe('getFeedHint', () => {
@@ -196,6 +207,15 @@ describe('snac', () => {
       const options = { isAnyHost: true }
 
       expect(snac.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/social/alice/P/1790085034.546035'
+      const options = { isAnyHost: true }
+      const page = snac.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('post')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

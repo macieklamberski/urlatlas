@@ -85,6 +85,21 @@ const pageCases: Array<PageCase> = [
     { username: 'alice_photos', model: 'DMC-GX7MK2' },
   ],
   ['https://f.hatena.ne.jp/alice_photos/', 'user', { username: 'alice_photos' }],
+  [
+    'https://f.hatena.ne.jp/alice/rss?model=iPhone+12+Pro+Max',
+    'model',
+    { username: 'alice', model: 'iPhone 12 Pro Max' },
+  ],
+  [
+    'https://f.hatena.ne.jp/alice/rss?model=FinePixViewer%20Lite%20Ver.4.2',
+    'model',
+    { username: 'alice', model: 'FinePixViewer Lite Ver.4.2' },
+  ],
+  [
+    'https://f.hatena.ne.jp/carolshots/rss?model=SC%2D04F',
+    'model',
+    { username: 'carolshots', model: 'SC-04F' },
+  ],
   ['https://f.hatena.ne.jp/alice_photos/20201010101010', 'user', { username: 'alice_photos' }],
 ]
 
@@ -418,6 +433,14 @@ describe('hatenaFotolife', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://f.hatena.ne.jp/alice/Favorite'
+      const page = hatenaFotolife.pages.readUrl(value)
+
+      expect(page?.key).toBe('favorite')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = hatenaFotolife.pages.readUrl(value)
 

@@ -38,6 +38,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://anchor.fm/s/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
   ['https://anchor.fm/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
+  ['https://creators.spotify.com/POD/Profile/example', 'show', { show: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -48,7 +49,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/pod/profile/example',
   'https://example.com/',
   'not-a-url',
-  'https://creators.spotify.com/POD/Profile/example',
 ]
 
 describe('spotifyForCreators', () => {
@@ -153,6 +153,14 @@ describe('spotifyForCreators', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(spotifyForCreators.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://creators.spotify.com/Pod/show/example'
+      const page = spotifyForCreators.pages.readUrl(value)
+
+      expect(page?.key).toBe('show')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

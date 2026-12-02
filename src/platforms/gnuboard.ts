@@ -18,5 +18,5 @@ const pages = pageRows([
 
 export const gnuboard = definePlatform({
   feeds: defineFeedUrls('gnuboard', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

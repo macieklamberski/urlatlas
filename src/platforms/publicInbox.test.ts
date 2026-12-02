@@ -307,5 +307,14 @@ describe('publicInbox', () => {
 
       expect(publicInbox.pages.readUrl(value, { base: ['lists.html'] })).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/_/Text/help'
+      const options = { isAnyHost: true }
+      const page = publicInbox.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('help')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

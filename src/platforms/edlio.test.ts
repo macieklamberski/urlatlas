@@ -257,5 +257,14 @@ describe('edlio', () => {
 
       expect(edlio.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Apps/classes/67890'
+      const options = { isAnyHost: true }
+      const page = edlio.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('class')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

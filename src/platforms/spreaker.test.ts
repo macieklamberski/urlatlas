@@ -53,6 +53,12 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.spreaker.com/show/1433865', 'show', { showId: '1433865' }],
   ['https://www.spreaker.com/show/1433865/episodes', 'show', { showId: '1433865' }],
+  [
+    'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
+    'show',
+    { slug: 'spreaker-live-show', showId: '1433865' },
+  ],
+  ['https://www.spreaker.com/Show/1433865', 'show', { showId: '1433865' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -64,8 +70,6 @@ const refusedPageValues: Array<string> = [
   'https://www.spreaker.com/podcast/my-show',
   'https://www.spreaker.com/podcast/my-show--12345x',
   'not-a-url',
-  'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
-  'https://www.spreaker.com/Show/1433865',
 ]
 
 describe('spreaker', () => {
@@ -158,6 +162,14 @@ describe('spreaker', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(spreaker.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.spreaker.com/Podcast/my-show--12345'
+      const page = spreaker.pages.readUrl(value)
+
+      expect(page?.key).toBe('show')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

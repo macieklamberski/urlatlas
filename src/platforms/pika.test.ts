@@ -44,7 +44,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.pika.page/posts/hello', 'blog', { host: 'example.pika.page', scheme: 'https' }],
   ['https://bob.pika.page', 'blog', { host: 'bob.pika.page', scheme: 'https' }],
-  ['https://alice.pika.page/Tag/tech', 'blog', { host: 'alice.pika.page', scheme: 'https' }],
+  [
+    'https://alice.pika.page/Tag/tech',
+    'tag',
+    { host: 'alice.pika.page', tag: 'tech', scheme: 'https' },
+  ],
   [
     'https://alice.pika.page/tag/tech',
     'tag',
@@ -268,6 +272,14 @@ describe('pika', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pika.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.pika.page/Tag/books'
+      const page = pika.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

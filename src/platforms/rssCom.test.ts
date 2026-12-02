@@ -25,6 +25,7 @@ const pageCases: Array<PageCase> = [
     { show: 'podcasting101' },
   ],
   ['https://rss.com/it/podcasts/podcasting101', 'podcast', { locale: 'it', show: 'podcasting101' }],
+  ['https://rss.com/Podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -35,7 +36,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com',
   'https://rss.com/about',
   'not-a-url',
-  'https://rss.com/Podcasts/podcasting101',
 ]
 
 describe('rssCom', () => {
@@ -141,6 +141,14 @@ describe('rssCom', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(rssCom.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://rss.com/Podcasts/podcasting101'
+      const page = rssCom.pages.readUrl(value)
+
+      expect(page?.key).toBe('podcast')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

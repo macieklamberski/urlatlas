@@ -13,6 +13,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const pageCases: Array<PageCase> = [
   [
+    'https://sandysprings.bubblelife.com/Community/SuperPlotter',
+    'community',
+    { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
+  ],
+  [
     'https://sandysprings.bubblelife.com/community/superplotter',
     'community',
     { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
@@ -95,6 +100,16 @@ const pageCases: Array<PageCase> = [
     { host: 'plano.bubblelife.com', community: 'plano_news', scheme: 'https' },
   ],
   [
+    'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
+    'library',
+    {
+      host: 'denver.bubblelife.com',
+      community: 'denver_ireporter',
+      id: '35828711',
+      scheme: 'https',
+    },
+  ],
+  [
     'https://denver.bubblelife.com/community/Denver_IReporter/library/35828711',
     'library',
     {
@@ -131,9 +146,7 @@ const refusedPageValues: Array<string> = [
   'https://coppell.bubblelife.com/communitys/acme_law_pc_56',
   'https://bubblelife.com/community/superplotter',
   'https://example.com/community/superplotter',
-  'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
   'not-a-url',
-  'https://sandysprings.bubblelife.com/Community/SuperPlotter',
 ]
 
 describe('bubblelife', () => {
@@ -351,6 +364,14 @@ describe('bubblelife', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://sandysprings.bubblelife.com/Community/SuperPlotter'
+      const page = bubblelife.pages.readUrl(value)
+
+      expect(page?.key).toBe('community')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = bubblelife.pages.readUrl(value)
 

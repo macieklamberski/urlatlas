@@ -41,13 +41,13 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { show: 'example', domain: 'podomatic.com', scheme: 'https' },
   ],
+  ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://www.podomatic.com/podcasts',
   'https://example.com/podcasts/example-show',
   'not-a-url',
-  'https://www.podomatic.com/Podcasts/example-show',
 ]
 
 describe('podomatic', () => {
@@ -200,6 +200,14 @@ describe('podomatic', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podomatic.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.podomatic.com/Podcasts/example-show'
+      const page = podomatic.pages.readUrl(value)
+
+      expect(page?.key).toBe('podcast')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

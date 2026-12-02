@@ -265,6 +265,15 @@ describe('bookwyrm', () => {
 
       expect(bookwyrm.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://bookwyrm.social/User/mouse'
+      const options = { isAnyHost: true }
+      const page = bookwyrm.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 
   describe('favicons', () => {

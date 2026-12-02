@@ -35,7 +35,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.write.as/user', 'blog', { username: 'user' }],
   ['https://write.as/alice/some-post-slug', 'blog', { username: 'alice' }],
   ['https://write.as/alice/tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
-  ['https://write.as/alice/Tag:reading', 'blog', { username: 'alice' }],
+  ['https://write.as/alice/Tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -175,6 +175,14 @@ describe('writeas', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://write.as/alice/Tag:reading'
+      const page = writeas.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = writeas.pages.readUrl(value)
 

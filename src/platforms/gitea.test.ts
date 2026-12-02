@@ -137,7 +137,13 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    { host: 'codeberg.org', owner: 'forgejo', repo: 'forgejo', scheme: 'https' },
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['main'],
+      scheme: 'https',
+    },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
@@ -177,7 +183,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { host: 'codeberg.org', owner: 'forgejo.RSS', scheme: 'https' },
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   [
     'https://codeberg.org/a.smith',
@@ -195,7 +201,6 @@ const pageCases: Array<PageCase> = [
     { host: 'www.codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
   ['https://gitea.com/gitea', 'user', { host: 'gitea.com', owner: 'gitea', scheme: 'https' }],
-  ['https://codeberg.org/.rss', 'user', { host: 'codeberg.org', owner: '.rss', scheme: 'https' }],
   [
     'https://www.gitea.com/gitea',
     'user',
@@ -254,6 +259,7 @@ const refusedPageValues: Array<string> = [
   'https://git.example.org/owner/project',
   'https://codeberg.org/',
   'https://codeberg.org',
+  'https://codeberg.org/.rss',
   'https://example.org/gitea/owner/project',
   'https://example.org/gitea',
   'https://example.org/gitea/owner',
@@ -338,7 +344,13 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
     'repo',
-    { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['main'],
+      scheme: 'https',
+      host: 'codeberg.org',
+    },
   ],
   [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
@@ -378,7 +390,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://codeberg.org/forgejo.RSS',
     'user',
-    { owner: 'forgejo.RSS', scheme: 'https', host: 'codeberg.org' },
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
     'https://codeberg.org/a.smith',
@@ -937,6 +949,14 @@ describe('gitea', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://codeberg.org/forgejo.RSS'
+      const page = gitea.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value)
 

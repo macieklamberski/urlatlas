@@ -54,8 +54,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://blog.aladin.co.kr/alice/Category/12345678?CommunityType=AllView&page=2',
-    'blog',
-    { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
   ],
   [
     'https://blog.aladin.co.kr/alice/category/abc',
@@ -252,6 +252,14 @@ describe('aladin', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://blog.aladin.co.kr/alice/Category/12345678'
+      const page = aladin.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = aladin.pages.readUrl(value)
 

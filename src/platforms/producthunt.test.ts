@@ -35,12 +35,12 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.producthunt.com/products/notion', 'product', { slug: 'notion' }],
-  ['https://www.producthunt.com/Products/notion', 'home', {}],
+  ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
   ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/products/notion/reviews', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
-  ['https://www.producthunt.com/Topics/productivity', 'home', {}],
+  ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/', 'home', {}],
   ['https://www.producthunt.com/topics', 'home', {}],
   ['https://www.producthunt.com/topics/productivity/launches', 'home', {}],
@@ -175,6 +175,14 @@ describe('producthunt', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(producthunt.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.producthunt.com/Products/notion'
+      const page = producthunt.pages.readUrl(value)
+
+      expect(page?.key).toBe('product')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

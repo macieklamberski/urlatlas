@@ -60,6 +60,13 @@ const pageCases: Array<PageCase> = [
   ['http://imaging.jugem.jp/template/js/cookie.js', 'asset', { scheme: 'http' }],
 ]
 
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.com', 'blog', { scheme: 'https', host: 'example.com' }],
+  ['http://blog.example.com/', 'blog', { scheme: 'http', host: 'blog.example.com' }],
+  ['http://blog.example.com/?eid=1029', 'blog', { scheme: 'http', host: 'blog.example.com' }],
+  ['https://example.com/favicon.ico', 'blog', { scheme: 'https', host: 'example.com' }],
+]
+
 const refusedPageValues: Array<string> = [
   'http://blog.example.com/',
   'https://blog.alice.jugem.jp',
@@ -294,6 +301,14 @@ describe('jugem', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)

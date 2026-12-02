@@ -226,5 +226,5 @@ const pages = pageRows([
 export const ning = definePlatform({
   hosts,
   feeds: defineFeedUrls('ning', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
 })

@@ -372,5 +372,13 @@ describe('huffduffer', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(huffduffer.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://huffduffer.com/alice/12345/Related'
+      const page = huffduffer.pages.readUrl(value)
+
+      expect(page?.key).toBe('related')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

@@ -147,5 +147,15 @@ describe('shopserve', () => {
 
       expect(shopserve.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/Hpgen/HPB/entries/12.html'
+      const options = { isAnyHost: true }
+      const page = shopserve.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({ scheme: 'https', host: 'example.com' })
+    })
   })
 })

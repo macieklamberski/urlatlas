@@ -95,8 +95,8 @@ const pageCases: Array<PageCase> = [
   ['http://example.hatenablog.com/', 'blog', { host: 'example.hatenablog.com', scheme: 'http' }],
   [
     'https://example.hatenablog.com/Archive/category/programming',
-    'blog',
-    { host: 'example.hatenablog.com', scheme: 'https' },
+    'category',
+    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
   ],
   [
     'https://example.hatenablog.jp/entry/2024/01/01',
@@ -115,8 +115,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.hatenablog.com/Archive/author/tanaka',
-    'blog',
-    { host: 'example.hatenablog.com', scheme: 'https' },
+    'author',
+    { host: 'example.hatenablog.com', author: 'tanaka', scheme: 'https' },
   ],
 ]
 
@@ -344,6 +344,14 @@ describe('hatenablog', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hatenablog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.hatenablog.com/Archive/category/tech'
+      const page = hatenablog.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

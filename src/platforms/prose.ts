@@ -50,5 +50,6 @@ export const prose = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     isWwwTenant: true,
+    lenient: { fixedCase: true },
   }),
 })

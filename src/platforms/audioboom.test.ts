@@ -30,6 +30,11 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'audioboom.com', channelId: '5016155', slug: 'daily-news' },
   ],
   [
+    'https://audioboom.com/Channels/5016155/episodes',
+    'channel',
+    { scheme: 'https', host: 'audioboom.com', channelId: '5016155' },
+  ],
+  [
     'https://www.audioboom.com/playlists/12345',
     'playlist',
     { scheme: 'https', host: 'www.audioboom.com', playlistId: '12345' },
@@ -47,7 +52,6 @@ const refusedPageValues: Array<string> = [
   'https://audioboom.com/channels',
   'https://audioboom.com/posts/5016155',
   'https://example.com/channels/5016155',
-  'https://audioboom.com/Channels/5016155/episodes',
 ]
 
 describe('audioboom', () => {
@@ -188,6 +192,15 @@ describe('audioboom', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://audioboom.com/Channels/5071123'
+      const expected = 'channel'
+      const page = audioboom.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = audioboom.pages.readUrl(value)
 

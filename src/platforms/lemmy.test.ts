@@ -37,6 +37,21 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.com/?sort=Hot', 'home', { scheme: 'https', host: 'example.com', sort: 'Hot' }],
   ['https://example.com/post/123', 'home', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/c', 'home', { scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/feeds/c/programming.xml',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'programming' },
+  ],
+  [
+    'https://example.com/feeds/c/programming.xml?sort=TopWeek',
+    'community',
+    { scheme: 'https', host: 'example.com', community: 'programming', sort: 'TopWeek' },
+  ],
+  [
+    'https://example.com/feeds/u/alice.xml',
+    'user',
+    { scheme: 'https', host: 'example.com', username: 'alice' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/c/technology', 'not-a-url']
@@ -416,6 +431,15 @@ describe('lemmy', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/C/programming'
+      const options = { base: [] }
+      const page = lemmy.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('community')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
       const page: UrlMatch<string, UrlRow> | undefined = lemmy.pages.readUrl(value, options)

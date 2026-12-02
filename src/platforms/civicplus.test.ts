@@ -26,12 +26,16 @@ const anyHostPageCases: Array<PageCase> = [
     'asset',
     { scheme: 'https', host: 'example.com' },
   ],
+  [
+    'http://www.example.org/areas/layout/assets/scripts/search.js',
+    'asset',
+    { scheme: 'http', host: 'www.example.org' },
+  ],
 ]
 
 const refusedAnyHostPageValues: Array<string> = [
   'https://example.com/Areas/Layout/Scripts/Search.js',
   'https://example.com/',
-  'http://www.example.org/areas/layout/assets/scripts/search.js',
   'not-a-url',
 ]
 
@@ -129,6 +133,16 @@ describe('civicplus', () => {
       const options = { isAnyHost: true }
 
       expect(civicplus.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/AReas/Layout/Assets/Scripts/Search.js'
+      const options = { isAnyHost: true }
+      const page = civicplus.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({ scheme: 'https', host: 'example.com' })
     })
   })
 })

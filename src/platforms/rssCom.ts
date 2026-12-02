@@ -21,5 +21,5 @@ const pages = pageRows([
 export const rssCom = definePlatform({
   hosts,
   feeds: defineFeedUrls('rss-com', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

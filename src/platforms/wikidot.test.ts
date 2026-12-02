@@ -255,5 +255,15 @@ describe('wikidot', () => {
 
       expect(wikidot.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/Forum/t-12345/a-title'
+      const options = { isAnyHost: true }
+      const page = wikidot.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('thread')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({ threadId: '12345', scheme: 'https', host: 'example.com' })
+    })
   })
 })

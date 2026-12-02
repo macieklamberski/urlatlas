@@ -55,7 +55,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://misskey.io/@alice.ATOM',
     'profile',
-    { username: 'alice.ATOM', scheme: 'https', host: 'misskey.io' },
+    { username: 'alice', scheme: 'https', host: 'misskey.io' },
   ],
 ]
 
@@ -234,6 +234,15 @@ describe('misskey', () => {
       const options = { base: [] }
 
       expect(misskey.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://misskey.io/@alice.ATOM'
+      const options = { isAnyHost: true }
+      const page = misskey.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('profile')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

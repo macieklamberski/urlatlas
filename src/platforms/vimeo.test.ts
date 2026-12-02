@@ -51,8 +51,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://vimeo.com/Channels/staffpicks/videos',
-    'user',
-    { host: 'vimeo.com', username: 'Channels', scheme: 'https' },
+    'channel',
+    { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
   ],
   [
     'https://vimeo.com/groups/animation',
@@ -66,13 +66,13 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://vimeo.com/Showcase/12345/video/678',
-    'user',
-    { host: 'vimeo.com', username: 'Showcase', scheme: 'https' },
+    'album',
+    { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
   ],
   [
     'https://vimeo.com/alice/Likes',
-    'user',
-    { scheme: 'https', host: 'vimeo.com', username: 'alice' },
+    'likes',
+    { host: 'vimeo.com', username: 'alice', scheme: 'https' },
   ],
   [
     'http://www.vimeo.com/alice/videos',
@@ -287,6 +287,14 @@ describe('vimeo', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(vimeo.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://vimeo.com/Channels/staffpicks'
+      const page = vimeo.pages.readUrl(value)
+
+      expect(page?.key).toBe('channel')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

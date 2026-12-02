@@ -45,10 +45,9 @@ const pageCases: Array<PageCase> = [
   ['https://zenn.dev/alice99/articles/some-article', 'post', { username: 'alice99' }],
   ['https://www.zenn.dev/alice99', 'user', { username: 'alice99' }],
   ['https://zenn.dev/topics/react', 'topic', { topic: 'react' }],
-  ['https://zenn.dev/Topics/react', 'post', { username: 'Topics' }],
   ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react' }],
   ['https://zenn.dev/p/team_zenn', 'publication', { publication: 'team_zenn' }],
-  ['https://zenn.dev/P/team_zenn', 'post', { username: 'P' }],
+  ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
   ['https://zenn.dev/', 'home', {}],
   ['https://zenn.dev', 'home', {}],
 ]
@@ -209,6 +208,15 @@ describe('zenn', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://zenn.dev/Topics/react'
+      const expected = 'topic'
+      const page = zenn.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = zenn.pages.readUrl(value)
 

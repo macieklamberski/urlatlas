@@ -76,9 +76,9 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://github.com/owner/my%20repo', 'repo', { owner: 'owner', repo: 'my repo' }],
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
-  ['https://github.com/acme/app/Wiki/Home', 'repo', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
-  ['https://github.com/acme/app/Discussions', 'repo', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
   [
     'https://github.com/acme/app/discussions/categories/q-a',
     'repo-discussions',
@@ -101,8 +101,8 @@ const pageCases: Array<PageCase> = [
     { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
   ],
   ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/Orgs/acme/discussions', 'repo-discussions', { owner: 'Orgs', repo: 'acme' }],
-  ['https://github.com/orgs/acme/Discussions', 'user', { owner: 'acme' }],
+  ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/orgs/acme/Discussions', 'discussions', { org: 'acme' }],
   ['https://github.com/orgs/Acme/discussions', 'discussions', { org: 'Acme' }],
   [
     'https://github.com/orgs/acme/discussions/categories/announcements',
@@ -388,6 +388,14 @@ describe('github', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(github.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://github.com/Orgs/someorg'
+      const page = github.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

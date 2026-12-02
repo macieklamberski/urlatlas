@@ -311,6 +311,14 @@ describe('naverBlog', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(naverBlog.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://blog.naver.com/PostView.naver?BlogId=prologue&logNo=223000000000'
+      const page = naverBlog.pages.readUrl(value)
+
+      expect(page?.key).toBe('post')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 
   describe('favicons', () => {

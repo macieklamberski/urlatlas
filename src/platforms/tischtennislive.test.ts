@@ -450,5 +450,14 @@ describe('tischtennislive', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(tischtennislive.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value =
+        'https://musterkreis.tischtennislive.de/EXport/Tischtennis/RSS.aspx?Typ=Gruppe&ID=1234&Next=0'
+      const page = tischtennislive.pages.readUrl(value)
+
+      expect(page?.key).toBe('group')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

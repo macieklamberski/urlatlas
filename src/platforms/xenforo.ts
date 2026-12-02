@@ -39,5 +39,5 @@ const pages = pageRows([
 
 export const xenforo = definePlatform({
   feeds: defineFeedUrls('xenforo', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

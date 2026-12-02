@@ -242,5 +242,14 @@ describe('opus', () => {
 
       expect(opus.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/opus4/Solrsearch/index/search/searchtype/collection/id/55'
+      const options = { isAnyHost: true }
+      const page = opus.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('collection')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

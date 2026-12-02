@@ -328,5 +328,13 @@ describe('webtoons', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(webtoons.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.webtoons.com/en/fantasy/example-series/List?title_no=95'
+      const page = webtoons.pages.readUrl(value)
+
+      expect(page?.key).toBe('series')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

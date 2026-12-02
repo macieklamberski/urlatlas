@@ -38,7 +38,7 @@ const embeds = pageRows([
 export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
   embeds: defineTable(embeds),
   favicons: defineFaviconUrls('bluesky', favicons),
 })

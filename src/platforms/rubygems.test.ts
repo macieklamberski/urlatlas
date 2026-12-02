@@ -69,7 +69,7 @@ const pageCases: Array<PageCase> = [
   ['https://rubygems.org/gems/example', 'gem', { gem: 'example' }],
   ['https://rubygems.org/gems/example-gem', 'gem', { gem: 'example-gem' }],
   ['https://rubygems.org/gems/example_gem/versions/1.0.0', 'gem', { gem: 'example_gem' }],
-  ['https://rubygems.org/Gems/ExampleGem', 'home', {}],
+  ['https://rubygems.org/Gems/ExampleGem', 'gem', { gem: 'ExampleGem' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -209,6 +209,14 @@ describe('rubygems', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(rubygems.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://rubygems.org/Gems/RedCloth'
+      const page = rubygems.pages.readUrl(value)
+
+      expect(page?.key).toBe('gem')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

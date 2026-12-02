@@ -159,16 +159,19 @@ const pages = pageRows([
   {
     key: 'search',
     main: '{scheme}://{host}/r/{subreddit}/search{/tail*}?q={query}',
+    aliases: ['{scheme}://{host}/r/{subreddit}/search.{extension}{/tail*}?q={query}'],
     checks: { subreddit: dotlessRegex },
   },
   {
     key: 'search',
     main: '{scheme}://{host}/r/{subreddit}/search{/tail*}',
+    aliases: ['{scheme}://{host}/r/{subreddit}/search.{extension}{/tail*}'],
     checks: { subreddit: dotlessRegex },
   },
   {
     key: 'wiki',
     main: '{scheme}://{host}/r/{subreddit}/wiki{/tail*}',
+    aliases: ['{scheme}://{host}/r/{subreddit}/wiki.{extension}{/tail*}'],
     checks: { subreddit: dotlessRegex },
   },
   {
@@ -256,6 +259,6 @@ const favicons = faviconRows([
 export const reddit = definePlatform({
   hosts,
   feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('reddit', favicons),
 })

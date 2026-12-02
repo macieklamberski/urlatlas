@@ -6,9 +6,10 @@ import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['kohacatalog.com'] }
 
-// A search names its terms in `q` or `limit`, and a search page with neither is a catalog page. A
-// check sees the query as its names and values joined by commas.
-const searchTermsRegex = /(?:^|,)(?:q|limit),/
+// A search names its terms in a non-empty `q` or `limit`, in any case as the table reads its other
+// query names, and a search page with neither is a catalog page. A check sees the query as its
+// names and values joined by commas.
+const searchTermsRegex = /(?:^|,)(?:q|limit),(?!,|$)/i
 
 const hasSearchTerms = (_host: string, values: Record<string, string | undefined>): boolean => {
   return searchTermsRegex.test(values.query ?? '')
@@ -68,5 +69,5 @@ const pages = pageRows([
 export const koha = definePlatform({
   hosts,
   feeds: defineFeedUrls('koha', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

@@ -185,5 +185,14 @@ describe('openstatus', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(openstatus.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://status.example.com/Api/status/summary.json'
+      const options = { isAnyHost: true }
+      const page = openstatus.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('summary')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

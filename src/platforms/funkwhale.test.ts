@@ -32,6 +32,11 @@ const pageCases: Array<PageCase> = [
     { name: 'alice', domain: 'tanukitunes.com', scheme: 'http', host: 'example.org' },
   ],
   [
+    'https://example.org/channels/alice@remote.example%2Fx',
+    'channel',
+    { channel: 'alice@remote.example/x', scheme: 'https', host: 'example.org' },
+  ],
+  [
     'https://open.audio/channels/@alice',
     'channel',
     { channel: '@alice', scheme: 'https', host: 'open.audio' },
@@ -178,6 +183,15 @@ describe('funkwhale', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/Channels/alice'
+      const options = { base: [] }
+      const page = funkwhale.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('channel')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
       const page: UrlMatch<string, UrlRow> | undefined = funkwhale.pages.readUrl(value, options)

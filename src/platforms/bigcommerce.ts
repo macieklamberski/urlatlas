@@ -225,5 +225,5 @@ const pages = pageRows([
 export const bigcommerce = definePlatform({
   hosts,
   feeds: defineFeedUrls('bigcommerce', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

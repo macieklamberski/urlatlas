@@ -329,5 +329,13 @@ describe('comicfury', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(comicfury.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://comicfury.com/Comicprofile.php?url=bobcomic'
+      const page = comicfury.pages.readUrl(value)
+
+      expect(page?.key).toBe('profile')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

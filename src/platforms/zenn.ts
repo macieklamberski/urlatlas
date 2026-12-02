@@ -40,6 +40,6 @@ const favicons = faviconRows([
 export const zenn = definePlatform({
   hosts,
   feeds: defineFeedUrls('zenn', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('zenn', favicons),
 })

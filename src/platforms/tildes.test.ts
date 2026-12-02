@@ -262,5 +262,13 @@ describe('tildes', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(tildes.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://tildes.net/~comp?Tag=python'
+      const page = tildes.pages.readUrl(value)
+
+      expect(page?.key).toBe('group')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

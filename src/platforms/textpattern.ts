@@ -34,5 +34,5 @@ const pages = pageRows([
 
 export const textpattern = definePlatform({
   feeds: defineFeedUrls('textpattern', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

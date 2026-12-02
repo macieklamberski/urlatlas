@@ -20,12 +20,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const pageCases: Array<PageCase> = [
   ['http://example.tumblr.com/post/123', 'blog', { scheme: 'http', blog: 'example' }],
-  ['https://example.tumblr.com/Tagged/updates', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://www.tumblr.com/example/123/example-post', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://tumblr.com/example', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://www.tumblr.com/example/tagged', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://www.tumblr.com/example/Tagged/updates', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://www.tumblr.com/Blog/view/example', 'blog', { scheme: 'https', blog: 'Blog' }],
+  [
+    'https://www.tumblr.com/example/Tagged/updates',
+    'tag',
+    { scheme: 'https', blog: 'example', tag: 'updates' },
+  ],
+  ['https://www.tumblr.com/Blog/view/example', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://www.tumblr.com/blog/view', 'blog', { scheme: 'https', blog: 'blog' }],
   ['https://www.example.tumblr.com/', 'blog', { blog: 'example', scheme: 'https' }],
 ]
@@ -289,6 +292,15 @@ describe('tumblr', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.tumblr.com/Tagged/updates'
+      const expected = 'tag'
+      const page = tumblr.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = tumblr.pages.readUrl(value)
 

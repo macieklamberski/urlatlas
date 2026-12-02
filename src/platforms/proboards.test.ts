@@ -80,6 +80,22 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.com/', 'forum', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/app.js', 'forum', { scheme: 'https', host: 'example.com' }],
+  ['https://forum.example.com/', 'forum', { scheme: 'https', host: 'forum.example.com' }],
+  [
+    'https://forum.example.com/thread/71771/introductions',
+    'forum',
+    { scheme: 'https', host: 'forum.example.com' },
+  ],
+  [
+    'https://storage.proboards.com/1234/images/logo.png',
+    'platform',
+    { scheme: 'https', host: 'storage.proboards.com' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://forum.example.com/',
   'https://example.com/',
@@ -196,6 +212,14 @@ describe('proboards', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = proboards.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = proboards.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)

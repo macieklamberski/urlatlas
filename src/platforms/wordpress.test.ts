@@ -588,6 +588,11 @@ const pageCases: Array<PageCase> = [
     { category: ['news'], scheme: 'https', host: 'example.wordpress.com' },
   ],
   [
+    'https://example.wordpress.com/category/news/amp/',
+    'category',
+    { category: ['news'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
     'https://example.wordpress.com/category/news/local/',
     'category',
     { category: ['news', 'local'], scheme: 'https', host: 'example.wordpress.com' },

@@ -48,7 +48,6 @@ const pageCases: Array<PageCase> = [
   ['https://www.artstation.com/', 'artwork', {}],
   ['https://artstation.com', 'artwork', {}],
   ['https://www.artstation.com/artwork', 'artwork', {}],
-  ['https://www.artstation.com/Artwork', 'profile', { username: 'Artwork' }],
   ['https://www.artstation.com/artwork/XnYlQm', 'project', { artworkId: 'XnYlQm' }],
 ]
 
@@ -194,6 +193,15 @@ describe('artstation', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.artstation.com/Artwork'
+      const expected = 'artwork'
+      const page = artstation.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = artstation.pages.readUrl(value)
 

@@ -35,15 +35,15 @@ const pageCases: Array<PageCase> = [
   ['https://www.dev.to/alice', 'profile', { owner: 'alice' }],
   ['https://dev.to/Alice', 'profile', { owner: 'Alice' }],
   ['https://dev.to/t/javascript', 'tag', { tag: 'javascript' }],
-  ['https://dev.to/T/javascript', 'profile', { owner: 'T' }],
+  ['https://dev.to/T/javascript', 'tag', { tag: 'javascript' }],
   ['https://dev.to/alice/some-article-1n45', 'profile', { owner: 'alice' }],
   ['https://dev.to/gde/production-rag-5g3', 'profile', { owner: 'gde' }],
   ['https://dev.to/bob-codes', 'profile', { owner: 'bob-codes' }],
   ['https://dev.to/', 'home', {}],
-  ['https://dev.to/Latest/', 'profile', { owner: 'Latest' }],
+  ['https://dev.to/Latest/', 'latest', {}],
   ['https://dev.to/thepracticaldev', 'profile', { owner: 'thepracticaldev' }],
   ['https://dev.to/latest', 'latest', {}],
-  ['https://dev.to/Latest', 'profile', { owner: 'Latest' }],
+  ['https://dev.to/Latest', 'latest', {}],
   ['https://dev.to/latest/', 'latest', {}],
 ]
 
@@ -246,6 +246,14 @@ describe('devto', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(devto.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://dev.to/T/javascript'
+      const page = devto.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 
