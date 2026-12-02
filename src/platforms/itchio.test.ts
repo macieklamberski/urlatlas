@@ -132,8 +132,28 @@ const pageCases: Array<PageCase> = [
   ['https://itch.io/game-assets', 'section', { section: 'game-assets' }],
   ['https://itch.io/soundtracks', 'section', { section: 'soundtracks' }],
   ['https://www.itch.io/', 'home', {}],
-  ['https://www.itch.io/games/tag-horror.xml', 'tag', { tag: 'horror.xml' }],
-  ['http://www.itch.io/games/free/tag-anime.xml', 'tag', { sort: 'free', tag: 'anime.xml' }],
+  ['https://www.itch.io/games/tag-horror.xml', 'tag', { tag: 'horror' }],
+  ['http://www.itch.io/games/free/tag-anime.xml', 'tag', { sort: 'free', tag: 'anime' }],
+  [
+    'https://itch.io/games/top-rated/tag-pixel-art.xml',
+    'tag',
+    { sort: 'top-rated', tag: 'pixel-art' },
+  ],
+  ['https://itch.io/games/newest/tag-foo.bar.xml', 'tag', { sort: 'newest', tag: 'foo.bar' }],
+  ['https://itch.io/games/newest/by-alice.xml', 'creator', { sort: 'newest', creator: 'alice' }],
+  ['https://itch.io/games/by-alice.xml', 'creator', { creator: 'alice' }],
+  [
+    'https://itch.io/games/genre-puzzle/tag-horror.xml',
+    'listing',
+    { filters: ['genre-puzzle', 'tag-horror'] },
+  ],
+  ['https://itch.io/games/platform-web.xml', 'platform', { platform: 'web' }],
+  ['https://itch.io/games/genre-puzzle.xml', 'genre', { genre: 'puzzle' }],
+  ['https://itch.io/games/made-with-unity.xml', 'madeWith', { engine: 'unity' }],
+  ['https://itch.io/games/newest.xml', 'games', { sort: 'newest' }],
+  ['https://itch.io/games.xml', 'games', {}],
+  ['https://itch.io/devlogs.xml', 'devlogs', {}],
+  ['https://itch.io/tools.xml', 'section', { section: 'tools' }],
 ]
 
 const refusedPageValues: Array<string> = [

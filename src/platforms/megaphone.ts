@@ -25,5 +25,8 @@ const pages = pageRows([
 export const megaphone = definePlatform({
   hosts,
   feeds: defineFeedUrls('megaphone', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
+  pages: definePageUrls(pages, {
+    checks,
+    lenient: { fixedCase: true, trailingSlash: true },
+  }),
 })

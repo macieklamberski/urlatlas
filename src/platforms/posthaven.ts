@@ -11,7 +11,9 @@ const feeds = feedRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}.atom' },
 ])
 
+// A feed URL names the tag its feed is built from.
 const pages = pageRows([
+  { key: 'tag', main: '{scheme}://{host}/tag/{tag}.atom' },
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])

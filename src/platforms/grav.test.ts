@@ -32,6 +32,12 @@ const rootPageCases: Array<PageCase> = [
   ['https://example.com/page:2', 'home', { n: '2', scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog/', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/blog/page:2/',
+    'page',
+    { path: ['blog'], n: '2', scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/page:2/', 'home', { n: '2', scheme: 'https', host: 'example.com' }],
 ]
 
 const assetPageCases: Array<PageCase> = [

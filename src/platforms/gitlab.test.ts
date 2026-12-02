@@ -219,6 +219,16 @@ const pageCases: Array<PageCase> = [
     'namespace',
     { host: 'gitlab.com', namespace: '0xa', scheme: 'https' },
   ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/',
+    'project',
+    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
+    'project',
+    { host: 'gitlab.com', project: ['bobgroup', 'bobapp'], feature: ['tags'], scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -234,7 +244,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/group/project',
   'http://gitlab.example.com:8080/team',
   'not-a-url',
-  'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
 ]
 
 const rootPageCases: Array<PageCase> = [
@@ -409,10 +418,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedRootPageValues: Array<string> = [
-  'https://about.gitlab.com/blog/2024/05/01/some-post/',
-  'https://gitlab.com/bobgroup/bobapp/-/tags/?format=atom',
-]
+const refusedRootPageValues: Array<string> = ['not-a-url']
 
 describe('gitlab', () => {
   describe('getFeedHint', () => {

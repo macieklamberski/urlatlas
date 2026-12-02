@@ -44,6 +44,16 @@ const pageCases: Array<PageCase> = [
     'tag',
     { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
   ],
+  [
+    'https://alice.posthaven.com/tag/Feature%20Releases.atom',
+    'tag',
+    { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
+  ],
+  [
+    'https://alice.posthaven.com/tag/NEST%20U.S.A.atom',
+    'tag',
+    { host: 'alice.posthaven.com', tag: 'NEST U.S.A', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

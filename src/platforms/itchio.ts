@@ -92,23 +92,40 @@ const isCombinedListing = (value: string): boolean => {
 }
 
 // A creator's own host holds the creator's page and, under it, each game. The main host lists
-// games by one filter, by a sort and a tag or a creator, or by any other filters.
+// games by one filter, by a sort and a tag or a creator, or by any other filters. A feed URL names
+// the filters its feed is built from.
 const pages = pageRows([
+  { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}.xml' },
   { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}' },
+  { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}.xml' },
   { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}' },
+  {
+    key: 'listing',
+    main: 'https://itch.io/games{/filters*}.xml',
+    checks: { filters: isCombinedListing },
+  },
   {
     key: 'listing',
     main: 'https://itch.io/games{/filters*}',
     checks: { filters: isCombinedListing },
   },
+  { key: 'creator', main: 'https://itch.io/games/by-{creator}.xml' },
   { key: 'creator', main: 'https://itch.io/games/by-{creator}' },
+  { key: 'tag', main: 'https://itch.io/games/tag-{tag}.xml' },
   { key: 'tag', main: 'https://itch.io/games/tag-{tag}' },
+  { key: 'platform', main: 'https://itch.io/games/platform-{platform}.xml' },
   { key: 'platform', main: 'https://itch.io/games/platform-{platform}' },
+  { key: 'genre', main: 'https://itch.io/games/genre-{genre}.xml' },
   { key: 'genre', main: 'https://itch.io/games/genre-{genre}' },
+  { key: 'madeWith', main: 'https://itch.io/games/made-with-{engine}.xml' },
   { key: 'madeWith', main: 'https://itch.io/games/made-with-{engine}' },
+  { key: 'games', main: 'https://itch.io/games/{sort}.xml' },
   { key: 'games', main: 'https://itch.io/games/{sort}' },
+  { key: 'games', main: 'https://itch.io/games.xml' },
   { key: 'games', main: 'https://itch.io/games' },
+  { key: 'devlogs', main: 'https://itch.io/devlogs.xml' },
   { key: 'devlogs', main: 'https://itch.io/devlogs' },
+  { key: 'section', main: 'https://itch.io/{section}.xml' },
   { key: 'section', main: 'https://itch.io/{section}{/tail*}' },
   { key: 'home', main: 'https://itch.io{/tail*}' },
   { key: 'game', main: '{scheme}://{creator}.{domain}/{game}{/tail*}' },
