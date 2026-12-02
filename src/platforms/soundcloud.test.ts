@@ -285,8 +285,10 @@ describe('soundcloud', () => {
     it('should keep an original avatar as written', () => {
       const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-original.png'
 
+      const key = soundcloud.favicons.readUrl(value)?.key
+
       expect(soundcloud.favicons.getMainFaviconUrl(value)).toBe(value)
-      expect(soundcloud.favicons.readUrl(value)?.key).toBe('icon')
+      expect(key).toBe('icon')
     })
   })
 })
