@@ -42,7 +42,17 @@ const pages = pageRows([
 const imageHosts = { exact: [/^i\d+\.sndcdn\.com$/] }
 
 // A track or playlist with its own artwork carries an `artworks-` image instead.
-const favicons = faviconRows([{ key: 'icon', main: '{scheme}://{host}/avatars-{image}' }])
+// An avatar comes in named sizes, `-large` at 100 pixels up to `-t500x500`. `-original` is the
+// upload as it was, so it is read as written.
+const favicons = faviconRows([
+  {
+    key: 'icon',
+    main: '{scheme}://{host}/avatars-{image}-t500x500.{extension}',
+    aliases: ['{scheme}://{host}/avatars-{image}-{size}.{extension}'],
+    checks: { size: /^(?:mini|tiny|small|badge|t67x67|large|t300x300|crop)$/ },
+  },
+  { key: 'icon', main: '{scheme}://{host}/avatars-{image}' },
+])
 
 export const soundcloud = definePlatform({
   hosts,
