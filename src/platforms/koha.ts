@@ -68,6 +68,14 @@ const pages = pageRows([
 
 export const koha = definePlatform({
   hosts,
-  feeds: defineFeedUrls('koha', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  feeds: defineFeedUrls('koha', feeds, {
+    hosts,
+    checks,
+    lenient: { tenantWww: true },
+  }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { textCase: true, tenantWww: true },
+  }),
 })

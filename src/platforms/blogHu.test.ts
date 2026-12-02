@@ -91,6 +91,19 @@ const pageCases: Array<PageCase> = [
   ],
   ['http://bob.blog.hu/', 'blog', { blog: 'bob', domain: 'blog.hu', scheme: 'http' }],
   ['http://www.blog.hu/user/654321', 'user', { userId: '654321' }],
+  [
+    'https://carol.blog.hu/2026/09/30/blog_vs_imdb/',
+    'blog',
+    {
+      blog: 'carol',
+      domain: 'blog.hu',
+      year: '2026',
+      month: '09',
+      day: '30',
+      slug: 'blog_vs_imdb',
+      scheme: 'https',
+    },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [

@@ -53,7 +53,12 @@ const pages = pageRows([
   { key: 'star-friends', main: 'https://f.hatena.ne.jp/{username}/starfriends{/tail*}' },
   { key: 'model', main: 'https://f.hatena.ne.jp/{username}/rss?model={model}' },
   { key: 'user', main: 'https://f.hatena.ne.jp/{username}/rss{/tail*}' },
-  { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/' },
+  // A folder page ends in a slash, and `/{username}/{folder}` without it answers 404.
+  {
+    key: 'folder',
+    main: 'https://f.hatena.ne.jp/{username}/{folder}/',
+    lenient: { trailingSlash: false },
+  },
   { key: 'folder', main: 'https://f.hatena.ne.jp/{username}/{folder}/rss' },
   { key: 'model', main: 'https://f.hatena.ne.jp/{username}{/tail*}?model={model}' },
   { key: 'user', main: 'https://f.hatena.ne.jp/{username}{/tail*}' },
@@ -100,5 +105,5 @@ const escapeFeedUrl = (url: string, key: string): string => {
 export const hatenaFotolife = definePlatform({
   hosts,
   feeds: withFeedBuildHooks(table, { url: escapeFeedUrl }),
-  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true, trailingSlash: true } }),
 })

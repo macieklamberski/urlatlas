@@ -102,6 +102,7 @@ const pageCases: Array<PageCase> = [
   ['https://code.launchpad.net/example', 'codeProject', { project: 'example' }],
   ['https://bugs.launchpad.net/~example', 'bugsPerson', { username: 'example' }],
   ['https://code.launchpad.net/~example', 'codePerson', { username: 'example' }],
+  ['https://launchpad.net/~example/', 'person', { username: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [

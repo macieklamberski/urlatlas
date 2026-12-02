@@ -31,10 +31,10 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.mataroa.blog', scheme: 'https' },
   ],
   ['http://alice.mataroa.blog/', 'blog', { host: 'alice.mataroa.blog', scheme: 'http' }],
-  ['https://www.alice.mataroa.blog/', 'blog', { host: 'alice.mataroa.blog', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.mataroa.blog/',
   'https://mataroa.blog/',
   'https://www.mataroa.blog/',
   'https://a.b.mataroa.blog/',

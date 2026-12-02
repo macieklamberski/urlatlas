@@ -9,12 +9,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ucoz.ru/news/rss', { key: 'ucoz:news' }],
   ['https://example.ucoz.ru/news/rss/', { key: 'ucoz:news' }],
   ['https://example.ucoz.co.uk/news/rss', { key: 'ucoz:news' }],
-  ['http://www.example.ucoz.ru/news/rss', { key: 'ucoz:news' }],
   ['https://example.ucoz.ua/publ/rss', { key: 'ucoz:publ' }],
   ['https://example.ucoz.ua/publ/rss/', { key: 'ucoz:publ' }],
   ['https://example.ucoz.org/load/rss', { key: 'ucoz:load' }],
   ['http://example.ucoz.ru/load/rss/', { key: 'ucoz:load' }],
-  ['http://www.example.ucoz.ru/load/rss', { key: 'ucoz:load' }],
   ['https://example.ucoz.net/photo/rss', { key: 'ucoz:photo' }],
   ['https://example.ucoz.org/photo/rss/', { key: 'ucoz:photo' }],
   ['https://example.ucoz.com.br/blog/rss', { key: 'ucoz:blog' }],
@@ -76,11 +74,6 @@ const pageCases: Array<PageCase> = [
     'https://example.ucoz.kz/forum/0-0-0-37',
     'site',
     { site: 'example', domain: 'ucoz.kz', scheme: 'https' },
-  ],
-  [
-    'http://www.example.ucoz.ru/news/rss',
-    'site',
-    { site: 'example', domain: 'ucoz.ru', scheme: 'http' },
   ],
 ]
 

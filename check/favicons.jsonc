@@ -90,7 +90,8 @@
     "microblog:icon": "https://micro.blog/manton/avatar.jpg"
   },
   "myanimelist": {
-    "myanimelist:icon": "https://cdn.myanimelist.net/s/common/userimages/c3f4dc4a-ef1f-48d2-970b-cd23a8cc37ad_225w?s=012c053fba954194fcef80b68f1e13c3"
+    "myanimelist:icon": "https://cdn.myanimelist.net/s/common/userimages/c3f4dc4a-ef1f-48d2-970b-cd23a8cc37ad_225w?s=012c053fba954194fcef80b68f1e13c3",
+    "myanimelist:placeholder": "https://cdn.myanimelist.net/images/questionmark_50.gif"
   },
   "naverBlog": {
     "naver-blog:icon": "https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.jdhCkBBFGYJyrnyuHtf1qqqqnLiKKw8aIaWqFvpeixcg.uy2YoZsakoinNOSSDOlxopn2Q-0uYnA1MZdNA09DDTQg.PNG.naver_diary/Profile.png/Profile.png?type=f204_204",

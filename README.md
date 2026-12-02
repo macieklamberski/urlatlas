@@ -115,7 +115,7 @@ One feed often answers at several URLs. `getMainFeedUrl` returns the one spellin
 ```ts
 import { defaultPlatforms, getMainFeedUrl } from 'urlatlas'
 
-const blogspot = 'http://www.alice.blogspot.co.uk/feeds/posts/default'
+const blogspot = 'http://alice.blogspot.co.uk/feeds/posts/default'
 
 getMainFeedUrl(blogspot, defaultPlatforms)
 // 'https://alice.blogspot.com/feeds/posts/default'

@@ -85,10 +85,10 @@ const pageCases: Array<PageCase> = [
     { host: 'example.sermon.net', mediaCentre: 'main', channel: 'bob', scheme: 'https' },
   ],
   ['http://example.sermon.net/', 'church', { host: 'example.sermon.net', scheme: 'http' }],
-  ['https://www.example.sermon.net/', 'church', { host: 'example.sermon.net', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.sermon.net/',
   'https://www.sermon.net/',
   'https://sermon.net/',
   'https://example.com/',

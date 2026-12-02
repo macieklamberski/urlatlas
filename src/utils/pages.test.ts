@@ -10,9 +10,10 @@ const pages = definePageUrls(
 )
 
 describe('definePageUrls', () => {
-  it('should read www in front of a tenant label as that tenant', () => {
+  it('should read www in front of a tenant label as that tenant when the table turns tenantWww on', () => {
     const tenantPages = definePageUrls([{ key: 'blog', main: 'https://{blog}.{domain}{/tail*}' }], {
       hosts: { tenant: ['example.com'] },
+      lenient: { tenantWww: true },
     })
     const value = 'https://www.alice.example.com/about'
     const expected = {

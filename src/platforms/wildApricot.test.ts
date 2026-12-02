@@ -23,7 +23,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wildapricot.org/widget/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/widget/Events/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/widget/page-12345/RSS', { key: 'wild-apricot:page' }],
-  ['https://www.alice.wildapricot.org/page-12345/RSS', { key: 'wild-apricot:page' }],
 ]
 
 const feedMainUrls = [
@@ -40,6 +39,7 @@ const feedLeftAloneUrls = ['http://example.com/page-12345/BlogPost/67890/RSS']
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/news', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
+  ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/Club-News?skip=10',
     'module',
@@ -53,7 +53,7 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
 ]
 
-const refusedAnyHostPageValues: Array<string> = ['not-a-url', 'https://example.org/news/']
+const refusedAnyHostPageValues: Array<string> = ['not-a-url']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {

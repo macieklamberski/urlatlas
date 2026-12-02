@@ -16,6 +16,6 @@ const pages = pageRows([])
 
 export const statuspage = definePlatform({
   hosts,
-  feeds: defineFeedUrls('statuspage', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  feeds: defineFeedUrls('statuspage', feeds, { hosts, lenient: { tenantWww: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { tenantWww: true } }),
 })

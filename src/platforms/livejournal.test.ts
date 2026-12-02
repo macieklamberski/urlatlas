@@ -117,14 +117,10 @@ const pageCases: Array<PageCase> = [
     'tag',
     { scheme: 'https', host: 'alice.livejournal.com', tag: 'film' },
   ],
-  [
-    'https://www.alice.livejournal.com/',
-    'journal',
-    { scheme: 'https', host: 'alice.livejournal.com' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.livejournal.com/',
   'https://www.livejournal.com/users/robots.txt',
   'https://www.livejournal.com/',
   'https://www.livejournal.com/media',

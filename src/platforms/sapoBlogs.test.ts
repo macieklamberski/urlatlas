@@ -132,13 +132,30 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'blogs.sapo.pt', tag: "don't kill (me)!", scheme: 'https' },
   ],
   [
-    'https://www.alice.blogs.sapo.pt/',
-    'blog',
-    { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'https' },
+    'https://alice.blogs.sapo.pt/a-new-address-1234567/',
+    'post',
+    {
+      blog: 'alice',
+      domain: 'blogs.sapo.pt',
+      slug: 'a-new-address',
+      postId: '1234567',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/blogs/',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11/',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
   ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.blogs.sapo.pt/',
   'https://www.blogs.sapo.pt/',
   'https://blogs.sapo.pt/',
   'https://alice.sapo.pt/',

@@ -243,7 +243,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.ning.com/group/hikers/photos/feed/category/Trails',
     { key: 'ning:group-section-category' },
   ],
-  ['https://www.example.ning.com/activity/log/list?fmt=rss', { key: 'ning:activity' }],
 ]
 
 const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
@@ -493,10 +492,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://example.ning.com/video/video/rss',
     'https://example.ning.com/video/video/rss?xn_auth=no',
-  ],
-  [
-    'https://www.example.ning.com/activity/log/list?fmt=rss',
-    'https://example.ning.com/activity/log/list?fmt=rss',
   ],
 ]
 

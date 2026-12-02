@@ -49,10 +49,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://examplechamber.chambermaster.com/store/newproducts/rss',
     { key: 'chambermaster:new-products' },
   ],
-  [
-    'http://www.examplechamber.memberzone.com/Feed/rss/UpcomingEvents.rss',
-    { key: 'chambermaster:upcoming-events' },
-  ],
 ]
 
 const feedBuiltCases: Array<[ChambermasterKey, string]> = [

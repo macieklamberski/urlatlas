@@ -47,6 +47,9 @@ export const postype = definePlatform({
     hosts: { tenant: hosts.tenant },
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { hosts: { tenant: hosts.tenant } }),
+  pages: definePageUrls(pages, {
+    hosts: { tenant: hosts.tenant },
+    lenient: { trailingSlash: true },
+  }),
   favicons: defineFaviconUrls('postype', favicons),
 })

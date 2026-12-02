@@ -30,10 +30,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blogspot.co.jp/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
   ['http://example.blogspot.com/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
   [
-    'https://www.example.blogspot.com/feeds/posts/default',
-    { key: 'blogspot:posts', format: 'atom' },
-  ],
-  [
     'https://example.blogspot.com/feeds/posts/summary',
     { key: 'blogspot:posts-summary', format: 'atom' },
   ],
@@ -159,10 +155,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   [
     'http://example.blogspot.com/feeds/posts/default',
-    'https://example.blogspot.com/feeds/posts/default',
-  ],
-  [
-    'https://www.example.blogspot.com/feeds/posts/default',
     'https://example.blogspot.com/feeds/posts/default',
   ],
   [
@@ -294,14 +286,10 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
-  [
-    'https://www.example.blogspot.com/',
-    'blog',
-    { blog: 'example', domain: 'blogspot.com', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.blogspot.com/',
   'https://www.blogger.com/static/v1/jsbin/2975350028-ieretrofit.js',
   'https://blog.example.blogspot.com',
   'https://www.blogspot.com',
@@ -591,13 +579,6 @@ describe('blogspot', () => {
       const value = 'http://alice:secret@example.blogspot.de/2020/01/post.html'
 
       expect(getMainSiteUrl(value, [blogspot])).toBeUndefined()
-    })
-
-    it('should drop www in front of a blog name on a page that is no feed', () => {
-      const value = 'https://www.example.blogspot.com'
-      const expected = 'https://example.blogspot.com/'
-
-      expect(getMainSiteUrl(value, [blogspot])).toBe(expected)
     })
 
     it('should write a page on a country domain under http on blogspot.com over https', () => {

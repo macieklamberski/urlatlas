@@ -33,6 +33,14 @@ const pages = pageRows([
 
 export const instatus = definePlatform({
   hosts,
-  feeds: defineFeedUrls('instatus', feeds, { hosts, checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('instatus', feeds, {
+    hosts,
+    checks,
+    lenient: { tenantWww: true },
+  }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks,
+    lenient: { tenantWww: true },
+  }),
 })

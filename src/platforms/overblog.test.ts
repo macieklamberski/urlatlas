@@ -10,7 +10,6 @@ const feedClaimCases = [
   'https://alice.over-blog.ch/rss',
   'https://alice.over-blog.co.uk/rss',
   'https://alice.overblog.com/rss',
-  'https://www.alice.over-blog.com/rss',
 ]
 
 const feedMainUrlCases = ['https://example.com/rss']

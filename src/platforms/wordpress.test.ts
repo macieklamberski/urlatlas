@@ -217,7 +217,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'wordpress:post-comments', format: 'atom' },
   ],
   ['https://example.wordpress.com/about/feed/', { key: 'wordpress:post-comments', format: 'rss' }],
-  ['https://www.example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -334,7 +333,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.wordpress.com/2024/06/hello-world/?feed=atom',
     'https://example.wordpress.com/2024/06/hello-world/feed/atom/',
   ],
-  ['https://www.example.wordpress.com/feed/', 'https://example.wordpress.com/feed/'],
 ]
 
 const feedRssPathCases: Array<FeedMainUrlCase> = [
@@ -717,11 +715,6 @@ const pageCases: Array<PageCase> = [
     'site',
     { scheme: 'https', host: 'example.wordpress.com' },
   ],
-  [
-    'https://www.example.wordpress.com/',
-    'site',
-    { host: 'example.wordpress.com', scheme: 'https' },
-  ],
 ]
 
 // hypotheses.org answers both with an HTML page, not a redirect to its feed.
@@ -731,6 +724,7 @@ const hypothesesFeedRssValues: Array<string> = [
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.wordpress.com/',
   'https://home.blog/',
   'https://Home.blog/feed',
   'https://hypotheses.org/',

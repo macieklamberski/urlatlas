@@ -49,16 +49,6 @@ const pageCases: Array<PageCase> = [
     'freeSite',
     { scheme: 'http', account: 'account', domain: 'wixsite.com', site: 'mysite' },
   ],
-  [
-    'https://www.alice.wixsite.com/mysite/blog',
-    'freeSite',
-    { scheme: 'https', account: 'alice', domain: 'wixsite.com', site: 'mysite' },
-  ],
-  [
-    'https://www.alice.wixstudio.com/mysite/blog',
-    'freeSite',
-    { scheme: 'https', account: 'alice', domain: 'wixstudio.com', site: 'mysite' },
-  ],
   ['https://static.parastorage.com/services/app.js', 'asset', { scheme: 'https' }],
   ['http://static.parastorage.com/services/app.js', 'asset', { scheme: 'http' }],
 ]
@@ -71,6 +61,8 @@ const anyHostPageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.wixstudio.com/mysite/blog',
+  'https://www.alice.wixsite.com/mysite/blog',
   'https://alice.wixsite.com/',
   'https://wixsite.com/mysite/blog',
   'https://www.wixsite.com/mysite/blog',
