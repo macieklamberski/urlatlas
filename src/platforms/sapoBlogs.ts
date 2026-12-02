@@ -44,6 +44,9 @@ const readPageUrl = (url: string, options?: UrlReadOptions) => {
 
 export const sapoBlogs = definePlatform({
   hosts,
-  feeds: defineFeedUrls('sapo-blogs', feeds, { hosts, lenient: { trailingSlash: true } }),
+  feeds: defineFeedUrls('sapo-blogs', feeds, {
+    hosts,
+    lenient: { tenantWww: true, trailingSlash: true },
+  }),
   pages: { ...pageTable, readUrl: readPageUrl },
 })
