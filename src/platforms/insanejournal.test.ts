@@ -61,11 +61,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrls = [
   'https://alice.insanejournal.com/data/rss',
   'http://alice.insanejournal.com/data/rss',
-  'https://alice.insanejournal.com/data/rss?tag=alice+bob',
+  'https://alice.insanejournal.com/data/rss?tag=alice%20bob',
   'https://alice.insanejournal.com/data/userpics',
   'https://asylums.insanejournal.com/example/data/rss',
   'http://feeds.insanejournal.com/example_feed/data/atom',
-  'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
+  'https://users.insanejournal.com/_alice_/data/atom?tag=dvd%20sets',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
