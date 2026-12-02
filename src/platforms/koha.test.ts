@@ -76,6 +76,11 @@ const anyHostPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.edu', query: { limit: 'itype:BK' } },
   ],
   [
+    'https://example.edu/cgi-bin/koha/opac-search.pl?Q=agua',
+    'search',
+    { scheme: 'https', host: 'example.edu', query: { Q: 'agua' } },
+  ],
+  [
     'https://example.edu/cgi-bin/koha/opac-search.pl?idx=kw',
     'opac',
     { scheme: 'https', host: 'example.edu', script: 'search' },
