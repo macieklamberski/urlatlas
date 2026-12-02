@@ -195,6 +195,13 @@ describe('weebly', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [weebly])).toBeUndefined()
     })
+
+    it('should drop www in front of a site under http', () => {
+      const value = 'http://www.example.weebly.com/1/feed'
+      const expected = 'http://example.weebly.com/1/feed'
+
+      expect(getMainFeedUrl(value, [weebly])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

@@ -170,6 +170,13 @@ describe('eklablog', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
       expect(getMainFeedUrl(value, [eklablog])).toBe(expected)
     })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.alice.eklablog.com/rss'
+      const expected = 'http://alice.eklablog.com/rss'
+
+      expect(getMainFeedUrl(value, [eklablog])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

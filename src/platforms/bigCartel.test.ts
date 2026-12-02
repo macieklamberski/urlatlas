@@ -170,6 +170,13 @@ describe('bigCartel', () => {
 
       expect(getMainFeedUrl(value, [bigCartel])).toBeUndefined()
     })
+
+    it('should drop www in front of a store under http', () => {
+      const value = 'http://www.alice.bigcartel.com/products.rss'
+      const expected = 'http://alice.bigcartel.com/products.rss'
+
+      expect(getMainFeedUrl(value, [bigCartel])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

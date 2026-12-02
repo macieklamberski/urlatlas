@@ -386,6 +386,13 @@ describe('forumotion', () => {
 
       expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
     })
+
+    it('should drop www in front of a forum under http', () => {
+      const value = 'http://www.example.forumotion.com/feed/'
+      const expected = 'http://example.forumotion.com/feed/'
+
+      expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

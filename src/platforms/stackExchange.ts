@@ -80,7 +80,7 @@ export const stackExchange = definePlatform({
   feeds: defineFeedUrls('stackexchange', feeds, {
     ...options,
     checks,
-    lenient: { trailingSlash: true },
+    lenient: { tenantWww: true, trailingSlash: true },
   }),
   pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
 })

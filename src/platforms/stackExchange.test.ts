@@ -421,6 +421,13 @@ describe('stackExchange', () => {
 
       expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
     })
+
+    it('should drop www in front of a site under http', () => {
+      const value = 'http://www.apple.stackexchange.com/feeds/week'
+      const expected = 'http://apple.stackexchange.com/feeds/week'
+
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

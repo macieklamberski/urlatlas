@@ -173,6 +173,13 @@ describe('reformal', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [reformal])).toBeUndefined()
     })
+
+    it('should drop www in front of a project under http', () => {
+      const value = 'http://www.example.reformal.ru/proj/rss'
+      const expected = 'http://example.reformal.ru/proj/rss'
+
+      expect(getMainFeedUrl(value, [reformal])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

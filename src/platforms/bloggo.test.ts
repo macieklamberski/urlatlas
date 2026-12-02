@@ -171,6 +171,13 @@ describe('bloggo', () => {
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [bloggo])).toBeUndefined()
     })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.dave.bloggo.nu/feed/'
+      const expected = 'http://dave.bloggo.nu/feed/'
+
+      expect(getMainFeedUrl(value, [bloggo])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

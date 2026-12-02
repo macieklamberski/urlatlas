@@ -37,7 +37,7 @@ export const comicfury = definePlatform({
   feeds: defineFeedUrls('comicfury', feeds, {
     hosts: { tenant: hosts.tenant },
     checks,
-    lenient: { trailingSlash: true },
+    lenient: { tenantWww: true, trailingSlash: true },
   }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },

@@ -142,6 +142,13 @@ describe('overblog', () => {
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [overblog])).toBeUndefined()
     })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.alice.over-blog.fr/rss'
+      const expected = 'http://alice.over-blog.fr/rss'
+
+      expect(getMainFeedUrl(value, [overblog])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

@@ -68,7 +68,7 @@ export const blogHu = definePlatform({
   feeds: defineFeedUrls('blog-hu', feeds, {
     hosts: { tenant: hosts.tenant },
     checks,
-    lenient: { trailingSlash: true },
+    lenient: { tenantWww: true, trailingSlash: true },
   }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
