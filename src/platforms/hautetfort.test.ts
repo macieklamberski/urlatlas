@@ -268,6 +268,7 @@ describe('hautetfort', () => {
       const page = hautetfort.pages.readUrl(value)
 
       expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({
         blog: 'alice',
         domain: 'hautetfort.com',

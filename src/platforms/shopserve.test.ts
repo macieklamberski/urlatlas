@@ -154,6 +154,7 @@ describe('shopserve', () => {
       const page = shopserve.pages.readUrl(value, options)
 
       expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({ scheme: 'https', host: 'example.com' })
     })
   })

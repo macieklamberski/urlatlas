@@ -68,8 +68,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/',
-    'blog',
-    { blog: 'alice', domain: 'twoday.net', scheme: 'https' },
+    'topic',
+    { blog: 'alice', domain: 'twoday.net', topic: 'Fuer+eilige+Leser', scheme: 'https' },
   ],
   [
     'https://alice.twoday.net/topics/kreative+einsatzm%C3%B6glichkeiten',
@@ -88,8 +88,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://alice.twoday.net/TOPICS/Wo+der+Hase+hinlief/',
-    'blog',
-    { blog: 'alice', domain: 'twoday.net', scheme: 'https' },
+    'topic',
+    { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
   ],
   [
     'http://alice.twoday.net/stories/1022710479/',

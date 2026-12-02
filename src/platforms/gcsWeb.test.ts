@@ -294,6 +294,7 @@ describe('gcsWeb', () => {
       const page = gcsWeb.pages.readUrl(value, options)
 
       expect(page?.key).toBe('asset')
+      expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({
         bucket: 'knoqqb12345',
         scheme: 'https',

@@ -70,6 +70,7 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'blog.hu', tag: 'example tag', scheme: 'https' },
   ],
   ['https://blog.hu/user/654321', 'user', { userId: '654321' }],
+  ['https://www.blog.hu/User/654321/', 'user', { userId: '654321' }],
   [
     'https://example.blog.hu/2013/06/30/example_post',
     'blog',
@@ -99,7 +100,6 @@ const refusedPageValues: Array<string> = [
   'https://a.bob.blog.hu/',
   'https://example.com/user/654321',
   'https://example.com/',
-  'https://www.blog.hu/User/654321/',
   'not-a-url',
 ]
 

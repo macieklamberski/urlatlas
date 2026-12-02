@@ -147,7 +147,7 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
-    'site',
+    'confluence',
     { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
@@ -240,7 +240,7 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://example.atlassian.net/Wiki/spaces/DOCS',
-    'site',
+    'confluence',
     { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [

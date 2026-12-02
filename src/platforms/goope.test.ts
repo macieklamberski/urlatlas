@@ -343,6 +343,7 @@ describe('goope', () => {
       const page = goope.pages.readUrl(value)
 
       expect(page?.key).toBe('members')
+      expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({ site: 'example' })
     })
   })

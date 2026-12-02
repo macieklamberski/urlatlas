@@ -26,7 +26,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://www.plurk.com/p/abc123', 'post', { postId: 'abc123' }],
   ['https://www.plurk.com/m/p/abc123', 'post', { postId: 'abc123' }],
-  ['https://www.plurk.com/P/abc123/', 'user', { username: 'P' }],
+  ['https://www.plurk.com/P/abc123/', 'post', { postId: 'abc123' }],
   ['https://www.plurk.com/alice', 'user', { username: 'alice' }],
   ['https://plurk.com/alice/', 'user', { username: 'alice' }],
   ['https://www.plurk.com/caf%C3%A9', 'user', { username: 'café' }],

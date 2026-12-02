@@ -49,7 +49,7 @@ const pageCases: Array<PageCase> = [
   ['https://ch.nicovideo.jp/ExampleChannel/video', 'channel', { channel: 'ExampleChannel' }],
   [
     'https://ch.nicovideo.jp/examplechannel/Blomaga/ar1234567',
-    'channel',
+    'blomaga',
     { channel: 'examplechannel' },
   ],
 ]

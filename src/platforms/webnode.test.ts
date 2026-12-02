@@ -57,11 +57,7 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
   ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
-  [
-    'https://frank.webnode.sk/News/hasic/',
-    'section',
-    { parent: ['News'], section: 'hasic', scheme: 'https', host: 'frank.webnode.sk' },
-  ],
+  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
   ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],
   [
     'https://alice-smith.webnode.cz/archive/news/',

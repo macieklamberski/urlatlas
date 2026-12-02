@@ -181,6 +181,7 @@ describe('publii', () => {
       const page = publii.pages.readUrl(value, options)
 
       expect(page?.key).toBe('media')
+      expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({
         postId: '12',
         scheme: 'https',

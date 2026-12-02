@@ -120,7 +120,11 @@ const pageCases: Array<PageCase> = [
     'folder',
     { username: 'alice', folderId: '123456' },
   ],
-  ['https://deviantart.com/alice/Gallery/123456/folder-name', 'profile', { username: 'alice' }],
+  [
+    'https://deviantart.com/alice/Gallery/123456/folder-name',
+    'folder',
+    { username: 'alice', folderId: '123456' },
+  ],
   ['https://deviantart.com/alice/favourites', 'favourites', { username: 'alice' }],
   ['https://deviantart.com/alice/Favourites', 'favourites', { username: 'alice' }],
   ['https://deviantart.com/alice/journal', 'journal', { username: 'alice' }],

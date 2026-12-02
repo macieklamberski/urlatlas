@@ -262,6 +262,7 @@ describe('wikidot', () => {
       const page = wikidot.pages.readUrl(value, options)
 
       expect(page?.key).toBe('thread')
+      expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({ threadId: '12345', scheme: 'https', host: 'example.com' })
     })
   })

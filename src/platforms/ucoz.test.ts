@@ -96,7 +96,7 @@ const refusedPageValues: Array<string> = [
 
 const rootPageCases: Array<PageCase> = [
   ['https://example.ucoz.ru/publ/', 'publ', { scheme: 'https', host: 'example.ucoz.ru' }],
-  ['https://example.ucoz.ru/Load/', 'home', { scheme: 'https', host: 'example.ucoz.ru' }],
+  ['https://example.ucoz.ru/Load/', 'load', { scheme: 'https', host: 'example.ucoz.ru' }],
   ['https://example.ucoz.ru/forum/', 'forum', { scheme: 'https', host: 'example.ucoz.ru' }],
   ['https://forum.example.ucoz.ru/', 'home', { scheme: 'https', host: 'forum.example.ucoz.ru' }],
   ['https://example.ucoz.ru/news/', 'news', { scheme: 'https', host: 'example.ucoz.ru' }],
