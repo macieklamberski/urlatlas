@@ -12,7 +12,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://example.blogalia.com/rss20.xml', { key: 'blogalia:posts', format: 'rss' }],
   ['https://www.blogalia.com/rdf.xml', { key: 'blogalia:posts', format: 'rdf' }],
   ['https://www.blogalia.com/rss20.xml', { key: 'blogalia:posts', format: 'rss' }],
-  ['https://www.example.blogalia.com/rdf.xml', { key: 'blogalia:posts', format: 'rdf' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -24,10 +23,10 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.blogalia.com/', 'blog', { host: 'www.blogalia.com', scheme: 'https' }],
   ['http://example.blogalia.com/', 'blog', { host: 'example.blogalia.com', scheme: 'http' }],
-  ['https://www.example.blogalia.com/', 'blog', { host: 'example.blogalia.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.blogalia.com/',
   'https://blogalia.com/',
   'https://example.blogia.com/',
   'https://example.com/',

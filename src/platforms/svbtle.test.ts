@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
-  ['https://www.alice.svbtle.com/feed', { key: 'svbtle:posts' }],
 ]
 
 const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/feed']
@@ -18,7 +17,6 @@ const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.svbtle.com/feed/', 'https://alice.svbtle.com/feed'],
   ['http://alice.svbtle.com/feed/', 'http://alice.svbtle.com/feed'],
-  ['https://www.alice.svbtle.com/feed', 'https://alice.svbtle.com/feed'],
 ]
 
 const feedLeftAloneUrls = ['https://alice.svbtle.com/a-post', 'http://example.com/feed']

@@ -242,8 +242,16 @@ describe('myanimelist', () => {
       expect(myanimelist.favicons.getMainFaviconUrl(value)).toBe(expected)
     })
 
-    it('should not read an image outside the user images', () => {
+    it('should read the question mark as a placeholder', () => {
       const value = 'https://cdn.myanimelist.net/images/questionmark_50.gif'
+      const expected = 'placeholder'
+      const key = myanimelist.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should not read an image outside the user images', () => {
+      const value = 'https://cdn.myanimelist.net/images/logo.png'
 
       expect(myanimelist.favicons.readUrl(value)).toBeUndefined()
     })

@@ -182,6 +182,15 @@ describe('openstatus', () => {
       expect(page?.values).toEqual(expected)
     })
 
+    it('should read the preview image with a trailing slash on its path', () => {
+      const value = 'https://www.openstatus.dev/api/og/page/?slug=status'
+      const expected = { slug: 'status' }
+      const page = openstatus.pages.readUrl(value)
+
+      expect(page?.key).toBe('preview')
+      expect(page?.values).toEqual(expected)
+    })
+
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(openstatus.pages.readUrl(value, options)).toBeUndefined()
     })

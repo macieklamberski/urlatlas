@@ -38,10 +38,10 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.podigee.io', scheme: 'https' },
   ],
   ['http://alice.podigee.io/', 'podcast', { host: 'alice.podigee.io', scheme: 'http' }],
-  ['https://www.alice.podigee.io/', 'podcast', { host: 'alice.podigee.io', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.podigee.io/',
   'https://podigee.io/',
   'https://www.podigee.io/',
   'https://a.b.podigee.io/',

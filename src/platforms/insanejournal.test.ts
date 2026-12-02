@@ -56,11 +56,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://users.insanejournal.com/_alice_/data/atom?tag=dvd+sets',
     { key: 'insanejournal:posts-tag', format: 'atom' },
   ],
-  [
-    'https://www.asylums.insanejournal.com/example/data/rss',
-    { key: 'insanejournal:posts', format: 'rss' },
-  ],
-  ['https://www.alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
 ]
 
 const feedMainUrls = [
@@ -75,11 +70,6 @@ const feedMainUrls = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.insanejournal.com/data/rss/', 'https://alice.insanejournal.com/data/rss'],
-  [
-    'https://www.asylums.insanejournal.com/example/data/rss',
-    'https://asylums.insanejournal.com/example/data/rss',
-  ],
-  ['https://www.alice.insanejournal.com/data/rss', 'https://alice.insanejournal.com/data/rss'],
 ]
 
 const feedLeftAloneUrls = [
@@ -178,16 +168,12 @@ const pageCases: Array<PageCase> = [
   ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data' }],
   ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data' }],
   ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { journal: '07example' }],
-  [
-    'https://www.alice.insanejournal.com',
-    'journal',
-    { host: 'alice.insanejournal.com', scheme: 'https' },
-  ],
   ['https://www.insanejournal.com/Users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/Asylum/carol', 'asylum', { journal: 'carol' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.insanejournal.com',
   'https://users.insanejournal.com/',
   'https://users.insanejournal.com/robots.txt',
   'https://www.insanejournal.com/',

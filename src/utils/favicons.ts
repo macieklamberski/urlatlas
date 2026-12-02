@@ -32,7 +32,7 @@ export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
 
   const urls = defineTable<Row>(rows, {
     ...options,
-    lenient: { tenantWww: true, slashRun: true, ...options.lenient },
+    lenient: { slashRun: true, ...options.lenient },
     isFallThrough: true,
   })
 

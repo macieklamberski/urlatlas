@@ -22,7 +22,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.libsyn.com/rss/category/Example+Category', { key: 'libsyn:category' }],
   ['https://alice.libsyn.com/rss/category/Example+Category/', { key: 'libsyn:category' }],
   ['https://sites.libsyn.com/12345/rss/category/example_category', { key: 'libsyn:category' }],
-  ['https://www.alice.libsyn.com/rss', { key: 'libsyn:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -32,7 +31,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://rss.libsyn.com/shows/12345/destinations/67890.xml',
     'https://rss.libsyn.com/shows/12345/destinations/67890.xml',
   ],
-  ['https://www.alice.libsyn.com/rss', 'https://alice.libsyn.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [

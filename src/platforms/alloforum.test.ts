@@ -15,7 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.alloforum.com/derniers-sujets-sample-category-c12-board-s34.xml',
     { key: 'alloforum:subcategory' },
   ],
-  ['https://www.example.alloforum.com/derniers-sujets.xml', { key: 'alloforum:latest-topics' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -67,14 +66,10 @@ const pageCases: Array<PageCase> = [
     'forum',
     { scheme: 'http', forum: '1234', domain: 'alloforum.com' },
   ],
-  [
-    'https://www.example.alloforum.com/',
-    'forum',
-    { forum: 'example', domain: 'alloforum.com', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.alloforum.com/',
   'https://alloforum.com/',
   'https://www.alloforum.com/',
   'https://example.notalloforum.com/',

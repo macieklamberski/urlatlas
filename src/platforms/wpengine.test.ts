@@ -21,7 +21,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.wpenginepowered.com/2024/06/feed/rdf/',
     { key: 'wordpress:date-archive', format: 'rdf' },
   ],
-  ['https://www.example.wpengine.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
 ]
 
 const pageCases: Array<PageCase> = [

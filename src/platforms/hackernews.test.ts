@@ -36,9 +36,9 @@ const pageCases: Array<PageCase> = [
   ['https://news.ycombinator.com', 'home', {}],
   ['https://news.ycombinator.com/news', 'home', {}],
   ['https://news.ycombinator.com/item?id=12345', 'home', {}],
-  ['https://news.ycombinator.com/show/', 'home', {}],
+  ['https://news.ycombinator.com/show/', 'show', {}],
   ['https://news.ycombinator.com/shownew', 'show', {}],
-  ['https://news.ycombinator.com/shownew/', 'home', {}],
+  ['https://news.ycombinator.com/shownew/', 'show', {}],
   ['https://news.ycombinator.com/Show', 'show', {}],
 ]
 

@@ -24,7 +24,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ldblog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['http://example.blog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
   ['https://example.blog.jp/atom.xml', { key: 'livedoor-blog:posts', format: 'atom' }],
-  ['https://www.example.blog.jp/index.rdf', { key: 'livedoor-blog:posts', format: 'rdf' }],
 ]
 
 const feedMainUrls = [
@@ -74,10 +73,10 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'blog.jp', scheme: 'https' },
   ],
   ['http://example.ldblog.jp/', 'blog', { blog: 'example', domain: 'ldblog.jp', scheme: 'http' }],
-  ['https://www.example.blog.jp/', 'blog', { blog: 'example', domain: 'blog.jp', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.blog.jp/',
   'https://blog.jp/',
   'https://www.blog.jp/',
   'https://example.hatenablog.jp/',

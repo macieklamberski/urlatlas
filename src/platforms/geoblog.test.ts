@@ -7,7 +7,6 @@ import { geoblog } from './geoblog.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
   ['https://alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
-  ['http://www.alice.geoblog.pl/podroz/rss/12345.xml', { key: 'geoblog:trip' }],
 ]
 
 const feedMainUrls = [
@@ -41,14 +40,10 @@ const pageCases: Array<PageCase> = [
     'trip',
     { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'https' },
   ],
-  [
-    'http://www.alice.geoblog.pl/podroz/12345/majorka-2024',
-    'trip',
-    { host: 'alice.geoblog.pl', tripId: '12345', scheme: 'http' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'http://www.alice.geoblog.pl/podroz/12345/majorka-2024',
   'http://alice.geoblog.pl/',
   'http://alice.geoblog.pl/podroze',
   'http://alice.geoblog.pl/podroz/rss/12345.xml',

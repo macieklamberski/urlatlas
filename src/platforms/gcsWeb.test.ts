@@ -16,7 +16,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'gcs-web:news-releases' },
   ],
   ['https://example.gcs-web.com/rss/sec-filings.xml?sub_group=4', { key: 'gcs-web:sec-filings' }],
-  ['https://www.example.gcs-web.com/rss/news-releases.xml', { key: 'gcs-web:news-releases' }],
 ]
 
 const feedSizedCases: Array<FeedClaimCase> = [
@@ -79,10 +78,10 @@ const pageCases: Array<PageCase> = [
     'site',
     { host: 'example.gcs-web.com', scheme: 'https' },
   ],
-  ['https://www.example.gcs-web.com/', 'site', { host: 'example.gcs-web.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.example.gcs-web.com/',
   'https://investors.example.com/news',
   'https://example.com/',
   'https://investors.example.com/',

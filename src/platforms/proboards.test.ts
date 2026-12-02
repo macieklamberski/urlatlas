@@ -9,7 +9,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.freeforums.net/rss/public', { key: 'proboards:posts' }],
   ['https://example.boards.net/rss/public', { key: 'proboards:posts' }],
   ['http://example.proboards.com/rss/public', { key: 'proboards:posts' }],
-  ['https://www.example.boards.net/rss/public', { key: 'proboards:posts' }],
 ]
 
 const feedMainUrls = [

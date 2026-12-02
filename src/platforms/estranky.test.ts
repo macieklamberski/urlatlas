@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.estranky.cz/rss/articles/photos.xml', { key: 'estranky:posts' }],
   ['https://example.estranky.sk/rss/articles/comments.xml', { key: 'estranky:posts' }],
   ['https://example.estranky.sk/rss/en/articles/data.xml', { key: 'estranky:posts' }],
-  ['http://www.example.estranky.cz/rss/articles/data.xml', { key: 'estranky:posts' }],
   ['https://example.estranky.cz/rss/photos/data.xml', { key: 'estranky:photos' }],
   ['https://example.estranky.cz/rss/en/photos/data.xml', { key: 'estranky:photos' }],
   ['https://example.estranky.sk/rss/comments/data.xml', { key: 'estranky:comments' }],
@@ -68,11 +67,6 @@ const pageCases: Array<PageCase> = [
     { site: 'example', domain: 'estranky.cz', scheme: 'https' },
   ],
   [
-    'http://www.example.estranky.cz/clanky/',
-    'site',
-    { site: 'example', domain: 'estranky.cz', scheme: 'http' },
-  ],
-  [
     'https://example.estranky.sk/',
     'site',
     { site: 'example', domain: 'estranky.sk', scheme: 'https' },
@@ -104,6 +98,7 @@ const anyHostPageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = [
+  'http://www.example.estranky.cz/clanky/',
   'https://a.example.estranky.cz/',
   'https://www.example.com/',
   'https://example.eoldal.hu/',

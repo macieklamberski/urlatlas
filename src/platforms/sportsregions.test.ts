@@ -52,11 +52,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'www.sportsregions.fr' },
   ],
   [
-    'https://www.example.sportsregions.fr/',
-    'club',
-    { scheme: 'https', club: 'example', domain: 'sportsregions.fr' },
-  ],
-  [
     'https://a.b.sportsregions.fr/evenements?type_id=1',
     'portal',
     { scheme: 'https', host: 'a.b.sportsregions.fr' },

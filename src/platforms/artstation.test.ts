@@ -49,6 +49,7 @@ const pageCases: Array<PageCase> = [
   ['https://artstation.com', 'artwork', {}],
   ['https://www.artstation.com/artwork', 'artwork', {}],
   ['https://www.artstation.com/artwork/XnYlQm', 'project', { artworkId: 'XnYlQm' }],
+  ['https://www.artstation.com/artwork/', 'artwork', {}],
 ]
 
 const refusedPageValues: Array<string> = [

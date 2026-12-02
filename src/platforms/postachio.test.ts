@@ -34,14 +34,10 @@ const pageCases: Array<PageCase> = [
     'site',
     { subdomain: 'alice', domain: 'postach.io', scheme: 'http' },
   ],
-  [
-    'https://www.alice.postach.io/',
-    'site',
-    { subdomain: 'alice', domain: 'postach.io', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
+  'https://www.alice.postach.io/',
   'https://postach.io/',
   'https://www.postach.io/',
   'https://a.b.postach.io/',

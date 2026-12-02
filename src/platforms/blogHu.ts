@@ -73,6 +73,6 @@ export const blogHu = definePlatform({
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
     checks,
-    lenient: { textCase: true },
+    lenient: { textCase: true, trailingSlash: true },
   }),
 })
