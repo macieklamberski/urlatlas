@@ -23,8 +23,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'http://example.org/G4/BBS/Board.php?bo_table=column',
-    'page',
-    { scheme: 'http', host: 'example.org' },
+    'board',
+    { board: 'column', scheme: 'http', host: 'example.org', base: ['G4'] },
   ],
   ['https://example.com/bbs/board.php', 'boardScript', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog/535', 'page', { scheme: 'https', host: 'example.com' }],
@@ -177,6 +177,15 @@ describe('gnuboard', () => {
       const options = { isAnyHost: true }
 
       expect(gnuboard.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Bbs/board.php?bo_table=notice'
+      const options = { isAnyHost: true }
+      const page = gnuboard.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('board')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

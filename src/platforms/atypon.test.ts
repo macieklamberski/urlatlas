@@ -146,6 +146,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://onlinelibrary.wiley.com/toc/15406261/2025/80/1', 'wiley-journal', { code: '15406261' }],
   [
+    'https://www.nejm.org/TOC/evid/current',
+    'journal',
+    { host: 'www.nejm.org', code: 'evid', scheme: 'https' },
+  ],
+  [
     'https://www.tandfonline.com/journals/tprs20',
     'journal',
     { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'https' },
@@ -179,7 +184,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/toc/tog/current',
   'https://example.com/',
   'https://dl.acm.org/doi/10.1145/3290605.3300233',
-  'https://www.nejm.org/TOC/evid/current',
   'not-a-url',
 ]
 
@@ -495,6 +499,14 @@ describe('atypon', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(atypon.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://onlinelibrary.wiley.com/Journal/15214095'
+      const page = atypon.pages.readUrl(value)
+
+      expect(page?.key).toBe('wiley-journal')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

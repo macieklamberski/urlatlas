@@ -28,11 +28,7 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.org/',
-  'not-a-url',
-  'https://example.org/Channel/alice',
-]
+const refusedPageValues: Array<string> = ['https://example.org/', 'not-a-url']
 
 describe('hubzilla', () => {
   describe('getFeedHint', () => {
@@ -149,6 +145,16 @@ describe('hubzilla', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/Channel/alice'
+      const options = { base: [] }
+      const expected = 'channel'
+      const page = hubzilla.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {

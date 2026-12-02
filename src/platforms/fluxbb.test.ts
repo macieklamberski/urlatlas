@@ -43,8 +43,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/Viewforum.php?id=3',
-    'board',
-    { scheme: 'https', host: 'example.org', script: 'Viewforum.php' },
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/index.php',
@@ -63,8 +63,8 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/Viewtopic.php?id=7520',
-    'board',
-    { scheme: 'https', host: 'example.org', script: 'Viewtopic.php' },
+    'topic',
+    { topicId: '7520', scheme: 'https', host: 'example.org' },
   ],
   [
     'https://example.org/forums/index.php',
@@ -305,6 +305,15 @@ describe('fluxbb', () => {
       const options = { isAnyHost: true }
 
       expect(fluxbb.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/forums/Viewforum.php?id=3'
+      const options = { isAnyHost: true }
+      const page = fluxbb.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('forum')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

@@ -16,5 +16,5 @@ const pages = pageRows([
 
 export const hubzilla = definePlatform({
   feeds: defineFeedUrls('hubzilla', feeds, { lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

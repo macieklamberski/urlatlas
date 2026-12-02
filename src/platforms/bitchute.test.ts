@@ -58,6 +58,11 @@ const pageCases: Array<PageCase> = [
     'channel',
     { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
   ],
+  [
+    'https://www.bitchute.com/Channel/example/',
+    'channel',
+    { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -65,7 +70,6 @@ const refusedPageValues: Array<string> = [
   'https://www.bitchute.com/video/abc123/',
   'https://www.bitchute.com/',
   'https://example.com/channel/example',
-  'https://www.bitchute.com/Channel/example/',
   'not-a-url',
 ]
 
@@ -166,6 +170,14 @@ describe('bitchute', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bitchute.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://bitchute.com/Channel/example'
+      const page = bitchute.pages.readUrl(value)
+
+      expect(page?.key).toBe('channel')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

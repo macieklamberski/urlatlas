@@ -29,5 +29,5 @@ export const aladin = definePlatform({
     lenient: { valueCase: ['username'] },
     checks,
   }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

@@ -132,6 +132,10 @@ const refusedPageValues: Array<string> = [
   'https://syndicated.livejournal.com/feed/',
   'https://ic.pics.livejournal.com/alice/12345/original.jpg',
   'https://livejournal.com/',
+  'https://users.livejournal.com',
+  'https://users.livejournal.com/',
+  'https://users.livejournal.com/robots.txt',
+  'https://community.livejournal.com',
   'https://example.com/users/alice/',
   'not-a-url',
 ]
@@ -437,6 +441,14 @@ describe('livejournal', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.livejournal.com/Users/alice'
+      const page = livejournal.pages.readUrl(value)
+
+      expect(page?.key).toBe('journal')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = livejournal.pages.readUrl(value)
 

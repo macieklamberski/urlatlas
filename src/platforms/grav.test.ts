@@ -31,6 +31,13 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://example.com/page:2', 'home', { n: '2', scheme: 'https', host: 'example.com' }],
   ['https://example.com/blog', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
+  ['https://example.com/blog/', 'page', { path: ['blog'], scheme: 'https', host: 'example.com' }],
+  [
+    'https://example.com/blog/page:2/',
+    'page',
+    { path: ['blog'], n: '2', scheme: 'https', host: 'example.com' },
+  ],
+  ['https://example.com/page:2/', 'home', { n: '2', scheme: 'https', host: 'example.com' }],
 ]
 
 const assetPageCases: Array<PageCase> = [
@@ -51,7 +58,7 @@ const assetPageCases: Array<PageCase> = [
   ],
 ]
 
-const refusedPageValues: Array<string> = ['not-a-url', 'https://example.com/blog/']
+const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('grav', () => {
   describe('getFeedHint', () => {
@@ -198,6 +205,15 @@ describe('grav', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/blog/Page:2'
+      const options = { base: [] }
+      const page = grav.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('page')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
@@ -219,6 +235,20 @@ describe('grav', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a page with a trailing slash on any host as the page, not a base', () => {
+      const value = 'https://example.com/blog/'
+      const options = { isAnyHost: true }
+      const expected = {
+        path: ['blog'],
+        scheme: 'https',
+        host: 'example.com',
+      }
+      const page: UrlMatch<string, UrlRow> | undefined = grav.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('page')
+      expect(page?.values).toEqual(expected)
+    })
 
     it('should read a page under the user folder outside themes and plugins as a page', () => {
       const value = 'https://example.com/user/pages/01.home'

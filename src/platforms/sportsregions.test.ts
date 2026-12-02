@@ -82,6 +82,11 @@ const eventsPageCases: Array<PageCase> = [
     'filtered-events',
     { scheme: 'http', host: 'example.com', typeId: '2' },
   ],
+  [
+    'https://example.com/Evenements?type_id=abc&groupe_id=5',
+    'filtered-events',
+    { groupId: '5', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
 const refusedEventsPageValues: Array<string> = [
@@ -90,7 +95,6 @@ const refusedEventsPageValues: Array<string> = [
   'https://example-club.sportsregions.fr/evenements?type_evenement_id=1',
   'https://example-club.sportsregions.fr/evenements?type_id=abc',
   'https://example.com/club/evenements?type_id=1',
-  'https://example.com/Evenements?type_id=abc&groupe_id=5',
 ]
 
 describe('sportsregions', () => {
@@ -371,6 +375,14 @@ describe('sportsregions', () => {
       const options = { base: [] }
 
       expect(sportsregions.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example-club.sportsregions.fr/Evenements?type_id=1&groupe_id=12345'
+      const page = sportsregions.pages.readUrl(value)
+
+      expect(page?.key).toBe('filtered-events')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

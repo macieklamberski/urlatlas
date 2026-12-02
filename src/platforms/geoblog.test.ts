@@ -179,5 +179,13 @@ describe('geoblog', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(geoblog.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'http://alice.geoblog.pl/Podroz/12345'
+      const page = geoblog.pages.readUrl(value)
+
+      expect(page?.key).toBe('trip')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

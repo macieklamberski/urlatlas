@@ -12,6 +12,8 @@ const feeds = feedRows([
 
 // A post sits one segment deep.
 const pages = pageRows([
+  // The about page belongs to the blog, not to a post.
+  { key: 'blog', main: '{scheme}://{host}/about' },
   { key: 'post', main: '{scheme}://{host}/{slug}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
@@ -19,5 +21,5 @@ const pages = pageRows([
 export const bloggo = definePlatform({
   hosts,
   feeds: defineFeedUrls('bloggo', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
 })

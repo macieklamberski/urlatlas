@@ -67,6 +67,6 @@ export const ucoz = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { trailingSlash: true },
+    lenient: { trailingSlash: true, fixedCase: true },
   }),
 })

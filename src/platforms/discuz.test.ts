@@ -223,6 +223,15 @@ describe('discuz', () => {
 
       expect(discuz.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/forum.php?mod=forumdisplay&Fid=22'
+      const options = { isAnyHost: true }
+      const page = discuz.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('board')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })
 

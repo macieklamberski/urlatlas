@@ -45,9 +45,14 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
   ],
   [
-    'https://alice.posthaven.com/Tag/Feature%20Releases',
-    'blog',
-    { host: 'alice.posthaven.com', scheme: 'https' },
+    'https://alice.posthaven.com/tag/Feature%20Releases.atom',
+    'tag',
+    { host: 'alice.posthaven.com', tag: 'Feature Releases', scheme: 'https' },
+  ],
+  [
+    'https://alice.posthaven.com/tag/NEST%20U.S.A.atom',
+    'tag',
+    { host: 'alice.posthaven.com', tag: 'NEST U.S.A', scheme: 'https' },
   ],
 ]
 
@@ -212,6 +217,15 @@ describe('posthaven', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.posthaven.com/Tag/Feature%20Releases'
+      const expected = 'tag'
+      const page = posthaven.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = posthaven.pages.readUrl(value)
 

@@ -35,5 +35,5 @@ const pages = pageRows([
 
 export const smf = definePlatform({
   feeds: defineFeedUrls('smf', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

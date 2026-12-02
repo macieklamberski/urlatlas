@@ -22,5 +22,5 @@ const pages = pageRows([
 export const pchome = definePlatform({
   hosts,
   feeds: defineFeedUrls('pchome', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

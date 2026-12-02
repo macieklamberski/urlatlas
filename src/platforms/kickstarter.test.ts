@@ -62,7 +62,6 @@ const pageCases: Array<PageCase> = [
     'project',
     { creator: 'alicesplace', project: 'alices-place' },
   ],
-  ['https://www.kickstarter.com/Projects/alicesplace/alices-place', 'home', {}],
   [
     'https://www.kickstarter.com/projects/alicesplace/alices-place/description',
     'project',
@@ -210,6 +209,15 @@ describe('kickstarter', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.kickstarter.com/Projects/alicesplace/alices-place'
+      const expected = 'project'
+      const page = kickstarter.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = kickstarter.pages.readUrl(value)
 

@@ -48,9 +48,8 @@ const pageCases: Array<PageCase> = [
   ['https://www.v2ex.com/t/123456', 'home', {}],
   ['https://v2ex.com/', 'home', {}],
   ['https://www.v2ex.com/go/programmer', 'node', { node: 'programmer' }],
-  ['https://www.v2ex.com/Go/programmer', 'home', {}],
   ['https://www.v2ex.com/member/alice', 'member', { username: 'alice' }],
-  ['https://www.v2ex.com/Member/alice', 'home', {}],
+  ['https://www.v2ex.com/Member/alice', 'member', { username: 'alice' }],
   ['https://www.v2ex.com/?tab=TECH', 'tab', { tab: 'TECH' }],
   ['https://www.v2ex.com/t/12345?tab=tech', 'tab', { tab: 'tech' }],
   ['https://www.v2ex.com/?tab=tech%2Fnews', 'tab', { tab: 'tech/news' }],
@@ -207,6 +206,15 @@ describe('v2ex', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.v2ex.com/Go/programmer'
+      const expected = 'node'
+      const page = v2ex.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = v2ex.pages.readUrl(value)
 

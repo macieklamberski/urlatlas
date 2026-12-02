@@ -278,5 +278,13 @@ describe('viabloga', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(viabloga.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.viabloga.com/news.SHTML'
+      const page = viabloga.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

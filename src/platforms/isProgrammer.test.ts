@@ -284,5 +284,13 @@ describe('isProgrammer', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(isProgrammer.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'http://alice.is-programmer.com/Posts/12345.html'
+      const page = isProgrammer.pages.readUrl(value)
+
+      expect(page?.key).toBe('post')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

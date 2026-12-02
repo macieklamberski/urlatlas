@@ -241,5 +241,14 @@ describe('joomla', () => {
         expect(joomla.pages.readUrl(value)).toBeUndefined()
       },
     )
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/index.php?Option=com_content&view=category&id=8&Itemid=3'
+      const options = { isAnyHost: true }
+      const page = joomla.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('view')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

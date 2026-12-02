@@ -48,5 +48,5 @@ const pages = pageRows([
 export const douban = definePlatform({
   hosts,
   feeds: defineFeedUrls('douban', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

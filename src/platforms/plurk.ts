@@ -36,5 +36,5 @@ const pages = pageRows([
 export const plurk = definePlatform({
   hosts,
   feeds: defineFeedUrls('plurk', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

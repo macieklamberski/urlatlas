@@ -76,6 +76,11 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'business.example.com' },
   ],
   [
+    'https://business.example.com/Events/Calendar',
+    'events',
+    { scheme: 'https', host: 'business.example.com' },
+  ],
+  [
     'https://business.example.com/list/searchalpha/a',
     'directory',
     { scheme: 'https', host: 'business.example.com' },
@@ -101,6 +106,11 @@ const pageCases: Array<PageCase> = [
     'news',
     { scheme: 'https', host: 'members.example.com' },
   ],
+  [
+    'https://www.example.com/MemberToMember/',
+    'memberToMember',
+    { scheme: 'https', host: 'www.example.com' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -108,8 +118,6 @@ const refusedPageValues: Array<string> = [
   'https://examplechamber.chambermaster.com/jobs',
   'https://www.example.com/',
   'https://www.example.com/about',
-  'https://business.example.com/Events/Calendar',
-  'https://www.example.com/MemberToMember/',
   'not-a-url',
 ]
 
@@ -314,6 +322,15 @@ describe('chambermaster', () => {
       const options = { isAnyHost: true }
 
       expect(chambermaster.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://business.example.com/Events'
+      const options = { isAnyHost: true }
+      const page = chambermaster.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('events')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

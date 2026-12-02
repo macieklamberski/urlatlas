@@ -327,6 +327,14 @@ describe('goodreads', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(goodreads.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.goodreads.com/User/show/12345-alice'
+      const page = goodreads.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 
   describe('favicons', () => {

@@ -31,6 +31,11 @@ const pageCases: Array<PageCase> = [
     'api',
     { scheme: 'https', host: 'pleroma.example' },
   ],
+  [
+    'https://pleroma.example/Users/alice',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'pleroma.example' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -38,7 +43,6 @@ const refusedPageValues: Array<string> = [
   'https://pleroma.example/main/all',
   'not-a-url',
   'https://pleroma.example/alice/',
-  'https://pleroma.example/Users/alice',
   'https://pleroma.example/api/v1/instance',
 ]
 
@@ -168,6 +172,15 @@ describe('pleroma', () => {
       const options = { base: [] }
 
       expect(pleroma.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://pleroma.example/Users/alice'
+      const options = { isAnyHost: true }
+      const page = pleroma.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('profile')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

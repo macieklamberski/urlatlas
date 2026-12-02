@@ -227,5 +227,13 @@ describe('bloggang', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bloggang.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.bloggang.com/Mainblog.php?id=alice'
+      const page = bloggang.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

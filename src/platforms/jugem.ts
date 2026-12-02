@@ -31,13 +31,15 @@ const feeds = feedRows([
 ])
 
 // A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
-// host under the domains is a blog's, and the apex and `www` are the portal's.
+// host under the domains is a blog's, and the apex and `www` are the portal's. A blog on a custom
+// domain is known only by its markers, so the last row reads it only on any host.
 const pages = pageRows([
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}{/tail*}' },
   // Every blog template loads its favicon or scripts from imaging.jugem.jp.
   { key: 'asset', main: '{scheme}://imaging.jugem.jp{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
   { key: 'portal', main: '{scheme}://jugem.jp{/tail*}', aliases: ['{scheme}://jugem.cc{/tail*}'] },
+  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
 export const jugem = definePlatform({

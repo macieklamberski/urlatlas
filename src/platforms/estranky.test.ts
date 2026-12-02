@@ -92,6 +92,17 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const anyHostPageCases: Array<PageCase> = [
+  ['https://www.example.com/', 'site', { host: 'www.example.com', scheme: 'https' }],
+  ['https://www.example.com/fotoalbum/', 'site', { host: 'www.example.com', scheme: 'https' }],
+  [
+    'https://www.example.com/clanky/aktuality/',
+    'site',
+    { host: 'www.example.com', scheme: 'https' },
+  ],
+  ['https://www.estranky.cz/', 'platform', { host: 'www.estranky.cz', scheme: 'https' }],
+]
+
 const refusedPageValues: Array<string> = [
   'https://a.example.estranky.cz/',
   'https://www.example.com/',
@@ -321,6 +332,14 @@ describe('estranky', () => {
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.readUrl(value)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.readUrl(value, options)
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)

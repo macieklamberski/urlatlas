@@ -39,7 +39,6 @@ const refusedPageValues: Array<string> = [
   'https://www.ximalaya.com/category/1',
   'https://www.ximalaya.com/album/abc',
   'not-a-url',
-  'https://www.ximalaya.com/Album/203355',
 ]
 
 describe('ximalaya', () => {
@@ -131,6 +130,15 @@ describe('ximalaya', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.ximalaya.com/Album/203355'
+      const expected = 'album'
+      const page = ximalaya.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = ximalaya.pages.readUrl(value)
 

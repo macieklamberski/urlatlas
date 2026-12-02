@@ -39,11 +39,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://alice.bloggo.nu/category/resa/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['https://alice.bloggo.nu/2024/01/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
-  [
-    'https://alice.bloggo.nu/about/',
-    'post',
-    { host: 'alice.bloggo.nu', slug: 'about', scheme: 'https' },
-  ],
+  ['https://alice.bloggo.nu/about/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
 ]
 
@@ -178,6 +174,14 @@ describe('bloggo', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.bloggo.nu/About'
+      const page = bloggo.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = bloggo.pages.readUrl(value)
 

@@ -45,8 +45,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.exblog.jp/I2',
-    'blog',
-    { blog: 'example', domain: 'exblog.jp', scheme: 'https' },
+    'category',
+    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
   ],
   [
     'https://example.exblog.jp/i2/',
@@ -256,6 +256,14 @@ describe('exblog', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(exblog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.exblog.jp/I2'
+      const page = exblog.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

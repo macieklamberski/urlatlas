@@ -158,5 +158,14 @@ describe('skycms', () => {
 
       expect(skycms.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/3467/Lista-kanalow-rss.html'
+      const options = { isAnyHost: true }
+      const page = skycms.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('rss-list')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

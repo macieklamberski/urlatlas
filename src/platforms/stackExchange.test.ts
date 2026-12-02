@@ -424,6 +424,15 @@ describe('stackExchange', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://stackoverflow.com/Questions/tagged/javascript'
+      const expected = 'tag'
+      const page = stackExchange.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = stackExchange.pages.readUrl(value)
 

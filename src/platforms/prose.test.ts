@@ -292,5 +292,13 @@ describe('prose', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(prose.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.prose.sh/?Tag=go'
+      const page = prose.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

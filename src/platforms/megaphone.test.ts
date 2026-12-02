@@ -20,12 +20,12 @@ const pageCases: Array<PageCase> = [
   ['https://playlist.megaphone.fm/?p=my-show', 'playlist', { showId: 'my-show' }],
   ['https://player.megaphone.fm/ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
   ['https://player.megaphone.fm/?e=ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
+  ['https://player.megaphone.fm/ABC9876543210/', 'episode', { episodeId: 'ABC9876543210' }],
 ]
 
 const refusedPageValues: Array<string> = [
   'https://playlist.megaphone.fm/',
   'https://player.megaphone.fm/about',
-  'https://player.megaphone.fm/ABC9876543210/',
   'https://example.com/?p=ADL1234567890',
   'https://playlist.megaphone.fm/?p=bad%20id',
   'https://player.megaphone.fm/',
@@ -38,6 +38,16 @@ const refusedPageValues: Array<string> = [
 ]
 
 describe('megaphone', () => {
+  describe('hosts', () => {
+    it('should list the feed host and the two player hosts', () => {
+      const expected = {
+        exact: ['feeds.megaphone.fm', 'playlist.megaphone.fm', 'player.megaphone.fm'],
+      }
+
+      expect(megaphone.hosts).toEqual(expected)
+    })
+  })
+
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
       const expected: FeedHint = { key: 'megaphone:podcast' }
@@ -149,6 +159,14 @@ describe('megaphone', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://playlist.megaphone.fm/?P=ABC1234567890'
+      const page = megaphone.pages.readUrl(value)
+
+      expect(page?.key).toBe('playlist')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = megaphone.pages.readUrl(value)
 

@@ -18,7 +18,11 @@ const anyHostPageCases: Array<PageCase> = [
     'forum',
     { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
   ],
-  ['https://forum.example/Forums/general.2/', 'board', { scheme: 'https', host: 'forum.example' }],
+  [
+    'https://forum.example/Forums/general.2/',
+    'forum',
+    { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
+  ],
   [
     'https://forum.example/community/forums/general.2/',
     'forum',
@@ -277,6 +281,15 @@ describe('xenforo', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Forums/general.17'
+      const options = { isAnyHost: true }
+      const page = xenforo.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('forum')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

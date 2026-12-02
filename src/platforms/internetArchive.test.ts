@@ -151,6 +151,8 @@ const pageCases: Array<PageCase> = [
     { query: 'subject:Equalizing-X-Distort' },
   ],
   ['https://archive.org/search?query=apollo+11', 'search', { query: 'apollo 11' }],
+  ['https://archive.org/Details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
+  ['https://archive.org/Search?query=apollo', 'search', { query: 'apollo' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -164,8 +166,6 @@ const refusedPageValues: Array<string> = [
   'https://cors.archive.org/services/collection-rss.php?collection=Film_Noir',
   'http://archive.org/services/collection-rss.php?mediatype=audio',
   'not-a-url',
-  'https://archive.org/Details/oldtimeradio',
-  'https://archive.org/Search?query=apollo',
 ]
 
 describe('internetArchive', () => {
@@ -382,6 +382,14 @@ describe('internetArchive', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(internetArchive.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://archive.org/Details/oldtimeradio'
+      const page = internetArchive.pages.readUrl(value)
+
+      expect(page?.key).toBe('collection')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

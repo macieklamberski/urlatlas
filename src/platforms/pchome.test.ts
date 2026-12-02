@@ -52,11 +52,6 @@ const pageCases: Array<PageCase> = [
     { host: 'mypaper.m.pchome.com.tw', username: 'alice', category: '14', scheme: 'https' },
   ],
   [
-    'https://mypaper.pchome.com.tw/alice/Category/14',
-    'paper',
-    { host: 'mypaper.pchome.com.tw', username: 'alice', scheme: 'https' },
-  ],
-  [
     'https://mypaper.pchome.com.tw/Alice_01',
     'paper',
     { host: 'mypaper.pchome.com.tw', username: 'Alice_01', scheme: 'https' },
@@ -239,6 +234,15 @@ describe('pchome', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://mypaper.pchome.com.tw/alice/Category/14'
+      const expected = 'category'
+      const page = pchome.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = pchome.pages.readUrl(value)
 

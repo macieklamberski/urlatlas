@@ -258,5 +258,13 @@ describe('mailchimp', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(mailchimp.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://us1.campaign-archive.com/Home/?u=abc&id=def'
+      const page = mailchimp.pages.readUrl(value)
+
+      expect(page?.key).toBe('archive')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

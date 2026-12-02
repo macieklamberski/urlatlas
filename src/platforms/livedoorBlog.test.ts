@@ -65,8 +65,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.blog.jp/Archives/Cat_184845.html',
-    'blog',
-    { blog: 'example', domain: 'blog.jp', scheme: 'https' },
+    'category',
+    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
   ],
   [
     'https://example.blog.jp/archives/cat_184845x.html',
@@ -228,6 +228,14 @@ describe('livedoorBlog', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(livedoorBlog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.blog.jp/Archives/cat_184845.html'
+      const page = livedoorBlog.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

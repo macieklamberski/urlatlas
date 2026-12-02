@@ -36,25 +36,12 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://www.are.na/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://are.na/alice-smith', 'profile', { username: 'alice-smith' }],
-  [
-    'https://www.are.na/bob-jones/followers',
-    'channel',
-    { username: 'bob-jones', channel: 'followers' },
-  ],
-  [
-    'https://www.are.na/bob-jones/Following',
-    'channel',
-    { username: 'bob-jones', channel: 'Following' },
-  ],
-  [
-    'https://www.are.na/bob-jones/channels',
-    'channel',
-    { username: 'bob-jones', channel: 'channels' },
-  ],
-  ['https://www.are.na/bob-jones/blocks', 'channel', { username: 'bob-jones', channel: 'blocks' }],
-  ['https://www.are.na/bob-jones/table', 'channel', { username: 'bob-jones', channel: 'table' }],
+  ['https://www.are.na/bob-jones/followers', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/channels', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/blocks', 'profile', { username: 'bob-jones' }],
+  ['https://www.are.na/bob-jones/table', 'profile', { username: 'bob-jones' }],
   ['https://www.are.na/bob-jones/feed/rss', 'profile', { username: 'bob-jones' }],
-  ['https://www.are.na/bob-jones/Feed/rss', 'channel', { username: 'bob-jones', channel: 'Feed' }],
+  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones' }],
   [
     'https://www.are.na/bob-jones/good-sign-offs',
     'channel',
@@ -66,11 +53,7 @@ const pageCases: Array<PageCase> = [
     { username: 'bob-jones', channel: 'good-sign-offs' },
   ],
   ['https://www.are.na/editorial', 'editorial', {}],
-  [
-    'https://www.are.na/Editorial/learning-to-float',
-    'channel',
-    { username: 'Editorial', channel: 'learning-to-float' },
-  ],
+  ['https://www.are.na/Editorial/learning-to-float', 'editorial', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -187,6 +170,14 @@ describe('arena', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.are.na/bob-jones/Following'
+      const page = arena.pages.readUrl(value)
+
+      expect(page?.key).toBe('profile')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = arena.pages.readUrl(value)
 

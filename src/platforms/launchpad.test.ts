@@ -334,5 +334,13 @@ describe('launchpad', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(launchpad.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://bugs.launchpad.net/ubuntu/+Bug/1'
+      const page = launchpad.pages.readUrl(value)
+
+      expect(page?.key).toBe('bug')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

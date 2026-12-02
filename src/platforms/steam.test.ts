@@ -99,7 +99,7 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/newshub/app/730', 'storeApp', { appId: '730' }],
-  ['https://store.steampowered.com/news/App/730', 'news', {}],
+  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
   [
     'https://steamcommunity.com/app/730',
     'app',
@@ -107,6 +107,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://Store.SteamPowered.com/app/730', 'storeApp', { appId: '730' }],
   ['https://steamcommunity.com/groups/Valve/', 'group', { group: 'Valve' }],
+  ['https://steamcommunity.com/Groups/Valve/', 'group', { group: 'Valve' }],
   ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   ['https://store.steampowered.com/news/group/12345', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam/', 'collection', { collection: 'steam' }],
@@ -114,6 +115,7 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/', 'news', {}],
   ['https://store.steampowered.com/newshub/', 'news', {}],
   ['https://store.steampowered.com/news/', 'news', {}],
+  ['https://store.steampowered.com/News/', 'news', {}],
   ['https://store.steampowered.com/news/group/12345/', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam', 'collection', { collection: 'steam' }],
 ]
@@ -128,8 +130,6 @@ const refusedPageValues: Array<string> = [
   'https://store.steampowered.com/feeds/newshub/app/12345',
   'https://store.steampowered.com/feeds/newshub/app/12345?cc=FR&l=french',
   'https://store.steampowered.com/feeds/news/app/example/',
-  'https://steamcommunity.com/Groups/Valve/',
-  'https://store.steampowered.com/News/',
   'not-a-url',
 ]
 
@@ -380,6 +380,14 @@ describe('steam', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(steam.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.steamcommunity.com/Groups/Valve'
+      const page = steam.pages.readUrl(value)
+
+      expect(page?.key).toBe('group')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

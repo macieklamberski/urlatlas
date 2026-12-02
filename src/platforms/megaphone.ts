@@ -4,6 +4,8 @@ import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
+const hosts = { exact: ['feeds.megaphone.fm', 'playlist.megaphone.fm', 'player.megaphone.fm'] }
+
 // An episode id is capital letters, then digits.
 const episodeIdRegex = /^[A-Z]+\d+$/
 
@@ -21,6 +23,10 @@ const pages = pageRows([
 ])
 
 export const megaphone = definePlatform({
+  hosts,
   feeds: defineFeedUrls('megaphone', feeds, { checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, {
+    checks,
+    lenient: { fixedCase: true, trailingSlash: true },
+  }),
 })

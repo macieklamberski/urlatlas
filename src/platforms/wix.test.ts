@@ -32,35 +32,42 @@ const pageCases: Array<PageCase> = [
   [
     'https://alice.wixsite.com/mysite',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite' },
+    { scheme: 'https', account: 'alice', domain: 'wixsite.com', site: 'mysite' },
   ],
   [
     'https://alice.wixsite.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite' },
+    { scheme: 'https', account: 'alice', domain: 'wixsite.com', site: 'mysite' },
   ],
   [
     'https://alice.wixstudio.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixstudio.com', site: 'mysite' },
+    { scheme: 'https', account: 'alice', domain: 'wixstudio.com', site: 'mysite' },
   ],
   [
     'http://account.wixsite.com/mysite/post/hello',
     'freeSite',
-    { scheme: 'http', host: 'account.wixsite.com', site: 'mysite' },
+    { scheme: 'http', account: 'account', domain: 'wixsite.com', site: 'mysite' },
   ],
   [
     'https://www.alice.wixsite.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixsite.com', site: 'mysite' },
+    { scheme: 'https', account: 'alice', domain: 'wixsite.com', site: 'mysite' },
   ],
   [
     'https://www.alice.wixstudio.com/mysite/blog',
     'freeSite',
-    { scheme: 'https', host: 'alice.wixstudio.com', site: 'mysite' },
+    { scheme: 'https', account: 'alice', domain: 'wixstudio.com', site: 'mysite' },
   ],
   ['https://static.parastorage.com/services/app.js', 'asset', { scheme: 'https' }],
   ['http://static.parastorage.com/services/app.js', 'asset', { scheme: 'http' }],
+]
+
+const anyHostPageCases: Array<PageCase> = [
+  ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/post/a-post', 'site', { scheme: 'https', host: 'example.com' }],
+  ['https://www.example.com/blog', 'site', { scheme: 'https', host: 'www.example.com' }],
+  ['http://www.example.com/post/a-post', 'site', { scheme: 'http', host: 'www.example.com' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -270,6 +277,21 @@ describe('wix', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wix.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      const options = { isAnyHost: true }
+      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.readUrl(value, options)
+
+      expect(page?.key).toBe(key)
+      expect(page?.values).toEqual(params)
+    })
+
+    it('should return undefined for an account host on any host', () => {
+      const value = 'https://alice.wixsite.com/'
+      const options = { isAnyHost: true }
+
+      expect(wix.pages.readUrl(value, options)).toBeUndefined()
     })
   })
 })

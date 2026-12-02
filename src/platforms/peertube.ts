@@ -53,6 +53,6 @@ const favicons = faviconRows([
 
 export const peertube = definePlatform({
   feeds: defineFeedUrls('peertube', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
   favicons: defineFaviconUrls('peertube', favicons),
 })

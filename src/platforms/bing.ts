@@ -25,5 +25,5 @@ export const bing = definePlatform({
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
-  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { hosts, lenient: { trailingSlash: true, fixedCase: true } }),
 })

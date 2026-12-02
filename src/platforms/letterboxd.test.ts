@@ -38,7 +38,6 @@ const pageCases: Array<PageCase> = [
   ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
   ['https://letterboxd.com/journal/', 'journal', {}],
   ['https://letterboxd.com/journal', 'journal', {}],
-  ['https://letterboxd.com/Journal', 'member', { username: 'Journal' }],
   ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
 ]
 
@@ -171,6 +170,15 @@ describe('letterboxd', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://letterboxd.com/Journal'
+      const expected = 'journal'
+      const page = letterboxd.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = letterboxd.pages.readUrl(value)
 

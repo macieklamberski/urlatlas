@@ -36,7 +36,11 @@ const pageCases: Array<PageCase> = [
     'tag',
     { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
   ],
-  ['https://lobste.rs/T/programming', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  [
+    'https://lobste.rs/T/programming',
+    'tag',
+    { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
+  ],
   [
     'https://lobste.rs/t/programming,security',
     'tag',
@@ -47,7 +51,11 @@ const pageCases: Array<PageCase> = [
     'domain',
     { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
   ],
-  ['https://lobste.rs/Domains/example.com', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  [
+    'https://lobste.rs/Domains/example.com',
+    'domain',
+    { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
+  ],
   ['https://lobste.rs/~alice', 'user', { host: 'lobste.rs', username: 'alice', scheme: 'https' }],
   ['https://lobste.rs/~bob/', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
   [
@@ -69,7 +77,7 @@ const pageCases: Array<PageCase> = [
   ['https://lobste.rs/', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/s/abc123/some_story', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/newest/', 'newest', { host: 'lobste.rs', scheme: 'https' }],
-  ['https://lobste.rs/Newest', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/Newest', 'newest', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/~bob', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
   ['https://lobste.rs/top/3d', 'top', { host: 'lobste.rs', period: '3d', scheme: 'https' }],
   ['https://lobste.rs/top/3d.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
@@ -80,7 +88,7 @@ const pageCases: Array<PageCase> = [
   ['https://lobste.rs/top/1y', 'top', { host: 'lobste.rs', period: '1y', scheme: 'https' }],
   ['https://lobste.rs/top/1y.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/comments/', 'comments', { host: 'lobste.rs', scheme: 'https' }],
-  ['https://lobste.rs/Comments', 'home', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/Comments', 'comments', { host: 'lobste.rs', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -269,6 +277,14 @@ describe('lobsters', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(lobsters.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://lobste.rs/T/programming'
+      const page = lobsters.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

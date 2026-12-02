@@ -337,5 +337,14 @@ describe('goope', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://r.goope.jp/example/Shokokai/member/info/'
+      const page = goope.pages.readUrl(value)
+
+      expect(page?.key).toBe('members')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({ site: 'example' })
+    })
   })
 })

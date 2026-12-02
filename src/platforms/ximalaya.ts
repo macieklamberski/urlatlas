@@ -19,5 +19,5 @@ const pages = pageRows([
 export const ximalaya = definePlatform({
   hosts,
   feeds: defineFeedUrls('ximalaya', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

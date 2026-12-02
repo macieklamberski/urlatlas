@@ -38,5 +38,9 @@ const pages = pageRows([
 export const alloforum = definePlatform({
   hosts,
   feeds: defineFeedUrls('alloforum', feeds, { hosts, checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks: pageChecks,
+    lenient: { fixedCase: true },
+  }),
 })

@@ -39,7 +39,7 @@ const pageCases: Array<PageCase> = [
   ['https://news.ycombinator.com/show/', 'home', {}],
   ['https://news.ycombinator.com/shownew', 'show', {}],
   ['https://news.ycombinator.com/shownew/', 'home', {}],
-  ['https://news.ycombinator.com/Show', 'home', {}],
+  ['https://news.ycombinator.com/Show', 'show', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -147,6 +147,14 @@ describe('hackernews', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hackernews.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://news.ycombinator.com/Show'
+      const page = hackernews.pages.readUrl(value)
+
+      expect(page?.key).toBe('show')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

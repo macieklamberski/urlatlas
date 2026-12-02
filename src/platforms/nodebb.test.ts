@@ -204,5 +204,14 @@ describe('nodebb', () => {
 
       expect(nodebb.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://forum.example/Category/3/topic/42'
+      const options = { isAnyHost: true }
+      const page = nodebb.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('topic')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

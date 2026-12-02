@@ -216,5 +216,13 @@ describe('sportadmin', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sportadmin.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://exampleclub.web.sportadmin.se/?SID=1002&Platform=WEB'
+      const page = sportadmin.pages.readUrl(value)
+
+      expect(page?.key).toBe('layout')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

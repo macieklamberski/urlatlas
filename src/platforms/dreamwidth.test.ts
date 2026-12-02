@@ -98,7 +98,6 @@ const refusedPageValues: Array<string> = [
   'https://www.dreamwidth.org/~..',
   'https://www.dreamwidth.org/random',
   'not-a-url',
-  'https://www.dreamwidth.org/Users/carol_jones',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -341,6 +340,15 @@ describe('dreamwidth', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.dreamwidth.org/Users/carol_jones'
+      const expected = 'journal'
+      const page = dreamwidth.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = dreamwidth.pages.readUrl(value)
 

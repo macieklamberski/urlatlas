@@ -53,5 +53,5 @@ const pages = pageRows([
 
 export const fluxbb = definePlatform({
   feeds: defineFeedUrls('fluxbb', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

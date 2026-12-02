@@ -58,8 +58,9 @@ const commentsFormats: Array<FeedFormat> = ['rss', 'atom']
 
 const archiveKeys = ['category', 'tag', 'author', 'date-archive']
 
-// The rewrite endpoints a nested category path ends at.
-const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page']
+// The rewrite endpoints a nested category path ends at. `amp` is the AMP view of the category,
+// which redirects to the category itself.
+const categoryEndpoints = ['feed', 'rdf', 'rss', 'rss2', 'atom', 'embed', 'page', 'amp']
 
 const tenant = '{scheme}://{host}'
 

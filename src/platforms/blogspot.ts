@@ -288,6 +288,8 @@ const pages = pageRows([
   // Blogger loads its widget script from this path on blogspot.com and custom domains alike,
   // whatever the theme.
   { key: 'asset', main: '{scheme}://www.blogger.com/static/v1/widgets{/tail*}' },
+  { key: 'label', main: '{scheme}://{blog}.{domain}/search/label/{label}{/tail*}' },
+  { key: 'post', main: '{scheme}://{blog}.{domain}/{year}/{month}/{slug}.html' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
   { key: 'label', main: '{scheme}://{host}/search/label/{label}{/tail*}' },
   { key: 'post', main: '{scheme}://{host}/{year}/{month}/{slug}.html' },
@@ -301,5 +303,6 @@ export const blogspot = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks,
+    lenient: { fixedCase: true },
   }),
 })

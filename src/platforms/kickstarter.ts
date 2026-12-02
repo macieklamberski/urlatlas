@@ -24,5 +24,5 @@ const pages = pageRows([
 export const kickstarter = definePlatform({
   hosts,
   feeds: defineFeedUrls('kickstarter', feeds),
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

@@ -30,5 +30,5 @@ const pages = pageRows([
 export const pika = definePlatform({
   hosts,
   feeds: defineFeedUrls('pika', feeds, { hosts, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
 })

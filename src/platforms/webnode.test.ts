@@ -49,11 +49,7 @@ const rootPageCases: Array<PageCase> = [
     'site',
     { scheme: 'https', host: 'bob.webnode.page' },
   ],
-  [
-    'https://erin.webnode.cz/sitemap/',
-    'section',
-    { section: 'sitemap', scheme: 'https', host: 'erin.webnode.cz' },
-  ],
+  ['https://erin.webnode.cz/sitemap/', 'site', { scheme: 'https', host: 'erin.webnode.cz' }],
   [
     'https://erin.webnode.cz/about/sitemap/',
     'section',
@@ -61,11 +57,7 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
   ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
-  [
-    'https://frank.webnode.sk/News/hasic/',
-    'section',
-    { parent: ['News'], section: 'hasic', scheme: 'https', host: 'frank.webnode.sk' },
-  ],
+  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
   ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],
   [
     'https://alice-smith.webnode.cz/archive/news/',
@@ -225,6 +217,14 @@ describe('webnode', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://erin.webnode.cz/Sitemap/'
+      const page = webnode.pages.readUrl(value)
+
+      expect(page?.key).toBe('site')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.readUrl(value)
 

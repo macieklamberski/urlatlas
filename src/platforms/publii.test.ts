@@ -174,5 +174,20 @@ describe('publii', () => {
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
     })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/blog/Media/posts/12/cover.jpg'
+      const options = { isAnyHost: true }
+      const page = publii.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('media')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({
+        postId: '12',
+        scheme: 'https',
+        host: 'example.com',
+        base: ['blog'],
+      })
+    })
   })
 })

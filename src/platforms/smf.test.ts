@@ -252,5 +252,14 @@ describe('smf', () => {
         expect(page?.values).toEqual(params)
       },
     )
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/forum/index.php?Board=11.0'
+      const options = { isAnyHost: true }
+      const page = smf.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('board')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

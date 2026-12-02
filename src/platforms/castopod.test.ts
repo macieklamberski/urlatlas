@@ -182,5 +182,14 @@ describe('castopod', () => {
 
       expect(castopod.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/Themes/colors'
+      const options = { isAnyHost: true }
+      const page = castopod.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('colors')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

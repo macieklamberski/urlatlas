@@ -183,6 +183,8 @@ const pageCases: Array<PageCase> = [
     'journal',
     { host: 'alice.insanejournal.com', scheme: 'https' },
   ],
+  ['https://www.insanejournal.com/Users/bob', 'pathJournal', { journal: 'bob' }],
+  ['https://www.insanejournal.com/Asylum/carol', 'asylum', { journal: 'carol' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -204,8 +206,6 @@ const refusedPageValues: Array<string> = [
   'https://asylums.insanejournal.com/',
   'https://feeds.insanejournal.com/',
   'not-a-url',
-  'https://www.insanejournal.com/Users/bob',
-  'https://www.insanejournal.com/Asylum/carol',
 ]
 
 // A page on www names an asylum or a journal, whose feeds live on their own hosts.
@@ -650,6 +650,14 @@ describe('insanejournal', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(insanejournal.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.insanejournal.com/Users/jane'
+      const page = insanejournal.pages.readUrl(value)
+
+      expect(page?.key).toBe('pathJournal')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

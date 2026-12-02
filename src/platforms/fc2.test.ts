@@ -294,5 +294,13 @@ describe('fc2', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(fc2.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://someone.blog.fc2.com/Blog-category-12-2.html'
+      const page = fc2.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

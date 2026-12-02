@@ -43,5 +43,5 @@ export const isProgrammer = definePlatform({
     checks,
     lenient: { trailingSlash: true },
   }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

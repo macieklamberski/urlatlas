@@ -47,6 +47,6 @@ const favicons = faviconRows([
 export const myanimelist = definePlatform({
   hosts,
   feeds: defineFeedUrls('myanimelist', feeds),
-  pages: definePageUrls(pages, { lenient: { trailingSlash: true } }),
+  pages: definePageUrls(pages, { lenient: { trailingSlash: true, fixedCase: true } }),
   favicons: defineFaviconUrls('myanimelist', favicons),
 })

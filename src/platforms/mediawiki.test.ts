@@ -243,5 +243,14 @@ describe('mediawiki', () => {
 
       expect(mediawiki.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.org/w/Api.php?action=rsd'
+      const options = { isAnyHost: true }
+      const page = mediawiki.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('rsd')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

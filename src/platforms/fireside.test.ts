@@ -303,5 +303,13 @@ describe('fireside', () => {
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(fireside.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://alice.fireside.fm/Tags/example%20tag'
+      const page = fireside.pages.readUrl(value)
+
+      expect(page?.key).toBe('podcast')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

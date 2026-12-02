@@ -33,13 +33,29 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.alloforum.com/sample-C12-1.html',
-    'forum',
-    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
+    'category',
+    {
+      forum: 'example',
+      domain: 'alloforum.com',
+      slug: 'sample',
+      categoryId: '12',
+      page: '1',
+      scheme: 'https',
+    },
   ],
   [
     'https://example.alloforum.com/sample-category-C12-sample-board-S34-1.html',
-    'forum',
-    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
+    'subcategory',
+    {
+      forum: 'example',
+      domain: 'alloforum.com',
+      slug: 'sample-category',
+      categoryId: '12',
+      subcategorySlug: 'sample-board',
+      subcategoryId: '34',
+      page: '1',
+      scheme: 'https',
+    },
   ],
   [
     'https://example.alloforum.com/sample-topic-t123-1.html',
@@ -258,6 +274,14 @@ describe('alloforum', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.alloforum.com/sample-C12-1.html'
+      const page = alloforum.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = alloforum.pages.readUrl(value)
 

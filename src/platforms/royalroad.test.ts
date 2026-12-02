@@ -44,6 +44,7 @@ const pageCases: Array<PageCase> = [
   ['https://www.royalroad.com/fiction/21220/mother-of-learning', 'fiction', { fictionId: '21220' }],
   ['https://www.royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
   ['https://royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
+  ['https://www.royalroad.com/Fiction/21220', 'fiction', { fictionId: '21220' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -51,7 +52,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/fiction/21220',
   'https://www.royalroad.com/fictions/latest-updates',
   'not-a-url',
-  'https://www.royalroad.com/Fiction/21220',
 ]
 
 describe('royalroad', () => {
@@ -195,6 +195,14 @@ describe('royalroad', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(royalroad.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.royalroad.com/Fiction/21220'
+      const page = royalroad.pages.readUrl(value)
+
+      expect(page?.key).toBe('fiction')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

@@ -122,5 +122,5 @@ const getMainFeedUrl = (url: string, options?: UrlReadOptions): string | undefin
 
 export const opus = definePlatform({
   feeds: { ...table, getMainFeedUrl },
-  pages: definePageUrls(pages),
+  pages: definePageUrls(pages, { lenient: { fixedCase: true } }),
 })

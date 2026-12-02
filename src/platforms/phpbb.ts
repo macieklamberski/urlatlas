@@ -38,5 +38,5 @@ const pages = pageRows([
 
 export const phpbb = definePlatform({
   feeds: defineFeedUrls('phpbb', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

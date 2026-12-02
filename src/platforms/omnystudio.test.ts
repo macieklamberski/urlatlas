@@ -62,7 +62,6 @@ const refusedPageValues: Array<string> = [
   'https://omny.fm/',
   'https://example.com/shows/example-show',
   'not-a-url',
-  'https://omny.fm/Shows/example-show',
 ]
 
 describe('omnystudio', () => {
@@ -203,6 +202,15 @@ describe('omnystudio', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://omny.fm/Shows/example-show'
+      const expected = 'show'
+      const page = omnystudio.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = omnystudio.pages.readUrl(value)
 

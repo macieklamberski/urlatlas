@@ -40,11 +40,11 @@ const pageCases: Array<PageCase> = [
   ['https://qiita.com/Qiita/items/some-article', 'user', { username: 'Qiita' }],
   ['https://qiita.com/tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/tags/feed', 'tag', { tag: 'feed' }],
-  ['https://qiita.com/Tags/javascript', 'user', { username: 'Tags' }],
+  ['https://qiita.com/Tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
-  ['https://qiita.com/Organizations/qiita-inc', 'user', { username: 'Organizations' }],
-  ['https://qiita.com/Popular-Items', 'user', { username: 'Popular-Items' }],
-  ['https://qiita.com/Official-Columns', 'user', { username: 'Official-Columns' }],
+  ['https://qiita.com/Organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
+  ['https://qiita.com/Popular-Items', 'popularItems', {}],
+  ['https://qiita.com/Official-Columns', 'officialColumns', {}],
   ['https://qiita.com/official-columns/some-article', 'officialColumns', {}],
 ]
 
@@ -257,6 +257,14 @@ describe('qiita', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(qiita.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://qiita.com/Tags/python'
+      const page = qiita.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

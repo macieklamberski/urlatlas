@@ -38,14 +38,19 @@ const rootPageCases: Array<PageCase> = [
     'profile',
     { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
+  [
+    'https://example.com/Profile/alice',
+    'profile',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/Profile/admin',
+    'profile',
+    { username: 'admin', scheme: 'https', host: 'example.com' },
+  ],
 ]
 
-const refusedPageValues: Array<string> = [
-  'https://example.com/about',
-  'not-a-url',
-  'https://example.com/Profile/alice',
-  'https://example.com/Profile/admin',
-]
+const refusedPageValues: Array<string> = ['https://example.com/about', 'not-a-url']
 
 describe('friendica', () => {
   describe('getFeedHint', () => {
@@ -176,6 +181,15 @@ describe('friendica', () => {
       const options = { base: [] }
 
       expect(friendica.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.com/Profile/alice'
+      const options = { isAnyHost: true }
+      const page = friendica.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('profile')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

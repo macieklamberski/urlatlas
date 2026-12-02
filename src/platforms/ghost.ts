@@ -31,5 +31,5 @@ const pages = pageRows([
 export const ghost = definePlatform({
   hosts,
   feeds: defineFeedUrls('ghost', feeds, { hosts, checks, lenient: { trailingSlash: true } }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { fixedCase: true } }),
 })

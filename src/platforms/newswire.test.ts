@@ -41,11 +41,6 @@ const pageCases: Array<PageCase> = [
     { newsroom: 'acme', domain: 'newswire.com', beat: 'business-marketing', scheme: 'https' },
   ],
   [
-    'https://acme.newswire.com/Browse/Beat/business-marketing',
-    'newsroom',
-    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
-  ],
-  [
     'https://acme.newswire.com/browse/beat/business-marketing/extra',
     'newsroom',
     {
@@ -71,7 +66,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://acme.newswire.com/browse/PR',
-    'newsroom',
+    'pr',
     { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [
@@ -335,6 +330,15 @@ describe('newswire', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://acme.newswire.com/Browse/Beat/business-marketing'
+      const expected = 'beat'
+      const page = newswire.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = newswire.pages.readUrl(value)
 

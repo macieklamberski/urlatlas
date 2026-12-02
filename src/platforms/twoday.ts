@@ -35,5 +35,5 @@ export const twoday = definePlatform({
     hosts,
     lenient: { trailingSlash: true, fixedCase: true },
   }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
 })

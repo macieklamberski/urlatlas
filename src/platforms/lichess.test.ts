@@ -39,6 +39,7 @@ const pageCases: Array<PageCase> = [
     'officialBlog',
     { id: 'W3WeMyQAACQAdfAL', slug: '7-piece-syzygy-tablebases' },
   ],
+  ['https://lichess.org/Blog/', 'officialBlog', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -50,7 +51,6 @@ const refusedPageValues: Array<string> = [
   'https://lichess.org/blog/a/b/c',
   'https://example.com/blog',
   'not-a-url',
-  'https://lichess.org/Blog/',
 ]
 
 describe('lichess', () => {
@@ -240,6 +240,14 @@ describe('lichess', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(lichess.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://lichess.org/@/alice/Blog'
+      const page = lichess.pages.readUrl(value)
+
+      expect(page?.key).toBe('blog')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

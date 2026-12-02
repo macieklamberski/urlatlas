@@ -93,19 +93,24 @@ const pageCases: Array<PageCase> = [
   [
     'https://b.hatena.ne.jp/q/%E7%8C%AB?target=text&sort=popular&page=2',
     'search',
-    { query: '猫', target: 'text', sort: 'popular', scheme: 'https', host: 'b.hatena.ne.jp' },
+    { query: ['猫'], target: 'text', sort: 'popular', scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
   [
     'https://b.hatena.ne.jp/q/rpg?date_range=5y&safe=on&users=5',
     'search',
     {
-      query: 'rpg',
+      query: ['rpg'],
       date_range: '5y',
       safe: 'on',
       users: '5',
       scheme: 'https',
       host: 'b.hatena.ne.jp',
     },
+  ],
+  [
+    'https://b.hatena.ne.jp/q/rss/atom',
+    'search',
+    { query: ['rss', 'atom'], scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
   ['https://b.hatena.ne.jp/q/', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   [
@@ -602,6 +607,14 @@ describe('hatenaBookmark', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://b.hatena.ne.jp/Entrylist'
+      const page = hatenaBookmark.pages.readUrl(value)
+
+      expect(page?.key).toBe('entrylist')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = hatenaBookmark.pages.readUrl(value)
 

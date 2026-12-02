@@ -35,19 +35,18 @@ const pageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Appreciated', 'home', {}],
+  ['https://www.behance.net/johndoe/Appreciated', 'profile', { username: 'johndoe' }],
   ['https://behance.net/johndoe', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/JohnDoe', 'profile', { username: 'JohnDoe' }],
   ['https://www.behance.net/johndoe/projects', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Moodboards/', 'home', {}],
+  ['https://www.behance.net/johndoe/Moodboards/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/unknown', 'home', {}],
   ['https://www.behance.net/search/projects?search=logo', 'home', { section: 'projects' }],
   ['https://www.behance.net/gallery/123456/Brand-Identity', 'home', {}],
   ['https://www.behance.net/', 'home', {}],
-  ['https://www.behance.net/Galleries/', 'profile', { username: 'Galleries' }],
+  ['https://www.behance.net/Galleries/', 'home', {}],
   ['https://www.behance.net/feeds', 'profile', { username: 'feeds' }],
   ['https://www.behance.net/galleries', 'home', {}],
-  ['https://www.behance.net/Galleries', 'profile', { username: 'Galleries' }],
   ['https://www.behance.net/galleries/', 'home', {}],
 ]
 
@@ -174,6 +173,15 @@ describe('behance', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.behance.net/Galleries'
+      const expected = 'home'
+      const page = behance.pages.readUrl(value)
+
+      expect(page?.key).toBe(expected)
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = behance.pages.readUrl(value)
 

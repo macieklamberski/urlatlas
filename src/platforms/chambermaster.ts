@@ -170,5 +170,5 @@ const pages = pageRows([
 export const chambermaster = definePlatform({
   hosts,
   feeds: defineFeedUrls('chambermaster', feeds, { ...options, lenient: { fixedCase: true } }),
-  pages: definePageUrls(pages, { ...options, checks }),
+  pages: definePageUrls(pages, { ...options, checks, lenient: { fixedCase: true } }),
 })

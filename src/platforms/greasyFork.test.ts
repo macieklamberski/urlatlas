@@ -35,8 +35,8 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://greasyfork.org/en/Users/1-jasonbarnabe',
-    'home',
-    { scheme: 'https', host: 'greasyfork.org', locale: 'en' },
+    'user',
+    { host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe', scheme: 'https' },
   ],
   [
     'https://greasyfork.org/en/users/1',
@@ -360,6 +360,14 @@ describe('greasyFork', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(greasyFork.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://greasyfork.org/en/Users/1-jasonbarnabe'
+      const page = greasyFork.pages.readUrl(value)
+
+      expect(page?.key).toBe('user')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 })

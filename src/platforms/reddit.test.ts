@@ -274,6 +274,11 @@ const feedPageUrls: Array<string> = [
 ]
 
 const pageCases: Array<PageCase> = [
+  [
+    'https://reddit.com/R/programming+javascript',
+    'subreddit',
+    { host: 'reddit.com', subreddit: 'programming+javascript', scheme: 'https' },
+  ],
   ['https://reddit.com/', 'home', { host: 'reddit.com', scheme: 'https' }],
   [
     'https://www.reddit.com/new',
@@ -322,13 +327,29 @@ const pageCases: Array<PageCase> = [
     { host: 'reddit.com', subreddit: 'programming', query: 'rust', scheme: 'https' },
   ],
   [
+    'https://www.reddit.com/r/programming/search.rss?q=rust&restrict_sr=on',
+    'search',
+    {
+      host: 'www.reddit.com',
+      subreddit: 'programming',
+      query: 'rust',
+      extension: 'rss',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://www.reddit.com/r/programming/wiki.rss',
+    'wiki',
+    { host: 'www.reddit.com', subreddit: 'programming', extension: 'rss', scheme: 'https' },
+  ],
+  [
     'https://reddit.com/r/programming/search',
     'search',
     { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
   ],
   [
     'https://reddit.com/r/programming/Wiki',
-    'subreddit',
+    'wiki',
     { host: 'reddit.com', subreddit: 'programming', scheme: 'https' },
   ],
   [
@@ -372,6 +393,11 @@ const pageCases: Array<PageCase> = [
     { host: 'www.reddit.com', subreddit: 'programming', extension: 'rss', scheme: 'https' },
   ],
   [
+    'https://reddit.com/User/bob/M/sfwpornnetwork',
+    'multireddit',
+    { host: 'reddit.com', username: 'bob', multireddit: 'sfwpornnetwork', scheme: 'https' },
+  ],
+  [
     'https://www.reddit.com/u/bob/m/sfwpornnetwork.rss',
     'multireddit',
     {
@@ -381,6 +407,11 @@ const pageCases: Array<PageCase> = [
       extension: 'rss',
       scheme: 'https',
     },
+  ],
+  [
+    'https://reddit.com/U/alice/Submitted',
+    'submitted',
+    { host: 'reddit.com', username: 'alice', scheme: 'https' },
   ],
   [
     'https://www.reddit.com/user/alice/submitted.rss',
@@ -394,7 +425,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://reddit.com/user/alice/Comments',
-    'user',
+    'comments',
     { host: 'reddit.com', username: 'alice', scheme: 'https' },
   ],
   [
@@ -418,10 +449,7 @@ const refusedPageValues: Array<string> = [
   'https://reddit.com/r/.rss',
   'https://reddit.com/new/today',
   'https://example.com/r/programming',
-  'https://reddit.com/User/bob/M/sfwpornnetwork',
-  'https://reddit.com/U/alice/Submitted',
   'not-a-url',
-  'https://reddit.com/R/programming+javascript',
 ]
 
 describe('reddit', () => {
@@ -781,6 +809,14 @@ describe('reddit', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://reddit.com/U/alice/Submitted'
+      const page = reddit.pages.readUrl(value)
+
+      expect(page?.key).toBe('submitted')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = reddit.pages.readUrl(value)
 

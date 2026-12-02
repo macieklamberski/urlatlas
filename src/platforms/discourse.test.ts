@@ -640,5 +640,13 @@ describe('discourse', () => {
 
       expect(discourse.pages.readUrl(value)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.discourse.group/T/hello-world/123'
+      const page = discourse.pages.readUrl(value)
+
+      expect(page?.key).toBe('topic')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

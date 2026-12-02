@@ -32,5 +32,5 @@ const pages = pageRows([
 export const spreaker = definePlatform({
   hosts,
   feeds: defineFeedUrls('spreaker', feeds, { checks }),
-  pages: definePageUrls(pages, { checks }),
+  pages: definePageUrls(pages, { checks, lenient: { fixedCase: true } }),
 })

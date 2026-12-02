@@ -97,7 +97,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://habr.com/ru/hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
-  ['https://habr.com/ru/Hubs/javascript/', 'home', { language: 'ru' }],
+  ['https://habr.com/ru/Hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
   ['https://habr.com/ru/hub/python/', 'hub', { language: 'ru', hub: 'python' }],
   ['https://habr.com/hubs/python/', 'hub', { hub: 'python' }],
   ['https://habr.com/en/users/alice/posts/', 'user', { language: 'en', username: 'alice' }],
@@ -369,6 +369,15 @@ describe('habr', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(habr.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://habr.com/ru/Hubs/javascript/'
+      const page = habr.pages.readUrl(value)
+
+      expect(page?.key).toBe('hub')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({ language: 'ru', hub: 'javascript' })
     })
   })
 

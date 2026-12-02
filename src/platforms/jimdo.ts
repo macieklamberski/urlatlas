@@ -29,5 +29,5 @@ const pages = pageRows([{ key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}
 export const jimdo = definePlatform({
   hosts,
   feeds: defineFeedUrls('jimdo', feeds, { hosts }),
-  pages: definePageUrls(pages, { hosts }),
+  pages: definePageUrls(pages, { hosts, lenient: { fixedCase: true } }),
 })

@@ -28,7 +28,11 @@ const pageCases: Array<PageCase> = [
     'category',
     { username: 'alice', categoryId: '5356' },
   ],
-  ['http://www.cppblog.com/alice/Category/5356.html', 'blog', { username: 'alice' }],
+  [
+    'http://www.cppblog.com/alice/Category/5356.html',
+    'category',
+    { username: 'alice', categoryId: '5356' },
+  ],
   [
     'http://www.cppblog.com/alice/favorite/1914.html',
     'favorite',
@@ -253,6 +257,14 @@ describe('cppblog', () => {
   })
 
   describe('pages', () => {
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'http://www.cppblog.com/alice/Category/5356.html'
+      const page = cppblog.pages.readUrl(value)
+
+      expect(page?.key).toBe('category')
+      expect(page?.isLenientMatch).toBe(true)
+    })
+
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
       const page: UrlMatch<string, UrlRow> | undefined = cppblog.pages.readUrl(value)
 

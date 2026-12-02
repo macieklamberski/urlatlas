@@ -534,5 +534,14 @@ describe('bigcommerce', () => {
 
       expect(bigcommerce.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://www.example.com/Search.php?search_query=hat'
+      const options = { isAnyHost: true }
+      const page = bigcommerce.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('search')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

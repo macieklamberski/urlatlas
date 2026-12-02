@@ -63,7 +63,7 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gist.github.com/alice/Starred',
-    'user',
+    'starred',
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
@@ -83,20 +83,12 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gist.github.com/alice/Forks',
-    'user',
+    'forks',
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
-  [
-    'https://gist.github.com/Discover/',
-    'user',
-    { host: 'gist.github.com', scheme: 'https', username: 'Discover' },
-  ],
+  ['https://gist.github.com/Discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
   ['https://gist.github.com/discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
-  [
-    'https://gist.github.com/Discover',
-    'user',
-    { host: 'gist.github.com', scheme: 'https', username: 'Discover' },
-  ],
+  ['https://gist.github.com/Discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
   ['https://gist.github.com/discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
 ]
 
@@ -290,6 +282,14 @@ describe('githubGist', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(githubGist.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://gist.github.com/Discover.atom'
+      const page = githubGist.pages.readUrl(value)
+
+      expect(page?.key).toBe('discover')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 

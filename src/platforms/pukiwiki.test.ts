@@ -147,5 +147,14 @@ describe('pukiwiki', () => {
 
       expect(pukiwiki.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'http://example.com/wiki/Skin/pukiwiki.css'
+      const options = { isAnyHost: true }
+      const page = pukiwiki.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('skin-stylesheet')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

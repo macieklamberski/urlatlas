@@ -24,6 +24,11 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com' },
   ],
   [
+    'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
+    'component',
+    { scheme: 'http', host: 'example.com', base: ['journal'] },
+  ],
+  [
     'https://example.com/index.php/index/$$$call$$$/page/page/css?name=stylesheet',
     'component',
     { scheme: 'https', host: 'example.com', base: ['index.php', 'index'] },
@@ -32,7 +37,6 @@ const pageCases: Array<PageCase> = [
 
 const refusedPageValues: Array<string> = [
   'https://example.com/index.php/journal/styles/main.css',
-  'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
   'not-a-url',
 ]
 
@@ -224,6 +228,20 @@ describe('ojs', () => {
       const options = { isAnyHost: true }
 
       expect(ojs.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word', () => {
+      const value = 'https://example.com/index.php/journal/$$$Call$$$/page/page/css?name=stylesheet'
+      const options = { isAnyHost: true }
+      const page = ojs.pages.readUrl(value, options)
+
+      expect(page?.key).toBe('component')
+      expect(page?.isLenientMatch).toBe(true)
+      expect(page?.values).toEqual({
+        scheme: 'https',
+        host: 'example.com',
+        base: ['index.php', 'journal'],
+      })
     })
   })
 })

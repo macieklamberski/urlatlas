@@ -172,5 +172,13 @@ describe('jimdo', () => {
 
       expect(jimdo.pages.readUrl(value, options)).toBeUndefined()
     })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://example.jimdofree.com/?Tag=travel'
+      const page = jimdo.pages.readUrl(value)
+
+      expect(page?.key).toBe('tag')
+      expect(page?.isLenientMatch).toBe(true)
+    })
   })
 })

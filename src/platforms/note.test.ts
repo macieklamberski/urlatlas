@@ -50,15 +50,11 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://note.com/notemag/M/m7244518f06ae',
-    'user',
-    { host: 'note.com', username: 'notemag', scheme: 'https' },
+    'magazine',
+    { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
   ],
   ['https://note.com/hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
-  [
-    'https://note.com/Hashtag/AI',
-    'user',
-    { host: 'note.com', scheme: 'https', username: 'Hashtag' },
-  ],
+  ['https://note.com/Hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
   ['https://note.com/tag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
   ['https://note.com/', 'home', { host: 'note.com', scheme: 'https' }],
   ['https://note.com', 'home', { host: 'note.com', scheme: 'https' }],
@@ -291,6 +287,14 @@ describe('note', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(note.pages.readUrl(value)).toBeUndefined()
+    })
+
+    it('should read a capitalized route word as a lenient match', () => {
+      const value = 'https://note.com/bob_smith/N/some-note'
+      const page = note.pages.readUrl(value)
+
+      expect(page?.key).toBe('note')
+      expect(page?.isLenientMatch).toBe(true)
     })
   })
 
