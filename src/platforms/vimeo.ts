@@ -45,5 +45,9 @@ const pages = pageRows([
 export const vimeo = definePlatform({
   hosts,
   feeds: defineFeedUrls('vimeo', feeds, { checks: feedChecks }),
-  pages: definePageUrls(pages, { hosts, checks: pageChecks, lenient: { textCase: true } }),
+  pages: definePageUrls(pages, {
+    hosts,
+    checks: pageChecks,
+    lenient: { textCase: true },
+  }),
 })
