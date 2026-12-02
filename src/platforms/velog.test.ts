@@ -186,6 +186,14 @@ describe('velog', () => {
   })
 
   describe('favicons', () => {
+    it('should read the default thumbnail on velcdn.com as a placeholder', () => {
+      const value = 'https://velcdn.com/images/user-thumbnail.png'
+      const expected = 'placeholder'
+      const key = velog.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should escape a quote and a backslash in the name of a user', () => {
       const value = { username: 'al"i\\ce' }
       const expected: FaviconEntry = {

@@ -232,6 +232,15 @@ describe('ameblo', () => {
   })
 
   describe('favicons', () => {
+    it('should read the image of a blog without a profile image as a placeholder', () => {
+      const value =
+        'https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif?cpd=200'
+      const expected = 'placeholder'
+      const key = ameblo.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should write a profile image as its square crop', () => {
       const value =
         'https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg'

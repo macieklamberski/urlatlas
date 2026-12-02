@@ -1,13 +1,16 @@
 {
   "ameblo": {
-    "ameblo:icon": "https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200"
+    "ameblo:icon": "https://stat.profile.ameba.jp/profile_images/20191219/16/6e/Nh/j/o44805236p_1576738801201_mk6hy.jpg?cpd=200",
+    "ameblo:placeholder": "https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif"
   },
   "arena": {
     "arena:api": false, // api.are.na answers 403 to clients that are not browsers.
-    "arena:icon": "https://static.avatars.are.na/4094/large_f3db7f44de1bb70e00b733c71b6ac80e.jpg?1496713662"
+    "arena:icon": "https://static.avatars.are.na/4094/large_f3db7f44de1bb70e00b733c71b6ac80e.jpg?1496713662",
+    "arena:placeholder": "https://www.are.na/og-image.png"
   },
   "bitchute": {
-    "bitchute:icon": "https://static-3.bitchute.com/live/channel_images/1VBwRfyNcKdX/71RTQndat5ej61dmZgc6v9zc_medium.jpg"
+    "bitchute:icon": "https://static-3.bitchute.com/live/channel_images/1VBwRfyNcKdX/71RTQndat5ej61dmZgc6v9zc_medium.jpg",
+    "bitchute:placeholder": "https://bcfiles.bitchute.com/img/share/bc-sharing.webp"
   },
   "bluesky": {
     "bluesky:api": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor=bsky.app"
@@ -64,7 +67,8 @@
     ]
   },
   "letterboxd": {
-    "letterboxd:icon": "https://a.ltrbxd.com/resized/avatar/twitter/4/9/0/4/5/7/shard/http___pbs.twimg.com_profile_images_1001935353740177414_9ZQ0Noe4-0-1000-0-1000-crop.jpg?v=2627a755b4"
+    "letterboxd:icon": "https://a.ltrbxd.com/resized/avatar/twitter/4/9/0/4/5/7/shard/http___pbs.twimg.com_profile_images_1001935353740177414_9ZQ0Noe4-0-1000-0-1000-crop.jpg?v=2627a755b4",
+    "letterboxd:placeholder": "https://s.ltrbxd.com/static/img/avatar48-DSi8lXxI.png"
   },
   "lobsters": {
     "lobsters:icon": "https://lobste.rs/avatars/pushcx-100.png"
@@ -89,7 +93,8 @@
     "myanimelist:icon": "https://cdn.myanimelist.net/s/common/userimages/c3f4dc4a-ef1f-48d2-970b-cd23a8cc37ad_225w?s=012c053fba954194fcef80b68f1e13c3"
   },
   "naverBlog": {
-    "naver-blog:icon": "https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.jdhCkBBFGYJyrnyuHtf1qqqqnLiKKw8aIaWqFvpeixcg.uy2YoZsakoinNOSSDOlxopn2Q-0uYnA1MZdNA09DDTQg.PNG.naver_diary/Profile.png/Profile.png?type=f204_204"
+    "naver-blog:icon": "https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.jdhCkBBFGYJyrnyuHtf1qqqqnLiKKw8aIaWqFvpeixcg.uy2YoZsakoinNOSSDOlxopn2Q-0uYnA1MZdNA09DDTQg.PNG.naver_diary/Profile.png/Profile.png?type=f204_204",
+    "naver-blog:placeholder": "https://ssl.pstatic.net/static/blog/icon/og_270x270.png"
   },
   "nebula": {
     "nebula:api": "https://content.api.nebula.app/content/realengineering/"
@@ -113,7 +118,8 @@
     "pixelfed:placeholder": "https://pixelfed.social/storage/avatars/default.jpg"
   },
   "postype": {
-    "postype:icon": "https://d3mcojo3jv0dbr.cloudfront.net/2026/02/16/10/42/1a2ffc17168638878779956409.jpg?w=200&h=200"
+    "postype:icon": "https://d3mcojo3jv0dbr.cloudfront.net/2026/02/16/10/42/1a2ffc17168638878779956409.jpg?w=200&h=200",
+    "postype:placeholder": "https://d33pksfia2a94m.cloudfront.net/assets/img/empty/empty_thumbnail_seo.png?w=1000&h=500&q=65"
   },
   "producthunt": {
     "producthunt:icon": [

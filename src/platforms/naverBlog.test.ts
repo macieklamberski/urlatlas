@@ -314,6 +314,14 @@ describe('naverBlog', () => {
   })
 
   describe('favicons', () => {
+    it('should read the share icon as a placeholder', () => {
+      const value = 'https://ssl.pstatic.net/static/blog/icon/og_270x270.png'
+      const expected = 'placeholder'
+      const key = naverBlog.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should keep a profile image with its size', () => {
       const value =
         'https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.PNG.alice/Profile.png?type=f204_204'
@@ -321,12 +329,6 @@ describe('naverBlog', () => {
         'https://blogpfthumb-phinf.pstatic.net/MjAyMjAxMTlfMzUg/MDAxNjQyNTUzNzgzNDYw.PNG.alice/Profile.png?type=f204_204'
 
       expect(naverBlog.favicons.getMainFaviconUrl(value)).toBe(expected)
-    })
-
-    it('should not read the generic image of a missing blog', () => {
-      const value = 'https://ssl.pstatic.net/static/blog/icon/og_270x270.png'
-
-      expect(naverBlog.favicons.readUrl(value)).toBeUndefined()
     })
   })
 })

@@ -174,6 +174,14 @@ describe('bitchute', () => {
   })
 
   describe('favicons', () => {
+    it('should read the share image as a placeholder', () => {
+      const value = 'https://bcfiles.bitchute.com/img/share/bc-sharing.webp'
+      const expected = 'placeholder'
+      const key = bitchute.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should write the large channel image as the square one', () => {
       const value =
         'https://static-3.bitchute.com/live/channel_images/aBcDeFgH1234/xYz987_large.jpg'
@@ -181,12 +189,6 @@ describe('bitchute', () => {
         'https://static-3.bitchute.com/live/channel_images/aBcDeFgH1234/xYz987_medium.jpg'
 
       expect(bitchute.favicons.getMainFaviconUrl(value)).toBe(expected)
-    })
-
-    it('should not read the generic sharing image', () => {
-      const value = 'https://bcfiles.bitchute.com/img/share/bc-sharing.webp'
-
-      expect(bitchute.favicons.readUrl(value)).toBeUndefined()
     })
   })
 })
