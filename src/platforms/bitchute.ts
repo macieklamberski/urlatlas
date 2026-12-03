@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -20,6 +21,23 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'channel', main: '{scheme}://{host}/channel/{channel}{/tail*}' }])
 
+// The player answers on www, and the apex answers 301 to it. The video page names the same video,
+// and old.bitchute.com serves the old site's page and player for it.
+const embeds = pageRows([
+  {
+    key: 'video',
+    main: 'https://www.bitchute.com/embed/{videoId}/',
+    aliases: ['{scheme}://{host}/embed/{videoId}/', '{scheme}://{host}/video/{videoId}/'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
 const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/] }
 
 // The `_large` rendition is 570 by 556, the `_medium` one a 400 by 400 square.
@@ -37,6 +55,7 @@ export const bitchute = definePlatform({
   hosts,
   feeds: defineFeedUrls('bitchute', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
+  embeds: defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('bitchute', favicons, {
     hosts: channelImageHosts,
   }),
