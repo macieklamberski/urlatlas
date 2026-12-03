@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type { FeedClaimCase, PageCase, PlayerCase, PlayerMainUrlCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { podomatic } from './podomatic.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -59,6 +59,58 @@ const refusedPageValues: Array<string> = [
   'https://www.podomatic.com/podcasts',
   'https://example.com/podcasts/example-show',
   'not-a-url',
+]
+
+const playerCases: Array<PlayerCase> = [
+  ['https://podomatic.com/embed/html5/episode/10076958', 'episode', { id: '10076958' }],
+  ['https://podomatic.com/embed/html5/podcast/2295001', 'podcast', { id: '2295001' }],
+  [
+    'https://podomatic.com/embed/v2/podcast/5476235?episode_id=11083318',
+    'episode',
+    { podcastId: '5476235', episodeId: '11083318' },
+  ],
+  ['https://podomatic.com/embed/v2/podcast/5476235', 'podcast', { podcastId: '5476235' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://www.podomatic.com/embed/html5/episode/10076958?style=small',
+    'episode',
+    { id: '10076958' },
+  ],
+  ['https://podomatic.com/embed/html5/episode/10076958/', 'episode', { id: '10076958' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://podomatic.com/embed/html5/episode/latest',
+  'https://podomatic.com/embed/html5/channel/2295001',
+  'https://podomatic.com/embed/html5/2episode/10076958',
+  'https://www.podomatic.com/embed/html5/2295001',
+  'https://www.podomatic.com/widget/html5/episode/10076958',
+  'https://podomatic.com/embed/v2/podcast/..%2F..%2Fadmin?episode_id=11083318',
+  'https://evil.test/embed/html5/episode/10076958',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://podomatic.com/embed/html5/episode/10076958?autoplay=false',
+    'https://podomatic.com/embed/html5/episode/10076958',
+  ],
+  [
+    'https://podomatic.com/embed/v2/podcast/5476235',
+    'https://podomatic.com/embed/v2/podcast/5476235',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.podomatic.com/embed/v2/podcast/5476235?episode_id=11083318&theme=light',
+    'https://podomatic.com/embed/v2/podcast/5476235?episode_id=11083318',
+  ],
+  [
+    'https://www.podomatic.com/embed/html5/podcast/2295001',
+    'https://podomatic.com/embed/html5/podcast/2295001',
+  ],
 ]
 
 describe('podomatic', () => {
@@ -229,6 +281,30 @@ describe('podomatic', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(podomatic.pages, [value, key, params], true)
+      })
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(podomatic.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(podomatic.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(podomatic.embeds, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(podomatic.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(podomatic.embeds, [value, expected], true)
       })
     })
   })
