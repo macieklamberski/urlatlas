@@ -84,6 +84,17 @@ describe('prlog', () => {
       expect(prlog.feeds.getFeedUrl('press-releases', { values: value })).toBe(expected)
     })
 
+    it('should keep a raw + in a pressroom id read from its page', () => {
+      const page = prlog.pages.readUrl('https://pressroom.prlog.org/C+Plus/')
+      const feedUrl = prlog.feeds.getFeedUrl('press-releases', {
+        values: page?.values,
+        rawValues: page?.rawValues,
+      })
+      const expected = 'https://pressroom.prlog.org/c+plus/latest.xml'
+
+      expect(feedUrl).toBe(expected)
+    })
+
     it('should return undefined for the press releases feed without a pressroom id', () => {
       const value = {}
 
