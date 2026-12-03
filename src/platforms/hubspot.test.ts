@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -317,14 +316,10 @@ describe('hubspot', () => {
     it.each(rootPageCases)(
       'should read %s under its blog root as the %s page',
       (value, key, params) => {
-        const options = {
+        expectRead(hubspot.pages, [value, key, params], false, {
           isAnyHost: true,
           base: '/news/blog',
-        }
-        const page: UrlMatch<string, UrlRow> | undefined = hubspot.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        })
       },
     )
 

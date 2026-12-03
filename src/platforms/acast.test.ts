@@ -9,7 +9,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.acast.com/public/shows/bob-sea-podcast', { key: 'acast:podcast' }],
@@ -267,10 +267,7 @@ describe('acast', () => {
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = acast.embeds.readUrl(value)
-
-      expect(acast.embeds.getMainUrl(value)).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectMainUrl(acast.embeds, [value, expected], false)
     })
 
     it('should build the player of an episode', () => {

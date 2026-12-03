@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { weebly } from './weebly.js'
 
 const feedClaimUrls = [
@@ -86,12 +86,7 @@ const refusedPageValues: Array<string> = [
 describe('weebly', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the blog hint of %s', (value) => {
-      const exactRead = weebly.feeds.readUrl(value)
-
-      const expected = { key: 'weebly:blog' }
-
-      expect(weebly.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(weebly, [value, { key: 'weebly:blog' }], false)
     })
 
     it('should return undefined for a blog page', () => {

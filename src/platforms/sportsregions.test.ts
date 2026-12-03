@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -73,6 +72,9 @@ const eventsPageCases: Array<PageCase> = [
     'filtered-events',
     { scheme: 'https', host: 'example-club.sportsregions.fr', groupId: '12345' },
   ],
+]
+
+const edgeEventsPageCases: Array<PageCase> = [
   [
     'http://example.com/evenements/?type_id=2',
     'filtered-events',
@@ -353,17 +355,7 @@ describe('sportsregions', () => {
     it.each(eventsPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const exactRead = sportsregions.pages.readUrl(value)
-
-        const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.readUrl(
-          value,
-          options,
-        )
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(exactRead?.isLenientMatch).not.toBe(true)
+        expectRead(sportsregions.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -379,6 +371,15 @@ describe('sportsregions', () => {
 
       expect(page?.key).toBe('filtered-events')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeEventsPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(sportsregions.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

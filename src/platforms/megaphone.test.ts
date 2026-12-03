@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { megaphone } from './megaphone.js'
 
 const feedClaimValues: Array<string> = [
@@ -54,12 +54,7 @@ describe('megaphone', () => {
 
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
-      const exactRead = megaphone.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'megaphone:podcast' }
-
-      expect(megaphone.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(megaphone, [value, { key: 'megaphone:podcast' }], false)
     })
 
     it('should return undefined for the feeds host root', () => {
@@ -100,9 +95,7 @@ describe('megaphone', () => {
 
     describe('edge spellings', () => {
       it.each(edgeFeedClaimValues)('should return the podcast hint of %s', (value) => {
-        const expected: FeedHint = { key: 'megaphone:podcast' }
-
-        expect(megaphone.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(megaphone, [value, { key: 'megaphone:podcast' }], true)
       })
     })
   })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { opencartJournal } from './opencartJournal.js'
 
 const feedValues: Array<string> = [
@@ -171,17 +171,7 @@ describe('opencartJournal', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const exactRead = opencartJournal.pages.readUrl(value)
-
-      const page: UrlMatch<string, UrlRow> | undefined = opencartJournal.pages.readUrl(
-        value,
-        options,
-      )
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectRead(opencartJournal.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)(

@@ -9,7 +9,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rss.buzzsprout.com/12345.rss', { key: 'buzzsprout:podcast' }],
@@ -268,10 +268,7 @@ describe('buzzsprout', () => {
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = buzzsprout.embeds.readUrl(value)
-
-      expect(buzzsprout.embeds.getMainUrl(value)).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectMainUrl(buzzsprout.embeds, [value, expected], false)
     })
 
     it('should build the player of an episode', () => {

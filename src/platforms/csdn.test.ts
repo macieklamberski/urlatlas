@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { csdn } from './csdn.js'
 
 const feedClaimUrls = [
@@ -39,12 +39,7 @@ const refusedPageValues: Array<string> = [
 describe('csdn', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the blog hint for %s', (value) => {
-      const exactRead = csdn.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'csdn:blog' }
-
-      expect(csdn.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(csdn, [value, { key: 'csdn:blog' }], false)
     })
 
     it('should return undefined for an article page', () => {

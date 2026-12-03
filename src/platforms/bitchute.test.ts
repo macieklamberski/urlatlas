@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bitchute } from './bitchute.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimUrls = [
   'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
@@ -83,12 +83,7 @@ const refusedPageValues: Array<string> = [
 describe('bitchute', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the channel hint for %s', (value) => {
-      const exactRead = bitchute.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'bitchute:channel' }
-
-      expect(bitchute.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(bitchute, [value, { key: 'bitchute:channel' }], false)
     })
 
     it('should return undefined for a channel page', () => {
@@ -111,9 +106,7 @@ describe('bitchute', () => {
 
     describe('edge spellings', () => {
       it.each(edgeFeedClaimUrls)('should return the channel hint for %s', (value) => {
-        const expected: FeedHint = { key: 'bitchute:channel' }
-
-        expect(bitchute.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(bitchute, [value, { key: 'bitchute:channel' }], true)
       })
     })
   })

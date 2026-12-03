@@ -220,12 +220,7 @@ describe('atypon', () => {
     })
 
     it.each(feedHostCases)('should return the RSS 1.0 journal hint of %s', (value) => {
-      const exactRead = atypon.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'atypon:journal', format: 'rdf' }
-
-      expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(atypon, [value, { key: 'atypon:journal', format: 'rdf' }], false)
     })
 
     it('should return undefined for a journal page', () => {

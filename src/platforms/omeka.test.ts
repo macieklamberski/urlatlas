@@ -113,11 +113,6 @@ const rootPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.edu', base: ['archive'], id: '12' },
   ],
   [
-    'https://example.edu/archive/items/show/12/',
-    'item',
-    { scheme: 'https', host: 'example.edu', base: ['archive'], id: '12' },
-  ],
-  [
     'https://example.edu/archive/exhibits/show/maps/item/12',
     'item',
     { scheme: 'https', host: 'example.edu', base: ['archive'], exhibit: 'maps', id: '12' },
@@ -145,11 +140,6 @@ const rootPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.edu', base: ['archive'], query: { tags: 'maps' } },
   ],
   [
-    'https://example.edu/archive/Items/Browse/',
-    'browse',
-    { scheme: 'https', host: 'example.edu', base: ['archive'] },
-  ],
-  [
     'https://example.edu/archive/items/show/latest',
     'page',
     { scheme: 'https', host: 'example.edu', base: ['archive'] },
@@ -157,6 +147,19 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.edu/archive/about',
     'page',
+    { scheme: 'https', host: 'example.edu', base: ['archive'] },
+  ],
+]
+
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://example.edu/archive/items/show/12/',
+    'item',
+    { scheme: 'https', host: 'example.edu', base: ['archive'], id: '12' },
+  ],
+  [
+    'https://example.edu/archive/Items/Browse/',
+    'browse',
     { scheme: 'https', host: 'example.edu', base: ['archive'] },
   ],
 ]
@@ -507,14 +510,7 @@ describe('omeka', () => {
     })
 
     it.each(rootPageCases)('should read %s under its root as the %s page', (value, key, params) => {
-      const options = {
-        isAnyHost: true,
-        base: '/archive',
-      }
-      const page: UrlMatch<string, UrlRow> | undefined = omeka.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(omeka.pages, [value, key, params], false, { isAnyHost: true, base: '/archive' })
     })
 
     it.each(refusedRootPageValues)('should return undefined under the root for %s', (value) => {
@@ -536,6 +532,15 @@ describe('omeka', () => {
       }
 
       expect(page?.values).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s under its root as the %s page',
+        (value, key, params) => {
+          expectRead(omeka.pages, [value, key, params], true, { isAnyHost: true, base: '/archive' })
+        },
+      )
     })
   })
 })

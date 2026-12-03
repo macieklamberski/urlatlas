@@ -8,7 +8,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { dailymotion } from './dailymotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -538,10 +538,7 @@ describe('dailymotion', () => {
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = dailymotion.embeds.readUrl(value)
-
-      expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectMainUrl(dailymotion.embeds, [value, expected], false)
     })
 
     it('should build the player of a video', () => {
@@ -576,7 +573,7 @@ describe('dailymotion', () => {
       })
 
       it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)
+        expectMainUrl(dailymotion.embeds, [value, expected], true)
       })
     })
   })

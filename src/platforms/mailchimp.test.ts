@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { mailchimp } from './mailchimp.js'
 
 const feedClaimValues: Array<string> = [
@@ -81,12 +81,7 @@ const refusedPageValues: Array<string> = [
 describe('mailchimp', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the archive hint of %s', (value) => {
-      const exactRead = mailchimp.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'mailchimp:archive' }
-
-      expect(mailchimp.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(mailchimp, [value, { key: 'mailchimp:archive' }], false)
     })
 
     it('should return undefined for an archive page', () => {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
@@ -625,14 +624,10 @@ describe('discourse', () => {
     it.each(basePageCases)(
       'should read %s as the %s page under the base its markup names',
       (value, key, params) => {
-        const options = {
+        expectRead(discourse.pages, [value, key, params], false, {
           isAnyHost: true,
           base: ['forum'],
-        }
-        const page: UrlMatch<string, UrlRow> | undefined = discourse.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        })
       },
     )
 

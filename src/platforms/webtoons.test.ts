@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { webtoons } from './webtoons.js'
 
 const feedClaimValues: Array<string> = [
@@ -155,12 +155,7 @@ const refusedPageValues: Array<string> = [
 describe('webtoons', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the series hint of %s', (value) => {
-      const exactRead = webtoons.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'webtoons:series' }
-
-      expect(webtoons.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(webtoons, [value, { key: 'webtoons:series' }], false)
     })
 
     it('should return undefined for a feed under a segment that is no language', () => {
@@ -195,9 +190,7 @@ describe('webtoons', () => {
 
     describe('edge spellings', () => {
       it.each(edgeFeedClaimValues)('should return the series hint of %s', (value) => {
-        const expected: FeedHint = { key: 'webtoons:series' }
-
-        expect(webtoons.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(webtoons, [value, { key: 'webtoons:series' }], true)
       })
     })
   })

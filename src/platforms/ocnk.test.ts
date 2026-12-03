@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ocnk } from './ocnk.js'
 
 const feedClaimValues: Array<string> = [
@@ -49,15 +49,7 @@ const feedMainUrls = ['https://example.ocnk.net/rss/rss.php', 'http://example.oc
 describe('ocnk', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the products hint of %s', (value) => {
-      const exactRead = ocnk.feeds.readUrl(value)
-
-      const expected: FeedHint = {
-        key: 'ocnk:products',
-        format: 'rdf',
-      }
-
-      expect(ocnk.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(ocnk, [value, { key: 'ocnk:products', format: 'rdf' }], false)
     })
 
     it('should return undefined for a product page', () => {

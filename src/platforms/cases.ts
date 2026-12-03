@@ -20,6 +20,8 @@ export type PlayerMainUrlCase = [url: string, mainUrl: string]
 
 type ReadTable = Pick<Platform['pages'], 'readUrl'>
 
+type MainUrlTable = Pick<Platform['pages'], 'readUrl' | 'getMainUrl'>
+
 // A test asserts a table fact, a URL spelled as its row's template writes it, with
 // `isLenientMatch` false, and an edge spelling, one read only through a lenient mark, with true.
 
@@ -50,6 +52,18 @@ export const expectMainFeedUrl = (
     mainUrl: getMainFeedUrl(url, [platform]),
     isLenientMatch: feed?.isLenientMatch ?? false,
   }
+
+  expect(result).toEqual({ mainUrl, isLenientMatch })
+}
+
+// The main URL a table writes for a URL, and whether it reads the URL through a mark.
+export const expectMainUrl = (
+  table: MainUrlTable,
+  [url, mainUrl]: PlayerMainUrlCase,
+  isLenientMatch: boolean,
+): void => {
+  const read = table.readUrl(url)
+  const result = { mainUrl: table.getMainUrl(url), isLenientMatch: read?.isLenientMatch ?? false }
 
   expect(result).toEqual({ mainUrl, isLenientMatch })
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
+import { expectFeedHint } from './cases.js'
 import { podhome } from './podhome.js'
 
 const feedClaimValues: Array<string> = [
@@ -13,12 +14,7 @@ const feedClaimValues: Array<string> = [
 describe('podhome', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
-      const exactRead = podhome.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'podhome:podcast' }
-
-      expect(podhome.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(podhome, [value, { key: 'podhome:podcast' }], false)
     })
 
     it('should return undefined for the feed path without an id', () => {

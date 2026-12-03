@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { rssCom } from './rssCom.js'
 
 const feedClaimValues: Array<string> = [
@@ -44,12 +44,7 @@ const refusedPageValues: Array<string> = [
 describe('rssCom', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
-      const exactRead = rssCom.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'rss-com:podcast' }
-
-      expect(rssCom.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(rssCom, [value, { key: 'rss-com:podcast' }], false)
     })
 
     it('should return undefined for a podcast page', () => {

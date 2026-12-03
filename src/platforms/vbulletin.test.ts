@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { vbulletin, vbulletinLegacy } from './vbulletin.js'
 
 const feedValues: Array<string> = [
@@ -316,17 +316,7 @@ describe('vbulletinLegacy', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const exactRead = vbulletinLegacy.pages.readUrl(value)
-
-      const page: UrlMatch<string, UrlRow> | undefined = vbulletinLegacy.pages.readUrl(
-        value,
-        options,
-      )
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectRead(vbulletinLegacy.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should build the forum feed of a friendly forum URL', () => {

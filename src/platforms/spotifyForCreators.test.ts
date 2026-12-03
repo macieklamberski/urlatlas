@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
 const feedClaimUrls = [
@@ -61,12 +61,7 @@ const refusedPageValues: Array<string> = [
 describe('spotifyForCreators', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the podcast hint of %s', (value) => {
-      const exactRead = spotifyForCreators.feeds.readUrl(value)
-
-      const expected = { key: 'spotify-for-creators:podcast' }
-
-      expect(spotifyForCreators.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(spotifyForCreators, [value, { key: 'spotify-for-creators:podcast' }], false)
     })
 
     it('should return undefined for the alternate link without /s/', () => {
@@ -113,9 +108,7 @@ describe('spotifyForCreators', () => {
 
     describe('edge spellings', () => {
       it.each(edgeFeedClaimUrls)('should return the podcast hint of %s', (value) => {
-        const expected = { key: 'spotify-for-creators:podcast' }
-
-        expect(spotifyForCreators.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(spotifyForCreators, [value, { key: 'spotify-for-creators:podcast' }], true)
       })
     })
   })

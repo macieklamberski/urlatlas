@@ -213,7 +213,7 @@ describe('opus', () => {
     it.each(feedMainUrlCases)('should rewrite %s to %s on any host', (value, expected) => {
       const options = { isAnyHost: true }
 
-      const exactRead = opus.feeds.readUrl(value)
+      const exactRead = opus.feeds.readUrl(value, options)
 
       expect(opus.feeds.getMainFeedUrl(value, options)).toBe(expected)
       expect(exactRead?.isLenientMatch).not.toBe(true)

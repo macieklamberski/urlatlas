@@ -160,12 +160,7 @@ describe('deviantart', () => {
     })
 
     it.each(feedDeviationsSpellings)('should return the deviations hint for %s', (value) => {
-      const exactRead = deviantart.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'deviantart:deviations' }
-
-      expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(deviantart, [value, { key: 'deviantart:deviations' }], false)
     })
 
     it('should return the deviations hint for a feed with the parameters reordered', () => {

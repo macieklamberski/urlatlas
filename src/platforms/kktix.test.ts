@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { kktix } from './kktix.js'
 
 const feedClaimValues: Array<string> = [
@@ -63,12 +63,7 @@ const refusedPageValues: Array<string> = [
 describe('kktix', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the events hint of %s', (value) => {
-      const exactRead = kktix.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'kktix:events' }
-
-      expect(kktix.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(kktix, [value, { key: 'kktix:events' }], false)
     })
 
     it('should return undefined for the events feed with a locale value that is no locale', () => {

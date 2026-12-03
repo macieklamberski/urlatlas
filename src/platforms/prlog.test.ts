@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { prlog } from './prlog.js'
 
 const feedClaimValues: Array<string> = []
@@ -30,12 +30,7 @@ const refusedPageValues: Array<string> = [
 describe('prlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the press releases hint of %s', (value) => {
-      const exactRead = prlog.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'prlog:press-releases' }
-
-      expect(prlog.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(prlog, [value, { key: 'prlog:press-releases' }], false)
     })
 
     it('should return undefined for a pressroom page', () => {
@@ -76,9 +71,7 @@ describe('prlog', () => {
 
     describe('edge spellings', () => {
       it.each(edgeFeedClaimValues)('should return the press releases hint of %s', (value) => {
-        const expected: FeedHint = { key: 'prlog:press-releases' }
-
-        expect(prlog.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(prlog, [value, { key: 'prlog:press-releases' }], true)
       })
     })
   })

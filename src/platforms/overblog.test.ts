@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectMainFeedUrl, expectRead } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { overblog } from './overblog.js'
 
 const feedClaimCases = [
@@ -43,12 +43,7 @@ const feedMainUrls = [
 describe('overblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the posts hint of %s', (value) => {
-      const exactRead = overblog.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'overblog:posts' }
-
-      expect(overblog.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(overblog, [value, { key: 'overblog:posts' }], false)
     })
 
     it('should return undefined for a blog page', () => {

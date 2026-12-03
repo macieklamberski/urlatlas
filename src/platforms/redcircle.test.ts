@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
-import { expectRead } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { redcircle } from './redcircle.js'
 
 const feedClaimValues: Array<string> = [
@@ -52,12 +52,7 @@ const refusedPageValues: Array<string> = [
 describe('redcircle', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the show hint of %s', (value) => {
-      const exactRead = redcircle.feeds.readUrl(value)
-
-      const expected: FeedHint = { key: 'redcircle:show' }
-
-      expect(redcircle.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
+      expectFeedHint(redcircle, [value, { key: 'redcircle:show' }], false)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -98,9 +93,7 @@ describe('redcircle', () => {
 
     describe('edge spellings', () => {
       it.each(edgeFeedClaimValues)('should return the show hint of %s', (value) => {
-        const expected: FeedHint = { key: 'redcircle:show' }
-
-        expect(redcircle.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(redcircle, [value, { key: 'redcircle:show' }], true)
       })
     })
   })
