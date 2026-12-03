@@ -1,9 +1,10 @@
+import { defineTable } from 'urlmason'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
-import { alphanumericOrHyphenRegex } from '../utils/urls.js'
+import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenant: ['tumblr.com'] }
 
@@ -33,6 +34,28 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{blog}.tumblr.com{/tail*}' },
 ])
 
+// A blog key in a post frame is written `t:` and the key, and `T:` frames another page. The bare
+// key the older frame wrote names the same post, but its player adds the prefix, which no row
+// writes.
+const blogKeyRegex = /^t:.+$/
+
+const embedChecks = { blogKey: blogKeyRegex, postId: digitsRegex }
+
+// The post frame answers with or without its `/v2`, and `/v2/` answers 404.
+const embeds = pageRows([
+  {
+    key: 'post',
+    main: 'https://embed.tumblr.com/embed/post/{blogKey}/{postId}/v2',
+    aliases: ['https://embed.tumblr.com/embed/post/{blogKey}/{postId}'],
+  },
+])
+
+// A frame keeps no parameter.
+const embedOptions = {
+  checks: embedChecks,
+  isQueryKept: false,
+}
+
 const favicons = faviconRows([
   { key: 'icon', main: 'https://api.tumblr.com/v2/blog/{blog}/avatar/512' },
 ])
@@ -49,5 +72,6 @@ export const tumblr = definePlatform({
     checks,
     lenient: { textCase: true },
   }),
+  embeds: defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('tumblr', favicons),
 })
