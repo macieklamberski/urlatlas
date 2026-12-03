@@ -18,6 +18,8 @@ const feeds = feedRows([
 
 // A post and a user read the same under the mobile `/m` prefix. A name carries no dot, so a dotted
 // segment such as robots.txt is a file of the site.
+// `/m/` is the mobile site's home and `/p` or `/u` alone names no post or user, so each is a
+// fixed row above the user row.
 const pages = pageRows([
   {
     key: 'post',
@@ -30,6 +32,9 @@ const pages = pageRows([
     aliases: ['https://plurk.com/m/u/{username}{/tail*}', 'https://plurk.com/m/{username}{/tail*}'],
     checks: { username: dotlessRegex },
   },
+  { key: 'app', main: 'https://plurk.com/m' },
+  { key: 'app', main: 'https://plurk.com/p' },
+  { key: 'app', main: 'https://plurk.com/u' },
   { key: 'user', main: 'https://plurk.com/{username}{/tail*}', checks: { username: dotlessRegex } },
 ])
 
