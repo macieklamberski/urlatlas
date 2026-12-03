@@ -10,7 +10,9 @@ import { wordOrHyphenRegex } from '../utils/urls.js'
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
 
 // The embed route serves on each country host. Listed one by one: dailymotion.de is no
-// Dailymotion host.
+// Dailymotion host. The kids, beta, yacast, betaplayer and openvideo hosts served the player
+// until they were retired, and old posts still carry them: a retired host reads as the player it
+// named, and the main URL writes the one that plays.
 const playerHosts = {
   exact: [
     'dailymotion.com',
@@ -18,6 +20,11 @@ const playerHosts = {
     'dailymotion.es',
     'dailymotion.fr',
     'dailymotion.it',
+    'kids.dailymotion.com',
+    'beta.dailymotion.com',
+    'yacast.dailymotion.com',
+    'betaplayer.dailymotion.com',
+    'openvideo.dailymotion.com',
   ],
 }
 

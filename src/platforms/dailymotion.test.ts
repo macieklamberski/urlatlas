@@ -186,6 +186,14 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'http://kids.dailymotion.com/embed/video/xr3psq',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=xr3psq',
+  ],
+  [
+    'http://beta.dailymotion.com/swf/x56g0s',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x56g0s',
+  ],
   ['https://dai.ly/x7tgad0', 'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0'],
   [
     'https://geo.dailymotion.com/player.html?video=x7tgad0&startTime=42&utm_source=feed',
