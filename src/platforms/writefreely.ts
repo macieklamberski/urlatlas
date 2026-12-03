@@ -24,6 +24,11 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/base*}/lang:{lang}{/tail*}' },
   {
     key: 'blog',
+    main: '{scheme}://{host}{/base*}/{blog}/page/{page}{/tail*}',
+    checks: { page: digitsRegex },
+  },
+  {
+    key: 'blog',
     main: '{scheme}://{host}{/base*}/page/{page}{/tail*}',
     checks: { page: digitsRegex },
   },

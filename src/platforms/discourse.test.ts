@@ -135,12 +135,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.discourse.group/top?period=hourly',
     'top',
-    { scheme: 'https', host: 'example.discourse.group' },
+    { scheme: 'https', host: 'example.discourse.group', period: 'hourly' },
   ],
   [
     'https://example.discourse.group/top/hourly',
-    'latest',
-    { scheme: 'https', host: 'example.discourse.group' },
+    'top',
+    { scheme: 'https', host: 'example.discourse.group', period: 'hourly' },
   ],
   [
     'https://example.discourse.group/',

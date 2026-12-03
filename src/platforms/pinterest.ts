@@ -38,6 +38,13 @@ const feeds = feedRows([
 
 // A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
 const pages = pageRows([
+  // A profile's tabs are fixed routes, not boards.
+  { key: 'user', main: '{scheme}://{host}/{username}/_saved{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/_created{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/pins{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/boards{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/followers{/tail*}' },
+  { key: 'user', main: '{scheme}://{host}/{username}/following{/tail*}' },
   {
     key: 'board',
     main: '{scheme}://{host}/{username}/{board}{/tail*}',

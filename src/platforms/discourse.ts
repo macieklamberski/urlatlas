@@ -2,16 +2,15 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['discourse.group', 'trydiscourse.com'] }
 
-// A top list page takes one of six periods, read in any letter case.
-const topPeriodRegex = /^(?:daily|weekly|monthly|quarterly|yearly|all)$/
-
 const feedChecks = { topicId: digitsRegex }
 
-const pageChecks = { topicId: digitsRegex, period: topPeriodRegex }
+// A top list page names its period as a word, read in any letter case. Discourse serves six,
+// and a word it does not serve builds a feed that answers 400.
+const pageChecks = { topicId: digitsRegex, period: wordRegex }
 
 // The feeds of a forum from its root, which a platform subdomain serves from and an install on its
 // own domain can put under a sub-path its markup names.
