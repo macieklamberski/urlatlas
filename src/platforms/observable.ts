@@ -1,8 +1,10 @@
+import { defineTable } from 'urlmason'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { hexRegex, wordDotOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
 
@@ -46,9 +48,38 @@ const favicons = faviconRows([
   },
 ])
 
+// A notebook is named by its owner and slug, or by its id in hex. `@{version}` behind either pins
+// one revision, a number or `latest`, so a slug or a version holds no `@`.
+const embedChecks = {
+  owner: wordDotOrHyphenRegex,
+  notebook: wordDotOrHyphenRegex,
+  id: hexRegex,
+  version: wordDotOrHyphenRegex,
+}
+
+// The frame renders the cells named in `cells`, or in `cell` once per cell. `/embed/` answers 301
+// to `old.observablehq.com`, which plays it.
+const embeds = pageRows([
+  {
+    key: 'notebook',
+    main: 'https://observablehq.com/embed/@{owner}/{notebook}@{version}{?cells,cell}',
+  },
+  { key: 'notebook', main: 'https://observablehq.com/embed/@{owner}/{notebook}{?cells,cell}' },
+  { key: 'notebook', main: 'https://observablehq.com/embed/{id}@{version}{?cells,cell}' },
+  { key: 'notebook', main: 'https://observablehq.com/embed/{id}{?cells,cell}' },
+])
+
+// A frame keeps no parameter its rows do not name.
+const embedOptions = {
+  checks: embedChecks,
+  isQueryKept: false,
+  lenient: { hostWww: true, trailingSlash: true },
+}
+
 export const observable = definePlatform({
   hosts,
   feeds: defineFeedUrls('observable', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('observable', favicons),
 })
