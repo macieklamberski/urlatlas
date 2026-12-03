@@ -1,4 +1,4 @@
-import type { UrlTableOptions } from 'urlmason'
+import { defineTable, type UrlTableOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -37,8 +37,25 @@ const pages = pageRows([
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])
 
+// FC2 Video's player plays a video by its content id. It answers the route words in any case, and
+// a URL without the trailing slash answers 302 to an error page, so the main URL writes the slash.
+const embeds = pageRows([
+  {
+    key: 'video',
+    main: 'https://video.fc2.com/embed/player/{videoId}/',
+    aliases: ['{scheme}://video.fc2.com/embed/player/{videoId}/'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  isQueryKept: false,
+  lenient: { slashRun: true, textCase: true, trailingSlash: true },
+}
+
 export const fc2 = definePlatform({
   hosts,
   feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
   pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
+  embeds: defineTable(embeds, embedOptions),
 })

@@ -2,8 +2,14 @@ import { describe, expect, it } from 'bun:test'
 import type { UrlValues } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type {
+  FeedClaimCase,
+  FeedMainUrlCase,
+  PageCase,
+  PlayerCase,
+  PlayerMainUrlCase,
+} from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { fc2 } from './fc2.js'
 
 type Fc2Key = Parameters<typeof fc2.feeds.getFeedUrl>[0]
@@ -88,6 +94,63 @@ const refusedPageValues: Array<string> = [
   'https://example.web.fc2.com/',
   'https://example.com/',
   'not-a-url',
+]
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://video.fc2.com/embed/player/20200926MmXGa7y7/',
+    'video',
+    { videoId: '20200926MmXGa7y7' },
+  ],
+  ['http://video.fc2.com/embed/player/20101012GXMya76M/', 'video', { videoId: '20101012GXMya76M' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://video.fc2.com/embed/player/20200926MmXGa7y7', 'video', { videoId: '20200926MmXGa7y7' }],
+  [
+    'https://video.fc2.com/Embed/Player/20200926MmXGa7y7/',
+    'video',
+    { videoId: '20200926MmXGa7y7' },
+  ],
+  [
+    'https://video.fc2.com//embed/player/20201116TN305VJr/',
+    'video',
+    { videoId: '20201116TN305VJr' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://video.fc2.com/embed/player/20200926MmXGa7y7/extra',
+  'https://video.fc2.com/x/embed/player/20200926MmXGa7y7/',
+  'https://video.fc2.com/embed/widget/20200926MmXGa7y7/',
+  'https://video.fc2.com/content/20200926MmXGa7y7/',
+  'https://example.com/embed/player/20200926MmXGa7y7/',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://video.fc2.com/embed/player/20210528p7G2xWt4/?tg=TWpFek1ETTBOVEE9&sg=0&utm_source=feed',
+    'https://video.fc2.com/embed/player/20210528p7G2xWt4/',
+  ],
+  [
+    'http://video.fc2.com/embed/player/20101012GXMya76M/',
+    'https://video.fc2.com/embed/player/20101012GXMya76M/',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://video.fc2.com/Embed/Player/20200926MmXGa7y7/',
+    'https://video.fc2.com/embed/player/20200926MmXGa7y7/',
+  ],
+  [
+    'https://video.fc2.com//embed/player/20201116TN305VJr/',
+    'https://video.fc2.com/embed/player/20201116TN305VJr/',
+  ],
+  [
+    'https://video.fc2.com/embed/player/20200926MmXGa7y7',
+    'https://video.fc2.com/embed/player/20200926MmXGa7y7/',
+  ],
 ]
 
 describe('fc2', () => {
@@ -297,6 +360,30 @@ describe('fc2', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(fc2.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(fc2.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(fc2.embeds, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(fc2.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(fc2.embeds, [value, expected], true)
+      })
     })
   })
 })
