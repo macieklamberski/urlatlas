@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -104,9 +105,35 @@ const favicons = faviconRows([
   },
 ])
 
+// A purchase option is digits, as an app id is.
+const embedChecks = { appId: digitsRegex, subId: digitsRegex }
+
+// The store widget is `/widget/{appId}/`, with a purchase option of the app after it. An app's
+// page names the same app. The widget's `t` prints the text a post gives in place of the game's
+// own blurb, and a player keeps no parameter.
+const embeds = pageRows([
+  { key: 'app', main: 'https://store.steampowered.com/widget/{appId}/{subId}/' },
+  {
+    key: 'app',
+    main: 'https://store.steampowered.com/widget/{appId}/',
+    aliases: [
+      'https://store.steampowered.com/app/{appId}/',
+      'https://store.steampowered.com/app/{appId}/{slug}/',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  checks: embedChecks,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
 export const steam = definePlatform({
   hosts,
   feeds: defineFeedUrls('steam', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  embeds: defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('steam', favicons),
 })
