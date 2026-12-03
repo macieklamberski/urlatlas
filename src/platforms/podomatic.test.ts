@@ -29,17 +29,29 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { show: 'example-show', domain: 'podomatic.com', scheme: 'http' },
   ],
-  ['https://www.podomatic.com/podcasts/example-show', 'podcast', { show: 'example-show' }],
+  [
+    'https://www.podomatic.com/podcasts/example-show',
+    'podcast',
+    { show: 'example-show', scheme: 'https' },
+  ],
   [
     'https://www.podomatic.com/podcasts/alice@example.org',
     'podcast',
-    { show: 'alice@example.org' },
+    { show: 'alice@example.org', scheme: 'https' },
   ],
-  ['https://www.podomatic.com/podcasts/Example-Show', 'podcast', { show: 'Example-Show' }],
+  [
+    'https://www.podomatic.com/podcasts/Example-Show',
+    'podcast',
+    { show: 'Example-Show', scheme: 'https' },
+  ],
 ]
 
 const edgePageCases: Array<PageCase> = [
-  ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
+  [
+    'https://www.podomatic.com/Podcasts/example-show',
+    'podcast',
+    { show: 'example-show', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -99,6 +111,14 @@ describe('podomatic', () => {
   })
 
   describe('getFeedUrl', () => {
+    it('should build the feed of the show a directory page names', () => {
+      const page = podomatic.pages.readUrl('https://www.podomatic.com/podcasts/example-show')
+      const feedUrl = podomatic.feeds.getFeedUrl('show', { values: page?.values })
+      const expected = 'https://example-show.podomatic.com/rss2.xml'
+
+      expect(feedUrl).toBe(expected)
+    })
+
     it('should build the show feed on the subdomain of a show page', () => {
       const value = 'https://example-show.podomatic.com/'
       const expected = 'https://example-show.podomatic.com/rss2.xml'
