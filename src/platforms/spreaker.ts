@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -29,8 +30,41 @@ const pages = pageRows([
   },
 ])
 
+// An id is digits: `episode_id=latest` names no episode.
+const embedChecks = { episodeId: digitsRegex, showId: digitsRegex, slug: wordOrHyphenRegex }
+
+// The player is widget.spreaker.com/player, given an episode or a show, and keeps whether it goes
+// on to the next episode when one ends. `/embed/player/{variant}` on the site host served the
+// player until it was retired and answers 404, and old posts still carry it. An episode's and a
+// show's page answer 301 to their slugged page, which ends with the id.
+const embeds = pageRows([
+  {
+    key: 'episode',
+    main: 'https://widget.spreaker.com/player?episode_id={episodeId}{&playlist-continuous}',
+    aliases: [
+      '{scheme}://{host}/embed/player/{variant}?episode_id={episodeId}',
+      '{scheme}://{host}/episode/{episodeId}',
+      '{scheme}://{host}/episode/{slug}--{episodeId}',
+    ],
+  },
+  {
+    key: 'show',
+    main: 'https://widget.spreaker.com/player?show_id={showId}{&playlist-continuous}',
+    aliases: ['{scheme}://{host}/show/{showId}', '{scheme}://{host}/podcast/{slug}--{showId}'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts,
+  checks: embedChecks,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
 export const spreaker = definePlatform({
   hosts,
   feeds: defineFeedUrls('spreaker', feeds, { checks }),
   pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
+  embeds: defineTable(embeds, embedOptions),
 })
