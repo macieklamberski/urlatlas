@@ -7,11 +7,14 @@ import { duckWebcomics } from './duckWebcomics.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
-  ['https://www.theduckwebcomics.com/Alice_Tales/rss/', { key: 'duck-webcomics:comic' }],
   ['https://theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
-  ['https://theduckwebcomics.com/hats/rss', { key: 'duck-webcomics:comic' }],
   ['http://theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
   ['http://www.theduckwebcomics.com/hats/rss/', { key: 'duck-webcomics:comic' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.theduckwebcomics.com/Alice_Tales/rss/', { key: 'duck-webcomics:comic' }],
+  ['https://theduckwebcomics.com/hats/rss', { key: 'duck-webcomics:comic' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -62,7 +65,10 @@ const refusedPageValues: Array<string> = [
 describe('duckWebcomics', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = duckWebcomics.feeds.readUrl(value)
+
       expect(duckWebcomics.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a comic page', () => {
@@ -105,6 +111,12 @@ describe('duckWebcomics', () => {
       const value = 'https://www.theduckwebcomics.com/favicon.ico/rss/'
 
       expect(duckWebcomics.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(duckWebcomics.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -206,6 +218,7 @@ describe('duckWebcomics', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

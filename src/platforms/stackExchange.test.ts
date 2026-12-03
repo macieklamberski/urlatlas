@@ -38,11 +38,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://meta.stackoverflow.com/feeds', { key: 'stackexchange:newest' }],
   ['https://music.meta.stackexchange.com/feeds', { key: 'stackexchange:newest' }],
   ['https://apple.stackexchange.com/feeds/week', { key: 'stackexchange:newest' }],
-  ['http://apple.stackexchange.com/feeds/week/', { key: 'stackexchange:newest' }],
   ['https://apple.stackexchange.com/feeds/month', { key: 'stackexchange:newest' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://apple.stackexchange.com/feeds/week/', { key: 'stackexchange:newest' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://apple.stackexchange.com/feeds/week/', 'http://apple.stackexchange.com/feeds/week'],
 ]
 
@@ -63,11 +68,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'stackoverflow.com', tag: 'c#' },
   ],
   [
-    'https://www.stackoverflow.com/questions/123/title',
-    'question',
-    { scheme: 'https', host: 'stackoverflow.com', questionId: '123' },
-  ],
-  [
     'https://ru.stackoverflow.com/users/1/alice',
     'user',
     { scheme: 'https', host: 'ru.stackoverflow.com', userId: '1' },
@@ -83,6 +83,14 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'music.meta.stackexchange.com' },
   ],
   ['https://stackexchange.com/', 'home', { scheme: 'https' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://www.stackoverflow.com/questions/123/title',
+    'question',
+    { scheme: 'https', host: 'stackoverflow.com', questionId: '123' },
+  ],
   ['https://www.stackexchange.com/', 'home', { scheme: 'https' }],
 ]
 
@@ -98,7 +106,10 @@ const refusedPageValues: Array<string> = [
 describe('stackExchange', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = stackExchange.feeds.readUrl(value)
+
       expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the site feed on a nested subdomain', () => {
@@ -161,6 +172,12 @@ describe('stackExchange', () => {
       const value = 'https://www.stackexchange.com/feeds/tag/javascript'
 
       expect(stackExchange.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(stackExchange.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -363,7 +380,10 @@ describe('stackExchange', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = stackExchange.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should write a tag feed by the tagnames query as its main URL', () => {
@@ -428,6 +448,12 @@ describe('stackExchange', () => {
 
       expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -445,10 +471,20 @@ describe('stackExchange', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(stackExchange.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = stackExchange.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

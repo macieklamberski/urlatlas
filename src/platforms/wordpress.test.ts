@@ -16,7 +16,6 @@ const feedSiteValues: Array<string> = [
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
-  ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
   ['http://example.wordpress.com/feed/', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/?feed=rss', { key: 'wordpress:posts', format: 'rss' }],
   ['https://example.wordpress.com/feed/rss2/', { key: 'wordpress:posts', format: 'rss' }],
@@ -217,6 +216,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'wordpress:post-comments', format: 'atom' },
   ],
   ['https://example.wordpress.com/about/feed/', { key: 'wordpress:post-comments', format: 'rss' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.wordpress.com/feed', { key: 'wordpress:posts', format: 'rss' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -571,14 +574,62 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.home.blog/', 'site', { scheme: 'https', host: 'example.home.blog' }],
   [
-    'http://example.wordpress.com/2024/05/post/',
-    'post',
-    { post: ['2024', '05', 'post'], scheme: 'http', host: 'example.wordpress.com' },
-  ],
-  [
     'https://example.wordpress.com/page/2/',
     'site',
     { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/category/news/embed',
+    'category',
+    { category: ['news'], scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/tag/travel/page/3/',
+    'tag',
+    { tag: 'travel', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/tag/embed/',
+    'tag',
+    { tag: 'embed', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/author/alice/',
+    'author',
+    { author: 'alice', scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/wp-admin/',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/wp-content/uploads/2024/05/photo.jpg',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/wp-login.php',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/search/news/',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+  [
+    'https://example.wordpress.com/a-post/feed/',
+    'site',
+    { scheme: 'https', host: 'example.wordpress.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'http://example.wordpress.com/2024/05/post/',
+    'post',
+    { post: ['2024', '05', 'post'], scheme: 'http', host: 'example.wordpress.com' },
   ],
   [
     'https://example.wordpress.com/category/news/',
@@ -606,11 +657,6 @@ const pageCases: Array<PageCase> = [
     { category: ['news'], rest: ['2', 'feed'], scheme: 'https', host: 'example.wordpress.com' },
   ],
   [
-    'https://example.wordpress.com/category/news/embed',
-    'category',
-    { category: ['news'], scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
     'https://example.wordpress.com/category/feed/',
     'category',
     { category: ['feed'], scheme: 'https', host: 'example.wordpress.com' },
@@ -619,21 +665,6 @@ const pageCases: Array<PageCase> = [
     'https://example.wordpress.com/Category/News/',
     'category',
     { category: ['News'], scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/tag/travel/page/3/',
-    'tag',
-    { tag: 'travel', scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/tag/embed/',
-    'tag',
-    { tag: 'embed', scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/author/alice/',
-    'author',
-    { author: 'alice', scheme: 'https', host: 'example.wordpress.com' },
   ],
   [
     'https://example.wordpress.com/2024/',
@@ -690,31 +721,6 @@ const pageCases: Array<PageCase> = [
     'post',
     { post: ['about', 'team'], scheme: 'https', host: 'example.wordpress.com' },
   ],
-  [
-    'https://example.wordpress.com/wp-admin/',
-    'site',
-    { scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/wp-content/uploads/2024/05/photo.jpg',
-    'site',
-    { scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/wp-login.php',
-    'site',
-    { scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/search/news/',
-    'site',
-    { scheme: 'https', host: 'example.wordpress.com' },
-  ],
-  [
-    'https://example.wordpress.com/a-post/feed/',
-    'site',
-    { scheme: 'https', host: 'example.wordpress.com' },
-  ],
 ]
 
 // hypotheses.org answers both with an HTML page, not a redirect to its feed.
@@ -740,7 +746,10 @@ describe('wordpress', () => {
     })
 
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = wordpress.feeds.readUrl(value)
+
       expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the tag hint for the feed of the tag named feed', () => {
@@ -961,6 +970,12 @@ describe('wordpress', () => {
       const value = 'https://example.wordpress.com/?feed=RSS2'
 
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -1377,18 +1392,27 @@ describe('wordpress', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
+      const exactRead = wordpress.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedRssPathCases)(
       'should rewrite the /feed/rss/ spelling %s to %s',
       (value, expected) => {
+        const exactRead = wordpress.feeds.readUrl(value)
+
         expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
+        expect(exactRead?.isLenientMatch).not.toBe(true)
       },
     )
 
     it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
+      const exactRead = wordpress.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [wordpress])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the http scheme of a tenant', () => {
@@ -1431,6 +1455,7 @@ describe('wordpress', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -1459,6 +1484,15 @@ describe('wordpress', () => {
       })
 
       expect(feedUrl).toBe(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = wordpress.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

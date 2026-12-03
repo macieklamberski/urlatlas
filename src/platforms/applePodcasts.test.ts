@@ -25,6 +25,9 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { locale: 'us', name: 'the-daily', id: '1200361736' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://podcasts.apple.com/US/Podcast/the-daily/id1200361736',
     'podcast',
@@ -48,6 +51,7 @@ describe('applePodcasts', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -60,6 +64,15 @@ describe('applePodcasts', () => {
 
       expect(page?.key).toBe('podcast')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = applePodcasts.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

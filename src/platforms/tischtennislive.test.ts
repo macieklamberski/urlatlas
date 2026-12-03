@@ -109,7 +109,10 @@ const refusedPageValues: Array<string> = [
 describe('tischtennislive', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = tischtennislive.feeds.readUrl(value)
+
       expect(tischtennislive.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for an association page', () => {
@@ -392,7 +395,10 @@ describe('tischtennislive', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = tischtennislive.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [tischtennislive])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a results feed already on its main URL', () => {
@@ -441,6 +447,7 @@ describe('tischtennislive', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

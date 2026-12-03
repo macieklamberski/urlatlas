@@ -36,7 +36,10 @@ const refusedPageValues: Array<string> = [
 describe('blogalia', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = blogalia.feeds.readUrl(value)
+
       expect(blogalia.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a story page', () => {
@@ -166,6 +169,7 @@ describe('blogalia', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

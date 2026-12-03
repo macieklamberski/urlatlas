@@ -150,6 +150,7 @@ describe('skycms', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 

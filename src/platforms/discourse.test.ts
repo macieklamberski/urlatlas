@@ -68,11 +68,6 @@ const pageCases: Array<PageCase> = [
     { category: ['support'], scheme: 'https', host: 'example.discourse.group' },
   ],
   [
-    'https://example.discourse.group/c/contribute/feature/2/',
-    'category',
-    { category: ['contribute', 'feature', '2'], scheme: 'https', host: 'example.discourse.group' },
-  ],
-  [
     'https://example.discourse.group/c/support/6/none',
     'category',
     { category: ['support', '6'], scheme: 'https', host: 'example.discourse.group' },
@@ -133,11 +128,6 @@ const pageCases: Array<PageCase> = [
     { period: 'weekly', scheme: 'https', host: 'example.discourse.group' },
   ],
   [
-    'https://example.discourse.group/top/Monthly/',
-    'top',
-    { period: 'monthly', scheme: 'https', host: 'example.discourse.group' },
-  ],
-  [
     'https://example.discourse.group/top?period=yearly',
     'top',
     { period: 'yearly', scheme: 'https', host: 'example.discourse.group' },
@@ -161,6 +151,19 @@ const pageCases: Array<PageCase> = [
     'https://example.trydiscourse.com/latest',
     'latest',
     { scheme: 'https', host: 'example.trydiscourse.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.discourse.group/c/contribute/feature/2/',
+    'category',
+    { category: ['contribute', 'feature', '2'], scheme: 'https', host: 'example.discourse.group' },
+  ],
+  [
+    'https://example.discourse.group/top/Monthly/',
+    'top',
+    { period: 'monthly', scheme: 'https', host: 'example.discourse.group' },
   ],
 ]
 
@@ -195,7 +198,10 @@ const basePageCases: Array<PageCase> = [
 describe('discourse', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = discourse.feeds.readUrl(value)
+
       expect(discourse.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a topic page on a forum subdomain', () => {
@@ -585,7 +591,10 @@ describe('discourse', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedLeftAloneUrls)('should keep %s', (value) => {
+      const exactRead = discourse.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [discourse])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the latest topics feed already on its main URL', () => {
@@ -619,6 +628,7 @@ describe('discourse', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(basePageCases)(
@@ -647,6 +657,15 @@ describe('discourse', () => {
 
       expect(page?.key).toBe('topic')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = discourse.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

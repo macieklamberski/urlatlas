@@ -7,7 +7,6 @@ import { vimeo } from './vimeo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://vimeo.com/alice/videos/rss', { key: 'vimeo:videos' }],
-  ['http://www.vimeo.com/alice/videos/rss', { key: 'vimeo:videos' }],
   ['https://vimeo.com/user12345/videos/all/rss', { key: 'vimeo:videos' }],
   ['https://vimeo.com/alice/likes/rss', { key: 'vimeo:likes' }],
   ['https://vimeo.com/channels/staffpicks/videos/rss', { key: 'vimeo:channel' }],
@@ -16,8 +15,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://vimeo.com/album/12345/rss', { key: 'vimeo:album' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.vimeo.com/alice/videos/rss', { key: 'vimeo:videos' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://vimeo.com/user12345/videos/all/rss', 'https://vimeo.com/user12345/videos/rss'],
+  ['http://vimeo.com/groups/example/videos/rss', 'https://vimeo.com/groups/example/videos/rss'],
+  ['http://vimeo.com/album/12345/rss', 'https://vimeo.com/album/12345/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.vimeo.com/alice/videos/all/rss', 'https://vimeo.com/alice/videos/rss'],
   ['http://www.vimeo.com/alice/videos/rss', 'https://vimeo.com/alice/videos/rss'],
   ['https://www.vimeo.com/alice/likes/rss', 'https://vimeo.com/alice/likes/rss'],
@@ -25,8 +33,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.vimeo.com/channels/staffpicks/videos/rss',
     'https://vimeo.com/channels/staffpicks/videos/rss',
   ],
-  ['http://vimeo.com/groups/example/videos/rss', 'https://vimeo.com/groups/example/videos/rss'],
-  ['http://vimeo.com/album/12345/rss', 'https://vimeo.com/album/12345/rss'],
 ]
 
 const feedMainUrls = [
@@ -46,11 +52,6 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   [
     'https://vimeo.com/channels/staffpicks',
-    'channel',
-    { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
-  ],
-  [
-    'https://vimeo.com/Channels/staffpicks/videos',
     'channel',
     { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
   ],
@@ -75,16 +76,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'vimeo.com', albumId: 'not-a-number' },
   ],
   [
-    'https://vimeo.com/Showcase/12345/video/678',
-    'album',
-    { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
-  ],
-  [
-    'https://vimeo.com/alice/Likes',
-    'likes',
-    { host: 'vimeo.com', username: 'alice', scheme: 'https' },
-  ],
-  [
     'http://www.vimeo.com/alice/videos',
     'user',
     { scheme: 'http', host: 'www.vimeo.com', username: 'alice' },
@@ -93,6 +84,24 @@ const pageCases: Array<PageCase> = [
     'https://vimeo.com/channels',
     'user',
     { scheme: 'https', host: 'vimeo.com', username: 'channels' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://vimeo.com/Channels/staffpicks/videos',
+    'channel',
+    { scheme: 'https', host: 'vimeo.com', channel: 'staffpicks' },
+  ],
+  [
+    'https://vimeo.com/Showcase/12345/video/678',
+    'album',
+    { scheme: 'https', host: 'vimeo.com', albumId: '12345' },
+  ],
+  [
+    'https://vimeo.com/alice/Likes',
+    'likes',
+    { host: 'vimeo.com', username: 'alice', scheme: 'https' },
   ],
 ]
 
@@ -106,7 +115,10 @@ const refusedPageValues: Array<string> = [
 describe('vimeo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = vimeo.feeds.readUrl(value)
+
       expect(vimeo.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a showcase feed', () => {
@@ -174,6 +186,12 @@ describe('vimeo', () => {
       const expected: FeedHint = { key: 'vimeo:likes' }
 
       expect(vimeo.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(vimeo.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -253,11 +271,17 @@ describe('vimeo', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = vimeo.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [vimeo])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = vimeo.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [vimeo])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -275,6 +299,12 @@ describe('vimeo', () => {
 
       expect(getMainFeedUrl(value, [vimeo])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [vimeo])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -283,6 +313,7 @@ describe('vimeo', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -295,6 +326,15 @@ describe('vimeo', () => {
 
       expect(page?.key).toBe('channel')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = vimeo.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

@@ -40,6 +40,9 @@ const pageCases: Array<PageCase> = [
     'people',
     { username: 'a6d160218ed02ee7', scheme: 'https', host: 'example.org' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://example.org/U/alice',
     'user',
@@ -148,6 +151,7 @@ describe('diaspora', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -163,6 +167,16 @@ describe('diaspora', () => {
 
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const options = { isAnyHost: true }
+        const page: UrlMatch<string, UrlRow> | undefined = diaspora.pages.readUrl(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

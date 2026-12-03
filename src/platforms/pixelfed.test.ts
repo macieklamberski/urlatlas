@@ -7,17 +7,7 @@ import { pixelfed } from './pixelfed.js'
 
 const pageCases: Array<PageCase> = [
   [
-    'https://example.com/Users/alice',
-    'user',
-    { username: 'alice', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/alice',
-    'user',
-    { username: 'alice', scheme: 'https', host: 'example.com' },
-  ],
-  [
-    'https://example.com/alice/',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
@@ -35,6 +25,19 @@ const pageCases: Array<PageCase> = [
     'https://example.com/bob.photo',
     'user',
     { username: 'bob.photo', scheme: 'https', host: 'example.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/Users/alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/alice/',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -144,12 +147,26 @@ describe('pixelfed', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
       expect(pixelfed.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = pixelfed.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 

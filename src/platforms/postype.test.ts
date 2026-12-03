@@ -7,20 +7,26 @@ import { postype } from './postype.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.postype.com/@example/rss', { key: 'postype:posts' }],
-  ['https://postype.com/@example/rss', { key: 'postype:posts' }],
-  ['https://www.postype.com/@example/rss/', { key: 'postype:posts' }],
   ['http://www.postype.com/@example/rss', { key: 'postype:posts' }],
   ['https://example.postype.com/rss', { key: 'postype:posts' }],
   ['http://example.postype.com/rss', { key: 'postype:posts' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://postype.com/@example/rss', { key: 'postype:posts' }],
+  ['https://www.postype.com/@example/rss/', { key: 'postype:posts' }],
   ['https://example.postype.com/rss/', { key: 'postype:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
   ['http://www.postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
-  ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
-  ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
   ['https://example.postype.com/rss', 'https://www.postype.com/@example/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://postype.com/@example/rss', 'https://www.postype.com/@example/rss'],
+  ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
+  ['https://www.postype.com/@example/rss/', 'https://www.postype.com/@example/rss'],
   ['http://example.postype.com/rss/', 'https://www.postype.com/@example/rss'],
 ]
 
@@ -36,8 +42,11 @@ const pageCases: Array<PageCase> = [
     { channel: 'example', domain: 'postype.com', scheme: 'http' },
   ],
   ['https://www.postype.com/@example', 'channel', { channel: 'example' }],
-  ['https://postype.com/@example', 'channel', { channel: 'example' }],
   ['https://www.postype.com/@example/post/23216701', 'post', { channel: 'example' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://postype.com/@example', 'channel', { channel: 'example' }],
   ['https://postype.com/@example/', 'channel', { channel: 'example' }],
 ]
 
@@ -53,7 +62,10 @@ const refusedPageValues: Array<string> = [
 describe('postype', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = postype.feeds.readUrl(value)
+
       expect(postype.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a channel page', () => {
@@ -108,6 +120,12 @@ describe('postype', () => {
       const value = 'https://example.com/@example/rss'
 
       expect(postype.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(postype.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -177,7 +195,10 @@ describe('postype', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = postype.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [postype])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a channel feed already on its main URL', () => {
@@ -191,6 +212,12 @@ describe('postype', () => {
 
       expect(getMainFeedUrl(value, [postype])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [postype])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -199,10 +226,20 @@ describe('postype', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(postype.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = postype.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

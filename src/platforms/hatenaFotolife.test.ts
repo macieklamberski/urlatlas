@@ -8,7 +8,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
   ['https://f.hatena.ne.jp/bob%2Dcam/rss', { key: 'hatena-fotolife:photos' }],
   ['http://f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
-  ['https://www.f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
   ['https://f.hatena.ne.jp/carolshots/rss?model=SC%2D04F', { key: 'hatena-fotolife:model' }],
   [
     'https://f.hatena.ne.jp/erin%2Drope%2Dworks/%E3%83%AD%E3%83%BC%E3%83%97%E3%82%AC%E3%83%BC%E3%83%89/rss',
@@ -34,11 +33,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://f.hatena.ne.jp/fotocolor/wg?mode=rss', { key: 'hatena-fotolife:color' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.f.hatena.ne.jp/alice_photos/rss', { key: 'hatena-fotolife:photos' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://f.hatena.ne.jp/kumapu-/rss', 'https://f.hatena.ne.jp/kumapu%2D/rss'],
   ['https://f.hatena.ne.jp/kumapu-/blog/rss', 'https://f.hatena.ne.jp/kumapu%2D/blog/rss'],
   ['http://f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
-  ['https://www.f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
   ['http://f.hatena.ne.jp/userlist?mode=rss', 'https://f.hatena.ne.jp/userlist?mode=rss'],
   [
     'http://f.hatena.ne.jp/model/Example%20Camera?mode=rss',
@@ -49,6 +51,10 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://f.hatena.ne.jp/focallength/14.30?mode=rss',
   ],
   ['http://f.hatena.ne.jp/fotocolor/wg?mode=rss', 'https://f.hatena.ne.jp/fotocolor/wg?mode=rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.f.hatena.ne.jp/alice_photos/rss', 'https://f.hatena.ne.jp/alice_photos/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -101,6 +107,9 @@ const pageCases: Array<PageCase> = [
     { username: 'carolshots', model: 'SC-04F' },
   ],
   ['https://f.hatena.ne.jp/alice_photos/20201010101010', 'user', { username: 'alice_photos' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://f.hatena.ne.jp/alice/anime/rss/', 'folder', { username: 'alice', folder: 'anime' }],
 ]
 
@@ -114,7 +123,10 @@ const refusedPageValues: Array<string> = [
 describe('hatenaFotolife', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = hatenaFotolife.feeds.readUrl(value)
+
       expect(hatenaFotolife.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a user page', () => {
@@ -193,6 +205,12 @@ describe('hatenaFotolife', () => {
       const value = 'https://f.hatena.ne.jp/alice_photos/20240101120000/rss'
 
       expect(hatenaFotolife.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(hatenaFotolife.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -399,7 +417,10 @@ describe('hatenaFotolife', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = hatenaFotolife.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a photos feed already on its main URL', () => {
@@ -431,6 +452,12 @@ describe('hatenaFotolife', () => {
 
       expect(getMainFeedUrl(value, [hatenaFotolife])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [hatenaFotolife])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -447,10 +474,20 @@ describe('hatenaFotolife', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hatenaFotolife.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = hatenaFotolife.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

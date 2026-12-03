@@ -41,7 +41,10 @@ const refusedPageValues: Array<string> = [
 describe('canpan', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = canpan.feeds.readUrl(value)
+
       expect(canpan.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -140,7 +143,10 @@ describe('canpan', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = canpan.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [canpan])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep an RSS 2.0 feed already on its main URL', () => {
@@ -168,6 +174,7 @@ describe('canpan', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

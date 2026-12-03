@@ -7,10 +7,13 @@ import { royalroad } from './royalroad.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
-  ['https://royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
   ['http://www.royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
   ['https://www.royalroad.com/syndication/12345?count=1', { key: 'royalroad:fiction' }],
   ['https://www.royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://royalroad.com/syndication/12345', { key: 'royalroad:fiction' }],
   ['https://royalroad.com/fiction/syndication/12345', { key: 'royalroad:fiction' }],
 ]
 
@@ -19,12 +22,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.royalroad.com/fiction/syndication/12345',
     'https://www.royalroad.com/syndication/12345',
   ],
+  ['http://www.royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://royalroad.com/fiction/syndication/12345',
     'https://www.royalroad.com/syndication/12345',
   ],
   ['https://royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
-  ['http://www.royalroad.com/syndication/12345', 'https://www.royalroad.com/syndication/12345'],
   [
     'http://royalroad.com/syndication/12345?count=1',
     'https://www.royalroad.com/syndication/12345?count=1',
@@ -43,6 +49,9 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.royalroad.com/fiction/21220/mother-of-learning', 'fiction', { fictionId: '21220' }],
   ['https://www.royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://royalroad.com/fiction/21220', 'fiction', { fictionId: '21220' }],
   ['https://www.royalroad.com/Fiction/21220', 'fiction', { fictionId: '21220' }],
 ]
@@ -57,7 +66,10 @@ const refusedPageValues: Array<string> = [
 describe('royalroad', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = royalroad.feeds.readUrl(value)
+
       expect(royalroad.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a fiction page', () => {
@@ -94,6 +106,12 @@ describe('royalroad', () => {
       const value = 'https://www.royalroad.com/syndication/example-story'
 
       expect(royalroad.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(royalroad.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -151,7 +169,10 @@ describe('royalroad', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = royalroad.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [royalroad])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a fiction feed already on its main URL', () => {
@@ -183,6 +204,12 @@ describe('royalroad', () => {
 
       expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [royalroad])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -191,6 +218,7 @@ describe('royalroad', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -203,6 +231,15 @@ describe('royalroad', () => {
 
       expect(page?.key).toBe('fiction')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = royalroad.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

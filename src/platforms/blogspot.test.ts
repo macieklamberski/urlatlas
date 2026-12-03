@@ -376,7 +376,10 @@ describe('blogspot', () => {
     })
 
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = blogspot.feeds.readUrl(value)
+
       expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed on the apex', () => {
@@ -573,7 +576,10 @@ describe('blogspot', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = blogspot.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on blogspot.com over https', () => {
@@ -645,6 +651,7 @@ describe('blogspot', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -657,6 +664,7 @@ describe('blogspot', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {

@@ -23,8 +23,11 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://dasauge.de/', 'home', { host: 'dasauge.de', scheme: 'https' }],
   ['https://dasauge.co.uk/jobs/', 'home', { host: 'dasauge.co.uk', scheme: 'https' }],
-  ['https://www.dasauge.de/-alice/', 'home', { host: 'dasauge.de', scheme: 'https' }],
   ['http://dasauge.de', 'home', { host: 'dasauge.de', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.dasauge.de/-alice/', 'home', { host: 'dasauge.de', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -35,7 +38,10 @@ const refusedPageValues: Array<string> = [
 describe('dasauge', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = dasauge.feeds.readUrl(value)
+
       expect(dasauge.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the news feed', () => {
@@ -180,10 +186,20 @@ describe('dasauge', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(dasauge.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = dasauge.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

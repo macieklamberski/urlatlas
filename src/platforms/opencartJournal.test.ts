@@ -172,6 +172,8 @@ describe('opencartJournal', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
       const options = { isAnyHost: true }
+      const exactRead = opencartJournal.pages.readUrl(value)
+
       const page: UrlMatch<string, UrlRow> | undefined = opencartJournal.pages.readUrl(
         value,
         options,
@@ -179,6 +181,7 @@ describe('opencartJournal', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)(

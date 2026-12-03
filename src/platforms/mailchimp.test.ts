@@ -15,11 +15,6 @@ const feedClaimValues: Array<string> = [
 
 const pageCases: Array<PageCase> = [
   [
-    'https://us1.campaign-archive.com/home/?u=abc&id=def',
-    'archive',
-    { host: 'us1.campaign-archive.com', userId: 'abc', listId: 'def', scheme: 'https' },
-  ],
-  [
     'https://us1.campaign-archive.com/?u=abc&id=def',
     'campaign',
     { host: 'us1.campaign-archive.com', userId: 'abc', campaignId: 'def', scheme: 'https' },
@@ -33,6 +28,24 @@ const pageCases: Array<PageCase> = [
       campaignId: '9a8b7c6d5e',
       scheme: 'https',
     },
+  ],
+  [
+    'https://us17.campaign-archive.com/?u=abc123&id=def456&e=xyz',
+    'campaign',
+    { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
+  ],
+  [
+    'https://us17.campaign-archive.com/?u=abc123&id=def456',
+    'campaign',
+    { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://us1.campaign-archive.com/home/?u=abc&id=def',
+    'archive',
+    { host: 'us1.campaign-archive.com', userId: 'abc', listId: 'def', scheme: 'https' },
   ],
   [
     'https://us1.campaign-archive.com/home/?u=abc123def456&id=0f1e2d3c4b',
@@ -50,19 +63,9 @@ const pageCases: Array<PageCase> = [
     { host: 'us17.campaign-archive.com', userId: 'abc123', listId: 'def456', scheme: 'https' },
   ],
   [
-    'https://us17.campaign-archive.com/?u=abc123&id=def456&e=xyz',
-    'campaign',
-    { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
-  ],
-  [
     'https://us1.campaign-archive.com/home/?u=abc&id=def%23x',
     'archive',
     { host: 'us1.campaign-archive.com', userId: 'abc', listId: 'def#x', scheme: 'https' },
-  ],
-  [
-    'https://us17.campaign-archive.com/?u=abc123&id=def456',
-    'campaign',
-    { host: 'us17.campaign-archive.com', userId: 'abc123', campaignId: 'def456', scheme: 'https' },
   ],
 ]
 
@@ -78,9 +81,12 @@ const refusedPageValues: Array<string> = [
 describe('mailchimp', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the archive hint of %s', (value) => {
+      const exactRead = mailchimp.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'mailchimp:archive' }
 
       expect(mailchimp.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for an archive page', () => {
@@ -253,6 +259,7 @@ describe('mailchimp', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -265,6 +272,15 @@ describe('mailchimp', () => {
 
       expect(page?.key).toBe('archive')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = mailchimp.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

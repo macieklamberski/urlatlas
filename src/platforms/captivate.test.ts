@@ -8,28 +8,34 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cas
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/carol-podcast/', { key: 'captivate:podcast' }],
-  ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
   ['http://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['https://carol-podcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['http://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/example/latest/', { key: 'captivate:latest' }],
-  ['https://feeds.captivate.fm/example/latest', { key: 'captivate:latest' }],
   ['https://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['http://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['https://feeds.captivate.fm/example/season-1/', { key: 'captivate:collection' }],
-  ['https://feeds.captivate.fm/example/season-1', { key: 'captivate:collection' }],
   ['https://private.captivate.fm/abc123/def456', { key: 'captivate:private' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
+  ['https://feeds.captivate.fm/example/latest', { key: 'captivate:latest' }],
+  ['https://feeds.captivate.fm/example/season-1', { key: 'captivate:collection' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
   ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
+  ['https://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
+  ['http://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.captivate.fm/bobcast', 'https://feeds.captivate.fm/bobcast/'],
   ['https://feeds.captivate.fm/example/latest', 'https://feeds.captivate.fm/example/latest/'],
   ['https://feeds.captivate.fm/example/season-1', 'https://feeds.captivate.fm/example/season-1/'],
-  ['https://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
-  ['http://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -73,7 +79,10 @@ const refusedPlayerValues: Array<string> = [
 describe('captivate', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = captivate.feeds.readUrl(value)
+
       expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a show page', () => {
@@ -128,6 +137,12 @@ describe('captivate', () => {
       const value = 'https://example.com/feed'
 
       expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -223,7 +238,10 @@ describe('captivate', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = captivate.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [captivate])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a podcast feed already on its main URL', () => {
@@ -237,6 +255,12 @@ describe('captivate', () => {
 
       expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [captivate])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -245,6 +269,7 @@ describe('captivate', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -258,6 +283,7 @@ describe('captivate', () => {
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
+      expect(player?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {

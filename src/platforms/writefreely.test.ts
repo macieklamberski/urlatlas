@@ -36,21 +36,24 @@ const rootPageCases: Array<PageCase> = [
     'tag',
     { tag: 'coolify', scheme: 'https', host: 'example.org' },
   ],
-  [
-    'https://example.org/TAG:coolify',
-    'tag',
-    { tag: 'coolify', scheme: 'https', host: 'example.org' },
-  ],
   ['https://example.org/page/2', 'blog', { page: '2', scheme: 'https', host: 'example.org' }],
   ['https://example.org/lang:en', 'blog', { lang: 'en', scheme: 'https', host: 'example.org' }],
-  ['https://example.org/archive/', 'blog', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Archive', 'blog', { scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/archive/post',
     'blog',
     { blog: 'archive', scheme: 'https', host: 'example.org' },
   ],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
+]
+
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://example.org/TAG:coolify',
+    'tag',
+    { tag: 'coolify', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/archive/', 'blog', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Archive', 'blog', { scheme: 'https', host: 'example.org' }],
 ]
 
 const anyHostPageCases: Array<PageCase> = [
@@ -261,6 +264,7 @@ describe('writefreely', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 
@@ -270,6 +274,7 @@ describe('writefreely', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read another stylesheet as a blog', () => {
@@ -287,6 +292,22 @@ describe('writefreely', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = writefreely.pages.readUrl(
+            value,
+            options,
+          )
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

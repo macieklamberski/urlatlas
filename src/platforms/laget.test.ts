@@ -8,13 +8,19 @@ import { laget } from './laget.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.laget.se/ExempelIF/Home/NewsRss', { key: 'laget:news' }],
   ['http://www.laget.se/ExempelIF/Home/NewsRss', { key: 'laget:news' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://laget.se/ExempelIF/Home/NewsRss', { key: 'laget:news' }],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', { key: 'laget:news' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
   ['http://www.laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://laget.se/ExempelIF/Home/NewsRss', 'https://www.laget.se/ExempelIF/Home/NewsRss'],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'https://www.laget.se/ExempelIF-P14/Home/NewsRss'],
 ]
 
@@ -27,16 +33,7 @@ const pageCases: Array<PageCase> = [
     'team',
     { team: 'ExempelIF-P14', scheme: 'https' },
   ],
-  ['https://laget.se/exempelif', 'team', { team: 'exempelif', scheme: 'https' }],
   ['https://www.laget.se/EXEMPELIF_F12/', 'team', { team: 'EXEMPELIF_F12', scheme: 'https' }],
-  [
-    'https://laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
-    'team',
-    { team: 'ExempelIF-P14', scheme: 'https' },
-  ],
-  ['https://www.laget.se/Price.html', 'platform', { scheme: 'https' }],
-  ['https://www.laget.se/Search.html', 'platform', { scheme: 'https' }],
-  ['https://www.laget.se/', 'platform', { scheme: 'https' }],
   [
     'https://bloggen.laget.se/exempelif',
     'platform',
@@ -53,6 +50,18 @@ const pageCases: Array<PageCase> = [
     'asset',
     { label: 'b-content', domain: 'laget.se', scheme: 'http' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://laget.se/exempelif', 'team', { team: 'exempelif', scheme: 'https' }],
+  [
+    'https://laget.se/ExempelIF-P14/News/1234567/Valkomna-till-traningen',
+    'team',
+    { team: 'ExempelIF-P14', scheme: 'https' },
+  ],
+  ['https://www.laget.se/Price.html', 'platform', { scheme: 'https' }],
+  ['https://www.laget.se/Search.html', 'platform', { scheme: 'https' }],
+  ['https://www.laget.se/', 'platform', { scheme: 'https' }],
   ['http://laget.se/ExempelIF-P14/Home/NewsRss', 'team', { team: 'ExempelIF-P14', scheme: 'http' }],
   ['http://laget.se/ExempelIF/Home/NewsRss', 'team', { team: 'ExempelIF', scheme: 'http' }],
   [
@@ -74,7 +83,10 @@ const refusedPageValues: Array<string> = [
 describe('laget', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = laget.feeds.readUrl(value)
+
       expect(laget.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a team page', () => {
@@ -124,6 +136,12 @@ describe('laget', () => {
 
       expect(laget.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(laget.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -132,7 +150,10 @@ describe('laget', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = laget.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [laget])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a team feed already on www.laget.se over https', () => {
@@ -151,6 +172,12 @@ describe('laget', () => {
       const value = 'https://laget.se/robots.txt/Home/NewsRss'
 
       expect(getMainFeedUrl(value, [laget])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [laget])).toBe(expected)
+      })
     })
   })
 
@@ -219,10 +246,20 @@ describe('laget', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(laget.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = laget.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

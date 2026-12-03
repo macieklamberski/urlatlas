@@ -43,9 +43,12 @@ const feedMainUrls = [
 describe('overblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the posts hint of %s', (value) => {
+      const exactRead = overblog.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'overblog:posts' }
 
       expect(overblog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -136,7 +139,10 @@ describe('overblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = overblog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [overblog])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
@@ -157,6 +163,7 @@ describe('overblog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

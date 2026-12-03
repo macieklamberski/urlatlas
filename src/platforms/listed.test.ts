@@ -8,15 +8,21 @@ import { listed } from './listed.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['http://listed.to/@alice/feed.rss', { key: 'listed:blog' }],
-  ['https://www.listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['https://listed.to/@alice/feed', { key: 'listed:blog' }],
   ['https://listed.to/authors/12345/feed', { key: 'listed:blog' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.listed.to/@alice/feed.rss', { key: 'listed:blog' }],
   ['https://www.listed.to/authors/12345/feed', { key: 'listed:blog' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://listed.to/@alice/feed', 'https://listed.to/@alice/feed.rss'],
   ['http://listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.listed.to/@alice/feed.rss', 'https://listed.to/@alice/feed.rss'],
 ]
 
@@ -25,8 +31,11 @@ const feedLeftAloneUrls = ['https://listed.to/@alice/feed.rss/', 'https://listed
 const pageCases: Array<PageCase> = [
   ['https://listed.to/@writer', 'blog', { username: 'writer' }],
   ['https://listed.to/@Listed', 'blog', { username: 'Listed' }],
-  ['https://www.listed.to/@user', 'blog', { username: 'user' }],
   ['https://listed.to/@Listed/some-post-slug', 'blog', { username: 'Listed' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.listed.to/@user', 'blog', { username: 'user' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -41,7 +50,10 @@ const refusedPageValues: Array<string> = [
 describe('listed', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = listed.feeds.readUrl(value)
+
       expect(listed.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -72,6 +84,12 @@ describe('listed', () => {
       const value = 'https://example.com/@alice/feed.rss'
 
       expect(listed.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(listed.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -150,7 +168,10 @@ describe('listed', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = listed.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [listed])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a blog feed already on its main URL', () => {
@@ -176,6 +197,12 @@ describe('listed', () => {
 
       expect(getMainFeedUrl(value, [listed])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [listed])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -184,10 +211,20 @@ describe('listed', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(listed.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = listed.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

@@ -52,6 +52,9 @@ const pageCases: Array<PageCase> = [
     'profile',
     { username: 'alice', scheme: 'https', host: 'misskey.io' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://misskey.io/@alice.ATOM',
     'profile',
@@ -228,6 +231,7 @@ describe('misskey', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -243,6 +247,19 @@ describe('misskey', () => {
 
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

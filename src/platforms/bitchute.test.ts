@@ -9,18 +9,15 @@ const feedClaimUrls = [
   'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
   'https://api.bitchute.com/feeds/rss/channel/bob_channel/',
   'https://www.bitchute.com/feeds/rss/channel/alicechannel/',
-  'https://bitchute.com/feeds/rss/channel/alicechannel/',
   'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
   'http://api.bitchute.com/feeds/rss/channel/alicechannel/',
 ]
 
+const edgeFeedClaimUrls = ['https://bitchute.com/feeds/rss/channel/alicechannel/']
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.bitchute.com/feeds/rss/channel/alicechannel/',
-    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
-  ],
-  [
-    'https://bitchute.com/feeds/rss/channel/alicechannel/',
     'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
   [
@@ -34,6 +31,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://old.bitchute.com/feeds/rss/channel/alicechannel/',
     'https://old.bitchute.com/feeds/rss/channel/alicechannel/',
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://bitchute.com/feeds/rss/channel/alicechannel/',
+    'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
   ],
 ]
 
@@ -58,6 +62,9 @@ const pageCases: Array<PageCase> = [
     'channel',
     { host: 'www.bitchute.com', channel: 'example', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://www.bitchute.com/Channel/example/',
     'channel',
@@ -76,9 +83,12 @@ const refusedPageValues: Array<string> = [
 describe('bitchute', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the channel hint for %s', (value) => {
+      const exactRead = bitchute.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'bitchute:channel' }
 
       expect(bitchute.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a channel page', () => {
@@ -97,6 +107,14 @@ describe('bitchute', () => {
       const value = 'https://example.com/feeds/rss/channel/alicechannel/'
 
       expect(bitchute.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimUrls)('should return the channel hint for %s', (value) => {
+        const expected: FeedHint = { key: 'bitchute:channel' }
+
+        expect(bitchute.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -144,7 +162,10 @@ describe('bitchute', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = bitchute.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [bitchute])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on the api host', () => {
@@ -158,6 +179,12 @@ describe('bitchute', () => {
 
       expect(getMainFeedUrl(value, [bitchute])).toBe(value)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [bitchute])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -166,6 +193,7 @@ describe('bitchute', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -178,6 +206,15 @@ describe('bitchute', () => {
 
       expect(page?.key).toBe('channel')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = bitchute.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

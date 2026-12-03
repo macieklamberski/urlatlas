@@ -103,6 +103,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     { key: 'bigcommerce:blog', format: 'rss' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   [
     'https://www.alice.mybigcommerce.com/rss.php?type=rss',
     { key: 'bigcommerce:new-products', format: 'rss' },
@@ -207,6 +210,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=rss',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.alice.mybigcommerce.com/rss.php?type=rss',
     'https://alice.mybigcommerce.com/rss.php?type=rss',
@@ -236,7 +242,10 @@ const refusedPageValues: Array<string> = [
 describe('bigcommerce', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = bigcommerce.feeds.readUrl(value)
+
       expect(bigcommerce.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a store page', () => {
@@ -310,6 +319,12 @@ describe('bigcommerce', () => {
         'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=shoes&type=rss'
 
       expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(bigcommerce.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -479,7 +494,10 @@ describe('bigcommerce', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = bigcommerce.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep an RSS feed already on its main URL', () => {
@@ -518,6 +536,12 @@ describe('bigcommerce', () => {
 
       expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -527,6 +551,7 @@ describe('bigcommerce', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

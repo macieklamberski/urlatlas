@@ -236,6 +236,7 @@ describe('mediawiki', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {

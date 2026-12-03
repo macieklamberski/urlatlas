@@ -7,12 +7,15 @@ import { producthunt } from './producthunt.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.producthunt.com/feed', { key: 'producthunt:products' }],
-  ['https://producthunt.com/feed', { key: 'producthunt:products' }],
   ['http://www.producthunt.com/feed', { key: 'producthunt:products' }],
-  ['http://producthunt.com/feed', { key: 'producthunt:products' }],
-  ['https://www.producthunt.com/feed/', { key: 'producthunt:products' }],
   ['https://www.producthunt.com/feed?cache=12345', { key: 'producthunt:products' }],
   ['https://www.producthunt.com/feed?category=example', { key: 'producthunt:category' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://producthunt.com/feed', { key: 'producthunt:products' }],
+  ['http://producthunt.com/feed', { key: 'producthunt:products' }],
+  ['https://www.producthunt.com/feed/', { key: 'producthunt:products' }],
   ['http://producthunt.com/feed?category=example', { key: 'producthunt:category' }],
 ]
 
@@ -24,8 +27,11 @@ const feedPageValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://producthunt.com/feed', 'https://www.producthunt.com/feed'],
   ['http://www.producthunt.com/feed', 'https://www.producthunt.com/feed'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://producthunt.com/feed', 'https://www.producthunt.com/feed'],
   ['http://producthunt.com/feed', 'https://www.producthunt.com/feed'],
   [
     'http://producthunt.com/feed?category=example',
@@ -35,24 +41,27 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.producthunt.com/products/notion', 'product', { slug: 'notion' }],
-  ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
-  ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/products/notion/reviews', 'product', { slug: 'notion' }],
   ['https://www.producthunt.com/topics/productivity', 'topic', { topic: 'productivity' }],
-  ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
-  ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
   ['https://www.producthunt.com/', 'home', {}],
   ['https://www.producthunt.com/topics', 'home', {}],
   ['https://www.producthunt.com/topics/productivity/launches', 'home', {}],
   ['https://www.producthunt.com/categories/tech', 'home', {}],
   ['https://www.producthunt.com/@alice', 'home', {}],
-  ['https://producthunt.com/', 'home', {}],
   [
     'https://www.producthunt.com/topics/artificial-intelligence',
     'topic',
     { topic: 'artificial-intelligence' },
   ],
   ['https://www.producthunt.com/posts/some-product', 'home', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.producthunt.com/Products/notion', 'product', { slug: 'notion' }],
+  ['https://producthunt.com/products/notion', 'product', { slug: 'notion' }],
+  ['https://www.producthunt.com/topics/productivity/', 'topic', { topic: 'productivity' }],
+  ['https://www.producthunt.com/Topics/productivity', 'topic', { topic: 'productivity' }],
+  ['https://producthunt.com/', 'home', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -65,7 +74,10 @@ const refusedPageValues: Array<string> = [
 describe('producthunt', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = producthunt.feeds.readUrl(value)
+
       expect(producthunt.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedPageValues)('should return undefined for the page %s', (value) => {
@@ -82,6 +94,12 @@ describe('producthunt', () => {
       const value = 'https://example.com/feed'
 
       expect(producthunt.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(producthunt.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -136,7 +154,10 @@ describe('producthunt', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = producthunt.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [producthunt])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the products feed already on its main URL', () => {
@@ -163,6 +184,12 @@ describe('producthunt', () => {
 
       expect(getMainFeedUrl(value, [producthunt])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [producthunt])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -171,6 +198,7 @@ describe('producthunt', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -183,6 +211,15 @@ describe('producthunt', () => {
 
       expect(page?.key).toBe('product')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = producthunt.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

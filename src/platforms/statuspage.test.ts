@@ -8,6 +8,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
   ['https://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
   ['http://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
 ]
 
@@ -25,7 +28,10 @@ const feedLeftAloneUrls = [
 describe('statuspage', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = statuspage.feeds.readUrl(value)
+
       expect(statuspage.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a page on a status page subdomain', () => {
@@ -68,6 +74,12 @@ describe('statuspage', () => {
       const value = 'https://status.example.statuspage.io/history.rss'
 
       expect(statuspage.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(statuspage.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -134,7 +146,10 @@ describe('statuspage', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = statuspage.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [statuspage])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

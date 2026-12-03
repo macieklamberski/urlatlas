@@ -106,15 +106,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://deviantart.com/alice', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/alice', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/alice/', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/ArtistName', 'profile', { username: 'ArtistName' }],
-  ['https://deviantart.com/some_user-name', 'profile', { username: 'some_user-name' }],
   ['https://www.deviantart.com/x', 'profile', { username: 'x' }],
   ['https://www.deviantart.com/alice/gallery', 'profile', { username: 'alice' }],
-  ['https://deviantart.com/alice/gallery/all', 'profile', { username: 'alice' }],
   ['https://www.deviantart.com/alice/art/some-art-123', 'profile', { username: 'alice' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://deviantart.com/alice', 'profile', { username: 'alice' }],
+  ['https://deviantart.com/some_user-name', 'profile', { username: 'some_user-name' }],
+  ['https://deviantart.com/alice/gallery/all', 'profile', { username: 'alice' }],
   [
     'https://deviantart.com/alice/gallery/123456/folder-name',
     'folder',
@@ -149,17 +152,26 @@ const refusedPageValues: Array<string> = [
 describe('deviantart', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = deviantart.feeds.readUrl(value)
+
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedEncodedCases)('should return the hint of the encoded %s', (value, expected) => {
+      const exactRead = deviantart.feeds.readUrl(value)
+
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedDeviationsSpellings)('should return the deviations hint for %s', (value) => {
+      const exactRead = deviantart.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'deviantart:deviations' }
 
       expect(deviantart.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the deviations hint for a feed with the parameters reordered', () => {
@@ -384,7 +396,10 @@ describe('deviantart', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = deviantart.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [deviantart])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should write a deviations feed as the table builds it as its main URL', () => {
@@ -423,10 +438,20 @@ describe('deviantart', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(deviantart.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = deviantart.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

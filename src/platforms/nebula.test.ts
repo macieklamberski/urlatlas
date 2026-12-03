@@ -50,14 +50,11 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
   ['https://nebula.tv/alicescience/videos/some-video', 'channel', { slug: 'alicescience' }],
-  ['https://www.nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
   ['https://nebula.tv/', 'explore', {}],
   ['https://nebula.tv/videos', 'explore', {}],
   ['https://nebula.tv/videos/alicescience-why-ships-float', 'explore', {}],
   ['https://nebula.tv/explore?category=Science', 'explore', { category: 'Science' }],
-  ['https://nebula.tv/Explore', 'explore', {}],
   ['https://nebula.tv', 'explore', {}],
-  ['https://nebula.tv/Videos', 'explore', {}],
   ['https://nebula.tv/explore', 'explore', {}],
   ['https://nebula.tv/explore/podcasts', 'explore', {}],
   ['https://nebula.tv/videos?category=technology', 'explore', { category: 'technology' }],
@@ -66,6 +63,12 @@ const pageCases: Array<PageCase> = [
     'explore',
     { category: 'science/tech' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
+  ['https://nebula.tv/Explore', 'explore', {}],
+  ['https://nebula.tv/Videos', 'explore', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -77,7 +80,10 @@ const refusedPageValues: Array<string> = [
 describe('nebula', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = nebula.feeds.readUrl(value)
+
       expect(nebula.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a channel page', () => {
@@ -209,11 +215,17 @@ describe('nebula', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = nebula.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [nebula])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = nebula.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [nebula])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -227,6 +239,7 @@ describe('nebula', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -239,6 +252,15 @@ describe('nebula', () => {
 
       expect(page?.key).toBe('explore')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = nebula.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

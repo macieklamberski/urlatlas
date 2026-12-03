@@ -70,27 +70,12 @@ const pageCases: Array<PageCase> = [
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/@user/With_replies',
-    'replies',
-    { username: 'user', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/@user/media',
     'media',
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/@user/Media',
-    'media',
-    { username: 'user', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/@user/tagged/news',
-    'tagged',
-    { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
-  ],
-  [
-    'https://example.com/@user/Tagged/news',
     'tagged',
     { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
   ],
@@ -128,6 +113,24 @@ const pageCases: Array<PageCase> = [
     'https://example.com/tags/javascript.rss',
     'tag',
     { tag: 'javascript', scheme: 'https', host: 'example.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/@user/With_replies',
+    'replies',
+    { username: 'user', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/@user/Media',
+    'media',
+    { username: 'user', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/@user/Tagged/news',
+    'tagged',
+    { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/Users/Bob',
@@ -374,12 +377,26 @@ describe('mastodon', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
       expect(mastodon.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = mastodon.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 

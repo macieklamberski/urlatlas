@@ -140,6 +140,7 @@ describe('shopserve', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {

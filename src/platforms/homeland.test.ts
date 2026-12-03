@@ -17,6 +17,10 @@ const anyHostPageCases: Array<PageCase> = [
     'node',
     { node: '41', scheme: 'https', host: 'example.org' },
   ],
+  ['https://example.org/topics/node41x', 'topics', { scheme: 'https', host: 'example.org' }],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
   [
     'https://example.org/topics/Node41',
     'node',
@@ -27,7 +31,6 @@ const anyHostPageCases: Array<PageCase> = [
     'node',
     { node: '41', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/topics/node41x', 'topics', { scheme: 'https', host: 'example.org' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -115,6 +118,7 @@ describe('homeland', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -130,6 +134,19 @@ describe('homeland', () => {
 
       expect(page?.key).toBe('node')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          const options = { isAnyHost: true }
+          const page: UrlMatch<string, UrlRow> | undefined = homeland.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

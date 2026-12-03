@@ -8,23 +8,29 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
   ['https://pypi.org/rss/project/micropython-uaioftp/releases.xml', { key: 'pypi:releases' }],
   ['https://pypi.org/rss/project/zope.interface/releases.xml', { key: 'pypi:releases' }],
-  ['https://www.pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
   ['http://pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
   ['https://pypi.org/rss/packages.xml', { key: 'pypi:new-packages' }],
   ['https://pypi.org/rss/updates.xml', { key: 'pypi:updates' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.pypi.org/rss/project/md5util/releases.xml', { key: 'pypi:releases' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  [
-    'https://www.pypi.org/rss/project/md5util/releases.xml',
-    'https://pypi.org/rss/project/md5util/releases.xml',
-  ],
   [
     'http://pypi.org/rss/project/md5util/releases.xml',
     'https://pypi.org/rss/project/md5util/releases.xml',
   ],
-  ['https://www.pypi.org/rss/packages.xml', 'https://pypi.org/rss/packages.xml'],
   ['http://pypi.org/rss/updates.xml', 'https://pypi.org/rss/updates.xml'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://www.pypi.org/rss/project/md5util/releases.xml',
+    'https://pypi.org/rss/project/md5util/releases.xml',
+  ],
+  ['https://www.pypi.org/rss/packages.xml', 'https://pypi.org/rss/packages.xml'],
 ]
 
 const feedMainUrls = [
@@ -43,6 +49,9 @@ const pageCases: Array<PageCase> = [
   ['https://pypi.org/', 'home', {}],
   ['https://pypi.org/help/', 'home', {}],
   ['https://pypi.org/project/example-package/1.0.0/', 'project', { project: 'example-package' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://www.pypi.org/Project/Example_Package.Core',
     'project',
@@ -58,7 +67,10 @@ const refusedPageValues: Array<string> = [
 describe('pypi', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = pypi.feeds.readUrl(value)
+
       expect(pypi.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a project page', () => {
@@ -95,6 +107,12 @@ describe('pypi', () => {
       const value = 'https://example.com/rss/updates.xml'
 
       expect(pypi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(pypi.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -134,15 +152,27 @@ describe('pypi', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = pypi.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [pypi])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = pypi.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [pypi])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pypi])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [pypi])).toBe(expected)
+      })
     })
   })
 
@@ -152,6 +182,7 @@ describe('pypi', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -164,6 +195,15 @@ describe('pypi', () => {
 
       expect(page?.key).toBe('project')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = pypi.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

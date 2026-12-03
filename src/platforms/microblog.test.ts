@@ -70,11 +70,6 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', domain: 'micro.blog', scheme: 'https' },
   ],
   [
-    'https://example.micro.blog/Categories/test',
-    'category',
-    { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
-  ],
-  [
     'https://example.micro.blog/categories/test',
     'category',
     { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
@@ -100,6 +95,20 @@ const pageCases: Array<PageCase> = [
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
   [
+    'https://example.micro.blog/2024/01/01/some-post',
+    'blog',
+    { username: 'example', domain: 'micro.blog', scheme: 'https' },
+  ],
+  ['http://alice.micro.blog/', 'blog', { username: 'alice', domain: 'micro.blog', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.micro.blog/Categories/test',
+    'category',
+    { username: 'example', domain: 'micro.blog', category: 'test', scheme: 'https' },
+  ],
+  [
     'https://example.micro.blog/Archive',
     'archive',
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
@@ -109,12 +118,6 @@ const pageCases: Array<PageCase> = [
     'photos',
     { username: 'example', domain: 'micro.blog', scheme: 'https' },
   ],
-  [
-    'https://example.micro.blog/2024/01/01/some-post',
-    'blog',
-    { username: 'example', domain: 'micro.blog', scheme: 'https' },
-  ],
-  ['http://alice.micro.blog/', 'blog', { username: 'alice', domain: 'micro.blog', scheme: 'http' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -131,7 +134,10 @@ const refusedPageValues: Array<string> = [
 describe('microblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = microblog.feeds.readUrl(value)
+
       expect(microblog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -348,7 +354,10 @@ describe('microblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = microblog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [microblog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -388,6 +397,7 @@ describe('microblog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -400,6 +410,15 @@ describe('microblog', () => {
 
       expect(page?.key).toBe('photos')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = microblog.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

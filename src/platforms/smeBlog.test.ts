@@ -45,7 +45,10 @@ const refusedPageValues: Array<string> = [
 describe('smeBlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = smeBlog.feeds.readUrl(value)
+
       expect(smeBlog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -131,7 +134,10 @@ describe('smeBlog', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = smeBlog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [smeBlog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the site feed already on its main URL', () => {
@@ -159,6 +165,7 @@ describe('smeBlog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

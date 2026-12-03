@@ -99,7 +99,10 @@ const refusedPageValues: Array<string> = [
 describe('mailArchive', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = mailArchive.feeds.readUrl(value)
+
       expect(mailArchive.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a message page of a list', () => {
@@ -250,7 +253,10 @@ describe('mailArchive', () => {
     })
 
     it.each(feedUnchangedValues)('should keep %s', (value) => {
+      const exactRead = mailArchive.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [mailArchive])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed path on another host', () => {
@@ -266,6 +272,7 @@ describe('mailArchive', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

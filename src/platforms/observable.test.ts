@@ -30,14 +30,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://observablehq.com/@alice', 'user', { owner: 'alice' }],
   ['https://observablehq.com/@alice/some-notebook', 'user', { owner: 'alice' }],
-  ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
   [
     'https://observablehq.com/@observablehq/collection/visualization',
-    'collection',
-    { owner: 'observablehq', collection: 'visualization' },
-  ],
-  [
-    'https://observablehq.com/@observablehq/Collection/visualization',
     'collection',
     { owner: 'observablehq', collection: 'visualization' },
   ],
@@ -50,6 +44,15 @@ const pageCases: Array<PageCase> = [
   ['https://observablehq.com/public?sort=publish_time', 'recent', {}],
   ['https://observablehq.com/trending', 'trending', {}],
   ['https://observablehq.com/public', 'trending', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
+  [
+    'https://observablehq.com/@observablehq/Collection/visualization',
+    'collection',
+    { owner: 'observablehq', collection: 'visualization' },
+  ],
   ['https://observablehq.com/public?sort=Publish_Time', 'recent', {}],
   ['https://observablehq.com/public/', 'trending', {}],
   ['https://observablehq.com/recent/', 'recent', {}],
@@ -69,7 +72,10 @@ const refusedPageValues: Array<string> = [
 describe('observable', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = observable.feeds.readUrl(value)
+
       expect(observable.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -117,7 +123,10 @@ describe('observable', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = observable.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [observable])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on the api host over https', () => {
@@ -209,10 +218,20 @@ describe('observable', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(observable.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = observable.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

@@ -108,7 +108,10 @@ const refusedPageValues: Array<string> = [
 describe('estranky', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = estranky.feeds.readUrl(value)
+
       expect(estranky.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed under a code that names no language', () => {
@@ -302,7 +305,10 @@ describe('estranky', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+      const exactRead = estranky.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [estranky])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the main posts feed', () => {
@@ -337,6 +343,7 @@ describe('estranky', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
@@ -345,6 +352,7 @@ describe('estranky', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

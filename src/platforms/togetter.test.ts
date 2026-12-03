@@ -8,25 +8,31 @@ import { togetter } from './togetter.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://togetter.com/rss/news', { key: 'togetter:news' }],
   ['https://togetter.com/rss/hot', { key: 'togetter:hot' }],
-  ['https://www.togetter.com/rss/hot', { key: 'togetter:hot' }],
   ['https://togetter.com/rss/recent', { key: 'togetter:recent' }],
   ['https://posfie.com/@example/rss', { key: 'togetter:curator' }],
   ['http://posfie.com/@example/rss', { key: 'togetter:curator' }],
   ['https://togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
   ['https://togetter.com/rss/id/bob54465820', { key: 'togetter:curator' }],
-  ['https://www.togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
   ['http://togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.togetter.com/rss/hot', { key: 'togetter:hot' }],
+  ['https://www.togetter.com/rss/id/alice_blue', { key: 'togetter:curator' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['https://togetter.com/rss/id/bob54465820', 'https://posfie.com/@bob54465820/rss'],
-  ['https://www.togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['http://togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['http://posfie.com/@example/rss', 'https://posfie.com/@example/rss'],
+  ['http://togetter.com/rss/recent', 'https://togetter.com/rss/recent'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.togetter.com/rss/id/alice_blue', 'https://posfie.com/@alice_blue/rss'],
   ['https://www.togetter.com/rss/hot', 'https://togetter.com/rss/hot'],
   ['http://www.togetter.com/rss/news', 'https://togetter.com/rss/news'],
-  ['http://togetter.com/rss/recent', 'https://togetter.com/rss/recent'],
 ]
 
 const feedMainUrls = [
@@ -43,11 +49,14 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://togetter.com/id/example', 'user', { username: 'example' }],
-  ['https://togetter.com/Id/example', 'user', { username: 'example' }],
-  ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
   ['https://togetter.com/recent', 'recent', {}],
   ['https://togetter.com/li/123456', 'home', {}],
   ['https://togetter.com/', 'home', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://togetter.com/Id/example', 'user', { username: 'example' }],
+  ['https://www.togetter.com/id/example', 'user', { username: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -59,7 +68,10 @@ const refusedPageValues: Array<string> = [
 describe('togetter', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = togetter.feeds.readUrl(value)
+
       expect(togetter.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a curator page', () => {
@@ -108,6 +120,12 @@ describe('togetter', () => {
       const value = 'https://example.com/rss/id/alice_blue'
 
       expect(togetter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(togetter.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -165,15 +183,27 @@ describe('togetter', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = togetter.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [togetter])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = togetter.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [togetter])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [togetter])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [togetter])).toBe(expected)
+      })
     })
   })
 
@@ -183,6 +213,7 @@ describe('togetter', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -195,6 +226,15 @@ describe('togetter', () => {
 
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = togetter.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

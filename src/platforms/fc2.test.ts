@@ -92,7 +92,10 @@ const refusedPageValues: Array<string> = [
 describe('fc2', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = fc2.feeds.readUrl(value)
+
       expect(fc2.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a post page', () => {
@@ -241,7 +244,10 @@ describe('fc2', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = fc2.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [fc2])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -287,6 +293,7 @@ describe('fc2', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -31,13 +31,16 @@ const pageCases: Array<PageCase> = [
   ['https://velog.io/@alice/series', 'user', { username: 'alice' }],
   ['https://velog.io/@alice/about', 'user', { username: 'alice' }],
   ['https://velog.io/@alice/some-post-slug', 'user', { username: 'alice' }],
-  ['https://www.velog.io/@alice', 'user', { username: 'alice' }],
   ['https://velog.io/@%EA%B9%80', 'user', { username: '김' }],
   ['https://velog.io/@%E0%A4%A', 'user', { username: '%E0%A4%A' }],
   ['https://velog.io/tags/react', 'home', {}],
   ['https://velog.io/', 'home', {}],
   ['https://velog.io', 'home', {}],
   ['https://velog.io/trending', 'home', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.velog.io/@alice', 'user', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -49,7 +52,10 @@ const refusedPageValues: Array<string> = [
 describe('velog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = velog.feeds.readUrl(value)
+
       expect(velog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -144,7 +150,10 @@ describe('velog', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = velog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [velog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -178,10 +187,20 @@ describe('velog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(velog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = velog.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

@@ -202,7 +202,10 @@ const refusedPageValues: Array<string> = [
 describe('openedition', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = openedition.feeds.readUrl(value)
+
       expect(openedition.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a journal home', () => {
@@ -350,11 +353,17 @@ describe('openedition', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = openedition.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [openedition])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = openedition.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [openedition])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -374,6 +383,7 @@ describe('openedition', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

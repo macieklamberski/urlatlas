@@ -126,7 +126,10 @@ const refusedAnyHostPageValues: Array<string> = [
 describe('koha', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = koha.feeds.readUrl(value)
+
       expect(koha.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a search page', () => {
@@ -356,11 +359,17 @@ describe('koha', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = koha.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [koha])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = koha.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [koha])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a search feed already on its main URL', () => {
@@ -419,6 +428,7 @@ describe('koha', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {

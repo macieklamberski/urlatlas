@@ -63,16 +63,19 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
   ],
   [
-    'https://example.blog.jp/Archives/Cat_184845.html',
-    'category',
-    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
-  ],
-  [
     'https://example.blog.jp/archives/cat_184845x.html',
     'blog',
     { blog: 'example', domain: 'blog.jp', scheme: 'https' },
   ],
   ['http://example.ldblog.jp/', 'blog', { blog: 'example', domain: 'ldblog.jp', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.blog.jp/Archives/Cat_184845.html',
+    'category',
+    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -88,7 +91,10 @@ const refusedPageValues: Array<string> = [
 describe('livedoorBlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = livedoorBlog.feeds.readUrl(value)
+
       expect(livedoorBlog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a category page', () => {
@@ -209,7 +215,10 @@ describe('livedoorBlog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = livedoorBlog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [livedoorBlog])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -223,6 +232,7 @@ describe('livedoorBlog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -235,6 +245,15 @@ describe('livedoorBlog', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = livedoorBlog.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

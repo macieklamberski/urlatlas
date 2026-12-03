@@ -7,9 +7,12 @@ import { eklablog } from './eklablog.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
   ['http://alice.eklablog.com/rss', { key: 'eklablog:posts' }],
-  ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
   ['https://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
   ['http://alice.eklablog.com/rss/comments', { key: 'eklablog:comments' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.eklablog.com/rss/', { key: 'eklablog:posts' }],
 ]
 
 const feedMainUrls = [
@@ -18,7 +21,9 @@ const feedMainUrls = [
   'https://alice.eklablog.com/rss/comments',
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.eklablog.com/rss/', 'https://alice.eklablog.com/rss'],
 ]
 
@@ -58,7 +63,10 @@ const refusedPageValues: Array<string> = [
 describe('eklablog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = eklablog.feeds.readUrl(value)
+
       expect(eklablog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -101,6 +109,12 @@ describe('eklablog', () => {
       const value = 'https://www.example.com/rss'
 
       expect(eklablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(eklablog.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -160,7 +174,10 @@ describe('eklablog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = eklablog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [eklablog])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -168,7 +185,10 @@ describe('eklablog', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = eklablog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [eklablog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should drop www in front of a blog under http', () => {
@@ -176,6 +196,12 @@ describe('eklablog', () => {
       const expected = 'http://alice.eklablog.com/rss'
 
       expect(getMainFeedUrl(value, [eklablog])).toBe(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [eklablog])).toBe(expected)
+      })
     })
   })
 
@@ -185,6 +211,7 @@ describe('eklablog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

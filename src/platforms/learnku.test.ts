@@ -8,16 +8,22 @@ import { learnku } from './learnku.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://learnku.com/feed', { key: 'learnku:site' }],
   ['http://learnku.com/feed', { key: 'learnku:site' }],
-  ['https://www.learnku.com/feed', { key: 'learnku:site' }],
   ['https://learnku.com/example/feed', { key: 'learnku:community' }],
   ['http://learnku.com/example/feed', { key: 'learnku:community' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.learnku.com/feed', { key: 'learnku:site' }],
   ['https://www.learnku.com/example/feed', { key: 'learnku:community' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://learnku.com/feed', 'https://learnku.com/feed'],
-  ['https://www.learnku.com/feed', 'https://learnku.com/feed'],
   ['http://learnku.com/example/feed', 'https://learnku.com/example/feed'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.learnku.com/feed', 'https://learnku.com/feed'],
   ['https://www.learnku.com/example/feed', 'https://learnku.com/example/feed'],
 ]
 
@@ -26,6 +32,9 @@ const feedLeftAloneUrls = ['https://learnku.com/feed/', 'https://learnku.com/exa
 const pageCases: Array<PageCase> = [
   ['https://learnku.com/laravel', 'community', { community: 'laravel' }],
   ['https://learnku.com/', 'home', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['http://www.learnku.com/laravel', 'community', { community: 'laravel' }],
 ]
 
@@ -38,7 +47,10 @@ const refusedPageValues: Array<string> = [
 describe('learnku', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = learnku.feeds.readUrl(value)
+
       expect(learnku.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a community page', () => {
@@ -75,6 +87,12 @@ describe('learnku', () => {
       const value = 'https://example.com/feed'
 
       expect(learnku.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(learnku.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -126,7 +144,10 @@ describe('learnku', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = learnku.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [learnku])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the site feed already on its main URL', () => {
@@ -152,6 +173,12 @@ describe('learnku', () => {
 
       expect(getMainFeedUrl(value, [learnku])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [learnku])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -160,10 +187,20 @@ describe('learnku', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(learnku.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = learnku.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

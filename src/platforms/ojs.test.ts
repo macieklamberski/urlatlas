@@ -24,14 +24,17 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com' },
   ],
   [
-    'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
-    'component',
-    { scheme: 'http', host: 'example.com', base: ['journal'] },
-  ],
-  [
     'https://example.com/index.php/index/$$$call$$$/page/page/css?name=stylesheet',
     'component',
     { scheme: 'https', host: 'example.com', base: ['index.php', 'index'] },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'http://example.com/journal/$$$CALL$$$/page/page/css?name=bootstrapTheme-stylesheet',
+    'component',
+    { scheme: 'http', host: 'example.com', base: ['journal'] },
   ],
 ]
 
@@ -222,6 +225,7 @@ describe('ojs', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -241,6 +245,16 @@ describe('ojs', () => {
         scheme: 'https',
         host: 'example.com',
         base: ['index.php', 'journal'],
+      })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const options = { isAnyHost: true }
+        const page: UrlMatch<string, UrlRow> | undefined = ojs.pages.readUrl(value, options)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
       })
     })
   })

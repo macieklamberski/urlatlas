@@ -6,19 +6,25 @@ import { spreaker } from './spreaker.js'
 
 const feedClaimUrls = [
   'https://www.spreaker.com/show/12345/episodes/feed',
-  'https://spreaker.com/show/12345/episodes/feed',
   'http://www.spreaker.com/show/12345/episodes/feed',
   'https://www.spreaker.com/show/12345/episodes/feed/items/3',
+]
+
+const edgeFeedClaimUrls = [
+  'https://spreaker.com/show/12345/episodes/feed',
   'https://spreaker.com/show/12345/episodes/feed/items/1',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'https://spreaker.com/show/12345/episodes/feed',
+    'http://www.spreaker.com/show/12345/episodes/feed',
     'https://www.spreaker.com/show/12345/episodes/feed',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'http://www.spreaker.com/show/12345/episodes/feed',
+    'https://spreaker.com/show/12345/episodes/feed',
     'https://www.spreaker.com/show/12345/episodes/feed',
   ],
   [
@@ -45,7 +51,6 @@ const pageCases: Array<PageCase> = [
     'show',
     { slug: 'spreaker-live-show', showId: '1433865' },
   ],
-  ['https://spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
   [
     'https://www.spreaker.com/podcast/spreaker-live-show--1433865/episodes/456',
     'show',
@@ -53,6 +58,10 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.spreaker.com/show/1433865', 'show', { showId: '1433865' }],
   ['https://www.spreaker.com/show/1433865/episodes', 'show', { showId: '1433865' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://spreaker.com/podcast/my-show--12345', 'show', { slug: 'my-show', showId: '12345' }],
   [
     'https://www.spreaker.com/Podcast/spreaker-live-show--1433865',
     'show',
@@ -75,9 +84,12 @@ const refusedPageValues: Array<string> = [
 describe('spreaker', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the podcast hint of %s', (value) => {
+      const exactRead = spreaker.feeds.readUrl(value)
+
       const expected = { key: 'spreaker:podcast' }
 
       expect(spreaker.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a show page', () => {
@@ -109,6 +121,14 @@ describe('spreaker', () => {
 
       expect(spreaker.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimUrls)('should return the podcast hint of %s', (value) => {
+        const expected = { key: 'spreaker:podcast' }
+
+        expect(spreaker.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -134,11 +154,17 @@ describe('spreaker', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = spreaker.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [spreaker])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = spreaker.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [spreaker])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -150,6 +176,12 @@ describe('spreaker', () => {
 
       expect(getMainFeedUrl(value, [spreaker])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [spreaker])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -158,6 +190,7 @@ describe('spreaker', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -170,6 +203,15 @@ describe('spreaker', () => {
 
       expect(page?.key).toBe('show')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = spreaker.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

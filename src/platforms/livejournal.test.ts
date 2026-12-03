@@ -7,7 +7,6 @@ import { livejournal } from './livejournal.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
-  ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
   ['http://alice-b.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
   ['https://alice.livejournal.com/data/atom', { key: 'livejournal:posts', format: 'atom' }],
   [
@@ -51,6 +50,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
+]
+
 const feedMainUrls = [
   'https://alice.livejournal.com/data/rss',
   'https://alice.livejournal.com/data/atom',
@@ -66,11 +69,14 @@ const feedLeftAloneUrls = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
   [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -139,7 +145,10 @@ const refusedPageValues: Array<string> = [
 describe('livejournal', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = livejournal.feeds.readUrl(value)
+
       expect(livejournal.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the journal home', () => {
@@ -230,6 +239,12 @@ describe('livejournal', () => {
       const value = 'https://users.example.com/bob/data/rss'
 
       expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(livejournal.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -424,15 +439,27 @@ describe('livejournal', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = livejournal.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [livejournal])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = livejournal.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [livejournal])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livejournal])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [livejournal])).toBe(expected)
+      })
     })
   })
 
@@ -450,6 +477,7 @@ describe('livejournal', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

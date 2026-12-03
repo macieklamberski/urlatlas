@@ -244,12 +244,15 @@ describe('smf', () => {
     it.each(anyHostPageCases)(
       'should read the script url %s as the %s page',
       (value, key, params) => {
+        const exactRead = smf.pages.readUrl(value)
+
         const page: UrlMatch<string, UrlRow> | undefined = smf.pages.readUrl(value, {
           isAnyHost: true,
         })
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(exactRead?.isLenientMatch).not.toBe(true)
       },
     )
 

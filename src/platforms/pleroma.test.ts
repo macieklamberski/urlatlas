@@ -31,6 +31,9 @@ const pageCases: Array<PageCase> = [
     'api',
     { scheme: 'https', host: 'pleroma.example' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://pleroma.example/Users/alice',
     'profile',
@@ -166,6 +169,7 @@ describe('pleroma', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -181,6 +185,19 @@ describe('pleroma', () => {
 
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = pleroma.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

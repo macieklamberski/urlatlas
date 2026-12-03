@@ -168,7 +168,10 @@ const refusedRootPageValues: Array<string> = [
 describe('omeka', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = omeka.feeds.readUrl(value)
+
       expect(omeka.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for an item page', () => {
@@ -460,7 +463,10 @@ describe('omeka', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = omeka.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [omeka])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the items feed already on its main URL', () => {
@@ -507,6 +513,7 @@ describe('omeka', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(rootPageCases)('should read %s under its root as the %s page', (value, key, params) => {

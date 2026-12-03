@@ -18,13 +18,16 @@ const pageCases: Array<PageCase> = [
     'podcast',
     { locale: 'fil', show: 'podcasting101' },
   ],
-  ['https://www.rss.com/podcasts/some-show', 'podcast', { show: 'some-show' }],
   [
     'https://rss.com/podcasts/podcasting101/episodes/some-episode',
     'podcast',
     { show: 'podcasting101' },
   ],
   ['https://rss.com/it/podcasts/podcasting101', 'podcast', { locale: 'it', show: 'podcasting101' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.rss.com/podcasts/some-show', 'podcast', { show: 'some-show' }],
   ['https://rss.com/Podcasts/podcasting101', 'podcast', { show: 'podcasting101' }],
 ]
 
@@ -41,9 +44,12 @@ const refusedPageValues: Array<string> = [
 describe('rssCom', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
+      const exactRead = rssCom.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'rss-com:podcast' }
 
       expect(rssCom.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a podcast page', () => {
@@ -137,6 +143,7 @@ describe('rssCom', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -149,6 +156,15 @@ describe('rssCom', () => {
 
       expect(page?.key).toBe('podcast')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = rssCom.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

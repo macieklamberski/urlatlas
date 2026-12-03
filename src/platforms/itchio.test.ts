@@ -9,13 +9,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.itch.io/x-moon/devlog.rss', { key: 'itchio:devlog' }],
   ['http://alice.itch.io/x-moon/devlog.rss', { key: 'itchio:devlog' }],
   ['https://itch.io/games/by-alice.xml', { key: 'itchio:creator' }],
-  ['http://www.itch.io/games/by-alice.xml', { key: 'itchio:creator' }],
   ['https://itch.io/games/newest/by-alice.xml', { key: 'itchio:creator' }],
   ['https://itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
-  ['https://www.itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/newest/tag-horror.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/top-rated/tag-pixel-art.xml', { key: 'itchio:tag' }],
-  ['http://www.itch.io/games/free/tag-anime.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/newest/tag-foo.bar.xml', { key: 'itchio:tag' }],
   ['https://itch.io/games/platform-web.xml', { key: 'itchio:platform' }],
   ['https://itch.io/games/genre-puzzle.xml', { key: 'itchio:genre' }],
@@ -34,7 +31,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://itch.io/tools.xml', { key: 'itchio:section' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.itch.io/games/by-alice.xml', { key: 'itchio:creator' }],
+  ['https://www.itch.io/games/tag-horror.xml', { key: 'itchio:tag' }],
+  ['http://www.itch.io/games/free/tag-anime.xml', { key: 'itchio:tag' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.itch.io/games/by-alice.xml', 'https://itch.io/games/by-alice.xml'],
   ['https://www.itch.io/games/tag-horror.xml', 'https://itch.io/games/tag-horror.xml'],
   ['http://www.itch.io/games/free/tag-anime.xml', 'https://itch.io/games/free/tag-anime.xml'],
@@ -84,7 +89,6 @@ const pageCases: Array<PageCase> = [
     'game',
     { creator: 'creator', domain: 'itch.io', game: 'my.game', scheme: 'https' },
   ],
-  ['https://www.itch.io/games', 'games', {}],
   ['https://alice.itch.io', 'creator', { creator: 'alice', domain: 'itch.io', scheme: 'https' }],
   [
     'https://alice.itch.io/x-moon',
@@ -109,31 +113,18 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://alice.itch.io/', 'creator', { creator: 'alice', domain: 'itch.io', scheme: 'https' }],
   ['https://itch.io/games/by-alice', 'creator', { creator: 'alice' }],
-  ['https://itch.io/Games/by-alice', 'creator', { creator: 'alice' }],
-  ['https://itch.io/Games/tag-horror', 'tag', { tag: 'horror' }],
   ['https://itch.io/games/platform-web', 'platform', { platform: 'web' }],
-  ['https://itch.io/Games/platform-web', 'platform', { platform: 'web' }],
   ['https://itch.io/games/genre-puzzle', 'genre', { genre: 'puzzle' }],
-  ['https://itch.io/Games/genre-puzzle', 'genre', { genre: 'puzzle' }],
   ['https://itch.io/games/made-with-unity', 'madeWith', { engine: 'unity' }],
-  ['https://itch.io/Games/made-with-unity', 'madeWith', { engine: 'unity' }],
   ['https://itch.io/games/released', 'games', { sort: 'released' }],
   ['https://itch.io/games/in-development', 'games', { sort: 'in-development' }],
   ['https://itch.io/Blog', 'home', {}],
-  ['https://itch.io/Games/newest', 'games', { sort: 'newest' }],
   ['https://itch.io/games/top-rated', 'games', { sort: 'top-rated' }],
   ['https://itch.io/games/Top-Rated', 'games', { sort: 'Top-Rated' }],
   ['https://itch.io/games/free', 'games', { sort: 'free' }],
-  ['https://itch.io/Games', 'games', {}],
-  ['https://itch.io/games/', 'games', {}],
-  ['https://itch.io/Devlogs', 'devlogs', {}],
-  ['https://itch.io/devlogs/', 'devlogs', {}],
   ['https://itch.io/Tools', 'section', { section: 'Tools' }],
   ['https://itch.io/game-assets', 'section', { section: 'game-assets' }],
   ['https://itch.io/soundtracks', 'section', { section: 'soundtracks' }],
-  ['https://www.itch.io/', 'home', {}],
-  ['https://www.itch.io/games/tag-horror.xml', 'tag', { tag: 'horror' }],
-  ['http://www.itch.io/games/free/tag-anime.xml', 'tag', { sort: 'free', tag: 'anime' }],
   [
     'https://itch.io/games/top-rated/tag-pixel-art.xml',
     'tag',
@@ -156,6 +147,23 @@ const pageCases: Array<PageCase> = [
   ['https://itch.io/tools.xml', 'section', { section: 'tools' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://www.itch.io/games', 'games', {}],
+  ['https://itch.io/Games/by-alice', 'creator', { creator: 'alice' }],
+  ['https://itch.io/Games/tag-horror', 'tag', { tag: 'horror' }],
+  ['https://itch.io/Games/platform-web', 'platform', { platform: 'web' }],
+  ['https://itch.io/Games/genre-puzzle', 'genre', { genre: 'puzzle' }],
+  ['https://itch.io/Games/made-with-unity', 'madeWith', { engine: 'unity' }],
+  ['https://itch.io/Games/newest', 'games', { sort: 'newest' }],
+  ['https://itch.io/Games', 'games', {}],
+  ['https://itch.io/games/', 'games', {}],
+  ['https://itch.io/Devlogs', 'devlogs', {}],
+  ['https://itch.io/devlogs/', 'devlogs', {}],
+  ['https://www.itch.io/', 'home', {}],
+  ['https://www.itch.io/games/tag-horror.xml', 'tag', { tag: 'horror' }],
+  ['http://www.itch.io/games/free/tag-anime.xml', 'tag', { sort: 'free', tag: 'anime' }],
+]
+
 const refusedPageValues: Array<string> = [
   'https://a.b.itch.io/',
   'https://example.com/',
@@ -166,7 +174,10 @@ const refusedPageValues: Array<string> = [
 describe('itchio', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = itchio.feeds.readUrl(value)
+
       expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the site blog feed', () => {
@@ -304,6 +315,12 @@ describe('itchio', () => {
       const value = 'https://itch.io/Feed/Featured.xml'
 
       expect(itchio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(itchio.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -471,7 +488,10 @@ describe('itchio', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = itchio.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a tag feed already on its main URL', () => {
@@ -517,6 +537,12 @@ describe('itchio', () => {
 
       expect(getMainFeedUrl(value, [itchio])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [itchio])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -525,6 +551,7 @@ describe('itchio', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -537,6 +564,15 @@ describe('itchio', () => {
 
       expect(page?.key).toBe('listing')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = itchio.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

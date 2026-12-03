@@ -10,7 +10,6 @@ type FlickrKey = Parameters<typeof flickr.feeds.getFeedUrl>[0]
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
   ['https://api.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
-  ['https://flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
   ['http://www.flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
   [
     'https://www.flickr.com/services/feeds/forums.gne?lang=en-us',
@@ -81,7 +80,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'flickr:recent', format: 'rss' },
   ],
   ['https://www.flickr.com/services/feeds/geo', { key: 'flickr:recent-geo', format: 'atom' }],
-  ['https://www.flickr.com/services/feeds/geo/', { key: 'flickr:recent-geo', format: 'atom' }],
   [
     'https://api.flickr.com/services/feeds/geo?format=atom',
     { key: 'flickr:recent-geo', format: 'atom' },
@@ -129,10 +127,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://api.flickr.com/services/feeds/photos_public.gne?format=atom&id=87654321%40N07&lang=en-us',
     { key: 'flickr:photos', format: 'atom' },
-  ],
-  [
-    'https://flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss_200',
-    { key: 'flickr:photos', format: 'rss' },
   ],
   [
     'https://www.flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss2',
@@ -323,10 +317,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'flickr:tag-geo', format: 'atom' },
   ],
   [
-    'https://api.flickr.com/services/feeds/geo/?tags=cats',
-    { key: 'flickr:tag-geo', format: 'atom' },
-  ],
-  [
     'https://www.flickr.com/services/feeds/geo?id=&tags=cats',
     { key: 'flickr:tag-geo', format: 'atom' },
   ],
@@ -393,6 +383,19 @@ const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://flickr.com/services/feeds/geo/?g=42097308@N00&tags=cats&format=rss2',
     { key: 'flickr:group-tag-geo', format: 'rss' },
+  ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://flickr.com/services/feeds/forums.gne', { key: 'flickr:forum', format: 'atom' }],
+  ['https://www.flickr.com/services/feeds/geo/', { key: 'flickr:recent-geo', format: 'atom' }],
+  [
+    'https://flickr.com/services/feeds/photos_public.gne?id=87654321@N07&format=rss_200',
+    { key: 'flickr:photos', format: 'rss' },
+  ],
+  [
+    'https://api.flickr.com/services/feeds/geo/?tags=cats',
+    { key: 'flickr:tag-geo', format: 'atom' },
   ],
 ]
 
@@ -586,10 +589,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.flickr.com/services/feeds/forums.gne',
   ],
   [
-    'http://flickr.com/services/feeds/forums.gne',
-    'https://www.flickr.com/services/feeds/forums.gne',
-  ],
-  [
     'https://www.flickr.com/services/feeds/forums.gne?format=atom',
     'https://www.flickr.com/services/feeds/forums.gne',
   ],
@@ -663,11 +662,21 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'http://flickr.com/services/feeds/forums.gne',
+    'https://www.flickr.com/services/feeds/forums.gne',
+  ],
+]
+
 const pageCases: Array<PageCase> = [
+  ['https://flickr.com/photos/tags/cats', 'tag', { tags: 'cats' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://www.flickr.com/Photos/alice', 'photostream', { userId: 'alice' }],
   ['https://www.flickr.com/help/forum/en-us/', 'forum', {}],
   ['https://www.flickr.com/Help/forum/en-us/', 'forum', {}],
-  ['https://flickr.com/photos/tags/cats', 'tag', { tags: 'cats' }],
   ['https://flickr.com/Photos/tags/cats', 'tag', { tags: 'cats' }],
   ['https://www.flickr.com/photos/tags/rock&roll', 'tag', { tags: 'rock&roll' }],
   ['https://www.flickr.com/photos/tags/c%2B%2B', 'tag', { tags: 'c++' }],
@@ -735,7 +744,10 @@ describe('isFlickrNsid', () => {
 describe('flickr', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = flickr.feeds.readUrl(value)
+
       expect(flickr.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a format value Flickr does not know', () => {
@@ -827,6 +839,12 @@ describe('flickr', () => {
       const value = 'https://www.flickr.com/Services/Feeds/Photos_Public.gne?id=87654321@N07'
 
       expect(flickr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(flickr.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -923,7 +941,10 @@ describe('flickr', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = flickr.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [flickr])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the forum feed already on its main URL', () => {
@@ -967,6 +988,12 @@ describe('flickr', () => {
 
       expect(getMainFeedUrl(value, [flickr])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [flickr])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -983,10 +1010,20 @@ describe('flickr', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(flickr.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = flickr.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

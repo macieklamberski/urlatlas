@@ -21,13 +21,16 @@ const anyHostPageCases: Array<PageCase> = [
     'board',
     { board: 'column', scheme: 'http', host: 'example.org', base: ['g4'] },
   ],
+  ['https://example.com/bbs/board.php', 'boardScript', { scheme: 'https', host: 'example.com' }],
+  ['https://example.com/blog/535', 'page', { scheme: 'https', host: 'example.com' }],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
   [
     'http://example.org/G4/BBS/Board.php?bo_table=column',
     'board',
     { board: 'column', scheme: 'http', host: 'example.org', base: ['G4'] },
   ],
-  ['https://example.com/bbs/board.php', 'boardScript', { scheme: 'https', host: 'example.com' }],
-  ['https://example.com/blog/535', 'page', { scheme: 'https', host: 'example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -150,6 +153,7 @@ describe('gnuboard', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read a short URL under the install root given', () => {
@@ -186,6 +190,19 @@ describe('gnuboard', () => {
 
       expect(page?.key).toBe('board')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          const options = { isAnyHost: true }
+          const page: UrlMatch<string, UrlRow> | undefined = gnuboard.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

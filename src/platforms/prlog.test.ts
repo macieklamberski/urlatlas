@@ -5,7 +5,9 @@ import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { prlog } from './prlog.js'
 
-const feedClaimValues: Array<string> = [
+const feedClaimValues: Array<string> = []
+
+const edgeFeedClaimValues: Array<string> = [
   'https://pressroom.prlog.org/Example_Co/latest.xml',
   'http://pressroom.prlog.org/Example_Co/latest.xml',
   'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example',
@@ -28,9 +30,12 @@ const refusedPageValues: Array<string> = [
 describe('prlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the press releases hint of %s', (value) => {
+      const exactRead = prlog.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'prlog:press-releases' }
 
       expect(prlog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a pressroom page', () => {
@@ -67,6 +72,14 @@ describe('prlog', () => {
       const value = 'https://example.com/Example_Co/latest.xml'
 
       expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimValues)('should return the press releases hint of %s', (value) => {
+        const expected: FeedHint = { key: 'prlog:press-releases' }
+
+        expect(prlog.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -138,6 +151,7 @@ describe('prlog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

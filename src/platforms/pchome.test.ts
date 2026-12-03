@@ -83,7 +83,10 @@ const refusedPageValues: Array<string> = [
 describe('pchome', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = pchome.feeds.readUrl(value)
+
       expect(pchome.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a paper page', () => {
@@ -199,7 +202,10 @@ describe('pchome', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = pchome.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [pchome])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -248,6 +254,7 @@ describe('pchome', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

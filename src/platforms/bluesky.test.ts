@@ -83,6 +83,9 @@ const pageCases: Array<PageCase> = [
     'profile',
     { host: 'main.bsky.dev', handle: 'user.bsky.social', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://bsky.app/Profile/user.bsky.social',
     'profile',
@@ -118,7 +121,10 @@ const refusedPlayerValues: Array<string> = [
 describe('bluesky', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = bluesky.feeds.readUrl(value)
+
       expect(bluesky.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -193,7 +199,10 @@ describe('bluesky', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = bluesky.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [bluesky])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on bsky.app over https', () => {
@@ -227,6 +236,7 @@ describe('bluesky', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -240,6 +250,15 @@ describe('bluesky', () => {
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = bluesky.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
+    })
   })
 
   describe('embeds', () => {
@@ -248,6 +267,7 @@ describe('bluesky', () => {
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
+      expect(player?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {

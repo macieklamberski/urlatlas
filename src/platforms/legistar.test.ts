@@ -5,7 +5,9 @@ import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { legistar } from './legistar.js'
 
-const feedClaimCases: Array<FeedClaimCase> = [
+const feedClaimCases: Array<FeedClaimCase> = []
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   [
     'https://springfield.legistar.com/Feed.ashx?M=LD&ID=1234567&GUID=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D',
     { key: 'legistar:legislation' },
@@ -87,6 +89,9 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
     'legislation',
@@ -221,6 +226,9 @@ const rootPageCases: Array<PageCase> = [
       host: 'example.com',
     },
   ],
+]
+
+const edgeRootPageCases: Array<PageCase> = [
   [
     'https://madison.legistar.com/legislationdetail.aspx?ID=1065902&GUID=EFE087C2-C62A-40F9-B1F9-6E2975E86217',
     'legislation',
@@ -238,7 +246,10 @@ const refusedRootPageValues: Array<string> = []
 describe('legistar', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = legistar.feeds.readUrl(value)
+
       expect(legistar.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a legislation page', () => {
@@ -313,6 +324,12 @@ describe('legistar', () => {
         'https://springfield.legistar.com/feed.ashx?m=ld&id=1234567&guid=0A1B2C3D-4E5F-4A6B-8C7D-9E0F1A2B3C4D'
 
       expect(legistar.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(legistar.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -538,6 +555,7 @@ describe('legistar', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -552,6 +570,7 @@ describe('legistar', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 
@@ -568,6 +587,26 @@ describe('legistar', () => {
 
       expect(page?.key).toBe('legislation')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
+
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

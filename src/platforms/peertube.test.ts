@@ -40,16 +40,10 @@ const pageCases: Array<PageCase> = [
     { name: 'alice', scheme: 'https', host: 'example.org' },
   ],
   [
-    'https://example.org/A/alice',
-    'account',
-    { name: 'alice', scheme: 'https', host: 'example.org' },
-  ],
-  [
     'https://example.org/a/alice/video-channels',
     'account',
     { name: 'alice', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/C/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/c/caf%C3%A9',
     'channel',
@@ -57,6 +51,15 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.org/w/abc123', 'instance', { scheme: 'https', host: 'example.org' }],
   ['https://example.org/', 'instance', { scheme: 'https', host: 'example.org' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.org/A/alice',
+    'account',
+    { name: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/C/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -253,6 +256,7 @@ describe('peertube', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -268,6 +272,19 @@ describe('peertube', () => {
 
       expect(page?.key).toBe('channel')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 

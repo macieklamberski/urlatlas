@@ -60,11 +60,14 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
   ['https://git.sr.ht/~example/project/log/main', 'repo', { owner: 'example', repo: 'project' }],
-  ['https://sr.ht/~example/', 'user', { owner: 'example' }],
   ['https://git.sr.ht/~example', 'user', { owner: 'example' }],
-  ['https://todo.sr.ht/~example/', 'user', { owner: 'example' }],
   ['https://sr.ht/~example/project/', 'project', { owner: 'example', project: 'project' }],
   ['http://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://sr.ht/~example/', 'user', { owner: 'example' }],
+  ['https://todo.sr.ht/~example/', 'user', { owner: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -80,7 +83,10 @@ const refusedPageValues: Array<string> = [
 describe('sourcehut', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = sourcehut.feeds.readUrl(value)
+
       expect(sourcehut.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the commits hint for a log feed of a short commit hash', () => {
@@ -255,11 +261,17 @@ describe('sourcehut', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = sourcehut.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [sourcehut])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = sourcehut.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [sourcehut])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -273,10 +285,20 @@ describe('sourcehut', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sourcehut.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = sourcehut.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

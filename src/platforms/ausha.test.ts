@@ -60,7 +60,10 @@ const refusedPageValues: Array<string> = [
 describe('ausha', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = ausha.feeds.readUrl(value)
+
       expect(ausha.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -140,6 +143,7 @@ describe('ausha', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

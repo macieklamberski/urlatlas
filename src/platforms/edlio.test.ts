@@ -13,6 +13,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
     { key: 'edlio:assignments' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
 ]
 
@@ -50,7 +53,10 @@ const refusedPageValues: Array<string> = [
 describe('edlio', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = edlio.feeds.readUrl(value)
+
       expect(edlio.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a news page', () => {
@@ -105,6 +111,12 @@ describe('edlio', () => {
       const value = 'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=algebra'
 
       expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(edlio.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -235,7 +247,10 @@ describe('edlio', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = edlio.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [edlio])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -250,6 +265,7 @@ describe('edlio', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

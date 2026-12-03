@@ -15,7 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
   ['https://blogs.sapo.pt/commentsrss.bml?blog=dave_blog', { key: 'sapo-blogs:comments' }],
   ['http://blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
-  ['https://www.blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
   [
     'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
     { key: 'sapo-blogs:post-comments' },
@@ -26,19 +25,26 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.blogs.sapo.pt/commentsrss.bml?blog=carol', { key: 'sapo-blogs:comments' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.alice.blogs.sapo.pt/data/rss', 'http://alice.blogs.sapo.pt/data/rss'],
   [
     'http://blogs.sapo.pt/commentsrss.bml?blog=carol',
     'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
   ],
   [
-    'https://www.blogs.sapo.pt/commentsrss.bml?blog=carol',
-    'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
-  ],
-  [
     'https://blogs.sapo.pt/commentsrss.bml?ditemid=62534&blog=21ng',
     'https://blogs.sapo.pt/commentsrss.bml?blog=21ng&ditemid=62534',
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://www.alice.blogs.sapo.pt/data/rss', 'http://alice.blogs.sapo.pt/data/rss'],
+  [
+    'https://www.blogs.sapo.pt/commentsrss.bml?blog=carol',
+    'https://blogs.sapo.pt/commentsrss.bml?blog=carol',
   ],
 ]
 
@@ -82,26 +88,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'blogs.sapo.pt', postId: '12345', scheme: 'https' },
   ],
   [
-    'https://alice.blogs.sapo.pt/tag/blogs',
-    'tag',
-    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
-  ],
-  [
-    'https://alice.blogs.sapo.pt/tag/ant%C3%B3nio+costa',
-    'tag',
-    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
-  ],
-  [
-    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11',
-    'tag',
-    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
-  ],
-  [
-    'https://alice.blogs.sapo.pt/TAG/blogs',
-    'tag',
-    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
-  ],
-  [
     'https://alice.blogs.sapo.pt/?skip=20&tag=ant%C3%B3nio+costa',
     'tag',
     { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
@@ -128,6 +114,39 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'blogs.sapo.pt', scheme: 'http' },
   ],
   [
+    'https://alice.blogs.sapo.pt/tag/blogs/',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11/',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.blogs.sapo.pt/tag/blogs',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/ant%C3%B3nio+costa',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'antónio costa', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
+  ],
+  [
+    'https://alice.blogs.sapo.pt/TAG/blogs',
+    'tag',
+    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
+  ],
+  [
     'https://alice.blogs.sapo.pt/tag/don%27t+kill+%28me%29%21',
     'tag',
     { blog: 'alice', domain: 'blogs.sapo.pt', tag: "don't kill (me)!", scheme: 'https' },
@@ -143,16 +162,6 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
-  [
-    'https://alice.blogs.sapo.pt/tag/blogs/',
-    'tag',
-    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'blogs', scheme: 'https' },
-  ],
-  [
-    'https://alice.blogs.sapo.pt/tag/fim+de+ano+2010/11/',
-    'tag',
-    { blog: 'alice', domain: 'blogs.sapo.pt', tag: 'fim de ano 2010/11', scheme: 'https' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -167,7 +176,10 @@ const refusedPageValues: Array<string> = [
 describe('sapoBlogs', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = sapoBlogs.feeds.readUrl(value)
+
       expect(sapoBlogs.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a tag page', () => {
@@ -240,6 +252,12 @@ describe('sapoBlogs', () => {
       const value = 'https://example.com/data/rss'
 
       expect(sapoBlogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(sapoBlogs.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -374,15 +392,27 @@ describe('sapoBlogs', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = sapoBlogs.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [sapoBlogs])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = sapoBlogs.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [sapoBlogs])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sapoBlogs])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [sapoBlogs])).toBe(expected)
+      })
     })
   })
 
@@ -400,10 +430,20 @@ describe('sapoBlogs', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sapoBlogs.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = sapoBlogs.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

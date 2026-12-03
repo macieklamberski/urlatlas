@@ -29,6 +29,10 @@ const pageCases: Array<PageCase> = [
     'tag',
     { tag: 'news', scheme: 'https', host: 'example.wpenginepowered.com' },
   ],
+  ['https://example.wpengine.com/', 'site', { scheme: 'https', host: 'example.wpengine.com' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://example.wpengine.com/category/news/page/2/',
     'category',
@@ -39,7 +43,6 @@ const pageCases: Array<PageCase> = [
     'post',
     { post: ['2024', '05', 'a-post'], scheme: 'https', host: 'example.wpengine.com' },
   ],
-  ['https://example.wpengine.com/', 'site', { scheme: 'https', host: 'example.wpengine.com' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -52,7 +55,10 @@ const refusedPageValues: Array<string> = [
 describe('wpengine', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the WordPress hint of %s', (value, expected) => {
+      const exactRead = wpengine.feeds.readUrl(value)
+
       expect(wpengine.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a plugin feed under the feed path', () => {
@@ -153,10 +159,20 @@ describe('wpengine', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wpengine.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = wpengine.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

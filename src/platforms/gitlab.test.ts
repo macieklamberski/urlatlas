@@ -106,11 +106,6 @@ const pageCases: Array<PageCase> = [
     { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
   ],
   [
-    'https://gitlab.com/alice.ATOM',
-    'namespace',
-    { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
-  ],
-  [
     'https://gitlab.com/john.doe.atom',
     'namespace',
     { host: 'gitlab.com', namespace: 'john.doe', scheme: 'https' },
@@ -170,11 +165,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
-    'branch',
-    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https' },
-  ],
-  [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
     'branch',
     {
@@ -186,16 +176,6 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/tree/main',
-    'branch',
-    {
-      host: 'gitlab.com',
-      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
-      branch: 'main',
-      scheme: 'https',
-    },
-  ],
-  [
-    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
     'branch',
     {
       host: 'gitlab.com',
@@ -218,6 +198,29 @@ const pageCases: Array<PageCase> = [
     'https://gitlab.com/0xa.atom',
     'namespace',
     { host: 'gitlab.com', namespace: '0xa', scheme: 'https' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/alice.ATOM',
+    'namespace',
+    { host: 'gitlab.com', namespace: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
+    'branch',
+    { host: 'gitlab.com', project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
+    'branch',
+    {
+      host: 'gitlab.com',
+      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
+      branch: 'main',
+      scheme: 'https',
+    },
   ],
   [
     'https://gitlab.com/gitlab-org/gitlab/',
@@ -283,11 +286,6 @@ const rootPageCases: Array<PageCase> = [
     { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
   ],
   [
-    'https://gitlab.com/alice.ATOM',
-    'namespace',
-    { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
-  ],
-  [
     'https://gitlab.com/john.doe.atom',
     'namespace',
     { namespace: 'john.doe', scheme: 'https', host: 'gitlab.com' },
@@ -332,11 +330,6 @@ const rootPageCases: Array<PageCase> = [
     { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
   ],
   [
-    'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
-    'branch',
-    { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
-  ],
-  [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/-/commits/main',
     'branch',
     {
@@ -348,16 +341,6 @@ const rootPageCases: Array<PageCase> = [
   ],
   [
     'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/tree/main',
-    'branch',
-    {
-      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
-      branch: 'main',
-      scheme: 'https',
-      host: 'gitlab.com',
-    },
-  ],
-  [
-    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
     'branch',
     {
       project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
@@ -418,12 +401,38 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://gitlab.com/alice.ATOM',
+    'namespace',
+    { namespace: 'alice', scheme: 'https', host: 'gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/gitlab/-/Tree/main',
+    'branch',
+    { project: ['gitlab-org', 'gitlab'], branch: 'main', scheme: 'https', host: 'gitlab.com' },
+  ],
+  [
+    'https://gitlab.com/gitlab-org/security-products/analyzers/semgrep/Tree/main',
+    'branch',
+    {
+      project: ['gitlab-org', 'security-products', 'analyzers', 'semgrep'],
+      branch: 'main',
+      scheme: 'https',
+      host: 'gitlab.com',
+    },
+  ],
+]
+
 const refusedRootPageValues: Array<string> = ['not-a-url']
 
 describe('gitlab', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = gitlab.feeds.readUrl(value)
+
       expect(gitlab.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a namespace page', () => {
@@ -744,6 +753,7 @@ describe('gitlab', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -758,6 +768,7 @@ describe('gitlab', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 
@@ -773,6 +784,26 @@ describe('gitlab', () => {
 
       expect(page?.key).toBe('group')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
+
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = gitlab.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 

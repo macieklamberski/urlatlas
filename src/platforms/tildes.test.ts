@@ -21,20 +21,26 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://tildes.net/~example/topics.atom?tag=example',
     { key: 'tildes:group-tag', format: 'atom' },
   ],
+  ['https://tildes.net/topics.rss', { key: 'tildes:topics', format: 'rss' }],
+  ['https://tildes.net/topics.atom', { key: 'tildes:topics', format: 'atom' }],
+  ['https://tildes.net/topics.rss?tag=example', { key: 'tildes:tag', format: 'rss' }],
+  ['https://tildes.net/topics.atom?tag=example', { key: 'tildes:tag', format: 'atom' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   [
     'http://www.tildes.net/~example/topics.rss?tag=example',
     { key: 'tildes:group-tag', format: 'rss' },
   ],
-  ['https://tildes.net/topics.rss', { key: 'tildes:topics', format: 'rss' }],
-  ['https://tildes.net/topics.atom', { key: 'tildes:topics', format: 'atom' }],
   ['http://www.tildes.net/topics.rss', { key: 'tildes:topics', format: 'rss' }],
-  ['https://tildes.net/topics.rss?tag=example', { key: 'tildes:tag', format: 'rss' }],
-  ['https://tildes.net/topics.atom?tag=example', { key: 'tildes:tag', format: 'atom' }],
   ['http://www.tildes.net/topics.atom?tag=example', { key: 'tildes:tag', format: 'atom' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://tildes.net/~example/topics.rss', 'https://tildes.net/~example/topics.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.tildes.net/~example/topics.rss?tag=example',
     'https://tildes.net/~example/topics.rss?tag=example',
@@ -54,11 +60,14 @@ const pageCases: Array<PageCase> = [
   ['https://tildes.net/', 'home', {}],
   ['https://tildes.net/groups', 'home', {}],
   ['https://tildes.net/~tech', 'group', { group: 'tech' }],
-  ['https://www.tildes.net/~science', 'group', { group: 'science' }],
   ['https://tildes.net', 'home', {}],
   ['https://tildes.net/~tech/some-topic', 'group', { group: 'tech' }],
   ['https://tildes.net/~tech?tag=programming', 'group', { group: 'tech', tag: 'programming' }],
   ['https://tildes.net/?tag=programming', 'home', { tag: 'programming' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.tildes.net/~science', 'group', { group: 'science' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -71,7 +80,10 @@ const refusedPageValues: Array<string> = [
 describe('tildes', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = tildes.feeds.readUrl(value)
+
       expect(tildes.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the home page', () => {
@@ -114,6 +126,12 @@ describe('tildes', () => {
       const value = 'https://example.com/~example/topics.rss'
 
       expect(tildes.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(tildes.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -217,7 +235,10 @@ describe('tildes', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = tildes.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [tildes])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a group feed already on its main URL', () => {
@@ -249,6 +270,12 @@ describe('tildes', () => {
 
       expect(getMainFeedUrl(value, [tildes])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [tildes])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -257,6 +284,7 @@ describe('tildes', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -269,6 +297,15 @@ describe('tildes', () => {
 
       expect(page?.key).toBe('group')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = tildes.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

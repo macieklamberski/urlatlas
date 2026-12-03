@@ -137,7 +137,10 @@ const refusedPageValues: Array<string> = [
 describe('substack', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = substack.feeds.readUrl(value)
+
       expect(substack.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a newsletter post', () => {
@@ -555,7 +558,10 @@ describe('substack', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = substack.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [substack])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a newsletter feed already on its main URL', () => {
@@ -613,6 +619,7 @@ describe('substack', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

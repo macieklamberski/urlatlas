@@ -7,16 +7,22 @@ import { cnblogs } from './cnblogs.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.cnblogs.com/example/rss', { key: 'cnblogs:posts' }],
-  ['https://www.cnblogs.com/example/rss/', { key: 'cnblogs:posts' }],
   ['http://www.cnblogs.com/example/rss', { key: 'cnblogs:posts' }],
+  ['https://feed.cnblogs.com/blog/u/12345/rss', { key: 'cnblogs:posts' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.cnblogs.com/example/rss/', { key: 'cnblogs:posts' }],
   ['https://cnblogs.com/example/rss', { key: 'cnblogs:posts' }],
   ['http://cnblogs.com/example/rss', { key: 'cnblogs:posts' }],
-  ['https://feed.cnblogs.com/blog/u/12345/rss', { key: 'cnblogs:posts' }],
   ['http://feed.cnblogs.com/blog/u/12345/rss/', { key: 'cnblogs:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
   ['http://cnblogs.com/example/rss', 'https://www.cnblogs.com/example/rss'],
 ]
@@ -24,8 +30,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://www.cnblogs.com/someuser/p/123.html', 'blog', { username: 'someuser' }],
   ['https://www.cnblogs.com/example/', 'blog', { username: 'example' }],
-  ['https://cnblogs.com/example', 'blog', { username: 'example' }],
   ['https://www.cnblogs.com/example/p/123456.html', 'blog', { username: 'example' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://cnblogs.com/example', 'blog', { username: 'example' }],
   ['http://cnblogs.com/example', 'blog', { username: 'example' }],
 ]
 
@@ -41,7 +50,10 @@ const refusedPageValues: Array<string> = [
 describe('cnblogs', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = cnblogs.feeds.readUrl(value)
+
       expect(cnblogs.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -78,6 +90,12 @@ describe('cnblogs', () => {
       const value = 'https://www.cnblogs.com/skins.aspx/rss'
 
       expect(cnblogs.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(cnblogs.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -156,7 +174,10 @@ describe('cnblogs', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = cnblogs.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [cnblogs])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -189,6 +210,12 @@ describe('cnblogs', () => {
 
       expect(getMainFeedUrl(value, [cnblogs])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [cnblogs])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -197,10 +224,20 @@ describe('cnblogs', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(cnblogs.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = cnblogs.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

@@ -8,8 +8,11 @@ import { transistor } from './transistor.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.transistor.fm/bob-podcast', { key: 'transistor:podcast' }],
   ['https://feeds.transistor.fm/alice.show', { key: 'transistor:podcast' }],
-  ['https://feeds.transistor.fm/bob-podcast/', { key: 'transistor:podcast' }],
   ['http://feeds.transistor.fm/bob-podcast', { key: 'transistor:podcast' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.transistor.fm/bob-podcast/', { key: 'transistor:podcast' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -36,7 +39,10 @@ const refusedPageValues: Array<string> = [
 describe('transistor', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = transistor.feeds.readUrl(value)
+
       expect(transistor.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a show page', () => {
@@ -67,6 +73,12 @@ describe('transistor', () => {
       const value = 'https://example.com/bob-podcast'
 
       expect(transistor.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(transistor.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -138,6 +150,7 @@ describe('transistor', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

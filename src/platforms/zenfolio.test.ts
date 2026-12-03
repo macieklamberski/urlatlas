@@ -64,7 +64,10 @@ const feedMainUrls = [
 describe('zenfolio', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = zenfolio.feeds.readUrl(value)
+
       expect(zenfolio.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a site page', () => {
@@ -219,7 +222,10 @@ describe('zenfolio', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = zenfolio.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [zenfolio])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -233,6 +239,7 @@ describe('zenfolio', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -317,6 +317,8 @@ describe('vbulletinLegacy', () => {
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
       const options = { isAnyHost: true }
+      const exactRead = vbulletinLegacy.pages.readUrl(value)
+
       const page: UrlMatch<string, UrlRow> | undefined = vbulletinLegacy.pages.readUrl(
         value,
         options,
@@ -324,6 +326,7 @@ describe('vbulletinLegacy', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should build the forum feed of a friendly forum URL', () => {

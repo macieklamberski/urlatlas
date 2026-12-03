@@ -8,17 +8,21 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
   ['http://alice.bloggang.com/rss', { key: 'bloggang:posts' }],
-  ['https://alice.bloggang.com/rss/', { key: 'bloggang:posts' }],
   ['https://alice_example.bloggang.com/rss', { key: 'bloggang:posts' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.bloggang.com/rss/', { key: 'bloggang:posts' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.bloggang.com/rss/', 'https://alice.bloggang.com/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://www.bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
-  ['https://bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
   [
     'https://www.bloggang.com/viewblog.php?id=alice&date=25-11-2007&group=1&gblog=3',
     'post',
@@ -49,6 +53,10 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://bloggang.com/mainblog.php?id=alice', 'blog', { username: 'alice' }],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.bloggang.com/',
   'https://a.alice.bloggang.com/',
@@ -67,7 +75,10 @@ const refusedPageValues: Array<string> = [
 describe('bloggang', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = bloggang.feeds.readUrl(value)
+
       expect(bloggang.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -116,6 +127,12 @@ describe('bloggang', () => {
       const value = 'https://example.com/rss'
 
       expect(bloggang.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(bloggang.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -194,7 +211,10 @@ describe('bloggang', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = bloggang.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [bloggang])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed over https', () => {
@@ -214,6 +234,12 @@ describe('bloggang', () => {
 
       expect(getMainFeedUrl(value, [bloggang])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [bloggang])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -222,6 +248,7 @@ describe('bloggang', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -234,6 +261,15 @@ describe('bloggang', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = bloggang.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

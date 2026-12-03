@@ -72,11 +72,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'business.example.com' },
   ],
   [
-    'https://business.example.com/Events/Calendar',
-    'events',
-    { scheme: 'https', host: 'business.example.com' },
-  ],
-  [
     'https://business.example.com/list/searchalpha/a',
     'directory',
     { scheme: 'https', host: 'business.example.com' },
@@ -102,6 +97,14 @@ const pageCases: Array<PageCase> = [
     'news',
     { scheme: 'https', host: 'members.example.com' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://business.example.com/Events/Calendar',
+    'events',
+    { scheme: 'https', host: 'business.example.com' },
+  ],
   [
     'https://www.example.com/MemberToMember/',
     'memberToMember',
@@ -120,7 +123,10 @@ const refusedPageValues: Array<string> = [
 describe('chambermaster', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = chambermaster.feeds.readUrl(value)
+
       expect(chambermaster.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the upcoming events hint for a lowercase feed segment', () => {
@@ -312,6 +318,7 @@ describe('chambermaster', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -327,6 +334,19 @@ describe('chambermaster', () => {
 
       expect(page?.key).toBe('events')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const options = { isAnyHost: true }
+        const page: UrlMatch<string, UrlRow> | undefined = chambermaster.pages.readUrl(
+          value,
+          options,
+        )
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

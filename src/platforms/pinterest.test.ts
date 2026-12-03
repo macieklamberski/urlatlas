@@ -6,29 +6,35 @@ import { pinterest } from './pinterest.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.pinterest.com/alice/feed.rss', { key: 'pinterest:pins' }],
-  ['https://pinterest.com/alice/feed.rss', { key: 'pinterest:pins' }],
   ['http://www.pinterest.com/alice/feed.rss', { key: 'pinterest:pins' }],
   ['https://uk.pinterest.com/alice/feed.rss', { key: 'pinterest:pins' }],
   ['https://www.pinterest.com/alice/garden-ideas.rss', { key: 'pinterest:board' }],
   ['https://www.pinterest.com/alice/caf%C3%A9.rss', { key: 'pinterest:board' }],
-  ['https://pinterest.com/alice/garden-ideas.rss', { key: 'pinterest:board' }],
   ['https://uk.pinterest.com/alice/garden-ideas.rss', { key: 'pinterest:board' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://pinterest.com/alice/feed.rss', { key: 'pinterest:pins' }],
+  ['https://pinterest.com/alice/garden-ideas.rss', { key: 'pinterest:board' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
   ['http://www.pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
   ['https://uk.pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
-  [
-    'https://pinterest.com/alice/garden-ideas.rss',
-    'https://www.pinterest.com/alice/garden-ideas.rss',
-  ],
   [
     'https://uk.pinterest.com/alice/garden-ideas.rss',
     'https://www.pinterest.com/alice/garden-ideas.rss',
   ],
   [
     'http://uk.pinterest.com/alice/garden-ideas.rss',
+    'https://www.pinterest.com/alice/garden-ideas.rss',
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://pinterest.com/alice/feed.rss', 'https://www.pinterest.com/alice/feed.rss'],
+  [
+    'https://pinterest.com/alice/garden-ideas.rss',
     'https://www.pinterest.com/alice/garden-ideas.rss',
   ],
 ]
@@ -40,19 +46,9 @@ const pageCases: Array<PageCase> = [
     { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
   ],
   [
-    'https://www.pinterest.com/nasa/',
-    'user',
-    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
-  ],
-  [
     'https://pinterest.com/nasa',
     'user',
     { host: 'pinterest.com', username: 'nasa', scheme: 'https' },
-  ],
-  [
-    'https://uk.pinterest.com/nasa/',
-    'user',
-    { host: 'uk.pinterest.com', username: 'nasa', scheme: 'https' },
   ],
   [
     'https://www.pinterest.com/nasa/pins',
@@ -116,6 +112,19 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://www.pinterest.com/nasa/',
+    'user',
+    { host: 'www.pinterest.com', username: 'nasa', scheme: 'https' },
+  ],
+  [
+    'https://uk.pinterest.com/nasa/',
+    'user',
+    { host: 'uk.pinterest.com', username: 'nasa', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.pinterest.co.uk/nasa/',
   'https://pinterest.de/nasa/',
@@ -131,7 +140,10 @@ const refusedPageValues: Array<string> = [
 describe('pinterest', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = pinterest.feeds.readUrl(value)
+
       expect(pinterest.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed on a subdomain that is no country label', () => {
@@ -174,6 +186,12 @@ describe('pinterest', () => {
       const value = 'https://example.com/alice/feed.rss'
 
       expect(pinterest.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(pinterest.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -220,7 +238,10 @@ describe('pinterest', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = pinterest.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [pinterest])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a pins feed already on www over https', () => {
@@ -240,6 +261,12 @@ describe('pinterest', () => {
 
       expect(getMainFeedUrl(value, [pinterest])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [pinterest])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -248,10 +275,20 @@ describe('pinterest', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pinterest.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = pinterest.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

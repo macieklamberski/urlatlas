@@ -275,12 +275,15 @@ describe('xenforo', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      const exactRead = xenforo.pages.readUrl(value)
+
       const page: UrlMatch<string, UrlRow> | undefined = xenforo.pages.readUrl(value, {
         isAnyHost: true,
       })
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should read a capitalized route word as a lenient match', () => {

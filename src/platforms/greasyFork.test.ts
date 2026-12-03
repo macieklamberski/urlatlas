@@ -34,11 +34,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://greasyfork.org/en/Users/1-jasonbarnabe',
-    'user',
-    { host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe', scheme: 'https' },
-  ],
-  [
     'https://greasyfork.org/en/users/1',
     'user',
     { scheme: 'https', host: 'greasyfork.org', locale: 'en', userId: '1' },
@@ -77,6 +72,14 @@ const pageCases: Array<PageCase> = [
   ['https://greasyfork.org/', 'home', { scheme: 'https', host: 'greasyfork.org' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://greasyfork.org/en/Users/1-jasonbarnabe',
+    'user',
+    { host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://example.com/en/users/1-jasonbarnabe',
   'https://api.greasyfork.org/en/scripts.atom?by=1',
@@ -86,7 +89,10 @@ const refusedPageValues: Array<string> = [
 describe('greasyFork', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = greasyFork.feeds.readUrl(value)
+
       expect(greasyFork.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a script listing page', () => {
@@ -356,6 +362,7 @@ describe('greasyFork', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -368,6 +375,15 @@ describe('greasyFork', () => {
 
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = greasyFork.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

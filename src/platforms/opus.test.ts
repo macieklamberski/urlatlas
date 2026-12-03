@@ -212,7 +212,10 @@ describe('opus', () => {
     it.each(feedMainUrlCases)('should rewrite %s to %s on any host', (value, expected) => {
       const options = { isAnyHost: true }
 
+      const exactRead = opus.feeds.readUrl(value)
+
       expect(opus.feeds.getMainFeedUrl(value, options)).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed on a host not named', () => {
@@ -235,6 +238,7 @@ describe('opus', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

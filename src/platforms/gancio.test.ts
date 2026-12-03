@@ -218,6 +218,7 @@ describe('gancio', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read the custom stylesheet as the root of its install', () => {

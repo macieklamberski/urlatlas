@@ -7,14 +7,20 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.are.na/alice/feed/rss', { key: 'arena:profile' }],
-  ['https://are.na/alice/feed/rss', { key: 'arena:profile' }],
   ['https://www.are.na/carol/typefaces-x1y2z3a4b5/feed/rss', { key: 'arena:channel' }],
   ['https://www.are.na/editorial/feed/rss', { key: 'arena:editorial' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://are.na/alice/feed/rss', { key: 'arena:profile' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
   ['http://www.are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://are.na/alice/feed/rss', 'https://www.are.na/alice/feed/rss'],
 ]
 
 const feedMainUrls = [
@@ -35,13 +41,11 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://www.are.na/alice-smith', 'profile', { username: 'alice-smith' }],
-  ['https://are.na/alice-smith', 'profile', { username: 'alice-smith' }],
   ['https://www.are.na/bob-jones/followers', 'profile', { username: 'bob-jones' }],
   ['https://www.are.na/bob-jones/channels', 'profile', { username: 'bob-jones' }],
   ['https://www.are.na/bob-jones/blocks', 'profile', { username: 'bob-jones' }],
   ['https://www.are.na/bob-jones/table', 'profile', { username: 'bob-jones' }],
   ['https://www.are.na/bob-jones/feed/rss', 'profile', { username: 'bob-jones' }],
-  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones' }],
   [
     'https://www.are.na/bob-jones/good-sign-offs',
     'channel',
@@ -53,6 +57,11 @@ const pageCases: Array<PageCase> = [
     { username: 'bob-jones', channel: 'good-sign-offs' },
   ],
   ['https://www.are.na/editorial', 'editorial', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://are.na/alice-smith', 'profile', { username: 'alice-smith' }],
+  ['https://www.are.na/bob-jones/Feed/rss', 'profile', { username: 'bob-jones' }],
   ['https://www.are.na/Editorial/learning-to-float', 'editorial', {}],
 ]
 
@@ -66,7 +75,10 @@ const refusedPageValues: Array<string> = [
 describe('arena', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = arena.feeds.readUrl(value)
+
       expect(arena.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -116,6 +128,12 @@ describe('arena', () => {
 
       expect(arena.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(arena.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -157,15 +175,27 @@ describe('arena', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = arena.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [arena])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = arena.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [arena])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [arena])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [arena])).toBe(expected)
+      })
     })
   })
 
@@ -183,10 +213,20 @@ describe('arena', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(arena.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = arena.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

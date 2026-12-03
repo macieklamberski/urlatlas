@@ -43,11 +43,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
   ],
   [
-    'https://example.exblog.jp/I2',
-    'category',
-    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
-  ],
-  [
     'https://example.exblog.jp/i2/',
     'category',
     { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
@@ -58,6 +53,14 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'exblog.jp', scheme: 'https' },
   ],
   ['http://example.exblog.jp/', 'blog', { blog: 'example', domain: 'exblog.jp', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.exblog.jp/I2',
+    'category',
+    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -71,7 +74,10 @@ const refusedPageValues: Array<string> = [
 describe('exblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = exblog.feeds.readUrl(value)
+
       expect(exblog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a category page', () => {
@@ -237,7 +243,10 @@ describe('exblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = exblog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [exblog])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -251,6 +260,7 @@ describe('exblog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -263,6 +273,15 @@ describe('exblog', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = exblog.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

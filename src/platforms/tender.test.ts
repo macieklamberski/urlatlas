@@ -51,16 +51,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://alice.tenderapp.com/Discussions/questions/123-printing/',
-    'discussion',
-    {
-      category: 'questions',
-      discussion: '123-printing',
-      scheme: 'https',
-      host: 'alice.tenderapp.com',
-    },
-  ],
-  [
     'https://alice.tenderapp.com/discussions/questions/new',
     'site',
     { site: 'alice', domain: 'tenderapp.com', scheme: 'https' },
@@ -77,6 +67,19 @@ const pageCases: Array<PageCase> = [
     'https://help.alice.tenderapp.com/',
     'platform',
     { scheme: 'https', host: 'help.alice.tenderapp.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.tenderapp.com/Discussions/questions/123-printing/',
+    'discussion',
+    {
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+      host: 'alice.tenderapp.com',
+    },
   ],
 ]
 
@@ -101,7 +104,10 @@ const anyHostPageCases: Array<PageCase> = [
 describe('tender', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = tender.feeds.readUrl(value)
+
       expect(tender.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a discussion page', () => {
@@ -342,6 +348,7 @@ describe('tender', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
@@ -350,6 +357,7 @@ describe('tender', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read a discussion under the root a settings script names', () => {
@@ -372,6 +380,15 @@ describe('tender', () => {
       const options = { isAnyHost: true }
 
       expect(tender.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = tender.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

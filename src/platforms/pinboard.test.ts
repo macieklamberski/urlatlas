@@ -6,23 +6,16 @@ import { pinboard } from './pinboard.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
-  ['https://feeds.pinboard.in/rss/u:alice', { key: 'pinboard:bookmarks' }],
   ['http://feeds.pinboard.in/rss/u:alice/', { key: 'pinboard:bookmarks' }],
   ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/', { key: 'pinboard:private-bookmarks' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice', { key: 'pinboard:private-bookmarks' }],
   ['https://feeds.pinboard.in/rss/recent/', { key: 'pinboard:recent' }],
   ['https://feeds.pinboard.in/rss/popular/', { key: 'pinboard:popular' }],
-  ['https://feeds.pinboard.in/rss/popular', { key: 'pinboard:popular' }],
   ['https://feeds.pinboard.in/rss/u:alice/from:twitter/', { key: 'pinboard:source' }],
-  ['https://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
-  ['http://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
-  ['https://feeds.pinboard.in/rss/u:alice/t:programming/from:twitter', { key: 'pinboard:source' }],
   [
     'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter/',
     { key: 'pinboard:source' },
   ],
   ['https://feeds.pinboard.in/rss/u:alice/t:programming/', { key: 'pinboard:user-tag' }],
-  ['https://feeds.pinboard.in/rss/u:alice/t:programming', { key: 'pinboard:user-tag' }],
   ['http://feeds.pinboard.in/rss/u:alice/t:programming/', { key: 'pinboard:user-tag' }],
   [
     'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/t:async/',
@@ -30,29 +23,34 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://feeds.pinboard.in/rss/u:alice/t:via:shortcuts/', { key: 'pinboard:user-tag' }],
   ['https://feeds.pinboard.in/rss/u:alice/t:rust%252fasync/', { key: 'pinboard:user-tag' }],
-  ['https://feeds.pinboard.in/rss/u:alice/t:programming?count=4', { key: 'pinboard:user-tag' }],
-  [
-    'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming',
-    { key: 'pinboard:private-tag' },
-  ],
   [
     'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming/t:rust/',
     { key: 'pinboard:private-tag' },
   ],
   ['https://feeds.pinboard.in/rss/t:programming/', { key: 'pinboard:tag' }],
   ['https://feeds.pinboard.in/rss/t:programming/t:rust/', { key: 'pinboard:tag' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network', { key: 'pinboard:network' }],
   ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network/', { key: 'pinboard:network' }],
-  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred', { key: 'pinboard:starred' }],
   ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred/', { key: 'pinboard:starred' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://feeds.pinboard.in/rss/u:alice', 'https://feeds.pinboard.in/rss/u:alice/'],
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.pinboard.in/rss/u:alice', { key: 'pinboard:bookmarks' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice', { key: 'pinboard:private-bookmarks' }],
+  ['https://feeds.pinboard.in/rss/popular', { key: 'pinboard:popular' }],
+  ['https://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
+  ['http://feeds.pinboard.in/rss/u:alice/from:twitter', { key: 'pinboard:source' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming/from:twitter', { key: 'pinboard:source' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming', { key: 'pinboard:user-tag' }],
+  ['https://feeds.pinboard.in/rss/u:alice/t:programming?count=4', { key: 'pinboard:user-tag' }],
   [
-    'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter',
-    'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter/',
+    'https://feeds.pinboard.in/rss/secret:abc123/u:alice/t:programming',
+    { key: 'pinboard:private-tag' },
   ],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/network', { key: 'pinboard:network' }],
+  ['https://feeds.pinboard.in/rss/secret:abc123/u:alice/starred', { key: 'pinboard:starred' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.pinboard.in/rss/u:alice/', 'https://feeds.pinboard.in/rss/u:alice/'],
   [
     'http://feeds.pinboard.in/rss/u:alice/t:programming/',
@@ -60,10 +58,26 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://feeds.pinboard.in/rss/u:alice', 'https://feeds.pinboard.in/rss/u:alice/'],
+  [
+    'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter',
+    'https://feeds.pinboard.in/rss/u:alice/t:programming/t:rust/from:twitter/',
+  ],
+]
+
 const pageCases: Array<PageCase> = [
   ['https://pinboard.in/u:alice/', 'user', { username: 'alice' }],
-  ['https://www.pinboard.in/u:alice', 'user', { username: 'alice' }],
   ['https://pinboard.in/u:alice/before:123/', 'user', { username: 'alice' }],
+  ['https://pinboard.in/t:js/t:css', 'tag', { tags: ['t:js', 't:css'] }],
+  ['https://pinboard.in/recent', 'recent', {}],
+  ['https://pinboard.in/popular/', 'popular', {}],
+  ['https://pinboard.in/', 'popular', {}],
+  ['https://pinboard.in/t:js/popular/', 'popular', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.pinboard.in/u:alice', 'user', { username: 'alice' }],
   ['https://pinboard.in/u:alice/t:js/', 'user-tag', { username: 'alice', tags: ['t:js'] }],
   [
     'https://pinboard.in/u:alice/t:js/t:css/',
@@ -78,12 +92,7 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', tags: ['t:js'], source: 'twitter' },
   ],
   ['https://pinboard.in/t:js/', 'tag', { tags: ['t:js'] }],
-  ['https://pinboard.in/t:js/t:css', 'tag', { tags: ['t:js', 't:css'] }],
-  ['https://pinboard.in/recent', 'recent', {}],
   ['https://pinboard.in/recent/', 'recent', {}],
-  ['https://pinboard.in/popular/', 'popular', {}],
-  ['https://pinboard.in/', 'popular', {}],
-  ['https://pinboard.in/t:js/popular/', 'popular', {}],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/u:alice/', 'not-a-url']
@@ -91,7 +100,10 @@ const refusedPageValues: Array<string> = ['https://example.com/u:alice/', 'not-a
 describe('pinboard', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = pinboard.feeds.readUrl(value)
+
       expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a user page', () => {
@@ -146,6 +158,12 @@ describe('pinboard', () => {
       const value = 'not a url'
 
       expect(pinboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -290,7 +308,10 @@ describe('pinboard', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = pinboard.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [pinboard])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on its main URL', () => {
@@ -304,6 +325,12 @@ describe('pinboard', () => {
 
       expect(getMainFeedUrl(value, [pinboard])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [pinboard])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -312,6 +339,7 @@ describe('pinboard', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -324,6 +352,15 @@ describe('pinboard', () => {
 
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = pinboard.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

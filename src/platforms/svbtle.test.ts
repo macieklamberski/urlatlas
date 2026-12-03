@@ -7,24 +7,28 @@ import { svbtle } from './svbtle.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
-  ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed', { key: 'svbtle:posts' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
   ['http://alice.svbtle.com/feed/', { key: 'svbtle:posts' }],
 ]
 
 const feedMainUrls = ['https://alice.svbtle.com/feed', 'http://alice.svbtle.com/feed']
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.svbtle.com/feed/', 'https://alice.svbtle.com/feed'],
   ['http://alice.svbtle.com/feed/', 'http://alice.svbtle.com/feed'],
 ]
 
 const feedLeftAloneUrls = ['https://alice.svbtle.com/a-post', 'http://example.com/feed']
 
-const pageCases: Array<PageCase> = [
-  ['https://svbtle.com/', 'platform', {}],
-  ['https://www.svbtle.com/about', 'platform', {}],
-]
+const pageCases: Array<PageCase> = [['https://svbtle.com/', 'platform', {}]]
+
+const edgePageCases: Array<PageCase> = [['https://www.svbtle.com/about', 'platform', {}]]
 
 const refusedPageValues: Array<string> = [
   'https://alice.svbtle.com/',
@@ -35,7 +39,10 @@ const refusedPageValues: Array<string> = [
 describe('svbtle', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = svbtle.feeds.readUrl(value)
+
       expect(svbtle.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -72,6 +79,12 @@ describe('svbtle', () => {
       const value = 'https://example.com/feed'
 
       expect(svbtle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(svbtle.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -122,7 +135,10 @@ describe('svbtle', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = svbtle.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [svbtle])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -130,7 +146,16 @@ describe('svbtle', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = svbtle.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [svbtle])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [svbtle])).toBe(expected)
+      })
     })
   })
 
@@ -140,10 +165,20 @@ describe('svbtle', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(svbtle.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = svbtle.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

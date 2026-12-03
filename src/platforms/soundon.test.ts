@@ -30,11 +30,6 @@ const pageCases: Array<PageCase> = [
     { podcastId: '2b3a8f6c-1234-4abc-9def-0123456789ab' },
   ],
   [
-    'https://player.soundon.fm/embed/?podcast=2b3a8f6c-1234-4abc-9def-0123456789ab',
-    'podcast',
-    { podcastId: '2b3a8f6c-1234-4abc-9def-0123456789ab' },
-  ],
-  [
     'https://player.soundon.fm/p/0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f',
     'podcast',
     { podcastId: '0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f' },
@@ -52,14 +47,22 @@ const pageCases: Array<PageCase> = [
     { podcastId: '0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f' },
   ],
   [
-    'https://player.soundon.fm/embed/?podcast=0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f&episode=1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
-    'podcast',
-    { podcastId: '0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f' },
-  ],
-  [
     'https://player.soundon.fm/p/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F',
     'podcast',
     { podcastId: '0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://player.soundon.fm/embed/?podcast=2b3a8f6c-1234-4abc-9def-0123456789ab',
+    'podcast',
+    { podcastId: '2b3a8f6c-1234-4abc-9def-0123456789ab' },
+  ],
+  [
+    'https://player.soundon.fm/embed/?podcast=0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f&episode=1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
+    'podcast',
+    { podcastId: '0f4d2c1e-8a3b-4c5d-9e6f-7a8b9c0d1e2f' },
   ],
   [
     'https://player.soundon.fm/P/0F4D2C1E-8A3B-4C5D-9E6F-7A8B9C0D1E2F',
@@ -84,7 +87,10 @@ const refusedPageValues: Array<string> = [
 describe('soundon', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = soundon.feeds.readUrl(value)
+
       expect(soundon.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a podcast page', () => {
@@ -173,6 +179,7 @@ describe('soundon', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -185,6 +192,15 @@ describe('soundon', () => {
 
       expect(page?.key).toBe('podcast')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = soundon.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

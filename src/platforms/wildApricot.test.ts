@@ -11,10 +11,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://alice.wildapricot.org/page-12345/EventModule/67890/RSS',
     { key: 'wild-apricot:events' },
   ],
-  [
-    'https://alice.wildapricot.org/page-12345/EventModule/67890/rss',
-    { key: 'wild-apricot:events' },
-  ],
   ['https://alice.wildapricot.org/page-12345/RSS', { key: 'wild-apricot:page' }],
   ['http://alice.wildapricot.org/page-12345/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/RSS', { key: 'wild-apricot:page' }],
@@ -23,6 +19,13 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.wildapricot.org/widget/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/widget/Events/RSS', { key: 'wild-apricot:page' }],
   ['https://alice.wildapricot.org/widget/page-12345/RSS', { key: 'wild-apricot:page' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://alice.wildapricot.org/page-12345/EventModule/67890/rss',
+    { key: 'wild-apricot:events' },
+  ],
 ]
 
 const feedMainUrls = [
@@ -39,7 +42,6 @@ const feedLeftAloneUrls = ['http://example.com/page-12345/BlogPost/67890/RSS']
 
 const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/news', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
-  ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/Club-News?skip=10',
     'module',
@@ -53,12 +55,19 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
 ]
 
+const edgeAnyHostPageCases: Array<PageCase> = [
+  ['https://example.org/news/', 'module', { path: ['news'], scheme: 'https', host: 'example.org' }],
+]
+
 const refusedAnyHostPageValues: Array<string> = ['not-a-url']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = wildApricot.feeds.readUrl(value)
+
       expect(wildApricot.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a friendly path feed on a custom domain', () => {
@@ -113,6 +122,12 @@ describe('wildApricot', () => {
       const value = 'https://a.alice.wildapricot.org/page-12345/RSS'
 
       expect(wildApricot.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(wildApricot.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -360,7 +375,10 @@ describe('wildApricot', () => {
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = wildApricot.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [wildApricot])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -375,12 +393,29 @@ describe('wildApricot', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }
 
       expect(wildApricot.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s on any host as the %s page',
+        (value, key, params) => {
+          const options = { isAnyHost: true }
+          const page: UrlMatch<string, UrlRow> | undefined = wildApricot.pages.readUrl(
+            value,
+            options,
+          )
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

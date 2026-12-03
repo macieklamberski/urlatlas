@@ -61,7 +61,10 @@ const refusedPageValues: Array<string> = [
 describe('viabloga', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = viabloga.feeds.readUrl(value)
+
       expect(viabloga.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a post page', () => {
@@ -253,11 +256,17 @@ describe('viabloga', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = viabloga.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [viabloga])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = viabloga.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [viabloga])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -271,6 +280,7 @@ describe('viabloga', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -106,7 +106,10 @@ const refusedPageValues: Array<string> = [
 describe('proboards', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = proboards.feeds.readUrl(value)
+
       expect(proboards.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the forum home', () => {
@@ -200,7 +203,10 @@ describe('proboards', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = proboards.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [proboards])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -214,6 +220,7 @@ describe('proboards', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
@@ -222,6 +229,7 @@ describe('proboards', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -22,14 +22,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.dailymotion.com/rss/user/CarolNews', 'https://www.dailymotion.com/rss/CarolNews'],
-  ['https://dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
   ['http://www.dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://dailymotion.com/rss/alicetv', 'https://www.dailymotion.com/rss/alicetv'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://www.dailymotion.com/user/france24', 'user', { username: 'france24' }],
   ['https://www.dailymotion.com/bfmtv', 'user', { username: 'bfmtv' }],
-  ['https://dailymotion.com/nasa', 'user', { username: 'nasa' }],
   ['https://www.dailymotion.com/BFMTV', 'user', { username: 'BFMTV' }],
   ['https://www.dailymotion.com/playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
   [
@@ -41,10 +43,14 @@ const pageCases: Array<PageCase> = [
   ['https://www.dailymotion.com/channel/news', 'channel', { channel: 'news' }],
   ['https://www.dailymotion.com/channel/a', 'channel', { channel: 'a' }],
   ['https://www.dailymotion.com/search/cats', 'search', { query: 'cats' }],
-  ['https://www.dailymotion.com/bfmtv/', 'user', { username: 'bfmtv' }],
   ['https://www.dailymotion.com/', 'trending', {}],
-  ['https://www.dailymotion.com/Trending/', 'trending', {}],
   ['https://www.dailymotion.com/trending', 'trending', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://dailymotion.com/nasa', 'user', { username: 'nasa' }],
+  ['https://www.dailymotion.com/bfmtv/', 'user', { username: 'bfmtv' }],
+  ['https://www.dailymotion.com/Trending/', 'trending', {}],
   ['https://www.dailymotion.com/Trending', 'trending', {}],
   ['https://www.dailymotion.com/trending/', 'trending', {}],
   ['https://www.dailymotion.com/Playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
@@ -72,6 +78,15 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { player: 'xm0u7', id: 'x7tgad0' },
   ],
+  ['https://geo.dailymotion.com/player.html?playlist=x6zqmk', 'playlist', { id: 'x6zqmk' }],
+  [
+    'https://geo.dailymotion.com/player.html?playlist=x6zqmk_some-playlist',
+    'playlist',
+    { id: 'x6zqmk', slug: 'some-playlist' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
   [
     'https://www.dailymotion.com/embed/video/x7tgad0',
     'video',
@@ -107,12 +122,6 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0', playlist: 'x6zqmk' },
   ],
-  ['https://geo.dailymotion.com/player.html?playlist=x6zqmk', 'playlist', { id: 'x6zqmk' }],
-  [
-    'https://geo.dailymotion.com/player.html?playlist=x6zqmk_some-playlist',
-    'playlist',
-    { id: 'x6zqmk', slug: 'some-playlist' },
-  ],
   [
     'https://www.dailymotion.com/embed/fr/playlist/x6zqmk',
     'playlist',
@@ -129,10 +138,6 @@ const refusedPlayerValues: Array<string> = [
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
-    'https://www.dailymotion.com/embed/video/x7tgad0',
-    'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0',
-  ],
-  [
     'https://geo.dailymotion.com/player.html?video=x7tgad0&startTime=42&utm_source=feed',
     'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0&startTime=42',
   ],
@@ -142,10 +147,20 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.dailymotion.com/embed/video/x7tgad0',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0',
+  ],
+]
+
 describe('dailymotion', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = dailymotion.feeds.readUrl(value)
+
       expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the videos hint for a user feed with an underscore', () => {
@@ -452,7 +467,10 @@ describe('dailymotion', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = dailymotion.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the videos feed itself', () => {
@@ -484,6 +502,12 @@ describe('dailymotion', () => {
 
       expect(getMainFeedUrl(value, [dailymotion])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -492,6 +516,7 @@ describe('dailymotion', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -505,6 +530,15 @@ describe('dailymotion', () => {
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = dailymotion.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
+    })
   })
 
   describe('embeds', () => {
@@ -513,6 +547,7 @@ describe('dailymotion', () => {
 
       expect(player?.key).toBe(key)
       expect(player?.values).toEqual(params)
+      expect(player?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
@@ -520,7 +555,10 @@ describe('dailymotion', () => {
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = dailymotion.embeds.readUrl(value)
+
       expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should build the player of a video', () => {
@@ -547,6 +585,19 @@ describe('dailymotion', () => {
     it.todo('should read a start time written as start', () => {
       // `/embed/video/x7tgad0?start=42` starts where `startTime=42` does. A row cannot rename the
       // parameter, so the main URL drops it.
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        const player: UrlMatch<string, UrlRow> | undefined = dailymotion.embeds.readUrl(value)
+
+        expect(player?.key).toBe(key)
+        expect(player?.values).toEqual(params)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)
+      })
     })
   })
 

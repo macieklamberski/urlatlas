@@ -27,15 +27,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'internet-archive:search' },
   ],
   [
-    'https://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
-    { key: 'internet-archive:search' },
-  ],
-  [
     'http://archive.org/services/collection-rss.php?query=subject%3Aexample',
-    { key: 'internet-archive:search' },
-  ],
-  [
-    'http://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
     { key: 'internet-archive:search' },
   ],
   [
@@ -55,10 +47,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'internet-archive:mediatype' },
   ],
   [
-    'http://www.archive.org/services/collection-rss.php?mediatype=audio',
-    { key: 'internet-archive:mediatype' },
-  ],
-  [
     'https://cors.archive.org/services/collection-rss.php?mediatype=movies',
     { key: 'internet-archive:mediatype' },
   ],
@@ -75,6 +63,21 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'internet-archive:forum' },
   ],
   ['https://archive.org/bookmarks/alice?output=rss', { key: 'internet-archive:bookmarks' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
+    { key: 'internet-archive:search' },
+  ],
+  [
+    'http://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
+    { key: 'internet-archive:search' },
+  ],
+  [
+    'http://www.archive.org/services/collection-rss.php?mediatype=audio',
+    { key: 'internet-archive:mediatype' },
+  ],
   ['https://www.archive.org/bookmarks/alice?output=rss', { key: 'internet-archive:bookmarks' }],
 ]
 
@@ -100,20 +103,23 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
   ],
   [
-    'https://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
+    'http://archive.org/services/collection-rss.php?query=subject%3Aexample',
     'https://archive.org/services/collection-rss.php?query=subject:example',
   ],
   [
-    'http://archive.org/services/collection-rss.php?query=subject%3Aexample',
+    'http://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
+    'https://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://www.archive.org/services/collection-rss.php?query=subject%3Aexample',
     'https://archive.org/services/collection-rss.php?query=subject:example',
   ],
   [
     'http://www.archive.org/services/collection-rss.php?mediatype=audio',
     'https://archive.org/services/collection-rss.php?mediatype=audio',
-  ],
-  [
-    'http://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
-    'https://archive.org/iathreads/posts-display-new.php?forum=example&mode=rss',
   ],
   [
     'https://www.archive.org/bookmarks/alice?output=rss',
@@ -123,13 +129,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   ['https://archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
-  ['https://archive.org/details/oldtimeradio/', 'collection', { collection: 'oldtimeradio' }],
   [
     'https://archive.org/details/oldtimeradio?tab=about',
     'collection',
     { collection: 'oldtimeradio' },
   ],
-  ['https://www.archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
   ['https://archive.org/details/@alice', 'account', { user: 'alice' }],
   ['https://archive.org/details/@alice/uploads', 'account', { user: 'alice' }],
   ['https://archive.org/search?query=apollo', 'search', { query: 'apollo' }],
@@ -151,6 +155,11 @@ const pageCases: Array<PageCase> = [
     { query: 'subject:Equalizing-X-Distort' },
   ],
   ['https://archive.org/search?query=apollo+11', 'search', { query: 'apollo 11' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://archive.org/details/oldtimeradio/', 'collection', { collection: 'oldtimeradio' }],
+  ['https://www.archive.org/details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
   ['https://archive.org/Details/oldtimeradio', 'collection', { collection: 'oldtimeradio' }],
   ['https://archive.org/Search?query=apollo', 'search', { query: 'apollo' }],
 ]
@@ -171,7 +180,10 @@ const refusedPageValues: Array<string> = [
 describe('internetArchive', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = internetArchive.feeds.readUrl(value)
+
       expect(internetArchive.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the feed of every item', () => {
@@ -228,11 +240,20 @@ describe('internetArchive', () => {
 
       expect(internetArchive.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(internetArchive.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = internetArchive.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on archive.org over https', () => {
@@ -254,6 +275,12 @@ describe('internetArchive', () => {
       const value = 'http://www.archive.org/details/example-collection'
 
       expect(getMainFeedUrl(value, [internetArchive])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
+      })
     })
   })
 
@@ -378,6 +405,7 @@ describe('internetArchive', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -390,6 +418,15 @@ describe('internetArchive', () => {
 
       expect(page?.key).toBe('collection')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = internetArchive.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

@@ -36,7 +36,10 @@ const refusedPageValues: Array<string> = [
 describe('colorMeShop', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = colorMeShop.feeds.readUrl(value)
+
       expect(colorMeShop.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a product page', () => {
@@ -198,6 +201,7 @@ describe('colorMeShop', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

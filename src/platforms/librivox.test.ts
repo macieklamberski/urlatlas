@@ -7,10 +7,13 @@ import { librivox } from './librivox.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://librivox.org/rss/12345', { key: 'librivox:audiobook' }],
   ['http://librivox.org/rss/12345', { key: 'librivox:audiobook' }],
-  ['https://librivox.org/rss/12345/', { key: 'librivox:audiobook' }],
   ['https://librivox.org/rss/latest_releases', { key: 'librivox:latest' }],
-  ['https://librivox.org/rss/latest_releases/', { key: 'librivox:latest' }],
   ['http://librivox.org/rss/latest_releases', { key: 'librivox:latest' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://librivox.org/rss/12345/', { key: 'librivox:audiobook' }],
+  ['https://librivox.org/rss/latest_releases/', { key: 'librivox:latest' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -19,11 +22,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://librivox.org/pride-and-prejudice-by-jane-austen/',
-    'audiobook',
-    { slug: 'pride-and-prejudice-by-jane-austen' },
-  ],
   [
     'https://librivox.org/pride-and-prejudice-by-jane-austen',
     'audiobook',
@@ -35,6 +33,14 @@ const pageCases: Array<PageCase> = [
   ['https://librivox.org/rss/12345', 'site', {}],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://librivox.org/pride-and-prejudice-by-jane-austen/',
+    'audiobook',
+    { slug: 'pride-and-prejudice-by-jane-austen' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://example.com/pride-and-prejudice-by-jane-austen/',
   'not-a-url',
@@ -43,7 +49,10 @@ const refusedPageValues: Array<string> = [
 describe('librivox', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = librivox.feeds.readUrl(value)
+
       expect(librivox.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for an audiobook page', () => {
@@ -81,6 +90,12 @@ describe('librivox', () => {
 
       expect(librivox.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(librivox.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -112,7 +127,10 @@ describe('librivox', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = librivox.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [librivox])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep an audiobook feed already on its main URL', () => {
@@ -153,10 +171,20 @@ describe('librivox', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(librivox.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = librivox.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

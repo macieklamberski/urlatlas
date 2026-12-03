@@ -7,7 +7,6 @@ import { steam } from './steam.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://store.steampowered.com/feeds/news/app/12345/', { key: 'steam:news' }],
-  ['https://store.steampowered.com/feeds/news/app/12345', { key: 'steam:news' }],
   [
     'https://store.steampowered.com/feeds/news/app/12345/?snr=1_2108_9__2107',
     { key: 'steam:news' },
@@ -16,10 +15,8 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://store.steampowered.com/feeds/newshub/app/12345', { key: 'steam:news' }],
   ['https://store.steampowered.com/feeds/newshub/app/12345?cc=FR&l=french', { key: 'steam:news' }],
   ['https://steamcommunity.com/games/12345/rss', { key: 'steam:community-news' }],
-  ['https://steamcommunity.com/games/12345/rss/', { key: 'steam:community-news' }],
   ['https://steamcommunity.com/games/ExampleGame/rss', { key: 'steam:community-news' }],
   ['https://steamcommunity.com/groups/examplegroup/rss', { key: 'steam:group' }],
-  ['https://steamcommunity.com/groups/examplegroup/rss/', { key: 'steam:group' }],
   ['http://steamcommunity.com/groups/examplegroup/rss', { key: 'steam:group' }],
   ['https://store.steampowered.com/feeds/news/group/12345', { key: 'steam:group-news' }],
   [
@@ -51,6 +48,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://store.steampowered.com/feeds/weeklytopsellers.xml?utm_campaign=link&utm_medium=organic',
     { key: 'steam:weekly-top-sellers' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://store.steampowered.com/feeds/news/app/12345', { key: 'steam:news' }],
+  ['https://steamcommunity.com/games/12345/rss/', { key: 'steam:community-news' }],
+  ['https://steamcommunity.com/groups/examplegroup/rss/', { key: 'steam:group' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -93,13 +96,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  ['https://www.steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   ['https://store.steampowered.com/app/730/Counter_Strike_2/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/agecheck/app/730/', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/news/app/730', 'storeApp', { appId: '730' }],
   ['https://store.steampowered.com/newshub/app/730', 'storeApp', { appId: '730' }],
-  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
   [
     'https://steamcommunity.com/app/730',
     'app',
@@ -107,7 +108,6 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://Store.SteamPowered.com/app/730', 'storeApp', { appId: '730' }],
   ['https://steamcommunity.com/groups/Valve/', 'group', { group: 'Valve' }],
-  ['https://steamcommunity.com/Groups/Valve/', 'group', { group: 'Valve' }],
   ['https://steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
   ['https://store.steampowered.com/news/group/12345', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam/', 'collection', { collection: 'steam' }],
@@ -115,9 +115,15 @@ const pageCases: Array<PageCase> = [
   ['https://store.steampowered.com/', 'news', {}],
   ['https://store.steampowered.com/newshub/', 'news', {}],
   ['https://store.steampowered.com/news/', 'news', {}],
-  ['https://store.steampowered.com/News/', 'news', {}],
   ['https://store.steampowered.com/news/group/12345/', 'groupNews', { clanId: '12345' }],
   ['https://store.steampowered.com/news/collection/steam', 'collection', { collection: 'steam' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.steamcommunity.com/groups/Valve', 'group', { group: 'Valve' }],
+  ['https://store.steampowered.com/news/App/730', 'storeApp', { appId: '730' }],
+  ['https://steamcommunity.com/Groups/Valve/', 'group', { group: 'Valve' }],
+  ['https://store.steampowered.com/News/', 'news', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -136,7 +142,10 @@ const refusedPageValues: Array<string> = [
 describe('steam', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = steam.feeds.readUrl(value)
+
       expect(steam.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the global news feed', () => {
@@ -209,6 +218,12 @@ describe('steam', () => {
       const value = 'https://example.com/feeds/news/app/12345/'
 
       expect(steam.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(steam.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -335,7 +350,10 @@ describe('steam', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = steam.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [steam])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep an app news feed already on its main URL', () => {
@@ -376,6 +394,7 @@ describe('steam', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -388,6 +407,15 @@ describe('steam', () => {
 
       expect(page?.key).toBe('group')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = steam.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

@@ -216,6 +216,7 @@ describe('discuz', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a page without any host', () => {

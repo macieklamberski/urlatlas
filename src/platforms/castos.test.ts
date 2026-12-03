@@ -8,16 +8,22 @@ import { castos } from './castos.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.castos.com/abc12', { key: 'castos:podcast' }],
   ['http://feeds.castos.com/abc12', { key: 'castos:podcast' }],
-  ['https://feeds.castos.com/abc12/', { key: 'castos:podcast' }],
   ['https://feeds.castos.com/abc12?uuid=12345', { key: 'castos:podcast' }],
   ['https://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
-  ['https://alice-podcast.castos.com/feed/', { key: 'castos:podcast' }],
   ['http://alice-podcast.castos.com/feed', { key: 'castos:podcast' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.castos.com/abc12/', { key: 'castos:podcast' }],
+  ['https://alice-podcast.castos.com/feed/', { key: 'castos:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.castos.com/abc12', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12?uuid=12345', 'https://feeds.castos.com/abc12?uuid=12345'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
   ['http://feeds.castos.com/abc12/', 'https://feeds.castos.com/abc12'],
 ]
@@ -53,7 +59,10 @@ const refusedPageValues: Array<string> = [
 describe('castos', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = castos.feeds.readUrl(value)
+
       expect(castos.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -115,6 +124,12 @@ describe('castos', () => {
       const value = 'https://feeds.castos.com/abc-12'
 
       expect(castos.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(castos.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -184,7 +199,10 @@ describe('castos', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = castos.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [castos])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on its main URL', () => {
@@ -216,6 +234,12 @@ describe('castos', () => {
 
       expect(getMainFeedUrl(value, [castos])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [castos])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -224,6 +248,7 @@ describe('castos', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

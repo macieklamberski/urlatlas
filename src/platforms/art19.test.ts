@@ -25,8 +25,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://art19.com/shows/my-show', 'show', { slug: 'my-show' }],
   ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
-  ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://art19.com/shows/example-show/episodes/abc123', 'show', { slug: 'example-show' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://www.art19.com/Shows/my-show', 'show', { slug: 'my-show' }],
   ['https://art19.com/Shows/example-show', 'show', { slug: 'example-show' }],
 ]
@@ -43,7 +46,10 @@ const refusedPageValues: Array<string> = [
 describe('art19', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = art19.feeds.readUrl(value)
+
       expect(art19.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -141,7 +147,10 @@ describe('art19', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = art19.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [art19])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a show feed already on its main URL', () => {
@@ -175,6 +184,7 @@ describe('art19', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -187,6 +197,15 @@ describe('art19', () => {
 
       expect(page?.key).toBe('show')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = art19.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

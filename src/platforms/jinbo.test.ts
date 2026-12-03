@@ -184,11 +184,6 @@ const pageCases: Array<PageCase> = [
     { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
   ],
   [
-    'https://blog.jinbo.net/alice/Category/9',
-    'category',
-    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
-  ],
-  [
     'https://blog.jinbo.net/alice/category/',
     'blog',
     { host: 'blog.jinbo.net', username: 'alice', scheme: 'https' },
@@ -245,6 +240,14 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://blog.jinbo.net/alice/Category/9',
+    'category',
+    { host: 'blog.jinbo.net', username: 'alice', categoryId: '9', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://blog.jinbo.net/',
   'https://blog.jinbo.net/favicon.ico',
@@ -257,7 +260,10 @@ const refusedPageValues: Array<string> = [
 describe('jinbo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = jinbo.feeds.readUrl(value)
+
       expect(jinbo.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -459,7 +465,10 @@ describe('jinbo', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = jinbo.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [jinbo])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -493,6 +502,7 @@ describe('jinbo', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -505,6 +515,15 @@ describe('jinbo', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = jinbo.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

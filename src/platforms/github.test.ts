@@ -29,9 +29,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://github.com/acme/app/commits/main/docs/spec.level-3.version-1.md.atom',
     { key: 'github:file-history' },
   ],
+  ['http://github.com/alice.atom', { key: 'github:activity' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.github.com/acme/app/commits/main/LICENSE.atom', { key: 'github:file-history' }],
   ['https://www.github.com/acme/app/wiki.atom', { key: 'github:wiki' }],
-  ['http://github.com/alice.atom', { key: 'github:activity' }],
 ]
 
 const feedRefusedValues: Array<string> = [
@@ -49,6 +52,9 @@ const feedRefusedValues: Array<string> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://github.com/alice.atom', 'https://github.com/alice.atom'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.github.com/alice.atom', 'https://github.com/alice.atom'],
   ['https://www.github.com/acme/app/wiki.atom', 'https://github.com/acme/app/wiki.atom'],
   [
@@ -63,7 +69,6 @@ const pageCases: Array<PageCase> = [
   ['https://github.com/microsoft', 'user', { owner: 'microsoft' }],
   ['https://github.com/my-org', 'user', { owner: 'my-org' }],
   ['https://github.com/Octocat', 'user', { owner: 'Octocat' }],
-  ['https://www.github.com/octocat', 'user', { owner: 'octocat' }],
   ['https://github.com/octocat.atom', 'user', { owner: 'octocat' }],
   ['https://github.com/octocat.png', 'user', { owner: 'octocat' }],
   ['https://github.com/orgs/someorg', 'user', { owner: 'someorg' }],
@@ -76,9 +81,7 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://github.com/owner/my%20repo', 'repo', { owner: 'owner', repo: 'my repo' }],
   ['https://github.com/owner/Wiki', 'repo', { owner: 'owner', repo: 'Wiki' }],
-  ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
   ['https://github.com/acme/app/discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
-  ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
   [
     'https://github.com/acme/app/discussions/categories/q-a',
     'repo-discussions',
@@ -95,20 +98,26 @@ const pageCases: Array<PageCase> = [
     'repo',
     { owner: 'acme', repo: 'app', branch: 'main', path: ['src', 'index.ts'] },
   ],
-  [
-    'https://github.com/acme/app/commits/main/src/',
-    'repo',
-    { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
-  ],
   ['https://github.com/orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],
-  ['https://github.com/orgs/acme/Discussions', 'discussions', { org: 'acme' }],
   ['https://github.com/orgs/Acme/discussions', 'discussions', { org: 'Acme' }],
   [
     'https://github.com/orgs/acme/discussions/categories/announcements',
     'discussions',
     { org: 'acme', category: 'announcements' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.github.com/octocat', 'user', { owner: 'octocat' }],
+  ['https://github.com/acme/app/Wiki/Home', 'repo-wiki', { owner: 'acme', repo: 'app' }],
+  ['https://github.com/acme/app/Discussions', 'repo-discussions', { owner: 'acme', repo: 'app' }],
+  [
+    'https://github.com/acme/app/commits/main/src/',
+    'repo',
+    { owner: 'acme', repo: 'app', branch: 'main', path: ['src'] },
+  ],
+  ['https://github.com/Orgs/acme/discussions', 'discussions', { org: 'acme' }],
+  ['https://github.com/orgs/acme/Discussions', 'discussions', { org: 'acme' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -122,7 +131,10 @@ const refusedPageValues: Array<string> = [
 describe('github', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = github.feeds.readUrl(value)
+
       expect(github.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedRefusedValues)('should return undefined for %s', (value) => {
@@ -146,6 +158,12 @@ describe('github', () => {
 
       expect(github.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(github.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -154,7 +172,10 @@ describe('github', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = github.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [github])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on github.com over https', () => {
@@ -173,6 +194,12 @@ describe('github', () => {
       const value = 'http://www.github.com/robots.txt.atom'
 
       expect(getMainFeedUrl(value, [github])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [github])).toBe(expected)
+      })
     })
   })
 
@@ -384,6 +411,7 @@ describe('github', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -396,6 +424,15 @@ describe('github', () => {
 
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = github.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

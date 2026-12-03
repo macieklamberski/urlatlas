@@ -6,14 +6,19 @@ import { mataroa } from './mataroa.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
-  ['https://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
 ]
 
 const feedMainUrls = ['https://alice.mataroa.blog/rss/', 'http://alice.mataroa.blog/rss/']
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.mataroa.blog/rss', 'https://alice.mataroa.blog/rss/'],
   ['http://alice.mataroa.blog/rss', 'http://alice.mataroa.blog/rss/'],
 ]
@@ -45,7 +50,10 @@ const refusedPageValues: Array<string> = [
 describe('mataroa', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = mataroa.feeds.readUrl(value)
+
       expect(mataroa.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the blog home', () => {
@@ -89,6 +97,12 @@ describe('mataroa', () => {
 
       expect(mataroa.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(mataroa.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -123,7 +137,10 @@ describe('mataroa', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = mataroa.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [mataroa])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -131,7 +148,16 @@ describe('mataroa', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = mataroa.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [mataroa])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [mataroa])).toBe(expected)
+      })
     })
   })
 
@@ -141,6 +167,7 @@ describe('mataroa', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

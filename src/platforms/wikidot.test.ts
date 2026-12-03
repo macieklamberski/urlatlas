@@ -95,7 +95,10 @@ const refusedPageValues: Array<string> = ['not-a-url']
 describe('wikidot', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = wikidot.feeds.readUrl(value)
+
       expect(wikidot.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedCustomDomainCases)('should return undefined for %s on a custom domain', (value) => {
@@ -230,7 +233,10 @@ describe('wikidot', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = wikidot.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [wikidot])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
@@ -247,6 +253,7 @@ describe('wikidot', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 

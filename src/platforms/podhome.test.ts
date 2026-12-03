@@ -13,9 +13,12 @@ const feedClaimValues: Array<string> = [
 describe('podhome', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
+      const exactRead = podhome.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'podhome:podcast' }
 
       expect(podhome.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the feed path without an id', () => {

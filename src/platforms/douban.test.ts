@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.douban.com/feed/people/12345678/reviews', { key: 'douban:reviews' }],
   ['https://www.douban.com/feed/people/alicebean/notes', { key: 'douban:notes' }],
   ['https://www.douban.com/feed/subject/1092183/reviews', { key: 'douban:subject-reviews' }],
-  ['https://douban.com/feed/subject/1112696/reviews', { key: 'douban:subject-reviews' }],
   ['https://book.douban.com/feed/subject/1084336/reviews', { key: 'douban:subject-reviews' }],
   ['https://movie.douban.com/feed/subject/1092183/reviews', { key: 'douban:subject-reviews' }],
   ['https://music.douban.com/feed/subject/1401853/reviews', { key: 'douban:subject-reviews' }],
@@ -19,8 +18,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.douban.com/feed/review/music', { key: 'douban:music-reviews' }],
   ['https://www.douban.com/feed/review/drama', { key: 'douban:drama-reviews' }],
   ['https://www.douban.com/feed/review/movie_new', { key: 'douban:new-movie-reviews' }],
-  ['http://douban.com/feed/review/movie_new', { key: 'douban:new-movie-reviews' }],
   ['https://www.douban.com/feed/review/best', { key: 'douban:popular-reviews' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://douban.com/feed/subject/1112696/reviews', { key: 'douban:subject-reviews' }],
+  ['http://douban.com/feed/review/movie_new', { key: 'douban:new-movie-reviews' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -40,12 +43,15 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://movie.douban.com/feed/subject/1092183/reviews',
     'https://www.douban.com/feed/subject/1092183/reviews',
   ],
+  ['http://www.douban.com/feed/review/best', 'https://www.douban.com/feed/review/best'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://douban.com/feed/subject/1112696/reviews',
     'https://www.douban.com/feed/subject/1112696/reviews',
   ],
   ['http://douban.com/feed/review/movie_new', 'https://www.douban.com/feed/review/movie_new'],
-  ['http://www.douban.com/feed/review/best', 'https://www.douban.com/feed/review/best'],
 ]
 
 const feedUnchangedValues: Array<string> = [
@@ -75,17 +81,7 @@ const pageCases: Array<PageCase> = [
   ['https://movie.douban.com/', 'home', { host: 'movie.douban.com', scheme: 'https' }],
   ['https://music.douban.com/', 'home', { host: 'music.douban.com', scheme: 'https' }],
   [
-    'https://www.douban.com/People/alice/',
-    'user',
-    { host: 'www.douban.com', username: 'alice', scheme: 'https' },
-  ],
-  [
     'https://book.douban.com/subject/1084336/',
-    'subject',
-    { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
-  ],
-  [
-    'https://book.douban.com/Subject/1084336/',
     'subject',
     { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
   ],
@@ -98,6 +94,19 @@ const pageCases: Array<PageCase> = [
     'https://movie.douban.com/subject/36873464/',
     'subject',
     { host: 'movie.douban.com', subjectId: '36873464', scheme: 'https' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://www.douban.com/People/alice/',
+    'user',
+    { host: 'www.douban.com', username: 'alice', scheme: 'https' },
+  ],
+  [
+    'https://book.douban.com/Subject/1084336/',
+    'subject',
+    { host: 'book.douban.com', subjectId: '1084336', scheme: 'https' },
   ],
 ]
 
@@ -123,7 +132,10 @@ const feedMainUrls = [
 describe('douban', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = douban.feeds.readUrl(value)
+
       expect(douban.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a user page', () => {
@@ -202,6 +214,12 @@ describe('douban', () => {
       const value = 'https://www.douban.com/feed/subject/the-hobbit/reviews'
 
       expect(douban.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(douban.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -325,11 +343,17 @@ describe('douban', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = douban.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [douban])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = douban.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [douban])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -341,6 +365,12 @@ describe('douban', () => {
 
       expect(getMainFeedUrl(value, [douban])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [douban])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -349,6 +379,7 @@ describe('douban', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -362,6 +393,15 @@ describe('douban', () => {
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({ host: 'www.douban.com', username: 'alice', scheme: 'https' })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = douban.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

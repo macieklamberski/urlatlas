@@ -10,7 +10,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lichess.org/@/Al-I_Ce/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/@/Lichess/blog.atom', { key: 'lichess:blog' }],
   ['http://lichess.org/@/alice/blog.atom', { key: 'lichess:blog' }],
-  ['https://www.lichess.org/@/alice/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/blog.atom', { key: 'lichess:blog' }],
   ['https://lichess.org/blog/community.atom', { key: 'lichess:community' }],
   ['https://lichess.org/blog/community.atom?lang=de', { key: 'lichess:community' }],
@@ -18,8 +17,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lichess.org/blog/community.atom?lang=pt-BR', { key: 'lichess:community' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.lichess.org/@/alice/blog.atom', { key: 'lichess:blog' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://lichess.org/@/alice/blog.atom', 'https://lichess.org/@/alice/blog.atom'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.lichess.org/@/alice/blog.atom', 'https://lichess.org/@/alice/blog.atom'],
 ]
 
@@ -28,7 +34,6 @@ const pageCases: Array<PageCase> = [
   ['https://lichess.org/@/Alice/blog', 'blog', { username: 'Alice' }],
   ['https://lichess.org/@/alice/blog/how-to-report-a-bug/otcAwtvA', 'blog', { username: 'alice' }],
   ['https://lichess.org/blog/community', 'community', {}],
-  ['https://lichess.org/blog/community/', 'community', {}],
   ['https://lichess.org/blog/community?filter=best', 'community', {}],
   ['https://lichess.org/fr/blog/community', 'community', { language: 'fr' }],
   ['https://lichess.org/FR/blog/community', 'community', { language: 'FR' }],
@@ -39,6 +44,10 @@ const pageCases: Array<PageCase> = [
     'officialBlog',
     { id: 'W3WeMyQAACQAdfAL', slug: '7-piece-syzygy-tablebases' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://lichess.org/blog/community/', 'community', {}],
   ['https://lichess.org/Blog/', 'officialBlog', {}],
 ]
 
@@ -56,7 +65,10 @@ const refusedPageValues: Array<string> = [
 describe('lichess', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = lichess.feeds.readUrl(value)
+
       expect(lichess.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a community feed under a code that names no language', () => {
@@ -111,6 +123,12 @@ describe('lichess', () => {
       const value = 'not a url'
 
       expect(lichess.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(lichess.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -190,7 +208,10 @@ describe('lichess', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = lichess.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [lichess])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a user blog feed already on its main URL', () => {
@@ -228,6 +249,12 @@ describe('lichess', () => {
 
       expect(getMainFeedUrl(value, [lichess])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [lichess])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -236,6 +263,7 @@ describe('lichess', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -248,6 +276,15 @@ describe('lichess', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = lichess.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

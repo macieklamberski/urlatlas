@@ -8,7 +8,6 @@ import { qiita } from './qiita.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://qiita.com/alice/feed', { key: 'qiita:posts' }],
   ['https://qiita.com/alice/feed.atom', { key: 'qiita:posts' }],
-  ['http://www.qiita.com/alice/feed', { key: 'qiita:posts' }],
   ['https://qiita.com/tags/iac/feed', { key: 'qiita:tag' }],
   ['https://qiita.com/tags/cloudformation/feed.atom', { key: 'qiita:tag' }],
   ['https://qiita.com/tags/green%E9%96%A2%E6%95%B0/feed', { key: 'qiita:tag' }],
@@ -19,10 +18,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://qiita.com/official-columns/feed/atom/', { key: 'qiita:zine', format: 'atom' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.qiita.com/alice/feed', { key: 'qiita:posts' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://qiita.com/alice/feed.atom', 'https://qiita.com/alice/feed'],
   ['https://qiita.com/tags/cloudformation/feed.atom', 'https://qiita.com/tags/cloudformation/feed'],
   ['https://qiita.com/popular-items/feed.atom', 'https://qiita.com/popular-items/feed'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.qiita.com/alice/feed', 'https://qiita.com/alice/feed'],
   [
     'http://www.qiita.com/official-columns/feed/atom/',
@@ -36,16 +42,19 @@ const pageCases: Array<PageCase> = [
   ['https://qiita.com/popular-items', 'popularItems', {}],
   ['https://qiita.com/official-columns', 'officialColumns', {}],
   ['https://qiita.com/Qiita', 'user', { username: 'Qiita' }],
-  ['https://www.qiita.com/user', 'user', { username: 'user' }],
   ['https://qiita.com/Qiita/items/some-article', 'user', { username: 'Qiita' }],
   ['https://qiita.com/tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/tags/feed', 'tag', { tag: 'feed' }],
-  ['https://qiita.com/Tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
+  ['https://qiita.com/official-columns/some-article', 'officialColumns', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.qiita.com/user', 'user', { username: 'user' }],
+  ['https://qiita.com/Tags/javascript', 'tag', { tag: 'javascript' }],
   ['https://qiita.com/Organizations/qiita-inc', 'organization', { organization: 'qiita-inc' }],
   ['https://qiita.com/Popular-Items', 'popularItems', {}],
   ['https://qiita.com/Official-Columns', 'officialColumns', {}],
-  ['https://qiita.com/official-columns/some-article', 'officialColumns', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -59,7 +68,10 @@ const refusedPageValues: Array<string> = [
 describe('qiita', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = qiita.feeds.readUrl(value)
+
       expect(qiita.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a user page', () => {
@@ -114,6 +126,12 @@ describe('qiita', () => {
       const value = 'https://qiita.com/Tags/iac/Feed'
 
       expect(qiita.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(qiita.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -213,7 +231,10 @@ describe('qiita', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = qiita.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [qiita])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -245,6 +266,12 @@ describe('qiita', () => {
 
       expect(getMainFeedUrl(value, [qiita])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [qiita])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -253,6 +280,7 @@ describe('qiita', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -265,6 +293,15 @@ describe('qiita', () => {
 
       expect(page?.key).toBe('tag')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = qiita.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

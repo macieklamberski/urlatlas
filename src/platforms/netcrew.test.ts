@@ -24,6 +24,9 @@ const pageCases: Array<PageCase> = [
     'stylesheet',
     { scheme: 'https', host: 'example.com' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://example.com/INDEX.HTML', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
@@ -123,6 +126,7 @@ describe('netcrew', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -138,6 +142,19 @@ describe('netcrew', () => {
 
       expect(page?.key).toBe('home')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = netcrew.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

@@ -91,6 +91,9 @@ const pageCases: Array<PageCase> = [
     'package',
     { vendor: 'acme', name: 'logger' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://packagist.org/packages/acme/', 'vendor', { vendor: 'acme' }],
 ]
 
@@ -105,7 +108,10 @@ const refusedPageValues: Array<string> = [
 describe('packagist', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = packagist.feeds.readUrl(value)
+
       expect(packagist.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a package page', () => {
@@ -326,11 +332,17 @@ describe('packagist', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = packagist.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [packagist])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = packagist.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [packagist])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -344,6 +356,7 @@ describe('packagist', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -356,6 +369,15 @@ describe('packagist', () => {
 
       expect(page?.key).toBe('package')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = packagist.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

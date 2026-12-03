@@ -36,6 +36,9 @@ const pageCases: Array<PageCase> = [
     { show: 'alice@example.org' },
   ],
   ['https://www.podomatic.com/podcasts/Example-Show', 'podcast', { show: 'Example-Show' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
 ]
 
@@ -49,7 +52,10 @@ const refusedPageValues: Array<string> = [
 describe('podomatic', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = podomatic.feeds.readUrl(value)
+
       expect(podomatic.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a show page', () => {
@@ -178,7 +184,10 @@ describe('podomatic', () => {
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = podomatic.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [podomatic])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -192,6 +201,7 @@ describe('podomatic', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -204,6 +214,15 @@ describe('podomatic', () => {
 
       expect(page?.key).toBe('podcast')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = podomatic.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

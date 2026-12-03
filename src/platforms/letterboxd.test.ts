@@ -16,6 +16,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://embed.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.letterboxd.com/alice/rss/', 'https://letterboxd.com/alice/rss/'],
   ['http://www.letterboxd.com/journal/rss/', 'https://letterboxd.com/journal/rss/'],
 ]
@@ -34,11 +37,14 @@ const pageCases: Array<PageCase> = [
     'member',
     { username: 'dave' },
   ],
-  ['https://www.letterboxd.com/dave', 'member', { username: 'dave' }],
   ['https://letterboxd.com/Dave', 'member', { username: 'Dave' }],
   ['https://letterboxd.com/journal/', 'journal', {}],
   ['https://letterboxd.com/journal', 'journal', {}],
   ['https://letterboxd.com/journal/the-best-films-of-the-year', 'journal', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.letterboxd.com/dave', 'member', { username: 'dave' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -53,7 +59,10 @@ const refusedPageValues: Array<string> = [
 describe('letterboxd', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = letterboxd.feeds.readUrl(value)
+
       expect(letterboxd.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a member page', () => {
@@ -135,7 +144,10 @@ describe('letterboxd', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = letterboxd.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [letterboxd])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a diary feed already on its main URL', () => {
@@ -167,6 +179,12 @@ describe('letterboxd', () => {
 
       expect(getMainFeedUrl(value, [letterboxd])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [letterboxd])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -184,10 +202,20 @@ describe('letterboxd', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(letterboxd.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = letterboxd.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

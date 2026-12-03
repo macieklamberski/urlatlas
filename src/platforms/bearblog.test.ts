@@ -98,7 +98,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'bearblog.dev', scheme: 'https' },
   ],
   ['https://bearblog.dev', 'discover', {}],
-  ['https://www.bearblog.dev', 'discover', {}],
   ['http://alice.bearblog.dev/', 'blog', { blog: 'alice', domain: 'bearblog.dev', scheme: 'http' }],
   [
     'https://alice.bearblog.dev/some-article-slug',
@@ -112,6 +111,8 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [['https://www.bearblog.dev', 'discover', {}]]
+
 const refusedPageValues: Array<string> = [
   'https://www.alice.bearblog.dev',
   'https://example.com/',
@@ -123,7 +124,10 @@ const refusedPageValues: Array<string> = [
 describe('bearblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = bearblog.feeds.readUrl(value)
+
       expect(bearblog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -321,11 +325,17 @@ describe('bearblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = bearblog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [bearblog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = bearblog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [bearblog])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -339,6 +349,7 @@ describe('bearblog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -355,6 +366,15 @@ describe('bearblog', () => {
         domain: 'bearblog.dev',
         tag: 'python',
         scheme: 'https',
+      })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = bearblog.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
       })
     })
   })

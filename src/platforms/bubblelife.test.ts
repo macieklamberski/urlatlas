@@ -13,11 +13,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
 
 const pageCases: Array<PageCase> = [
   [
-    'https://sandysprings.bubblelife.com/Community/SuperPlotter',
-    'community',
-    { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
-  ],
-  [
     'https://sandysprings.bubblelife.com/community/superplotter',
     'community',
     { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
@@ -90,34 +85,9 @@ const pageCases: Array<PageCase> = [
     { host: 'denver.bubblelife.com', community: 'denver_ireporter', scheme: 'https' },
   ],
   [
-    'https://sandysprings.bubblelife.com/community/SuperPlotter',
-    'community',
-    { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
-  ],
-  [
     'https://plano.bubblelife.com/community/plano_news',
     'community',
     { host: 'plano.bubblelife.com', community: 'plano_news', scheme: 'https' },
-  ],
-  [
-    'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
-    'library',
-    {
-      host: 'denver.bubblelife.com',
-      community: 'denver_ireporter',
-      id: '35828711',
-      scheme: 'https',
-    },
-  ],
-  [
-    'https://denver.bubblelife.com/community/Denver_IReporter/library/35828711',
-    'library',
-    {
-      host: 'denver.bubblelife.com',
-      community: 'denver_ireporter',
-      id: '35828711',
-      scheme: 'https',
-    },
   ],
   [
     'https://denver.bubblelife.com/community/denver_ireporter/library/35828711/type/rssinfo',
@@ -136,6 +106,39 @@ const pageCases: Array<PageCase> = [
       host: 'maplegrove.bubblelife.com',
       community: 'maplegrove_news',
       id: '35660940',
+      scheme: 'https',
+    },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://sandysprings.bubblelife.com/Community/SuperPlotter',
+    'community',
+    { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
+  ],
+  [
+    'https://sandysprings.bubblelife.com/community/SuperPlotter',
+    'community',
+    { host: 'sandysprings.bubblelife.com', community: 'superplotter', scheme: 'https' },
+  ],
+  [
+    'https://denver.bubblelife.com/Community/Denver_IReporter/library/35828711',
+    'library',
+    {
+      host: 'denver.bubblelife.com',
+      community: 'denver_ireporter',
+      id: '35828711',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://denver.bubblelife.com/community/Denver_IReporter/library/35828711',
+    'library',
+    {
+      host: 'denver.bubblelife.com',
+      community: 'denver_ireporter',
+      id: '35828711',
       scheme: 'https',
     },
   ],
@@ -162,7 +165,10 @@ const refusedPageValues: Array<string> = [
 describe('bubblelife', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = bubblelife.feeds.readUrl(value)
+
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the library hint for a feed on a tenant with underscores', () => {
@@ -387,10 +393,20 @@ describe('bubblelife', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bubblelife.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = bubblelife.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

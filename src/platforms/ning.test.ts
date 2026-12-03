@@ -15,10 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:topic' },
   ],
   [
-    'http://example.ning.com/forum/topics/tour-and-travel/?xn_auth=no&feed=yes',
-    { key: 'ning:topic' },
-  ],
-  [
     'https://example.ning.com/forum/topics/a-trail?groupUrl=hikers&feed=yes&xn_auth=no',
     { key: 'ning:topic' },
   ],
@@ -41,7 +37,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:activity-member' },
   ],
   ['https://example.ning.com/profiles/blog/feed?xn_auth=no', { key: 'ning:blog' }],
-  ['https://example.ning.com/profiles/blog/feed/?xn_auth=no', { key: 'ning:blog' }],
   [
     'https://example.ning.com/profiles/blog/feed?user=1abcdefghij2k&xn_auth=no',
     { key: 'ning:blog-author' },
@@ -54,7 +49,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ning.com/forum/topic/list?feed=yes&xn_auth=no', { key: 'ning:forum' }],
   ['https://example.ning.com/forum?feed=yes&xn_auth=no', { key: 'ning:forum' }],
   ['https://example.ning.com/forum/index?feed=yes&page=2&xn_auth=no', { key: 'ning:forum' }],
-  ['https://example.ning.com/forum/index/?feed=yes&page=2&xn_auth=no', { key: 'ning:forum' }],
   [
     'https://example.ning.com/forum/topic/list?featured=1&feed=yes&xn_auth=no',
     { key: 'ning:forum-featured' },
@@ -207,7 +201,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:leaderboard' },
   ],
   ['https://example.ning.com/blog/feed/all', { key: 'ning:section' }],
-  ['https://example.ning.com/blog/feed/all/', { key: 'ning:section' }],
   ['https://example.ning.com/profiles/blogs/feed/all', { key: 'ning:section' }],
   ['https://example.ning.com/profiles/blogs/feed/featured', { key: 'ning:section-featured' }],
   ['https://example.ning.com/profiles/blogs/feed/tag/travel', { key: 'ning:section-tag' }],
@@ -216,7 +209,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ning.com/photo/feed/category/Travel+Photos', { key: 'ning:section-category' }],
   ['https://example.ning.com/videos/feed/at/rome', { key: 'ning:section-location' }],
   ['https://example.ning.com/groups/hikers/photos/feed/all', { key: 'ning:group-section' }],
-  ['https://example.ning.com/groups/hikers/photos/feed/all/', { key: 'ning:group-section' }],
   ['http://example.ning.com/group/hikers/forum/topics/feed/all', { key: 'ning:group-section' }],
   ['https://example.ning.com/group/hikers/forum/topics/feed/all', { key: 'ning:group-section' }],
   [
@@ -243,6 +235,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.ning.com/group/hikers/photos/feed/category/Trails',
     { key: 'ning:group-section-category' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  [
+    'http://example.ning.com/forum/topics/tour-and-travel/?xn_auth=no&feed=yes',
+    { key: 'ning:topic' },
+  ],
+  ['https://example.ning.com/profiles/blog/feed/?xn_auth=no', { key: 'ning:blog' }],
+  ['https://example.ning.com/forum/index/?feed=yes&page=2&xn_auth=no', { key: 'ning:forum' }],
+  ['https://example.ning.com/blog/feed/all/', { key: 'ning:section' }],
+  ['https://example.ning.com/groups/hikers/photos/feed/all/', { key: 'ning:group-section' }],
 ]
 
 const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
@@ -527,7 +530,10 @@ const refusedPageValues: Array<string> = ['not-a-url']
 describe('ning', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = ning.feeds.readUrl(value)
+
       expect(ning.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a topic page', () => {
@@ -624,6 +630,12 @@ describe('ning', () => {
       const value = 'https://forum.example.ning.com/forum/topic/list?feed=yes&xn_auth=no'
 
       expect(ning.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(ning.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -772,7 +784,10 @@ describe('ning', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = ning.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [ning])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a topic feed already on its main URL', () => {
@@ -828,6 +843,7 @@ describe('ning', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

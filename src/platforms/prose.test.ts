@@ -14,13 +14,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.prose.sh/atom.xml', { key: 'prose:blog' }],
   ['https://www.prose.sh/rss', { key: 'prose:blog' }],
   ['https://alice.prose.sh/rss?tag=go', { key: 'prose:tag' }],
-  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/atom?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/rss.xml?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/feed.xml?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/atom.xml?tag=go', { key: 'prose:tag' }],
   ['https://prose.sh/rss', { key: 'prose:discovery' }],
   ['https://prose.sh/rss.atom', { key: 'prose:discovery' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -37,6 +40,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://prose.sh/rss.atom', 'https://prose.sh/rss'],
   ['http://prose.sh/rss', 'https://prose.sh/rss'],
   ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.prose.sh/rss/?tag=go', 'https://alice.prose.sh/rss?tag=go'],
 ]
 
@@ -102,7 +108,10 @@ const refusedPageValues: Array<string> = [
 describe('prose', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = prose.feeds.readUrl(value)
+
       expect(prose.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog post page', () => {
@@ -145,6 +154,12 @@ describe('prose', () => {
       const value = 'https://alice.example.com/rss'
 
       expect(prose.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(prose.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -267,15 +282,27 @@ describe('prose', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = prose.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [prose])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = prose.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [prose])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [prose])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [prose])).toBe(expected)
+      })
     })
   })
 
@@ -285,6 +312,7 @@ describe('prose', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

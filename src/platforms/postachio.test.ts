@@ -15,6 +15,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.postach.io/feed', 'https://alice.postach.io/feed.xml'],
   ['http://alice.postach.io/feed', 'http://alice.postach.io/feed.xml'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.postach.io/feed/', 'https://alice.postach.io/feed.xml'],
 ]
 
@@ -48,7 +51,10 @@ const refusedPageValues: Array<string> = [
 describe('postachio', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = postachio.feeds.readUrl(value)
+
       expect(postachio.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a site page', () => {
@@ -146,7 +152,10 @@ describe('postachio', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = postachio.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [postachio])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -166,6 +175,12 @@ describe('postachio', () => {
 
       expect(getMainFeedUrl(value, [postachio])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [postachio])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -174,6 +189,7 @@ describe('postachio', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

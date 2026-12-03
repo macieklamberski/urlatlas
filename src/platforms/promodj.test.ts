@@ -9,11 +9,14 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://promodj.com/dj.someartist/podcast.xml', { key: 'promodj:podcast' }],
   ['https://promodj.com/dj.someartist/podcast_alt.xml', { key: 'promodj:podcast' }],
   ['https://promodj.com/SomeArtist/podcast.xml', { key: 'promodj:podcast' }],
-  ['http://www.promodj.com/SomeArtist/podcast.xml', { key: 'promodj:podcast' }],
   ['https://promodj.com/dj.someartist/rss.xml', { key: 'promodj:content' }],
   ['https://promodj.com/dj.someartist/blog.xml', { key: 'promodj:blog' }],
   ['https://promodj.com/dj.someartist/bookmarks.xml', { key: 'promodj:favorites' }],
   ['https://promodj.com/dj.someartist/avisha.xml', { key: 'promodj:events' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.promodj.com/SomeArtist/podcast.xml', { key: 'promodj:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -21,6 +24,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://promodj.com/dj.someartist/podcast_alt.xml',
     'https://promodj.com/dj.someartist/podcast.xml',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.promodj.com/SomeArtist/podcast.xml', 'https://promodj.com/SomeArtist/podcast.xml'],
 ]
 
@@ -32,8 +38,11 @@ const pageCases: Array<PageCase> = [
     { username: 'someartist' },
   ],
   ['https://promodj.com/dj.someartist', 'profile', { username: 'dj.someartist' }],
-  ['https://www.promodj.com/someartist', 'profile', { username: 'someartist' }],
   ['https://promodj.com/SomeArtist', 'profile', { username: 'SomeArtist' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.promodj.com/someartist', 'profile', { username: 'someartist' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -46,7 +55,10 @@ const refusedPageValues: Array<string> = [
 describe('promodj', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = promodj.feeds.readUrl(value)
+
       expect(promodj.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -83,6 +95,12 @@ describe('promodj', () => {
       const value = 'https://example.com/dj.someartist/podcast.xml'
 
       expect(promodj.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(promodj.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -163,7 +181,10 @@ describe('promodj', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = promodj.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [promodj])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a podcast feed already on its main URL', () => {
@@ -183,6 +204,12 @@ describe('promodj', () => {
 
       expect(getMainFeedUrl(value, [promodj])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [promodj])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -191,10 +218,20 @@ describe('promodj', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(promodj.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = promodj.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

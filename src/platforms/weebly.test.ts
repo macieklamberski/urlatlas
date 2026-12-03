@@ -29,11 +29,6 @@ const pageCases: Array<PageCase> = [
     { host: 'mysite.weebly.com', page: 'about', scheme: 'https' },
   ],
   [
-    'https://mysite.weebly.com/About.HTML',
-    'page',
-    { host: 'mysite.weebly.com', page: 'About', scheme: 'https' },
-  ],
-  [
     'https://mysite.weebly.com/about.php',
     'blog',
     { host: 'mysite.weebly.com', page: 'about', extension: 'php', scheme: 'https' },
@@ -48,11 +43,6 @@ const pageCases: Array<PageCase> = [
     'blog',
     { host: 'example.weebly.com', page: 'favicon', extension: 'ico', scheme: 'https' },
   ],
-  [
-    'https://example.weebly.com/Blog.html',
-    'blog',
-    { host: 'example.weebly.com', scheme: 'https', extension: 'html' },
-  ],
   ['https://example.weebly.com/blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['https://example.weebly.com/', 'home', { host: 'example.weebly.com', scheme: 'https' }],
   ['https://example.weebly.com', 'home', { host: 'example.weebly.com', scheme: 'https' }],
@@ -61,9 +51,22 @@ const pageCases: Array<PageCase> = [
     'blog',
     { host: 'example.weebly.com', page: '1', scheme: 'https' },
   ],
+  ['http://alice.weebly.com/5', 'page', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://mysite.weebly.com/About.HTML',
+    'page',
+    { host: 'mysite.weebly.com', page: 'About', scheme: 'https' },
+  ],
+  [
+    'https://example.weebly.com/Blog.html',
+    'blog',
+    { host: 'example.weebly.com', scheme: 'https', extension: 'html' },
+  ],
   ['https://example.weebly.com/Blog', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
   ['https://example.weebly.com/BLOG/feed', 'blog', { host: 'example.weebly.com', scheme: 'https' }],
-  ['http://alice.weebly.com/5', 'page', { host: 'alice.weebly.com', page: '5', scheme: 'http' }],
   [
     'https://example.weebly.com/articles/',
     'page',
@@ -83,9 +86,12 @@ const refusedPageValues: Array<string> = [
 describe('weebly', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the blog hint of %s', (value) => {
+      const exactRead = weebly.feeds.readUrl(value)
+
       const expected = { key: 'weebly:blog' }
 
       expect(weebly.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -189,7 +195,10 @@ describe('weebly', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = weebly.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [weebly])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -210,10 +219,20 @@ describe('weebly', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(weebly.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = weebly.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

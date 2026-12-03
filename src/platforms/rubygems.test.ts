@@ -8,16 +8,19 @@ import { rubygems } from './rubygems.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['http://rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
-  ['https://www.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://rubygems.org/gems/Example_Gem/versions.atom', { key: 'rubygems:versions' }],
   ['https://index.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://bundler.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
   ['https://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['http://rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
-  ['https://www.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://index.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://bundler.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
   ['https://rubygems.org/dashboard.atom?api_key=0123456789abcdef', { key: 'rubygems:dashboard' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.rubygems.org/gems/example/versions.atom', { key: 'rubygems:versions' }],
+  ['https://www.rubygems.org/gems.atom', { key: 'rubygems:latest-gems' }],
 ]
 
 const feedMainUrls = [
@@ -45,14 +48,17 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://rubygems.org/gems/example/versions.atom',
   ],
   [
-    'https://www.rubygems.org/gems/example/versions.atom',
-    'https://rubygems.org/gems/example/versions.atom',
-  ],
-  [
     'http://index.rubygems.org/gems/example/versions.atom',
     'https://index.rubygems.org/gems/example/versions.atom',
   ],
   ['http://rubygems.org/gems.atom', 'https://rubygems.org/gems.atom'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://www.rubygems.org/gems/example/versions.atom',
+    'https://rubygems.org/gems/example/versions.atom',
+  ],
   ['https://www.rubygems.org/gems.atom', 'https://rubygems.org/gems.atom'],
 ]
 
@@ -69,6 +75,9 @@ const pageCases: Array<PageCase> = [
   ['https://rubygems.org/gems/example', 'gem', { gem: 'example' }],
   ['https://rubygems.org/gems/example-gem', 'gem', { gem: 'example-gem' }],
   ['https://rubygems.org/gems/example_gem/versions/1.0.0', 'gem', { gem: 'example_gem' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://rubygems.org/Gems/ExampleGem', 'gem', { gem: 'ExampleGem' }],
 ]
 
@@ -81,7 +90,10 @@ const refusedPageValues: Array<string> = [
 describe('rubygems', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = rubygems.feeds.readUrl(value)
+
       expect(rubygems.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedPageValues)('should return undefined for the page %s', (value) => {
@@ -116,6 +128,12 @@ describe('rubygems', () => {
       const value = 'https://example.com/gems/example/versions.atom'
 
       expect(rubygems.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(rubygems.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -183,7 +201,10 @@ describe('rubygems', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = rubygems.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [rubygems])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -191,11 +212,20 @@ describe('rubygems', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = rubygems.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [rubygems])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [rubygems])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [rubygems])).toBe(expected)
+      })
     })
   })
 
@@ -205,6 +235,7 @@ describe('rubygems', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -217,6 +248,15 @@ describe('rubygems', () => {
 
       expect(page?.key).toBe('gem')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = rubygems.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

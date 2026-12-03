@@ -39,9 +39,12 @@ const refusedPageValues: Array<string> = [
 describe('csdn', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the blog hint for %s', (value) => {
+      const exactRead = csdn.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'csdn:blog' }
 
       expect(csdn.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for an article page', () => {
@@ -126,7 +129,10 @@ describe('csdn', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = csdn.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [csdn])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed already on rss.csdn.net over https', () => {
@@ -148,6 +154,7 @@ describe('csdn', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

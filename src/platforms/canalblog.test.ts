@@ -8,10 +8,15 @@ import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.canalblog.com/rss/', 'https://alice.canalblog.com/rss'],
 ]
 
@@ -36,7 +41,10 @@ const refusedPageValues: Array<string> = [
 describe('canalblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = canalblog.feeds.readUrl(value)
+
       expect(canalblog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -73,6 +81,12 @@ describe('canalblog', () => {
       const value = 'https://example.com/rss'
 
       expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(canalblog.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -115,7 +129,10 @@ describe('canalblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = canalblog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a posts feed over https', () => {
@@ -142,6 +159,12 @@ describe('canalblog', () => {
 
       expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -150,6 +173,7 @@ describe('canalblog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

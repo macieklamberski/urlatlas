@@ -60,16 +60,6 @@ const pageCases: Array<PageCase> = [
     { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
   ],
   [
-    'https://example.noticeable.news/labels/bug-fix/',
-    'label',
-    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
-  ],
-  [
-    'https://example.noticeable.news/Labels/bug-fix',
-    'label',
-    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
-  ],
-  [
     'https://example.noticeable.news/',
     'newspage',
     { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
@@ -102,6 +92,19 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.noticeable.news/labels/bug-fix/',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/Labels/bug-fix',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+]
+
 const rootPageCases: Array<PageCase> = [
   [
     'https://changelog.example.com/',
@@ -125,7 +128,10 @@ const refusedPageValues: Array<string> = ['https://changelog.example.com/', 'not
 describe('noticeable', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = noticeable.feeds.readUrl(value)
+
       expect(noticeable.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a label page', () => {
@@ -289,7 +295,10 @@ describe('noticeable', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = noticeable.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [noticeable])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -303,6 +312,7 @@ describe('noticeable', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -317,6 +327,7 @@ describe('noticeable', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 
@@ -326,6 +337,15 @@ describe('noticeable', () => {
 
       expect(page?.key).toBe('label')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

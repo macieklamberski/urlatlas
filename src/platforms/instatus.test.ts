@@ -14,6 +14,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.instatus.com/de/history.atom', { key: 'instatus:history', format: 'atom' }],
   ['https://example.instatus.com/fil/history.rss', { key: 'instatus:history', format: 'rss' }],
   ['https://example.instatus.com/zh-hant/history.rss', { key: 'instatus:history', format: 'rss' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.instatus.com/history.rss', { key: 'instatus:history', format: 'rss' }],
 ]
 
@@ -21,6 +24,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.instatus.com/en-us/history.rss', 'https://example.instatus.com/history.rss'],
   ['https://example.instatus.com/de/history.atom', 'https://example.instatus.com/history.atom'],
   ['https://example.instatus.com/zh-hant/history.rss', 'https://example.instatus.com/history.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.example.instatus.com/history.rss', 'https://example.instatus.com/history.rss'],
 ]
 
@@ -51,7 +57,10 @@ const refusedPageValues: Array<string> = [
 describe('instatus', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = instatus.feeds.readUrl(value)
+
       expect(instatus.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a page on a status subdomain', () => {
@@ -94,6 +103,12 @@ describe('instatus', () => {
       const value = 'https://blog.example.instatus.com/history.rss'
 
       expect(instatus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(instatus.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -193,7 +208,10 @@ describe('instatus', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = instatus.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [instatus])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a history feed already on its main URL', () => {
@@ -219,6 +237,12 @@ describe('instatus', () => {
 
       expect(getMainFeedUrl(value, [instatus])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [instatus])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -227,6 +251,7 @@ describe('instatus', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

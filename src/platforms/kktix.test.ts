@@ -63,9 +63,12 @@ const refusedPageValues: Array<string> = [
 describe('kktix', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the events hint of %s', (value) => {
+      const exactRead = kktix.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'kktix:events' }
 
       expect(kktix.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the events feed with a locale value that is no locale', () => {
@@ -200,7 +203,10 @@ describe('kktix', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+      const exactRead = kktix.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [kktix])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the main events feed', () => {
@@ -222,6 +228,7 @@ describe('kktix', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

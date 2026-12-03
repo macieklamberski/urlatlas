@@ -7,7 +7,6 @@ import { forumotion } from './forumotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
-  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
   ['http://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
   [
     'https://example.forumactif.org/feed/?type=atom',
@@ -48,6 +47,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.forumactif.com/rss', 'https://example.forumactif.com/feed/'],
   ['http://example.forumactif.com/rss', 'http://example.forumactif.com/feed/'],
@@ -60,6 +63,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'https://example.forumotion.com/feed/?f=12&type=atom',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.forumotion.net/feed', 'https://example.forumotion.net/feed/'],
 ]
 
@@ -111,7 +117,6 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.forumotion.com', scheme: 'https' },
   ],
   ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
-  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'board',
@@ -122,6 +127,10 @@ const pageCases: Array<PageCase> = [
     'board',
     { host: 'example.forumactif.fr', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = ['https://www.example.com/', 'not-a-url']
@@ -158,7 +167,10 @@ const rootPageCases: Array<PageCase> = [
 describe('forumotion', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = forumotion.feeds.readUrl(value)
+
       expect(forumotion.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a page on a forum subdomain', () => {
@@ -213,6 +225,12 @@ describe('forumotion', () => {
       const value = 'https://example.forum.com/feed/'
 
       expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(forumotion.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -360,7 +378,10 @@ describe('forumotion', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = forumotion.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a latest topics feed already on its main URL', () => {
@@ -393,6 +414,12 @@ describe('forumotion', () => {
 
       expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -401,6 +428,7 @@ describe('forumotion', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -415,6 +443,7 @@ describe('forumotion', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
 
@@ -424,6 +453,15 @@ describe('forumotion', () => {
 
       expect(page?.key).toBe('forum')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

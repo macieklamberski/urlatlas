@@ -95,7 +95,10 @@ const refusedEventsPageValues: Array<string> = [
 describe('sportsregions', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = sportsregions.feeds.readUrl(value)
+
       expect(sportsregions.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a page of a club', () => {
@@ -346,6 +349,7 @@ describe('sportsregions', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -356,6 +360,8 @@ describe('sportsregions', () => {
       'should read %s as the %s page under its origin',
       (value, key, params) => {
         const options = { base: [] }
+        const exactRead = sportsregions.pages.readUrl(value)
+
         const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.readUrl(
           value,
           options,
@@ -363,6 +369,7 @@ describe('sportsregions', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(exactRead?.isLenientMatch).not.toBe(true)
       },
     )
 

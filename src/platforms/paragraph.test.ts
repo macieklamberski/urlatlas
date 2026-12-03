@@ -7,24 +7,30 @@ import { paragraph } from './paragraph.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
-  ['https://www.paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
   ['https://paragraph.com/@alice/feed', { key: 'paragraph:blog' }],
   ['https://paragraph.com/@alice/rss', { key: 'paragraph:blog' }],
   ['https://paragraph.com/api/blogs/rss/@alice', { key: 'paragraph:blog' }],
   ['https://paragraph.com/api/blogs/rss/%40alice', { key: 'paragraph:blog' }],
-  ['https://www.paragraph.com/api/blogs/rss/@alice', { key: 'paragraph:blog' }],
   ['https://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
   ['http://api.paragraph.com/blogs/rss/@alice', { key: 'paragraph:blog' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.paragraph.com/@alice/rss.xml', { key: 'paragraph:blog' }],
+  ['https://www.paragraph.com/api/blogs/rss/@alice', { key: 'paragraph:blog' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://paragraph.com/@alice/feed', 'https://paragraph.com/@alice/rss.xml'],
   ['https://paragraph.com/@alice/rss', 'https://paragraph.com/@alice/rss.xml'],
   ['https://paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
-  ['https://www.paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
-  ['https://www.paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
   ['http://paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
   ['http://api.paragraph.com/blogs/rss/@alice', 'https://api.paragraph.com/blogs/rss/@alice'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.paragraph.com/api/blogs/rss/@alice', 'https://paragraph.com/@alice/rss.xml'],
+  ['https://www.paragraph.com/@alice/rss.xml', 'https://paragraph.com/@alice/rss.xml'],
 ]
 
 const feedLeftAloneUrls = ['https://api.paragraph.com/blogs/rss/@alice/']
@@ -32,8 +38,11 @@ const feedLeftAloneUrls = ['https://api.paragraph.com/blogs/rss/@alice/']
 const pageCases: Array<PageCase> = [
   ['https://paragraph.com/@example', 'blog', { username: 'example' }],
   ['https://paragraph.com/@blog', 'blog', { username: 'blog' }],
-  ['https://www.paragraph.com/@user', 'blog', { username: 'user' }],
   ['https://paragraph.com/@optimism/some-post-slug', 'blog', { username: 'optimism' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.paragraph.com/@user', 'blog', { username: 'user' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -47,7 +56,10 @@ const refusedPageValues: Array<string> = [
 describe('paragraph', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = paragraph.feeds.readUrl(value)
+
       expect(paragraph.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -91,6 +103,12 @@ describe('paragraph', () => {
 
       expect(paragraph.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(paragraph.feeds.getFeedHint(value)).toEqual(expected)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -131,7 +149,10 @@ describe('paragraph', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = paragraph.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [paragraph])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep the linked feed already on its main URL', () => {
@@ -151,6 +172,12 @@ describe('paragraph', () => {
 
       expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [paragraph])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -159,10 +186,20 @@ describe('paragraph', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(paragraph.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = paragraph.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

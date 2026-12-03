@@ -71,7 +71,10 @@ const refusedRootPageValues: Array<string> = ['https://example.com/about/author/
 describe('hubspot', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = hubspot.feeds.readUrl(value)
+
       expect(hubspot.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed on a host that only looks regional', () => {
@@ -315,6 +318,7 @@ describe('hubspot', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(rootPageCases)(

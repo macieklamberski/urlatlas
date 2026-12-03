@@ -42,7 +42,10 @@ describe('feedburner', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = feedburner.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [feedburner])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a feed on feeds.feedburner.com under http', () => {

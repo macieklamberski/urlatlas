@@ -146,11 +146,6 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://onlinelibrary.wiley.com/toc/15406261/2025/80/1', 'wiley-journal', { code: '15406261' }],
   [
-    'https://www.nejm.org/TOC/evid/current',
-    'journal',
-    { host: 'www.nejm.org', code: 'evid', scheme: 'https' },
-  ],
-  [
     'https://www.tandfonline.com/journals/tprs20',
     'journal',
     { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'https' },
@@ -171,6 +166,14 @@ const pageCases: Array<PageCase> = [
     'http://www.tandfonline.com/toc/tprs20/current',
     'journal',
     { host: 'www.tandfonline.com', code: 'tprs20', scheme: 'http' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://www.nejm.org/TOC/evid/current',
+    'journal',
+    { host: 'www.nejm.org', code: 'evid', scheme: 'https' },
   ],
 ]
 
@@ -213,13 +216,19 @@ describe('atypon', () => {
 
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = atypon.feeds.readUrl(value)
+
       expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedHostCases)('should return the RSS 1.0 journal hint of %s', (value) => {
+      const exactRead = atypon.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'atypon:journal', format: 'rdf' }
 
       expect(atypon.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a journal page', () => {
@@ -449,7 +458,10 @@ describe('atypon', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = atypon.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [atypon])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a journal feed already on its main URL', () => {
@@ -495,6 +507,7 @@ describe('atypon', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -507,6 +520,15 @@ describe('atypon', () => {
 
       expect(page?.key).toBe('wiley-journal')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = atypon.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

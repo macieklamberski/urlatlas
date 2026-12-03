@@ -31,6 +31,19 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://example.alloforum.com/sample-topic-t123-1.html',
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
+  ],
+  [
+    'http://1234.alloforum.com/',
+    'forum',
+    { scheme: 'http', forum: '1234', domain: 'alloforum.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
     'https://example.alloforum.com/sample-C12-1.html',
     'category',
     {
@@ -56,16 +69,6 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
-  [
-    'https://example.alloforum.com/sample-topic-t123-1.html',
-    'forum',
-    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
-  ],
-  [
-    'http://1234.alloforum.com/',
-    'forum',
-    { scheme: 'http', forum: '1234', domain: 'alloforum.com' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -79,7 +82,10 @@ const refusedPageValues: Array<string> = [
 describe('alloforum', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = alloforum.feeds.readUrl(value)
+
       expect(alloforum.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return the subcategory hint for a subcategory with a hyphenated slug', () => {
@@ -282,10 +288,20 @@ describe('alloforum', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(alloforum.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = alloforum.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

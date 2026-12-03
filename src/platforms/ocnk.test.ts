@@ -49,12 +49,15 @@ const feedMainUrls = ['https://example.ocnk.net/rss/rss.php', 'http://example.oc
 describe('ocnk', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the products hint of %s', (value) => {
+      const exactRead = ocnk.feeds.readUrl(value)
+
       const expected: FeedHint = {
         key: 'ocnk:products',
         format: 'rdf',
       }
 
       expect(ocnk.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a product page', () => {
@@ -141,7 +144,10 @@ describe('ocnk', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = ocnk.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [ocnk])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -155,6 +161,7 @@ describe('ocnk', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -167,6 +174,7 @@ describe('ocnk', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read a capitalized route word as a lenient match', () => {

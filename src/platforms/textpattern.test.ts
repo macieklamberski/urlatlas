@@ -37,11 +37,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', category: 'News Items' },
   ],
   [
-    'https://example.com/Category/news',
-    'category',
-    { category: 'news', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/index.php?c=news',
     'category',
     { scheme: 'https', host: 'example.com', category: 'news' },
@@ -65,6 +60,14 @@ const pageCases: Array<PageCase> = [
     'https://example.com/file_download/3/notes.zip',
     'download',
     { scheme: 'https', host: 'example.com', id: '3' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/Category/news',
+    'category',
+    { category: 'news', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -346,6 +349,7 @@ describe('textpattern', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read a page under a site root on a sub-path', () => {
@@ -380,6 +384,22 @@ describe('textpattern', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.readUrl(
+            value,
+            options,
+          )
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

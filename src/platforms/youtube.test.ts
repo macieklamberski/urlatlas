@@ -13,7 +13,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'youtube:all' },
   ],
   ['https://www.youtube.com/feeds/videos.xml?user=alice', { key: 'youtube:all' }],
-  ['http://youtube.com/feeds/videos.xml?user=alice', { key: 'youtube:all' }],
   [
     'https://www.youtube.com/feeds/videos.xml?playlist_id=OLAK5uy_aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456',
     { key: 'youtube:playlist' },
@@ -62,6 +61,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://www.youtube.com/feeds/videos.xml?playlist_id=UUMVaBcDeFgHiJkLmNoPqRsTuV',
     { key: 'youtube:member-live' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://youtube.com/feeds/videos.xml?user=alice', { key: 'youtube:all' }],
 ]
 
 const feedUploadsPlaylistCases: Array<[YoutubeKey, string, string]> = [
@@ -114,11 +117,14 @@ const feedUploadsPlaylistCases: Array<[YoutubeKey, string, string]> = [
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'https://youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+    'http://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
     'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'http://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
+    'https://youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
     'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV',
   ],
   [
@@ -163,11 +169,6 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://youtube.com/User/bob', 'other', { scheme: 'https', host: 'youtube.com' }],
   ['https://youtube.com/C/alice', 'other', { scheme: 'https', host: 'youtube.com' }],
-  [
-    'https://youtube.com/watch/?v=abc123&list=PL1',
-    'watch',
-    { scheme: 'https', host: 'youtube.com', videoId: 'abc123', list: 'PL1' },
-  ],
   [
     'https://youtube.com/watch?v=abc123&list=PL1&listType=playlist',
     'watch',
@@ -228,7 +229,6 @@ const pageCases: Array<PageCase> = [
     'other',
     { scheme: 'https', host: 'www.youtube.com' },
   ],
-  ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
   ['https://youtube.com/Live/abc123', 'other', { scheme: 'https', host: 'youtube.com' }],
   ['https://youtube.com/Shorts/abc123', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
@@ -242,6 +242,15 @@ const pageCases: Array<PageCase> = [
     'playlist',
     { scheme: 'https', host: 'www.youtube.com', list: 'PL1234567890' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://youtube.com/watch/?v=abc123&list=PL1',
+    'watch',
+    { scheme: 'https', host: 'youtube.com', videoId: 'abc123', list: 'PL1' },
+  ],
+  ['https://www.youtu.be/dQw4w9WgXcQ', 'watch', { scheme: 'https', videoId: 'dQw4w9WgXcQ' }],
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']
@@ -266,7 +275,10 @@ describe('isYoutubeFeedPlaylistId', () => {
 describe('youtube', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = youtube.feeds.readUrl(value)
+
       expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed without a channel or playlist', () => {
@@ -375,6 +387,12 @@ describe('youtube', () => {
         'https://youtube.com/Feeds/Videos.xml?playlist_id=PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012'
 
       expect(youtube.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(youtube.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -541,7 +559,10 @@ describe('youtube', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = youtube.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [youtube])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a channel feed already on its main URL', () => {
@@ -580,6 +601,12 @@ describe('youtube', () => {
 
       expect(getMainFeedUrl(value, [youtube])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [youtube])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -588,10 +615,20 @@ describe('youtube', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(youtube.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = youtube.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

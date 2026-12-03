@@ -7,9 +7,12 @@ import { redcircle } from './redcircle.js'
 
 const feedClaimValues: Array<string> = [
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
-  'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/',
   'http://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000?_gl=1*696p1f*_gcl_au*OTYz.',
+]
+
+const edgeFeedClaimValues: Array<string> = [
+  'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -49,9 +52,12 @@ const refusedPageValues: Array<string> = [
 describe('redcircle', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the show hint of %s', (value) => {
+      const exactRead = redcircle.feeds.readUrl(value)
+
       const expected: FeedHint = { key: 'redcircle:show' }
 
       expect(redcircle.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -88,6 +94,14 @@ describe('redcircle', () => {
       const value = 'https://feeds.redcircle.com/alice-show'
 
       expect(redcircle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimValues)('should return the show hint of %s', (value) => {
+        const expected: FeedHint = { key: 'redcircle:show' }
+
+        expect(redcircle.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -164,6 +178,7 @@ describe('redcircle', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

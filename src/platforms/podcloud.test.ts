@@ -8,14 +8,20 @@ import { podcloud } from './podcloud.js'
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
   ['http://alice-podcast.lepodcast.fr/rss', { key: 'podcloud:podcast' }],
-  ['https://alice-podcast.lepodcast.fr/rss/', { key: 'podcloud:podcast' }],
   ['https://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
   ['http://alice-podcast.lepodcast.fr/feed', { key: 'podcloud:podcast' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice-podcast.lepodcast.fr/rss/', { key: 'podcloud:podcast' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.lepodcast.fr/feed', 'https://alice-podcast.lepodcast.fr/rss'],
   ['http://alice-podcast.lepodcast.fr/feed', 'http://alice-podcast.lepodcast.fr/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice-podcast.lepodcast.fr/rss/', 'https://alice-podcast.lepodcast.fr/rss'],
   ['https://alice-podcast.lepodcast.fr/feed/', 'https://alice-podcast.lepodcast.fr/rss'],
 ]
@@ -42,7 +48,10 @@ const refusedPageValues: Array<string> = [
 describe('podcloud', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = podcloud.feeds.readUrl(value)
+
       expect(podcloud.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for an episode page', () => {
@@ -85,6 +94,12 @@ describe('podcloud', () => {
       const value = 'https://example.com/rss'
 
       expect(podcloud.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(podcloud.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -140,7 +155,10 @@ describe('podcloud', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = podcloud.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [podcloud])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should keep a podcast feed already on its main URL', () => {
@@ -160,6 +178,12 @@ describe('podcloud', () => {
 
       expect(getMainFeedUrl(value, [podcloud])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [podcloud])).toBe(expected)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -168,6 +192,7 @@ describe('podcloud', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

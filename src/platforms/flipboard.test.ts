@@ -7,7 +7,6 @@ import { flipboard } from './flipboard.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://flipboard.com/@BobWrites.rss', { key: 'flipboard:profile' }],
-  ['https://www.flipboard.com/@AliceDrives.rss', { key: 'flipboard:profile' }],
   ['http://flipboard.com/@AliceDrives.rss', { key: 'flipboard:profile' }],
   [
     'https://flipboard.com/@davesaves/quiet-coastal-towns-worth-a-long-weekend-m7q2xk9vd4rt8bn3.rss',
@@ -20,9 +19,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://flipboard.com/topic/africanculture.rss', { key: 'flipboard:topic' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.flipboard.com/@AliceDrives.rss', { key: 'flipboard:profile' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://www.flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
   ['http://flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.flipboard.com/@AliceDrives.rss', 'https://flipboard.com/@AliceDrives.rss'],
 ]
 
 const feedMainUrls = [
@@ -34,15 +40,11 @@ const feedMainUrls = [
 const feedLeftAloneUrls = ['https://flipboard.com/@BobWrites', 'https://example.com/@BobWrites.rss']
 
 const pageCases: Array<PageCase> = [
-  ['https://flipboard.com/Topic/technology', 'topic', { topic: 'technology' }],
   ['https://flipboard.com/@example', 'profile', { username: 'example' }],
-  ['https://flipboard.com/@example/', 'profile', { username: 'example' }],
-  ['https://www.flipboard.com/@example', 'profile', { username: 'example' }],
   ['https://flipboard.com/@ExampleNews', 'profile', { username: 'ExampleNews' }],
   ['https://flipboard.com/@example/followers', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/following', 'profile', { username: 'example' }],
   ['https://flipboard.com/@example/magazines', 'profile', { username: 'example' }],
-  ['https://flipboard.com/@example/Followers', 'profile', { username: 'example' }],
   [
     'https://flipboard.com/@example/business-arsskhdiz',
     'magazine',
@@ -54,6 +56,13 @@ const pageCases: Array<PageCase> = [
     { username: 'example', magazine: 'the-fight-against-racism-1hgl9qashpnbq7av' },
   ],
   ['https://flipboard.com/topic/technology', 'topic', { topic: 'technology' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://flipboard.com/Topic/technology', 'topic', { topic: 'technology' }],
+  ['https://flipboard.com/@example/', 'profile', { username: 'example' }],
+  ['https://www.flipboard.com/@example', 'profile', { username: 'example' }],
+  ['https://flipboard.com/@example/Followers', 'profile', { username: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -71,7 +80,10 @@ const refusedPageValues: Array<string> = [
 describe('flipboard', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = flipboard.feeds.readUrl(value)
+
       expect(flipboard.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a profile page', () => {
@@ -128,6 +140,12 @@ describe('flipboard', () => {
       const value = 'https://flipboard.com/Topic/aiart.rss'
 
       expect(flipboard.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expect(flipboard.feeds.getFeedHint(value)).toEqual(expected)
+      })
     })
   })
 
@@ -188,11 +206,17 @@ describe('flipboard', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = flipboard.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = flipboard.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [flipboard])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -204,6 +228,12 @@ describe('flipboard', () => {
       const expected = 'https://flipboard.com/@BobWrites.rss'
 
       expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [flipboard])).toBe(expected)
+      })
     })
   })
 
@@ -221,10 +251,20 @@ describe('flipboard', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(flipboard.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = flipboard.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 })

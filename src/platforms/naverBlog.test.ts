@@ -88,6 +88,9 @@ const pageCases: Array<PageCase> = [
     'post',
     { host: 'blog.naver.com', blogId: 'prologue', logNo: '223000000000', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://blog.naver.com/prologue/',
     'blog',
@@ -108,7 +111,10 @@ const refusedPageValues: Array<string> = [
 describe('naverBlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = naverBlog.feeds.readUrl(value)
+
       expect(naverBlog.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -281,11 +287,17 @@ describe('naverBlog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = naverBlog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [naverBlog])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = naverBlog.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [naverBlog])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -311,6 +323,7 @@ describe('naverBlog', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -323,6 +336,15 @@ describe('naverBlog', () => {
 
       expect(page?.key).toBe('post')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = naverBlog.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 

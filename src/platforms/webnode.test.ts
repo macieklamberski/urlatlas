@@ -56,7 +56,6 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
   ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
-  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
   ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],
   [
     'https://alice-smith.webnode.cz/archive/news/',
@@ -70,6 +69,10 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
+]
+
 const feedMainUrls = [
   'https://example.webnode.page/rss/all.xml',
   'http://example.webnode.page/rss/all.xml',
@@ -79,7 +82,10 @@ const feedMainUrls = [
 describe('webnode', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = webnode.feeds.readUrl(value)
+
       expect(webnode.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a page on a site subdomain', () => {
@@ -207,7 +213,10 @@ describe('webnode', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = webnode.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [webnode])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
@@ -236,6 +245,7 @@ describe('webnode', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(rootPageCases)(
@@ -246,7 +256,21 @@ describe('webnode', () => {
 
         expect(page?.key).toBe(key)
         expect(page?.values).toEqual(params)
+        expect(page?.isLenientMatch).not.toBe(true)
       },
     )
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          const options = { base: [] }
+          const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
+    })
   })
 })

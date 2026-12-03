@@ -69,16 +69,19 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   ['https://example.org/mot7.html', 'keyword', { id: '7', scheme: 'https', host: 'example.org' }],
   ['https://example.org/auteur4.html', 'author', { id: '4', scheme: 'https', host: 'example.org' }],
-  [
-    'https://example.org/SPIP.php?Article12',
-    'article',
-    { id: '12', scheme: 'https', host: 'example.org' },
-  ],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/journal/',
     'home',
     { scheme: 'https', host: 'example.org', base: ['journal'] },
+  ],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.org/SPIP.php?Article12',
+    'article',
+    { id: '12', scheme: 'https', host: 'example.org' },
   ],
 ]
 
@@ -241,6 +244,7 @@ describe('spip', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it('should read an article of letters as no article', () => {
@@ -255,6 +259,19 @@ describe('spip', () => {
       const options = { base: [] }
 
       expect(spip.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          const options = { isAnyHost: true }
+          const page: UrlMatch<string, UrlRow> | undefined = spip.pages.readUrl(value, options)
+
+          expect(page?.key).toBe(key)
+          expect(page?.values).toEqual(params)
+        },
+      )
     })
   })
 })

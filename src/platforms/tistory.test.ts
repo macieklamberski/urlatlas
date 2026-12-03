@@ -16,6 +16,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.tistory.com/feed', 'https://alice.tistory.com/rss'],
   ['http://alice.tistory.com/feed', 'http://alice.tistory.com/rss'],
   ['https://alice.tistory.com/index.xml', 'https://alice.tistory.com/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.tistory.com/rss/', 'https://alice.tistory.com/rss'],
 ]
 
@@ -48,9 +51,12 @@ const refusedPageValues: Array<string> = [
 describe('tistory', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the blog hint of %s', (value) => {
+      const exactRead = tistory.feeds.readUrl(value)
+
       const expected = { key: 'tistory:blog' }
 
       expect(tistory.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a post page', () => {
@@ -137,15 +143,27 @@ describe('tistory', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = tistory.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [tistory])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = tistory.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [tistory])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [tistory])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expect(getMainFeedUrl(value, [tistory])).toBe(expected)
+      })
     })
   })
 
@@ -155,6 +173,7 @@ describe('tistory', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

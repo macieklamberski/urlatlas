@@ -59,11 +59,6 @@ const pageCases: Array<PageCase> = [
     { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
   ],
   [
-    'https://ameblo.jp/P/Embed/alice/Image-12345678901-12345678901.html',
-    'blog',
-    { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
-  ],
-  [
     'https://www.ameblo.jp/shibuya',
     'blog',
     { host: 'www.ameblo.jp', username: 'shibuya', scheme: 'https' },
@@ -74,6 +69,14 @@ const pageCases: Array<PageCase> = [
     { host: 'ameblo.jp', username: 'Shibuya', scheme: 'https' },
   ],
   ['http://ameblo.jp/shibuya', 'blog', { host: 'ameblo.jp', username: 'shibuya', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://ameblo.jp/P/Embed/alice/Image-12345678901-12345678901.html',
+    'blog',
+    { host: 'ameblo.jp', username: 'alice', image: '12345678901-12345678901', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -87,7 +90,10 @@ const refusedPageValues: Array<string> = [
 describe('ameblo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      const exactRead = ameblo.feeds.readUrl(value)
+
       expect(ameblo.feeds.getFeedHint(value)).toEqual(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a blog page', () => {
@@ -206,11 +212,17 @@ describe('ameblo', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      const exactRead = ameblo.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [ameblo])).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      const exactRead = ameblo.feeds.readUrl(value)
+
       expect(getMainFeedUrl(value, [ameblo])).toBe(value)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -224,6 +236,7 @@ describe('ameblo', () => {
 
       expect(page?.key).toBe(key)
       expect(page?.values).toEqual(params)
+      expect(page?.isLenientMatch).not.toBe(true)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -236,6 +249,15 @@ describe('ameblo', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        const page: UrlMatch<string, UrlRow> | undefined = ameblo.pages.readUrl(value)
+
+        expect(page?.key).toBe(key)
+        expect(page?.values).toEqual(params)
+      })
     })
   })
 
