@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { PageCase, PlayerCase, PlayerMainUrlCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { megaphone } from './megaphone.js'
 
 const feedClaimValues: Array<string> = [
@@ -39,6 +39,57 @@ const refusedPageValues: Array<string> = [
   'https://example.com/?p=ABC1234567890',
   'https://example.com/',
   'not-a-url',
+]
+
+const playerCases: Array<PlayerCase> = [
+  ['https://playlist.megaphone.fm/?e=AUDD4761726018', 'episode', { episodeId: 'AUDD4761726018' }],
+  ['https://playlist.megaphone.fm?e=AUDD4761726018', 'episode', { episodeId: 'AUDD4761726018' }],
+  [
+    'https://playlist.megaphone.fm/?e=FOXM4466927623&start=4580',
+    'episode',
+    { episodeId: 'FOXM4466927623', start: '4580' },
+  ],
+  ['https://player.megaphone.fm/?e=VMP9785445903', 'episode', { episodeId: 'VMP9785445903' }],
+  ['https://player.megaphone.fm/VMP9785445903', 'episode', { episodeId: 'VMP9785445903' }],
+  ['https://playlist.megaphone.fm/?p=NSM7546490835', 'playlist', { showId: 'NSM7546490835' }],
+  ['https://playlist.megaphone.fm/?p=sciencevs', 'playlist', { showId: 'sciencevs' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://player.megaphone.fm/ATL3525134210/', 'episode', { episodeId: 'ATL3525134210' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://playlist.megaphone.fm/?e=510310',
+  'https://playlist.megaphone.fm/?e=glt2131296942',
+  'https://playlist.megaphone.fm/?light=true',
+  'https://playlist.megaphone.fm/?x=ABC123',
+  'https://player.megaphone.fm/settings',
+  'https://player.megaphone.fm/VMP9785445903/extra',
+  'https://player.megaphone.fm/x/VMP9785445903',
+  'https://dcs.megaphone.fm/NPR9963319425.mp3?e=nx-s1-5501163&p=510310',
+  'https://traffic.megaphone.fm/cover.png?p=NSM7546490835',
+  'https://megaphone.fm.evil.test/?e=AUDD4761726018',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://playlist.megaphone.fm?e=FOXM4466927623&start=4580&utm_source=newsletter',
+    'https://playlist.megaphone.fm/?e=FOXM4466927623&start=4580',
+  ],
+  ['https://player.megaphone.fm/VMP9785445903', 'https://playlist.megaphone.fm/?e=VMP9785445903'],
+  [
+    'https://player.megaphone.fm/?e=VMP9785445903',
+    'https://playlist.megaphone.fm/?e=VMP9785445903',
+  ],
+  [
+    'https://playlist.megaphone.fm/?p=NSM7546490835&light=true',
+    'https://playlist.megaphone.fm/?p=NSM7546490835',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://player.megaphone.fm/ATL3525134210/', 'https://playlist.megaphone.fm/?e=ATL3525134210'],
 ]
 
 describe('megaphone', () => {
@@ -186,6 +237,30 @@ describe('megaphone', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(megaphone.pages, [value, key, params], true)
+      })
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(megaphone.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(megaphone.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(megaphone.embeds, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(megaphone.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(megaphone.embeds, [value, expected], true)
       })
     })
   })

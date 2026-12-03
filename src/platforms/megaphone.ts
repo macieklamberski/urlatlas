@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -22,6 +23,27 @@ const pages = pageRows([
   { key: 'episode', main: 'https://player.megaphone.fm/{episodeId}' },
 ])
 
+// The playlist host plays an episode named in `e` and a show named in `p`, from where it starts.
+// The legacy player plays an episode named in `e` or in its path.
+const embeds = pageRows([
+  {
+    key: 'episode',
+    main: 'https://playlist.megaphone.fm/?e={episodeId}{&start}',
+    aliases: [
+      'https://player.megaphone.fm/?e={episodeId}{&start}',
+      'https://player.megaphone.fm/{episodeId}{?start}',
+    ],
+  },
+  { key: 'playlist', main: 'https://playlist.megaphone.fm/?p={showId}{&start}' },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  checks,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
 export const megaphone = definePlatform({
   hosts,
   feeds: defineFeedUrls('megaphone', feeds, { checks, lenient: { trailingSlash: true } }),
@@ -29,4 +51,5 @@ export const megaphone = definePlatform({
     checks,
     lenient: { textCase: true, trailingSlash: true },
   }),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })
