@@ -27,8 +27,9 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 // A channel outside [\w-], such as news.tv, has no /rss/channel/ feed: it answers 404.
 const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
 
-// A share URL appends `_` and a title slug to an id, and an id has no `_`.
-const videoIdRegex = /^[^_]+$/
+// A share URL appends `_` and a title slug to an id, and an id has no `_`. An old Flash player
+// URL glues its query onto the id with `&` and no `?`, so an id has no `&` either.
+const videoIdRegex = /^[^_&]+$/
 
 const embedChecks = { language: isLocaleOrRegion, id: videoIdRegex }
 
@@ -128,6 +129,7 @@ const embeds = pageRows([
       `{scheme}://{host}/embed/{language}/video/{id}${videoQuery}`,
       `{scheme}://{host}/swf/{id}${videoQuery}`,
       `{scheme}://{host}/swf/video/{id}${videoQuery}`,
+      '{scheme}://{host}/swf/{id}&{settings}',
       `{scheme}://{host}/embed?video={id}${videoAltQuery}`,
       `{scheme}://{host}/video/{id}_{slug}${videoQuery}`,
       `{scheme}://{host}/video/{id}${videoQuery}`,
