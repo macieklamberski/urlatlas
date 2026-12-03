@@ -16,6 +16,6 @@ const pages = pageRows([])
 
 export const podhome = definePlatform({
   hosts,
-  feeds: defineFeedUrls('podhome', feeds, { checks }),
+  feeds: defineFeedUrls('podhome', feeds, { checks, lenient: { textCase: true } }),
   pages: definePageUrls(pages, { checks }),
 })
