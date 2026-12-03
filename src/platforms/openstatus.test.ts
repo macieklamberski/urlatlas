@@ -44,9 +44,9 @@ const refusedPageValues: Array<string> = [
 
 describe('openstatus', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(openstatus, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(openstatus, [value, expected], false)
+    })
 
     it('should return undefined for a page on a status page subdomain', () => {
       const value = 'https://example.openstatus.dev/events'
@@ -91,9 +91,9 @@ describe('openstatus', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(openstatus, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(openstatus, [value, expected], true)
+      })
     })
   })
 
@@ -152,9 +152,9 @@ describe('openstatus', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(openstatus, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(openstatus, [value, expected], false)
+    })
 
     it('should keep a feed on openstatus.dev over https', () => {
       const value = 'https://example.openstatus.dev/feed/rss'
@@ -175,9 +175,9 @@ describe('openstatus', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(openstatus, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(openstatus, [value, expected], true)
+      })
     })
   })
 

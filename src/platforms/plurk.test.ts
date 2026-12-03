@@ -54,9 +54,9 @@ const refusedPageValues: Array<string> = [
 
 describe('plurk', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(plurk, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(plurk, [value, expected], false)
+    })
 
     it('should return undefined for a user page', () => {
       const value = 'https://www.plurk.com/alice'
@@ -96,9 +96,9 @@ describe('plurk', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(plurk, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(plurk, [value, expected], true)
+      })
     })
   })
 
@@ -153,9 +153,9 @@ describe('plurk', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(plurk, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(plurk, [value, expected], false)
+    })
 
     it('should keep a plurks feed already on its main URL', () => {
       const value = 'https://www.plurk.com/alice.xml'
@@ -176,16 +176,16 @@ describe('plurk', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(plurk, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(plurk, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(plurk.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(plurk.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(plurk.pages.readUrl(value)).toBeUndefined()
@@ -200,9 +200,9 @@ describe('plurk', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(plurk.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(plurk.pages, [value, key, params], true)
+      })
     })
   })
 })

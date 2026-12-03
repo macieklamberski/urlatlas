@@ -62,9 +62,9 @@ const refusedPageValues: Array<string> = [
 
 describe('eklablog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(eklablog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(eklablog, [value, expected], false)
+    })
 
     it('should return undefined for a blog page', () => {
       const value = 'https://alice.eklablog.com/critique-en-serie-a129920826'
@@ -109,9 +109,9 @@ describe('eklablog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(eklablog, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(eklablog, [value, expected], true)
+      })
     })
   })
 
@@ -170,17 +170,17 @@ describe('eklablog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(eklablog, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(eklablog, [value, value], false)
+    })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [eklablog])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(eklablog, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(eklablog, [value, expected], false)
+    })
 
     it('should drop www in front of a blog under http', () => {
       const value = 'http://www.alice.eklablog.com/rss'
@@ -190,16 +190,16 @@ describe('eklablog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(eklablog, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(eklablog, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(eklablog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(eklablog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(eklablog.pages.readUrl(value)).toBeUndefined()

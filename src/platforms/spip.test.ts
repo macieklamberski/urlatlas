@@ -238,9 +238,9 @@ describe('spip', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(spip.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(spip.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should read an article of letters as no article', () => {
       const value = 'https://example.org/spip.php?page=article&id_article=latest'
@@ -259,8 +259,9 @@ describe('spip', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) =>
-          expectRead(spip.pages, [value, key, params], true, { isAnyHost: true }),
+        (value, key, params) => {
+          expectRead(spip.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
     })
   })

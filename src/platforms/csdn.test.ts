@@ -128,9 +128,9 @@ describe('csdn', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(csdn, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(csdn, [value, expected], false)
+    })
 
     it('should keep a feed already on rss.csdn.net over https', () => {
       const value = 'https://rss.csdn.net/alice_dev/rss/map'
@@ -146,9 +146,9 @@ describe('csdn', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(csdn.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(csdn.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(csdn.pages.readUrl(value)).toBeUndefined()

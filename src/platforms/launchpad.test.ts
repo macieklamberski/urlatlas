@@ -139,9 +139,9 @@ describe('launchpad', () => {
   })
 
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(launchpad, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(launchpad, [value, expected], false)
+    })
 
     it('should return undefined for a project page', () => {
       const value = 'https://launchpad.net/example'
@@ -316,9 +316,9 @@ describe('launchpad', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should keep %s', (value) =>
-      expectMainFeedUrl(launchpad, [value, value], false),
-    )
+    it.each(feedMainUrlCases)('should keep %s', (value) => {
+      expectMainFeedUrl(launchpad, [value, value], false)
+    })
 
     it('should return undefined for a project page', () => {
       const value = 'https://launchpad.net/example'
@@ -328,9 +328,9 @@ describe('launchpad', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(launchpad.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(launchpad.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(launchpad.pages.readUrl(value)).toBeUndefined()
@@ -345,9 +345,9 @@ describe('launchpad', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(launchpad.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(launchpad.pages, [value, key, params], true)
+      })
     })
   })
 })

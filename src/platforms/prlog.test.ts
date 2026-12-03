@@ -146,9 +146,9 @@ describe('prlog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(prlog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(prlog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(prlog.pages.readUrl(value)).toBeUndefined()

@@ -47,9 +47,9 @@ const refusedPageValues: Array<string> = [
 
 describe('bangumi', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(bangumi, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(bangumi, [value, expected], false)
+    })
 
     it('should return undefined for a user page', () => {
       const value = 'https://bgm.tv/user/alice'
@@ -187,9 +187,9 @@ describe('bangumi', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(bangumi.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(bangumi.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bangumi.pages.readUrl(value)).toBeUndefined()
@@ -204,9 +204,9 @@ describe('bangumi', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(bangumi.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bangumi.pages, [value, key, params], true)
+      })
     })
   })
 })

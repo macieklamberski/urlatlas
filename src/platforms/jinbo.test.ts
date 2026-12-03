@@ -259,9 +259,9 @@ const refusedPageValues: Array<string> = [
 
 describe('jinbo', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(jinbo, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(jinbo, [value, expected], false)
+    })
 
     it('should return undefined for a blog page', () => {
       const value = 'https://blog.jinbo.net/bobworld'
@@ -461,9 +461,9 @@ describe('jinbo', () => {
       expect(getMainFeedUrl(value, [jinbo])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(jinbo, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(jinbo, [value, expected], false)
+    })
 
     it('should keep a posts feed already on its main URL', () => {
       const value = 'https://blog.jinbo.net/bobworld/rss'
@@ -491,9 +491,9 @@ describe('jinbo', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(jinbo.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(jinbo.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jinbo.pages.readUrl(value)).toBeUndefined()
@@ -508,9 +508,9 @@ describe('jinbo', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(jinbo.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(jinbo.pages, [value, key, params], true)
+      })
     })
   })
 })

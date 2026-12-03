@@ -134,9 +134,9 @@ describe('shopserve', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(shopserve.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(shopserve.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {
       const options = { isAnyHost: true }

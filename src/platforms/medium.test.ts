@@ -174,9 +174,9 @@ const refusedPageValues: Array<string> = [
 
 describe('medium', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(medium, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(medium, [value, expected], false)
+    })
 
     it('should return the posts hint and not the publication hint for a feed under an @ name', () => {
       const value = 'https://medium.com/feed/@carol'
@@ -265,9 +265,9 @@ describe('medium', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(medium, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(medium, [value, expected], true)
+      })
     })
   })
 
@@ -410,17 +410,17 @@ describe('medium', () => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(medium, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(medium, [value, expected], false)
+    })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(medium, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(medium, [value, value], false)
+    })
 
-    it.each(tenantFeedUrls)('should keep the subdomain feed %s', (value) =>
-      expectMainFeedUrl(medium, [value, value], false),
-    )
+    it.each(tenantFeedUrls)('should keep the subdomain feed %s', (value) => {
+      expectMainFeedUrl(medium, [value, value], false)
+    })
 
     it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
@@ -449,25 +449,25 @@ describe('medium', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(medium, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(medium, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(medium.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(medium.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(medium.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(medium.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(medium.pages, [value, key, params], true)
+      })
     })
   })
 

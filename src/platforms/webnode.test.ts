@@ -81,9 +81,9 @@ const feedMainUrls = [
 
 describe('webnode', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(webnode, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(webnode, [value, expected], false)
+    })
 
     it('should return undefined for a page on a site subdomain', () => {
       const value = 'https://example.webnode.page/blog/'
@@ -209,9 +209,9 @@ describe('webnode', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(webnode, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(webnode, [value, value], false)
+    })
 
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [webnode])).toBeUndefined()
@@ -234,18 +234,23 @@ describe('webnode', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(webnode.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(webnode.pages, [value, key, params], false)
+    })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(webnode.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(webnode.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     describe('edge spellings', () => {
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(webnode.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(webnode.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

@@ -137,9 +137,9 @@ const refusedPageValues: Array<string> = [
 
 describe('newswire', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(newswire, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(newswire, [value, expected], false)
+    })
 
     it('should return undefined for the front page of a newsroom', () => {
       const value = 'https://acme.newswire.com/'
@@ -202,9 +202,9 @@ describe('newswire', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(newswire, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(newswire, [value, expected], true)
+      })
     })
   })
 
@@ -347,18 +347,18 @@ describe('newswire', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(newswire.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(newswire.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(newswire.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(newswire.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(newswire.pages, [value, key, params], true)
+      })
     })
   })
 })

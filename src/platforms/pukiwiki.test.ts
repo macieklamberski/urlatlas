@@ -134,9 +134,9 @@ describe('pukiwiki', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(pukiwiki.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(pukiwiki.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }

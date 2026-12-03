@@ -302,9 +302,9 @@ const refusedAnyHostPageValues: Array<string> = [
 
 describe('squarespace', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(squarespace, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(squarespace, [value, expected], false)
+    })
 
     it.each(feedCustomDomainValues)(
       'should return undefined for %s on a custom domain',
@@ -380,9 +380,9 @@ describe('squarespace', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(squarespace, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(squarespace, [value, expected], true)
+      })
     })
   })
 
@@ -668,13 +668,13 @@ describe('squarespace', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(squarespace, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(squarespace, [value, value], false)
+    })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(squarespace, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(squarespace, [value, expected], false)
+    })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [squarespace])).toBeUndefined()
@@ -689,9 +689,9 @@ describe('squarespace', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(squarespace.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(squarespace.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {
       const options = { isAnyHost: true }
@@ -715,8 +715,9 @@ describe('squarespace', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) =>
-          expectRead(squarespace.pages, [value, key, params], true, { isAnyHost: true }),
+        (value, key, params) => {
+          expectRead(squarespace.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
     })
   })

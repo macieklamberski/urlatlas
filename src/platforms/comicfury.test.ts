@@ -93,9 +93,9 @@ const refusedPageValues: Array<string> = [
 
 describe('comicfury', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(comicfury, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(comicfury, [value, expected], false)
+    })
 
     it('should return undefined for a comic page', () => {
       const value = 'https://alice.thecomicseries.com/comics/1'
@@ -184,9 +184,9 @@ describe('comicfury', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(comicfury, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(comicfury, [value, expected], true)
+      })
     })
   })
 
@@ -291,9 +291,9 @@ describe('comicfury', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(comicfury, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(comicfury, [value, expected], false)
+    })
 
     it('should keep a reader feed already on its main URL', () => {
       const value = 'https://comicfury.com/read/alice/rss'
@@ -340,16 +340,16 @@ describe('comicfury', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(comicfury, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(comicfury, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(comicfury.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(comicfury.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(comicfury.pages.readUrl(value)).toBeUndefined()
@@ -364,9 +364,9 @@ describe('comicfury', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(comicfury.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(comicfury.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -78,9 +78,9 @@ const refusedPageValues: Array<string> = [
 
 describe('libsyn', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(libsyn, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(libsyn, [value, expected], false)
+    })
 
     it('should return undefined for a podcast page', () => {
       const value = 'https://alice.libsyn.com/website'
@@ -167,9 +167,9 @@ describe('libsyn', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(libsyn, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(libsyn, [value, expected], true)
+      })
     })
   })
 
@@ -284,9 +284,9 @@ describe('libsyn', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(libsyn, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(libsyn, [value, expected], false)
+    })
 
     it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.libsyn.com/12345/rss'
@@ -333,9 +333,9 @@ describe('libsyn', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(libsyn.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(libsyn.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(libsyn.pages.readUrl(value)).toBeUndefined()

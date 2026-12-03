@@ -106,9 +106,9 @@ const refusedPageValues: Array<string> = [
 
 describe('hautetfort', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(hautetfort, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(hautetfort, [value, expected], false)
+    })
 
     it('should return undefined for a category page', () => {
       const value = 'http://alice.hautetfort.com/histoire/'
@@ -236,9 +236,9 @@ describe('hautetfort', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(hautetfort, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(hautetfort, [value, value], false)
+    })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hautetfort])).toBeUndefined()
@@ -246,9 +246,9 @@ describe('hautetfort', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(hautetfort.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(hautetfort.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hautetfort.pages.readUrl(value)).toBeUndefined()
@@ -269,9 +269,9 @@ describe('hautetfort', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(hautetfort.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(hautetfort.pages, [value, key, params], true)
+      })
     })
   })
 })

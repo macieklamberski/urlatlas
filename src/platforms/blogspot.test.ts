@@ -376,9 +376,9 @@ describe('blogspot', () => {
       expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(blogspot, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(blogspot, [value, expected], false)
+    })
 
     it('should return undefined for a feed on the apex', () => {
       const value = 'https://blogspot.com/feeds/posts/default'
@@ -573,9 +573,9 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(blogspot, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(blogspot, [value, expected], false)
+    })
 
     it('should keep a feed already on blogspot.com over https', () => {
       const value = 'https://example.blogspot.com/feeds/posts/default'
@@ -641,17 +641,17 @@ describe('blogspot', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(blogspot.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(blogspot.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(blogspot.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(blogspot.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(blogspot.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }

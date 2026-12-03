@@ -55,9 +55,9 @@ const refusedPageValues: Array<string> = [
 
 describe('paragraph', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(paragraph, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(paragraph, [value, expected], false)
+    })
 
     it('should return undefined for a blog page', () => {
       const value = 'https://paragraph.com/@alice'
@@ -102,9 +102,9 @@ describe('paragraph', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(paragraph, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(paragraph, [value, expected], true)
+      })
     })
   })
 
@@ -145,9 +145,9 @@ describe('paragraph', () => {
       expect(getMainFeedUrl(value, [paragraph])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(paragraph, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(paragraph, [value, expected], false)
+    })
 
     it('should keep the linked feed already on its main URL', () => {
       const value = 'https://paragraph.com/@alice/rss.xml'
@@ -168,25 +168,25 @@ describe('paragraph', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(paragraph, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(paragraph, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(paragraph.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(paragraph.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(paragraph.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(paragraph.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(paragraph.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -530,9 +530,9 @@ const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('ning', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(ning, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(ning, [value, expected], false)
+    })
 
     it('should return undefined for a topic page', () => {
       const value = 'https://example.ning.com/forum/topics/tour-and-travel'
@@ -631,9 +631,9 @@ describe('ning', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(ning, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ning, [value, expected], true)
+      })
     })
   })
 
@@ -781,9 +781,9 @@ describe('ning', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(ning, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(ning, [value, expected], false)
+    })
 
     it('should keep a topic feed already on its main URL', () => {
       const value = 'https://example.ning.com/forum/topics/tour-and-travel?feed=yes&xn_auth=no'
@@ -832,9 +832,9 @@ describe('ning', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(ning.pages, [value, key, params], false, { base: [] }),
-    )
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      expectRead(ning.pages, [value, key, params], false, { base: [] })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }

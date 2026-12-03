@@ -71,9 +71,9 @@ const refusedPageValues: Array<string> = [
 
 describe('observable', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(observable, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(observable, [value, expected], false)
+    })
 
     it('should return undefined for a profile page', () => {
       const value = 'https://observablehq.com/@alice'
@@ -119,9 +119,9 @@ describe('observable', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(observable, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(observable, [value, expected], false)
+    })
 
     it('should keep a feed already on the api host over https', () => {
       const value = 'https://api.observablehq.com/documents/@alice.rss'
@@ -207,18 +207,18 @@ describe('observable', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(observable.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(observable.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(observable.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(observable.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(observable.pages, [value, key, params], true)
+      })
     })
   })
 

@@ -337,12 +337,15 @@ describe('typecho', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(typecho.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(typecho.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(typecho.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(typecho.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it('should read a page under the root its assets name', () => {

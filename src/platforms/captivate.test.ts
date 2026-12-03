@@ -78,9 +78,9 @@ const refusedPlayerValues: Array<string> = [
 
 describe('captivate', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(captivate, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(captivate, [value, expected], false)
+    })
 
     it('should return undefined for a show page', () => {
       const value = 'https://bobcast.captivate.fm/'
@@ -137,9 +137,9 @@ describe('captivate', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(captivate, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(captivate, [value, expected], true)
+      })
     })
   })
 
@@ -234,9 +234,9 @@ describe('captivate', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(captivate, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(captivate, [value, expected], false)
+    })
 
     it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://feeds.captivate.fm/bobcast/'
@@ -251,16 +251,16 @@ describe('captivate', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(captivate, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(captivate, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(captivate.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(captivate.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(captivate.pages.readUrl(value)).toBeUndefined()
@@ -268,9 +268,9 @@ describe('captivate', () => {
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
-      expectRead(captivate.embeds, [value, key, params], false),
-    )
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(captivate.embeds, [value, key, params], false)
+    })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(captivate.embeds.readUrl(value)).toBeUndefined()

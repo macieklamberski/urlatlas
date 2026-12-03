@@ -230,9 +230,9 @@ describe('mediawiki', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(mediawiki.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(mediawiki.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }

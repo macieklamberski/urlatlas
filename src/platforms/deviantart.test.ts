@@ -151,13 +151,13 @@ const refusedPageValues: Array<string> = [
 
 describe('deviantart', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(deviantart, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(deviantart, [value, expected], false)
+    })
 
-    it.each(feedEncodedCases)('should return the hint of the encoded %s', (value, expected) =>
-      expectFeedHint(deviantart, [value, expected], false),
-    )
+    it.each(feedEncodedCases)('should return the hint of the encoded %s', (value, expected) => {
+      expectFeedHint(deviantart, [value, expected], false)
+    })
 
     it.each(feedDeviationsSpellings)('should return the deviations hint for %s', (value) => {
       const exactRead = deviantart.feeds.readUrl(value)
@@ -389,9 +389,9 @@ describe('deviantart', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(deviantart, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(deviantart, [value, expected], false)
+    })
 
     it('should write a deviations feed as the table builds it as its main URL', () => {
       const value =
@@ -424,18 +424,18 @@ describe('deviantart', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(deviantart.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(deviantart.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(deviantart.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(deviantart.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(deviantart.pages, [value, key, params], true)
+      })
     })
   })
 

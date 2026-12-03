@@ -119,9 +119,9 @@ const refusedPageValues: Array<string> = [
 
 describe('ivoox', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(ivoox, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(ivoox, [value, expected], false)
+    })
 
     it.each(feedUnknownLocaleValues)('should return undefined for unknown locale %s', (value) => {
       expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
@@ -152,20 +152,20 @@ describe('ivoox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(ivoox, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ivoox, [value, expected], true)
+      })
     })
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(ivoox, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(ivoox, [value, expected], false)
+    })
 
-    it.each(feedMainValues)('should keep the main URL %s', (value) =>
-      expectMainFeedUrl(ivoox, [value, value], false),
-    )
+    it.each(feedMainValues)('should keep the main URL %s', (value) => {
+      expectMainFeedUrl(ivoox, [value, value], false)
+    })
 
     it('should return undefined for a podcast feed under a code that names no locale', () => {
       const value = 'https://www.ivoox.com/xx/example_fg_f12345_filtro_1.xml'
@@ -174,9 +174,9 @@ describe('ivoox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(ivoox, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(ivoox, [value, expected], true)
+      })
     })
   })
 
@@ -261,9 +261,9 @@ describe('ivoox', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(ivoox.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(ivoox.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ivoox.pages.readUrl(value)).toBeUndefined()
@@ -278,9 +278,9 @@ describe('ivoox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(ivoox.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ivoox.pages, [value, key, params], true)
+      })
     })
   })
 })

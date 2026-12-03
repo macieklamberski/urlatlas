@@ -75,9 +75,9 @@ const refusedPageValues: Array<string> = [
 
 describe('odoo', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(odoo, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(odoo, [value, expected], false)
+    })
 
     it('should return undefined for a feed under a prefix that names no language', () => {
       const value = 'https://acme.odoo.com/xx/blog/news-1/feed'
@@ -134,9 +134,9 @@ describe('odoo', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(odoo, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(odoo, [value, expected], true)
+      })
     })
   })
 
@@ -201,9 +201,9 @@ describe('odoo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(odoo, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(odoo, [value, expected], false)
+    })
 
     it('should keep a blog feed already on its main URL', () => {
       const value = 'https://acme.odoo.com/blog/news-1/feed'
@@ -236,16 +236,16 @@ describe('odoo', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(odoo, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(odoo, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(odoo.pages, [value, key, params], false, { base: [] }),
-    )
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      expectRead(odoo.pages, [value, key, params], false, { base: [] })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
@@ -265,7 +265,9 @@ describe('odoo', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(odoo.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(odoo.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

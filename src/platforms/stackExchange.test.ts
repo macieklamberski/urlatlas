@@ -105,9 +105,9 @@ const refusedPageValues: Array<string> = [
 
 describe('stackExchange', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(stackExchange, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(stackExchange, [value, expected], false)
+    })
 
     it('should return undefined for the site feed on a nested subdomain', () => {
       const value = 'https://chat.music.meta.stackexchange.com/feeds'
@@ -172,9 +172,9 @@ describe('stackExchange', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(stackExchange, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(stackExchange, [value, expected], true)
+      })
     })
   })
 
@@ -376,9 +376,9 @@ describe('stackExchange', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(stackExchange, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(stackExchange, [value, expected], false)
+    })
 
     it('should write a tag feed by the tagnames query as its main URL', () => {
       const value = 'https://stackoverflow.com/feeds/tag?tagnames=javascript'
@@ -444,9 +444,9 @@ describe('stackExchange', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(stackExchange, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(stackExchange, [value, expected], true)
+      })
     })
   })
 
@@ -460,18 +460,18 @@ describe('stackExchange', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(stackExchange.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(stackExchange.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(stackExchange.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(stackExchange.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(stackExchange.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -124,9 +124,9 @@ describe('civicplus', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(civicplus.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(civicplus.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }
@@ -147,8 +147,9 @@ describe('civicplus', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s on any host as the %s page',
-        (value, key, params) =>
-          expectRead(civicplus.pages, [value, key, params], true, { isAnyHost: true }),
+        (value, key, params) => {
+          expectRead(civicplus.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
     })
   })

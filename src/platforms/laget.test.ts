@@ -82,9 +82,9 @@ const refusedPageValues: Array<string> = [
 
 describe('laget', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(laget, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(laget, [value, expected], false)
+    })
 
     it('should return undefined for a team page', () => {
       const value = 'https://www.laget.se/ExempelIF'
@@ -135,9 +135,9 @@ describe('laget', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(laget, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(laget, [value, expected], true)
+      })
     })
   })
 
@@ -146,9 +146,9 @@ describe('laget', () => {
       expect(getMainFeedUrl(value, [laget])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(laget, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(laget, [value, expected], false)
+    })
 
     it('should keep a team feed already on www.laget.se over https', () => {
       const value = 'https://www.laget.se/ExempelIF/Home/NewsRss'
@@ -169,9 +169,9 @@ describe('laget', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(laget, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(laget, [value, expected], true)
+      })
     })
   })
 
@@ -235,18 +235,18 @@ describe('laget', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(laget.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(laget.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(laget.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(laget.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(laget.pages, [value, key, params], true)
+      })
     })
   })
 })

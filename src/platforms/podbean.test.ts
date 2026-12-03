@@ -44,9 +44,9 @@ const refusedPageValues: Array<string> = [
 
 describe('podbean', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(podbean, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(podbean, [value, expected], false)
+    })
 
     it('should return undefined for a show page', () => {
       const value = 'https://carolcast.podbean.com/'
@@ -184,9 +184,9 @@ describe('podbean', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(podbean, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(podbean, [value, expected], false)
+    })
 
     it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://feed.podbean.com/carolcast/feed.xml'
@@ -214,9 +214,9 @@ describe('podbean', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(podbean.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(podbean.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podbean.pages.readUrl(value)).toBeUndefined()

@@ -74,9 +74,9 @@ const feedMainUrls = [
 
 describe('posthaven', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(posthaven, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(posthaven, [value, expected], false)
+    })
 
     it('should return undefined for a tag page', () => {
       const value = 'https://bob.posthaven.com/tag/webapp'
@@ -207,9 +207,9 @@ describe('posthaven', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(posthaven, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(posthaven, [value, value], false)
+    })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [posthaven])).toBeUndefined()
@@ -226,9 +226,9 @@ describe('posthaven', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(posthaven.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(posthaven.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(posthaven.pages.readUrl(value)).toBeUndefined()

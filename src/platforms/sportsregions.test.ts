@@ -95,9 +95,9 @@ const refusedEventsPageValues: Array<string> = [
 
 describe('sportsregions', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(sportsregions, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(sportsregions, [value, expected], false)
+    })
 
     it('should return undefined for a page of a club', () => {
       const value = 'https://example-club.sportsregions.fr/saison-2026-2027/actualites-du-club'
@@ -342,9 +342,9 @@ describe('sportsregions', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(sportsregions.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(sportsregions.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sportsregions.pages.readUrl(value)).toBeUndefined()

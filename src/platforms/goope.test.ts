@@ -133,9 +133,9 @@ const rootPageCases: Array<PageCase> = [
 
 describe('goope', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(goope, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(goope, [value, expected], false)
+    })
 
     it('should return undefined for a page of a free site', () => {
       const value = 'https://r.goope.jp/example/info/1234567'
@@ -292,9 +292,9 @@ describe('goope', () => {
       expect(getMainFeedUrl(value, [goope])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(goope, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(goope, [value, expected], false)
+    })
 
     it('should keep a news feed already on its main URL', () => {
       const value = 'https://r.goope.jp/example/feed.rss'
@@ -316,16 +316,19 @@ describe('goope', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(goope.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(goope.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(goope.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(goope.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(goope.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it('should read a capitalized route word', () => {

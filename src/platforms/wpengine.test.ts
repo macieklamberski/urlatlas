@@ -54,9 +54,9 @@ const refusedPageValues: Array<string> = [
 
 describe('wpengine', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the WordPress hint of %s', (value, expected) =>
-      expectFeedHint(wpengine, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the WordPress hint of %s', (value, expected) => {
+      expectFeedHint(wpengine, [value, expected], false)
+    })
 
     it('should return undefined for a plugin feed under the feed path', () => {
       const value = 'https://example.wpengine.com/feed/podcast/'
@@ -151,18 +151,18 @@ describe('wpengine', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(wpengine.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(wpengine.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wpengine.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(wpengine.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(wpengine.pages, [value, key, params], true)
+      })
     })
   })
 })

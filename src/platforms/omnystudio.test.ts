@@ -75,9 +75,9 @@ const refusedPageValues: Array<string> = [
 
 describe('omnystudio', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(omnystudio, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(omnystudio, [value, expected], false)
+    })
 
     it('should return undefined for a show page', () => {
       const value = 'https://omny.fm/shows/example-show'
@@ -123,9 +123,9 @@ describe('omnystudio', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(omnystudio, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(omnystudio, [value, expected], true)
+      })
     })
   })
 
@@ -177,9 +177,9 @@ describe('omnystudio', () => {
       expect(getMainFeedUrl(value, [omnystudio])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(omnystudio, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(omnystudio, [value, expected], false)
+    })
 
     it('should keep a show feed already on its main URL', () => {
       const value = 'https://omny.fm/shows/example-show/playlists/podcast.rss'
@@ -216,9 +216,9 @@ describe('omnystudio', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(omnystudio, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(omnystudio, [value, expected], true)
+      })
     })
   })
 
@@ -232,18 +232,18 @@ describe('omnystudio', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(omnystudio.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(omnystudio.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(omnystudio.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(omnystudio.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(omnystudio.pages, [value, key, params], true)
+      })
     })
   })
 })

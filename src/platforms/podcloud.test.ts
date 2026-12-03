@@ -47,9 +47,9 @@ const refusedPageValues: Array<string> = [
 
 describe('podcloud', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(podcloud, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(podcloud, [value, expected], false)
+    })
 
     it('should return undefined for an episode page', () => {
       const value = 'https://alice-podcast.lepodcast.fr/first-episode'
@@ -94,9 +94,9 @@ describe('podcloud', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(podcloud, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(podcloud, [value, expected], true)
+      })
     })
   })
 
@@ -151,9 +151,9 @@ describe('podcloud', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(podcloud, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(podcloud, [value, expected], false)
+    })
 
     it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://alice-podcast.lepodcast.fr/rss'
@@ -174,16 +174,16 @@ describe('podcloud', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(podcloud, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(podcloud, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(podcloud.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(podcloud.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podcloud.pages.readUrl(value)).toBeUndefined()

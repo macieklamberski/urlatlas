@@ -51,9 +51,9 @@ const refusedPageValues: Array<string> = [
 
 describe('velog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(velog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(velog, [value, expected], false)
+    })
 
     it('should return undefined for a profile page', () => {
       const value = 'https://velog.io/@alice_dev'
@@ -146,9 +146,9 @@ describe('velog', () => {
       expect(getMainFeedUrl(value, [velog])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(velog, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(velog, [value, expected], false)
+    })
 
     it('should keep a posts feed already on its main URL', () => {
       const value = 'https://v2.velog.io/rss/alice_dev'
@@ -176,18 +176,18 @@ describe('velog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(velog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(velog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(velog.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(velog.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(velog.pages, [value, key, params], true)
+      })
     })
   })
 

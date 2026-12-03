@@ -54,9 +54,9 @@ const refusedPageValues: Array<string> = [
 
 describe('podigee', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(podigee, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(podigee, [value, expected], false)
+    })
 
     it('should return undefined for a page of a show', () => {
       const value = 'https://alice.podigee.io/episodes'
@@ -113,9 +113,9 @@ describe('podigee', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(podigee, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(podigee, [value, expected], true)
+      })
     })
   })
 
@@ -207,9 +207,9 @@ describe('podigee', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(podigee, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(podigee, [value, value], false)
+    })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podigee])).toBeUndefined()
@@ -217,9 +217,9 @@ describe('podigee', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(podigee.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(podigee.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podigee.pages.readUrl(value)).toBeUndefined()

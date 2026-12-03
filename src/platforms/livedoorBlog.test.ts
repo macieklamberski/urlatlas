@@ -90,9 +90,9 @@ const refusedPageValues: Array<string> = [
 
 describe('livedoorBlog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(livedoorBlog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(livedoorBlog, [value, expected], false)
+    })
 
     it('should return undefined for a category page', () => {
       const value = 'https://example.blog.jp/archives/cat_184845.html'
@@ -211,9 +211,9 @@ describe('livedoorBlog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(livedoorBlog, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(livedoorBlog, [value, value], false)
+    })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livedoorBlog])).toBeUndefined()
@@ -221,9 +221,9 @@ describe('livedoorBlog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(livedoorBlog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(livedoorBlog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(livedoorBlog.pages.readUrl(value)).toBeUndefined()
@@ -238,9 +238,9 @@ describe('livedoorBlog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(livedoorBlog.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(livedoorBlog.pages, [value, key, params], true)
+      })
     })
   })
 })

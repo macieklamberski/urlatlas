@@ -82,9 +82,9 @@ const refusedPageValues: Array<string> = [
 
 describe('pchome', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(pchome, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(pchome, [value, expected], false)
+    })
 
     it('should return undefined for a paper page', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123'
@@ -198,9 +198,9 @@ describe('pchome', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(pchome, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(pchome, [value, expected], false)
+    })
 
     it('should keep a posts feed already on its main URL', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123/rss'
@@ -243,9 +243,9 @@ describe('pchome', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(pchome.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(pchome.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pchome.pages.readUrl(value)).toBeUndefined()

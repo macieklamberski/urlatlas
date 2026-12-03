@@ -103,9 +103,9 @@ const anyHostPageCases: Array<PageCase> = [
 
 describe('tender', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(tender, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(tender, [value, expected], false)
+    })
 
     it('should return undefined for a discussion page', () => {
       const value = 'https://alice.tenderapp.com/discussions/questions/123-printing'
@@ -340,13 +340,13 @@ describe('tender', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(tender.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(tender.pages, [value, key, params], false)
+    })
 
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(tender.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(tender.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should read a discussion under the root a settings script names', () => {
       const value = 'https://support.example.com/help/discussions/questions/123-printing'
@@ -371,9 +371,9 @@ describe('tender', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(tender.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(tender.pages, [value, key, params], true)
+      })
     })
   })
 })

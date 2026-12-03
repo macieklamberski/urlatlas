@@ -242,9 +242,9 @@ const refusedPageValues: Array<string> = [
 
 describe('bigcommerce', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(bigcommerce, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(bigcommerce, [value, expected], false)
+    })
 
     it('should return undefined for a store page', () => {
       const value = 'https://alice.mybigcommerce.com/shoes/'
@@ -320,9 +320,9 @@ describe('bigcommerce', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(bigcommerce, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(bigcommerce, [value, expected], true)
+      })
     })
   })
 
@@ -491,9 +491,9 @@ describe('bigcommerce', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(bigcommerce, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(bigcommerce, [value, expected], false)
+    })
 
     it('should keep an RSS feed already on its main URL', () => {
       const value = 'https://alice.mybigcommerce.com/rss.php?type=rss'
@@ -533,16 +533,16 @@ describe('bigcommerce', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(bigcommerce, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(bigcommerce, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(bigcommerce.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(bigcommerce.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }

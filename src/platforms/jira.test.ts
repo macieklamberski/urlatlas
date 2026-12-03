@@ -313,9 +313,9 @@ const edgeRootPageCases: Array<PageCase> = [
 
 describe('jira', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(jira, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(jira, [value, expected], false)
+    })
 
     it('should return the site hint for an empty key', () => {
       const value = 'https://acme.atlassian.net/activity?key='
@@ -398,13 +398,13 @@ describe('jira', () => {
       expect(getMainFeedUrl(value, [jira])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(jira, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(jira, [value, expected], false)
+    })
 
-    it.each(feedMainValues)('should keep the main URL %s', (value) =>
-      expectMainFeedUrl(jira, [value, value], false),
-    )
+    it.each(feedMainValues)('should keep the main URL %s', (value) => {
+      expectMainFeedUrl(jira, [value, value], false)
+    })
 
     it('should return undefined for a Data Center feed', () => {
       const value = 'https://jira.example.org/plugins/servlet/streams?key=ABC'
@@ -622,20 +622,23 @@ describe('jira', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(jira.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(jira.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jira.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(jira.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(jira.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(jira.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(jira.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it('should read a capitalized route word as a lenient match', () => {
@@ -650,13 +653,16 @@ describe('jira', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) =>
-          expectRead(jira.pages, [value, key, params], true, { isAnyHost: true }),
+        (value, key, params) => {
+          expectRead(jira.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(jira.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(jira.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

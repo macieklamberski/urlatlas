@@ -198,9 +198,9 @@ describe('snac', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(snac.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(snac.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
@@ -220,8 +220,9 @@ describe('snac', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) =>
-          expectRead(snac.pages, [value, key, params], true, { isAnyHost: true }),
+        (value, key, params) => {
+          expectRead(snac.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
     })
   })

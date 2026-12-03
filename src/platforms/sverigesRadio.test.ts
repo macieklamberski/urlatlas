@@ -65,9 +65,9 @@ const refusedPageValues: Array<string> = [
 
 describe('sverigesRadio', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(sverigesRadio, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(sverigesRadio, [value, expected], false)
+    })
 
     it('should return undefined for a program page', () => {
       const value = 'https://sverigesradio.se/example-program'
@@ -255,9 +255,9 @@ describe('sverigesRadio', () => {
       expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(sverigesRadio, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(sverigesRadio, [value, expected], false)
+    })
 
     it('should keep a program feed already on its main URL', () => {
       const value = 'https://api.sr.se/api/rss/program/12345'
@@ -321,9 +321,9 @@ describe('sverigesRadio', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(sverigesRadio.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(sverigesRadio.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sverigesRadio.pages.readUrl(value)).toBeUndefined()

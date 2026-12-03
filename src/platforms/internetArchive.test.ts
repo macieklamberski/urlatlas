@@ -179,9 +179,9 @@ const refusedPageValues: Array<string> = [
 
 describe('internetArchive', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(internetArchive, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(internetArchive, [value, expected], false)
+    })
 
     it('should return undefined for the feed of every item', () => {
       const value = 'https://archive.org/services/collection-rss.php'
@@ -239,16 +239,16 @@ describe('internetArchive', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(internetArchive, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(internetArchive, [value, expected], true)
+      })
     })
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(internetArchive, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(internetArchive, [value, expected], false)
+    })
 
     it('should keep a feed already on archive.org over https', () => {
       const value = 'https://archive.org/services/collection-rss.php?collection=example-collection'
@@ -272,9 +272,9 @@ describe('internetArchive', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(internetArchive, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(internetArchive, [value, expected], true)
+      })
     })
   })
 
@@ -394,9 +394,9 @@ describe('internetArchive', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(internetArchive.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(internetArchive.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(internetArchive.pages.readUrl(value)).toBeUndefined()
@@ -411,9 +411,9 @@ describe('internetArchive', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(internetArchive.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(internetArchive.pages, [value, key, params], true)
+      })
     })
   })
 })

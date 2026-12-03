@@ -164,9 +164,9 @@ const refusedPageValues: Array<string> = [
 
 describe('bubblelife', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(bubblelife, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(bubblelife, [value, expected], false)
+    })
 
     it('should return the library hint for a feed on a tenant with underscores', () => {
       const value = 'https://alice_bob.bubblelife.com/rss?c=1234567'
@@ -385,18 +385,18 @@ describe('bubblelife', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(bubblelife.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(bubblelife.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bubblelife.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(bubblelife.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bubblelife.pages, [value, key, params], true)
+      })
     })
   })
 })

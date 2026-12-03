@@ -51,9 +51,9 @@ const refusedPageValues: Array<string> = [
 
 describe('podomatic', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(podomatic, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(podomatic, [value, expected], false)
+    })
 
     it('should return undefined for a show page', () => {
       const value = 'https://example-show.podomatic.com/'
@@ -180,9 +180,9 @@ describe('podomatic', () => {
       expect(getMainFeedUrl(value, [podomatic])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(podomatic, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(podomatic, [value, value], false)
+    })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [podomatic])).toBeUndefined()
@@ -190,9 +190,9 @@ describe('podomatic', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(podomatic.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(podomatic.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podomatic.pages.readUrl(value)).toBeUndefined()
@@ -207,9 +207,9 @@ describe('podomatic', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(podomatic.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(podomatic.pages, [value, key, params], true)
+      })
     })
   })
 })

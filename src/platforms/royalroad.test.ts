@@ -65,9 +65,9 @@ const refusedPageValues: Array<string> = [
 
 describe('royalroad', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(royalroad, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(royalroad, [value, expected], false)
+    })
 
     it('should return undefined for a fiction page', () => {
       const value = 'https://www.royalroad.com/fiction/12345'
@@ -106,9 +106,9 @@ describe('royalroad', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(royalroad, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(royalroad, [value, expected], true)
+      })
     })
   })
 
@@ -165,9 +165,9 @@ describe('royalroad', () => {
       expect(getMainFeedUrl(value, [royalroad])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(royalroad, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(royalroad, [value, expected], false)
+    })
 
     it('should keep a fiction feed already on its main URL', () => {
       const value = 'https://www.royalroad.com/syndication/12345'
@@ -200,16 +200,16 @@ describe('royalroad', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(royalroad, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(royalroad, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(royalroad.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(royalroad.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(royalroad.pages.readUrl(value)).toBeUndefined()
@@ -224,9 +224,9 @@ describe('royalroad', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(royalroad.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(royalroad.pages, [value, key, params], true)
+      })
     })
   })
 })

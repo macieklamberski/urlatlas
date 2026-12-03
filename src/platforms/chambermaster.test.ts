@@ -122,9 +122,9 @@ const refusedPageValues: Array<string> = [
 
 describe('chambermaster', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(chambermaster, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(chambermaster, [value, expected], false)
+    })
 
     it('should return the upcoming events hint for a lowercase feed segment', () => {
       const value = 'http://examplechamber.chambermaster.com/feed/rss/UpcomingEvents.rss'
@@ -309,9 +309,9 @@ describe('chambermaster', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(chambermaster.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(chambermaster.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
@@ -329,9 +329,9 @@ describe('chambermaster', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(chambermaster.pages, [value, key, params], true, { isAnyHost: true }),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(chambermaster.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 })

@@ -202,9 +202,9 @@ describe('kktix', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) =>
-      expectMainFeedUrl(kktix, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+      expectMainFeedUrl(kktix, [value, expected], false)
+    })
 
     it('should keep the main events feed', () => {
       const value = 'https://example.kktix.cc/events.atom'
@@ -220,9 +220,9 @@ describe('kktix', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(kktix.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(kktix.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(kktix.pages.readUrl(value)).toBeUndefined()

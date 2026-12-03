@@ -344,9 +344,9 @@ describe('textpattern', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(textpattern.pages, [value, key, params], false, { base: [] }),
-    )
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      expectRead(textpattern.pages, [value, key, params], false, { base: [] })
+    })
 
     it('should read a page under a site root on a sub-path', () => {
       const value = 'https://example.com/blog/articles/1/hello'
@@ -385,8 +385,9 @@ describe('textpattern', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) =>
-          expectRead(textpattern.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(textpattern.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

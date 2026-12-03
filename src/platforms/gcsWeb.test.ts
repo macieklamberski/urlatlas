@@ -113,13 +113,15 @@ const refusedRootPageValues: Array<string> = [
 
 describe('gcsWeb', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(gcsWeb, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(gcsWeb, [value, expected], false)
+    })
 
     it.each(feedSizedCases)(
       'should return the hint of %s, sized by an item count',
-      (value, expected) => expectFeedHint(gcsWeb, [value, expected], false),
+      (value, expected) => {
+        expectFeedHint(gcsWeb, [value, expected], false)
+      },
     )
 
     it('should return the events hint for the events feed over http', () => {
@@ -263,17 +265,17 @@ describe('gcsWeb', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(gcsWeb.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(gcsWeb.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(gcsWeb.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its base', (value, key, params) =>
-      expectRead(gcsWeb.pages, [value, key, params], false, { base: [] }),
-    )
+    it.each(rootPageCases)('should read %s as the %s page under its base', (value, key, params) => {
+      expectRead(gcsWeb.pages, [value, key, params], false, { base: [] })
+    })
 
     it.each(refusedRootPageValues)('should return undefined for %s under its base', (value) => {
       const options = { base: [] }
@@ -296,9 +298,9 @@ describe('gcsWeb', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(gcsWeb.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(gcsWeb.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -58,9 +58,9 @@ const refusedPageValues: Array<string> = [
 
 describe('jellypod', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(jellypod, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(jellypod, [value, expected], false)
+    })
 
     it('should return undefined for a show page', () => {
       const value = 'https://alice-podcast.jellypod.com/'
@@ -106,9 +106,9 @@ describe('jellypod', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(jellypod, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(jellypod, [value, expected], true)
+      })
     })
   })
 
@@ -151,9 +151,9 @@ describe('jellypod', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(jellypod, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(jellypod, [value, expected], false)
+    })
 
     it('should keep a podcast feed over https', () => {
       const value = 'https://alice-podcast.jellypod.com/rss'
@@ -174,16 +174,16 @@ describe('jellypod', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(jellypod, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(jellypod, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(jellypod.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(jellypod.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jellypod.pages.readUrl(value)).toBeUndefined()

@@ -64,9 +64,9 @@ const refusedPageValues: Array<string> = [
 
 describe('lichess', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(lichess, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(lichess, [value, expected], false)
+    })
 
     it('should return undefined for a community feed under a code that names no language', () => {
       const value = 'https://lichess.org/blog/community.atom?lang=xx'
@@ -123,9 +123,9 @@ describe('lichess', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(lichess, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(lichess, [value, expected], true)
+      })
     })
   })
 
@@ -204,9 +204,9 @@ describe('lichess', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(lichess, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(lichess, [value, expected], false)
+    })
 
     it('should keep a user blog feed already on its main URL', () => {
       const value = 'https://lichess.org/@/alice/blog.atom'
@@ -245,16 +245,16 @@ describe('lichess', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(lichess, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(lichess, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(lichess.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(lichess.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(lichess.pages.readUrl(value)).toBeUndefined()
@@ -269,9 +269,9 @@ describe('lichess', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(lichess.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(lichess.pages, [value, key, params], true)
+      })
     })
   })
 })

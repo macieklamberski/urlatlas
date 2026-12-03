@@ -173,9 +173,9 @@ const refusedPageValues: Array<string> = [
 
 describe('itchio', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(itchio, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(itchio, [value, expected], false)
+    })
 
     it('should return undefined for the site blog feed', () => {
       const value = 'https://itch.io/blog.rss'
@@ -315,9 +315,9 @@ describe('itchio', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(itchio, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(itchio, [value, expected], true)
+      })
     })
   })
 
@@ -484,9 +484,9 @@ describe('itchio', () => {
       expect(getMainFeedUrl(value, [itchio])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(itchio, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(itchio, [value, expected], false)
+    })
 
     it('should keep a tag feed already on its main URL', () => {
       const value = 'https://itch.io/games/tag-horror.xml'
@@ -533,16 +533,16 @@ describe('itchio', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(itchio, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(itchio, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(itchio.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(itchio.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(itchio.pages.readUrl(value)).toBeUndefined()
@@ -557,9 +557,9 @@ describe('itchio', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(itchio.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(itchio.pages, [value, key, params], true)
+      })
     })
   })
 })

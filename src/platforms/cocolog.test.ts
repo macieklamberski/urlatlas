@@ -96,9 +96,9 @@ const refusedPageValues: Array<string> = [
 
 describe('cocolog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(cocolog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(cocolog, [value, expected], false)
+    })
 
     it('should return undefined for a post page', () => {
       const value = 'https://example.cocolog-nifty.com/blog/2024/01/post-1a2b.html'
@@ -274,9 +274,9 @@ describe('cocolog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(cocolog, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(cocolog, [value, value], false)
+    })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [cocolog])).toBeUndefined()
@@ -284,9 +284,9 @@ describe('cocolog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(cocolog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(cocolog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(cocolog.pages.readUrl(value)).toBeUndefined()

@@ -125,9 +125,9 @@ const refusedPageValues: Array<string> = [
 
 describe('redmine', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(redmine, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(redmine, [value, expected], false)
+    })
 
     it('should return undefined for a page on a site subdomain', () => {
       const value = 'https://example.plan.io/projects/acme/news'
@@ -538,9 +538,9 @@ describe('redmine', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(redmine.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(redmine.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(redmine.pages.readUrl(value)).toBeUndefined()
@@ -575,9 +575,9 @@ describe('redmine', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(redmine.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(redmine.pages, [value, key, params], true)
+      })
     })
   })
 })

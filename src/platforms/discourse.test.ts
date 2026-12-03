@@ -198,9 +198,9 @@ const basePageCases: Array<PageCase> = [
 
 describe('discourse', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(discourse, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(discourse, [value, expected], false)
+    })
 
     it('should return undefined for a topic page on a forum subdomain', () => {
       const value = 'https://example.discourse.group/t/hello-world/123'
@@ -588,9 +588,9 @@ describe('discourse', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedLeftAloneUrls)('should keep %s', (value) =>
-      expectMainFeedUrl(discourse, [value, value], false),
-    )
+    it.each(feedLeftAloneUrls)('should keep %s', (value) => {
+      expectMainFeedUrl(discourse, [value, value], false)
+    })
 
     it('should keep the latest topics feed already on its main URL', () => {
       const value = 'https://example.discourse.group/latest.rss'
@@ -618,9 +618,9 @@ describe('discourse', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(discourse.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(discourse.pages, [value, key, params], false)
+    })
 
     it.each(basePageCases)(
       'should read %s as the %s page under the base its markup names',
@@ -651,9 +651,9 @@ describe('discourse', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(discourse.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(discourse.pages, [value, key, params], true)
+      })
     })
   })
 })

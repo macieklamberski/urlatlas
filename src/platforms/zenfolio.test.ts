@@ -63,9 +63,9 @@ const feedMainUrls = [
 
 describe('zenfolio', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(zenfolio, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(zenfolio, [value, expected], false)
+    })
 
     it('should return undefined for a site page', () => {
       const value = 'https://bobphotography.zenfolio.com/p411800779'
@@ -218,9 +218,9 @@ describe('zenfolio', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(zenfolio, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(zenfolio, [value, value], false)
+    })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [zenfolio])).toBeUndefined()
@@ -228,9 +228,9 @@ describe('zenfolio', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(zenfolio.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(zenfolio.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(zenfolio.pages.readUrl(value)).toBeUndefined()

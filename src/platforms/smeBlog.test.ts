@@ -44,9 +44,9 @@ const refusedPageValues: Array<string> = [
 
 describe('smeBlog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(smeBlog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(smeBlog, [value, expected], false)
+    })
 
     it('should return undefined for a blog page', () => {
       const value = 'https://blog.sme.sk/alice'
@@ -130,9 +130,9 @@ describe('smeBlog', () => {
       expect(getMainFeedUrl(value, [smeBlog])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(smeBlog, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(smeBlog, [value, expected], false)
+    })
 
     it('should keep the site feed already on its main URL', () => {
       const value = 'https://blog.sme.sk/rss'
@@ -154,9 +154,9 @@ describe('smeBlog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(smeBlog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(smeBlog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(smeBlog.pages.readUrl(value)).toBeUndefined()

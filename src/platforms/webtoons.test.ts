@@ -314,9 +314,9 @@ describe('webtoons', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) =>
-      expectMainFeedUrl(webtoons, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+      expectMainFeedUrl(webtoons, [value, expected], false)
+    })
 
     it('should keep the main feed of a series', () => {
       const value = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265'
@@ -337,16 +337,16 @@ describe('webtoons', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should return the main URL of %s', (value, expected) =>
-        expectMainFeedUrl(webtoons, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+        expectMainFeedUrl(webtoons, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(webtoons.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(webtoons.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(webtoons.pages.readUrl(value)).toBeUndefined()
@@ -361,9 +361,9 @@ describe('webtoons', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(webtoons.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(webtoons.pages, [value, key, params], true)
+      })
     })
   })
 })

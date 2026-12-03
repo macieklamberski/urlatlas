@@ -120,9 +120,9 @@ const refusedPlayerValues: Array<string> = [
 
 describe('bluesky', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(bluesky, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(bluesky, [value, expected], false)
+    })
 
     it('should return undefined for a profile page', () => {
       const value = 'https://bsky.app/profile/alice.bsky.social'
@@ -195,9 +195,9 @@ describe('bluesky', () => {
       expect(getMainFeedUrl(value, [bluesky])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(bluesky, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(bluesky, [value, expected], false)
+    })
 
     it('should keep a feed already on bsky.app over https', () => {
       const value = 'https://bsky.app/profile/alice.bsky.social/rss'
@@ -225,9 +225,9 @@ describe('bluesky', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(bluesky.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(bluesky.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bluesky.pages.readUrl(value)).toBeUndefined()
@@ -242,16 +242,16 @@ describe('bluesky', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(bluesky.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bluesky.pages, [value, key, params], true)
+      })
     })
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
-      expectRead(bluesky.embeds, [value, key, params], false),
-    )
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(bluesky.embeds, [value, key, params], false)
+    })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(bluesky.embeds.readUrl(value)).toBeUndefined()

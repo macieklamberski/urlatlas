@@ -63,9 +63,9 @@ const refusedAnyHostPageValues: Array<string> = ['not-a-url']
 
 describe('wildApricot', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(wildApricot, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(wildApricot, [value, expected], false)
+    })
 
     it('should return undefined for a friendly path feed on a custom domain', () => {
       const value = 'https://example.com/news/RSS'
@@ -122,9 +122,9 @@ describe('wildApricot', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(wildApricot, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(wildApricot, [value, expected], true)
+      })
     })
   })
 
@@ -371,9 +371,9 @@ describe('wildApricot', () => {
       expect(getMainFeedUrl(value, [wildApricot])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(wildApricot, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(wildApricot, [value, value], false)
+    })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wildApricot])).toBeUndefined()
@@ -381,9 +381,9 @@ describe('wildApricot', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(wildApricot.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(wildApricot.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }
@@ -394,8 +394,9 @@ describe('wildApricot', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s on any host as the %s page',
-        (value, key, params) =>
-          expectRead(wildApricot.pages, [value, key, params], true, { isAnyHost: true }),
+        (value, key, params) => {
+          expectRead(wildApricot.pages, [value, key, params], true, { isAnyHost: true })
+        },
       )
     })
   })

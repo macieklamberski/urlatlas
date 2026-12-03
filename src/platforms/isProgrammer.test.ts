@@ -92,9 +92,9 @@ const refusedPageValues: Array<string> = [
 
 describe('isProgrammer', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(isProgrammer, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(isProgrammer, [value, expected], false)
+    })
 
     it('should return undefined for a post page', () => {
       const value = 'http://joe.is-programmer.com/posts/17753.html'
@@ -253,9 +253,9 @@ describe('isProgrammer', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(isProgrammer, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(isProgrammer, [value, expected], false)
+    })
 
     it('should keep a posts feed already at /feed', () => {
       const value = 'http://erin.is-programmer.com/feed'
@@ -277,9 +277,9 @@ describe('isProgrammer', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(isProgrammer.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(isProgrammer.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(isProgrammer.pages.readUrl(value)).toBeUndefined()
@@ -294,9 +294,9 @@ describe('isProgrammer', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(isProgrammer.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(isProgrammer.pages, [value, key, params], true)
+      })
     })
   })
 })

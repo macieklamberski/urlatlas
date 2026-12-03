@@ -40,9 +40,9 @@ const refusedPageValues: Array<string> = [
 
 describe('canalblog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(canalblog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(canalblog, [value, expected], false)
+    })
 
     it('should return undefined for a blog page', () => {
       const value = 'https://alice.canalblog.com/archives/2024/05/19/12345678.html'
@@ -81,9 +81,9 @@ describe('canalblog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(canalblog, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(canalblog, [value, expected], true)
+      })
     })
   })
 
@@ -125,9 +125,9 @@ describe('canalblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(canalblog, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(canalblog, [value, expected], false)
+    })
 
     it('should keep a posts feed over https', () => {
       const value = 'https://alice.canalblog.com/rss'
@@ -155,16 +155,16 @@ describe('canalblog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(canalblog, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(canalblog, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(canalblog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(canalblog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(canalblog.pages.readUrl(value)).toBeUndefined()

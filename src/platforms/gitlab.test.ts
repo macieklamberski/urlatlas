@@ -428,9 +428,9 @@ const refusedRootPageValues: Array<string> = ['not-a-url']
 
 describe('gitlab', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(gitlab, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(gitlab, [value, expected], false)
+    })
 
     it('should return undefined for a namespace page', () => {
       const value = 'https://gitlab.com/alice'
@@ -745,16 +745,19 @@ describe('gitlab', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(gitlab.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(gitlab.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(gitlab.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(gitlab.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(gitlab.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedRootPageValues)('should return undefined under its origin for %s', (value) => {
@@ -772,13 +775,15 @@ describe('gitlab', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(gitlab.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(gitlab.pages, [value, key, params], true)
+      })
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(gitlab.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(gitlab.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

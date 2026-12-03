@@ -60,9 +60,9 @@ const anyHostPageCases: Array<PageCase> = [
 
 describe('bigCartel', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(bigCartel, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(bigCartel, [value, expected], false)
+    })
 
     it('should return undefined for a store page', () => {
       const value = 'https://alice.bigcartel.com/product/a-print'
@@ -180,17 +180,17 @@ describe('bigCartel', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(bigCartel.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(bigCartel.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bigCartel.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(bigCartel.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(bigCartel.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://shop.example.com/Theme_stylesheets/217471873/1704246899/theme.css'

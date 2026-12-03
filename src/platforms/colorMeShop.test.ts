@@ -35,9 +35,9 @@ const refusedPageValues: Array<string> = [
 
 describe('colorMeShop', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(colorMeShop, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(colorMeShop, [value, expected], false)
+    })
 
     it('should return undefined for a product page', () => {
       const value = 'https://example.shop-pro.jp/?pid=12345'
@@ -193,9 +193,9 @@ describe('colorMeShop', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(colorMeShop.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(colorMeShop.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(colorMeShop.pages.readUrl(value)).toBeUndefined()

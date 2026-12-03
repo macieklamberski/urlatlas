@@ -106,9 +106,9 @@ const refusedPageValues: Array<string> = [
 
 describe('githubGist', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(githubGist, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(githubGist, [value, expected], false)
+    })
 
     it('should return undefined for a user page', () => {
       const value = 'https://gist.github.com/alice'
@@ -246,9 +246,9 @@ describe('githubGist', () => {
       expect(getMainFeedUrl(value, [githubGist])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(githubGist, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(githubGist, [value, expected], false)
+    })
 
     it('should keep a gists feed already on its main URL', () => {
       const value = 'https://gist.github.com/alice.atom'
@@ -276,9 +276,9 @@ describe('githubGist', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(githubGist.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(githubGist.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(githubGist.pages.readUrl(value)).toBeUndefined()
@@ -293,9 +293,9 @@ describe('githubGist', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(githubGist.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(githubGist.pages, [value, key, params], true)
+      })
     })
   })
 

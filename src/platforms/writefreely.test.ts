@@ -256,13 +256,16 @@ describe('writefreely', () => {
   })
 
   describe('pages', () => {
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(writefreely.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(writefreely.pages, [value, key, params], false, { base: [] })
+      },
     )
 
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(writefreely.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(writefreely.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should read another stylesheet as a blog', () => {
       const value = 'https://example.org/css/other.css'
@@ -284,8 +287,9 @@ describe('writefreely', () => {
     describe('edge spellings', () => {
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) =>
-          expectRead(writefreely.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(writefreely.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

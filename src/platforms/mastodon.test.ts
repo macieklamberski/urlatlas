@@ -371,9 +371,9 @@ describe('mastodon', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(mastodon.pages, [value, key, params], false, { base: [] }),
-    )
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      expectRead(mastodon.pages, [value, key, params], false, { base: [] })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
@@ -384,8 +384,9 @@ describe('mastodon', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) =>
-          expectRead(mastodon.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(mastodon.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

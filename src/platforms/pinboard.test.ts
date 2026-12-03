@@ -99,9 +99,9 @@ const refusedPageValues: Array<string> = ['https://example.com/u:alice/', 'not-a
 
 describe('pinboard', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(pinboard, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(pinboard, [value, expected], false)
+    })
 
     it('should return undefined for a user page', () => {
       const value = 'https://pinboard.in/u:alice/'
@@ -158,9 +158,9 @@ describe('pinboard', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(pinboard, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(pinboard, [value, expected], true)
+      })
     })
   })
 
@@ -304,9 +304,9 @@ describe('pinboard', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(pinboard, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(pinboard, [value, expected], false)
+    })
 
     it('should keep a feed already on its main URL', () => {
       const value = 'https://feeds.pinboard.in/rss/u:alice/'
@@ -321,16 +321,16 @@ describe('pinboard', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(pinboard, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(pinboard, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(pinboard.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(pinboard.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pinboard.pages.readUrl(value)).toBeUndefined()
@@ -345,9 +345,9 @@ describe('pinboard', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(pinboard.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(pinboard.pages, [value, key, params], true)
+      })
     })
   })
 })

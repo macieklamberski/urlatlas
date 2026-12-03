@@ -155,8 +155,11 @@ describe('hubzilla', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(hubzilla.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(hubzilla.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

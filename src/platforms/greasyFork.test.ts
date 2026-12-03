@@ -88,9 +88,9 @@ const refusedPageValues: Array<string> = [
 
 describe('greasyFork', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(greasyFork, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(greasyFork, [value, expected], false)
+    })
 
     it('should return undefined for a script listing page', () => {
       const value = 'https://greasyfork.org/en/scripts'
@@ -354,9 +354,9 @@ describe('greasyFork', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(greasyFork.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(greasyFork.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(greasyFork.pages.readUrl(value)).toBeUndefined()
@@ -371,9 +371,9 @@ describe('greasyFork', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(greasyFork.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(greasyFork.pages, [value, key, params], true)
+      })
     })
   })
 })

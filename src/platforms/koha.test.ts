@@ -125,9 +125,9 @@ const refusedAnyHostPageValues: Array<string> = [
 
 describe('koha', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(koha, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(koha, [value, expected], false)
+    })
 
     it('should return undefined for a search page', () => {
       const value = 'https://example.kohacatalog.com/cgi-bin/koha/opac-search.pl?q=water'
@@ -355,13 +355,13 @@ describe('koha', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(koha, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(koha, [value, expected], false)
+    })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(koha, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(koha, [value, value], false)
+    })
 
     it('should keep a search feed already on its main URL', () => {
       const value =
@@ -413,9 +413,9 @@ describe('koha', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(koha.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(koha.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }

@@ -52,9 +52,9 @@ const refusedPageValues: Array<string> = [
 
 describe('ximalaya', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(ximalaya, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(ximalaya, [value, expected], false)
+    })
 
     it('should return undefined for an album page', () => {
       const value = 'https://www.ximalaya.com/album/12345'
@@ -93,9 +93,9 @@ describe('ximalaya', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(ximalaya, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ximalaya, [value, expected], true)
+      })
     })
   })
 
@@ -121,9 +121,9 @@ describe('ximalaya', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(ximalaya, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(ximalaya, [value, expected], false)
+    })
 
     it('should keep a feed already on www over https', () => {
       const value = 'https://www.ximalaya.com/album/12345.xml'
@@ -144,9 +144,9 @@ describe('ximalaya', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(ximalaya, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(ximalaya, [value, expected], true)
+      })
     })
   })
 
@@ -160,18 +160,18 @@ describe('ximalaya', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(ximalaya.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(ximalaya.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ximalaya.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(ximalaya.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ximalaya.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -100,9 +100,9 @@ const refusedPageValues: Array<string> = [
 
 describe('shopify', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(shopify, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(shopify, [value, expected], false)
+    })
 
     it('should return undefined for a feed under a well-formed code that names no language', () => {
       const value = 'https://example.myshopify.com/xx/blogs/news.atom'
@@ -289,8 +289,11 @@ describe('shopify', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(shopify.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(shopify.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -302,7 +305,9 @@ describe('shopify', () => {
     describe('edge spellings', () => {
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(shopify.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(shopify.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

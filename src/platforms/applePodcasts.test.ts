@@ -46,9 +46,9 @@ const refusedPageValues: Array<string> = [
 
 describe('applePodcasts', () => {
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(applePodcasts.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(applePodcasts.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(applePodcasts.pages.readUrl(value)).toBeUndefined()
@@ -63,9 +63,9 @@ describe('applePodcasts', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(applePodcasts.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(applePodcasts.pages, [value, key, params], true)
+      })
     })
   })
 })

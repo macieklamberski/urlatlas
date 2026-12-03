@@ -440,9 +440,9 @@ describe('lemmy', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(lemmy.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(lemmy.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)(
       'should return undefined for %s, which names no platform',

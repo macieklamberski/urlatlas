@@ -124,9 +124,9 @@ const edgeRootPageCases: Array<PageCase> = [
 
 describe('ucoz', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(ucoz, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(ucoz, [value, expected], false)
+    })
 
     it('should return undefined for a module page', () => {
       const value = 'https://example.ucoz.ru/news/'
@@ -195,9 +195,9 @@ describe('ucoz', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(ucoz, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ucoz, [value, expected], true)
+      })
     })
   })
 
@@ -353,16 +353,19 @@ describe('ucoz', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(ucoz.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(ucoz.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ucoz.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(ucoz.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(ucoz.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it('should read a capitalized route word as a lenient match', () => {
@@ -375,13 +378,15 @@ describe('ucoz', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(ucoz.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ucoz.pages, [value, key, params], true)
+      })
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(ucoz.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(ucoz.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

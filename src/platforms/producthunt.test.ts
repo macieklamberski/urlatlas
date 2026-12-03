@@ -73,9 +73,9 @@ const refusedPageValues: Array<string> = [
 
 describe('producthunt', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(producthunt, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(producthunt, [value, expected], false)
+    })
 
     it.each(feedPageValues)('should return undefined for the page %s', (value) => {
       expect(producthunt.feeds.getFeedHint(value)).toBeUndefined()
@@ -94,9 +94,9 @@ describe('producthunt', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(producthunt, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(producthunt, [value, expected], true)
+      })
     })
   })
 
@@ -150,9 +150,9 @@ describe('producthunt', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(producthunt, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(producthunt, [value, expected], false)
+    })
 
     it('should keep the products feed already on its main URL', () => {
       const value = 'https://www.producthunt.com/feed'
@@ -180,16 +180,16 @@ describe('producthunt', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(producthunt, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(producthunt, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(producthunt.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(producthunt.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(producthunt.pages.readUrl(value)).toBeUndefined()
@@ -204,9 +204,9 @@ describe('producthunt', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(producthunt.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(producthunt.pages, [value, key, params], true)
+      })
     })
   })
 

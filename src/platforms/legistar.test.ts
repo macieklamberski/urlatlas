@@ -245,9 +245,9 @@ const refusedRootPageValues: Array<string> = []
 
 describe('legistar', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(legistar, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(legistar, [value, expected], false)
+    })
 
     it('should return undefined for a legislation page', () => {
       const value =
@@ -324,9 +324,9 @@ describe('legistar', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(legistar, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(legistar, [value, expected], true)
+      })
     })
   })
 
@@ -547,16 +547,19 @@ describe('legistar', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(legistar.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(legistar.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(legistar.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(legistar.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(legistar.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedRootPageValues)('should return undefined for %s under its origin', (value) => {
@@ -575,14 +578,15 @@ describe('legistar', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(legistar.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(legistar.pages, [value, key, params], true)
+      })
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) =>
-          expectRead(legistar.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(legistar.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

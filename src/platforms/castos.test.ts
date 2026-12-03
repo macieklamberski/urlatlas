@@ -58,9 +58,9 @@ const refusedPageValues: Array<string> = [
 
 describe('castos', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(castos, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(castos, [value, expected], false)
+    })
 
     it('should return undefined for the feed host root', () => {
       const value = 'https://feeds.castos.com/'
@@ -124,9 +124,9 @@ describe('castos', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(castos, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(castos, [value, expected], true)
+      })
     })
   })
 
@@ -195,9 +195,9 @@ describe('castos', () => {
       expect(getMainFeedUrl(value, [castos])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(castos, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(castos, [value, expected], false)
+    })
 
     it('should keep a feed already on its main URL', () => {
       const value = 'https://feeds.castos.com/abc12'
@@ -230,16 +230,16 @@ describe('castos', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(castos, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(castos, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(castos.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(castos.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(castos.pages.readUrl(value)).toBeUndefined()

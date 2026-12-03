@@ -488,9 +488,9 @@ const edgeRootPageCases: Array<PageCase> = [
 
 describe('gitea', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(gitea, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(gitea, [value, expected], false)
+    })
 
     it('should return undefined for a user page', () => {
       const value = 'https://codeberg.org/alice'
@@ -962,26 +962,31 @@ describe('gitea', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(gitea.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(gitea.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(gitea.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(gitea.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(gitea.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(gitea.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(gitea.pages, [value, key, params], true)
+      })
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(gitea.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(gitea.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

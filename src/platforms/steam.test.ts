@@ -141,9 +141,9 @@ const refusedPageValues: Array<string> = [
 
 describe('steam', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(steam, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(steam, [value, expected], false)
+    })
 
     it('should return undefined for the global news feed', () => {
       const value = 'https://store.steampowered.com/feeds/news.xml'
@@ -218,9 +218,9 @@ describe('steam', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(steam, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(steam, [value, expected], true)
+      })
     })
   })
 
@@ -346,9 +346,9 @@ describe('steam', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(steam, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(steam, [value, expected], false)
+    })
 
     it('should keep an app news feed already on its main URL', () => {
       const value = 'https://store.steampowered.com/feeds/news/app/12345/'
@@ -383,9 +383,9 @@ describe('steam', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(steam.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(steam.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(steam.pages.readUrl(value)).toBeUndefined()
@@ -400,9 +400,9 @@ describe('steam', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(steam.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(steam.pages, [value, key, params], true)
+      })
     })
   })
 

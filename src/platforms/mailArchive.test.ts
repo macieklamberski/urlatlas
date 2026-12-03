@@ -98,9 +98,9 @@ const refusedPageValues: Array<string> = [
 
 describe('mailArchive', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(mailArchive, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(mailArchive, [value, expected], false)
+    })
 
     it('should return undefined for a message page of a list', () => {
       const value = 'https://www.mail-archive.com/alice@example.org/msg1.html'
@@ -249,9 +249,9 @@ describe('mailArchive', () => {
       expect(getMainFeedUrl(value, [mailArchive])).toBeUndefined()
     })
 
-    it.each(feedUnchangedValues)('should keep %s', (value) =>
-      expectMainFeedUrl(mailArchive, [value, value], false),
-    )
+    it.each(feedUnchangedValues)('should keep %s', (value) => {
+      expectMainFeedUrl(mailArchive, [value, value], false)
+    })
 
     it('should return undefined for a feed path on another host', () => {
       const value = 'http://example.com/alice@example.org/maillist.xml'
@@ -261,9 +261,9 @@ describe('mailArchive', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(mailArchive.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(mailArchive.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(mailArchive.pages.readUrl(value)).toBeUndefined()

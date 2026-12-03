@@ -107,9 +107,9 @@ const refusedPageValues: Array<string> = [
 
 describe('estranky', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(estranky, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(estranky, [value, expected], false)
+    })
 
     it('should return undefined for a feed under a code that names no language', () => {
       const value = 'https://example.estranky.cz/rss/xx/articles/data.xml'
@@ -301,9 +301,9 @@ describe('estranky', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) =>
-      expectMainFeedUrl(estranky, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+      expectMainFeedUrl(estranky, [value, expected], false)
+    })
 
     it('should keep the main posts feed', () => {
       const value = 'https://example.estranky.cz/rss/articles/data.xml'
@@ -332,13 +332,13 @@ describe('estranky', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(estranky.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(estranky.pages, [value, key, params], false)
+    })
 
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(estranky.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(estranky.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(estranky.pages.readUrl(value)).toBeUndefined()

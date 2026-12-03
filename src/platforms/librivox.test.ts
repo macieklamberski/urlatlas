@@ -48,9 +48,9 @@ const refusedPageValues: Array<string> = [
 
 describe('librivox', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(librivox, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(librivox, [value, expected], false)
+    })
 
     it('should return undefined for an audiobook page', () => {
       const value = 'https://librivox.org/example-by-alice/'
@@ -89,9 +89,9 @@ describe('librivox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(librivox, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(librivox, [value, expected], true)
+      })
     })
   })
 
@@ -123,9 +123,9 @@ describe('librivox', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(librivox, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(librivox, [value, expected], false)
+    })
 
     it('should keep an audiobook feed already on its main URL', () => {
       const value = 'https://librivox.org/rss/12345'
@@ -160,18 +160,18 @@ describe('librivox', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(librivox.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(librivox.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(librivox.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(librivox.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(librivox.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -47,9 +47,9 @@ const refusedPageValues: Array<string> = [
 
 describe('neocities', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(neocities, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(neocities, [value, expected], false)
+    })
 
     it('should return undefined for a profile page', () => {
       const value = 'https://neocities.org/site/alice'
@@ -82,16 +82,16 @@ describe('neocities', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(neocities, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(neocities, [value, expected], true)
+      })
     })
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(neocities, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(neocities, [value, expected], false)
+    })
 
     it('should keep a feed already on neocities.org over https', () => {
       const value = 'https://neocities.org/site/alice.rss'
@@ -106,9 +106,9 @@ describe('neocities', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(neocities, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(neocities, [value, expected], true)
+      })
     })
   })
 
@@ -135,9 +135,9 @@ describe('neocities', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(neocities.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(neocities.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(neocities.pages.readUrl(value)).toBeUndefined()
@@ -152,9 +152,9 @@ describe('neocities', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(neocities.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(neocities.pages, [value, key, params], true)
+      })
     })
   })
 })

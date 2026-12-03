@@ -163,9 +163,9 @@ describe('pleroma', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(pleroma.pages, [value, key, params], false, { base: [] }),
-    )
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
+      expectRead(pleroma.pages, [value, key, params], false, { base: [] })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
@@ -185,7 +185,9 @@ describe('pleroma', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => expectRead(pleroma.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(pleroma.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

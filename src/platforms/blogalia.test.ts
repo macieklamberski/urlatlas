@@ -35,9 +35,9 @@ const refusedPageValues: Array<string> = [
 
 describe('blogalia', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(blogalia, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(blogalia, [value, expected], false)
+    })
 
     it('should return undefined for a story page', () => {
       const value = 'https://example.blogalia.com/historias/12345'
@@ -161,9 +161,9 @@ describe('blogalia', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(blogalia.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(blogalia.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(blogalia.pages.readUrl(value)).toBeUndefined()

@@ -136,9 +136,9 @@ const refusedPageValues: Array<string> = [
 
 describe('substack', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(substack, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(substack, [value, expected], false)
+    })
 
     it('should return undefined for a newsletter post', () => {
       const value = 'https://example.substack.com/p/some-article'
@@ -554,9 +554,9 @@ describe('substack', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(substack, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(substack, [value, expected], false)
+    })
 
     it('should keep a newsletter feed already on its main URL', () => {
       const value = 'https://example.substack.com/feed'
@@ -608,9 +608,9 @@ describe('substack', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(substack.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(substack.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(substack.pages.readUrl(value)).toBeUndefined()

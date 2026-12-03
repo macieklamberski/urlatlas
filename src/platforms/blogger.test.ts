@@ -123,9 +123,9 @@ describe('blogger', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(blogger, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(blogger, [value, expected], false)
+    })
 
     it('should return undefined for an alt no row lists', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=rss2'
@@ -197,9 +197,9 @@ describe('blogger', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-        expectMainFeedUrl(blogger, [value, expected], true),
-      )
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(blogger, [value, expected], true)
+      })
     })
   })
 })

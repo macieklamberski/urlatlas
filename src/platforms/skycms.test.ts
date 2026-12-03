@@ -142,8 +142,11 @@ describe('skycms', () => {
   })
 
   describe('pages', () => {
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(skycms.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(skycms.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

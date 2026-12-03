@@ -212,9 +212,9 @@ describe('gancio', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
-      expectRead(gancio.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
+      expectRead(gancio.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should read the custom stylesheet as the root of its install', () => {
       const value = 'https://example.com/events/custom_css'

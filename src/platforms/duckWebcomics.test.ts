@@ -64,9 +64,9 @@ const refusedPageValues: Array<string> = [
 
 describe('duckWebcomics', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(duckWebcomics, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(duckWebcomics, [value, expected], false)
+    })
 
     it('should return undefined for a comic page', () => {
       const value = 'https://www.theduckwebcomics.com/hats/'
@@ -111,9 +111,9 @@ describe('duckWebcomics', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(duckWebcomics, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(duckWebcomics, [value, expected], true)
+      })
     })
   })
 
@@ -210,9 +210,9 @@ describe('duckWebcomics', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(duckWebcomics.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(duckWebcomics.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(duckWebcomics.pages.readUrl(value)).toBeUndefined()

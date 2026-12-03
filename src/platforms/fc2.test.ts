@@ -92,9 +92,9 @@ const refusedPageValues: Array<string> = [
 
 describe('fc2', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(fc2, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(fc2, [value, expected], false)
+    })
 
     it('should return undefined for a post page', () => {
       const value = 'https://alice.blog.fc2.com/blog-entry-1.html'
@@ -241,9 +241,9 @@ describe('fc2', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(fc2, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(fc2, [value, expected], false)
+    })
 
     it('should keep a posts feed already on its main URL', () => {
       const value = 'https://alice.blog.fc2.com/?xml'
@@ -283,9 +283,9 @@ describe('fc2', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(fc2.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(fc2.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(fc2.pages.readUrl(value)).toBeUndefined()

@@ -42,9 +42,9 @@ describe('feedburner', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(feedburner, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(feedburner, [value, expected], false)
+    })
 
     it('should keep a feed on feeds.feedburner.com under http', () => {
       const value = 'http://feeds.feedburner.com/example'

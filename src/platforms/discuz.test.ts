@@ -211,9 +211,9 @@ describe('discuz', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(discuz.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(discuz.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should return undefined for a page without any host', () => {
       const value = 'https://example.com/forum-22-1.html'

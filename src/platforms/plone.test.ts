@@ -263,9 +263,9 @@ describe('plone', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(plone.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(plone.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }
@@ -295,9 +295,9 @@ describe('plone', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(plone.pages, [value, key, params], true, { isAnyHost: true }),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(plone.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 })

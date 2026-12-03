@@ -60,9 +60,9 @@ const refusedPageValues: Array<string> = [
 
 describe('parsiblog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(parsiblog, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(parsiblog, [value, expected], false)
+    })
 
     it.each(slashlessFeedUrls)('should return undefined for %s, with no slash', (value) => {
       expect(parsiblog.feeds.getFeedHint(value)).toBeUndefined()
@@ -105,9 +105,9 @@ describe('parsiblog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(parsiblog, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(parsiblog, [value, expected], true)
+      })
     })
   })
 
@@ -188,9 +188,9 @@ describe('parsiblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(parsiblog, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(parsiblog, [value, expected], false)
+    })
 
     it('should keep an rss feed already on its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss/'
@@ -225,18 +225,18 @@ describe('parsiblog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(parsiblog.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(parsiblog.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(parsiblog.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(parsiblog.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(parsiblog.pages, [value, key, params], true)
+      })
     })
   })
 })

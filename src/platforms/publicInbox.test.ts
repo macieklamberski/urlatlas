@@ -55,9 +55,9 @@ const refusedPageValues: Array<string> = [
 
 describe('publicInbox', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(publicInbox, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(publicInbox, [value, expected], false)
+    })
 
     it('should return undefined for an inbox page', () => {
       const value = 'https://lore.kernel.org/example/'
@@ -215,9 +215,9 @@ describe('publicInbox', () => {
       expect(getMainFeedUrl(value, [publicInbox])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(publicInbox, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(publicInbox, [value, expected], false)
+    })
 
     it('should keep a messages feed already on its main URL', () => {
       const value = 'https://lore.kernel.org/example/new.atom'
@@ -233,9 +233,9 @@ describe('publicInbox', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(publicInbox.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(publicInbox.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(publicInbox.pages.readUrl(value)).toBeUndefined()

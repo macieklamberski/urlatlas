@@ -168,9 +168,9 @@ const refusedRootPageValues: Array<string> = [
 
 describe('omeka', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(omeka, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(omeka, [value, expected], false)
+    })
 
     it('should return undefined for an item page', () => {
       const value = 'https://alice.omeka.net/items/show/123'
@@ -460,9 +460,9 @@ describe('omeka', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(omeka, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(omeka, [value, expected], false)
+    })
 
     it('should keep the items feed already on its main URL', () => {
       const value = 'https://alice.omeka.net/items/browse?output=rss2'
@@ -502,9 +502,9 @@ describe('omeka', () => {
   })
 
   describe('pages', () => {
-    it.each(assetPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(omeka.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(assetPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(omeka.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it.each(rootPageCases)('should read %s under its root as the %s page', (value, key, params) => {
       const options = {

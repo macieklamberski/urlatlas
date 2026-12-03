@@ -74,9 +74,9 @@ const refusedPageValues: Array<string> = [
 
 describe('wix', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(wix, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(wix, [value, expected], false)
+    })
 
     it('should return undefined for a page of a free site', () => {
       const value = 'https://alice.wixsite.com/mysite/post/hello'
@@ -230,9 +230,9 @@ describe('wix', () => {
       expect(getMainFeedUrl(value, [wix])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(wix, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(wix, [value, expected], false)
+    })
 
     it('should keep a blog feed already on its main URL', () => {
       const value = 'https://alice.wixsite.com/mysite/blog-feed.xml'
@@ -260,17 +260,17 @@ describe('wix', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(wix.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(wix.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wix.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
-      expectRead(wix.pages, [value, key, params], false, { isAnyHost: true }),
-    )
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
+      expectRead(wix.pages, [value, key, params], false, { isAnyHost: true })
+    })
 
     it('should return undefined for an account host on any host', () => {
       const value = 'https://alice.wixsite.com/'

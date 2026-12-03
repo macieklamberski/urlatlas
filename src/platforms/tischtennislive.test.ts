@@ -108,9 +108,9 @@ const refusedPageValues: Array<string> = [
 
 describe('tischtennislive', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(tischtennislive, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(tischtennislive, [value, expected], false)
+    })
 
     it('should return undefined for an association page', () => {
       const value = 'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789'
@@ -391,9 +391,9 @@ describe('tischtennislive', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(tischtennislive, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(tischtennislive, [value, expected], false)
+    })
 
     it('should keep a results feed already on its main URL', () => {
       const value =
@@ -436,9 +436,9 @@ describe('tischtennislive', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(tischtennislive.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(tischtennislive.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(tischtennislive.pages.readUrl(value)).toBeUndefined()

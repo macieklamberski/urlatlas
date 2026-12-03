@@ -117,9 +117,9 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 
 describe('acast', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(acast, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(acast, [value, expected], false)
+    })
 
     it('should return undefined for a show page', () => {
       const value = 'https://shows.acast.com/bob-sea-podcast'
@@ -224,9 +224,9 @@ describe('acast', () => {
       expect(getMainFeedUrl(value, [acast])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(acast, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(acast, [value, expected], false)
+    })
 
     it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.acast.com/public/shows/alicetravels'
@@ -248,9 +248,9 @@ describe('acast', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(acast.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(acast.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(acast.pages.readUrl(value)).toBeUndefined()
@@ -258,9 +258,9 @@ describe('acast', () => {
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
-      expectRead(acast.embeds, [value, key, params], false),
-    )
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(acast.embeds, [value, key, params], false)
+    })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(acast.embeds.readUrl(value)).toBeUndefined()

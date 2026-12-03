@@ -745,9 +745,9 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(wordpress, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(wordpress, [value, expected], false)
+    })
 
     it('should return the tag hint for the feed of the tag named feed', () => {
       const value = 'https://example.wordpress.com/tag/feed/feed/'
@@ -970,9 +970,9 @@ describe('wordpress', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
-        expectFeedHint(wordpress, [value, expected], true),
-      )
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(wordpress, [value, expected], true)
+      })
     })
   })
 
@@ -1388,18 +1388,20 @@ describe('wordpress', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) =>
-      expectMainFeedUrl(wordpress, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
+      expectMainFeedUrl(wordpress, [value, expected], false)
+    })
 
     it.each(feedRssPathCases)(
       'should rewrite the /feed/rss/ spelling %s to %s',
-      (value, expected) => expectMainFeedUrl(wordpress, [value, expected], false),
+      (value, expected) => {
+        expectMainFeedUrl(wordpress, [value, expected], false)
+      },
     )
 
-    it.each(feedMainSpellings)('should keep the main spelling %s', (value) =>
-      expectMainFeedUrl(wordpress, [value, value], false),
-    )
+    it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
+      expectMainFeedUrl(wordpress, [value, value], false)
+    })
 
     it('should keep the http scheme of a tenant', () => {
       const value = 'http://example.unblog.fr/?feed=rss2'
@@ -1436,9 +1438,9 @@ describe('wordpress', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(wordpress.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(wordpress.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wordpress.pages.readUrl(value)).toBeUndefined()
@@ -1469,9 +1471,9 @@ describe('wordpress', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(wordpress.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(wordpress.pages, [value, key, params], true)
+      })
     })
   })
 })

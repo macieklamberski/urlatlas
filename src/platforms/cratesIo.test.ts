@@ -43,9 +43,9 @@ const refusedPageValues: Array<string> = [
 
 describe('cratesIo', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(cratesIo, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(cratesIo, [value, expected], false)
+    })
 
     it('should return the releases hint for a crate name with a hyphen', () => {
       const value = 'https://static.crates.io/rss/crates/example-crate.xml'
@@ -167,9 +167,9 @@ describe('cratesIo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(cratesIo, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(cratesIo, [value, expected], false)
+    })
 
     it('should keep a releases feed over https', () => {
       const value = 'https://static.crates.io/rss/crates/example.xml'
@@ -185,9 +185,9 @@ describe('cratesIo', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(cratesIo.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(cratesIo.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(cratesIo.pages.readUrl(value)).toBeUndefined()
@@ -202,9 +202,9 @@ describe('cratesIo', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(cratesIo.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(cratesIo.pages, [value, key, params], true)
+      })
     })
   })
 })

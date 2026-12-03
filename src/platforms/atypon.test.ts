@@ -215,9 +215,9 @@ describe('atypon', () => {
   })
 
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(atypon, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(atypon, [value, expected], false)
+    })
 
     it.each(feedHostCases)('should return the RSS 1.0 journal hint of %s', (value) => {
       const exactRead = atypon.feeds.readUrl(value)
@@ -454,9 +454,9 @@ describe('atypon', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(atypon, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(atypon, [value, expected], false)
+    })
 
     it('should keep a journal feed already on its main URL', () => {
       const value = 'https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=example'
@@ -496,9 +496,9 @@ describe('atypon', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(atypon.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(atypon.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(atypon.pages.readUrl(value)).toBeUndefined()
@@ -513,9 +513,9 @@ describe('atypon', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
-        expectRead(atypon.pages, [value, key, params], true),
-      )
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(atypon.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -169,8 +169,11 @@ describe('friendica', () => {
   })
 
   describe('pages', () => {
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(friendica.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(friendica.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -191,8 +194,9 @@ describe('friendica', () => {
     describe('edge spellings', () => {
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) =>
-          expectRead(friendica.pages, [value, key, params], true, { base: [] }),
+        (value, key, params) => {
+          expectRead(friendica.pages, [value, key, params], true, { base: [] })
+        },
       )
     })
   })

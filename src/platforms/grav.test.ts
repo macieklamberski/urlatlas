@@ -215,14 +215,18 @@ describe('grav', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(grav.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(grav.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(assetPageCases)(
       'should read %s as the %s of a theme or a plugin under its base',
-      (value, key, params) =>
-        expectRead(grav.pages, [value, key, params], false, { isAnyHost: true }),
+      (value, key, params) => {
+        expectRead(grav.pages, [value, key, params], false, { isAnyHost: true })
+      },
     )
 
     it('should read a page with a trailing slash on any host as the page, not a base', () => {

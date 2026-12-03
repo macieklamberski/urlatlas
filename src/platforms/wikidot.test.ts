@@ -94,9 +94,9 @@ const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('wikidot', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(wikidot, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(wikidot, [value, expected], false)
+    })
 
     it.each(feedCustomDomainCases)('should return undefined for %s on a custom domain', (value) => {
       expect(wikidot.feeds.getFeedHint(value)).toBeUndefined()
@@ -229,9 +229,9 @@ describe('wikidot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
-      expectMainFeedUrl(wikidot, [value, value], false),
-    )
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
+      expectMainFeedUrl(wikidot, [value, value], false)
+    })
 
     it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wikidot])).toBeUndefined()
@@ -239,8 +239,11 @@ describe('wikidot', () => {
   })
 
   describe('pages', () => {
-    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
-      expectRead(wikidot.pages, [value, key, params], false, { base: [] }),
+    it.each(rootPageCases)(
+      'should read %s as the %s page under its origin',
+      (value, key, params) => {
+        expectRead(wikidot.pages, [value, key, params], false, { base: [] })
+      },
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

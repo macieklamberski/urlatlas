@@ -60,9 +60,9 @@ const refusedPageValues: Array<string> = [
 
 describe('seesaa', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(seesaa, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(seesaa, [value, expected], false)
+    })
 
     it('should return undefined for an article page', () => {
       const value = 'https://alice.seesaa.net/article/123.html'
@@ -222,9 +222,9 @@ describe('seesaa', () => {
       expect(getMainFeedUrl(value, [seesaa])).toBe(value)
     })
 
-    it.each(stabloMainFeedUrls)('should keep %s, a stablo.jp feed over http', (value) =>
-      expectMainFeedUrl(seesaa, [value, value], false),
-    )
+    it.each(stabloMainFeedUrls)('should keep %s, a stablo.jp feed over http', (value) => {
+      expectMainFeedUrl(seesaa, [value, value], false)
+    })
 
     it('should keep an RDF posts feed, which is no alias of the RSS feed', () => {
       const value = 'https://alice.seesaa.net/index.rdf'
@@ -240,9 +240,9 @@ describe('seesaa', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(seesaa.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(seesaa.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(seesaa.pages.readUrl(value)).toBeUndefined()

@@ -107,9 +107,9 @@ const refusedPageValues: Array<string> = [
 
 describe('soundcloud', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(soundcloud, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(soundcloud, [value, expected], false)
+    })
 
     it('should return undefined for a user feed with a word in place of the id', () => {
       const value = 'https://feeds.soundcloud.com/users/soundcloud:users:alice/sounds.rss'
@@ -218,9 +218,9 @@ describe('soundcloud', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(soundcloud, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(soundcloud, [value, expected], false)
+    })
 
     it('should keep a tracks feed already on its main URL', () => {
       const value = 'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss'
@@ -242,9 +242,9 @@ describe('soundcloud', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(soundcloud.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(soundcloud.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(soundcloud.pages.readUrl(value)).toBeUndefined()

@@ -40,9 +40,9 @@ const refusedPageValues: Array<string> = [
 
 describe('canpan', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
-      expectFeedHint(canpan, [value, expected], false),
-    )
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
+      expectFeedHint(canpan, [value, expected], false)
+    })
 
     it('should return undefined for a blog page', () => {
       const value = 'https://blog.canpan.info/alice/'
@@ -139,9 +139,9 @@ describe('canpan', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
-      expectMainFeedUrl(canpan, [value, expected], false),
-    )
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainFeedUrl(canpan, [value, expected], false)
+    })
 
     it('should keep an RSS 2.0 feed already on its main URL', () => {
       const value = 'https://blog.canpan.info/alice/index2_0.xml'
@@ -163,9 +163,9 @@ describe('canpan', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
-      expectRead(canpan.pages, [value, key, params], false),
-    )
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
+      expectRead(canpan.pages, [value, key, params], false)
+    })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(canpan.pages.readUrl(value)).toBeUndefined()
