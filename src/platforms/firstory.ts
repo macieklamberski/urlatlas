@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -19,8 +20,26 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
+// The player moved from open.firstory.me, which answers 301 for every path onto open.firstory.fm.
+// It matches the route words in lowercase only, and the story id in any case. A carrier spells the
+// route words in capitals, so the main URL writes them in lowercase.
+const embeds = pageRows([
+  {
+    key: 'story',
+    main: 'https://open.firstory.fm/embed/story/{storyId}',
+    aliases: ['https://open.firstory.me/embed/story/{storyId}'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  isQueryKept: false,
+  lenient: { textCase: true, trailingSlash: true },
+}
+
 export const firstory = definePlatform({
   hosts,
   feeds: defineFeedUrls('firstory', feeds, { lenient: { hostWww: false } }),
   pages: definePageUrls(pages, { hosts, lenient: { hostWww: false, tenantWww: true } }),
+  embeds: defineTable(embeds, embedOptions),
 })
