@@ -180,7 +180,12 @@ const playerHosts = {
 }
 
 // A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens.
-const playerChecks = { videoId: /^[\w-]{11}$/, list: wordOrHyphenRegex, user: wordOrHyphenRegex }
+const playerChecks = {
+  videoId: /^[\w-]{11}$/,
+  channelId: channelIdRegex,
+  list: wordOrHyphenRegex,
+  user: wordOrHyphenRegex,
+}
 
 // The parameters a player keeps: where it starts and ends, the playlist it plays in, a clip, and
 // looping, which needs `playlist`.
@@ -191,8 +196,9 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // The embed route is the player. A watch page, a Short and a live page play the same video in a
 // frame, and `youtu.be`, `/video/` and `/w/` answer 301 or 303 to the watch page. `/v/` and `/e/`
 // are the Flash era's player paths, and `youtube.googleapis.com/v/` its other host, which answers
-// 404 today and old Blogger feeds still carry. A playlist plays as `videoseries`, and an embed of a
-// legacy username's uploads names the user in `list`.
+// 404 today and old Blogger feeds still carry. A Flash URL often glues its query onto the id with
+// `&` and no `?`, as `/v/{id}&hl=en`. A live stream embed names its channel. A playlist plays as
+// `videoseries`, and an embed of a legacy username's uploads names the user in `list`.
 const embeds = pageRows([
   {
     key: 'video',
@@ -206,9 +212,19 @@ const embeds = pageRows([
       `{scheme}://{host}/e/{videoId}${playerQuery}`,
       `{scheme}://{host}/video/{videoId}${playerQuery}`,
       `{scheme}://{host}/w/{videoId}${playerQuery}`,
+      `{scheme}://{host}/watch/{videoId}${playerQuery}`,
+      `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
+      `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
+      '{scheme}://{host}/v/{videoId}&{settings}',
       `https://youtu.be/{videoId}${playerQuery}`,
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
+      'https://youtube.googleapis.com/v/{videoId}&{settings}',
     ],
+  },
+  {
+    key: 'live-stream',
+    main: 'https://www.youtube.com/embed/live_stream?channel={channelId}',
+    aliases: ['{scheme}://{host}/embed/live_stream?channel={channelId}'],
   },
   {
     key: 'uploads',
@@ -221,6 +237,7 @@ const embeds = pageRows([
       '{scheme}://{host}/embed/videoseries?list={list}',
       '{scheme}://{host}/embed/playlist?list={list}',
       '{scheme}://{host}/embed?list={list}',
+      '{scheme}://{host}/embed?listType=playlist&list={list}',
       '{scheme}://{host}/playlist?list={list}',
     ],
   },
@@ -231,7 +248,12 @@ const embedOptions = {
   hosts: playerHosts,
   checks: playerChecks,
   isQueryKept: false,
-  lenient: { hostWww: true, slashRun: true, textCase: true, trailingSlash: true },
+  lenient: {
+    hostWww: true,
+    slashRun: true,
+    textCase: true,
+    trailingSlash: true,
+  },
 }
 
 export const youtube = definePlatform({

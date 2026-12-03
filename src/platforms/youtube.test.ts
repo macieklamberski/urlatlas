@@ -279,6 +279,41 @@ const edgePageCases: Array<PageCase> = [
 const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']
 
 const playerCases: Array<PlayerCase> = [
+  [
+    'https://www.youtube.com/v/___FQjFSEQ8&hl=en',
+    'video',
+    { host: 'www.youtube.com', videoId: '___FQjFSEQ8', settings: 'hl=en', scheme: 'https' },
+  ],
+  [
+    'https://youtube.googleapis.com/v/dQw4w9WgXcQ&fs=1',
+    'video',
+    { videoId: 'dQw4w9WgXcQ', settings: 'fs=1' },
+  ],
+  [
+    'https://www.youtube.com/embed?listType=playlist&list=PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_',
+    'playlist',
+    { host: 'www.youtube.com', list: 'PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed/live_stream?channel=UCX6OQ3DkcsbYNE6H8uQQuVA',
+    'live-stream',
+    { channelId: 'UCX6OQ3DkcsbYNE6H8uQQuVA' },
+  ],
+  [
+    'https://www.youtube.com/watch_popup?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/watch/_aKg3v9KBKo',
+    'video',
+    { host: 'www.youtube.com', videoId: '_aKg3v9KBKo', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed/watch?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
   ['https://www.youtube.com/embed/dQw4w9WgXcQ', 'video', { videoId: 'dQw4w9WgXcQ' }],
   [
     'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10&end=20',
@@ -385,6 +420,24 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://www.youtube.com/v/___FQjFSEQ8&hl=en', 'https://www.youtube.com/embed/___FQjFSEQ8'],
+  [
+    'https://youtube.googleapis.com/v/dQw4w9WgXcQ&fs=1',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  [
+    'https://www.youtube.com/embed?listType=playlist&list=PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_',
+    'https://www.youtube.com/embed/videoseries?list=PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_',
+  ],
+  [
+    'https://www.youtube.com/watch_popup?v=dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  ['https://www.youtube.com/watch/_aKg3v9KBKo', 'https://www.youtube.com/embed/_aKg3v9KBKo'],
+  [
+    'https://www.youtube.com/embed/watch?v=dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
   ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
   [
     'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
