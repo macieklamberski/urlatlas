@@ -6,6 +6,9 @@ import { feedRows, pageRows } from '../utils/rows.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
 
+// The video player serves on www, on the apex, which answers 301 to www, and on the draft host.
+const playerHosts = { exact: ['blogger.com', 'www.blogger.com', 'draft.blogger.com'] }
+
 // The parameters of Blogger's feed API that select or order entries. `category` gives the posts
 // under a label, as the `/-/{label}` path does, and `path` the one post at a permalink.
 // `redirect=false` stops a blog with FeedBurner set up from redirecting its feed there.
@@ -62,9 +65,26 @@ const sites = pageRows([
 
 const pages = pageRows([])
 
+// A video uploaded to Blogger plays under its token. The player answers 200 for any token, and
+// only a live one carries the video's streams.
+const embeds = pageRows([
+  {
+    key: 'video',
+    main: 'https://www.blogger.com/video.g?token={token}',
+    aliases: ['{scheme}://{host}/video.g?token={token}'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts: playerHosts,
+  isQueryKept: false,
+}
+
 export const blogger = definePlatform({
   hosts,
   feeds: defineFeedUrls('blogger', feeds, { isQueryKept: false }),
   sites: defineTable(sites, { lenient: { hostWww: true } }),
   pages: definePageUrls(pages),
+  embeds: defineTable(embeds, embedOptions),
 })
