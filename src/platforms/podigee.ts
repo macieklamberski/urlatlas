@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -22,8 +23,31 @@ const feeds = feedRows([
 
 const pages = pageRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
 
+// A show's `/embed` and an episode's `/{episode}/embed` answer 302 to the player, and under `http`
+// a 301 to `https` first. Podigee resolves an episode by the number its slug opens with. The embed
+// code writes `?context=external`, and a player keeps no other parameter.
+const embeds = pageRows([
+  {
+    key: 'episode',
+    main: '{scheme}://{host}/{episode}/embed?context=external',
+    aliases: ['{scheme}://{host}/{episode}/embed'],
+  },
+  {
+    key: 'podcast',
+    main: '{scheme}://{host}/embed?context=external',
+    aliases: ['{scheme}://{host}/embed'],
+  },
+])
+
+const embedOptions = {
+  hosts,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
 export const podigee = definePlatform({
   hosts,
   feeds: defineFeedUrls('podigee', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
+  embeds: defineTable(embeds, embedOptions),
 })
