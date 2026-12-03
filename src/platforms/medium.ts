@@ -24,10 +24,15 @@ const feeds = feedRows([
 ])
 
 // A subdomain is a user's or a publication's own host. A tagged page narrows a publication or a
-// subdomain to one tag. A publication never opens with `@`, which names a user.
+// subdomain to one tag. The route words take any letter case: `/Tag/javascript` serves the tag
+// page, whose canonical URL is `/tag/javascript`.
 const pages = pageRows([
   { key: 'user', main: 'https://medium.com/@{username}{/tail*}' },
   { key: 'tag', main: 'https://medium.com/tag/{tag}{/tail*}' },
+  // `/p/{id}` is a post's short link and `/m/` holds Medium's own routes, as `/m/signin`, so
+  // neither names a publication.
+  { key: 'post', main: 'https://medium.com/p/{id}{/tail*}' },
+  { key: 'app', main: 'https://medium.com/m{/tail*}' },
   {
     key: 'publication',
     main: 'https://medium.com/{publication}/tagged/{tag}{/tail*}',
@@ -64,6 +69,7 @@ export const medium = definePlatform({
   feeds: defineFeedUrls('medium', feeds, { hosts: { tenant: hosts.tenant } }),
   pages: definePageUrls(pages, {
     hosts: { tenant: hosts.tenant },
+    lenient: { textCase: true },
   }),
   favicons: defineFaviconUrls('medium', favicons),
 })

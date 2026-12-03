@@ -109,7 +109,8 @@ const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/@bob/some-article', 'user', { username: 'bob' }],
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
-  ['https://medium.com/Tag/javascript', 'publication', { publication: 'Tag' }],
+  ['https://medium.com/m/signin', 'app', {}],
+  ['https://medium.com/p/3f6a1b2c4d5e', 'post', { id: '3f6a1b2c4d5e' }],
   [
     'https://medium.com/towards-data-science',
     'publication',
@@ -120,11 +121,6 @@ const pageCases: Array<PageCase> = [
     'https://medium.com/towards-data-science/tagged/machine-learning',
     'publication',
     { publication: 'towards-data-science', tag: 'machine-learning' },
-  ],
-  [
-    'https://medium.com/towards-data-science/Tagged/machine-learning',
-    'publication',
-    { publication: 'towards-data-science' },
   ],
   [
     'https://alice.medium.com/some-article',
@@ -142,20 +138,24 @@ const pageCases: Array<PageCase> = [
     { subdomain: 'alice', domain: 'medium.com', tag: 'engineering', scheme: 'https' },
   ],
   [
-    'https://alice.medium.com/Tagged/engineering',
-    'subdomain',
-    { subdomain: 'alice', domain: 'medium.com', scheme: 'https' },
-  ],
-  [
     'http://alice.medium.com/some-article',
     'subdomain',
     { subdomain: 'alice', domain: 'medium.com', scheme: 'http' },
   ],
-  ['https://medium.com/m/signin', 'publication', { publication: 'm' }],
-  ['https://medium.com/p/3f6a1b2c4d5e', 'publication', { publication: 'p' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
+  ['https://medium.com/Tag/javascript', 'tag', { tag: 'javascript' }],
+  [
+    'https://medium.com/towards-data-science/Tagged/machine-learning',
+    'publication',
+    { publication: 'towards-data-science', tag: 'machine-learning' },
+  ],
+  [
+    'https://alice.medium.com/Tagged/engineering',
+    'subdomain',
+    { subdomain: 'alice', domain: 'medium.com', tag: 'engineering', scheme: 'https' },
+  ],
   ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
   [
     'https://www.medium.com/towards-data-science',

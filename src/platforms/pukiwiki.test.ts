@@ -32,7 +32,11 @@ const anyHostPageCases: Array<PageCase> = [
   ['http://example.com/wiki/dtm.php?FrontPage', 'script', { scheme: 'http', host: 'example.com' }],
   ['http://example.com/wiki/dtm.php', 'script', { scheme: 'http', host: 'example.com' }],
   ['https://example.com/', 'script', { scheme: 'https', host: 'example.com' }],
-  ['http://example.com/index.php', 'script', { scheme: 'http', host: 'example.com' }],
+  [
+    'http://example.com/index.php',
+    'script',
+    { scheme: 'http', host: 'example.com', script: 'index.php' },
+  ],
   ['http://example.org/', 'script', { scheme: 'http', host: 'example.org' }],
   [
     'http://example.com/examplewiki/index.php?FrontPage',

@@ -35,6 +35,16 @@ const pageCases: Array<PageCase> = [
 
 const edgePageCases: Array<PageCase> = [
   [
+    'https://pleroma.example/alice/',
+    'profile',
+    { scheme: 'https', host: 'pleroma.example', username: 'alice' },
+  ],
+  [
+    'https://pleroma.example/@alice/',
+    'profile',
+    { scheme: 'https', host: 'pleroma.example', username: 'alice' },
+  ],
+  [
     'https://pleroma.example/Users/alice',
     'profile',
     { username: 'alice', scheme: 'https', host: 'pleroma.example' },
@@ -45,7 +55,6 @@ const refusedPageValues: Array<string> = [
   'https://pleroma.example/',
   'https://pleroma.example/main/all',
   'not-a-url',
-  'https://pleroma.example/alice/',
   'https://pleroma.example/api/v1/instance',
 ]
 

@@ -36,6 +36,16 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   [
+    'https://scrivener.tenderapp.com/help/discussions/scrivener-3-beta/896-translation-feedback',
+    'discussion',
+    {
+      scheme: 'https',
+      host: 'scrivener.tenderapp.com',
+      category: 'scrivener-3-beta',
+      discussion: '896-translation-feedback',
+    },
+  ],
+  [
     'https://alice.tenderapp.com/',
     'site',
     { site: 'alice', domain: 'tenderapp.com', scheme: 'https' },

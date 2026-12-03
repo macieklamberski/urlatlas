@@ -45,6 +45,10 @@ const feeds = feedRows([
 const pages = pageRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
   { key: 'discussion', main: '{scheme}://{host}{/base*}/discussions/{category}/{discussion}' },
+  {
+    key: 'discussion',
+    main: '{scheme}://{host}{/base*}/help/discussions/{category}/{discussion}',
+  },
   { key: 'help', main: '{scheme}://{host}/help{/tail*}' },
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
 ])

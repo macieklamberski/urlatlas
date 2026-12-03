@@ -20,6 +20,7 @@ const pages = pageRows([
   { key: 'stylesheet', main: '{scheme}://{host}{/base*}/pukiwiki.css' },
   { key: 'stylesheet', main: '{scheme}://{host}{/base*}/pukiwiki.css.php' },
   { key: 'skin', main: '{scheme}://{host}{/base*}/skin{/tail*}' },
+  { key: 'script', main: '{scheme}://{host}{/base*}/{script}', checks: { script: phpFileRegex } },
   { key: 'script', main: '{scheme}://{host}{/base*}{/tail*}', checks: { tail: phpFileRegex } },
   { key: 'page', main: '{scheme}://{host}{/base*}{/tail*}' },
 ])
