@@ -74,17 +74,16 @@ const feedChecks = {
 // A channel page may carry a format suffix, as `.rss`, and a video ID is word characters and
 // hyphens. A page of any kind may carry a playlist in `list`.
 const pageChecks = {
-  channel: wordOrHyphenRegex,
+  channelId: channelIdRegex,
   format: wordRegex,
   videoId: wordOrHyphenRegex,
   list: isYoutubeFeedPlaylistId,
   listType: playlistListTypeRegex,
 }
 
-// YouTube's own autodiscovery always uses `channel_id`. The playlists derived from a channel are
-// built from the part of its ID after the UC.
+// YouTube's own autodiscovery always uses `channel_id`, read as the whole channel ID. The playlists
+// derived from a channel are built from the part of its ID after the UC.
 const feeds = feedRows([
-  { key: 'all', main: `${feedUrl}?channel_id=UC{channel}` },
   { key: 'all', main: `${feedUrl}?channel_id={channelId}` },
   // The legacy `?user=` feed takes old-style usernames only, never an @handle, and returns the same
   // Atom content as `?channel_id=`. A username names no channel ID, so it is a row of its own.
@@ -119,12 +118,12 @@ const feeds = feedRows([
 const pages = pageRows([
   {
     key: 'channel',
-    main: '{scheme}://{host}/channel/UC{channel}.{format}{/tail*}{?list,listType}',
+    main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}{?list,listType}',
   },
-  { key: 'channel', main: '{scheme}://{host}/channel/UC{channel}.{format}{/tail*}' },
-  { key: 'channel', main: '{scheme}://{host}/channel/UC{channel}{/tail*}{?list,listType}' },
-  { key: 'channel', main: '{scheme}://{host}/channel/UC{channel}{/tail*}' },
-  { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream?channel=UC{channel}' },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}' },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}{/tail*}{?list,listType}' },
+  { key: 'channel', main: '{scheme}://{host}/channel/{channelId}{/tail*}' },
+  { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream?channel={channelId}' },
   { key: 'live-stream', main: '{scheme}://{host}/embed/live_stream' },
   { key: 'handle', main: '{scheme}://{host}/@{handle}{/tail*}{?list,listType}' },
   { key: 'handle', main: '{scheme}://{host}/@{handle}{/tail*}' },
@@ -173,7 +172,7 @@ export const youtube = definePlatform({
   pages: definePageUrls(pages, {
     hosts,
     checks: pageChecks,
-    lenient: { trailingSlash: true },
+    lenient: { textCase: true, trailingSlash: true },
   }),
   favicons: defineFaviconUrls('youtube', favicons),
 })

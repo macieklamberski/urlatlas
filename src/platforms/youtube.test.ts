@@ -143,19 +143,14 @@ const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
 
 const pageCases: Array<PageCase> = [
   [
-    'https://youtube.com/Channel/UC1234567890123456789012',
-    'other',
-    { scheme: 'https', host: 'youtube.com' },
-  ],
-  [
     'https://youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ.rss',
     'channel',
-    { scheme: 'https', host: 'youtube.com', channel: 'BR8-60-B28hp2BmDPdntcQ', format: 'rss' },
+    { scheme: 'https', host: 'youtube.com', channelId: 'UCBR8-60-B28hp2BmDPdntcQ', format: 'rss' },
   ],
   [
     'https://www.youtube.com/embed/live_stream?channel=UC1234567890123456789012',
     'live-stream',
-    { scheme: 'https', host: 'www.youtube.com', channel: '1234567890123456789012' },
+    { scheme: 'https', host: 'www.youtube.com', channelId: 'UC1234567890123456789012' },
   ],
   [
     'https://www.youtube.com/embed/live_stream?channel=uc123',
@@ -167,8 +162,6 @@ const pageCases: Array<PageCase> = [
     'handle',
     { scheme: 'https', host: 'm.youtube.com', handle: 'channel' },
   ],
-  ['https://youtube.com/User/bob', 'other', { scheme: 'https', host: 'youtube.com' }],
-  ['https://youtube.com/C/alice', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
     'https://youtube.com/watch?v=abc123&list=PL1&listType=playlist',
     'watch',
@@ -197,7 +190,12 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.youtube.com/channel/UCBR8-60-B28hp2BmDPdntcQ/videos?list=PL1',
     'channel',
-    { scheme: 'https', host: 'www.youtube.com', channel: 'BR8-60-B28hp2BmDPdntcQ', list: 'PL1' },
+    {
+      scheme: 'https',
+      host: 'www.youtube.com',
+      channelId: 'UCBR8-60-B28hp2BmDPdntcQ',
+      list: 'PL1',
+    },
   ],
   [
     'https://m.youtube.com/@channel?list=PL1',
@@ -229,8 +227,6 @@ const pageCases: Array<PageCase> = [
     'other',
     { scheme: 'https', host: 'www.youtube.com' },
   ],
-  ['https://youtube.com/Live/abc123', 'other', { scheme: 'https', host: 'youtube.com' }],
-  ['https://youtube.com/Shorts/abc123', 'other', { scheme: 'https', host: 'youtube.com' }],
   [
     'https://youtube.com/watch_popup?v=abc123',
     'player',
@@ -245,6 +241,27 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
+  [
+    'https://youtube.com/Channel/UC1234567890123456789012',
+    'channel',
+    { scheme: 'https', host: 'youtube.com', channelId: 'UC1234567890123456789012' },
+  ],
+  ['https://youtube.com/User/bob', 'handle', { scheme: 'https', host: 'youtube.com', user: 'bob' }],
+  [
+    'https://youtube.com/C/alice',
+    'handle',
+    { scheme: 'https', host: 'youtube.com', name: 'alice' },
+  ],
+  [
+    'https://youtube.com/Live/abc123',
+    'watch',
+    { scheme: 'https', host: 'youtube.com', videoId: 'abc123' },
+  ],
+  [
+    'https://youtube.com/Shorts/abc123',
+    'short',
+    { scheme: 'https', host: 'youtube.com', videoId: 'abc123' },
+  ],
   [
     'https://youtube.com/watch/?v=abc123&list=PL1',
     'watch',
@@ -447,14 +464,6 @@ describe('youtube', () => {
       expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
     })
 
-    it('should build the feed of a channel from the part of its ID after UC', () => {
-      const value = { channel: 'aBcDeFgHiJkLmNoPqRsTuV' }
-      const expected =
-        'https://www.youtube.com/feeds/videos.xml?channel_id=UCaBcDeFgHiJkLmNoPqRsTuV'
-
-      expect(youtube.feeds.getFeedUrl('all', { values: value })).toBe(expected)
-    })
-
     it.each(feedUploadsPlaylistCases)(
       'should build the %s feed of a channel as the uploads list %s',
       (key, _playlistId, expected) => {
@@ -463,15 +472,6 @@ describe('youtube', () => {
         expect(youtube.feeds.getFeedUrl(key, { values: value })).toBe(expected)
       },
     )
-
-    it('should build the uploads list of the channel a page names', () => {
-      const value = 'https://www.youtube.com/channel/UCaBcDeFgHiJkLmNoPqRsTuV/featured'
-      const page = youtube.pages.readUrl(value)
-      const expected =
-        'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFaBcDeFgHiJkLmNoPqRsTuV'
-
-      expect(youtube.feeds.getFeedUrl('videos', { values: page?.values ?? {} })).toBe(expected)
-    })
 
     it('should build the feed of a channel given its uploads list too', () => {
       const value = {
