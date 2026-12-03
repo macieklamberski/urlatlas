@@ -207,6 +207,14 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://geo.dailymotion.com/player/xpiw2.html?video=xapwti',
   ],
   [
+    'http://www.dailymotion.com/swf/video/xcv6dv&related=1',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=xcv6dv',
+  ],
+  [
+    'http://www.dailymotion.com/swf/video/xjck8j&quot;',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=xjck8j',
+  ],
+  [
     'https://www.dailymotion.com/video/x7tgad0_some-title?playlist=x6zqmk',
     'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0&playlist=x6zqmk',
   ],

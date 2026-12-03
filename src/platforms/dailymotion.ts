@@ -130,6 +130,7 @@ const embeds = pageRows([
       `{scheme}://{host}/swf/{id}${videoQuery}`,
       `{scheme}://{host}/swf/video/{id}${videoQuery}`,
       '{scheme}://{host}/swf/{id}&{settings}',
+      '{scheme}://{host}/swf/video/{id}&{settings}',
       `{scheme}://{host}/embed?video={id}${videoAltQuery}`,
       `{scheme}://{host}/video/{id}_{slug}${videoQuery}`,
       `{scheme}://{host}/video/{id}${videoQuery}`,
