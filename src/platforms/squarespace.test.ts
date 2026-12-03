@@ -208,6 +208,16 @@ const feedMainUrls = [
 
 const anyHostPageCases: Array<PageCase> = [
   [
+    'https://example.com/blog/category/C%2B%2B',
+    'category',
+    {
+      collection: 'blog',
+      category: 'C++',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
     'https://example.com/resources/category/Bible+Talks',
     'category',
     {

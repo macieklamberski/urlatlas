@@ -51,6 +51,11 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.blogger.de', topic: 'Best of 2006', scheme: 'https' },
   ],
   [
+    'https://alice.blogger.de/topics/Best+of+2006/page/2',
+    'topic',
+    { host: 'alice.blogger.de', topic: 'Best of 2006', scheme: 'https' },
+  ],
+  [
     'http://alice.blogger.de/stories/2918480/',
     'blog',
     { host: 'alice.blogger.de', scheme: 'http' },

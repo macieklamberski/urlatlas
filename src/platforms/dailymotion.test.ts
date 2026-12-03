@@ -75,37 +75,37 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://www.dailymotion.com/embed/video/x7tgad0',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0' },
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0' },
   ],
   [
     'https://www.dailymotion.fr/embed/video/x7tgad0',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.fr', id: 'x7tgad0' },
+    { scheme: 'https', host: 'dailymotion.fr', id: 'x7tgad0' },
   ],
   [
     'https://www.dailymotion.com/embed/video/x7tgad0_some-title',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0', slug: 'some-title' },
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0', slug: 'some-title' },
   ],
   [
     'https://www.dailymotion.com/embed/fr/video/x7tgad0',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.com', language: 'fr', id: 'x7tgad0' },
+    { scheme: 'https', host: 'dailymotion.com', language: 'fr', id: 'x7tgad0' },
   ],
   [
     'https://www.dailymotion.com/embed/us/video/x7tgad0',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.com', language: 'us', id: 'x7tgad0' },
+    { scheme: 'https', host: 'dailymotion.com', language: 'us', id: 'x7tgad0' },
   ],
   [
     'http://www.dailymotion.com/swf/video/x7tgad0',
     'video',
-    { scheme: 'http', host: 'www.dailymotion.com', id: 'x7tgad0' },
+    { scheme: 'http', host: 'dailymotion.com', id: 'x7tgad0' },
   ],
   [
     'https://www.dailymotion.com/embed/video/x7tgad0?playlist=x6zqmk',
     'video',
-    { scheme: 'https', host: 'www.dailymotion.com', id: 'x7tgad0', playlist: 'x6zqmk' },
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0', playlist: 'x6zqmk' },
   ],
   ['https://geo.dailymotion.com/player.html?playlist=x6zqmk', 'playlist', { id: 'x6zqmk' }],
   [
@@ -116,7 +116,7 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://www.dailymotion.com/embed/fr/playlist/x6zqmk',
     'playlist',
-    { scheme: 'https', host: 'www.dailymotion.com', language: 'fr', id: 'x6zqmk' },
+    { scheme: 'https', host: 'dailymotion.com', language: 'fr', id: 'x6zqmk' },
   ],
 ]
 

@@ -55,11 +55,11 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
   // The feed methods on a table or on the table of one page.
   const onPage = (page: Pick<typeof urls, 'buildUrl' | 'buildUrls'>): FeedPage<Key> => {
     return {
-      getFeedUrl: (key, { values, format, variant } = {}) => {
-        return page.buildUrl(key, values, { select: selectRow(format, variant) })
+      getFeedUrl: (key, { values, rawValues, format, variant } = {}) => {
+        return page.buildUrl(key, values, { rawValues, select: selectRow(format, variant) })
       },
-      getFeedEntry: (key, { values, format, variant } = {}) => {
-        const uri = page.buildUrl(key, values, { select: selectRow(format, variant) })
+      getFeedEntry: (key, { values, rawValues, format, variant } = {}) => {
+        const uri = page.buildUrl(key, values, { rawValues, select: selectRow(format, variant) })
 
         if (!uri) {
           return
@@ -67,8 +67,8 @@ export const defineFeedUrls = <const Row extends FeedUrlRow>(
 
         return { uri, hint: composeHint(key, format) }
       },
-      getFeedSpellings: (key, { values, format, variant } = {}) => {
-        const uris = page.buildUrls(key, values, { select: selectRow(format, variant) })
+      getFeedSpellings: (key, { values, rawValues, format, variant } = {}) => {
+        const uris = page.buildUrls(key, values, { rawValues, select: selectRow(format, variant) })
 
         if (uris.length === 0) {
           return
@@ -154,20 +154,31 @@ export const withFeedBuildHooks = <Key extends string, Row>(
 
   const onPage = (page: FeedPage<Key>): FeedPage<Key> => {
     return {
-      getFeedUrl: (key, { values, format, variant } = {}) => {
-        const url = page.getFeedUrl(key, { values: prepareValues(key, values), format, variant })
+      getFeedUrl: (key, { values, rawValues, format, variant } = {}) => {
+        const url = page.getFeedUrl(key, {
+          values: prepareValues(key, values),
+          rawValues,
+          format,
+          variant,
+        })
 
         return url === undefined ? undefined : respellUrl(key, url)
       },
-      getFeedEntry: (key, { values, format, variant } = {}) => {
+      getFeedEntry: (key, { values, rawValues, format, variant } = {}) => {
         return respellEntry(
           key,
-          page.getFeedEntry(key, { values: prepareValues(key, values), format, variant }),
+          page.getFeedEntry(key, {
+            values: prepareValues(key, values),
+            rawValues,
+            format,
+            variant,
+          }),
         )
       },
-      getFeedSpellings: (key, { values, format, variant } = {}) => {
+      getFeedSpellings: (key, { values, rawValues, format, variant } = {}) => {
         const entry = page.getFeedSpellings(key, {
           values: prepareValues(key, values),
+          rawValues,
           format,
           variant,
         })

@@ -111,7 +111,7 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.forumotion.com', scheme: 'https' },
   ],
   ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
-  ['https://www.forumotion.com/', 'platform', { domain: 'www.forumotion.com', scheme: 'https' }],
+  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'board',

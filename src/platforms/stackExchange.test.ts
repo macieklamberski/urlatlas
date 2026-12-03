@@ -65,7 +65,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.stackoverflow.com/questions/123/title',
     'question',
-    { scheme: 'https', host: 'www.stackoverflow.com', questionId: '123' },
+    { scheme: 'https', host: 'stackoverflow.com', questionId: '123' },
   ],
   [
     'https://ru.stackoverflow.com/users/1/alice',
