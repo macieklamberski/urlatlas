@@ -126,7 +126,8 @@
     "producthunt:icon": [
       "https://ph-files.imgix.net/5e906c86-5776-4ef0-9841-2b76dea8e255.jpeg",
       "https://ph-files.imgix.net/5e906c86-5776-4ef0-9841-2b76dea8e255.jpeg?fit=crop&w=256&h=256"
-    ]
+    ],
+    "producthunt:placeholder": "https://ph-static.imgix.net/product-hunt-logo-horizontal-orange-background.png?auto=format"
   },
   "reddit": {
     "reddit:api": false, // Reddit answers 403 to clients that are not browsers.
