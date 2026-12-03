@@ -32,7 +32,7 @@ export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
 
   const urls = defineTable<Row>(rows, {
     ...options,
-    lenient: { slashRun: true, ...options.lenient },
+    lenient: { slashRun: true, hostWww: true, ...options.lenient },
     isFallThrough: true,
   })
 
@@ -41,7 +41,7 @@ export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
   const onPage = (page: Pick<typeof urls, 'buildUrls'>): FaviconPage<Key> => {
     const buildSpellings = (
       key: Key,
-      { values, variant }: FaviconBuildOptions = {},
+      { values, rawValues, variant }: FaviconBuildOptions = {},
     ): BuiltSpellings | undefined => {
       for (const row of urls.rows) {
         if (row.key !== key || (variant !== undefined && row.variant !== variant)) {
@@ -49,6 +49,7 @@ export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
         }
 
         const uris = page.buildUrls(key, values, {
+          rawValues,
           select: (candidate) => candidate.main === row.main && candidate.variant === row.variant,
         })
 
@@ -56,17 +57,17 @@ export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
           continue
         }
 
-        const spellings: BuiltSpellings = { uri: uris, key }
+        const built: BuiltSpellings = { uri: uris, key }
 
         if (row.pointers) {
-          spellings.pointers = row.pointers
+          built.pointers = row.pointers
         }
 
         if (row.value) {
-          spellings.value = row.value
+          built.value = row.value
         }
 
-        return spellings
+        return built
       }
     }
 
@@ -109,6 +110,7 @@ export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
       }
 
       return urls.buildUrl(match.key, match.values, {
+        rawValues: match.rawValues,
         select: (row) => row.main === match.row.main,
       })
     },

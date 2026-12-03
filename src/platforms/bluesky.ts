@@ -39,6 +39,6 @@ export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
-  embeds: defineTable(embeds),
+  embeds: defineTable(embeds, { lenient: { hostWww: true } }),
   favicons: defineFaviconUrls('bluesky', favicons),
 })

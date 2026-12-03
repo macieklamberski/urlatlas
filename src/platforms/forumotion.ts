@@ -139,7 +139,7 @@ export const forumotion = definePlatform({
   // Forumotion's own site serves no board feed, so the feed table reads a board's host alone.
   feeds: defineFeedUrls('forumotion', feeds, {
     hosts: { tenant: hosts.tenant },
-    lenient: { trailingSlash: true },
+    lenient: { tenantWww: true, trailingSlash: true },
   }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
 })

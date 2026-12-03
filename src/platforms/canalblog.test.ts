@@ -135,6 +135,13 @@ describe('canalblog', () => {
 
       expect(getMainFeedUrl(value, [canalblog])).toBeUndefined()
     })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.alice.canalblog.com/rss'
+      const expected = 'http://alice.canalblog.com/rss'
+
+      expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

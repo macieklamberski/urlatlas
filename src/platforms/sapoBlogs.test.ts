@@ -27,6 +27,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://www.alice.blogs.sapo.pt/data/rss', 'http://alice.blogs.sapo.pt/data/rss'],
   [
     'http://blogs.sapo.pt/commentsrss.bml?blog=carol',
     'https://blogs.sapo.pt/commentsrss.bml?blog=carol',

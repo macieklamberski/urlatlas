@@ -26,7 +26,7 @@ const pages = pageRows([
 
 export const bigCartel = definePlatform({
   hosts,
-  feeds: defineFeedUrls('big-cartel', feeds, { hosts }),
+  feeds: defineFeedUrls('big-cartel', feeds, { hosts, lenient: { tenantWww: true } }),
   pages: definePageUrls(pages, {
     hosts: pageHosts,
     checks,

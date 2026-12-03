@@ -183,6 +183,13 @@ describe('colorMeShop', () => {
 
       expect(getMainFeedUrl(value, [colorMeShop])).toBeUndefined()
     })
+
+    it('should drop www in front of a shop under http', () => {
+      const value = 'http://www.example.shop-pro.jp/?mode=rss'
+      const expected = 'http://example.shop-pro.jp/?mode=rss'
+
+      expect(getMainFeedUrl(value, [colorMeShop])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

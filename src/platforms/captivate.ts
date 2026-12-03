@@ -41,5 +41,8 @@ export const captivate = definePlatform({
   hosts,
   feeds: defineFeedUrls('captivate', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-  embeds: defineTable(embeds, { checks: embedChecks }),
+  embeds: defineTable(embeds, {
+    checks: embedChecks,
+    lenient: { hostWww: true },
+  }),
 })

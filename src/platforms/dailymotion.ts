@@ -140,6 +140,7 @@ const embedOptions = {
   hosts: playerHosts,
   checks: embedChecks,
   isQueryKept: false,
+  lenient: { hostWww: true },
 }
 
 export const dailymotion = definePlatform({

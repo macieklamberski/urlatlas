@@ -65,6 +65,6 @@ const pages = pageRows([])
 export const blogger = definePlatform({
   hosts,
   feeds: defineFeedUrls('blogger', feeds, { isQueryKept: false }),
-  sites: defineTable(sites),
+  sites: defineTable(sites, { lenient: { hostWww: true } }),
   pages: definePageUrls(pages),
 })

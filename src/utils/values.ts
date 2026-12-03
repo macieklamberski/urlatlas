@@ -1,10 +1,10 @@
-import { isString } from 'trousse'
-import type { UrlValues } from 'urlmason'
+import { decodePercent, isString } from 'trousse'
+import type { UrlRawValues, UrlValues } from 'urlmason'
 
-// A read whose named values take `+` as a space, as a form reads a query value, for a platform
-// that writes a space as `+` in a path too. A literal `+` in such a value cannot be read. A read
-// with no `+` in those values comes back as it was.
-export const readPlusAsSpace = <Match extends { values: UrlValues }>(
+// A read whose named values take a raw `+` as a space, as a form reads a query value, for a
+// platform that writes a space as `+` in a path too. A `+` the URL writes as `%2B` stays a plus, so
+// `C%2B%2B+code` reads `C++ code`. A read with no raw `+` in those values comes back as it was.
+export const readPlusAsSpace = <Match extends { values: UrlValues; rawValues?: UrlRawValues }>(
   match: Match | undefined,
   names: Array<string>,
 ): Match | undefined => {
@@ -17,11 +17,16 @@ export const readPlusAsSpace = <Match extends { values: UrlValues }>(
 
   for (const name of names) {
     const value = values[name]
+    const raw = match.rawValues?.[name]
 
-    if (isString(value) && value.includes('+')) {
-      values[name] = value.replaceAll('+', ' ')
-      isRespelled = true
+    if (!isString(value) || !isString(raw) || !raw.includes('+')) {
+      continue
     }
+
+    // A `{+name}` value a table returns as written keeps its escapes, any other reads decoded.
+    values[name] =
+      value === raw ? raw.replaceAll('+', ' ') : decodePercent(raw.replaceAll('+', '%20'))
+    isRespelled = true
   }
 
   return isRespelled ? { ...match, values } : match

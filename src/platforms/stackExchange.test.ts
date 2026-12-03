@@ -65,7 +65,7 @@ const pageCases: Array<PageCase> = [
   [
     'https://www.stackoverflow.com/questions/123/title',
     'question',
-    { scheme: 'https', host: 'www.stackoverflow.com', questionId: '123' },
+    { scheme: 'https', host: 'stackoverflow.com', questionId: '123' },
   ],
   [
     'https://ru.stackoverflow.com/users/1/alice',
@@ -420,6 +420,13 @@ describe('stackExchange', () => {
       const value = 'https://stackexchange.com/feeds/tag?tagnames=javascript'
 
       expect(getMainFeedUrl(value, [stackExchange])).toBeUndefined()
+    })
+
+    it('should drop www in front of a site under http', () => {
+      const value = 'http://www.apple.stackexchange.com/feeds/week'
+      const expected = 'http://apple.stackexchange.com/feeds/week'
+
+      expect(getMainFeedUrl(value, [stackExchange])).toBe(expected)
     })
   })
 

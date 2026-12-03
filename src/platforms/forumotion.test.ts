@@ -111,7 +111,7 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.forumotion.com', scheme: 'https' },
   ],
   ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
-  ['https://www.forumotion.com/', 'platform', { domain: 'www.forumotion.com', scheme: 'https' }],
+  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'board',
@@ -385,6 +385,13 @@ describe('forumotion', () => {
       const value = 'https://example.com/rss'
 
       expect(getMainFeedUrl(value, [forumotion])).toBeUndefined()
+    })
+
+    it('should drop www in front of a forum under http', () => {
+      const value = 'http://www.example.forumotion.com/feed/'
+      const expected = 'http://example.forumotion.com/feed/'
+
+      expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
     })
   })
 

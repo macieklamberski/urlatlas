@@ -322,6 +322,13 @@ describe('estranky', () => {
 
       expect(getMainFeedUrl(value, [estranky])).toBeUndefined()
     })
+
+    it('should drop www in front of a site under http', () => {
+      const value = 'http://www.example.estranky.cz/rss/articles/data.xml'
+      const expected = 'http://example.estranky.cz/rss/articles/data.xml'
+
+      expect(getMainFeedUrl(value, [estranky])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

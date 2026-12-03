@@ -110,7 +110,10 @@ const pages = pageRows([
   { key: 'collection', main: '{scheme}://{host}/{collection}{/tail*}' },
 ])
 
-const table = defineFeedUrls('squarespace', feeds, { hosts, lenient: { trailingSlash: true } })
+const table = defineFeedUrls('squarespace', feeds, {
+  hosts,
+  lenient: { tenantWww: true, trailingSlash: true },
+})
 
 // A category or tag path reads as the query does, `+` as a space: `/category/Bible+Talks` and
 // `?category=Bible+Talks` list `Bible Talks`.

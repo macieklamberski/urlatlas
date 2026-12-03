@@ -68,7 +68,7 @@ const pageCases: Array<PageCase> = [
   ['https://example.ucoz.site/', 'site', { site: 'example', domain: 'ucoz.site', scheme: 'https' }],
   ['http://example.ucoz.pl/', 'site', { site: 'example', domain: 'ucoz.pl', scheme: 'http' }],
   ['http://example.ucoz.co.uk/', 'site', { site: 'example', domain: 'ucoz.co.uk', scheme: 'http' }],
-  ['https://www.ucoz.ru/', 'platform', { domain: 'www.ucoz.ru', scheme: 'https' }],
+  ['https://www.ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
   ['https://ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
   [
     'https://example.ucoz.kz/forum/0-0-0-37',

@@ -453,6 +453,13 @@ describe('blogHu', () => {
 
       expect(getMainFeedUrl(value, [blogHu])).toBeUndefined()
     })
+
+    it('should drop www in front of a blog under http', () => {
+      const value = 'http://www.example.blog.hu/rss2'
+      const expected = 'http://example.blog.hu/rss2'
+
+      expect(getMainFeedUrl(value, [blogHu])).toBe(expected)
+    })
   })
 
   describe('pages', () => {
