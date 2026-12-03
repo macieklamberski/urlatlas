@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { pagecord } from './pagecord.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -85,7 +85,7 @@ const feedMainUrls = [
 describe('pagecord', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(pagecord.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(pagecord, [value, expected], false)
     })
 
     it('should return undefined for a blog post', () => {
@@ -207,11 +207,11 @@ describe('pagecord', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [pagecord])).toBe(value)
+      expectMainFeedUrl(pagecord, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [pagecord])).toBe(expected)
+      expectMainFeedUrl(pagecord, [value, expected], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -221,10 +221,7 @@ describe('pagecord', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = pagecord.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(pagecord.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { nebula } from './nebula.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -50,14 +50,11 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
   ['https://nebula.tv/alicescience/videos/some-video', 'channel', { slug: 'alicescience' }],
-  ['https://www.nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
   ['https://nebula.tv/', 'explore', {}],
   ['https://nebula.tv/videos', 'explore', {}],
   ['https://nebula.tv/videos/alicescience-why-ships-float', 'explore', {}],
   ['https://nebula.tv/explore?category=Science', 'explore', { category: 'Science' }],
-  ['https://nebula.tv/Explore', 'explore', {}],
   ['https://nebula.tv', 'explore', {}],
-  ['https://nebula.tv/Videos', 'explore', {}],
   ['https://nebula.tv/explore', 'explore', {}],
   ['https://nebula.tv/explore/podcasts', 'explore', {}],
   ['https://nebula.tv/videos?category=technology', 'explore', { category: 'technology' }],
@@ -66,6 +63,12 @@ const pageCases: Array<PageCase> = [
     'explore',
     { category: 'science/tech' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.nebula.tv/alicescience', 'channel', { slug: 'alicescience' }],
+  ['https://nebula.tv/Explore', 'explore', {}],
+  ['https://nebula.tv/Videos', 'explore', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -77,7 +80,7 @@ const refusedPageValues: Array<string> = [
 describe('nebula', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(nebula.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(nebula, [value, expected], false)
     })
 
     it('should return undefined for a channel page', () => {
@@ -209,11 +212,11 @@ describe('nebula', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [nebula])).toBe(expected)
+      expectMainFeedUrl(nebula, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [nebula])).toBe(value)
+      expectMainFeedUrl(nebula, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -223,10 +226,7 @@ describe('nebula', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = nebula.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(nebula.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -239,6 +239,12 @@ describe('nebula', () => {
 
       expect(page?.key).toBe('explore')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(nebula.pages, [value, key, params], true)
+      })
     })
   })
 

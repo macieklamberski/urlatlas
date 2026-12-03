@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggerDe } from './bloggerDe.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.blogger.de/rss', { key: 'blogger-de:posts' }],
@@ -74,7 +74,7 @@ const refusedPageValues: Array<string> = [
 describe('bloggerDe', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bloggerDe.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bloggerDe, [value, expected], false)
     })
 
     it('should return undefined for a story page', () => {
@@ -193,11 +193,11 @@ describe('bloggerDe', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [bloggerDe])).toBe(expected)
+      expectMainFeedUrl(bloggerDe, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [bloggerDe])).toBe(value)
+      expectMainFeedUrl(bloggerDe, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -207,10 +207,7 @@ describe('bloggerDe', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bloggerDe.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bloggerDe.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -1,35 +1,41 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/carol-podcast/', { key: 'captivate:podcast' }],
-  ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
   ['http://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
   ['https://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['https://carol-podcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['http://bobcast.captivate.fm/feed', { key: 'captivate:podcast' }],
   ['https://feeds.captivate.fm/example/latest/', { key: 'captivate:latest' }],
-  ['https://feeds.captivate.fm/example/latest', { key: 'captivate:latest' }],
   ['https://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['http://feeds.captivate.fm/n/example-network/', { key: 'captivate:network' }],
   ['https://feeds.captivate.fm/example/season-1/', { key: 'captivate:collection' }],
-  ['https://feeds.captivate.fm/example/season-1', { key: 'captivate:collection' }],
   ['https://private.captivate.fm/abc123/def456', { key: 'captivate:private' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.captivate.fm/bobcast', { key: 'captivate:podcast' }],
+  ['https://feeds.captivate.fm/example/latest', { key: 'captivate:latest' }],
+  ['https://feeds.captivate.fm/example/season-1', { key: 'captivate:collection' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://feeds.captivate.fm/bobcast/', 'https://feeds.captivate.fm/bobcast/'],
   ['http://feeds.captivate.fm/n/example-network/', 'https://feeds.captivate.fm/n/example-network/'],
+  ['https://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
+  ['http://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://feeds.captivate.fm/bobcast', 'https://feeds.captivate.fm/bobcast/'],
   ['https://feeds.captivate.fm/example/latest', 'https://feeds.captivate.fm/example/latest/'],
   ['https://feeds.captivate.fm/example/season-1', 'https://feeds.captivate.fm/example/season-1/'],
-  ['https://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
-  ['http://bobcast.captivate.fm/feed', 'https://feeds.captivate.fm/bobcast/'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -73,7 +79,7 @@ const refusedPlayerValues: Array<string> = [
 describe('captivate', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(captivate, [value, expected], false)
     })
 
     it('should return undefined for a show page', () => {
@@ -128,6 +134,12 @@ describe('captivate', () => {
       const value = 'https://example.com/feed'
 
       expect(captivate.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(captivate, [value, expected], true)
+      })
     })
   })
 
@@ -223,7 +235,7 @@ describe('captivate', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [captivate])).toBe(expected)
+      expectMainFeedUrl(captivate, [value, expected], false)
     })
 
     it('should keep a podcast feed already on its main URL', () => {
@@ -237,14 +249,17 @@ describe('captivate', () => {
 
       expect(getMainFeedUrl(value, [captivate])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(captivate, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = captivate.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(captivate.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -254,10 +269,7 @@ describe('captivate', () => {
 
   describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = captivate.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
+      expectRead(captivate.embeds, [value, key, params], false)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {

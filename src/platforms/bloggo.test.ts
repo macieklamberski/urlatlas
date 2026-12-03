@@ -1,18 +1,21 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bloggo } from './bloggo.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dave.bloggo.nu/feed/', { key: 'bloggo:posts' }],
-  ['http://bobchess.bloggo.nu/feed', { key: 'bloggo:posts' }],
   ['https://dave.bloggo.nu/Vitsippan-ute-i-backarna-star-/feed/', { key: 'bloggo:post-comments' }],
-  ['https://carol49.bloggo.nu/Atta-nyanser-av-gront-/feed', { key: 'bloggo:post-comments' }],
   [
     'http://alicerike.bloggo.nu/M%C3%B6rkbladiga+fl%C3%A4der/feed/',
     { key: 'bloggo:post-comments' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://bobchess.bloggo.nu/feed', { key: 'bloggo:posts' }],
+  ['https://carol49.bloggo.nu/Atta-nyanser-av-gront-/feed', { key: 'bloggo:post-comments' }],
 ]
 
 const feedMainUrls = [
@@ -28,19 +31,22 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   [
-    'https://alice.bloggo.nu/Min-forsta-resa/',
-    'post',
-    { host: 'alice.bloggo.nu', slug: 'Min-forsta-resa', scheme: 'https' },
-  ],
-  [
     'https://alice.bloggo.nu/Min-forsta-resa',
     'post',
     { host: 'alice.bloggo.nu', slug: 'Min-forsta-resa', scheme: 'https' },
   ],
   ['https://alice.bloggo.nu/category/resa/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['https://alice.bloggo.nu/2024/01/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
-  ['https://alice.bloggo.nu/about/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
   ['http://alice.bloggo.nu/', 'blog', { host: 'alice.bloggo.nu', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.bloggo.nu/Min-forsta-resa/',
+    'post',
+    { host: 'alice.bloggo.nu', slug: 'Min-forsta-resa', scheme: 'https' },
+  ],
+  ['https://alice.bloggo.nu/about/', 'blog', { host: 'alice.bloggo.nu', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -52,14 +58,16 @@ const refusedPageValues: Array<string> = [
   'not-a-url',
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://bobchess.bloggo.nu/feed', 'http://bobchess.bloggo.nu/feed/'],
 ]
 
 describe('bloggo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bloggo.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bloggo, [value, expected], false)
     })
 
     it('should return undefined for a post page', () => {
@@ -108,6 +116,12 @@ describe('bloggo', () => {
       const value = 'https://example.com/Min-forsta-resa/feed/'
 
       expect(bloggo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(bloggo, [value, expected], true)
+      })
     })
   })
 
@@ -161,11 +175,11 @@ describe('bloggo', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [bloggo])).toBe(expected)
+      expectMainFeedUrl(bloggo, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [bloggo])).toBe(value)
+      expectMainFeedUrl(bloggo, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -177,6 +191,12 @@ describe('bloggo', () => {
       const expected = 'http://dave.bloggo.nu/feed/'
 
       expect(getMainFeedUrl(value, [bloggo])).toBe(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(bloggo, [value, expected], true)
+      })
     })
   })
 
@@ -190,14 +210,17 @@ describe('bloggo', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bloggo.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bloggo.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bloggo.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bloggo.pages, [value, key, params], true)
+      })
     })
   })
 })

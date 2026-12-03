@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ocnk } from './ocnk.js'
 
 const feedClaimValues: Array<string> = [
@@ -49,12 +49,7 @@ const feedMainUrls = ['https://example.ocnk.net/rss/rss.php', 'http://example.oc
 describe('ocnk', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the products hint of %s', (value) => {
-      const expected: FeedHint = {
-        key: 'ocnk:products',
-        format: 'rdf',
-      }
-
-      expect(ocnk.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(ocnk, [value, { key: 'ocnk:products', format: 'rdf' }], false)
     })
 
     it('should return undefined for a product page', () => {
@@ -141,7 +136,7 @@ describe('ocnk', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [ocnk])).toBe(value)
+      expectMainFeedUrl(ocnk, [value, value], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -151,10 +146,7 @@ describe('ocnk', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ocnk.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -162,11 +154,7 @@ describe('ocnk', () => {
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = ocnk.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ocnk.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read a capitalized route word as a lenient match', () => {

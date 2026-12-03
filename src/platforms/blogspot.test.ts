@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blogspot.com/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
@@ -376,7 +377,7 @@ describe('blogspot', () => {
     })
 
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(blogspot, [value, expected], false)
     })
 
     it('should return undefined for a feed on the apex', () => {
@@ -573,7 +574,7 @@ describe('blogspot', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
+      expectMainFeedUrl(blogspot, [value, expected], false)
     })
 
     it('should keep a feed already on blogspot.com over https', () => {
@@ -641,10 +642,7 @@ describe('blogspot', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(blogspot.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -652,11 +650,7 @@ describe('blogspot', () => {
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(blogspot.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {

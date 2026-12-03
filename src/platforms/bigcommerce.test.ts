@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedEntry, FeedFormat, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigcommerce } from './bigcommerce.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 type BigcommerceKey = Parameters<typeof bigcommerce.feeds.getFeedUrl>[0]
 
@@ -103,6 +104,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     { key: 'bigcommerce:blog', format: 'rss' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   [
     'https://www.alice.mybigcommerce.com/rss.php?type=rss',
     { key: 'bigcommerce:new-products', format: 'rss' },
@@ -207,6 +211,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://alice.mybigcommerce.com/rss.php?action=newblogs',
     'https://alice.mybigcommerce.com/rss.php?action=newblogs&type=rss',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.alice.mybigcommerce.com/rss.php?type=rss',
     'https://alice.mybigcommerce.com/rss.php?type=rss',
@@ -236,7 +243,7 @@ const refusedPageValues: Array<string> = [
 describe('bigcommerce', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bigcommerce.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bigcommerce, [value, expected], false)
     })
 
     it('should return undefined for a store page', () => {
@@ -310,6 +317,12 @@ describe('bigcommerce', () => {
         'https://alice.mybigcommerce.com/rss.php?action=popularproducts&categoryid=shoes&type=rss'
 
       expect(bigcommerce.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(bigcommerce, [value, expected], true)
+      })
     })
   })
 
@@ -479,7 +492,7 @@ describe('bigcommerce', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [bigcommerce])).toBe(expected)
+      expectMainFeedUrl(bigcommerce, [value, expected], false)
     })
 
     it('should keep an RSS feed already on its main URL', () => {
@@ -518,15 +531,17 @@ describe('bigcommerce', () => {
 
       expect(getMainFeedUrl(value, [bigcommerce])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(bigcommerce, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = bigcommerce.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bigcommerce.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

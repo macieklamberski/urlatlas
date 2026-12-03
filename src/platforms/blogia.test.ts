@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogia } from './blogia.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.blogia.com/feed.xml', { key: 'blogia:posts' }],
@@ -37,7 +37,7 @@ const refusedPageValues: Array<string> = [
 describe('blogia', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(blogia.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(blogia, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -169,10 +169,7 @@ describe('blogia', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogia.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(blogia.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

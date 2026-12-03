@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { podbean } from './podbean.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -45,7 +45,7 @@ const refusedPageValues: Array<string> = [
 describe('podbean', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(podbean.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(podbean, [value, expected], false)
     })
 
     it('should return undefined for a show page', () => {
@@ -185,7 +185,7 @@ describe('podbean', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [podbean])).toBe(expected)
+      expectMainFeedUrl(podbean, [value, expected], false)
     })
 
     it('should keep a podcast feed already on its main URL', () => {
@@ -215,10 +215,7 @@ describe('podbean', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = podbean.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(podbean.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

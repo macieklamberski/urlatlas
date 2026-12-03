@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { hatenablog } from './hatenablog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
   ['http://alice.hatenablog.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
-  ['https://alice.hatenablog.com/rss/', { key: 'hatenablog:posts', format: 'rss' }],
   ['https://alice.hatenablog.com/feed', { key: 'hatenablog:posts', format: 'atom' }],
   ['https://alice.hateblo.jp/feed', { key: 'hatenablog:posts', format: 'atom' }],
   ['https://alice.hatenadiary.com/rss', { key: 'hatenablog:posts', format: 'rss' }],
@@ -36,6 +35,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.hatenablog.com/rss/', { key: 'hatenablog:posts', format: 'rss' }],
+]
+
 const feedMainUrls = [
   'https://alice.hatenablog.com/rss',
   'http://alice.hatenablog.com/rss',
@@ -45,7 +48,9 @@ const feedMainUrls = [
   'https://dave.hatenablog.com/rss/author/dave',
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.hatenablog.com/rss/', 'https://alice.hatenablog.com/rss'],
 ]
 
@@ -94,11 +99,6 @@ const pageCases: Array<PageCase> = [
   ['https://example.hatenadiary.org', 'blog', { host: 'example.hatenadiary.org', scheme: 'https' }],
   ['http://example.hatenablog.com/', 'blog', { host: 'example.hatenablog.com', scheme: 'http' }],
   [
-    'https://example.hatenablog.com/Archive/category/programming',
-    'category',
-    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
-  ],
-  [
     'https://example.hatenablog.jp/entry/2024/01/01',
     'blog',
     { host: 'example.hatenablog.jp', scheme: 'https' },
@@ -112,6 +112,14 @@ const pageCases: Array<PageCase> = [
     'https://example.hatenablog.com/archive/author/tanaka',
     'author',
     { host: 'example.hatenablog.com', author: 'tanaka', scheme: 'https' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.hatenablog.com/Archive/category/programming',
+    'category',
+    { host: 'example.hatenablog.com', category: 'programming', scheme: 'https' },
   ],
   [
     'https://example.hatenablog.com/Archive/author/tanaka',
@@ -135,7 +143,7 @@ const refusedPageValues: Array<string> = [
 describe('hatenablog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(hatenablog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(hatenablog, [value, expected], false)
     })
 
     it('should return undefined for a category page', () => {
@@ -197,6 +205,12 @@ describe('hatenablog', () => {
       const value = 'https://example.com/rss'
 
       expect(hatenablog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(hatenablog, [value, expected], true)
+      })
     })
   })
 
@@ -322,7 +336,7 @@ describe('hatenablog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [hatenablog])).toBe(value)
+      expectMainFeedUrl(hatenablog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -330,16 +344,19 @@ describe('hatenablog', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [hatenablog])).toBe(expected)
+      expectMainFeedUrl(hatenablog, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(hatenablog, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hatenablog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(hatenablog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -352,6 +369,12 @@ describe('hatenablog', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(hatenablog.pages, [value, key, params], true)
+      })
     })
   })
 })

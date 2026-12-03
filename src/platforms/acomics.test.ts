@@ -1,19 +1,25 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acomics } from './acomics.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acomics.ru/~DaveComic/rss', { key: 'acomics:issues' }],
-  ['http://www.acomics.ru/~Example/rss', { key: 'acomics:issues' }],
   ['https://acomics.ru/~%D0%9A%D0%BE%D0%BC%D0%B8%D0%BA%D1%81/rss', { key: 'acomics:issues' }],
   ['https://acomics.ru/-Alicecomic/rss', { key: 'acomics:subscriptions' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.acomics.ru/~Example/rss', { key: 'acomics:issues' }],
   ['https://www.acomics.ru/-Alicecomic/rss', { key: 'acomics:subscriptions' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://acomics.ru/~DaveComic/rss', 'https://acomics.ru/~DaveComic/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.acomics.ru/~Example/rss', 'https://acomics.ru/~Example/rss'],
   ['https://www.acomics.ru/-Alicecomic/rss', 'https://acomics.ru/-Alicecomic/rss'],
 ]
@@ -25,6 +31,9 @@ const pageCases: Array<PageCase> = [
   ['https://acomics.ru/~carolcomic/819', 'comic', { comic: 'carolcomic' }],
   ['https://acomics.ru/-Alicecomic', 'user', { username: 'Alicecomic' }],
   ['https://acomics.ru/-Alicecomic/list2', 'user', { username: 'Alicecomic' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://www.acomics.ru/~DaveComic', 'comic', { comic: 'DaveComic' }],
   ['https://www.acomics.ru/~DaveComic/1', 'comic', { comic: 'DaveComic' }],
 ]
@@ -41,7 +50,7 @@ const refusedPageValues: Array<string> = [
 describe('acomics', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(acomics.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(acomics, [value, expected], false)
     })
 
     it('should return undefined for a comic page', () => {
@@ -91,6 +100,12 @@ describe('acomics', () => {
 
       expect(acomics.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(acomics, [value, expected], true)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -134,7 +149,7 @@ describe('acomics', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [acomics])).toBe(expected)
+      expectMainFeedUrl(acomics, [value, expected], false)
     })
 
     it('should keep an issues feed already on its main URL', () => {
@@ -160,18 +175,27 @@ describe('acomics', () => {
 
       expect(getMainFeedUrl(value, [acomics])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(acomics, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = acomics.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(acomics.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(acomics.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(acomics.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -2,12 +2,16 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl } from './cases.js'
 import { statuspage } from './statuspage.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
   ['https://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
   ['http://example.statuspage.io/history.atom', { key: 'statuspage:history', format: 'atom' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.statuspage.io/history.rss', { key: 'statuspage:history', format: 'rss' }],
 ]
 
@@ -25,7 +29,7 @@ const feedLeftAloneUrls = [
 describe('statuspage', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(statuspage.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(statuspage, [value, expected], false)
     })
 
     it('should return undefined for a page on a status page subdomain', () => {
@@ -68,6 +72,12 @@ describe('statuspage', () => {
       const value = 'https://status.example.statuspage.io/history.rss'
 
       expect(statuspage.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(statuspage, [value, expected], true)
+      })
     })
   })
 
@@ -134,7 +144,7 @@ describe('statuspage', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [statuspage])).toBe(value)
+      expectMainFeedUrl(statuspage, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {

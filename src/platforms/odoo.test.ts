@@ -1,20 +1,25 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { odoo } from './odoo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.odoo.com/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
-  ['http://acme.odoo.com/blog/1/feed/', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/fr/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/fr_FR/blog/actualites-5/feed', { key: 'odoo:blog', format: 'atom' }],
   ['http://acme.odoo.com/en_GB/blog/news-2/feed', { key: 'odoo:blog', format: 'atom' }],
   ['https://acme.odoo.com/es_419/blog/news-1/feed', { key: 'odoo:blog', format: 'atom' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://acme.odoo.com/blog/1/feed/', { key: 'odoo:blog', format: 'atom' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://acme.odoo.com/blog/1/feed/', 'http://acme.odoo.com/blog/1/feed'],
 ]
 
@@ -49,6 +54,9 @@ const pageCases: Array<PageCase> = [
     'blog',
     { language: 'es_419', blog: 'noticias-5', scheme: 'https', host: 'example.com' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://example.odoo.com/Blog/news-1',
     'blog',
@@ -68,7 +76,7 @@ const refusedPageValues: Array<string> = [
 describe('odoo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(odoo.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(odoo, [value, expected], false)
     })
 
     it('should return undefined for a feed under a prefix that names no language', () => {
@@ -123,6 +131,12 @@ describe('odoo', () => {
       const value = 'not a url'
 
       expect(odoo.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(odoo, [value, expected], true)
+      })
     })
   })
 
@@ -188,7 +202,7 @@ describe('odoo', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [odoo])).toBe(expected)
+      expectMainFeedUrl(odoo, [value, expected], false)
     })
 
     it('should keep a blog feed already on its main URL', () => {
@@ -220,15 +234,17 @@ describe('odoo', () => {
 
       expect(getMainFeedUrl(value, [odoo])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(odoo, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = odoo.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(odoo.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -244,6 +260,15 @@ describe('odoo', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(odoo.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

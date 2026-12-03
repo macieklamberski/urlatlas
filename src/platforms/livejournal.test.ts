@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { livejournal } from './livejournal.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
-  ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
   ['http://alice-b.livejournal.com/data/rss', { key: 'livejournal:posts', format: 'rss' }],
   ['https://alice.livejournal.com/data/atom', { key: 'livejournal:posts', format: 'atom' }],
   [
@@ -51,6 +50,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.livejournal.com/data/rss/', { key: 'livejournal:posts', format: 'rss' }],
+]
+
 const feedMainUrls = [
   'https://alice.livejournal.com/data/rss',
   'https://alice.livejournal.com/data/atom',
@@ -66,11 +69,14 @@ const feedLeftAloneUrls = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
   [
     'https://community.livejournal.com/-alice/data/rss?tag=title%3A+example',
     'https://community.livejournal.com/-alice/data/rss?tag=title:%20example',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://alice.livejournal.com/data/rss/', 'https://alice.livejournal.com/data/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -139,7 +145,7 @@ const refusedPageValues: Array<string> = [
 describe('livejournal', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(livejournal.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(livejournal, [value, expected], false)
     })
 
     it('should return undefined for the journal home', () => {
@@ -230,6 +236,12 @@ describe('livejournal', () => {
       const value = 'https://users.example.com/bob/data/rss'
 
       expect(livejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(livejournal, [value, expected], true)
+      })
     })
   })
 
@@ -424,15 +436,21 @@ describe('livejournal', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [livejournal])).toBe(expected)
+      expectMainFeedUrl(livejournal, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [livejournal])).toBe(value)
+      expectMainFeedUrl(livejournal, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [livejournal])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(livejournal, [value, expected], true)
+      })
     })
   })
 
@@ -446,10 +464,7 @@ describe('livejournal', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = livejournal.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(livejournal.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

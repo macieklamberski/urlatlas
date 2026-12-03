@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { colorMeShop } from './colorMeShop.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -36,7 +36,7 @@ const refusedPageValues: Array<string> = [
 describe('colorMeShop', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(colorMeShop.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(colorMeShop, [value, expected], false)
     })
 
     it('should return undefined for a product page', () => {
@@ -194,10 +194,7 @@ describe('colorMeShop', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = colorMeShop.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(colorMeShop.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

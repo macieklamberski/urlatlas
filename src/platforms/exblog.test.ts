@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { exblog } from './exblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -43,11 +43,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
   ],
   [
-    'https://example.exblog.jp/I2',
-    'category',
-    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
-  ],
-  [
     'https://example.exblog.jp/i2/',
     'category',
     { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
@@ -58,6 +53,14 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'exblog.jp', scheme: 'https' },
   ],
   ['http://example.exblog.jp/', 'blog', { blog: 'example', domain: 'exblog.jp', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.exblog.jp/I2',
+    'category',
+    { blog: 'example', domain: 'exblog.jp', category: '2', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -71,7 +74,7 @@ const refusedPageValues: Array<string> = [
 describe('exblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(exblog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(exblog, [value, expected], false)
     })
 
     it('should return undefined for a category page', () => {
@@ -237,7 +240,7 @@ describe('exblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [exblog])).toBe(value)
+      expectMainFeedUrl(exblog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -247,10 +250,7 @@ describe('exblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = exblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(exblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -263,6 +263,12 @@ describe('exblog', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(exblog.pages, [value, key, params], true)
+      })
     })
   })
 })

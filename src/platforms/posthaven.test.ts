@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { posthaven } from './posthaven.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -75,7 +75,7 @@ const feedMainUrls = [
 describe('posthaven', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(posthaven.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(posthaven, [value, expected], false)
     })
 
     it('should return undefined for a tag page', () => {
@@ -208,7 +208,7 @@ describe('posthaven', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [posthaven])).toBe(value)
+      expectMainFeedUrl(posthaven, [value, value], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -227,10 +227,7 @@ describe('posthaven', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = posthaven.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(posthaven.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

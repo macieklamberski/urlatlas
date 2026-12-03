@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { sportsregions } from './sportsregions.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -72,6 +72,9 @@ const eventsPageCases: Array<PageCase> = [
     'filtered-events',
     { scheme: 'https', host: 'example-club.sportsregions.fr', groupId: '12345' },
   ],
+]
+
+const edgeEventsPageCases: Array<PageCase> = [
   [
     'http://example.com/evenements/?type_id=2',
     'filtered-events',
@@ -95,7 +98,7 @@ const refusedEventsPageValues: Array<string> = [
 describe('sportsregions', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(sportsregions.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(sportsregions, [value, expected], false)
     })
 
     it('should return undefined for a page of a club', () => {
@@ -342,10 +345,7 @@ describe('sportsregions', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(sportsregions.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -355,14 +355,7 @@ describe('sportsregions', () => {
     it.each(eventsPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = sportsregions.pages.readUrl(
-          value,
-          options,
-        )
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(sportsregions.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -378,6 +371,15 @@ describe('sportsregions', () => {
 
       expect(page?.key).toBe('filtered-events')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeEventsPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(sportsregions.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { niconico } from './niconico.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -43,10 +43,13 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://ch.nicovideo.jp/examplechannel', 'channel', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/examplechannel/live', 'live', { channel: 'examplechannel' }],
-  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'blomaga', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/examplechannel/blomaga', 'blomaga', { channel: 'examplechannel' }],
   ['https://ch.nicovideo.jp/live', 'channel', { channel: 'live' }],
   ['https://ch.nicovideo.jp/ExampleChannel/video', 'channel', { channel: 'ExampleChannel' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://ch.nicovideo.jp/examplechannel/Blomaga', 'blomaga', { channel: 'examplechannel' }],
   [
     'https://ch.nicovideo.jp/examplechannel/Blomaga/ar1234567',
     'blomaga',
@@ -66,7 +69,7 @@ const refusedPageValues: Array<string> = [
 describe('niconico', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(niconico.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(niconico, [value, expected], false)
     })
 
     it('should return undefined for a video page', () => {
@@ -167,11 +170,11 @@ describe('niconico', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [niconico])).toBe(expected)
+      expectMainFeedUrl(niconico, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [niconico])).toBe(value)
+      expectMainFeedUrl(niconico, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -181,10 +184,7 @@ describe('niconico', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = niconico.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(niconico.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -197,6 +197,12 @@ describe('niconico', () => {
 
       expect(page?.key).toBe('live')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(niconico.pages, [value, key, params], true)
+      })
     })
   })
 })

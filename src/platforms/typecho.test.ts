@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { typecho } from './typecho.js'
 
 const feedValues = [
@@ -338,21 +338,13 @@ describe('typecho', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = typecho.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(typecho.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = typecho.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(typecho.pages, [value, key, params], false, { base: [] })
       },
     )
 

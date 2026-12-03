@@ -1,36 +1,42 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { kickstarter } from './kickstarter.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
   ['https://www.kickstarter.com/projects/12345/example/posts.atom', { key: 'kickstarter:updates' }],
-  ['https://kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
   ['http://www.kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
   ['https://www.kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
-  ['https://kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
   ['http://www.kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
   ['https://www.kickstarter.com/pages/example.atom', { key: 'kickstarter:page' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://kickstarter.com/projects/alice/example/posts.atom', { key: 'kickstarter:updates' }],
+  ['https://kickstarter.com/projects/feed.atom', { key: 'kickstarter:projects' }],
   ['http://kickstarter.com/pages/example.atom', { key: 'kickstarter:page' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'https://kickstarter.com/projects/alice/example/posts.atom',
-    'https://www.kickstarter.com/projects/alice/example/posts.atom',
-  ],
-  [
     'http://www.kickstarter.com/projects/alice/example/posts.atom',
     'https://www.kickstarter.com/projects/alice/example/posts.atom',
   ],
-  ['https://kickstarter.com/projects/feed.atom', 'https://www.kickstarter.com/projects/feed.atom'],
   [
     'http://www.kickstarter.com/projects/feed.atom',
     'https://www.kickstarter.com/projects/feed.atom',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://kickstarter.com/projects/alice/example/posts.atom',
+    'https://www.kickstarter.com/projects/alice/example/posts.atom',
+  ],
+  ['https://kickstarter.com/projects/feed.atom', 'https://www.kickstarter.com/projects/feed.atom'],
   ['http://kickstarter.com/pages/example.atom', 'https://www.kickstarter.com/pages/example.atom'],
 ]
 
@@ -50,13 +56,6 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://www.kickstarter.com/pages/example', 'page', { name: 'example' }],
   ['https://www.kickstarter.com/discover', 'home', {}],
-  [
-    'https://kickstarter.com/projects/creator/project',
-    'project',
-    { creator: 'creator', project: 'project' },
-  ],
-  ['https://kickstarter.com/discover', 'home', {}],
-  ['https://kickstarter.com', 'home', {}],
   [
     'https://www.kickstarter.com/projects/alicesplace/alices-place',
     'project',
@@ -81,6 +80,16 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://kickstarter.com/projects/creator/project',
+    'project',
+    { creator: 'creator', project: 'project' },
+  ],
+  ['https://kickstarter.com/discover', 'home', {}],
+  ['https://kickstarter.com', 'home', {}],
+]
+
 const refusedPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com',
@@ -90,7 +99,7 @@ const refusedPageValues: Array<string> = [
 describe('kickstarter', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(kickstarter.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(kickstarter, [value, expected], false)
     })
 
     it('should return undefined for the site blog feed', () => {
@@ -133,6 +142,12 @@ describe('kickstarter', () => {
       const value = 'https://example.com/projects/alice/example/posts.atom'
 
       expect(kickstarter.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(kickstarter, [value, expected], true)
+      })
     })
   })
 
@@ -196,15 +211,21 @@ describe('kickstarter', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [kickstarter])).toBe(expected)
+      expectMainFeedUrl(kickstarter, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [kickstarter])).toBe(value)
+      expectMainFeedUrl(kickstarter, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [kickstarter])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(kickstarter, [value, expected], true)
+      })
     })
   })
 
@@ -219,14 +240,17 @@ describe('kickstarter', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = kickstarter.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(kickstarter.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(kickstarter.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(kickstarter.pages, [value, key, params], true)
+      })
     })
   })
 })

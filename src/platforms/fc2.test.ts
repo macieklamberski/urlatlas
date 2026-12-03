@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { fc2 } from './fc2.js'
 
 type Fc2Key = Parameters<typeof fc2.feeds.getFeedUrl>[0]
@@ -92,7 +93,7 @@ const refusedPageValues: Array<string> = [
 describe('fc2', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(fc2.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(fc2, [value, expected], false)
     })
 
     it('should return undefined for a post page', () => {
@@ -241,7 +242,7 @@ describe('fc2', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [fc2])).toBe(expected)
+      expectMainFeedUrl(fc2, [value, expected], false)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -283,10 +284,7 @@ describe('fc2', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = fc2.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(fc2.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

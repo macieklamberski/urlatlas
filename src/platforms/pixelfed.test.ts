@@ -1,23 +1,13 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { pixelfed } from './pixelfed.js'
 
 const pageCases: Array<PageCase> = [
   [
-    'https://example.com/Users/alice',
-    'user',
-    { username: 'alice', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/alice',
-    'user',
-    { username: 'alice', scheme: 'https', host: 'example.com' },
-  ],
-  [
-    'https://example.com/alice/',
     'user',
     { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
@@ -35,6 +25,19 @@ const pageCases: Array<PageCase> = [
     'https://example.com/bob.photo',
     'user',
     { username: 'bob.photo', scheme: 'https', host: 'example.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/Users/alice',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/alice/',
+    'user',
+    { username: 'alice', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -139,17 +142,22 @@ describe('pixelfed', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = pixelfed.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(pixelfed.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
       expect(pixelfed.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(pixelfed.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 

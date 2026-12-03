@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { edlio } from './edlio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -13,6 +13,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=67890',
     { key: 'edlio:assignments' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.edlio.com/apps/news/rss', { key: 'edlio:news' }],
 ]
 
@@ -50,7 +53,7 @@ const refusedPageValues: Array<string> = [
 describe('edlio', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(edlio.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(edlio, [value, expected], false)
     })
 
     it('should return undefined for a news page', () => {
@@ -105,6 +108,12 @@ describe('edlio', () => {
       const value = 'https://example.edlio.com/apps/classes/assignment_rss.jsp?classREC_ID=algebra'
 
       expect(edlio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(edlio, [value, expected], true)
+      })
     })
   })
 
@@ -235,7 +244,7 @@ describe('edlio', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [edlio])).toBe(value)
+      expectMainFeedUrl(edlio, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -245,11 +254,7 @@ describe('edlio', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = edlio.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(edlio.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

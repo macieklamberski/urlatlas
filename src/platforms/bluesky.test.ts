@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bluesky } from './bluesky.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bsky.app/profile/alice.bsky.social/rss', { key: 'bluesky:posts' }],
@@ -83,6 +83,9 @@ const pageCases: Array<PageCase> = [
     'profile',
     { host: 'main.bsky.dev', handle: 'user.bsky.social', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://bsky.app/Profile/user.bsky.social',
     'profile',
@@ -118,7 +121,7 @@ const refusedPlayerValues: Array<string> = [
 describe('bluesky', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bluesky.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bluesky, [value, expected], false)
     })
 
     it('should return undefined for a profile page', () => {
@@ -193,7 +196,7 @@ describe('bluesky', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [bluesky])).toBe(expected)
+      expectMainFeedUrl(bluesky, [value, expected], false)
     })
 
     it('should keep a feed already on bsky.app over https', () => {
@@ -223,10 +226,7 @@ describe('bluesky', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bluesky.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bluesky.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -240,14 +240,17 @@ describe('bluesky', () => {
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bluesky.pages, [value, key, params], true)
+      })
+    })
   })
 
   describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = bluesky.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
+      expectRead(bluesky.embeds, [value, key, params], false)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {

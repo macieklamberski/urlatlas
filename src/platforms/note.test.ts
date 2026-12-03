@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { note } from './note.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -16,8 +16,11 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://note.com/bob_smith/rss', { key: 'note:blog' }],
   ['https://note.com/alice%20/rss', { key: 'note:blog' }],
   ['http://note.com/bob_smith/rss', { key: 'note:blog' }],
-  ['https://www.note.com/bob_smith/rss', { key: 'note:blog' }],
   ['https://note.mu/alice/rss', { key: 'note:blog' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.note.com/bob_smith/rss', { key: 'note:blog' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -26,6 +29,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://note.mu/notemag/m/m7244518f06ae/rss', 'https://note.com/notemag/m/m7244518f06ae/rss'],
   ['https://note.mu/alice/rss', 'https://note.com/alice/rss'],
   ['http://note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.note.com/bob_smith/rss', 'https://note.com/bob_smith/rss'],
 ]
 
@@ -48,13 +54,7 @@ const pageCases: Array<PageCase> = [
     'magazine',
     { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
   ],
-  [
-    'https://note.com/notemag/M/m7244518f06ae',
-    'magazine',
-    { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
-  ],
   ['https://note.com/hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
-  ['https://note.com/Hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
   ['https://note.com/tag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
   ['https://note.com/', 'home', { host: 'note.com', scheme: 'https' }],
   ['https://note.com', 'home', { host: 'note.com', scheme: 'https' }],
@@ -63,6 +63,15 @@ const pageCases: Array<PageCase> = [
     'note',
     { host: 'note.com', username: 'bob_smith', note: 'n1234567890ab', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://note.com/notemag/M/m7244518f06ae',
+    'magazine',
+    { host: 'note.com', username: 'notemag', magazine: 'm7244518f06ae', scheme: 'https' },
+  ],
+  ['https://note.com/Hashtag/AI', 'hashtag', { host: 'note.com', tag: 'AI', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -75,7 +84,7 @@ const refusedPageValues: Array<string> = [
 describe('note', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(note.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(note, [value, expected], false)
     })
 
     it('should return undefined for a profile page', () => {
@@ -130,6 +139,12 @@ describe('note', () => {
       const value = 'https://example.com/bob_smith/rss'
 
       expect(note.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(note, [value, expected], true)
+      })
     })
   })
 
@@ -249,7 +264,7 @@ describe('note', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [note])).toBe(expected)
+      expectMainFeedUrl(note, [value, expected], false)
     })
 
     it('should keep a blog feed already on its main URL', () => {
@@ -275,14 +290,17 @@ describe('note', () => {
 
       expect(getMainFeedUrl(value, [note])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(note, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = note.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(note.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -295,6 +313,12 @@ describe('note', () => {
 
       expect(page?.key).toBe('note')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(note.pages, [value, key, params], true)
+      })
     })
   })
 

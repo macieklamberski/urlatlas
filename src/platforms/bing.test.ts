@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bing } from './bing.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.bing.com/search?q=rss&format=rss', { key: 'bing:search' }],
@@ -26,11 +26,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 ]
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://www.bing.com/Search?q=feedscout',
-    'search',
-    { host: 'www.bing.com', query: 'feedscout', scheme: 'https' },
-  ],
   [
     'https://www.bing.com/search?q=feedscout&form=QBLH',
     'search',
@@ -68,6 +63,14 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://www.bing.com/Search?q=feedscout',
+    'search',
+    { host: 'www.bing.com', query: 'feedscout', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.bing.com/search?form=QBLH',
   'https://www.bing.com/images/search?q=cat',
@@ -79,7 +82,7 @@ const refusedPageValues: Array<string> = [
 describe('bing', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bing.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bing, [value, expected], false)
     })
 
     it('should return undefined for a search page', () => {
@@ -206,7 +209,7 @@ describe('bing', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [bing])).toBe(expected)
+      expectMainFeedUrl(bing, [value, expected], false)
     })
 
     it('should keep a search feed already on its main URL', () => {
@@ -238,14 +241,17 @@ describe('bing', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bing.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bing.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bing.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bing.pages, [value, key, params], true)
+      })
     })
   })
 })

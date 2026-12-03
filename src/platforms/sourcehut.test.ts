@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { sourcehut } from './sourcehut.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -60,11 +60,14 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
   ['https://git.sr.ht/~example/project/log/main', 'repo', { owner: 'example', repo: 'project' }],
-  ['https://sr.ht/~example/', 'user', { owner: 'example' }],
   ['https://git.sr.ht/~example', 'user', { owner: 'example' }],
-  ['https://todo.sr.ht/~example/', 'user', { owner: 'example' }],
   ['https://sr.ht/~example/project/', 'project', { owner: 'example', project: 'project' }],
   ['http://git.sr.ht/~example/project', 'repo', { owner: 'example', repo: 'project' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://sr.ht/~example/', 'user', { owner: 'example' }],
+  ['https://todo.sr.ht/~example/', 'user', { owner: 'example' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -80,7 +83,7 @@ const refusedPageValues: Array<string> = [
 describe('sourcehut', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(sourcehut.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(sourcehut, [value, expected], false)
     })
 
     it('should return the commits hint for a log feed of a short commit hash', () => {
@@ -255,11 +258,11 @@ describe('sourcehut', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [sourcehut])).toBe(expected)
+      expectMainFeedUrl(sourcehut, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [sourcehut])).toBe(value)
+      expectMainFeedUrl(sourcehut, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -269,14 +272,17 @@ describe('sourcehut', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sourcehut.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(sourcehut.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sourcehut.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(sourcehut.pages, [value, key, params], true)
+      })
     })
   })
 })

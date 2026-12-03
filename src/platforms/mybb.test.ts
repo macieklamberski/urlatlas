@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { mybb } from './mybb.js'
 
 const feedValues: Array<string> = [
@@ -45,11 +45,6 @@ const pageCases: Array<PageCase> = [
     { forumId: '12', page: '2', scheme: 'https', host: 'example.com', base: ['community'] },
   ],
   [
-    'https://example.com/community/Forum-12.html',
-    'forum',
-    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
-  ],
-  [
     'https://example.com/community/showthread.php?tid=345',
     'thread',
     { scheme: 'https', host: 'example.com', base: ['community'] },
@@ -80,6 +75,14 @@ const pageCases: Array<PageCase> = [
       host: 'example.com',
       base: ['community'],
     },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/community/Forum-12.html',
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
 ]
 
@@ -258,11 +261,7 @@ describe('mybb', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = mybb.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(mybb.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -278,6 +277,12 @@ describe('mybb', () => {
 
       expect(page?.key).toBe('forum')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(mybb.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 })

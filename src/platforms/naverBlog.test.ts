@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { naverBlog } from './naverBlog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -88,6 +88,9 @@ const pageCases: Array<PageCase> = [
     'post',
     { host: 'blog.naver.com', blogId: 'prologue', logNo: '223000000000', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://blog.naver.com/prologue/',
     'blog',
@@ -108,7 +111,7 @@ const refusedPageValues: Array<string> = [
 describe('naverBlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(naverBlog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(naverBlog, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -281,11 +284,11 @@ describe('naverBlog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [naverBlog])).toBe(expected)
+      expectMainFeedUrl(naverBlog, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [naverBlog])).toBe(value)
+      expectMainFeedUrl(naverBlog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -307,10 +310,7 @@ describe('naverBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = naverBlog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(naverBlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -323,6 +323,12 @@ describe('naverBlog', () => {
 
       expect(page?.key).toBe('post')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(naverBlog.pages, [value, key, params], true)
+      })
     })
   })
 

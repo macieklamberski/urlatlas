@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { purot } from './purot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -111,7 +111,7 @@ const refusedPageValues: Array<string> = [
 describe('purot', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(purot.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(purot, [value, expected], false)
     })
 
     it('should return undefined for a changes page', () => {
@@ -329,11 +329,11 @@ describe('purot', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [purot])).toBe(value)
+      expectMainFeedUrl(purot, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [purot])).toBe(expected)
+      expectMainFeedUrl(purot, [value, expected], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -343,10 +343,7 @@ describe('purot', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = purot.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(purot.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

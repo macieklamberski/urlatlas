@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { prose } from './prose.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,13 +14,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.prose.sh/atom.xml', { key: 'prose:blog' }],
   ['https://www.prose.sh/rss', { key: 'prose:blog' }],
   ['https://alice.prose.sh/rss?tag=go', { key: 'prose:tag' }],
-  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/atom?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/rss.xml?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/feed.xml?tag=go', { key: 'prose:tag' }],
   ['https://alice.prose.sh/atom.xml?tag=go', { key: 'prose:tag' }],
   ['https://prose.sh/rss', { key: 'prose:discovery' }],
   ['https://prose.sh/rss.atom', { key: 'prose:discovery' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.prose.sh/rss/?tag=go', { key: 'prose:tag' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -37,6 +40,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://prose.sh/rss.atom', 'https://prose.sh/rss'],
   ['http://prose.sh/rss', 'https://prose.sh/rss'],
   ['http://prose.sh/rss.atom', 'https://prose.sh/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.prose.sh/rss/?tag=go', 'https://alice.prose.sh/rss?tag=go'],
 ]
 
@@ -102,7 +108,7 @@ const refusedPageValues: Array<string> = [
 describe('prose', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(prose.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(prose, [value, expected], false)
     })
 
     it('should return undefined for a blog post page', () => {
@@ -145,6 +151,12 @@ describe('prose', () => {
       const value = 'https://alice.example.com/rss'
 
       expect(prose.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(prose, [value, expected], true)
+      })
     })
   })
 
@@ -267,24 +279,27 @@ describe('prose', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [prose])).toBe(expected)
+      expectMainFeedUrl(prose, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [prose])).toBe(value)
+      expectMainFeedUrl(prose, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [prose])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(prose, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = prose.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(prose.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

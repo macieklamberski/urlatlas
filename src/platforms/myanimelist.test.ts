@@ -1,32 +1,29 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { myanimelist } from './myanimelist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://myanimelist.net/rss/news.xml', { key: 'myanimelist:news' }],
-  ['http://www.myanimelist.net/rss/news.xml', { key: 'myanimelist:news' }],
   ['https://myanimelist.net/rss/featured.xml', { key: 'myanimelist:featured' }],
   ['https://myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
   ['https://myanimelist.net/rss.php?u=AliceFox&type=rw', { key: 'myanimelist:anime' }],
-  ['https://www.myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
   ['https://myanimelist.net/rss.php?type=rm&u=AliceFox', { key: 'myanimelist:manga' }],
   ['https://myanimelist.net/rss.php?type=rwe&u=AliceFox', { key: 'myanimelist:recently-watched' }],
   ['https://myanimelist.net/rss.php?type=rrm&u=Bob-san', { key: 'myanimelist:recently-read' }],
   ['https://myanimelist.net/rss.php?type=blog&u=Bob-san', { key: 'myanimelist:blog' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.myanimelist.net/rss/news.xml', { key: 'myanimelist:news' }],
+  ['https://www.myanimelist.net/rss.php?type=rw&u=AliceFox', { key: 'myanimelist:anime' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
-  ['https://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
   ['http://myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
   [
     'http://myanimelist.net/rss.php?type=rw&u=AliceFox',
-    'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
-  ],
-  [
-    'https://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
     'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
   ],
   [
@@ -35,15 +32,21 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
+  ['https://www.myanimelist.net/rss/news.xml', 'https://myanimelist.net/rss/news.xml'],
+  [
+    'https://www.myanimelist.net/rss.php?type=rw&u=AliceFox',
+    'https://myanimelist.net/rss.php?type=rw&u=AliceFox',
+  ],
+]
+
 const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/profile/Bob', 'profile', { username: 'Bob' }],
-  ['https://myanimelist.net/profile/Bob/', 'profile', { username: 'Bob' }],
   ['https://myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
   ['https://myanimelist.net/mangalist/Bob', 'user', { username: 'Bob' }],
   ['https://myanimelist.net/history/Bob', 'user', { username: 'Bob' }],
   ['https://myanimelist.net/profile/Bob/reviews', 'user', { username: 'Bob' }],
-  ['https://www.myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
-  ['https://myanimelist.net/Profile/Bob', 'profile', { username: 'Bob' }],
   ['https://myanimelist.net/news', 'news', {}],
   ['https://myanimelist.net/featured/', 'featured', {}],
   ['https://myanimelist.net/anime/1/Cowboy_Bebop', 'news', {}],
@@ -53,8 +56,14 @@ const pageCases: Array<PageCase> = [
   ['https://myanimelist.net/News', 'news', {}],
   ['https://myanimelist.net/news/12345-some-anime-news', 'news', {}],
   ['https://myanimelist.net/featured', 'featured', {}],
-  ['https://myanimelist.net/Featured', 'featured', {}],
   ['https://myanimelist.net/featured/12345-some-feature', 'featured', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://myanimelist.net/profile/Bob/', 'profile', { username: 'Bob' }],
+  ['https://www.myanimelist.net/animelist/Bob', 'user', { username: 'Bob' }],
+  ['https://myanimelist.net/Profile/Bob', 'profile', { username: 'Bob' }],
+  ['https://myanimelist.net/Featured', 'featured', {}],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -66,7 +75,7 @@ const refusedPageValues: Array<string> = [
 describe('myanimelist', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(myanimelist.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(myanimelist, [value, expected], false)
     })
 
     it('should return undefined for a feed URL without a list type', () => {
@@ -109,6 +118,12 @@ describe('myanimelist', () => {
       const value = 'https://example.com/rss.php?type=rw&u=AliceFox'
 
       expect(myanimelist.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(myanimelist, [value, expected], true)
+      })
     })
   })
 
@@ -183,7 +198,7 @@ describe('myanimelist', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [myanimelist])).toBe(expected)
+      expectMainFeedUrl(myanimelist, [value, expected], false)
     })
 
     it('should keep the news feed already on its main URL', () => {
@@ -209,14 +224,17 @@ describe('myanimelist', () => {
 
       expect(getMainFeedUrl(value, [myanimelist])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(myanimelist, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = myanimelist.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(myanimelist.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -229,6 +247,12 @@ describe('myanimelist', () => {
 
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(myanimelist.pages, [value, key, params], true)
+      })
     })
   })
 

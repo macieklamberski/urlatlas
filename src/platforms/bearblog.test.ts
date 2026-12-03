@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bearblog } from './bearblog.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://bearblog.dev/discover/feed/', { key: 'bearblog:discover', format: 'atom' }],
@@ -98,7 +98,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'bearblog.dev', scheme: 'https' },
   ],
   ['https://bearblog.dev', 'discover', {}],
-  ['https://www.bearblog.dev', 'discover', {}],
   ['http://alice.bearblog.dev/', 'blog', { blog: 'alice', domain: 'bearblog.dev', scheme: 'http' }],
   [
     'https://alice.bearblog.dev/some-article-slug',
@@ -112,6 +111,8 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [['https://www.bearblog.dev', 'discover', {}]]
+
 const refusedPageValues: Array<string> = [
   'https://www.alice.bearblog.dev',
   'https://example.com/',
@@ -123,7 +124,7 @@ const refusedPageValues: Array<string> = [
 describe('bearblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bearblog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bearblog, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -321,11 +322,11 @@ describe('bearblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [bearblog])).toBe(expected)
+      expectMainFeedUrl(bearblog, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [bearblog])).toBe(value)
+      expectMainFeedUrl(bearblog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -335,10 +336,7 @@ describe('bearblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bearblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bearblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -355,6 +353,12 @@ describe('bearblog', () => {
         domain: 'bearblog.dev',
         tag: 'python',
         scheme: 'https',
+      })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bearblog.pages, [value, key, params], true)
       })
     })
   })

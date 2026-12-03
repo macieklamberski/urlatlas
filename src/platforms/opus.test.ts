@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
+import type { UrlMatch } from 'urlmason'
 import type { FeedEntry, FeedUrlRow } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { opus } from './opus.js'
 
 const feedValues: Array<string> = [
@@ -212,7 +213,10 @@ describe('opus', () => {
     it.each(feedMainUrlCases)('should rewrite %s to %s on any host', (value, expected) => {
       const options = { isAnyHost: true }
 
+      const exactRead = opus.feeds.readUrl(value, options)
+
       expect(opus.feeds.getMainFeedUrl(value, options)).toBe(expected)
+      expect(exactRead?.isLenientMatch).not.toBe(true)
     })
 
     it('should return undefined for a feed on a host not named', () => {
@@ -230,11 +234,7 @@ describe('opus', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = opus.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(opus.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
@@ -10,6 +9,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.acast.com/public/shows/bob-sea-podcast', { key: 'acast:podcast' }],
@@ -118,7 +118,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 describe('acast', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(acast.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(acast, [value, expected], false)
     })
 
     it('should return undefined for a show page', () => {
@@ -225,7 +225,7 @@ describe('acast', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [acast])).toBe(expected)
+      expectMainFeedUrl(acast, [value, expected], false)
     })
 
     it('should keep a show feed already on its main URL', () => {
@@ -249,10 +249,7 @@ describe('acast', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = acast.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(acast.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -262,10 +259,7 @@ describe('acast', () => {
 
   describe('embeds', () => {
     it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = acast.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
+      expectRead(acast.embeds, [value, key, params], false)
     })
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
@@ -273,7 +267,7 @@ describe('acast', () => {
     })
 
     it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(acast.embeds.getMainUrl(value)).toBe(expected)
+      expectMainUrl(acast.embeds, [value, expected], false)
     })
 
     it('should build the player of an episode', () => {

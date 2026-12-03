@@ -1,15 +1,13 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { goodreads } from './goodreads.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.goodreads.com/review/list_rss/12345', { key: 'goodreads:reviews' }],
   ['https://www.goodreads.com/review/list_rss/12345?page=6', { key: 'goodreads:reviews' }],
-  ['http://goodreads.com/review/list_rss/12345', { key: 'goodreads:reviews' }],
-  ['https://goodreads.com/review/list_rss/12345', { key: 'goodreads:reviews' }],
   [
     'https://www.goodreads.com/review/list_rss/12345?shelf=currently-reading',
     { key: 'goodreads:shelf' },
@@ -39,12 +37,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://goodreads.com/review/list_rss/12345', { key: 'goodreads:reviews' }],
+  ['https://goodreads.com/review/list_rss/12345', { key: 'goodreads:reviews' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['http://goodreads.com/review/list_rss/12345', 'https://www.goodreads.com/review/list_rss/12345'],
-  [
-    'https://goodreads.com/review/list_rss/12345',
-    'https://www.goodreads.com/review/list_rss/12345',
-  ],
   [
     'http://www.goodreads.com/user/updates_rss/12345',
     'https://www.goodreads.com/user/updates_rss/12345',
@@ -52,6 +50,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.goodreads.com/review/list_rss/12345?shelf=read&key=abc123',
     'https://www.goodreads.com/review/list_rss/12345?key=abc123&shelf=read',
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://goodreads.com/review/list_rss/12345', 'https://www.goodreads.com/review/list_rss/12345'],
+  [
+    'https://goodreads.com/review/list_rss/12345',
+    'https://www.goodreads.com/review/list_rss/12345',
   ],
 ]
 
@@ -112,7 +118,7 @@ const refusedPageValues: Array<string> = [
 describe('goodreads', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(goodreads.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(goodreads, [value, expected], false)
     })
 
     it('should return undefined for a review list page', () => {
@@ -161,6 +167,12 @@ describe('goodreads', () => {
       const value = 'not a url'
 
       expect(goodreads.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(goodreads, [value, expected], true)
+      })
     })
   })
 
@@ -304,24 +316,27 @@ describe('goodreads', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [goodreads])).toBe(expected)
+      expectMainFeedUrl(goodreads, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [goodreads])).toBe(value)
+      expectMainFeedUrl(goodreads, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [goodreads])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(goodreads, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = goodreads.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(goodreads.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

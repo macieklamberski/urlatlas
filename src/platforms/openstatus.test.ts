@@ -3,18 +3,24 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl } from './cases.js'
 import { openstatus } from './openstatus.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.openstatus.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
   ['http://example.openstatus.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
-  ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/rss', { key: 'openstatus:updates', format: 'rss' }],
   ['https://example.stpg.dev/feed/atom', { key: 'openstatus:updates', format: 'atom' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://example.openstatus.dev/feed/rss/', { key: 'openstatus:updates', format: 'rss' }],
+]
+
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://example.openstatus.dev/feed/rss/', 'http://example.openstatus.dev/feed/rss'],
 ]
 
@@ -39,7 +45,7 @@ const refusedPageValues: Array<string> = [
 describe('openstatus', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(openstatus.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(openstatus, [value, expected], false)
     })
 
     it('should return undefined for a page on a status page subdomain', () => {
@@ -82,6 +88,12 @@ describe('openstatus', () => {
       const value = 'https://status.example.openstatus.dev/feed/rss'
 
       expect(openstatus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(openstatus, [value, expected], true)
+      })
     })
   })
 
@@ -141,7 +153,7 @@ describe('openstatus', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [openstatus])).toBe(expected)
+      expectMainFeedUrl(openstatus, [value, expected], false)
     })
 
     it('should keep a feed on openstatus.dev over https', () => {
@@ -160,6 +172,12 @@ describe('openstatus', () => {
       const value = 'https://status.example.com/feed/rss'
 
       expect(getMainFeedUrl(value, [openstatus])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(openstatus, [value, expected], true)
+      })
     })
   })
 

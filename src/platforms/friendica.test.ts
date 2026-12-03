@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { friendica } from './friendica.js'
 
 const feedValues: Array<string> = [
@@ -38,6 +38,9 @@ const rootPageCases: Array<PageCase> = [
     'profile',
     { username: 'admin', scheme: 'https', host: 'example.com' },
   ],
+]
+
+const edgeRootPageCases: Array<PageCase> = [
   [
     'https://example.com/Profile/alice',
     'profile',
@@ -169,11 +172,7 @@ describe('friendica', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = friendica.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(friendica.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -190,6 +189,15 @@ describe('friendica', () => {
 
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(friendica.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

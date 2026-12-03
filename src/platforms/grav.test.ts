@@ -3,6 +3,7 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { grav } from './grav.js'
 
 const feedValues: Array<string> = [
@@ -217,22 +218,14 @@ describe('grav', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = grav.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(grav.pages, [value, key, params], false, { base: [] })
       },
     )
 
     it.each(assetPageCases)(
       'should read %s as the %s of a theme or a plugin under its base',
       (value, key, params) => {
-        const options = { isAnyHost: true }
-        const page: UrlMatch<string, UrlRow> | undefined = grav.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(grav.pages, [value, key, params], false, { isAnyHost: true })
       },
     )
 

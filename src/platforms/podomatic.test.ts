@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { podomatic } from './podomatic.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -36,6 +36,9 @@ const pageCases: Array<PageCase> = [
     { show: 'alice@example.org' },
   ],
   ['https://www.podomatic.com/podcasts/Example-Show', 'podcast', { show: 'Example-Show' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://www.podomatic.com/Podcasts/example-show', 'podcast', { show: 'example-show' }],
 ]
 
@@ -49,7 +52,7 @@ const refusedPageValues: Array<string> = [
 describe('podomatic', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(podomatic.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(podomatic, [value, expected], false)
     })
 
     it('should return undefined for a show page', () => {
@@ -178,7 +181,7 @@ describe('podomatic', () => {
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [podomatic])).toBe(value)
+      expectMainFeedUrl(podomatic, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -188,10 +191,7 @@ describe('podomatic', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = podomatic.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(podomatic.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -204,6 +204,12 @@ describe('podomatic', () => {
 
       expect(page?.key).toBe('podcast')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(podomatic.pages, [value, key, params], true)
+      })
     })
   })
 })

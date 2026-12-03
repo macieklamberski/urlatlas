@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { hubspot } from './hubspot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -71,7 +71,7 @@ const refusedRootPageValues: Array<string> = ['https://example.com/about/author/
 describe('hubspot', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(hubspot.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(hubspot, [value, expected], false)
     })
 
     it('should return undefined for a feed on a host that only looks regional', () => {
@@ -310,24 +310,16 @@ describe('hubspot', () => {
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = hubspot.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(hubspot.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(rootPageCases)(
       'should read %s under its blog root as the %s page',
       (value, key, params) => {
-        const options = {
+        expectRead(hubspot.pages, [value, key, params], false, {
           isAnyHost: true,
           base: '/news/blog',
-        }
-        const page: UrlMatch<string, UrlRow> | undefined = hubspot.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        })
       },
     )
 

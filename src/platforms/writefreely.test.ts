@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { writefreely } from './writefreely.js'
 
 const feedValues: Array<string> = [
@@ -36,21 +36,24 @@ const rootPageCases: Array<PageCase> = [
     'tag',
     { tag: 'coolify', scheme: 'https', host: 'example.org' },
   ],
-  [
-    'https://example.org/TAG:coolify',
-    'tag',
-    { tag: 'coolify', scheme: 'https', host: 'example.org' },
-  ],
   ['https://example.org/page/2', 'blog', { page: '2', scheme: 'https', host: 'example.org' }],
   ['https://example.org/lang:en', 'blog', { lang: 'en', scheme: 'https', host: 'example.org' }],
-  ['https://example.org/archive/', 'blog', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Archive', 'blog', { scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/archive/post',
     'blog',
     { blog: 'archive', scheme: 'https', host: 'example.org' },
   ],
   ['https://example.org/', 'home', { scheme: 'https', host: 'example.org' }],
+]
+
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://example.org/TAG:coolify',
+    'tag',
+    { tag: 'coolify', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/archive/', 'blog', { scheme: 'https', host: 'example.org' }],
+  ['https://example.org/Archive', 'blog', { scheme: 'https', host: 'example.org' }],
 ]
 
 const anyHostPageCases: Array<PageCase> = [
@@ -256,20 +259,12 @@ describe('writefreely', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = writefreely.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(writefreely.pages, [value, key, params], false, { base: [] })
       },
     )
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = writefreely.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(writefreely.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read another stylesheet as a blog', () => {
@@ -287,6 +282,15 @@ describe('writefreely', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(writefreely.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

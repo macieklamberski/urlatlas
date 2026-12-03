@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { podigee } from './podigee.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
   ['http://alice.podigee.io/feed/mp3', { key: 'podigee:podcast' }],
-  ['https://alice.podigee.io/feed/mp3/', { key: 'podigee:podcast' }],
   ['https://alice.podigee.io/feed/mp3?source=itunes', { key: 'podigee:podcast' }],
   ['https://alice.podigee.io/feed/mp3?auth=abc123', { key: 'podigee:podcast' }],
   ['https://alice.podigee.io/feed/aac', { key: 'podigee:podcast-encoding' }],
@@ -18,6 +17,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.podigee.io/feeds/new_feed_12345/aac', { key: 'podigee:feed-encoding' }],
   ['https://alice.podigee.io/feeds/new_feed_12345/opus', { key: 'podigee:feed-encoding' }],
   ['https://alice.podigee.io/feeds/new_feed_12345/vorbis', { key: 'podigee:feed-encoding' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.podigee.io/feed/mp3/', { key: 'podigee:podcast' }],
 ]
 
 const feedMainUrls = [
@@ -52,7 +55,7 @@ const refusedPageValues: Array<string> = [
 describe('podigee', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(podigee.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(podigee, [value, expected], false)
     })
 
     it('should return undefined for a page of a show', () => {
@@ -107,6 +110,12 @@ describe('podigee', () => {
       const value = 'https://example.com/feed/mp3'
 
       expect(podigee.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(podigee, [value, expected], true)
+      })
     })
   })
 
@@ -199,7 +208,7 @@ describe('podigee', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [podigee])).toBe(value)
+      expectMainFeedUrl(podigee, [value, value], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -209,10 +218,7 @@ describe('podigee', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = podigee.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(podigee.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

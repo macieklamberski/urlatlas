@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { cratesIo } from './cratesIo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -26,6 +26,9 @@ const pageCases: Array<PageCase> = [
   ['https://crates.io/crates/example-crate', 'crate', { crate: 'example-crate' }],
   ['https://crates.io/crates/example_crate', 'crate', { crate: 'example_crate' }],
   ['https://crates.io/crates/example-crate/1.0.0', 'crate', { crate: 'example-crate' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://crates.io/Crates/Example', 'crate', { crate: 'Example' }],
 ]
 
@@ -41,7 +44,7 @@ const refusedPageValues: Array<string> = [
 describe('cratesIo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(cratesIo.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(cratesIo, [value, expected], false)
     })
 
     it('should return the releases hint for a crate name with a hyphen', () => {
@@ -165,7 +168,7 @@ describe('cratesIo', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [cratesIo])).toBe(expected)
+      expectMainFeedUrl(cratesIo, [value, expected], false)
     })
 
     it('should keep a releases feed over https', () => {
@@ -183,10 +186,7 @@ describe('cratesIo', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = cratesIo.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(cratesIo.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -199,6 +199,12 @@ describe('cratesIo', () => {
 
       expect(page?.key).toBe('crate')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(cratesIo.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { mastodon } from './mastodon.js'
 
 const feedValues: Array<string> = [
@@ -70,27 +70,12 @@ const pageCases: Array<PageCase> = [
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/@user/With_replies',
-    'replies',
-    { username: 'user', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/@user/media',
     'media',
     { username: 'user', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/@user/Media',
-    'media',
-    { username: 'user', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/@user/tagged/news',
-    'tagged',
-    { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
-  ],
-  [
-    'https://example.com/@user/Tagged/news',
     'tagged',
     { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
   ],
@@ -128,6 +113,24 @@ const pageCases: Array<PageCase> = [
     'https://example.com/tags/javascript.rss',
     'tag',
     { tag: 'javascript', scheme: 'https', host: 'example.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/@user/With_replies',
+    'replies',
+    { username: 'user', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/@user/Media',
+    'media',
+    { username: 'user', scheme: 'https', host: 'example.com' },
+  ],
+  [
+    'https://example.com/@user/Tagged/news',
+    'tagged',
+    { username: 'user', tag: 'news', scheme: 'https', host: 'example.com' },
   ],
   [
     'https://example.com/Users/Bob',
@@ -369,17 +372,22 @@ describe('mastodon', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = mastodon.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(mastodon.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
 
       expect(mastodon.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(mastodon.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 

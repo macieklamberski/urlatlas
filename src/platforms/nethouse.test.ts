@@ -1,21 +1,26 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { nethouse } from './nethouse.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.nethouse.ru/posts/rss', { key: 'nethouse:news' }],
   ['https://alice.nethouse.me/posts/rss', { key: 'nethouse:news' }],
-  ['http://alice.nethouse.ru/posts/rss/', { key: 'nethouse:news' }],
   ['https://alice.nethouse.ru/articles/rss', { key: 'nethouse:articles' }],
   ['https://alice.nethouse.me/articles/rss', { key: 'nethouse:articles' }],
   ['http://alice.nethouse.ru/articles/rss', { key: 'nethouse:articles' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://alice.nethouse.ru/posts/rss/', { key: 'nethouse:news' }],
   ['http://alice.nethouse.me/articles/rss/', { key: 'nethouse:articles' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.nethouse.ru/posts/rss/', 'http://alice.nethouse.ru/posts/rss'],
   ['http://alice.nethouse.me/articles/rss/', 'http://alice.nethouse.me/articles/rss'],
 ]
@@ -54,7 +59,7 @@ const feedMainUrls = [
 describe('nethouse', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(nethouse.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(nethouse, [value, expected], false)
     })
 
     it('should return undefined for a page of a site', () => {
@@ -97,6 +102,12 @@ describe('nethouse', () => {
       const value = 'https://example.com/posts/rss'
 
       expect(nethouse.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(nethouse, [value, expected], true)
+      })
     })
   })
 
@@ -166,24 +177,27 @@ describe('nethouse', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [nethouse])).toBe(value)
+      expectMainFeedUrl(nethouse, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [nethouse])).toBe(expected)
+      expectMainFeedUrl(nethouse, [value, expected], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [nethouse])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(nethouse, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = nethouse.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(nethouse.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

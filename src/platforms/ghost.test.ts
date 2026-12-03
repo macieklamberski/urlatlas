@@ -1,23 +1,26 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ghost } from './ghost.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.ghost.io/rss/', { key: 'ghost:blog' }],
-  ['https://alice.ghost.io/rss', { key: 'ghost:blog' }],
   ['http://alice.ghost.io/rss/', { key: 'ghost:blog' }],
   ['https://alice.ghost.io/tag/getting-started/rss/', { key: 'ghost:tag' }],
-  ['https://alice.ghost.io/tag/getting-started/rss', { key: 'ghost:tag' }],
   ['https://alice.ghost.io/author/jane/rss/', { key: 'ghost:author' }],
   ['https://alice.ghost.io/archive/rss/', { key: 'ghost:collection' }],
-  ['http://alice.ghost.io/archive/rss', { key: 'ghost:collection' }],
   ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
-  ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss', { key: 'ghost:private' }],
   ['http://alice.ghost.io/0123456789abcdef0123456789abcd/rss/', { key: 'ghost:private' }],
   ['https://alice.ghost.io/0123456789ABCDEF0123456789ABCD/rss/', { key: 'ghost:private' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.ghost.io/rss', { key: 'ghost:blog' }],
+  ['https://alice.ghost.io/tag/getting-started/rss', { key: 'ghost:tag' }],
+  ['http://alice.ghost.io/archive/rss', { key: 'ghost:collection' }],
+  ['https://alice.ghost.io/0123456789abcdef0123456789abcd/rss', { key: 'ghost:private' }],
 ]
 
 const feedMainUrls = [
@@ -29,7 +32,9 @@ const feedMainUrls = [
   'https://alice.ghost.io/0123456789abcdef0123456789abcd/rss/',
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.ghost.io/rss', 'https://alice.ghost.io/rss/'],
   [
     'https://alice.ghost.io/tag/getting-started/rss',
@@ -63,17 +68,7 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
   ],
   [
-    'https://alice.ghost.io/Tag/getting-started',
-    'tag',
-    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
-  ],
-  [
     'https://alice.ghost.io/author/ghost',
-    'author',
-    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
-  ],
-  [
-    'https://alice.ghost.io/Author/ghost',
     'author',
     { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
   ],
@@ -83,6 +78,19 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.ghost.io', tag: 'news', scheme: 'http' },
   ],
   ['https://alice.ghost.io/some-article-slug', 'blog', { host: 'alice.ghost.io', scheme: 'https' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.ghost.io/Tag/getting-started',
+    'tag',
+    { host: 'alice.ghost.io', tag: 'getting-started', scheme: 'https' },
+  ],
+  [
+    'https://alice.ghost.io/Author/ghost',
+    'author',
+    { host: 'alice.ghost.io', author: 'ghost', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -97,7 +105,7 @@ const refusedPageValues: Array<string> = [
 describe('ghost', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(ghost.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(ghost, [value, expected], false)
     })
 
     it('should return the collection hint for a name of 29 hex characters', () => {
@@ -192,6 +200,12 @@ describe('ghost', () => {
       const value = 'https://example.com/rss/'
 
       expect(ghost.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ghost, [value, expected], true)
+      })
     })
   })
 
@@ -293,7 +307,7 @@ describe('ghost', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [ghost])).toBe(value)
+      expectMainFeedUrl(ghost, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -301,16 +315,19 @@ describe('ghost', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [ghost])).toBe(expected)
+      expectMainFeedUrl(ghost, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(ghost, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ghost.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ghost.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -323,6 +340,12 @@ describe('ghost', () => {
 
       expect(page?.key).toBe('tag')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ghost.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jugem } from './jugem.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -46,10 +46,8 @@ const pageCases: Array<PageCase> = [
   ['https://alice.jugem.cc', 'blog', { blog: 'alice', domain: 'jugem.cc', scheme: 'https' }],
   ['https://alice.jugem.jp/?cid=3', 'blog', { blog: 'alice', domain: 'jugem.jp', scheme: 'https' }],
   ['https://jugem.jp/theme/c12/3456/', 'theme', { category: 'c12', theme: '3456' }],
-  ['https://www.jugem.jp/', 'portal', { scheme: 'https' }],
   ['https://jugem.jp/', 'portal', { scheme: 'https' }],
   ['http://jugem.jp/theme/12/3456/', 'portal', { scheme: 'http' }],
-  ['https://www.jugem.jp', 'portal', { scheme: 'https' }],
   ['https://jugem.jp', 'portal', { scheme: 'https' }],
   [
     'https://alice.jugem.jp/index.rdf',
@@ -58,6 +56,11 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://imaging.jugem.jp/portal/img/favicon.ico', 'asset', { scheme: 'https' }],
   ['http://imaging.jugem.jp/template/js/cookie.js', 'asset', { scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.jugem.jp/', 'portal', { scheme: 'https' }],
+  ['https://www.jugem.jp', 'portal', { scheme: 'https' }],
 ]
 
 const anyHostPageCases: Array<PageCase> = [
@@ -78,7 +81,7 @@ const refusedPageValues: Array<string> = [
 describe('jugem', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(jugem.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(jugem, [value, expected], false)
     })
 
     it('should return undefined for a theme page', () => {
@@ -280,11 +283,11 @@ describe('jugem', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [jugem])).toBe(expected)
+      expectMainFeedUrl(jugem, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [jugem])).toBe(value)
+      expectMainFeedUrl(jugem, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -300,22 +303,21 @@ describe('jugem', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(jugem.pages, [value, key, params], false)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(jugem.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jugem.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(jugem.pages, [value, key, params], true)
+      })
     })
   })
 })

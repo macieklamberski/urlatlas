@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { mediawiki } from './mediawiki.js'
 
 const feedValues: Array<string> = [
@@ -231,11 +231,7 @@ describe('mediawiki', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = mediawiki.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(mediawiki.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {

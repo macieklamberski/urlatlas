@@ -3,6 +3,7 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { smf } from './smf.js'
 
 const feedValues: Array<string> = [
@@ -244,12 +245,7 @@ describe('smf', () => {
     it.each(anyHostPageCases)(
       'should read the script url %s as the %s page',
       (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = smf.pages.readUrl(value, {
-          isAnyHost: true,
-        })
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(smf.pages, [value, key, params], false, { isAnyHost: true })
       },
     )
 

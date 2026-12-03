@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { newswire } from './newswire.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -11,13 +11,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://acme.newswire.com/browse/rss/social', { key: 'newswire:social' }],
   ['https://acme.newswire.com/browse/rss/image', { key: 'newswire:images' }],
   ['https://acme.newswire.com/browse/rss/video', { key: 'newswire:videos' }],
-  ['http://acme.newswire.com/browse/rss/video/', { key: 'newswire:videos' }],
   ['https://acme.newswire.com/browse/rss/audio', { key: 'newswire:audio' }],
   ['https://acme.newswire.com/browse/rss/event', { key: 'newswire:events' }],
   ['https://acme.newswire.com/browse/rss/social/twitter', { key: 'newswire:social-network' }],
   ['https://acme.newswire.com/browse/rss/social/vimeo', { key: 'newswire:social-network' }],
   ['https://acme.newswire.com/browse/rss', { key: 'newswire:newsroom' }],
   ['http://acme.newswire.com/browse/rss', { key: 'newswire:newsroom' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://acme.newswire.com/browse/rss/video/', { key: 'newswire:videos' }],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -57,16 +60,6 @@ const pageCases: Array<PageCase> = [
   [
     'https://acme.newswire.com/browse/news',
     'news',
-    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
-  ],
-  [
-    'https://acme.newswire.com/browse/social/',
-    'social',
-    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
-  ],
-  [
-    'https://acme.newswire.com/browse/PR',
-    'pr',
     { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
   ],
   [
@@ -121,6 +114,19 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://acme.newswire.com/browse/social/',
+    'social',
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
+  ],
+  [
+    'https://acme.newswire.com/browse/PR',
+    'pr',
+    { newsroom: 'acme', domain: 'newswire.com', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.acme.newswire.com/',
   'https://www.newswire.com/',
@@ -132,7 +138,7 @@ const refusedPageValues: Array<string> = [
 describe('newswire', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(newswire.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(newswire, [value, expected], false)
     })
 
     it('should return undefined for the front page of a newsroom', () => {
@@ -193,6 +199,12 @@ describe('newswire', () => {
       const value = 'https://example.com/browse/rss'
 
       expect(newswire.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(newswire, [value, expected], true)
+      })
     })
   })
 
@@ -336,14 +348,17 @@ describe('newswire', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = newswire.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(newswire.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(newswire.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(newswire.pages, [value, key, params], true)
+      })
     })
   })
 })

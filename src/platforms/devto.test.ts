@@ -1,48 +1,57 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { devto } from './devto.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://dev.to/feed', { key: 'devto:community' }],
-  ['https://dev.to/feed/', { key: 'devto:community' }],
   ['http://dev.to/feed', { key: 'devto:community' }],
-  ['https://www.dev.to/feed', { key: 'devto:community' }],
   ['https://dev.to/rss', { key: 'devto:community' }],
   ['https://dev.to/feed/latest', { key: 'devto:latest' }],
-  ['https://dev.to/feed/latest/', { key: 'devto:latest' }],
   ['https://dev.to/feed/tag/log4j2', { key: 'devto:tag' }],
-  ['https://dev.to/feed/tag/log4j2/', { key: 'devto:tag' }],
   ['https://dev.to/feed/carol', { key: 'devto:posts' }],
+  ['http://dev.to/feed/carol', { key: 'devto:posts' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://dev.to/feed/', { key: 'devto:community' }],
+  ['https://www.dev.to/feed', { key: 'devto:community' }],
+  ['https://dev.to/feed/latest/', { key: 'devto:latest' }],
+  ['https://dev.to/feed/tag/log4j2/', { key: 'devto:tag' }],
   ['https://dev.to/feed/dave/', { key: 'devto:posts' }],
   ['https://www.dev.to/feed/carol', { key: 'devto:posts' }],
-  ['http://dev.to/feed/carol', { key: 'devto:posts' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://dev.to/rss', 'https://dev.to/feed'],
   ['http://dev.to/feed', 'https://dev.to/feed'],
+  ['http://dev.to/feed/carol', 'https://dev.to/feed/carol'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.dev.to/feed', 'https://dev.to/feed'],
   ['https://www.dev.to/feed/carol', 'https://dev.to/feed/carol'],
-  ['http://dev.to/feed/carol', 'https://dev.to/feed/carol'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://dev.to/some_user', 'profile', { owner: 'some_user' }],
   ['https://dev.to/alice/', 'profile', { owner: 'alice' }],
-  ['https://www.dev.to/alice', 'profile', { owner: 'alice' }],
   ['https://dev.to/Alice', 'profile', { owner: 'Alice' }],
   ['https://dev.to/t/javascript', 'tag', { tag: 'javascript' }],
-  ['https://dev.to/T/javascript', 'tag', { tag: 'javascript' }],
   ['https://dev.to/alice/some-article-1n45', 'profile', { owner: 'alice' }],
   ['https://dev.to/gde/production-rag-5g3', 'profile', { owner: 'gde' }],
   ['https://dev.to/bob-codes', 'profile', { owner: 'bob-codes' }],
   ['https://dev.to/', 'home', {}],
-  ['https://dev.to/Latest/', 'latest', {}],
   ['https://dev.to/thepracticaldev', 'profile', { owner: 'thepracticaldev' }],
   ['https://dev.to/latest', 'latest', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.dev.to/alice', 'profile', { owner: 'alice' }],
+  ['https://dev.to/T/javascript', 'tag', { tag: 'javascript' }],
+  ['https://dev.to/Latest/', 'latest', {}],
   ['https://dev.to/Latest', 'latest', {}],
   ['https://dev.to/latest/', 'latest', {}],
 ]
@@ -56,7 +65,7 @@ const refusedPageValues: Array<string> = [
 describe('devto', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(devto.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(devto, [value, expected], false)
     })
 
     it('should return undefined for a profile page', () => {
@@ -111,6 +120,12 @@ describe('devto', () => {
       const value = 'https://dev.to/Feed/Tag/hash'
 
       expect(devto.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(devto, [value, expected], true)
+      })
     })
   })
 
@@ -202,7 +217,7 @@ describe('devto', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [devto])).toBe(expected)
+      expectMainFeedUrl(devto, [value, expected], false)
     })
 
     it('should keep the community feed already on its main URL', () => {
@@ -234,14 +249,17 @@ describe('devto', () => {
 
       expect(getMainFeedUrl(value, [devto])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(devto, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = devto.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(devto.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -254,6 +272,12 @@ describe('devto', () => {
 
       expect(page?.key).toBe('tag')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(devto.pages, [value, key, params], true)
+      })
     })
   })
 

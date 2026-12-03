@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { tender } from './tender.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -51,16 +51,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://alice.tenderapp.com/Discussions/questions/123-printing/',
-    'discussion',
-    {
-      category: 'questions',
-      discussion: '123-printing',
-      scheme: 'https',
-      host: 'alice.tenderapp.com',
-    },
-  ],
-  [
     'https://alice.tenderapp.com/discussions/questions/new',
     'site',
     { site: 'alice', domain: 'tenderapp.com', scheme: 'https' },
@@ -77,6 +67,19 @@ const pageCases: Array<PageCase> = [
     'https://help.alice.tenderapp.com/',
     'platform',
     { scheme: 'https', host: 'help.alice.tenderapp.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.tenderapp.com/Discussions/questions/123-printing/',
+    'discussion',
+    {
+      category: 'questions',
+      discussion: '123-printing',
+      scheme: 'https',
+      host: 'alice.tenderapp.com',
+    },
   ],
 ]
 
@@ -101,7 +104,7 @@ const anyHostPageCases: Array<PageCase> = [
 describe('tender', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(tender.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(tender, [value, expected], false)
     })
 
     it('should return undefined for a discussion page', () => {
@@ -338,18 +341,11 @@ describe('tender', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = tender.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(tender.pages, [value, key, params], false)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = tender.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(tender.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read a discussion under the root a settings script names', () => {
@@ -372,6 +368,12 @@ describe('tender', () => {
       const options = { isAnyHost: true }
 
       expect(tender.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(tender.pages, [value, key, params], true)
+      })
     })
   })
 })

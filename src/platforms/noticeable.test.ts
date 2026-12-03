@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { noticeable } from './noticeable.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -60,16 +60,6 @@ const pageCases: Array<PageCase> = [
     { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
   ],
   [
-    'https://example.noticeable.news/labels/bug-fix/',
-    'label',
-    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
-  ],
-  [
-    'https://example.noticeable.news/Labels/bug-fix',
-    'label',
-    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
-  ],
-  [
     'https://example.noticeable.news/',
     'newspage',
     { newspage: 'example', domain: 'noticeable.news', scheme: 'https' },
@@ -102,6 +92,19 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.noticeable.news/labels/bug-fix/',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+  [
+    'https://example.noticeable.news/Labels/bug-fix',
+    'label',
+    { newspage: 'example', domain: 'noticeable.news', label: 'bug-fix', scheme: 'https' },
+  ],
+]
+
 const rootPageCases: Array<PageCase> = [
   [
     'https://changelog.example.com/',
@@ -125,7 +128,7 @@ const refusedPageValues: Array<string> = ['https://changelog.example.com/', 'not
 describe('noticeable', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(noticeable.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(noticeable, [value, expected], false)
     })
 
     it('should return undefined for a label page', () => {
@@ -289,7 +292,7 @@ describe('noticeable', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [noticeable])).toBe(value)
+      expectMainFeedUrl(noticeable, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -299,10 +302,7 @@ describe('noticeable', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(noticeable.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -312,11 +312,7 @@ describe('noticeable', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = noticeable.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(noticeable.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -326,6 +322,12 @@ describe('noticeable', () => {
 
       expect(page?.key).toBe('label')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(noticeable.pages, [value, key, params], true)
+      })
     })
   })
 })

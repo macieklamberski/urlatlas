@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { snac } from './snac.js'
 
 const anyHostPageCases: Array<PageCase> = [
@@ -24,6 +24,24 @@ const anyHostPageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://example.org/alice/h/2026-05.html',
+    'history',
+    { user: 'alice', month: '2026-05.html', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/alice.rss',
+    'user',
+    { user: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/snac/alice.rss',
+    'user',
+    { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
+  ],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
     'https://example.org/social/alice/P/1790085034.546035',
     'post',
     {
@@ -35,22 +53,7 @@ const anyHostPageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://example.org/alice/h/2026-05.html',
-    'history',
-    { user: 'alice', month: '2026-05.html', scheme: 'https', host: 'example.org' },
-  ],
-  [
     'https://example.org/snac/alice/',
-    'user',
-    { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
-  ],
-  [
-    'https://example.org/alice.rss',
-    'user',
-    { user: 'alice', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/snac/alice.rss',
     'user',
     { user: 'alice', scheme: 'https', host: 'example.org', base: ['snac'] },
   ],
@@ -196,11 +199,7 @@ describe('snac', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = snac.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(snac.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -216,6 +215,15 @@ describe('snac', () => {
 
       expect(page?.key).toBe('post')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(snac.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

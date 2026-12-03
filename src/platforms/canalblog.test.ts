@@ -1,17 +1,22 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { canalblog } from './canalblog.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
   ['http://alice.canalblog.com/rss', { key: 'canalblog:posts' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.canalblog.com/rss/', { key: 'canalblog:posts' }],
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.canalblog.com/rss/', 'https://alice.canalblog.com/rss'],
 ]
 
@@ -36,7 +41,7 @@ const refusedPageValues: Array<string> = [
 describe('canalblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(canalblog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(canalblog, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -73,6 +78,12 @@ describe('canalblog', () => {
       const value = 'https://example.com/rss'
 
       expect(canalblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(canalblog, [value, expected], true)
+      })
     })
   })
 
@@ -115,7 +126,7 @@ describe('canalblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
+      expectMainFeedUrl(canalblog, [value, expected], false)
     })
 
     it('should keep a posts feed over https', () => {
@@ -142,14 +153,17 @@ describe('canalblog', () => {
 
       expect(getMainFeedUrl(value, [canalblog])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(canalblog, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = canalblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(canalblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { squarespace } from './squarespace.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -12,10 +12,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   [
     'http://alice.squarespace.com/podcast?format=rss',
-    { key: 'squarespace:collection', format: 'rss' },
-  ],
-  [
-    'https://alice.squarespace.com/blog/?format=rss',
     { key: 'squarespace:collection', format: 'rss' },
   ],
   ['https://alice.squarespace.com/?format=rss', { key: 'squarespace:collection', format: 'rss' }],
@@ -48,10 +44,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   [
     'https://alice.squarespace.com/blog?category=News&format=rss',
-    { key: 'squarespace:category', format: 'rss' },
-  ],
-  [
-    'https://alice.squarespace.com/blog/?category=News&format=rss',
     { key: 'squarespace:category', format: 'rss' },
   ],
   [
@@ -91,7 +83,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'squarespace:category', format: 'rdf' },
   ],
   ['https://alice.squarespace.com/podcast?format=rss&tag=example', { key: 'squarespace:tag' }],
-  ['http://alice.squarespace.com/blog/?tag=example&format=rss', { key: 'squarespace:tag' }],
   ['https://alice.squarespace.com/?tag=podcast&format=rss', { key: 'squarespace:tag' }],
   ['https://alice.squarespace.com/blog/tag/podcast?format=rss', { key: 'squarespace:tag' }],
   ['http://alice.squarespace.com/blog/rss-comments.xml', { key: 'squarespace:comments' }],
@@ -99,6 +90,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'http://alice.squarespace.com/blog/rss-comments.xml;jsessionid=ABC123.v5-web001',
     { key: 'squarespace:comments' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://alice.squarespace.com/blog/?format=rss',
+    { key: 'squarespace:collection', format: 'rss' },
+  ],
+  [
+    'https://alice.squarespace.com/blog/?category=News&format=rss',
+    { key: 'squarespace:category', format: 'rss' },
+  ],
+  ['http://alice.squarespace.com/blog/?tag=example&format=rss', { key: 'squarespace:tag' }],
 ]
 
 const feedCustomDomainValues: Array<string> = [
@@ -253,11 +256,6 @@ const anyHostPageCases: Array<PageCase> = [
     { collection: 'blog', category: 'Bible Talks', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.com/blog/Category/News/',
-    'category',
-    { collection: 'blog', category: 'News', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/blog?category=News',
     'category',
     { collection: 'blog', category: 'News', scheme: 'https', host: 'example.com' },
@@ -289,6 +287,14 @@ const anyHostPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.com/blog/Category/News/',
+    'category',
+    { collection: 'blog', category: 'News', scheme: 'https', host: 'example.com' },
+  ],
+]
+
 const refusedAnyHostPageValues: Array<string> = [
   'https://example.com/',
   'https://example.com/?category=News',
@@ -297,7 +303,7 @@ const refusedAnyHostPageValues: Array<string> = [
 describe('squarespace', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(squarespace.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(squarespace, [value, expected], false)
     })
 
     it.each(feedCustomDomainValues)(
@@ -371,6 +377,12 @@ describe('squarespace', () => {
       const value = 'https://blog.alice.squarespace.com/news?format=rss'
 
       expect(squarespace.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(squarespace, [value, expected], true)
+      })
     })
   })
 
@@ -657,11 +669,11 @@ describe('squarespace', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [squarespace])).toBe(value)
+      expectMainFeedUrl(squarespace, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [squarespace])).toBe(expected)
+      expectMainFeedUrl(squarespace, [value, expected], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
@@ -678,11 +690,7 @@ describe('squarespace', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = squarespace.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(squarespace.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {
@@ -702,6 +710,15 @@ describe('squarespace', () => {
       const page = squarespace.pages.readUrl(value)
 
       expect(page?.values).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(squarespace.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

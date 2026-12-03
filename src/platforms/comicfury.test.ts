@@ -1,33 +1,38 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { comicfury } from './comicfury.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.thecomicseries.com/rss', { key: 'comicfury:comic' }],
-  ['https://alice.thecomicseries.com/rss/', { key: 'comicfury:comic' }],
   ['http://alice.thecomicseries.com/rss', { key: 'comicfury:comic' }],
   ['https://alice.thecomicstrip.org/rss', { key: 'comicfury:comic' }],
-  ['https://alice.the-comic.org/rss/', { key: 'comicfury:comic' }],
-  ['https://alice.webcomic.ws/rss/', { key: 'comicfury:comic' }],
   ['https://alice.cfw.me/rss', { key: 'comicfury:comic' }],
   ['https://comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
-  ['https://www.comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
   ['http://comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.thecomicseries.com/rss/', { key: 'comicfury:comic' }],
+  ['https://alice.the-comic.org/rss/', { key: 'comicfury:comic' }],
+  ['https://alice.webcomic.ws/rss/', { key: 'comicfury:comic' }],
+  ['https://www.comicfury.com/read/alice/rss', { key: 'comicfury:reader' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
   ['http://comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
   ['http://www.comicfury.com/read/alice/rss', 'https://comicfury.com/read/alice/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://comicfury.com/comicprofile.php?url=bobcomic', 'profile', { comic: 'bobcomic' }],
   ['https://comicfury.com/read/alicecomic/comics/1', 'reader', { comic: 'alicecomic' }],
-  ['https://www.comicfury.com/read/alicecomic', 'reader', { comic: 'alicecomic' }],
   ['https://comicfury.com/read/alicecomic/archive', 'reader', { comic: 'alicecomic' }],
   [
     'https://carolcomic.thecomicseries.com/',
@@ -66,6 +71,10 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://www.comicfury.com/read/alicecomic', 'reader', { comic: 'alicecomic' }],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.thecomicseries.com/',
   'https://a.carolcomic.thecomicseries.com/',
@@ -85,7 +94,7 @@ const refusedPageValues: Array<string> = [
 describe('comicfury', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(comicfury.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(comicfury, [value, expected], false)
     })
 
     it('should return undefined for a comic page', () => {
@@ -172,6 +181,12 @@ describe('comicfury', () => {
       const value = 'https://alice_comic.thecomicseries.com/rss'
 
       expect(comicfury.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(comicfury, [value, expected], true)
+      })
     })
   })
 
@@ -277,7 +292,7 @@ describe('comicfury', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
+      expectMainFeedUrl(comicfury, [value, expected], false)
     })
 
     it('should keep a reader feed already on its main URL', () => {
@@ -323,14 +338,17 @@ describe('comicfury', () => {
 
       expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(comicfury, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = comicfury.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(comicfury.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -343,6 +361,12 @@ describe('comicfury', () => {
 
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(comicfury.pages, [value, key, params], true)
+      })
     })
   })
 })

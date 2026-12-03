@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ivoox } from './ivoox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -10,14 +10,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://feeds.ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
-  ['https://ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/en/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
   ['https://www.ivoox.com/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['https://www.ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['http://www.ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
-  ['https://ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
   ['https://www.ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://ivoox.com/example_fg_f12345_filtro_1.xml', { key: 'ivoox:podcast' }],
+  ['https://ivoox.com/en/feed_fl_12345_1.xml', { key: 'ivoox:group' }],
   ['https://ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml', { key: 'ivoox:playlist' }],
 ]
 
@@ -37,10 +40,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   ],
   [
-    'https://ivoox.com/example_fg_f12345_filtro_1.xml',
-    'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
-  ],
-  [
     'https://www.ivoox.com/es/podcast-historia_fg_f12345_filtro_1.xml',
     'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
   ],
@@ -50,11 +49,18 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
   ['https://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
   ['http://www.ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
-  ['https://ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
   [
     'https://www.ivoox.com/es/itunes-feed_fp_12345-_24062013_1.xml',
     'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://ivoox.com/example_fg_f12345_filtro_1.xml',
+    'https://feeds.ivoox.com/feed_fg_f12345_filtro_1.xml',
+  ],
+  ['https://ivoox.com/en/feed_fl_12345_1.xml', 'https://www.ivoox.com/feed_fl_12345_1.xml'],
   [
     'https://ivoox.com/en/itunes-feed_fp_12345-_24062013_1.xml',
     'https://www.ivoox.com/itunes-feed_fp_12345-_24062013_1.xml',
@@ -84,11 +90,6 @@ const pageCases: Array<PageCase> = [
     { slug: 'podcast-example-show', podcastId: '1234', page: '1' },
   ],
   [
-    'https://ivoox.com/podcast-example-show_sq_f1234_1.html',
-    'podcast',
-    { slug: 'podcast-example-show', podcastId: '1234', page: '1' },
-  ],
-  [
     'https://www.ivoox.com/en/podcast-example-show_sq_f1234_1.html',
     'podcast',
     { locale: 'en', slug: 'podcast-example-show', podcastId: '1234', page: '1' },
@@ -97,6 +98,14 @@ const pageCases: Array<PageCase> = [
     'https://www.ivoox.com/example-episode-audios-mp3_rf_5678_1.html',
     'episode',
     { slug: 'example-episode-audios-mp3', episodeId: '5678', page: '1' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://ivoox.com/podcast-example-show_sq_f1234_1.html',
+    'podcast',
+    { slug: 'podcast-example-show', podcastId: '1234', page: '1' },
   ],
 ]
 
@@ -111,7 +120,7 @@ const refusedPageValues: Array<string> = [
 describe('ivoox', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(ivoox.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(ivoox, [value, expected], false)
     })
 
     it.each(feedUnknownLocaleValues)('should return undefined for unknown locale %s', (value) => {
@@ -141,21 +150,33 @@ describe('ivoox', () => {
 
       expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ivoox, [value, expected], true)
+      })
+    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [ivoox])).toBe(expected)
+      expectMainFeedUrl(ivoox, [value, expected], false)
     })
 
     it.each(feedMainValues)('should keep the main URL %s', (value) => {
-      expect(getMainFeedUrl(value, [ivoox])).toBe(value)
+      expectMainFeedUrl(ivoox, [value, value], false)
     })
 
     it('should return undefined for a podcast feed under a code that names no locale', () => {
       const value = 'https://www.ivoox.com/xx/example_fg_f12345_filtro_1.xml'
 
       expect(getMainFeedUrl(value, [ivoox])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(ivoox, [value, expected], true)
+      })
     })
   })
 
@@ -241,10 +262,7 @@ describe('ivoox', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ivoox.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ivoox.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -257,6 +275,12 @@ describe('ivoox', () => {
 
       expect(page?.key).toBe('podcast')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ivoox.pages, [value, key, params], true)
+      })
     })
   })
 })

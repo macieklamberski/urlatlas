@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { peertube } from './peertube.js'
 
 const feedValues: Array<string> = [
@@ -40,16 +40,10 @@ const pageCases: Array<PageCase> = [
     { name: 'alice', scheme: 'https', host: 'example.org' },
   ],
   [
-    'https://example.org/A/alice',
-    'account',
-    { name: 'alice', scheme: 'https', host: 'example.org' },
-  ],
-  [
     'https://example.org/a/alice/video-channels',
     'account',
     { name: 'alice', scheme: 'https', host: 'example.org' },
   ],
-  ['https://example.org/C/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/c/caf%C3%A9',
     'channel',
@@ -57,6 +51,15 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://example.org/w/abc123', 'instance', { scheme: 'https', host: 'example.org' }],
   ['https://example.org/', 'instance', { scheme: 'https', host: 'example.org' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.org/A/alice',
+    'account',
+    { name: 'alice', scheme: 'https', host: 'example.org' },
+  ],
+  ['https://example.org/C/news', 'channel', { name: 'news', scheme: 'https', host: 'example.org' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -248,11 +251,7 @@ describe('peertube', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(peertube.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -268,6 +267,15 @@ describe('peertube', () => {
 
       expect(page?.key).toBe('channel')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(peertube.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 

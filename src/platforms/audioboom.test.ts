@@ -1,20 +1,26 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { audioboom } from './audioboom.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
-  ['https://www.audioboom.com/channels/5050302.rss', { key: 'audioboom:podcast' }],
   ['http://audioboom.com/channels/5016155.rss', { key: 'audioboom:podcast' }],
   ['https://audioboom.com/playlists/12345.rss', { key: 'audioboom:playlist' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.audioboom.com/channels/5050302.rss', { key: 'audioboom:podcast' }],
   ['http://www.audioboom.com/playlists/12345.rss', { key: 'audioboom:playlist' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://www.audioboom.com/channels/5050302.rss', 'https://audioboom.com/channels/5050302.rss'],
   ['http://audioboom.com/channels/5016155.rss', 'https://audioboom.com/channels/5016155.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.audioboom.com/channels/5050302.rss', 'https://audioboom.com/channels/5050302.rss'],
   ['http://www.audioboom.com/playlists/12345.rss', 'https://audioboom.com/playlists/12345.rss'],
 ]
 
@@ -30,11 +36,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'audioboom.com', channelId: '5016155', slug: 'daily-news' },
   ],
   [
-    'https://audioboom.com/Channels/5016155/episodes',
-    'channel',
-    { scheme: 'https', host: 'audioboom.com', channelId: '5016155' },
-  ],
-  [
     'https://www.audioboom.com/playlists/12345',
     'playlist',
     { scheme: 'https', host: 'www.audioboom.com', playlistId: '12345' },
@@ -43,6 +44,14 @@ const pageCases: Array<PageCase> = [
     'https://audioboom.com/playlists/12345-best-of',
     'playlist',
     { scheme: 'https', host: 'audioboom.com', playlistId: '12345', slug: 'best-of' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://audioboom.com/Channels/5016155/episodes',
+    'channel',
+    { scheme: 'https', host: 'audioboom.com', channelId: '5016155' },
   ],
 ]
 
@@ -57,7 +66,7 @@ const refusedPageValues: Array<string> = [
 describe('audioboom', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(audioboom.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(audioboom, [value, expected], false)
     })
 
     it('should return undefined for a channel page', () => {
@@ -107,6 +116,12 @@ describe('audioboom', () => {
 
       expect(audioboom.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(audioboom, [value, expected], true)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -151,7 +166,7 @@ describe('audioboom', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [audioboom])).toBe(expected)
+      expectMainFeedUrl(audioboom, [value, expected], false)
     })
 
     it('should keep a podcast feed already on its main URL', () => {
@@ -189,6 +204,12 @@ describe('audioboom', () => {
 
       expect(getMainFeedUrl(value, [audioboom])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(audioboom, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -202,14 +223,17 @@ describe('audioboom', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = audioboom.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(audioboom.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(audioboom.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(audioboom.pages, [value, key, params], true)
+      })
     })
   })
 })

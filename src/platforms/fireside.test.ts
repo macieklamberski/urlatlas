@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { fireside } from './fireside.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.fireside.fm/alicecast/rss', { key: 'fireside:podcast', format: 'rss' }],
-  ['https://feeds.fireside.fm/bobcast/rss/', { key: 'fireside:podcast', format: 'rss' }],
   ['https://feeds.fireside.fm/assets/rss', { key: 'fireside:podcast', format: 'rss' }],
   ['http://feeds.fireside.fm/alicecast/rss', { key: 'fireside:podcast', format: 'rss' }],
   ['https://alicecast.fireside.fm/rss', { key: 'fireside:podcast', format: 'rss' }],
@@ -17,6 +16,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.fireside.fm/tags/example%20tag/rss', { key: 'fireside:tag' }],
   ['http://alice.fireside.fm/tags/example%20tag/rss', { key: 'fireside:tag' }],
   ['https://alice.fireside.fm/articles/rss', { key: 'fireside:blog' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.fireside.fm/bobcast/rss/', { key: 'fireside:podcast', format: 'rss' }],
   ['https://alice.fireside.fm/articles/rss/', { key: 'fireside:blog' }],
 ]
 
@@ -66,15 +69,18 @@ const refusedPageValues: Array<string> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://feeds.fireside.fm/bobcast/rss/', 'https://feeds.fireside.fm/bobcast/rss'],
   ['https://alicecast.fireside.fm/rss', 'https://feeds.fireside.fm/alicecast/rss'],
   ['http://alicecast.fireside.fm/rss', 'https://feeds.fireside.fm/alicecast/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://feeds.fireside.fm/bobcast/rss/', 'https://feeds.fireside.fm/bobcast/rss'],
 ]
 
 describe('fireside', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(fireside.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(fireside, [value, expected], false)
     })
 
     it('should return undefined for a show page', () => {
@@ -123,6 +129,12 @@ describe('fireside', () => {
       const value = 'https://example.com/rss'
 
       expect(fireside.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(fireside, [value, expected], true)
+      })
     })
   })
 
@@ -273,7 +285,7 @@ describe('fireside', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [fireside])).toBe(expected)
+      expectMainFeedUrl(fireside, [value, expected], false)
     })
 
     it('should write an http feed on the feed host over https', () => {
@@ -284,20 +296,23 @@ describe('fireside', () => {
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [fireside])).toBe(value)
+      expectMainFeedUrl(fireside, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [fireside])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(fireside, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = fireside.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(fireside.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

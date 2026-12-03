@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { wix } from './wix.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -75,7 +75,7 @@ const refusedPageValues: Array<string> = [
 describe('wix', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(wix.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(wix, [value, expected], false)
     })
 
     it('should return undefined for a page of a free site', () => {
@@ -231,7 +231,7 @@ describe('wix', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [wix])).toBe(expected)
+      expectMainFeedUrl(wix, [value, expected], false)
     })
 
     it('should keep a blog feed already on its main URL', () => {
@@ -261,10 +261,7 @@ describe('wix', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(wix.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -272,11 +269,7 @@ describe('wix', () => {
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(wix.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should return undefined for an account host on any host', () => {

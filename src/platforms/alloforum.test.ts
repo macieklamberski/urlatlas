@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { alloforum } from './alloforum.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.alloforum.com/derniers-sujets.xml', { key: 'alloforum:latest-topics' }],
@@ -31,6 +31,19 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
+    'https://example.alloforum.com/sample-topic-t123-1.html',
+    'forum',
+    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
+  ],
+  [
+    'http://1234.alloforum.com/',
+    'forum',
+    { scheme: 'http', forum: '1234', domain: 'alloforum.com' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
     'https://example.alloforum.com/sample-C12-1.html',
     'category',
     {
@@ -56,16 +69,6 @@ const pageCases: Array<PageCase> = [
       scheme: 'https',
     },
   ],
-  [
-    'https://example.alloforum.com/sample-topic-t123-1.html',
-    'forum',
-    { scheme: 'https', forum: 'example', domain: 'alloforum.com' },
-  ],
-  [
-    'http://1234.alloforum.com/',
-    'forum',
-    { scheme: 'http', forum: '1234', domain: 'alloforum.com' },
-  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -79,7 +82,7 @@ const refusedPageValues: Array<string> = [
 describe('alloforum', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(alloforum.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(alloforum, [value, expected], false)
     })
 
     it('should return the subcategory hint for a subcategory with a hyphenated slug', () => {
@@ -278,14 +281,17 @@ describe('alloforum', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = alloforum.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(alloforum.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(alloforum.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(alloforum.pages, [value, key, params], true)
+      })
     })
   })
 })

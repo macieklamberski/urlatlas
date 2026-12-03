@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { blogHu } from './blogHu.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.hu/rss2', { key: 'blog-hu:posts', format: 'rss' }],
@@ -15,7 +15,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.hu/comments/rss', { key: 'blog-hu:comments', format: 'rss' }],
   ['https://example.blog.hu/comments/comments/rss', { key: 'blog-hu:comments', format: 'rss' }],
   ['https://example.blog.hu/comments/comments/rss2', { key: 'blog-hu:comments', format: 'rss' }],
-  ['https://example.blog.hu/comments/comments/rss2/', { key: 'blog-hu:comments', format: 'rss' }],
   ['https://example.blog.hu/comments/atom', { key: 'blog-hu:comments', format: 'atom' }],
   [
     'https://example.blog.hu/2013/06/30/example_post/rss2',
@@ -30,12 +29,16 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'blog-hu:post-comments', format: 'atom' },
   ],
   ['https://example.blog.hu/rss/tags/example', { key: 'blog-hu:tag', format: 'rss' }],
-  ['https://example.blog.hu/rss/tags/example/', { key: 'blog-hu:tag', format: 'rss' }],
   ['https://example.blog.hu/rss/tags/example%20tag', { key: 'blog-hu:tag', format: 'rss' }],
   ['https://example.blog.hu/atom/tags/example', { key: 'blog-hu:tag', format: 'atom' }],
   ['https://blog.hu/user/12345/rss', { key: 'blog-hu:user' }],
-  ['https://www.blog.hu/user/12345/rss', { key: 'blog-hu:user' }],
   ['https://blog.hu/user/12345/rss?token=0123456789abcdef', { key: 'blog-hu:user' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.blog.hu/comments/comments/rss2/', { key: 'blog-hu:comments', format: 'rss' }],
+  ['https://example.blog.hu/rss/tags/example/', { key: 'blog-hu:tag', format: 'rss' }],
+  ['https://www.blog.hu/user/12345/rss', { key: 'blog-hu:user' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -45,8 +48,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.hu/comments/rss', 'https://example.blog.hu/comments/rss2'],
   ['https://example.blog.hu/comments/comments/rss', 'https://example.blog.hu/comments/rss2'],
   ['https://example.blog.hu/comments/comments/rss2', 'https://example.blog.hu/comments/rss2'],
-  ['https://www.blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
   ['http://blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.blog.hu/user/12345/rss', 'https://blog.hu/user/12345/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
@@ -70,7 +76,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'blog.hu', tag: 'example tag', scheme: 'https' },
   ],
   ['https://blog.hu/user/654321', 'user', { userId: '654321' }],
-  ['https://www.blog.hu/User/654321/', 'user', { userId: '654321' }],
   [
     'https://example.blog.hu/2013/06/30/example_post',
     'blog',
@@ -90,6 +95,10 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'blog.hu', tag: 'example tag', scheme: 'http' },
   ],
   ['http://bob.blog.hu/', 'blog', { blog: 'bob', domain: 'blog.hu', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.blog.hu/User/654321/', 'user', { userId: '654321' }],
   ['http://www.blog.hu/user/654321', 'user', { userId: '654321' }],
   [
     'https://carol.blog.hu/2026/09/30/blog_vs_imdb/',
@@ -119,7 +128,7 @@ const refusedPageValues: Array<string> = [
 describe('blogHu', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(blogHu.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(blogHu, [value, expected], false)
     })
 
     it('should return undefined for the front page of a blog', () => {
@@ -204,6 +213,12 @@ describe('blogHu', () => {
       const value = 'https://blog.hu/user/alice/rss'
 
       expect(blogHu.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(blogHu, [value, expected], true)
+      })
     })
   })
 
@@ -409,7 +424,7 @@ describe('blogHu', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [blogHu])).toBe(expected)
+      expectMainFeedUrl(blogHu, [value, expected], false)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -460,14 +475,17 @@ describe('blogHu', () => {
 
       expect(getMainFeedUrl(value, [blogHu])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(blogHu, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogHu.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(blogHu.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -480,6 +498,12 @@ describe('blogHu', () => {
 
       expect(page?.key).toBe('blog')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(blogHu.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { hatenaBookmark } from './hatenaBookmark.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -25,17 +25,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://b.hatena.ne.jp/q/Android?%3Bdate_range=5y&%3Bsafe=on&%3Bsort=popular&%3Btarget=tag&%3Busers=3&mode=rss',
     { key: 'hatena-bookmark:search' },
   ],
-  [
-    'https://b.hatena.ne.jp/q/nodejs/?mode=rss&sort=hot&threshold=3',
-    { key: 'hatena-bookmark:search' },
-  ],
   ['https://b.hatena.ne.jp/q/rss?mode=rss', { key: 'hatena-bookmark:search' }],
   ['https://b.hatena.ne.jp/site/example.com?mode=rss', { key: 'hatena-bookmark:site' }],
   ['https://b.hatena.ne.jp/site/example.com/erin?mode=rss', { key: 'hatena-bookmark:site' }],
-  [
-    'https://b.hatena.ne.jp/site/example.com/?mode=rss&sort=eid&threshold=1',
-    { key: 'hatena-bookmark:site' },
-  ],
   ['https://b.hatena.ne.jp/site/example.com?mode=rss&sort=eid', { key: 'hatena-bookmark:site' }],
   ['https://b.hatena.ne.jp/carol/bookmark.rss', { key: 'hatena-bookmark:bookmarks' }],
   ['https://b.hatena.ne.jp/site/bookmark.rss', { key: 'hatena-bookmark:bookmarks' }],
@@ -45,6 +37,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'hatena-bookmark:user-tag' },
   ],
   ['http://b.hatena.ne.jp/alice/bookmark.rss?tag=example', { key: 'hatena-bookmark:user-tag' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  [
+    'https://b.hatena.ne.jp/q/nodejs/?mode=rss&sort=hot&threshold=3',
+    { key: 'hatena-bookmark:search' },
+  ],
+  [
+    'https://b.hatena.ne.jp/site/example.com/?mode=rss&sort=eid&threshold=1',
+    { key: 'hatena-bookmark:site' },
+  ],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -63,10 +66,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://b.hatena.ne.jp/q/rpg?mode=rss&target=title',
   ],
   [
-    'https://b.hatena.ne.jp/site/example.com/?mode=rss',
-    'https://b.hatena.ne.jp/site/example.com?mode=rss',
-  ],
-  [
     'http://b.hatena.ne.jp/site/example.com?mode=rss',
     'https://b.hatena.ne.jp/site/example.com?mode=rss',
   ],
@@ -76,20 +75,21 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ],
 ]
 
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://b.hatena.ne.jp/site/example.com/?mode=rss',
+    'https://b.hatena.ne.jp/site/example.com?mode=rss',
+  ],
+]
+
 const pageCases: Array<PageCase> = [
   ['https://b.hatena.ne.jp/hotentry', 'hotentry', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   ['https://b.hatena.ne.jp/hotentry/all', 'hotentry', { scheme: 'https', host: 'b.hatena.ne.jp' }],
-  [
-    'https://b.hatena.ne.jp/hotentry/it/',
-    'hotentry',
-    { category: 'it', scheme: 'https', host: 'b.hatena.ne.jp' },
-  ],
   [
     'https://b.hatena.ne.jp/entrylist/social',
     'entrylist',
     { category: 'social', scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
-  ['https://b.hatena.ne.jp/entrylist/', 'entrylist', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   [
     'https://b.hatena.ne.jp/q/%E7%8C%AB?target=text&sort=popular&page=2',
     'search',
@@ -112,7 +112,6 @@ const pageCases: Array<PageCase> = [
     'search',
     { query: ['rss', 'atom'], scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
-  ['https://b.hatena.ne.jp/q/', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
   [
     'https://b.hatena.ne.jp/search/tag?q=rpg&page=2',
     'search',
@@ -132,11 +131,6 @@ const pageCases: Array<PageCase> = [
     'https://b.hatena.ne.jp/search/all?q=rpg',
     'user',
     { username: 'search', scheme: 'https', host: 'b.hatena.ne.jp' },
-  ],
-  [
-    'https://b.hatena.ne.jp/site/example.com/',
-    'site',
-    { site: ['example.com'], scheme: 'https', host: 'b.hatena.ne.jp' },
   ],
   [
     'https://b.hatena.ne.jp/site/example.com/blog?sort=count',
@@ -172,6 +166,21 @@ const pageCases: Array<PageCase> = [
   ['https://b.hatena.ne.jp/', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://b.hatena.ne.jp/hotentry/it/',
+    'hotentry',
+    { category: 'it', scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+  ['https://b.hatena.ne.jp/entrylist/', 'entrylist', { scheme: 'https', host: 'b.hatena.ne.jp' }],
+  ['https://b.hatena.ne.jp/q/', 'home', { scheme: 'https', host: 'b.hatena.ne.jp' }],
+  [
+    'https://b.hatena.ne.jp/site/example.com/',
+    'site',
+    { site: ['example.com'], scheme: 'https', host: 'b.hatena.ne.jp' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://hatena.ne.jp/alice',
   'https://f.hatena.ne.jp/alice',
@@ -181,7 +190,7 @@ const refusedPageValues: Array<string> = [
 describe('hatenaBookmark', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(hatenaBookmark.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(hatenaBookmark, [value, expected], false)
     })
 
     it('should return undefined for the home page', () => {
@@ -317,6 +326,12 @@ describe('hatenaBookmark', () => {
       const value = 'https://b.hatena.ne.jp/alice.example/bookmark.rss?tag=atom'
 
       expect(hatenaBookmark.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(hatenaBookmark, [value, expected], true)
+      })
     })
   })
 
@@ -553,7 +568,7 @@ describe('hatenaBookmark', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [hatenaBookmark])).toBe(expected)
+      expectMainFeedUrl(hatenaBookmark, [value, expected], false)
     })
 
     it('should keep the hot entries feed already on its main URL', () => {
@@ -604,6 +619,12 @@ describe('hatenaBookmark', () => {
 
       expect(getMainFeedUrl(value, [hatenaBookmark])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(hatenaBookmark, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -616,14 +637,17 @@ describe('hatenaBookmark', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hatenaBookmark.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(hatenaBookmark.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hatenaBookmark.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(hatenaBookmark.pages, [value, key, params], true)
+      })
     })
   })
 
