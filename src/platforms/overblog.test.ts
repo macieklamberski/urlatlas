@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { overblog } from './overblog.js'
 
 const feedClaimCases = [
@@ -43,9 +43,7 @@ const feedMainUrls = [
 describe('overblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the posts hint of %s', (value) => {
-      const expected: FeedHint = { key: 'overblog:posts' }
-
-      expect(overblog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(overblog, [value, { key: 'overblog:posts' }], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -136,7 +134,7 @@ describe('overblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [overblog])).toBe(value)
+      expectMainFeedUrl(overblog, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
@@ -153,10 +151,7 @@ describe('overblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = overblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(overblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

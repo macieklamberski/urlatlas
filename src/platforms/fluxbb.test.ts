@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { fluxbb } from './fluxbb.js'
 
 const feedValues: Array<string> = [
@@ -42,11 +42,6 @@ const anyHostPageCases: Array<PageCase> = [
     { forumId: '1&type=RSS', scheme: 'https', host: 'example.com' },
   ],
   [
-    'https://example.org/Viewforum.php?id=3',
-    'forum',
-    { forumId: '3', scheme: 'https', host: 'example.org' },
-  ],
-  [
     'https://example.org/index.php',
     'board',
     { script: 'index.php', scheme: 'https', host: 'example.org' },
@@ -58,11 +53,6 @@ const anyHostPageCases: Array<PageCase> = [
   ],
   [
     'https://example.org/viewtopic.php?id=7520',
-    'topic',
-    { topicId: '7520', scheme: 'https', host: 'example.org' },
-  ],
-  [
-    'https://example.org/Viewtopic.php?id=7520',
     'topic',
     { topicId: '7520', scheme: 'https', host: 'example.org' },
   ],
@@ -80,6 +70,19 @@ const anyHostPageCases: Array<PageCase> = [
     'https://example.org/forums',
     'board',
     { scheme: 'https', host: 'example.org', base: ['forums'] },
+  ],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.org/Viewforum.php?id=3',
+    'forum',
+    { forumId: '3', scheme: 'https', host: 'example.org' },
+  ],
+  [
+    'https://example.org/Viewtopic.php?id=7520',
+    'topic',
+    { topicId: '7520', scheme: 'https', host: 'example.org' },
   ],
 ]
 
@@ -294,11 +297,7 @@ describe('fluxbb', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = fluxbb.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(fluxbb.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -314,6 +313,15 @@ describe('fluxbb', () => {
 
       expect(page?.key).toBe('forum')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(fluxbb.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

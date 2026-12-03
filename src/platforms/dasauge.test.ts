@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { dasauge } from './dasauge.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -23,8 +23,11 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://dasauge.de/', 'home', { host: 'dasauge.de', scheme: 'https' }],
   ['https://dasauge.co.uk/jobs/', 'home', { host: 'dasauge.co.uk', scheme: 'https' }],
-  ['https://www.dasauge.de/-alice/', 'home', { host: 'dasauge.de', scheme: 'https' }],
   ['http://dasauge.de', 'home', { host: 'dasauge.de', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.dasauge.de/-alice/', 'home', { host: 'dasauge.de', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -35,7 +38,7 @@ const refusedPageValues: Array<string> = [
 describe('dasauge', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(dasauge.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(dasauge, [value, expected], false)
     })
 
     it('should return undefined for the news feed', () => {
@@ -176,14 +179,17 @@ describe('dasauge', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = dasauge.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(dasauge.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(dasauge.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(dasauge.pages, [value, key, params], true)
+      })
     })
   })
 })

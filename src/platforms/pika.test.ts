@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { pika } from './pika.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -12,9 +12,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.pika.page/feed', { key: 'pika:posts', format: 'atom' }],
   ['https://alice.pika.page/posts_feed.rss', { key: 'pika:posts', format: 'rss' }],
   ['https://alice.pika.page/tag/tech/feed', { key: 'pika:tag', format: 'atom' }],
-  ['https://alice.pika.page/tag/tech/feed/', { key: 'pika:tag', format: 'atom' }],
   ['https://alice.pika.page/tag/tech/feed.atom', { key: 'pika:tag', format: 'atom' }],
   ['https://alice.pika.page/tag/tech/feed.rss', { key: 'pika:tag', format: 'rss' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.pika.page/tag/tech/feed/', { key: 'pika:tag', format: 'atom' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -23,6 +26,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.pika.page/feed', 'http://alice.pika.page/posts_feed'],
   ['https://alice.pika.page/tag/tech/feed.atom', 'https://alice.pika.page/tag/tech/feed'],
   ['http://alice.pika.page/tag/tech/feed.atom', 'http://alice.pika.page/tag/tech/feed'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.pika.page/tag/tech/feed/', 'https://alice.pika.page/tag/tech/feed'],
 ]
 
@@ -45,11 +51,6 @@ const pageCases: Array<PageCase> = [
   ['https://example.pika.page/posts/hello', 'blog', { host: 'example.pika.page', scheme: 'https' }],
   ['https://bob.pika.page', 'blog', { host: 'bob.pika.page', scheme: 'https' }],
   [
-    'https://alice.pika.page/Tag/tech',
-    'tag',
-    { host: 'alice.pika.page', tag: 'tech', scheme: 'https' },
-  ],
-  [
     'https://alice.pika.page/tag/tech',
     'tag',
     { host: 'alice.pika.page', tag: 'tech', scheme: 'https' },
@@ -59,6 +60,14 @@ const pageCases: Array<PageCase> = [
     'http://alice.pika.page/tag/tech',
     'tag',
     { host: 'alice.pika.page', tag: 'tech', scheme: 'http' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.pika.page/Tag/tech',
+    'tag',
+    { host: 'alice.pika.page', tag: 'tech', scheme: 'https' },
   ],
 ]
 
@@ -75,7 +84,7 @@ const refusedPageValues: Array<string> = [
 describe('pika', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(pika.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(pika, [value, expected], false)
     })
 
     it('should return undefined for a tag page', () => {
@@ -124,6 +133,12 @@ describe('pika', () => {
       const value = 'https://example.com/posts_feed'
 
       expect(pika.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(pika, [value, expected], true)
+      })
     })
   })
 
@@ -250,24 +265,27 @@ describe('pika', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [pika])).toBe(expected)
+      expectMainFeedUrl(pika, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [pika])).toBe(value)
+      expectMainFeedUrl(pika, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [pika])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(pika, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = pika.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(pika.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -280,6 +298,12 @@ describe('pika', () => {
 
       expect(page?.key).toBe('tag')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(pika.pages, [value, key, params], true)
+      })
     })
   })
 })

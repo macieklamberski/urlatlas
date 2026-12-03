@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { koha } from './koha.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -126,7 +126,7 @@ const refusedAnyHostPageValues: Array<string> = [
 describe('koha', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(koha.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(koha, [value, expected], false)
     })
 
     it('should return undefined for a search page', () => {
@@ -356,11 +356,11 @@ describe('koha', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [koha])).toBe(expected)
+      expectMainFeedUrl(koha, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [koha])).toBe(value)
+      expectMainFeedUrl(koha, [value, value], false)
     })
 
     it('should keep a search feed already on its main URL', () => {
@@ -414,11 +414,7 @@ describe('koha', () => {
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = koha.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(koha.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {

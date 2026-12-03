@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { viabloga } from './viabloga.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -61,7 +61,7 @@ const refusedPageValues: Array<string> = [
 describe('viabloga', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(viabloga.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(viabloga, [value, expected], false)
     })
 
     it('should return undefined for a post page', () => {
@@ -253,11 +253,11 @@ describe('viabloga', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [viabloga])).toBe(expected)
+      expectMainFeedUrl(viabloga, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [viabloga])).toBe(value)
+      expectMainFeedUrl(viabloga, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -267,10 +267,7 @@ describe('viabloga', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = viabloga.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(viabloga.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

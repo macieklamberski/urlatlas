@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { gancio } from './gancio.js'
 
 const feedValues: Array<string> = [
@@ -213,11 +213,7 @@ describe('gancio', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = gancio.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(gancio.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read the custom stylesheet as the root of its install', () => {

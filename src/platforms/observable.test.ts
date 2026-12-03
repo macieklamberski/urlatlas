@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { observable } from './observable.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -30,14 +30,8 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://observablehq.com/@alice', 'user', { owner: 'alice' }],
   ['https://observablehq.com/@alice/some-notebook', 'user', { owner: 'alice' }],
-  ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
   [
     'https://observablehq.com/@observablehq/collection/visualization',
-    'collection',
-    { owner: 'observablehq', collection: 'visualization' },
-  ],
-  [
-    'https://observablehq.com/@observablehq/Collection/visualization',
     'collection',
     { owner: 'observablehq', collection: 'visualization' },
   ],
@@ -50,6 +44,15 @@ const pageCases: Array<PageCase> = [
   ['https://observablehq.com/public?sort=publish_time', 'recent', {}],
   ['https://observablehq.com/trending', 'trending', {}],
   ['https://observablehq.com/public', 'trending', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.observablehq.com/@alice', 'user', { owner: 'alice' }],
+  [
+    'https://observablehq.com/@observablehq/Collection/visualization',
+    'collection',
+    { owner: 'observablehq', collection: 'visualization' },
+  ],
   ['https://observablehq.com/public?sort=Publish_Time', 'recent', {}],
   ['https://observablehq.com/public/', 'trending', {}],
   ['https://observablehq.com/recent/', 'recent', {}],
@@ -69,7 +72,7 @@ const refusedPageValues: Array<string> = [
 describe('observable', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(observable.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(observable, [value, expected], false)
     })
 
     it('should return undefined for a profile page', () => {
@@ -117,7 +120,7 @@ describe('observable', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [observable])).toBe(expected)
+      expectMainFeedUrl(observable, [value, expected], false)
     })
 
     it('should keep a feed already on the api host over https', () => {
@@ -205,14 +208,17 @@ describe('observable', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = observable.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(observable.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(observable.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(observable.pages, [value, key, params], true)
+      })
     })
   })
 

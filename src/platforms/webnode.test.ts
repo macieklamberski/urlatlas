@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { webnode } from './webnode.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -56,7 +56,6 @@ const rootPageCases: Array<PageCase> = [
   ],
   ['https://prisovice.knihovna.cz/', 'site', { scheme: 'https', host: 'prisovice.knihovna.cz' }],
   ['https://frank.webnode.sk/news/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
-  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
   ['https://www.edumax.cz/products/petra/', 'site', { scheme: 'https', host: 'www.edumax.cz' }],
   [
     'https://alice-smith.webnode.cz/archive/news/',
@@ -70,6 +69,10 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  ['https://frank.webnode.sk/News/hasic/', 'site', { scheme: 'https', host: 'frank.webnode.sk' }],
+]
+
 const feedMainUrls = [
   'https://example.webnode.page/rss/all.xml',
   'http://example.webnode.page/rss/all.xml',
@@ -79,7 +82,7 @@ const feedMainUrls = [
 describe('webnode', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(webnode.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(webnode, [value, expected], false)
     })
 
     it('should return undefined for a page on a site subdomain', () => {
@@ -207,7 +210,7 @@ describe('webnode', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [webnode])).toBe(value)
+      expectMainFeedUrl(webnode, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
@@ -232,21 +235,23 @@ describe('webnode', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(webnode.pages, [value, key, params], false)
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = webnode.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(webnode.pages, [value, key, params], false, { base: [] })
       },
     )
+
+    describe('edge spellings', () => {
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(webnode.pages, [value, key, params], true, { base: [] })
+        },
+      )
+    })
   })
 })

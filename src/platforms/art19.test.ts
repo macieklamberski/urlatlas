@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { art19 } from './art19.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rss.art19.com/alice-show', { key: 'art19:show' }],
@@ -25,8 +25,11 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const pageCases: Array<PageCase> = [
   ['https://art19.com/shows/my-show', 'show', { slug: 'my-show' }],
   ['https://art19.com/shows/example-show', 'show', { slug: 'example-show' }],
-  ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://art19.com/shows/example-show/episodes/abc123', 'show', { slug: 'example-show' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.art19.com/shows/example-show', 'show', { slug: 'example-show' }],
   ['https://www.art19.com/Shows/my-show', 'show', { slug: 'my-show' }],
   ['https://art19.com/Shows/example-show', 'show', { slug: 'example-show' }],
 ]
@@ -43,7 +46,7 @@ const refusedPageValues: Array<string> = [
 describe('art19', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(art19.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(art19, [value, expected], false)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -141,7 +144,7 @@ describe('art19', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [art19])).toBe(expected)
+      expectMainFeedUrl(art19, [value, expected], false)
     })
 
     it('should keep a show feed already on its main URL', () => {
@@ -171,10 +174,7 @@ describe('art19', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = art19.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(art19.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -187,6 +187,12 @@ describe('art19', () => {
 
       expect(page?.key).toBe('show')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(art19.pages, [value, key, params], true)
+      })
     })
   })
 })

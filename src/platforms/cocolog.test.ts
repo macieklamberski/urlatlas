@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { cocolog } from './cocolog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -97,7 +97,7 @@ const refusedPageValues: Array<string> = [
 describe('cocolog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(cocolog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(cocolog, [value, expected], false)
     })
 
     it('should return undefined for a post page', () => {
@@ -275,7 +275,7 @@ describe('cocolog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [cocolog])).toBe(value)
+      expectMainFeedUrl(cocolog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -285,10 +285,7 @@ describe('cocolog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = cocolog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(cocolog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

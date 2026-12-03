@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { nodebb } from './nodebb.js'
 
 const feedValues: Array<string> = [
@@ -192,11 +192,7 @@ describe('nodebb', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = nodebb.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(nodebb.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

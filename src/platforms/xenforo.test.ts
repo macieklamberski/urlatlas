@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { xenforo } from './xenforo.js'
 
 const feedUnclaimedUrls = [
@@ -19,11 +19,6 @@ const anyHostPageCases: Array<PageCase> = [
     { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
   ],
   [
-    'https://forum.example/Forums/general.2/',
-    'forum',
-    { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
-  ],
-  [
     'https://forum.example/community/forums/general.2/',
     'forum',
     { forumPath: 'general.2', scheme: 'https', host: 'forum.example', base: ['community'] },
@@ -36,6 +31,14 @@ const anyHostPageCases: Array<PageCase> = [
   ['https://example.com/forums/general.17x/', 'board', { scheme: 'https', host: 'example.com' }],
   ['https://forum.example/threads/hello.5/', 'board', { scheme: 'https', host: 'forum.example' }],
   ['https://forum.example/', 'board', { scheme: 'https', host: 'forum.example' }],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://forum.example/Forums/general.2/',
+    'forum',
+    { forumPath: 'general.2', scheme: 'https', host: 'forum.example' },
+  ],
 ]
 
 describe('xenforo', () => {
@@ -275,12 +278,7 @@ describe('xenforo', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = xenforo.pages.readUrl(value, {
-        isAnyHost: true,
-      })
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(xenforo.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read a capitalized route word as a lenient match', () => {
@@ -290,6 +288,15 @@ describe('xenforo', () => {
 
       expect(page?.key).toBe('forum')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(xenforo.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

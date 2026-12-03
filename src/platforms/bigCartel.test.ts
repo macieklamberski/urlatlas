@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bigCartel } from './bigCartel.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bigcartel.com/products.rss', { key: 'big-cartel:products' }],
@@ -61,7 +61,7 @@ const anyHostPageCases: Array<PageCase> = [
 describe('bigCartel', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(bigCartel.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(bigCartel, [value, expected], false)
     })
 
     it('should return undefined for a store page', () => {
@@ -181,10 +181,7 @@ describe('bigCartel', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bigCartel.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -192,11 +189,7 @@ describe('bigCartel', () => {
     })
 
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = bigCartel.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(bigCartel.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read a capitalized route word as a lenient match', () => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { estranky } from './estranky.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -108,7 +108,7 @@ const refusedPageValues: Array<string> = [
 describe('estranky', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(estranky.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(estranky, [value, expected], false)
     })
 
     it('should return undefined for a feed under a code that names no language', () => {
@@ -302,7 +302,7 @@ describe('estranky', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
-      expect(getMainFeedUrl(value, [estranky])).toBe(expected)
+      expectMainFeedUrl(estranky, [value, expected], false)
     })
 
     it('should keep the main posts feed', () => {
@@ -333,18 +333,11 @@ describe('estranky', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(estranky.pages, [value, key, params], false)
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = estranky.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(estranky.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

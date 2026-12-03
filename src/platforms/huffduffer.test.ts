@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { huffduffer } from './huffduffer.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -12,7 +12,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://huffduffer.com/popular/rss', { key: 'huffduffer:popular', format: 'rss' }],
   ['https://huffduffer.com/popular/atom', { key: 'huffduffer:popular', format: 'atom' }],
   ['https://huffduffer.com/popular/json', { key: 'huffduffer:popular', format: 'json' }],
-  ['http://www.huffduffer.com/popular/atom', { key: 'huffduffer:popular', format: 'atom' }],
   [
     'https://huffduffer.com/search/rss?q=example+query',
     { key: 'huffduffer:search', format: 'rss' },
@@ -22,8 +21,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://huffduffer.com/alice/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
   ['https://huffduffer.com/alice/atom', { key: 'huffduffer:huffduffs', format: 'atom' }],
   ['https://huffduffer.com/alice/json', { key: 'huffduffer:huffduffs', format: 'json' }],
-  ['https://huffduffer.com/AliceSmith/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
-  ['http://www.huffduffer.com/alice/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
   ['https://huffduffer.com/alice/12345/related/rss', { key: 'huffduffer:related', format: 'rss' }],
   [
     'https://huffduffer.com/alice/12345/related/atom',
@@ -42,6 +39,12 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://huffduffer.com/alice/collective/json',
     { key: 'huffduffer:collective', format: 'json' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://www.huffduffer.com/popular/atom', { key: 'huffduffer:popular', format: 'atom' }],
+  ['https://huffduffer.com/AliceSmith/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
+  ['http://www.huffduffer.com/alice/rss', { key: 'huffduffer:huffduffs', format: 'rss' }],
 ]
 
 const feedNewCases: Array<[FeedFormat, string]> = [
@@ -81,9 +84,12 @@ const feedCollectiveCases: Array<[FeedFormat, string]> = [
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['http://huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['https://www.huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
-  ['http://huffduffer.com/alice/rss', 'https://huffduffer.com/alice/rss'],
   ['http://www.huffduffer.com/popular/atom', 'https://huffduffer.com/popular/atom'],
   ['https://huffduffer.com/AliceSmith/rss', 'https://huffduffer.com/alicesmith/rss'],
   ['https://huffduffer.com/ALICE/collective/json', 'https://huffduffer.com/alice/collective/json'],
@@ -107,7 +113,6 @@ const feedLeftAloneUrls = [
 
 const pageCases: Array<PageCase> = [
   ['https://huffduffer.com/alice', 'profile', { username: 'alice' }],
-  ['https://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
   ['https://huffduffer.com/alice/rss', 'profile', { username: 'alice' }],
   ['https://huffduffer.com/alice/12345', 'huffduff', { username: 'alice', id: '12345' }],
   ['https://huffduffer.com/alice/12345/related', 'related', { username: 'alice', id: '12345' }],
@@ -118,9 +123,13 @@ const pageCases: Array<PageCase> = [
   ['https://huffduffer.com/', 'home', {}],
   ['https://huffduffer.com/alice/123456', 'huffduff', { username: 'alice', id: '123456' }],
   ['https://huffduffer.com/search', 'search', {}],
-  ['http://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
   ['https://huffduffer.com/alicesmith', 'profile', { username: 'alicesmith' }],
   ['https://huffduffer.com/AliceSmith/12345', 'huffduff', { username: 'AliceSmith', id: '12345' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
+  ['http://www.huffduffer.com/alice', 'profile', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -133,7 +142,7 @@ const refusedPageValues: Array<string> = [
 describe('huffduffer', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(huffduffer.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(huffduffer, [value, expected], false)
     })
 
     it('should return undefined for a profile page', () => {
@@ -198,6 +207,12 @@ describe('huffduffer', () => {
       }
 
       expect(huffduffer.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(huffduffer, [value, expected], true)
+      })
     })
   })
 
@@ -343,11 +358,11 @@ describe('huffduffer', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [huffduffer])).toBe(expected)
+      expectMainFeedUrl(huffduffer, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [huffduffer])).toBe(value)
+      expectMainFeedUrl(huffduffer, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -359,14 +374,17 @@ describe('huffduffer', () => {
 
       expect(getMainFeedUrl(value, [huffduffer])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(huffduffer, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = huffduffer.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(huffduffer.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -379,6 +397,12 @@ describe('huffduffer', () => {
 
       expect(page?.key).toBe('related')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(huffduffer.pages, [value, key, params], true)
+      })
     })
   })
 })

@@ -1,34 +1,41 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { plurk } from './plurk.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.plurk.com/alice.xml', { key: 'plurk:plurks' }],
   ['https://www.plurk.com/user/alice.xml', { key: 'plurk:plurks' }],
-  ['https://plurk.com/alice.xml', { key: 'plurk:plurks' }],
   ['http://www.plurk.com/alice.xml', { key: 'plurk:plurks' }],
   ['https://www.plurk.com/p/abc123.xml', { key: 'plurk:responses' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://plurk.com/alice.xml', { key: 'plurk:plurks' }],
   ['https://plurk.com/p/abc123.xml', { key: 'plurk:responses' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.plurk.com/user/alice.xml', 'https://www.plurk.com/alice.xml'],
+  ['http://www.plurk.com/alice.xml', 'https://www.plurk.com/alice.xml'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://plurk.com/user/alice.xml', 'https://www.plurk.com/alice.xml'],
   ['https://plurk.com/alice.xml', 'https://www.plurk.com/alice.xml'],
-  ['http://www.plurk.com/alice.xml', 'https://www.plurk.com/alice.xml'],
   ['https://plurk.com/p/abc123.xml', 'https://www.plurk.com/p/abc123.xml'],
   ['http://plurk.com/p/abc123.xml', 'https://www.plurk.com/p/abc123.xml'],
 ]
 
-const pageCases: Array<PageCase> = [
+const pageCases: Array<PageCase> = [['https://plurk.com/alice/', 'user', { username: 'alice' }]]
+
+const edgePageCases: Array<PageCase> = [
   ['https://www.plurk.com/p/abc123', 'post', { postId: 'abc123' }],
   ['https://www.plurk.com/m/p/abc123', 'post', { postId: 'abc123' }],
   ['https://www.plurk.com/P/abc123/', 'post', { postId: 'abc123' }],
   ['https://www.plurk.com/alice', 'user', { username: 'alice' }],
-  ['https://plurk.com/alice/', 'user', { username: 'alice' }],
   ['https://www.plurk.com/caf%C3%A9', 'user', { username: 'café' }],
   ['https://www.plurk.com/u/alice', 'user', { username: 'alice' }],
   ['https://www.plurk.com/m/u/alice', 'user', { username: 'alice' }],
@@ -48,7 +55,7 @@ const refusedPageValues: Array<string> = [
 describe('plurk', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(plurk.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(plurk, [value, expected], false)
     })
 
     it('should return undefined for a user page', () => {
@@ -86,6 +93,12 @@ describe('plurk', () => {
       const expected: FeedHint = { key: 'plurk:plurks' }
 
       expect(plurk.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(plurk, [value, expected], true)
+      })
     })
   })
 
@@ -141,7 +154,7 @@ describe('plurk', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [plurk])).toBe(expected)
+      expectMainFeedUrl(plurk, [value, expected], false)
     })
 
     it('should keep a plurks feed already on its main URL', () => {
@@ -161,14 +174,17 @@ describe('plurk', () => {
 
       expect(getMainFeedUrl(value, [plurk])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(plurk, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = plurk.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(plurk.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -181,6 +197,12 @@ describe('plurk', () => {
 
       expect(page?.key).toBe('post')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(plurk.pages, [value, key, params], true)
+      })
     })
   })
 })

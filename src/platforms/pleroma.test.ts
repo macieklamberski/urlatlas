@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { pleroma } from './pleroma.js'
 
 const feedValues: Array<string> = [
@@ -31,6 +31,9 @@ const pageCases: Array<PageCase> = [
     'api',
     { scheme: 'https', host: 'pleroma.example' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   [
     'https://pleroma.example/Users/alice',
     'profile',
@@ -161,11 +164,7 @@ describe('pleroma', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = pleroma.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(pleroma.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -181,6 +180,15 @@ describe('pleroma', () => {
 
       expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(pleroma.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

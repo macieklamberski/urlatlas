@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { chambermaster } from './chambermaster.js'
 
 type ChambermasterKey = Parameters<typeof chambermaster.feeds.getFeedUrl>[0]
@@ -72,11 +72,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'business.example.com' },
   ],
   [
-    'https://business.example.com/Events/Calendar',
-    'events',
-    { scheme: 'https', host: 'business.example.com' },
-  ],
-  [
     'https://business.example.com/list/searchalpha/a',
     'directory',
     { scheme: 'https', host: 'business.example.com' },
@@ -102,6 +97,14 @@ const pageCases: Array<PageCase> = [
     'news',
     { scheme: 'https', host: 'members.example.com' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://business.example.com/Events/Calendar',
+    'events',
+    { scheme: 'https', host: 'business.example.com' },
+  ],
   [
     'https://www.example.com/MemberToMember/',
     'memberToMember',
@@ -120,7 +123,7 @@ const refusedPageValues: Array<string> = [
 describe('chambermaster', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(chambermaster.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(chambermaster, [value, expected], false)
     })
 
     it('should return the upcoming events hint for a lowercase feed segment', () => {
@@ -307,11 +310,7 @@ describe('chambermaster', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = chambermaster.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(chambermaster.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -327,6 +326,12 @@ describe('chambermaster', () => {
 
       expect(page?.key).toBe('events')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(chambermaster.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 })

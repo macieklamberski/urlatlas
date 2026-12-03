@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { instatus } from './instatus.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -14,6 +14,9 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.instatus.com/de/history.atom', { key: 'instatus:history', format: 'atom' }],
   ['https://example.instatus.com/fil/history.rss', { key: 'instatus:history', format: 'rss' }],
   ['https://example.instatus.com/zh-hant/history.rss', { key: 'instatus:history', format: 'rss' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['https://www.example.instatus.com/history.rss', { key: 'instatus:history', format: 'rss' }],
 ]
 
@@ -21,6 +24,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.instatus.com/en-us/history.rss', 'https://example.instatus.com/history.rss'],
   ['https://example.instatus.com/de/history.atom', 'https://example.instatus.com/history.atom'],
   ['https://example.instatus.com/zh-hant/history.rss', 'https://example.instatus.com/history.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.example.instatus.com/history.rss', 'https://example.instatus.com/history.rss'],
 ]
 
@@ -51,7 +57,7 @@ const refusedPageValues: Array<string> = [
 describe('instatus', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(instatus.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(instatus, [value, expected], false)
     })
 
     it('should return undefined for a page on a status subdomain', () => {
@@ -94,6 +100,12 @@ describe('instatus', () => {
       const value = 'https://blog.example.instatus.com/history.rss'
 
       expect(instatus.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(instatus, [value, expected], true)
+      })
     })
   })
 
@@ -193,7 +205,7 @@ describe('instatus', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [instatus])).toBe(expected)
+      expectMainFeedUrl(instatus, [value, expected], false)
     })
 
     it('should keep a history feed already on its main URL', () => {
@@ -219,14 +231,17 @@ describe('instatus', () => {
 
       expect(getMainFeedUrl(value, [instatus])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(instatus, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = instatus.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(instatus.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

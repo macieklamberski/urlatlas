@@ -1,26 +1,32 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { tumblr } from './tumblr.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.tumblr.com/tagged/updates/rss', { key: 'tumblr:tag' }],
-  ['https://example.tumblr.com/tagged/updates/rss/', { key: 'tumblr:tag' }],
   ['https://example.tumblr.com/tagged/caf%C3%A9/rss', { key: 'tumblr:tag' }],
   ['https://example.tumblr.com/rss', { key: 'tumblr:posts' }],
-  ['https://example.tumblr.com/rss/', { key: 'tumblr:posts' }],
   ['http://example.tumblr.com/rss', { key: 'tumblr:posts' }],
   ['https://example.tumblr.com/?format=rss', { key: 'tumblr:theme-posts' }],
   ['https://example.tumblr.com/podcast', { key: 'tumblr:podcast' }],
   ['https://example.tumblr.com/podcast/rss', { key: 'tumblr:podcast' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.tumblr.com/tagged/updates/rss/', { key: 'tumblr:tag' }],
+  ['https://example.tumblr.com/rss/', { key: 'tumblr:posts' }],
+]
+
 const pageCases: Array<PageCase> = [
   ['http://example.tumblr.com/post/123', 'blog', { scheme: 'http', blog: 'example' }],
-  ['https://www.tumblr.com/example/123/example-post', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://tumblr.com/example', 'blog', { scheme: 'https', blog: 'example' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.tumblr.com/example/123/example-post', 'blog', { scheme: 'https', blog: 'example' }],
   ['https://www.tumblr.com/example/tagged', 'blog', { scheme: 'https', blog: 'example' }],
   [
     'https://www.tumblr.com/example/Tagged/updates',
@@ -45,7 +51,7 @@ const refusedPageValues: Array<string> = [
 describe('tumblr', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(tumblr.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(tumblr, [value, expected], false)
     })
 
     it('should return undefined for the format query on a post page', () => {
@@ -112,6 +118,12 @@ describe('tumblr', () => {
       const value = 'https://example.com/rss'
 
       expect(tumblr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(tumblr, [value, expected], true)
+      })
     })
   })
 
@@ -294,14 +306,17 @@ describe('tumblr', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = tumblr.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(tumblr.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(tumblr.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(tumblr.pages, [value, key, params], true)
+      })
     })
   })
 

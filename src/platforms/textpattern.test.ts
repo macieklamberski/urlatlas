@@ -3,6 +3,7 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { textpattern } from './textpattern.js'
 
 const feedValues: Array<string> = [
@@ -37,11 +38,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', category: 'News Items' },
   ],
   [
-    'https://example.com/Category/news',
-    'category',
-    { category: 'news', scheme: 'https', host: 'example.com' },
-  ],
-  [
     'https://example.com/index.php?c=news',
     'category',
     { scheme: 'https', host: 'example.com', category: 'news' },
@@ -65,6 +61,14 @@ const pageCases: Array<PageCase> = [
     'https://example.com/file_download/3/notes.zip',
     'download',
     { scheme: 'https', host: 'example.com', id: '3' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/Category/news',
+    'category',
+    { category: 'news', scheme: 'https', host: 'example.com' },
   ],
 ]
 
@@ -341,11 +345,7 @@ describe('textpattern', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(textpattern.pages, [value, key, params], false, { base: [] })
     })
 
     it('should read a page under a site root on a sub-path', () => {
@@ -380,6 +380,15 @@ describe('textpattern', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(textpattern.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

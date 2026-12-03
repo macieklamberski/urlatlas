@@ -1,20 +1,24 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { spotifyForCreators } from './spotifyForCreators.js'
 
 const feedClaimUrls = [
   'https://anchor.fm/s/1a2b3c4d/podcast/rss',
   'http://anchor.fm/s/1a2b3c4d/podcast/rss',
-  'https://www.anchor.fm/s/1a2b3c4d/podcast/rss',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss?utm_source=newsletter',
   'https://anchor.fm/s/1a2b3c4d/podcast/rss?feed=all',
 ]
 
+const edgeFeedClaimUrls = ['https://www.anchor.fm/s/1a2b3c4d/podcast/rss']
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://anchor.fm/s/1a2b3c4d/podcast/rss/', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
   ['http://anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://anchor.fm/s/1a2b3c4d/podcast/rss/', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
   ['https://www.anchor.fm/s/1a2b3c4d/podcast/rss', 'https://anchor.fm/s/1a2b3c4d/podcast/rss'],
 ]
 
@@ -38,6 +42,9 @@ const pageCases: Array<PageCase> = [
   ],
   ['https://anchor.fm/s/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
   ['https://anchor.fm/1a2b3c4d/podcast/rss', 'station', { stationId: '1a2b3c4d' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://creators.spotify.com/POD/Profile/example', 'show', { show: 'example' }],
 ]
 
@@ -54,9 +61,7 @@ const refusedPageValues: Array<string> = [
 describe('spotifyForCreators', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the podcast hint of %s', (value) => {
-      const expected = { key: 'spotify-for-creators:podcast' }
-
-      expect(spotifyForCreators.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(spotifyForCreators, [value, { key: 'spotify-for-creators:podcast' }], false)
     })
 
     it('should return undefined for the alternate link without /s/', () => {
@@ -100,6 +105,12 @@ describe('spotifyForCreators', () => {
 
       expect(spotifyForCreators.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimUrls)('should return the podcast hint of %s', (value) => {
+        expectFeedHint(spotifyForCreators, [value, { key: 'spotify-for-creators:podcast' }], true)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -125,11 +136,11 @@ describe('spotifyForCreators', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [spotifyForCreators])).toBe(expected)
+      expectMainFeedUrl(spotifyForCreators, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [spotifyForCreators])).toBe(value)
+      expectMainFeedUrl(spotifyForCreators, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -141,14 +152,17 @@ describe('spotifyForCreators', () => {
 
       expect(getMainFeedUrl(value, [spotifyForCreators])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(spotifyForCreators, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = spotifyForCreators.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(spotifyForCreators.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -161,6 +175,12 @@ describe('spotifyForCreators', () => {
 
       expect(page?.key).toBe('show')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(spotifyForCreators.pages, [value, key, params], true)
+      })
     })
   })
 })

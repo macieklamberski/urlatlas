@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { livedoorBlog } from './livedoorBlog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -63,16 +63,19 @@ const pageCases: Array<PageCase> = [
     { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
   ],
   [
-    'https://example.blog.jp/Archives/Cat_184845.html',
-    'category',
-    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
-  ],
-  [
     'https://example.blog.jp/archives/cat_184845x.html',
     'blog',
     { blog: 'example', domain: 'blog.jp', scheme: 'https' },
   ],
   ['http://example.ldblog.jp/', 'blog', { blog: 'example', domain: 'ldblog.jp', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.blog.jp/Archives/Cat_184845.html',
+    'category',
+    { blog: 'example', domain: 'blog.jp', category: '184845', scheme: 'https' },
+  ],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -88,7 +91,7 @@ const refusedPageValues: Array<string> = [
 describe('livedoorBlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(livedoorBlog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(livedoorBlog, [value, expected], false)
     })
 
     it('should return undefined for a category page', () => {
@@ -209,7 +212,7 @@ describe('livedoorBlog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [livedoorBlog])).toBe(value)
+      expectMainFeedUrl(livedoorBlog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -219,10 +222,7 @@ describe('livedoorBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = livedoorBlog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(livedoorBlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -235,6 +235,12 @@ describe('livedoorBlog', () => {
 
       expect(page?.key).toBe('category')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(livedoorBlog.pages, [value, key, params], true)
+      })
     })
   })
 })

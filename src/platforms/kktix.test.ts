@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { kktix } from './kktix.js'
 
 const feedClaimValues: Array<string> = [
@@ -63,9 +63,7 @@ const refusedPageValues: Array<string> = [
 describe('kktix', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the events hint of %s', (value) => {
-      const expected: FeedHint = { key: 'kktix:events' }
-
-      expect(kktix.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(kktix, [value, { key: 'kktix:events' }], false)
     })
 
     it('should return undefined for the events feed with a locale value that is no locale', () => {
@@ -200,7 +198,7 @@ describe('kktix', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
-      expect(getMainFeedUrl(value, [kktix])).toBe(expected)
+      expectMainFeedUrl(kktix, [value, expected], false)
     })
 
     it('should keep the main events feed', () => {
@@ -218,10 +216,7 @@ describe('kktix', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = kktix.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(kktix.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

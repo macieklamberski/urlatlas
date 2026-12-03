@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { travellerspoint } from './travellerspoint.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -74,7 +74,7 @@ const refusedPageValues: Array<string> = [
 describe('travellerspoint', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(travellerspoint.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(travellerspoint, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -154,11 +154,11 @@ describe('travellerspoint', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [travellerspoint])).toBe(expected)
+      expectMainFeedUrl(travellerspoint, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [travellerspoint])).toBe(value)
+      expectMainFeedUrl(travellerspoint, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -168,10 +168,7 @@ describe('travellerspoint', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = travellerspoint.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(travellerspoint.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

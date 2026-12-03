@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { dreamwidth } from './dreamwidth.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.dreamwidth.org/data/rss', { key: 'dreamwidth:posts', format: 'rss' }],
-  ['https://alice.dreamwidth.org/data/rss/', { key: 'dreamwidth:posts', format: 'rss' }],
   ['http://alice.dreamwidth.org/data/rss', { key: 'dreamwidth:posts', format: 'rss' }],
   ['https://alice.dreamwidth.org/data/atom', { key: 'dreamwidth:posts', format: 'atom' }],
   ['https://alice-b.dreamwidth.org/data/atom', { key: 'dreamwidth:posts', format: 'atom' }],
@@ -20,11 +19,15 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://alice.dreamwidth.org/data/atom?tag=fandom%3A+example',
     { key: 'dreamwidth:posts-tag', format: 'atom' },
   ],
+  ['https://alice.dreamwidth.org/data/userpics', { key: 'dreamwidth:userpics', format: 'atom' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.dreamwidth.org/data/rss/', { key: 'dreamwidth:posts', format: 'rss' }],
   [
     'https://alice.dreamwidth.org/data/atom/?tag=news',
     { key: 'dreamwidth:posts-tag', format: 'atom' },
   ],
-  ['https://alice.dreamwidth.org/data/userpics', { key: 'dreamwidth:userpics', format: 'atom' }],
 ]
 
 const feedMainUrls = [
@@ -57,11 +60,9 @@ const pageCases: Array<PageCase> = [
     { host: 'example.dreamwidth.org', tag: 'books', scheme: 'https' },
   ],
   ['https://www.dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
-  ['https://dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
   ['https://alice.dreamwidth.org', 'journal', { host: 'alice.dreamwidth.org', scheme: 'https' }],
   ['https://www.dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
   ['https://www.dreamwidth.org/~carol-jones', 'journal', { username: 'carol-jones' }],
-  ['https://dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
   ['https://www.dreamwidth.org/~carol@alice', 'journal', { username: 'carol@alice' }],
   ['https://www.dreamwidth.org/~www', 'journal', { username: 'www' }],
   ['http://alice.dreamwidth.org', 'journal', { host: 'alice.dreamwidth.org', scheme: 'http' }],
@@ -82,6 +83,11 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://dreamwidth.org/users/some_user', 'journal', { username: 'some_user' }],
+  ['https://dreamwidth.org/users/carol_jones', 'journal', { username: 'carol_jones' }],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.alice.dreamwidth.org',
   'https://www.dreamwidth.org/',
@@ -96,14 +102,16 @@ const refusedPageValues: Array<string> = [
   'not-a-url',
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.dreamwidth.org/data/rss/', 'https://alice.dreamwidth.org/data/rss'],
 ]
 
 describe('dreamwidth', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(dreamwidth.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(dreamwidth, [value, expected], false)
     })
 
     it('should return undefined for a tag page of a journal', () => {
@@ -146,6 +154,12 @@ describe('dreamwidth', () => {
       const value = 'https://example.com/data/rss'
 
       expect(dreamwidth.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(dreamwidth, [value, expected], true)
+      })
     })
   })
 
@@ -323,15 +337,21 @@ describe('dreamwidth', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [dreamwidth])).toBe(expected)
+      expectMainFeedUrl(dreamwidth, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [dreamwidth])).toBe(value)
+      expectMainFeedUrl(dreamwidth, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [dreamwidth])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(dreamwidth, [value, expected], true)
+      })
     })
   })
 
@@ -346,14 +366,17 @@ describe('dreamwidth', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = dreamwidth.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(dreamwidth.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(dreamwidth.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(dreamwidth.pages, [value, key, params], true)
+      })
     })
   })
 })

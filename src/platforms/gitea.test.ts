@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { gitea } from './gitea.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -135,17 +135,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
-    'repo',
-    {
-      host: 'codeberg.org',
-      owner: 'forgejo',
-      repo: 'forgejo',
-      branchPath: ['main'],
-      scheme: 'https',
-    },
-  ],
-  [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
     'repo',
     {
@@ -177,11 +166,6 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://codeberg.org/forgejo.png',
-    'user',
-    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
-  ],
-  [
-    'https://codeberg.org/forgejo.RSS',
     'user',
     { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
@@ -252,6 +236,25 @@ const pageCases: Array<PageCase> = [
       repo: 'tea',
       scheme: 'https',
     },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
+    'repo',
+    {
+      host: 'codeberg.org',
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['main'],
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo.RSS',
+    'user',
+    { host: 'codeberg.org', owner: 'forgejo', scheme: 'https' },
   ],
 ]
 
@@ -342,17 +345,6 @@ const rootPageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
-    'repo',
-    {
-      owner: 'forgejo',
-      repo: 'forgejo',
-      branchPath: ['main'],
-      scheme: 'https',
-      host: 'codeberg.org',
-    },
-  ],
-  [
     'https://codeberg.org/forgejo/forgejo/src/tag/v11.0.0',
     'repo',
     { owner: 'forgejo', repo: 'forgejo', scheme: 'https', host: 'codeberg.org' },
@@ -388,11 +380,6 @@ const rootPageCases: Array<PageCase> = [
     { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
   ],
   [
-    'https://codeberg.org/forgejo.RSS',
-    'user',
-    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
-  ],
-  [
     'https://codeberg.org/a.smith',
     'user',
     { owner: 'a.smith', scheme: 'https', host: 'codeberg.org' },
@@ -408,7 +395,6 @@ const rootPageCases: Array<PageCase> = [
     { owner: 'gitea', repo: 'owner', scheme: 'https', host: 'example.org' },
   ],
   ['https://example.org/gitea', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
-  ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
   [
     'https://example.org/gitea/owner',
     'repo',
@@ -480,10 +466,30 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://codeberg.org/forgejo/forgejo/Src/Branch/main',
+    'repo',
+    {
+      owner: 'forgejo',
+      repo: 'forgejo',
+      branchPath: ['main'],
+      scheme: 'https',
+      host: 'codeberg.org',
+    },
+  ],
+  [
+    'https://codeberg.org/forgejo.RSS',
+    'user',
+    { owner: 'forgejo', scheme: 'https', host: 'codeberg.org' },
+  ],
+  ['https://example.org/gitea/', 'user', { owner: 'gitea', scheme: 'https', host: 'example.org' }],
+]
+
 describe('gitea', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(gitea.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(gitea, [value, expected], false)
     })
 
     it('should return undefined for a user page', () => {
@@ -957,10 +963,7 @@ describe('gitea', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(gitea.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -970,13 +973,22 @@ describe('gitea', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(gitea.pages, [value, key, params], false, { base: [] })
       },
     )
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(gitea.pages, [value, key, params], true)
+      })
+
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(gitea.pages, [value, key, params], true, { base: [] })
+        },
+      )
+    })
   })
 
   describe('favicons', () => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { greasyFork } from './greasyFork.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -32,11 +32,6 @@ const pageCases: Array<PageCase> = [
       userId: '1076667',
       name: 'schimon',
     },
-  ],
-  [
-    'https://greasyfork.org/en/Users/1-jasonbarnabe',
-    'user',
-    { host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe', scheme: 'https' },
   ],
   [
     'https://greasyfork.org/en/users/1',
@@ -77,6 +72,14 @@ const pageCases: Array<PageCase> = [
   ['https://greasyfork.org/', 'home', { scheme: 'https', host: 'greasyfork.org' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://greasyfork.org/en/Users/1-jasonbarnabe',
+    'user',
+    { host: 'greasyfork.org', locale: 'en', userId: '1', name: 'jasonbarnabe', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://example.com/en/users/1-jasonbarnabe',
   'https://api.greasyfork.org/en/scripts.atom?by=1',
@@ -86,7 +89,7 @@ const refusedPageValues: Array<string> = [
 describe('greasyFork', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(greasyFork.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(greasyFork, [value, expected], false)
     })
 
     it('should return undefined for a script listing page', () => {
@@ -352,10 +355,7 @@ describe('greasyFork', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = greasyFork.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(greasyFork.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -368,6 +368,12 @@ describe('greasyFork', () => {
 
       expect(page?.key).toBe('user')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(greasyFork.pages, [value, key, params], true)
+      })
     })
   })
 })

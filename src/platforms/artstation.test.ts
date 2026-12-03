@@ -1,30 +1,36 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { artstation } from './artstation.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.artstation.com/artwork.rss', { key: 'artstation:artwork' }],
   ['https://www.artstation.com/Artwork.rss', { key: 'artstation:portfolio' }],
   ['https://www.artstation.com/artwork.rss?sorting=latest', { key: 'artstation:artwork' }],
   ['https://www.artstation.com/artwork.rss?sorting=trending', { key: 'artstation:artwork' }],
-  ['https://artstation.com/artwork.rss', { key: 'artstation:artwork' }],
   ['https://www.artstation.com/alice3dvfx.rss', { key: 'artstation:portfolio' }],
-  ['https://artstation.com/bobpainter.rss', { key: 'artstation:portfolio' }],
   ['http://www.artstation.com/bobpainter.rss', { key: 'artstation:portfolio' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://artstation.com/artwork.rss', { key: 'artstation:artwork' }],
+  ['https://artstation.com/bobpainter.rss', { key: 'artstation:portfolio' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://artstation.com/artwork.rss', 'https://www.artstation.com/artwork.rss'],
   ['http://www.artstation.com/artwork.rss', 'https://www.artstation.com/artwork.rss'],
+  ['http://www.artstation.com/bobpainter.rss', 'https://www.artstation.com/bobpainter.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://artstation.com/artwork.rss', 'https://www.artstation.com/artwork.rss'],
   [
     'https://artstation.com/artwork.rss?sorting=latest',
     'https://www.artstation.com/artwork.rss?sorting=latest',
   ],
   ['https://artstation.com/bobpainter.rss', 'https://www.artstation.com/bobpainter.rss'],
-  ['http://www.artstation.com/bobpainter.rss', 'https://www.artstation.com/bobpainter.rss'],
 ]
 
 const feedMainUrls = [
@@ -41,12 +47,15 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://artist.artstation.com/', 'profile', { username: 'artist' }],
   ['https://alice.artstation.com/albums/all', 'profile', { username: 'alice' }],
-  ['https://www.artstation.com/artist', 'profile', { username: 'artist' }],
   ['https://artstation.com/user', 'profile', { username: 'user' }],
+  ['https://artstation.com', 'artwork', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.artstation.com/artist', 'profile', { username: 'artist' }],
   ['https://www.artstation.com/alice/albums/all', 'profile', { username: 'alice' }],
   ['https://www.artstation.com/caf%C3%A9', 'profile', { username: 'café' }],
   ['https://www.artstation.com/', 'artwork', {}],
-  ['https://artstation.com', 'artwork', {}],
   ['https://www.artstation.com/artwork', 'artwork', {}],
   ['https://www.artstation.com/artwork/XnYlQm', 'project', { artworkId: 'XnYlQm' }],
   ['https://www.artstation.com/artwork/', 'artwork', {}],
@@ -63,7 +72,7 @@ const refusedPageValues: Array<string> = [
 describe('artstation', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(artstation.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(artstation, [value, expected], false)
     })
 
     it('should return undefined for a portfolio page', () => {
@@ -107,6 +116,12 @@ describe('artstation', () => {
       const value = 'https://www.artstation.com/robots.txt.rss'
 
       expect(artstation.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(artstation, [value, expected], true)
+      })
     })
   })
 
@@ -175,11 +190,11 @@ describe('artstation', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [artstation])).toBe(expected)
+      expectMainFeedUrl(artstation, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [artstation])).toBe(value)
+      expectMainFeedUrl(artstation, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -190,6 +205,12 @@ describe('artstation', () => {
       const value = 'https://artstation.com/robots.txt.rss'
 
       expect(getMainFeedUrl(value, [artstation])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(artstation, [value, expected], true)
+      })
     })
   })
 
@@ -204,14 +225,17 @@ describe('artstation', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = artstation.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(artstation.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(artstation.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(artstation.pages, [value, key, params], true)
+      })
     })
   })
 })

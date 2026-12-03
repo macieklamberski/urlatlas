@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { forumotion } from './forumotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
-  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
   ['http://example.forumotion.com/feed/', { key: 'forumotion:latest-topics', format: 'rss' }],
   [
     'https://example.forumactif.org/feed/?type=atom',
@@ -48,6 +47,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.forumotion.net/feed', { key: 'forumotion:latest-topics', format: 'rss' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.forumactif.com/rss', 'https://example.forumactif.com/feed/'],
   ['http://example.forumactif.com/rss', 'http://example.forumactif.com/feed/'],
@@ -60,6 +63,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'https://example.forumotion.com/feed/?f=12&type=atom',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.forumotion.net/feed', 'https://example.forumotion.net/feed/'],
 ]
 
@@ -111,7 +117,6 @@ const pageCases: Array<PageCase> = [
     { host: 'alice.forumotion.com', scheme: 'https' },
   ],
   ['https://alice.forumotion.com/', 'board', { host: 'alice.forumotion.com', scheme: 'https' }],
-  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
   [
     'https://example.forumotion.com/rss?f=12&type=atom',
     'board',
@@ -122,6 +127,10 @@ const pageCases: Array<PageCase> = [
     'board',
     { host: 'example.forumactif.fr', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.forumotion.com/', 'platform', { domain: 'forumotion.com', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = ['https://www.example.com/', 'not-a-url']
@@ -158,7 +167,7 @@ const rootPageCases: Array<PageCase> = [
 describe('forumotion', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(forumotion.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(forumotion, [value, expected], false)
     })
 
     it('should return undefined for a page on a forum subdomain', () => {
@@ -213,6 +222,12 @@ describe('forumotion', () => {
       const value = 'https://example.forum.com/feed/'
 
       expect(forumotion.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(forumotion, [value, expected], true)
+      })
     })
   })
 
@@ -360,7 +375,7 @@ describe('forumotion', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
+      expectMainFeedUrl(forumotion, [value, expected], false)
     })
 
     it('should keep a latest topics feed already on its main URL', () => {
@@ -393,14 +408,17 @@ describe('forumotion', () => {
 
       expect(getMainFeedUrl(value, [forumotion])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(forumotion, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(forumotion.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -410,11 +428,7 @@ describe('forumotion', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = forumotion.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(forumotion.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -424,6 +438,12 @@ describe('forumotion', () => {
 
       expect(page?.key).toBe('forum')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(forumotion.pages, [value, key, params], true)
+      })
     })
   })
 })

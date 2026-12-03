@@ -1,18 +1,24 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ximalaya } from './ximalaya.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
-  ['https://ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
   ['http://www.ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://ximalaya.com/album/12345.xml', { key: 'ximalaya:album' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  ['https://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
   ['http://www.ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
   ['http://ximalaya.com/album/12345.xml', 'https://www.ximalaya.com/album/12345.xml'],
 ]
 
@@ -21,13 +27,16 @@ const pageCases: Array<PageCase> = [
   ['https://www.ximalaya.com/123/album/12345', 'album', { userId: '123', albumId: '12345' }],
   ['https://www.ximalaya.com/album/1', 'album', { albumId: '1' }],
   ['https://www.ximalaya.com/album/203355', 'album', { albumId: '203355' }],
-  ['https://ximalaya.com/album/203355', 'album', { albumId: '203355' }],
   ['https://www.ximalaya.com/album/203355/track/12345', 'album', { albumId: '203355' }],
   [
     'https://www.ximalaya.com/61425525/album/6912905',
     'album',
     { userId: '61425525', albumId: '6912905' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://ximalaya.com/album/203355', 'album', { albumId: '203355' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -44,7 +53,7 @@ const refusedPageValues: Array<string> = [
 describe('ximalaya', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(ximalaya.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(ximalaya, [value, expected], false)
     })
 
     it('should return undefined for an album page', () => {
@@ -82,6 +91,12 @@ describe('ximalaya', () => {
 
       expect(ximalaya.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ximalaya, [value, expected], true)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -107,7 +122,7 @@ describe('ximalaya', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [ximalaya])).toBe(expected)
+      expectMainFeedUrl(ximalaya, [value, expected], false)
     })
 
     it('should keep a feed already on www over https', () => {
@@ -127,6 +142,12 @@ describe('ximalaya', () => {
 
       expect(getMainFeedUrl(value, [ximalaya])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(ximalaya, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -140,14 +161,17 @@ describe('ximalaya', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ximalaya.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ximalaya.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ximalaya.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ximalaya.pages, [value, key, params], true)
+      })
     })
   })
 })

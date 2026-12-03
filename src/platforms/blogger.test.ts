@@ -3,12 +3,9 @@ import type { FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogger } from './blogger.js'
 import type { FeedMainUrlCase } from './cases.js'
+import { expectMainFeedUrl } from './cases.js'
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
-  [
-    'https://blogger.com/feeds/123/posts/default',
-    'https://www.blogger.com/feeds/123/posts/default',
-  ],
   [
     'http://www.blogger.com/feeds/123/posts/default',
     'https://www.blogger.com/feeds/123/posts/default',
@@ -56,6 +53,13 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'http://www.blogger.com/feeds/123/comments/default',
     'https://www.blogger.com/feeds/123/comments/default',
+  ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://blogger.com/feeds/123/posts/default',
+    'https://www.blogger.com/feeds/123/posts/default',
   ],
 ]
 
@@ -120,7 +124,7 @@ describe('blogger', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
+      expectMainFeedUrl(blogger, [value, expected], false)
     })
 
     it('should return undefined for an alt no row lists', () => {
@@ -190,6 +194,12 @@ describe('blogger', () => {
       const value = 'https://www.blogger.com/Feeds/123/posts/default?alt=atom'
 
       expect(getMainFeedUrl(value, [blogger])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(blogger, [value, expected], true)
+      })
     })
   })
 })

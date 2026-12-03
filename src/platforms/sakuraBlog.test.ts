@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { sakuraBlog } from './sakuraBlog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.sblo.jp/index20.rdf', { key: 'sakura-blog:posts', format: 'rss' }],
   ['http://alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
   ['https://alice.sblo.jp/rss.xml', { key: 'sakura-blog:posts', format: 'rss' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
   ['http://www.alice.sblo.jp/index20.rdf', { key: 'sakura-blog:posts', format: 'rss' }],
   ['http://www.alice.sblo.jp/index.rdf', { key: 'sakura-blog:posts', format: 'rdf' }],
 ]
@@ -27,6 +30,9 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['http://alice.sblo.jp/', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
   ['http://alice.sblo.jp/article/123456.html', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['http://www.alice.sblo.jp/', 'blog', { host: 'alice.sblo.jp', scheme: 'http' }],
 ]
 
@@ -42,7 +48,7 @@ const refusedPageValues: Array<string> = [
 describe('sakuraBlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(sakuraBlog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(sakuraBlog, [value, expected], false)
     })
 
     it('should return undefined for an article page', () => {
@@ -103,6 +109,12 @@ describe('sakuraBlog', () => {
       const value = 'https://example.com/rss.xml'
 
       expect(sakuraBlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(sakuraBlog, [value, expected], true)
+      })
     })
   })
 
@@ -204,7 +216,7 @@ describe('sakuraBlog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [sakuraBlog])).toBe(value)
+      expectMainFeedUrl(sakuraBlog, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -214,14 +226,17 @@ describe('sakuraBlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sakuraBlog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(sakuraBlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sakuraBlog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(sakuraBlog.pages, [value, key, params], true)
+      })
     })
   })
 })

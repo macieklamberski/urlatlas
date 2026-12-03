@@ -1,15 +1,15 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedEntry, FeedFormat } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { insanejournal } from './insanejournal.js'
 
 type InsanejournalKey = Parameters<typeof insanejournal.feeds.getFeedUrl>[0]
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
-  ['https://alice.insanejournal.com/data/rss/', { key: 'insanejournal:posts', format: 'rss' }],
   ['http://alice.insanejournal.com/data/rss', { key: 'insanejournal:posts', format: 'rss' }],
   ['https://alice-b.insanejournal.com/data/atom', { key: 'insanejournal:posts', format: 'atom' }],
   [
@@ -58,6 +58,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.insanejournal.com/data/rss/', { key: 'insanejournal:posts', format: 'rss' }],
+]
+
 const feedMainUrls = [
   'https://alice.insanejournal.com/data/rss',
   'http://alice.insanejournal.com/data/rss',
@@ -68,7 +72,9 @@ const feedMainUrls = [
   'https://users.insanejournal.com/_alice_/data/atom?tag=dvd%20sets',
 ]
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.insanejournal.com/data/rss/', 'https://alice.insanejournal.com/data/rss'],
 ]
 
@@ -120,7 +126,6 @@ const pageCases: Array<PageCase> = [
     { host: 'anything.insanejournal.com', scheme: 'https' },
   ],
   ['https://www.insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
-  ['https://insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/~bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/asylum/carol', 'asylum', { journal: 'carol' }],
   ['https://www.insanejournal.com/community/carol', 'asylum', { journal: 'carol' }],
@@ -168,6 +173,10 @@ const pageCases: Array<PageCase> = [
   ['https://asylums.insanejournal.com/data/rss', 'asylum', { journal: 'data' }],
   ['https://feeds.insanejournal.com/data/rss', 'syndicated', { journal: 'data' }],
   ['https://asylums.insanejournal.com/07example/data/userpics', 'asylum', { journal: '07example' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://insanejournal.com/users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/Users/bob', 'pathJournal', { journal: 'bob' }],
   ['https://www.insanejournal.com/Asylum/carol', 'asylum', { journal: 'carol' }],
 ]
@@ -251,7 +260,7 @@ const feedBuildCases: Array<[InsanejournalKey, FeedFormat, UrlValues, string]> =
 describe('insanejournal', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(insanejournal.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(insanejournal, [value, expected], false)
     })
 
     it('should return undefined for the journal home', () => {
@@ -366,6 +375,12 @@ describe('insanejournal', () => {
       const value = 'not-a-url'
 
       expect(insanejournal.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(insanejournal, [value, expected], true)
+      })
     })
   })
 
@@ -614,7 +629,7 @@ describe('insanejournal', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [insanejournal])).toBe(value)
+      expectMainFeedUrl(insanejournal, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -622,16 +637,19 @@ describe('insanejournal', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [insanejournal])).toBe(expected)
+      expectMainFeedUrl(insanejournal, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(insanejournal, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = insanejournal.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(insanejournal.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -644,6 +662,12 @@ describe('insanejournal', () => {
 
       expect(page?.key).toBe('pathJournal')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(insanejournal.pages, [value, key, params], true)
+      })
     })
   })
 })

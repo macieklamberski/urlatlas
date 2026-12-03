@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { netcrew } from './netcrew.js'
 
 const feedValues: Array<string> = [
@@ -24,6 +24,9 @@ const pageCases: Array<PageCase> = [
     'stylesheet',
     { scheme: 'https', host: 'example.com' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://example.com/INDEX.HTML', 'home', { scheme: 'https', host: 'example.com' }],
 ]
 
@@ -118,11 +121,7 @@ describe('netcrew', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = netcrew.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(netcrew.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -138,6 +137,15 @@ describe('netcrew', () => {
 
       expect(page?.key).toBe('home')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(netcrew.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

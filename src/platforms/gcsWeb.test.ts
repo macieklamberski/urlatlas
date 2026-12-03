@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { gcsWeb } from './gcsWeb.js'
 
 type GcsWebKey = Parameters<typeof gcsWeb.feeds.getFeedUrl>[0]
@@ -51,7 +51,6 @@ const pageCases: Array<PageCase> = [
     { host: 'example.gcs-web.com', scheme: 'https' },
   ],
   ['https://gcs-web.com/', 'platform', { scheme: 'https' }],
-  ['https://www.gcs-web.com/', 'platform', { scheme: 'https' }],
   ['https://example.gcs-web.com/', 'site', { host: 'example.gcs-web.com', scheme: 'https' }],
   [
     'http://example.gcs-web.com/news-releases',
@@ -78,6 +77,10 @@ const pageCases: Array<PageCase> = [
     'site',
     { host: 'example.gcs-web.com', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.gcs-web.com/', 'platform', { scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -111,13 +114,13 @@ const refusedRootPageValues: Array<string> = [
 describe('gcsWeb', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(gcsWeb, [value, expected], false)
     })
 
     it.each(feedSizedCases)(
       'should return the hint of %s, sized by an item count',
       (value, expected) => {
-        expect(gcsWeb.feeds.getFeedHint(value)).toEqual(expected)
+        expectFeedHint(gcsWeb, [value, expected], false)
       },
     )
 
@@ -263,10 +266,7 @@ describe('gcsWeb', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(gcsWeb.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -274,11 +274,7 @@ describe('gcsWeb', () => {
     })
 
     it.each(rootPageCases)('should read %s as the %s page under its base', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = gcsWeb.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(gcsWeb.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedRootPageValues)('should return undefined for %s under its base', (value) => {
@@ -298,6 +294,12 @@ describe('gcsWeb', () => {
         bucket: 'knoqqb12345',
         scheme: 'https',
         host: 'investors.example.com',
+      })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(gcsWeb.pages, [value, key, params], true)
       })
     })
   })

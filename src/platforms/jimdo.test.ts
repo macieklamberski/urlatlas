@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jimdo } from './jimdo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -39,7 +39,7 @@ const refusedPageValues: Array<string> = [
 describe('jimdo', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(jimdo.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(jimdo, [value, expected], false)
     })
 
     it('should return undefined for a blog page on a site subdomain', () => {
@@ -150,7 +150,7 @@ describe('jimdo', () => {
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [jimdo])).toBe(value)
+      expectMainFeedUrl(jimdo, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -160,11 +160,7 @@ describe('jimdo', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jimdo.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(jimdo.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

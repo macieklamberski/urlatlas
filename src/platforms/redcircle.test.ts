@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { redcircle } from './redcircle.js'
 
 const feedClaimValues: Array<string> = [
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
-  'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/',
   'http://feeds.redcircle.com/00000000-0000-4000-8000-000000000000',
   'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000?_gl=1*696p1f*_gcl_au*OTYz.',
+]
+
+const edgeFeedClaimValues: Array<string> = [
+  'https://feeds.redcircle.com/00000000-0000-4000-8000-000000000000/',
 ]
 
 const pageCases: Array<PageCase> = [
@@ -49,9 +52,7 @@ const refusedPageValues: Array<string> = [
 describe('redcircle', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the show hint of %s', (value) => {
-      const expected: FeedHint = { key: 'redcircle:show' }
-
-      expect(redcircle.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(redcircle, [value, { key: 'redcircle:show' }], false)
     })
 
     it('should return undefined for the feed host root', () => {
@@ -88,6 +89,12 @@ describe('redcircle', () => {
       const value = 'https://feeds.redcircle.com/alice-show'
 
       expect(redcircle.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimValues)('should return the show hint of %s', (value) => {
+        expectFeedHint(redcircle, [value, { key: 'redcircle:show' }], true)
+      })
     })
   })
 
@@ -160,10 +167,7 @@ describe('redcircle', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = redcircle.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(redcircle.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

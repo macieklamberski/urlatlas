@@ -1,50 +1,56 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { medium } from './medium.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
-  ['https://www.medium.com/feed/@dave', { key: 'medium:posts' }],
   ['http://medium.com/feed/@carol', { key: 'medium:posts' }],
   ['https://medium.com/@alice.example/feed', { key: 'medium:posts' }],
-  ['https://www.medium.com/@carol/feed', { key: 'medium:posts' }],
   ['https://medium.com/feed/@carol?source=rss', { key: 'medium:posts' }],
   ['https://medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
-  ['https://www.medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
   ['https://medium.com/feed/example-weekly/tagged/machine-learning', { key: 'medium:tagged' }],
   ['https://example-press.medium.com/feed/tagged/poetry', { key: 'medium:tagged' }],
   ['http://example-press.medium.com/feed/tagged/poetry', { key: 'medium:tagged' }],
   ['https://medium.com/feed/example-weekly', { key: 'medium:publication' }],
-  ['https://www.medium.com/feed/example-weekly', { key: 'medium:publication' }],
   ['https://example-press.medium.com/feed', { key: 'medium:publication' }],
   ['http://example-press.medium.com/feed', { key: 'medium:publication' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.medium.com/feed/@dave', { key: 'medium:posts' }],
+  ['https://www.medium.com/@carol/feed', { key: 'medium:posts' }],
+  ['https://www.medium.com/feed/tag/fake-news', { key: 'medium:tag' }],
+  ['https://www.medium.com/feed/example-weekly', { key: 'medium:publication' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
   ['http://medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
-  ['https://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
-  ['http://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
   ['https://medium.com/feed/@alice.example', 'https://medium.com/@alice.example/feed'],
   ['https://medium.com/feed/@Carol', 'https://medium.com/@Carol/feed'],
   ['https://medium.com/feed/@carol?source=rss', 'https://medium.com/@carol/feed?source=rss'],
   ['https://medium.com/feed/@carol#top', 'https://medium.com/@carol/feed#top'],
   ['http://medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
-  ['https://www.medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
-  ['http://www.medium.com/@carol/feed?source=rss', 'https://medium.com/@carol/feed?source=rss'],
   ['http://medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
-  ['https://www.medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
   [
     'http://medium.com/feed/example-weekly/tagged/machine-learning',
     'https://medium.com/feed/example-weekly/tagged/machine-learning',
   ],
+  ['http://medium.com/feed/example-weekly', 'https://medium.com/feed/example-weekly'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['http://www.medium.com/feed/@carol', 'https://medium.com/@carol/feed'],
+  ['https://www.medium.com/@carol/feed', 'https://medium.com/@carol/feed'],
+  ['http://www.medium.com/@carol/feed?source=rss', 'https://medium.com/@carol/feed?source=rss'],
+  ['https://www.medium.com/feed/tag/fake-news', 'https://medium.com/feed/tag/fake-news'],
   [
     'https://www.medium.com/feed/example-weekly/tagged/machine-learning',
     'https://medium.com/feed/example-weekly/tagged/machine-learning',
   ],
-  ['http://medium.com/feed/example-weekly', 'https://medium.com/feed/example-weekly'],
   ['https://www.medium.com/feed/example-weekly', 'https://medium.com/feed/example-weekly'],
   [
     'https://www.medium.com/feed/example-weekly?source=rss',
@@ -102,16 +108,10 @@ const feedPageUrls: Array<string> = [
 const pageCases: Array<PageCase> = [
   ['https://medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/@bob/some-article', 'user', { username: 'bob' }],
-  ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
   ['https://medium.com/tag/javascript', 'tag', { tag: 'javascript' }],
   ['https://medium.com/Tag/javascript', 'publication', { publication: 'Tag' }],
   [
     'https://medium.com/towards-data-science',
-    'publication',
-    { publication: 'towards-data-science' },
-  ],
-  [
-    'https://www.medium.com/towards-data-science',
     'publication',
     { publication: 'towards-data-science' },
   ],
@@ -155,6 +155,15 @@ const pageCases: Array<PageCase> = [
   ['https://medium.com/p/3f6a1b2c4d5e', 'publication', { publication: 'p' }],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://www.medium.com/@bob', 'user', { username: 'bob' }],
+  [
+    'https://www.medium.com/towards-data-science',
+    'publication',
+    { publication: 'towards-data-science' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://a.b.medium.com',
   'https://medium.com',
@@ -166,7 +175,7 @@ const refusedPageValues: Array<string> = [
 describe('medium', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(medium.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(medium, [value, expected], false)
     })
 
     it('should return the posts hint and not the publication hint for a feed under an @ name', () => {
@@ -253,6 +262,12 @@ describe('medium', () => {
       const value = 'not-a-url'
 
       expect(medium.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(medium, [value, expected], true)
+      })
     })
   })
 
@@ -396,15 +411,15 @@ describe('medium', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [medium])).toBe(expected)
+      expectMainFeedUrl(medium, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [medium])).toBe(value)
+      expectMainFeedUrl(medium, [value, value], false)
     })
 
     it.each(tenantFeedUrls)('should keep the subdomain feed %s', (value) => {
-      expect(getMainFeedUrl(value, [medium])).toBe(value)
+      expectMainFeedUrl(medium, [value, value], false)
     })
 
     it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
@@ -432,18 +447,27 @@ describe('medium', () => {
 
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(medium, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = medium.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(medium.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(medium.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(medium.pages, [value, key, params], true)
+      })
     })
   })
 

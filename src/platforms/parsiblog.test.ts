@@ -1,21 +1,24 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { parsiblog } from './parsiblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.parsiblog.com/rss/', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/RSS.aspx', { key: 'parsiblog:posts', format: 'rss' }],
-  ['http://alice.parsiblog.com/rss.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.ir/RSS.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/Mag/RSS.aspx', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/Mag/RSS.aspx?SID=13', { key: 'parsiblog:posts', format: 'rss' }],
   ['http://alice.parsiblog.com/atom/', { key: 'parsiblog:posts', format: 'atom' }],
-  ['http://www.alice.parsiblog.ir/atom/', { key: 'parsiblog:posts', format: 'atom' }],
   ['http://alice.parsiblog.com/ATOM.aspx', { key: 'parsiblog:posts', format: 'atom' }],
   ['http://alice.parsiblog.ir/ATOM.aspx', { key: 'parsiblog:posts', format: 'atom' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://alice.parsiblog.com/rss.aspx', { key: 'parsiblog:posts', format: 'rss' }],
+  ['http://www.alice.parsiblog.ir/atom/', { key: 'parsiblog:posts', format: 'atom' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -37,6 +40,9 @@ const pageCases: Array<PageCase> = [
   ['http://alice.parsiblog.com/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
   ['http://alice.parsiblog.ir/', 'blog', { blog: 'alice', domain: 'parsiblog.ir' }],
   ['https://Alice.ParsiBlog.com/Posts/12/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['http://www.alice.parsiblog.com/', 'blog', { blog: 'alice', domain: 'parsiblog.com' }],
   ['http://www.alice.parsiblog.ir/', 'blog', { blog: 'alice', domain: 'parsiblog.ir' }],
 ]
@@ -55,7 +61,7 @@ const refusedPageValues: Array<string> = [
 describe('parsiblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(parsiblog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(parsiblog, [value, expected], false)
     })
 
     it.each(slashlessFeedUrls)('should return undefined for %s, with no slash', (value) => {
@@ -96,6 +102,12 @@ describe('parsiblog', () => {
       const value = 'http://example.com/rss/'
 
       expect(parsiblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(parsiblog, [value, expected], true)
+      })
     })
   })
 
@@ -177,7 +189,7 @@ describe('parsiblog', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
+      expectMainFeedUrl(parsiblog, [value, expected], false)
     })
 
     it('should keep an rss feed already on its main URL', () => {
@@ -214,14 +226,17 @@ describe('parsiblog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = parsiblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(parsiblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(parsiblog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(parsiblog.pages, [value, key, params], true)
+      })
     })
   })
 })

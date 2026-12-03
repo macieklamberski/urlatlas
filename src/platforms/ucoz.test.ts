@@ -1,33 +1,36 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { ucoz } from './ucoz.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ucoz.ru/news/rss', { key: 'ucoz:news' }],
-  ['https://example.ucoz.ru/news/rss/', { key: 'ucoz:news' }],
   ['https://example.ucoz.co.uk/news/rss', { key: 'ucoz:news' }],
   ['https://example.ucoz.ua/publ/rss', { key: 'ucoz:publ' }],
-  ['https://example.ucoz.ua/publ/rss/', { key: 'ucoz:publ' }],
   ['https://example.ucoz.org/load/rss', { key: 'ucoz:load' }],
-  ['http://example.ucoz.ru/load/rss/', { key: 'ucoz:load' }],
   ['https://example.ucoz.net/photo/rss', { key: 'ucoz:photo' }],
-  ['https://example.ucoz.org/photo/rss/', { key: 'ucoz:photo' }],
   ['https://example.ucoz.com.br/blog/rss', { key: 'ucoz:blog' }],
-  ['https://example.ucoz.com.br/blog/rss/', { key: 'ucoz:blog' }],
   ['https://example.ucoz.de/dir/rss', { key: 'ucoz:dir' }],
-  ['https://example.ucoz.de/dir/rss/', { key: 'ucoz:dir' }],
   ['https://example.ucoz.es/board/rss', { key: 'ucoz:board' }],
-  ['https://example.ucoz.es/board/rss/', { key: 'ucoz:board' }],
   ['https://example.ucoz.club/stuff/rss', { key: 'ucoz:stuff' }],
-  ['https://example.ucoz.club/stuff/rss/', { key: 'ucoz:stuff' }],
   ['https://example.ucoz.site/forum/rss', { key: 'ucoz:forum' }],
-  ['https://example.ucoz.site/forum/rss/', { key: 'ucoz:forum' }],
   ['https://example.ucoz.kz/forum/0-0-0-37', { key: 'ucoz:forum' }],
   ['https://example.ucoz.ru/forum/12-0-0-37', { key: 'ucoz:forum-section' }],
   ['http://example.ucoz.net/forum/12-0-0-37', { key: 'ucoz:forum-section' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.ucoz.ru/news/rss/', { key: 'ucoz:news' }],
+  ['https://example.ucoz.ua/publ/rss/', { key: 'ucoz:publ' }],
+  ['http://example.ucoz.ru/load/rss/', { key: 'ucoz:load' }],
+  ['https://example.ucoz.org/photo/rss/', { key: 'ucoz:photo' }],
+  ['https://example.ucoz.com.br/blog/rss/', { key: 'ucoz:blog' }],
+  ['https://example.ucoz.de/dir/rss/', { key: 'ucoz:dir' }],
+  ['https://example.ucoz.es/board/rss/', { key: 'ucoz:board' }],
+  ['https://example.ucoz.club/stuff/rss/', { key: 'ucoz:stuff' }],
+  ['https://example.ucoz.site/forum/rss/', { key: 'ucoz:forum' }],
 ]
 
 const feedBuiltCases: Array<
@@ -68,13 +71,16 @@ const pageCases: Array<PageCase> = [
   ['https://example.ucoz.site/', 'site', { site: 'example', domain: 'ucoz.site', scheme: 'https' }],
   ['http://example.ucoz.pl/', 'site', { site: 'example', domain: 'ucoz.pl', scheme: 'http' }],
   ['http://example.ucoz.co.uk/', 'site', { site: 'example', domain: 'ucoz.co.uk', scheme: 'http' }],
-  ['https://www.ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
   ['https://ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
   [
     'https://example.ucoz.kz/forum/0-0-0-37',
     'site',
     { site: 'example', domain: 'ucoz.kz', scheme: 'https' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.ucoz.ru/', 'platform', { domain: 'ucoz.ru', scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -89,7 +95,6 @@ const refusedPageValues: Array<string> = [
 
 const rootPageCases: Array<PageCase> = [
   ['https://example.ucoz.ru/publ/', 'publ', { scheme: 'https', host: 'example.ucoz.ru' }],
-  ['https://example.ucoz.ru/Load/', 'load', { scheme: 'https', host: 'example.ucoz.ru' }],
   ['https://example.ucoz.ru/forum/', 'forum', { scheme: 'https', host: 'example.ucoz.ru' }],
   ['https://forum.example.ucoz.ru/', 'home', { scheme: 'https', host: 'forum.example.ucoz.ru' }],
   ['https://example.ucoz.ru/news/', 'news', { scheme: 'https', host: 'example.ucoz.ru' }],
@@ -113,10 +118,14 @@ const rootPageCases: Array<PageCase> = [
   ['http://www.example.ucoz.ru/news/rss', 'news', { scheme: 'http', host: 'www.example.ucoz.ru' }],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  ['https://example.ucoz.ru/Load/', 'load', { scheme: 'https', host: 'example.ucoz.ru' }],
+]
+
 describe('ucoz', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(ucoz.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(ucoz, [value, expected], false)
     })
 
     it('should return undefined for a module page', () => {
@@ -183,6 +192,12 @@ describe('ucoz', () => {
       const value = 'https://example.ucoz.ru/forum/012-0-0-37'
 
       expect(ucoz.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ucoz, [value, expected], true)
+      })
     })
   })
 
@@ -339,10 +354,7 @@ describe('ucoz', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ucoz.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -352,11 +364,7 @@ describe('ucoz', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(ucoz.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -367,6 +375,19 @@ describe('ucoz', () => {
 
       expect(page?.key).toBe('forum-section')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(ucoz.pages, [value, key, params], true)
+      })
+
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(ucoz.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ning } from './ning.js'
 
 type NingKey = Parameters<typeof ning.feeds.getFeedUrl>[0]
@@ -12,10 +13,6 @@ const networkUrl = 'https://example.com/forum'
 const feedClaimCases: Array<FeedClaimCase> = [
   [
     'https://example.ning.com/forum/topics/tour-and-travel?feed=yes&xn_auth=no',
-    { key: 'ning:topic' },
-  ],
-  [
-    'http://example.ning.com/forum/topics/tour-and-travel/?xn_auth=no&feed=yes',
     { key: 'ning:topic' },
   ],
   [
@@ -41,7 +38,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:activity-member' },
   ],
   ['https://example.ning.com/profiles/blog/feed?xn_auth=no', { key: 'ning:blog' }],
-  ['https://example.ning.com/profiles/blog/feed/?xn_auth=no', { key: 'ning:blog' }],
   [
     'https://example.ning.com/profiles/blog/feed?user=1abcdefghij2k&xn_auth=no',
     { key: 'ning:blog-author' },
@@ -54,7 +50,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ning.com/forum/topic/list?feed=yes&xn_auth=no', { key: 'ning:forum' }],
   ['https://example.ning.com/forum?feed=yes&xn_auth=no', { key: 'ning:forum' }],
   ['https://example.ning.com/forum/index?feed=yes&page=2&xn_auth=no', { key: 'ning:forum' }],
-  ['https://example.ning.com/forum/index/?feed=yes&page=2&xn_auth=no', { key: 'ning:forum' }],
   [
     'https://example.ning.com/forum/topic/list?featured=1&feed=yes&xn_auth=no',
     { key: 'ning:forum-featured' },
@@ -207,7 +202,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
     { key: 'ning:leaderboard' },
   ],
   ['https://example.ning.com/blog/feed/all', { key: 'ning:section' }],
-  ['https://example.ning.com/blog/feed/all/', { key: 'ning:section' }],
   ['https://example.ning.com/profiles/blogs/feed/all', { key: 'ning:section' }],
   ['https://example.ning.com/profiles/blogs/feed/featured', { key: 'ning:section-featured' }],
   ['https://example.ning.com/profiles/blogs/feed/tag/travel', { key: 'ning:section-tag' }],
@@ -216,7 +210,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.ning.com/photo/feed/category/Travel+Photos', { key: 'ning:section-category' }],
   ['https://example.ning.com/videos/feed/at/rome', { key: 'ning:section-location' }],
   ['https://example.ning.com/groups/hikers/photos/feed/all', { key: 'ning:group-section' }],
-  ['https://example.ning.com/groups/hikers/photos/feed/all/', { key: 'ning:group-section' }],
   ['http://example.ning.com/group/hikers/forum/topics/feed/all', { key: 'ning:group-section' }],
   ['https://example.ning.com/group/hikers/forum/topics/feed/all', { key: 'ning:group-section' }],
   [
@@ -243,6 +236,17 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://example.ning.com/group/hikers/photos/feed/category/Trails',
     { key: 'ning:group-section-category' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  [
+    'http://example.ning.com/forum/topics/tour-and-travel/?xn_auth=no&feed=yes',
+    { key: 'ning:topic' },
+  ],
+  ['https://example.ning.com/profiles/blog/feed/?xn_auth=no', { key: 'ning:blog' }],
+  ['https://example.ning.com/forum/index/?feed=yes&page=2&xn_auth=no', { key: 'ning:forum' }],
+  ['https://example.ning.com/blog/feed/all/', { key: 'ning:section' }],
+  ['https://example.ning.com/groups/hikers/photos/feed/all/', { key: 'ning:group-section' }],
 ]
 
 const feedBuildCases: Array<[NingKey, UrlValues, string]> = [
@@ -527,7 +531,7 @@ const refusedPageValues: Array<string> = ['not-a-url']
 describe('ning', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(ning.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(ning, [value, expected], false)
     })
 
     it('should return undefined for a topic page', () => {
@@ -624,6 +628,12 @@ describe('ning', () => {
       const value = 'https://forum.example.ning.com/forum/topic/list?feed=yes&xn_auth=no'
 
       expect(ning.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(ning, [value, expected], true)
+      })
     })
   })
 
@@ -772,7 +782,7 @@ describe('ning', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [ning])).toBe(expected)
+      expectMainFeedUrl(ning, [value, expected], false)
     })
 
     it('should keep a topic feed already on its main URL', () => {
@@ -823,11 +833,7 @@ describe('ning', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = ning.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(ning.pages, [value, key, params], false, { base: [] })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

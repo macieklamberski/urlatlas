@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { publicInbox } from './publicInbox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -56,7 +56,7 @@ const refusedPageValues: Array<string> = [
 describe('publicInbox', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(publicInbox.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(publicInbox, [value, expected], false)
     })
 
     it('should return undefined for an inbox page', () => {
@@ -216,7 +216,7 @@ describe('publicInbox', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [publicInbox])).toBe(expected)
+      expectMainFeedUrl(publicInbox, [value, expected], false)
     })
 
     it('should keep a messages feed already on its main URL', () => {
@@ -234,10 +234,7 @@ describe('publicInbox', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = publicInbox.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(publicInbox.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

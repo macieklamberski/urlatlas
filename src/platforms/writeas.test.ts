@@ -1,19 +1,25 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { writeas } from './writeas.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['http://write.as/quietquill/feed/', { key: 'writeas:blog' }],
-  ['https://www.write.as/quietquill/feed/', { key: 'writeas:blog' }],
   ['https://write.as/carol/tag:mindset/feed/', { key: 'writeas:tag' }],
   ['https://write.as/bob/tag:s%C3%B6dermalm/feed/', { key: 'writeas:tag' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.write.as/quietquill/feed/', { key: 'writeas:blog' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.write.as/quietquill/feed/', 'https://write.as/quietquill/feed/'],
 ]
 
@@ -32,9 +38,12 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://write.as/alice/tag:writing', 'tag', { username: 'alice', tag: 'writing' }],
   ['https://write.as/alice', 'blog', { username: 'alice' }],
-  ['https://www.write.as/user', 'blog', { username: 'user' }],
   ['https://write.as/alice/some-post-slug', 'blog', { username: 'alice' }],
   ['https://write.as/alice/tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.write.as/user', 'blog', { username: 'user' }],
   ['https://write.as/alice/Tag:reading', 'tag', { username: 'alice', tag: 'reading' }],
 ]
 
@@ -51,7 +60,7 @@ const refusedPageValues: Array<string> = [
 describe('writeas', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(writeas.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(writeas, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -94,6 +103,12 @@ describe('writeas', () => {
       const value = 'https://example.com/quietquill/feed/'
 
       expect(writeas.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(writeas, [value, expected], true)
+      })
     })
   })
 
@@ -156,11 +171,11 @@ describe('writeas', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [writeas])).toBe(expected)
+      expectMainFeedUrl(writeas, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [writeas])).toBe(value)
+      expectMainFeedUrl(writeas, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -171,6 +186,12 @@ describe('writeas', () => {
       const value = 'http://www.write.as/robots.txt/feed/'
 
       expect(getMainFeedUrl(value, [writeas])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(writeas, [value, expected], true)
+      })
     })
   })
 
@@ -184,14 +205,17 @@ describe('writeas', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = writeas.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(writeas.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(writeas.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(writeas.pages, [value, key, params], true)
+      })
     })
   })
 })

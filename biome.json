@@ -7,6 +7,16 @@
   ],
   "overrides": [
     {
+      "includes": ["src/platforms/cases.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noMisplacedAssertion": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["check/constants.ts"],
       "linter": {
         "rules": {

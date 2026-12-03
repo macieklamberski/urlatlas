@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { hautetfort } from './hautetfort.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -58,11 +58,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'hautetfort.com', scheme: 'http' },
   ],
   [
-    'http://alice.hautetfort.com/histoire/',
-    'category',
-    { blog: 'alice', domain: 'hautetfort.com', category: 'histoire', scheme: 'http' },
-  ],
-  [
     'http://alice.hautetfort.com/a_contre-temps',
     'category',
     { blog: 'alice', domain: 'hautetfort.com', category: 'a_contre-temps', scheme: 'http' },
@@ -89,6 +84,14 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'http://alice.hautetfort.com/histoire/',
+    'category',
+    { blog: 'alice', domain: 'hautetfort.com', category: 'histoire', scheme: 'http' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.alice.blogspirit.com/',
   'https://www.alice.hautetfort.com/',
@@ -104,7 +107,7 @@ const refusedPageValues: Array<string> = [
 describe('hautetfort', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(hautetfort.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(hautetfort, [value, expected], false)
     })
 
     it('should return undefined for a category page', () => {
@@ -234,7 +237,7 @@ describe('hautetfort', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [hautetfort])).toBe(value)
+      expectMainFeedUrl(hautetfort, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -244,10 +247,7 @@ describe('hautetfort', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hautetfort.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(hautetfort.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -265,6 +265,12 @@ describe('hautetfort', () => {
         domain: 'hautetfort.com',
         category: 'histoire',
         scheme: 'http',
+      })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(hautetfort.pages, [value, key, params], true)
       })
     })
   })

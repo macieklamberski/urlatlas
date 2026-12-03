@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { goope } from './goope.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -134,7 +134,7 @@ const rootPageCases: Array<PageCase> = [
 describe('goope', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(goope.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(goope, [value, expected], false)
     })
 
     it('should return undefined for a page of a free site', () => {
@@ -293,7 +293,7 @@ describe('goope', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [goope])).toBe(expected)
+      expectMainFeedUrl(goope, [value, expected], false)
     })
 
     it('should keep a news feed already on its main URL', () => {
@@ -317,10 +317,7 @@ describe('goope', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = goope.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(goope.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -330,11 +327,7 @@ describe('goope', () => {
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = goope.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(goope.pages, [value, key, params], false, { base: [] })
       },
     )
 

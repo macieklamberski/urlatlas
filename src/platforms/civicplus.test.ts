@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { civicplus } from './civicplus.js'
 
 type CivicplusKey = Parameters<typeof civicplus.feeds.getFeedUrl>[0]
@@ -26,6 +26,9 @@ const anyHostPageCases: Array<PageCase> = [
     'asset',
     { scheme: 'https', host: 'example.com' },
   ],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
   [
     'http://www.example.org/areas/layout/assets/scripts/search.js',
     'asset',
@@ -122,11 +125,7 @@ describe('civicplus', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = civicplus.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(civicplus.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
@@ -143,6 +142,15 @@ describe('civicplus', () => {
       expect(page?.key).toBe('asset')
       expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({ scheme: 'https', host: 'example.com' })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s on any host as the %s page',
+        (value, key, params) => {
+          expectRead(civicplus.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

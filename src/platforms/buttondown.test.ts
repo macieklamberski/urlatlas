@@ -1,36 +1,45 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buttondown } from './buttondown.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
   ['http://buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
-  ['https://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
-  ['http://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
   ['https://buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
   ['http://buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
-  ['https://www.buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
   ['https://buttondown.com/alice.example/rss', { key: 'buttondown:newsletter' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
+  ['http://www.buttondown.com/alice/rss', { key: 'buttondown:newsletter' }],
+  ['https://www.buttondown.email/alice/rss', { key: 'buttondown:newsletter' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
-  ['https://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
-  ['http://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
   ['https://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
   ['http://buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
+  ['http://www.buttondown.com/alice/rss', 'https://buttondown.com/alice/rss'],
   ['https://www.buttondown.email/alice/rss', 'https://buttondown.com/alice/rss'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://buttondown.com/alice', 'newsletter', { username: 'alice' }],
-  ['https://www.buttondown.com/user', 'newsletter', { username: 'user' }],
   ['https://buttondown.email/alice', 'newsletter', { username: 'alice' }],
-  ['https://www.buttondown.email/alice', 'newsletter', { username: 'alice' }],
   ['https://buttondown.com/alice/archive', 'newsletter', { username: 'alice' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.buttondown.com/user', 'newsletter', { username: 'user' }],
+  ['https://www.buttondown.email/alice', 'newsletter', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -45,7 +54,7 @@ const refusedPageValues: Array<string> = [
 describe('buttondown', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(buttondown.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(buttondown, [value, expected], false)
     })
 
     it('should return undefined for a newsletter page', () => {
@@ -70,6 +79,12 @@ describe('buttondown', () => {
       const value = 'https://example.com/alice/rss'
 
       expect(buttondown.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(buttondown, [value, expected], true)
+      })
     })
   })
 
@@ -116,7 +131,7 @@ describe('buttondown', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [buttondown])).toBe(expected)
+      expectMainFeedUrl(buttondown, [value, expected], false)
     })
 
     it('should keep a newsletter feed already on its main URL', () => {
@@ -136,18 +151,27 @@ describe('buttondown', () => {
 
       expect(getMainFeedUrl(value, [buttondown])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(buttondown, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = buttondown.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(buttondown.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(buttondown.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(buttondown.pages, [value, key, params], true)
+      })
     })
   })
 })

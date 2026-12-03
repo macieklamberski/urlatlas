@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { prlog } from './prlog.js'
 
-const feedClaimValues: Array<string> = [
+const feedClaimValues: Array<string> = []
+
+const edgeFeedClaimValues: Array<string> = [
   'https://pressroom.prlog.org/Example_Co/latest.xml',
   'http://pressroom.prlog.org/Example_Co/latest.xml',
   'https://pressroom.prlog.org/Example_Co/latest.xml?utm_source=example',
@@ -28,9 +30,7 @@ const refusedPageValues: Array<string> = [
 describe('prlog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the press releases hint of %s', (value) => {
-      const expected: FeedHint = { key: 'prlog:press-releases' }
-
-      expect(prlog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(prlog, [value, { key: 'prlog:press-releases' }], false)
     })
 
     it('should return undefined for a pressroom page', () => {
@@ -67,6 +67,12 @@ describe('prlog', () => {
       const value = 'https://example.com/Example_Co/latest.xml'
 
       expect(prlog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimValues)('should return the press releases hint of %s', (value) => {
+        expectFeedHint(prlog, [value, { key: 'prlog:press-releases' }], true)
+      })
     })
   })
 
@@ -134,10 +140,7 @@ describe('prlog', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = prlog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(prlog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

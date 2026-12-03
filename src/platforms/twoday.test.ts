@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { twoday } from './twoday.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -13,7 +13,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.twoday.net/summary.rdf', { key: 'twoday:summary' }],
   ['https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf', { key: 'twoday:topic' }],
   ['https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss', { key: 'twoday:topic' }],
-  ['https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/index.rdf', { key: 'twoday:topic' }],
   [
     'https://alice.twoday.net/topics/kreative+einsatzm%C3%B6glichkeiten/index.rdf',
     { key: 'twoday:topic' },
@@ -22,6 +21,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['http://alice.twoday.net/latestcomments.rdf', { key: 'twoday:comments' }],
   ['https://alice.twoday.net/comments.rdf', { key: 'twoday:commented' }],
   ['http://alice.twoday.net/comments.rdf', { key: 'twoday:commented' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/index.rdf', { key: 'twoday:topic' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -67,11 +70,6 @@ const pageCases: Array<PageCase> = [
     { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
   ],
   [
-    'https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/',
-    'topic',
-    { blog: 'alice', domain: 'twoday.net', topic: 'Fuer+eilige+Leser', scheme: 'https' },
-  ],
-  [
     'https://alice.twoday.net/topics/kreative+einsatzm%C3%B6glichkeiten',
     'topic',
     {
@@ -85,11 +83,6 @@ const pageCases: Array<PageCase> = [
     'https://alice.twoday.net/topics/.Der+Rest/?start=10',
     'topic',
     { blog: 'alice', domain: 'twoday.net', topic: '.Der+Rest', scheme: 'https' },
-  ],
-  [
-    'https://alice.twoday.net/TOPICS/Wo+der+Hase+hinlief/',
-    'topic',
-    { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
   ],
   [
     'http://alice.twoday.net/stories/1022710479/',
@@ -118,6 +111,19 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://alice.twoday.net/TOPICS/Fuer+eilige+Leser/',
+    'topic',
+    { blog: 'alice', domain: 'twoday.net', topic: 'Fuer+eilige+Leser', scheme: 'https' },
+  ],
+  [
+    'https://alice.twoday.net/TOPICS/Wo+der+Hase+hinlief/',
+    'topic',
+    { blog: 'alice', domain: 'twoday.net', topic: 'Wo+der+Hase+hinlief', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.alice.twoday.net/',
   'https://twoday.net/',
@@ -130,7 +136,7 @@ const refusedPageValues: Array<string> = [
 describe('twoday', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(twoday.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(twoday, [value, expected], false)
     })
 
     it('should return undefined for a story page', () => {
@@ -191,6 +197,12 @@ describe('twoday', () => {
       const value = 'https://example.com/index.rdf'
 
       expect(twoday.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(twoday, [value, expected], true)
+      })
     })
   })
 
@@ -309,11 +321,11 @@ describe('twoday', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [twoday])).toBe(expected)
+      expectMainFeedUrl(twoday, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [twoday])).toBe(value)
+      expectMainFeedUrl(twoday, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -323,10 +335,7 @@ describe('twoday', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = twoday.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(twoday.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -339,6 +348,12 @@ describe('twoday', () => {
 
       expect(page?.key).toBe('topic')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(twoday.pages, [value, key, params], true)
+      })
     })
   })
 })

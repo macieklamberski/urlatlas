@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { aladin } from './aladin.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.aladin.co.kr/alice/rss', { key: 'aladin:posts' }],
@@ -18,6 +18,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://blog.aladin.co.kr/712345678/category/12345678/rss',
     'https://blog.aladin.co.kr/712345678/category/12345678/rss',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://blog.aladin.co.kr/Alice/rss', 'https://blog.aladin.co.kr/alice/rss'],
 ]
 
@@ -53,11 +56,6 @@ const pageCases: Array<PageCase> = [
     { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
   ],
   [
-    'https://blog.aladin.co.kr/alice/Category/12345678?CommunityType=AllView&page=2',
-    'category',
-    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
-  ],
-  [
     'https://blog.aladin.co.kr/alice/category/abc',
     'blog',
     { host: 'blog.aladin.co.kr', username: 'alice', scheme: 'https' },
@@ -84,6 +82,14 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://blog.aladin.co.kr/alice/Category/12345678?CommunityType=AllView&page=2',
+    'category',
+    { host: 'blog.aladin.co.kr', username: 'alice', categoryId: '12345678', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://blog.aladin.co.kr/',
   'https://blog.aladin.co.kr/ScriptResource.axd',
@@ -96,7 +102,7 @@ const refusedPageValues: Array<string> = [
 describe('aladin', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(aladin.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(aladin, [value, expected], false)
     })
 
     it('should return undefined for a blog page', () => {
@@ -211,7 +217,7 @@ describe('aladin', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [aladin])).toBe(expected)
+      expectMainFeedUrl(aladin, [value, expected], false)
     })
 
     it('should keep a posts feed already on its main URL', () => {
@@ -249,6 +255,12 @@ describe('aladin', () => {
 
       expect(getMainFeedUrl(value, [aladin])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(aladin, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -261,14 +273,17 @@ describe('aladin', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = aladin.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(aladin.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(aladin.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(aladin.pages, [value, key, params], true)
+      })
     })
   })
 })

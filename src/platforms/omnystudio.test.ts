@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { omnystudio } from './omnystudio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   ['http://omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
-  ['https://www.omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   [
     'https://omny.fm/shows/example-show/playlists/podcast.rss?accessToken=example',
     { key: 'omnystudio:show' },
@@ -21,6 +20,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
     'https://www.omnycontent.com/d/playlist/11111111-aaaa-4bbb-8ccc-111111111111/22222222-aaaa-4bbb-8ccc-222222222222/33333333-aaaa-4bbb-8ccc-333333333333/podcast.rss',
     { key: 'omnystudio:show' },
   ],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.omny.fm/shows/example-show/playlists/podcast.rss', { key: 'omnystudio:show' }],
   [
     'https://omnycontent.com/d/playlist/11111111-aaaa-4bbb-8ccc-111111111111/22222222-aaaa-4bbb-8ccc-222222222222/33333333-aaaa-4bbb-8ccc-333333333333/podcast.rss',
     { key: 'omnystudio:show' },
@@ -36,6 +39,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://omny.fm/shows/example-show/playlists/podcast.rss',
     'https://omny.fm/shows/example-show/playlists/podcast.rss',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.omny.fm/shows/example-show/playlists/podcast.rss',
     'https://omny.fm/shows/example-show/playlists/podcast.rss',
@@ -55,6 +61,9 @@ const pageCases: Array<PageCase> = [
   ['https://omny.fm/shows/example-show/playlists', 'show', { show: 'example-show' }],
   ['https://omny.fm/shows/example-show/an-episode', 'show', { show: 'example-show' }],
   ['http://omny.fm/shows/example-show', 'show', { show: 'example-show' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://www.omny.fm/shows/example-show', 'show', { show: 'example-show' }],
 ]
 
@@ -67,7 +76,7 @@ const refusedPageValues: Array<string> = [
 describe('omnystudio', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(omnystudio.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(omnystudio, [value, expected], false)
     })
 
     it('should return undefined for a show page', () => {
@@ -111,6 +120,12 @@ describe('omnystudio', () => {
       const value = 'https://omny.fm/Shows/example-show/playlists/podcast.rss'
 
       expect(omnystudio.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(omnystudio, [value, expected], true)
+      })
     })
   })
 
@@ -163,7 +178,7 @@ describe('omnystudio', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [omnystudio])).toBe(expected)
+      expectMainFeedUrl(omnystudio, [value, expected], false)
     })
 
     it('should keep a show feed already on its main URL', () => {
@@ -199,6 +214,12 @@ describe('omnystudio', () => {
 
       expect(getMainFeedUrl(value, [omnystudio])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(omnystudio, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -212,14 +233,17 @@ describe('omnystudio', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = omnystudio.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(omnystudio.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(omnystudio.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(omnystudio.pages, [value, key, params], true)
+      })
     })
   })
 })

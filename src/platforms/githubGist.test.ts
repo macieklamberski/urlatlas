@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { githubGist } from './githubGist.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -62,11 +62,6 @@ const pageCases: Array<PageCase> = [
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
-    'https://gist.github.com/alice/Starred',
-    'starred',
-    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
-  ],
-  [
     'https://gist.github.com/alice/forks',
     'forks',
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
@@ -74,6 +69,15 @@ const pageCases: Array<PageCase> = [
   [
     'https://gist.github.com/alice/forked',
     'forks',
+    { host: 'gist.github.com', username: 'alice', scheme: 'https' },
+  ],
+  ['https://gist.github.com/discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://gist.github.com/alice/Starred',
+    'starred',
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   [
@@ -87,7 +91,6 @@ const pageCases: Array<PageCase> = [
     { host: 'gist.github.com', username: 'alice', scheme: 'https' },
   ],
   ['https://gist.github.com/Discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
-  ['https://gist.github.com/discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
   ['https://gist.github.com/Discover', 'discover', { host: 'gist.github.com', scheme: 'https' }],
   ['https://gist.github.com/discover/', 'discover', { host: 'gist.github.com', scheme: 'https' }],
 ]
@@ -104,7 +107,7 @@ const refusedPageValues: Array<string> = [
 describe('githubGist', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(githubGist.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(githubGist, [value, expected], false)
     })
 
     it('should return undefined for a user page', () => {
@@ -244,7 +247,7 @@ describe('githubGist', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [githubGist])).toBe(expected)
+      expectMainFeedUrl(githubGist, [value, expected], false)
     })
 
     it('should keep a gists feed already on its main URL', () => {
@@ -274,10 +277,7 @@ describe('githubGist', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = githubGist.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(githubGist.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -290,6 +290,12 @@ describe('githubGist', () => {
 
       expect(page?.key).toBe('discover')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(githubGist.pages, [value, key, params], true)
+      })
     })
   })
 

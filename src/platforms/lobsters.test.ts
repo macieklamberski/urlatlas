@@ -1,19 +1,17 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { lobsters } from './lobsters.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lobste.rs/t/kotlin.rss', { key: 'lobsters:tag' }],
   ['https://lobste.rs/t/programming,security.rss', { key: 'lobsters:tag' }],
   ['http://lobste.rs/t/openbsd.rss', { key: 'lobsters:tag' }],
-  ['https://www.lobste.rs/t/kotlin.rss', { key: 'lobsters:tag' }],
   ['https://lobste.rs/domains/example.com.rss', { key: 'lobsters:domain' }],
   ['https://lobste.rs/~alice/stories.rss', { key: 'lobsters:user-stories' }],
   ['https://lobste.rs/rss', { key: 'lobsters:stories' }],
   ['https://lobste.rs/rss?token=abc123', { key: 'lobsters:private' }],
-  ['http://www.lobste.rs/rss?token=abc123', { key: 'lobsters:private' }],
   ['https://lobste.rs/top/1w.rss', { key: 'lobsters:top' }],
   ['https://lobste.rs/top/1w/rss', { key: 'lobsters:top' }],
   ['https://lobste.rs/top/rss', { key: 'lobsters:top' }],
@@ -22,10 +20,18 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://lobste.rs/comments.rss', { key: 'lobsters:comments' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.lobste.rs/t/kotlin.rss', { key: 'lobsters:tag' }],
+  ['http://www.lobste.rs/rss?token=abc123', { key: 'lobsters:private' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://lobste.rs/top/1w/rss', 'https://lobste.rs/top/1w.rss'],
   ['https://lobste.rs/top/3m/rss', 'https://lobste.rs/top/3m.rss'],
   ['http://lobste.rs/t/openbsd.rss', 'https://lobste.rs/t/openbsd.rss'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.lobste.rs/t/kotlin.rss', 'https://lobste.rs/t/kotlin.rss'],
   ['http://www.lobste.rs/rss?token=abc123', 'https://lobste.rs/rss?token=abc123'],
 ]
@@ -37,22 +43,12 @@ const pageCases: Array<PageCase> = [
     { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
   ],
   [
-    'https://lobste.rs/T/programming',
-    'tag',
-    { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
-  ],
-  [
     'https://lobste.rs/t/programming,security',
     'tag',
     { host: 'lobste.rs', tags: 'programming,security', scheme: 'https' },
   ],
   [
     'https://lobste.rs/domains/example.com',
-    'domain',
-    { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
-  ],
-  [
-    'https://lobste.rs/Domains/example.com',
     'domain',
     { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
   ],
@@ -76,8 +72,6 @@ const pageCases: Array<PageCase> = [
   ['https://lobste.rs/comments', 'comments', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/s/abc123/some_story', 'home', { host: 'lobste.rs', scheme: 'https' }],
-  ['https://lobste.rs/newest/', 'newest', { host: 'lobste.rs', scheme: 'https' }],
-  ['https://lobste.rs/Newest', 'newest', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/~bob', 'user', { host: 'lobste.rs', username: 'bob', scheme: 'https' }],
   ['https://lobste.rs/top/3d', 'top', { host: 'lobste.rs', period: '3d', scheme: 'https' }],
   ['https://lobste.rs/top/3d.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
@@ -87,6 +81,21 @@ const pageCases: Array<PageCase> = [
   ['https://lobste.rs/top/1m.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/top/1y', 'top', { host: 'lobste.rs', period: '1y', scheme: 'https' }],
   ['https://lobste.rs/top/1y.rss', 'home', { host: 'lobste.rs', scheme: 'https' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://lobste.rs/T/programming',
+    'tag',
+    { host: 'lobste.rs', tags: 'programming', scheme: 'https' },
+  ],
+  [
+    'https://lobste.rs/Domains/example.com',
+    'domain',
+    { host: 'lobste.rs', domain: 'example.com', scheme: 'https' },
+  ],
+  ['https://lobste.rs/newest/', 'newest', { host: 'lobste.rs', scheme: 'https' }],
+  ['https://lobste.rs/Newest', 'newest', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/comments/', 'comments', { host: 'lobste.rs', scheme: 'https' }],
   ['https://lobste.rs/Comments', 'comments', { host: 'lobste.rs', scheme: 'https' }],
 ]
@@ -101,7 +110,7 @@ const refusedPageValues: Array<string> = [
 describe('lobsters', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(lobsters.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(lobsters, [value, expected], false)
     })
 
     it('should return undefined for the front page', () => {
@@ -156,6 +165,12 @@ describe('lobsters', () => {
       const value = 'https://lobste.rs/T/kotlin.rss'
 
       expect(lobsters.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(lobsters, [value, expected], true)
+      })
     })
   })
 
@@ -231,7 +246,7 @@ describe('lobsters', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [lobsters])).toBe(expected)
+      expectMainFeedUrl(lobsters, [value, expected], false)
     })
 
     it('should keep a top feed already on its main URL', () => {
@@ -265,14 +280,17 @@ describe('lobsters', () => {
 
       expect(getMainFeedUrl(value, [lobsters])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(lobsters, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = lobsters.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(lobsters.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -285,6 +303,12 @@ describe('lobsters', () => {
 
       expect(page?.key).toBe('tag')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(lobsters.pages, [value, key, params], true)
+      })
     })
   })
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { odysee } from './odysee.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -13,7 +13,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://odysee.com/$/rss/@alice.example:5', { key: 'odysee:videos' }],
   ['https://odysee.com/$/rss/@CarolAsociaci%C3%B3n:6', { key: 'odysee:videos' }],
-  ['https://www.odysee.com/$/rss/@alice.example:5', { key: 'odysee:videos' }],
   ['http://odysee.com/$/rss/@alice.example:5', { key: 'odysee:videos' }],
   [
     'https://odysee.com/$/rss/@alice/3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
@@ -21,21 +20,27 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.odysee.com/$/rss/@alice.example:5', { key: 'odysee:videos' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://odysee.com/$/rss/@alice/3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
     'https://odysee.com/$/rss/@alice:3fda836a92faaceedfe398225fb9b2ee2ed1f01a',
   ],
+  ['http://odysee.com/$/rss/@alice.example:5', 'https://odysee.com/$/rss/@alice.example:5'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.odysee.com/$/rss/@alice/3f', 'https://odysee.com/$/rss/@alice:3f'],
   ['https://www.odysee.com/$/rss/@alice.example:5', 'https://odysee.com/$/rss/@alice.example:5'],
-  ['http://odysee.com/$/rss/@alice.example:5', 'https://odysee.com/$/rss/@alice.example:5'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://odysee.com/@alice:f', 'channel', { name: 'alice', claimId: 'f' }],
   ['https://odysee.com/@alice', 'channel', { name: 'alice' }],
   ['https://odysee.com/@lbry:3f/some-video:abc', 'channel', { name: 'lbry', claimId: '3f' }],
-  ['https://www.odysee.com/@lbry:3f', 'channel', { name: 'lbry', claimId: '3f' }],
   ['https://odysee.com/@Alice:F', 'channel', { name: 'Alice', claimId: 'F' }],
   ['https://odysee.com/@%C3%A9lise', 'channel', { name: 'élise' }],
   ['https://odysee.com/@%C3%A9lise:3f', 'channel', { name: 'élise', claimId: '3f' }],
@@ -47,6 +52,10 @@ const pageCases: Array<PageCase> = [
     'channel',
     { name: 'lbry', claimId: '3fda836a92faaceedfe398225fb9b2ee2ed1f01a' },
   ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.odysee.com/@lbry:3f', 'channel', { name: 'lbry', claimId: '3f' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -62,7 +71,7 @@ const refusedPageValues: Array<string> = [
 describe('odysee', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(odysee.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(odysee, [value, expected], false)
     })
 
     it('should return undefined for a channel page', () => {
@@ -113,11 +122,17 @@ describe('odysee', () => {
 
       expect(odysee.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(odysee, [value, expected], true)
+      })
+    })
   })
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [odysee])).toBe(expected)
+      expectMainFeedUrl(odysee, [value, expected], false)
     })
 
     it('should keep a feed already on odysee.com with a colon claim ID', () => {
@@ -142,6 +157,12 @@ describe('odysee', () => {
       const value = 'https://www.odysee.com/$/rss/@alice:5:6'
 
       expect(getMainFeedUrl(value, [odysee])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(odysee, [value, expected], true)
+      })
     })
   })
 
@@ -204,14 +225,17 @@ describe('odysee', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = odysee.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(odysee.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(odysee.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(odysee.pages, [value, key, params], true)
+      })
     })
   })
 })

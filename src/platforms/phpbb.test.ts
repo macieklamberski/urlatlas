@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { phpbb } from './phpbb.js'
 
 const feedValues: Array<string> = [
@@ -28,16 +28,6 @@ const pageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
   ],
   [
-    'https://example.com/community/VIEWFORUM.PHP?f=12',
-    'forum',
-    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
-  ],
-  [
-    'https://example.com/community/viewforum.php?F=12',
-    'forum',
-    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
-  ],
-  [
     'https://example.com/community/viewforum.php?f=12abc',
     'board',
     { scheme: 'https', host: 'example.com', base: ['community'], script: 'viewforum.php' },
@@ -49,11 +39,6 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'https://example.com/community/viewtopic.php?t=345',
-    'topic',
-    { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
-  ],
-  [
-    'https://example.com/community/viewtopic.php?T=345',
     'topic',
     { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
   ],
@@ -81,6 +66,24 @@ const pageCases: Array<PageCase> = [
     'https://example.com/community/app.php/help/faq',
     'board',
     { scheme: 'https', host: 'example.com', base: ['community'], script: 'app.php' },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://example.com/community/VIEWFORUM.PHP?f=12',
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
+  ],
+  [
+    'https://example.com/community/viewforum.php?F=12',
+    'forum',
+    { scheme: 'https', host: 'example.com', base: ['community'], forumId: '12' },
+  ],
+  [
+    'https://example.com/community/viewtopic.php?T=345',
+    'topic',
+    { scheme: 'https', host: 'example.com', base: ['community'], topicId: '345' },
   ],
 ]
 
@@ -310,11 +313,7 @@ describe('phpbb', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = phpbb.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(phpbb.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read a topic page under the base given', () => {
@@ -351,6 +350,12 @@ describe('phpbb', () => {
 
       expect(page?.key).toBe('forum')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(phpbb.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 })

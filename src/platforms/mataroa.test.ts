@@ -1,19 +1,24 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { mataroa } from './mataroa.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
-  ['https://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss/', { key: 'mataroa:blog' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
   ['http://alice.mataroa.blog/rss', { key: 'mataroa:blog' }],
 ]
 
 const feedMainUrls = ['https://alice.mataroa.blog/rss/', 'http://alice.mataroa.blog/rss/']
 
-const feedMainUrlCases: Array<FeedMainUrlCase> = [
+const feedMainUrlCases: Array<FeedMainUrlCase> = []
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://alice.mataroa.blog/rss', 'https://alice.mataroa.blog/rss/'],
   ['http://alice.mataroa.blog/rss', 'http://alice.mataroa.blog/rss/'],
 ]
@@ -45,7 +50,7 @@ const refusedPageValues: Array<string> = [
 describe('mataroa', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(mataroa.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(mataroa, [value, expected], false)
     })
 
     it('should return undefined for the blog home', () => {
@@ -89,6 +94,12 @@ describe('mataroa', () => {
 
       expect(mataroa.feeds.getFeedHint(value)).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(mataroa, [value, expected], true)
+      })
+    })
   })
 
   describe('getFeedUrl', () => {
@@ -123,7 +134,7 @@ describe('mataroa', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [mataroa])).toBe(value)
+      expectMainFeedUrl(mataroa, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -131,16 +142,19 @@ describe('mataroa', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [mataroa])).toBe(expected)
+      expectMainFeedUrl(mataroa, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(mataroa, [value, expected], true)
+      })
     })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = mataroa.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(mataroa.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { plone } from './plone.js'
 
 const feedValues: Array<string> = [
@@ -36,6 +36,11 @@ const pageCases: Array<PageCase> = [
     'search',
     { scheme: 'https', host: 'example.com', base: ['plone'] },
   ],
+  ['https://example.com/plone', 'site', { scheme: 'https', host: 'example.com', base: ['plone'] }],
+  ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://example.com/@@search/', 'search', { scheme: 'https', host: 'example.com' }],
   ['https://example.com/Search', 'search', { scheme: 'https', host: 'example.com' }],
   [
@@ -43,8 +48,6 @@ const pageCases: Array<PageCase> = [
     'search',
     { scheme: 'https', host: 'example.com', base: ['plone'] },
   ],
-  ['https://example.com/plone', 'site', { scheme: 'https', host: 'example.com', base: ['plone'] }],
-  ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
 ]
 
 const refusedPageValues: Array<string> = ['not-a-url']
@@ -261,11 +264,7 @@ describe('plone', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = plone.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(plone.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -293,6 +292,12 @@ describe('plone', () => {
       }
 
       expect(plone.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(plone.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 })

@@ -1,29 +1,35 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { zenn } from './zenn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://zenn.dev/feed', { key: 'zenn:trending' }],
   ['http://zenn.dev/feed', { key: 'zenn:trending' }],
-  ['https://www.zenn.dev/feed', { key: 'zenn:trending' }],
   ['https://zenn.dev/alice99/feed', { key: 'zenn:posts' }],
-  ['https://www.zenn.dev/alice99/feed', { key: 'zenn:posts' }],
   ['https://zenn.dev/alice/feed?all=1', { key: 'zenn:all-posts' }],
   ['http://zenn.dev/alice/feed?all=1', { key: 'zenn:all-posts' }],
   ['https://zenn.dev/topics/react/feed', { key: 'zenn:topic' }],
   ['https://zenn.dev/p/team_zenn/feed', { key: 'zenn:publication' }],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.zenn.dev/feed', { key: 'zenn:trending' }],
+  ['https://www.zenn.dev/alice99/feed', { key: 'zenn:posts' }],
+]
+
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://zenn.dev/feed', 'https://zenn.dev/feed'],
-  ['https://www.zenn.dev/feed', 'https://zenn.dev/feed'],
-  ['https://www.zenn.dev/alice99/feed', 'https://zenn.dev/alice99/feed'],
   ['http://zenn.dev/alice/feed?all=1', 'https://zenn.dev/alice/feed?all=1'],
   ['http://zenn.dev/topics/react/feed', 'https://zenn.dev/topics/react/feed'],
   ['http://zenn.dev/p/team_zenn/feed', 'https://zenn.dev/p/team_zenn/feed'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  ['https://www.zenn.dev/feed', 'https://zenn.dev/feed'],
+  ['https://www.zenn.dev/alice99/feed', 'https://zenn.dev/alice99/feed'],
 ]
 
 const feedMainUrls = [
@@ -43,13 +49,16 @@ const feedLeftAloneUrls = [
 const pageCases: Array<PageCase> = [
   ['https://zenn.dev/alice99', 'user', { username: 'alice99' }],
   ['https://zenn.dev/alice99/articles/some-article', 'post', { username: 'alice99' }],
-  ['https://www.zenn.dev/alice99', 'user', { username: 'alice99' }],
   ['https://zenn.dev/topics/react', 'topic', { topic: 'react' }],
   ['https://zenn.dev/topics/react/feed', 'topic', { topic: 'react' }],
   ['https://zenn.dev/p/team_zenn', 'publication', { publication: 'team_zenn' }],
-  ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
   ['https://zenn.dev/', 'home', {}],
   ['https://zenn.dev', 'home', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.zenn.dev/alice99', 'user', { username: 'alice99' }],
+  ['https://zenn.dev/P/team_zenn', 'publication', { publication: 'team_zenn' }],
   ['https://zenn.dev/alice99/', 'user', { username: 'alice99' }],
 ]
 
@@ -62,7 +71,7 @@ const refusedPageValues: Array<string> = [
 describe('zenn', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(zenn.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(zenn, [value, expected], false)
     })
 
     it('should return undefined for a user page', () => {
@@ -112,6 +121,12 @@ describe('zenn', () => {
       const expected: FeedHint = { key: 'zenn:topic' }
 
       expect(zenn.feeds.getFeedHint(value)).toEqual(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(zenn, [value, expected], true)
+      })
     })
   })
 
@@ -196,15 +211,21 @@ describe('zenn', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [zenn])).toBe(expected)
+      expectMainFeedUrl(zenn, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [zenn])).toBe(value)
+      expectMainFeedUrl(zenn, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [zenn])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(zenn, [value, expected], true)
+      })
     })
   })
 
@@ -219,14 +240,17 @@ describe('zenn', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = zenn.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(zenn.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(zenn.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(zenn.pages, [value, key, params], true)
+      })
     })
   })
 

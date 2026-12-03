@@ -1,27 +1,30 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { libsyn } from './libsyn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
   ['http://feeds.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
   ['https://feeds.libsyn.com/12345', { key: 'libsyn:podcast' }],
-  ['https://feeds.libsyn.com/12345/', { key: 'libsyn:podcast' }],
   ['https://feeds.libsyn.com/12345/last100', { key: 'libsyn:podcast' }],
   ['https://rss.libsyn.com/shows/12345/destinations/67890.xml', { key: 'libsyn:podcast' }],
   ['https://sites.libsyn.com/12345/rss', { key: 'libsyn:podcast' }],
-  ['https://sites.libsyn.com/12345/rss/', { key: 'libsyn:podcast' }],
   ['https://alice.libsyn.com/rss', { key: 'libsyn:podcast' }],
-  ['https://alice.libsyn.com/rss/', { key: 'libsyn:podcast' }],
   ['http://alice.libsyn.com/rss', { key: 'libsyn:podcast' }],
   ['https://alice.libsyn.com/rss/last150', { key: 'libsyn:podcast' }],
   ['http://alice.libsyn.com/rss/last150', { key: 'libsyn:podcast' }],
   ['https://alice.libsyn.com/rss/category/Example+Category', { key: 'libsyn:category' }],
-  ['https://alice.libsyn.com/rss/category/Example+Category/', { key: 'libsyn:category' }],
   ['https://sites.libsyn.com/12345/rss/category/example_category', { key: 'libsyn:category' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://feeds.libsyn.com/12345/', { key: 'libsyn:podcast' }],
+  ['https://sites.libsyn.com/12345/rss/', { key: 'libsyn:podcast' }],
+  ['https://alice.libsyn.com/rss/', { key: 'libsyn:podcast' }],
+  ['https://alice.libsyn.com/rss/category/Example+Category/', { key: 'libsyn:category' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -76,7 +79,7 @@ const refusedPageValues: Array<string> = [
 describe('libsyn', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(libsyn.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(libsyn, [value, expected], false)
     })
 
     it('should return undefined for a podcast page', () => {
@@ -161,6 +164,12 @@ describe('libsyn', () => {
       const value = 'https://feeds.libsyn.com/rss/category/example_category'
 
       expect(libsyn.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(libsyn, [value, expected], true)
+      })
     })
   })
 
@@ -276,7 +285,7 @@ describe('libsyn', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
+      expectMainFeedUrl(libsyn, [value, expected], false)
     })
 
     it('should keep a show feed already on its main URL', () => {
@@ -325,10 +334,7 @@ describe('libsyn', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = libsyn.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(libsyn.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

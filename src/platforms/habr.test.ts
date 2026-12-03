@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { habr } from './habr.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -18,10 +18,7 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://habr.com/ru/rss/news/top/weekly/', { key: 'habr:news' }],
   ['http://habr.com/ru/rss/news/top/weekly/', { key: 'habr:news' }],
   ['https://habr.com/en/rss/hubs/javascript/posts/', { key: 'habr:hub-posts' }],
-  ['https://habr.com/en/rss/hubs/javascript/posts', { key: 'habr:hub-posts' }],
   ['https://habr.com/ru/rss/flows/example/articles/', { key: 'habr:flow' }],
-  ['https://habr.com/ru/rss/flows/example/articles', { key: 'habr:flow' }],
-  ['http://habr.com/ru/rss/flows/example/articles', { key: 'habr:flow' }],
   ['https://habr.com/ru/rss/tag/haskell/', { key: 'habr:tag' }],
   ['https://habr.com/rss/tag/emacs/', { key: 'habr:tag' }],
   ['http://habr.com/rss/tag/emacs/', { key: 'habr:tag' }],
@@ -43,17 +40,23 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ['https://habr.com/ru/rss/hubs/python/articles/?fl=ru', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hubs/python/articles/all/', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/hub/example/', { key: 'habr:hub' }],
-  ['https://habr.com/en/rss/hub/controllers', { key: 'habr:hub' }],
   ['https://habr.com/ru/rss/users/bob/publications/articles/', { key: 'habr:user' }],
   ['https://habr.com/en/rss/users/alice/articles/?fl=en', { key: 'habr:user' }],
   ['https://habr.com/en/rss/users/alice/posts/', { key: 'habr:user' }],
   ['https://habr.com/ru/rss/users/carol/publications/posts/', { key: 'habr:user' }],
-  ['https://www.habr.com/en/rss/users/bob/posts/', { key: 'habr:user' }],
   ['http://habr.com/en/rss/users/bob/posts/', { key: 'habr:user' }],
   ['https://habr.com/en/rss/companies/acme/articles/', { key: 'habr:company' }],
   ['https://habr.com/ru/rss/companies/example/articles/?fl=ru', { key: 'habr:company' }],
   ['https://habr.com/ru/rss/companies/example/articles/all/', { key: 'habr:company' }],
   ['https://habr.com/ru/rss/company/example/blog/', { key: 'habr:company' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://habr.com/en/rss/hubs/javascript/posts', { key: 'habr:hub-posts' }],
+  ['https://habr.com/ru/rss/flows/example/articles', { key: 'habr:flow' }],
+  ['http://habr.com/ru/rss/flows/example/articles', { key: 'habr:flow' }],
+  ['https://habr.com/en/rss/hub/controllers', { key: 'habr:hub' }],
+  ['https://www.habr.com/en/rss/users/bob/posts/', { key: 'habr:user' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -87,22 +90,23 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://habr.com/ru/rss/company/example/blog/',
     'https://habr.com/rss/companies/example/articles/',
   ],
+  ['http://habr.com/rss/articles/', 'https://habr.com/rss/articles/'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.habr.com/en/rss/users/bob/posts/',
     'https://habr.com/rss/users/bob/publications/articles/',
   ],
   ['https://www.habr.com/ru/rss/articles/', 'https://habr.com/rss/articles/'],
-  ['http://habr.com/rss/articles/', 'https://habr.com/rss/articles/'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://habr.com/ru/hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
-  ['https://habr.com/ru/Hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
   ['https://habr.com/ru/hub/python/', 'hub', { language: 'ru', hub: 'python' }],
   ['https://habr.com/hubs/python/', 'hub', { hub: 'python' }],
   ['https://habr.com/en/users/alice/posts/', 'user', { language: 'en', username: 'alice' }],
   ['https://habr.com/users/alice/', 'user', { username: 'alice' }],
-  ['https://www.habr.com/ru/users/alice/', 'user', { language: 'ru', username: 'alice' }],
   ['https://habr.com/ru/articles/123456/', 'article', { language: 'ru', post: '123456' }],
   ['https://habr.com/news/123456/', 'article', { post: '123456' }],
   [
@@ -133,6 +137,11 @@ const pageCases: Array<PageCase> = [
   ['https://habr.com/', 'home', {}],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  ['https://habr.com/ru/Hubs/javascript/', 'hub', { language: 'ru', hub: 'javascript' }],
+  ['https://www.habr.com/ru/users/alice/', 'user', { language: 'ru', username: 'alice' }],
+]
+
 const refusedPageValues: Array<string> = ['https://example.com/ru/users/alice/', 'not-a-url']
 
 describe('habr', () => {
@@ -146,7 +155,7 @@ describe('habr', () => {
 
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(habr.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(habr, [value, expected], false)
     })
 
     it('should return undefined for the articles feed under a prefix that is no language', () => {
@@ -219,6 +228,12 @@ describe('habr', () => {
       const value = 'https://habr.com/RU/RSS/Articles/'
 
       expect(habr.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(habr, [value, expected], true)
+      })
     })
   })
 
@@ -319,7 +334,7 @@ describe('habr', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [habr])).toBe(expected)
+      expectMainFeedUrl(habr, [value, expected], false)
     })
 
     it('should keep a user feed already on its main URL', () => {
@@ -357,14 +372,17 @@ describe('habr', () => {
 
       expect(getMainFeedUrl(value, [habr])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(habr, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = habr.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(habr.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -378,6 +396,12 @@ describe('habr', () => {
       expect(page?.key).toBe('hub')
       expect(page?.isLenientMatch).toBe(true)
       expect(page?.values).toEqual({ language: 'ru', hub: 'javascript' })
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(habr.pages, [value, key, params], true)
+      })
     })
   })
 

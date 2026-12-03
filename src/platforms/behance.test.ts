@@ -1,52 +1,61 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { behance } from './behance.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
-  ['https://behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
   ['http://www.behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
   [
     'https://www.behance.net/feeds/user?username=alice&content=appreciated',
     { key: 'behance:portfolio' },
   ],
   ['https://www.behance.net/feeds/projects', { key: 'behance:projects' }],
-  ['https://behance.net/feeds/projects', { key: 'behance:projects' }],
   ['http://www.behance.net/feeds/projects', { key: 'behance:projects' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://behance.net/feeds/user?username=alice', { key: 'behance:portfolio' }],
+  ['https://behance.net/feeds/projects', { key: 'behance:projects' }],
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'https://behance.net/feeds/user?username=alice',
-    'https://www.behance.net/feeds/user?username=alice',
-  ],
-  [
     'http://www.behance.net/feeds/user?username=alice',
     'https://www.behance.net/feeds/user?username=alice',
   ],
-  ['https://behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
   ['http://www.behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
+  [
+    'https://behance.net/feeds/user?username=alice',
+    'https://www.behance.net/feeds/user?username=alice',
+  ],
+  ['https://behance.net/feeds/projects', 'https://www.behance.net/feeds/projects'],
 ]
 
 const pageCases: Array<PageCase> = [
   ['https://www.behance.net/johndoe', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/appreciated', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Appreciated', 'profile', { username: 'johndoe' }],
-  ['https://behance.net/johndoe', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/JohnDoe', 'profile', { username: 'JohnDoe' }],
   ['https://www.behance.net/johndoe/projects', 'profile', { username: 'johndoe' }],
-  ['https://www.behance.net/johndoe/Moodboards/', 'profile', { username: 'johndoe' }],
   ['https://www.behance.net/johndoe/unknown', 'home', {}],
   ['https://www.behance.net/search/projects?search=logo', 'home', { section: 'projects' }],
   ['https://www.behance.net/gallery/123456/Brand-Identity', 'home', {}],
   ['https://www.behance.net/', 'home', {}],
-  ['https://www.behance.net/Galleries/', 'home', {}],
   ['https://www.behance.net/feeds', 'profile', { username: 'feeds' }],
   ['https://www.behance.net/galleries', 'home', {}],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['https://www.behance.net/johndoe/', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/Appreciated', 'profile', { username: 'johndoe' }],
+  ['https://behance.net/johndoe', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/johndoe/Moodboards/', 'profile', { username: 'johndoe' }],
+  ['https://www.behance.net/Galleries/', 'home', {}],
   ['https://www.behance.net/galleries/', 'home', {}],
 ]
 
@@ -59,7 +68,7 @@ const refusedPageValues: Array<string> = [
 describe('behance', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(behance.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(behance, [value, expected], false)
     })
 
     it('should return undefined for a user feed without a username', () => {
@@ -96,6 +105,12 @@ describe('behance', () => {
       const value = 'https://example.com/feeds/user?username=alice'
 
       expect(behance.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(behance, [value, expected], true)
+      })
     })
   })
 
@@ -150,7 +165,7 @@ describe('behance', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [behance])).toBe(expected)
+      expectMainFeedUrl(behance, [value, expected], false)
     })
 
     it('should keep a portfolio feed already on its main URL', () => {
@@ -170,6 +185,12 @@ describe('behance', () => {
 
       expect(getMainFeedUrl(value, [behance])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(behance, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
@@ -183,14 +204,17 @@ describe('behance', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = behance.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(behance.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(behance.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(behance.pages, [value, key, params], true)
+      })
     })
   })
 })

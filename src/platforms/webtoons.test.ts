@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { webtoons } from './webtoons.js'
 
 const feedClaimValues: Array<string> = [
@@ -11,9 +11,12 @@ const feedClaimValues: Array<string> = [
   'https://www.webtoons.com/ja/challenge/example-series/rss?title_no=97265',
   'https://www.webtoons.com/id/fantasy/example-series/rss?title_no=722',
   'https://www.webtoons.com/zh-hant/challenge/%E8%97%8D%E6%9C%88/rss?title_no=681146',
-  'https://webtoons.com/en/challenge/example-series/rss?title_no=741756',
   'https://sg.webtoons.com/en/challenge/example-series/rss?title_no=194154',
   'https://us.webtoons.com/en/romance/example-series/rss?title_no=2921',
+]
+
+const edgeFeedClaimValues: Array<string> = [
+  'https://webtoons.com/en/challenge/example-series/rss?title_no=741756',
 ]
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
@@ -26,11 +29,14 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'https://www.webtoons.com/en/romance/example-series/rss?title_no=2921',
   ],
   [
-    'https://webtoons.com/en/challenge/example-series/rss?title_no=741756',
+    'http://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
     'https://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
-    'http://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
+    'https://webtoons.com/en/challenge/example-series/rss?title_no=741756',
     'https://www.webtoons.com/en/challenge/example-series/rss?title_no=741756',
   ],
 ]
@@ -85,18 +91,6 @@ const pageCases: Array<PageCase> = [
     },
   ],
   [
-    'https://www.webtoons.com/en/fantasy/example-series/list/?title_no=95',
-    'series',
-    {
-      host: 'www.webtoons.com',
-      language: 'en',
-      genre: 'fantasy',
-      name: 'example-series',
-      titleNo: '95',
-      scheme: 'https',
-    },
-  ],
-  [
     'https://www.webtoons.com/ja/action/example-series/list?title_no=11058',
     'series',
     {
@@ -133,6 +127,21 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://www.webtoons.com/en/fantasy/example-series/list/?title_no=95',
+    'series',
+    {
+      host: 'www.webtoons.com',
+      language: 'en',
+      genre: 'fantasy',
+      name: 'example-series',
+      titleNo: '95',
+      scheme: 'https',
+    },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://www.webtoons.com/xx/fantasy/example-series/list?title_no=95',
   'https://www.webtoons.com/en/fantasy/example-series/list',
@@ -146,9 +155,7 @@ const refusedPageValues: Array<string> = [
 describe('webtoons', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the series hint of %s', (value) => {
-      const expected: FeedHint = { key: 'webtoons:series' }
-
-      expect(webtoons.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(webtoons, [value, { key: 'webtoons:series' }], false)
     })
 
     it('should return undefined for a feed under a segment that is no language', () => {
@@ -179,6 +186,12 @@ describe('webtoons', () => {
       const value = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=latest'
 
       expect(webtoons.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimValues)('should return the series hint of %s', (value) => {
+        expectFeedHint(webtoons, [value, { key: 'webtoons:series' }], true)
+      })
     })
   })
 
@@ -295,7 +308,7 @@ describe('webtoons', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
-      expect(getMainFeedUrl(value, [webtoons])).toBe(expected)
+      expectMainFeedUrl(webtoons, [value, expected], false)
     })
 
     it('should keep the main feed of a series', () => {
@@ -315,14 +328,17 @@ describe('webtoons', () => {
 
       expect(getMainFeedUrl(value, [webtoons])).toBeUndefined()
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should return the main URL of %s', (value, expected) => {
+        expectMainFeedUrl(webtoons, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = webtoons.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(webtoons.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -335,6 +351,12 @@ describe('webtoons', () => {
 
       expect(page?.key).toBe('series')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(webtoons.pages, [value, key, params], true)
+      })
     })
   })
 })

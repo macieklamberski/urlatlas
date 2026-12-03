@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { publii } from './publii.js'
 
 const feedValues: Array<string> = [
@@ -167,12 +167,7 @@ describe('publii', () => {
 
   describe('pages', () => {
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = publii.pages.readUrl(value, {
-        isAnyHost: true,
-      })
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(publii.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it('should read a capitalized route word', () => {

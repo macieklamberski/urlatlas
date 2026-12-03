@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { csdn } from './csdn.js'
 
 const feedClaimUrls = [
@@ -39,9 +39,7 @@ const refusedPageValues: Array<string> = [
 describe('csdn', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimUrls)('should return the blog hint for %s', (value) => {
-      const expected: FeedHint = { key: 'csdn:blog' }
-
-      expect(csdn.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(csdn, [value, { key: 'csdn:blog' }], false)
     })
 
     it('should return undefined for an article page', () => {
@@ -126,7 +124,7 @@ describe('csdn', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [csdn])).toBe(expected)
+      expectMainFeedUrl(csdn, [value, expected], false)
     })
 
     it('should keep a feed already on rss.csdn.net over https', () => {
@@ -144,10 +142,7 @@ describe('csdn', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = csdn.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(csdn.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

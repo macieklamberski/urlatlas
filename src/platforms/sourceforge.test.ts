@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { sourceforge } from './sourceforge.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -45,7 +45,6 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
   ['https://sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
   ['https://sourceforge.net/projects/example/rss?path=/', { key: 'sourceforge:files' }],
-  ['https://www.sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
   [
     'https://sourceforge.net/projects/example/rss?path=%2FExpect',
     { key: 'sourceforge:files-folder' },
@@ -132,6 +131,10 @@ const feedClaimCases: Array<FeedClaimCase> = [
   ],
 ]
 
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://www.sourceforge.net/projects/example/rss', { key: 'sourceforge:files' }],
+]
+
 const feedMainUrls = [
   'https://sourceforge.net/p/example/activity/feed',
   'https://sourceforge.net/p/example/activity/feed.atom',
@@ -196,6 +199,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
     'http://sourceforge.net/p/example/news/feed.atom',
     'https://sourceforge.net/p/example/news/feed.atom',
   ],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   [
     'https://www.sourceforge.net/projects/example/rss',
     'https://sourceforge.net/projects/example/rss',
@@ -205,11 +211,6 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
 const feedUnchangedValues: Array<string> = ['https://sourceforge.net/projects/example']
 
 const pageCases: Array<PageCase> = [
-  [
-    'https://sourceforge.net/P/nmap',
-    'project',
-    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
-  ],
   [
     'https://sourceforge.net/projects/SevenZip/',
     'project',
@@ -292,21 +293,6 @@ const pageCases: Array<PageCase> = [
     { host: 'sourceforge.net', project: 'example', path: 'Win 64', scheme: 'https' },
   ],
   [
-    'https://sourceforge.net/projects/example/files/Win64/Release?source=navbar',
-    'files',
-    { host: 'sourceforge.net', project: 'example', path: 'Win64/Release', scheme: 'https' },
-  ],
-  [
-    'https://sourceforge.net/p/example/wiki/Home/',
-    'tool-page',
-    { host: 'sourceforge.net', project: 'example', tool: 'wiki', page: 'Home', scheme: 'https' },
-  ],
-  [
-    'https://sourceforge.net/p/example/bugs/2500/',
-    'tool-page',
-    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: '2500', scheme: 'https' },
-  ],
-  [
     'https://sourceforge.net/p/example/news/',
     'tool',
     { host: 'sourceforge.net', project: 'example', tool: 'news', scheme: 'https' },
@@ -328,6 +314,29 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://sourceforge.net/P/nmap',
+    'project',
+    { host: 'sourceforge.net', project: 'nmap', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/projects/example/files/Win64/Release?source=navbar',
+    'files',
+    { host: 'sourceforge.net', project: 'example', path: 'Win64/Release', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/wiki/Home/',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'wiki', page: 'Home', scheme: 'https' },
+  ],
+  [
+    'https://sourceforge.net/p/example/bugs/2500/',
+    'tool-page',
+    { host: 'sourceforge.net', project: 'example', tool: 'bugs', page: '2500', scheme: 'https' },
+  ],
+]
+
 const refusedPageValues: Array<string> = [
   'https://sourceforge.net/projects/',
   'https://sourceforge.net/p',
@@ -343,7 +352,7 @@ const refusedPageValues: Array<string> = [
 describe('sourceforge', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(sourceforge.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(sourceforge, [value, expected], false)
     })
 
     it('should return undefined for a project page', () => {
@@ -416,6 +425,12 @@ describe('sourceforge', () => {
       const value = 'not a url'
 
       expect(sourceforge.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(sourceforge, [value, expected], true)
+      })
     })
   })
 
@@ -818,15 +833,21 @@ describe('sourceforge', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [sourceforge])).toBe(value)
+      expectMainFeedUrl(sourceforge, [value, value], false)
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [sourceforge])).toBe(expected)
+      expectMainFeedUrl(sourceforge, [value, expected], false)
     })
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [sourceforge])).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(sourceforge, [value, expected], true)
+      })
     })
   })
 
@@ -840,14 +861,17 @@ describe('sourceforge', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sourceforge.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(sourceforge.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sourceforge.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(sourceforge.pages, [value, key, params], true)
+      })
     })
   })
 

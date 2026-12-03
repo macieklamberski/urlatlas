@@ -1,25 +1,28 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { shinobi } from './shinobi.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blog.shinobi.jp/RSS/', { key: 'shinobi:posts', format: 'rss' }],
-  ['https://example.blog.shinobi.jp/RSS', { key: 'shinobi:posts', format: 'rss' }],
   ['https://example.blog.shinobi.jp/RSS/200/', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/OPML', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/091/', { key: 'shinobi:posts', format: 'rss' }],
+  ['https://example.blog.shinobi.jp/RSS/091/index.rdf', { key: 'shinobi:posts', format: 'rss' }],
+  ['http://example.blog.shinobi.jp/atom', { key: 'shinobi:posts', format: 'atom' }],
+  ['https://example.blog.shinobi.jp/RSS/100/', { key: 'shinobi:posts', format: 'rdf' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['https://example.blog.shinobi.jp/RSS', { key: 'shinobi:posts', format: 'rss' }],
   ['https://example.blog.shinobi.jp/RSS/200', { key: 'shinobi:posts', format: 'rss' }],
   ['https://example.blog.shinobi.jp/RSS/RSS', { key: 'shinobi:posts', format: 'rss' }],
   ['https://example.blog.shinobi.jp/RSS/200/RSS', { key: 'shinobi:posts', format: 'rss' }],
-  ['https://example.blog.shinobi.jp/OPML', { key: 'shinobi:posts', format: 'rss' }],
-  ['https://example.blog.shinobi.jp/RSS/091/', { key: 'shinobi:posts', format: 'rss' }],
   ['https://example.blog.shinobi.jp/RSS/091', { key: 'shinobi:posts', format: 'rss' }],
-  ['https://example.blog.shinobi.jp/RSS/091/index.rdf', { key: 'shinobi:posts', format: 'rss' }],
   ['https://example.blog.shinobi.jp/ATOM/', { key: 'shinobi:posts', format: 'atom' }],
   ['http://example.blog.shinobi.jp/ATOM/', { key: 'shinobi:posts', format: 'atom' }],
-  ['http://example.blog.shinobi.jp/atom', { key: 'shinobi:posts', format: 'atom' }],
-  ['https://example.blog.shinobi.jp/RSS/100/', { key: 'shinobi:posts', format: 'rdf' }],
   ['https://example.blog.shinobi.jp/RSS/100', { key: 'shinobi:posts', format: 'rdf' }],
   ['https://example.blog.shinobi.jp/RSS/100/RSS', { key: 'shinobi:posts', format: 'rdf' }],
 ]
@@ -32,6 +35,9 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.shinobi.jp/RSS/091/', 'https://example.blog.shinobi.jp/RSS/'],
   ['https://example.blog.shinobi.jp/RSS/091/index.rdf', 'https://example.blog.shinobi.jp/RSS/'],
   ['https://example.blog.shinobi.jp/RSS/100/RSS/', 'https://example.blog.shinobi.jp/RSS/100/'],
+]
+
+const edgeFeedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://example.blog.shinobi.jp/ATOM/', 'https://example.blog.shinobi.jp/atom'],
   ['http://example.blog.shinobi.jp/ATOM', 'http://example.blog.shinobi.jp/atom'],
 ]
@@ -68,6 +74,9 @@ const anyHostPageCases: Array<PageCase> = [
     'banner',
     { scheme: 'https', host: 'example.blog.shinobi.jp' },
   ],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
   [
     'https://example.3rin.net/Admin/img/BlogHeader_Logo.png',
     'banner',
@@ -83,7 +92,7 @@ const refusedAnyHostPageValues: Array<string> = [
 describe('shinobi', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(shinobi.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(shinobi, [value, expected], false)
     })
 
     it('should return undefined for an entry page', () => {
@@ -132,6 +141,12 @@ describe('shinobi', () => {
       const value = 'https://example.com/RSS/'
 
       expect(shinobi.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(shinobi, [value, expected], true)
+      })
     })
   })
 
@@ -259,11 +274,11 @@ describe('shinobi', () => {
 
   describe('getMainFeedUrl', () => {
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [shinobi])).toBe(expected)
+      expectMainFeedUrl(shinobi, [value, expected], false)
     })
 
     it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      expect(getMainFeedUrl(value, [shinobi])).toBe(value)
+      expectMainFeedUrl(shinobi, [value, value], false)
     })
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
@@ -276,14 +291,17 @@ describe('shinobi', () => {
 
       expect(getMainFeedUrl(value, [shinobi])).toBe(expected)
     })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainFeedUrl(shinobi, [value, expected], true)
+      })
+    })
   })
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = shinobi.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(shinobi.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -291,17 +309,22 @@ describe('shinobi', () => {
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = shinobi.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(shinobi.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {
       const options = { isAnyHost: true }
 
       expect(shinobi.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(shinobi.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
     })
   })
 })

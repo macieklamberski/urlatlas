@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
-import type { FeedEntry, FeedHint } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { megaphone } from './megaphone.js'
 
 const feedClaimValues: Array<string> = [
   'https://feeds.megaphone.fm/ABC1234567890',
-  'https://feeds.megaphone.fm/ABC1234567890/',
   'http://feeds.megaphone.fm/ABC1234567890',
   'https://feeds.megaphone.fm/ABC1234567890?limit=300',
   'https://feeds.megaphone.fm/example-show',
 ]
+
+const edgeFeedClaimValues: Array<string> = ['https://feeds.megaphone.fm/ABC1234567890/']
 
 const pageCases: Array<PageCase> = [
   ['https://playlist.megaphone.fm/?p=ADL1234567890', 'playlist', { showId: 'ADL1234567890' }],
@@ -20,6 +21,9 @@ const pageCases: Array<PageCase> = [
   ['https://playlist.megaphone.fm/?p=my-show', 'playlist', { showId: 'my-show' }],
   ['https://player.megaphone.fm/ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
   ['https://player.megaphone.fm/?e=ABC9876543210', 'episode', { episodeId: 'ABC9876543210' }],
+]
+
+const edgePageCases: Array<PageCase> = [
   ['https://player.megaphone.fm/ABC9876543210/', 'episode', { episodeId: 'ABC9876543210' }],
 ]
 
@@ -50,9 +54,7 @@ describe('megaphone', () => {
 
   describe('getFeedHint', () => {
     it.each(feedClaimValues)('should return the podcast hint of %s', (value) => {
-      const expected: FeedHint = { key: 'megaphone:podcast' }
-
-      expect(megaphone.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(megaphone, [value, { key: 'megaphone:podcast' }], false)
     })
 
     it('should return undefined for the feeds host root', () => {
@@ -89,6 +91,12 @@ describe('megaphone', () => {
       const value = 'https://feeds.megaphone.fm/robots.txt'
 
       expect(megaphone.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimValues)('should return the podcast hint of %s', (value) => {
+        expectFeedHint(megaphone, [value, { key: 'megaphone:podcast' }], true)
+      })
     })
   })
 
@@ -168,14 +176,17 @@ describe('megaphone', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = megaphone.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(megaphone.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(megaphone.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(megaphone.pages, [value, key, params], true)
+      })
     })
   })
 })

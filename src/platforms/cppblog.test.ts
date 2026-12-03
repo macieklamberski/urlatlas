@@ -1,35 +1,32 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { cppblog } from './cppblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['http://www.cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
   ['https://www.cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
-  ['http://cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
-  ['https://cppblog.com/alice/Rss.aspx', { key: 'cppblog:posts' }],
   ['http://www.cppblog.com/alice/CommentsRSS.aspx', { key: 'cppblog:comments' }],
   ['https://www.cppblog.com/alice/CommentsRSS.aspx', { key: 'cppblog:comments' }],
   ['http://www.cppblog.com/alice/category/5356.html/rss', { key: 'cppblog:category' }],
-  ['http://cppblog.com/alice/category/5356.html/rss', { key: 'cppblog:category' }],
   ['http://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
   ['https://www.cppblog.com/alice/favorite/1914.html/rss', { key: 'cppblog:favorites' }],
+]
+
+const edgeFeedClaimCases: Array<FeedClaimCase> = [
+  ['http://cppblog.com/alice/rss.aspx', { key: 'cppblog:posts' }],
+  ['https://cppblog.com/alice/Rss.aspx', { key: 'cppblog:posts' }],
+  ['http://cppblog.com/alice/category/5356.html/rss', { key: 'cppblog:category' }],
 ]
 
 const pageCases: Array<PageCase> = [
   ['http://www.cppblog.com/alice/', 'blog', { username: 'alice' }],
   ['http://www.cppblog.com/alice/archive/2013/06/13/34178.html', 'blog', { username: 'alice' }],
-  ['http://cppblog.com/alice/', 'blog', { username: 'alice' }],
   ['http://www.cppblog.com/AliceCode/', 'blog', { username: 'AliceCode' }],
   [
     'http://www.cppblog.com/alice/category/5356.html',
-    'category',
-    { username: 'alice', categoryId: '5356' },
-  ],
-  [
-    'http://www.cppblog.com/alice/Category/5356.html',
     'category',
     { username: 'alice', categoryId: '5356' },
   ],
@@ -39,7 +36,6 @@ const pageCases: Array<PageCase> = [
     { username: 'alice', favoriteId: '1914' },
   ],
   ['http://www.cppblog.com/alice/archive/2013/06.html', 'blog', { username: 'alice' }],
-  ['https://cppblog.com/alice/', 'blog', { username: 'alice' }],
   [
     'http://www.cppblog.com/alicecode/category/5356.html',
     'category',
@@ -47,6 +43,16 @@ const pageCases: Array<PageCase> = [
   ],
   ['http://www.cppblog.com/aliasname/', 'blog', { username: 'aliasname' }],
   ['http://www.cppblog.com/alice', 'blog', { username: 'alice' }],
+]
+
+const edgePageCases: Array<PageCase> = [
+  ['http://cppblog.com/alice/', 'blog', { username: 'alice' }],
+  [
+    'http://www.cppblog.com/alice/Category/5356.html',
+    'category',
+    { username: 'alice', categoryId: '5356' },
+  ],
+  ['https://cppblog.com/alice/', 'blog', { username: 'alice' }],
 ]
 
 const refusedPageValues: Array<string> = [
@@ -61,7 +67,7 @@ const refusedPageValues: Array<string> = [
 describe('cppblog', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(cppblog.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(cppblog, [value, expected], false)
     })
 
     it('should return undefined for a category page', () => {
@@ -129,6 +135,12 @@ describe('cppblog', () => {
       const value = 'http://www.cppblog.com/alice/favorite/boost.html/rss'
 
       expect(cppblog.feeds.getFeedHint(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
+        expectFeedHint(cppblog, [value, expected], true)
+      })
     })
   })
 
@@ -266,14 +278,17 @@ describe('cppblog', () => {
     })
 
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = cppblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(cppblog.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(cppblog.pages.readUrl(value)).toBeUndefined()
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(cppblog.pages, [value, key, params], true)
+      })
     })
   })
 })

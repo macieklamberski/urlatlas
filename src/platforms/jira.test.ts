@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jira } from './jira.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -146,11 +146,6 @@ const anyHostPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
-    'https://example.atlassian.net/Wiki/spaces/DOCS',
-    'confluence',
-    { scheme: 'https', host: 'example.atlassian.net' },
-  ],
-  [
     'https://jira.example.org/browse/ABC-1',
     'issue',
     { key: 'ABC', number: '1', scheme: 'https', host: 'jira.example.org' },
@@ -160,13 +155,7 @@ const anyHostPageCases: Array<PageCase> = [
     'project',
     { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  [
-    'https://jira.example.org/Projects/ABC',
-    'project',
-    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
-  ],
   ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
@@ -177,11 +166,6 @@ const anyHostPageCases: Array<PageCase> = [
     'https://jira.example.org/secure/Dashboard.jspa',
     'app',
     { scheme: 'https', host: 'jira.example.org' },
-  ],
-  [
-    'https://example.atlassian.net/Browse/ABC-1',
-    'issue',
-    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -209,6 +193,25 @@ const anyHostPageCases: Array<PageCase> = [
     'https://carolsoft.atlassian.net/plugins/servlet/streams?key=XWS',
     'site',
     { scheme: 'https', host: 'carolsoft.atlassian.net' },
+  ],
+]
+
+const edgeAnyHostPageCases: Array<PageCase> = [
+  [
+    'https://example.atlassian.net/Wiki/spaces/DOCS',
+    'confluence',
+    { scheme: 'https', host: 'example.atlassian.net' },
+  ],
+  [
+    'https://jira.example.org/Projects/ABC',
+    'project',
+    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
+  ],
+  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.atlassian.net/Browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
 ]
 
@@ -239,11 +242,6 @@ const rootPageCases: Array<PageCase> = [
     { scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
-    'https://example.atlassian.net/Wiki/spaces/DOCS',
-    'confluence',
-    { scheme: 'https', host: 'example.atlassian.net' },
-  ],
-  [
     'https://jira.example.org/browse/ABC-1',
     'issue',
     { key: 'ABC', number: '1', scheme: 'https', host: 'jira.example.org' },
@@ -253,13 +251,7 @@ const rootPageCases: Array<PageCase> = [
     'project',
     { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
   ],
-  [
-    'https://jira.example.org/Projects/ABC',
-    'project',
-    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
-  ],
   ['https://example.org/jira', 'app', { scheme: 'https', host: 'example.org' }],
-  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
   [
     'https://code.example.org/projects/ABC/repos/app',
     'repos',
@@ -270,11 +262,6 @@ const rootPageCases: Array<PageCase> = [
     'https://jira.example.org/secure/Dashboard.jspa',
     'app',
     { scheme: 'https', host: 'jira.example.org' },
-  ],
-  [
-    'https://example.atlassian.net/Browse/ABC-1',
-    'issue',
-    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
   ],
   [
     'https://example.atlassian.net/jira/software/projects/ABC/boards/1',
@@ -305,10 +292,29 @@ const rootPageCases: Array<PageCase> = [
   ],
 ]
 
+const edgeRootPageCases: Array<PageCase> = [
+  [
+    'https://example.atlassian.net/Wiki/spaces/DOCS',
+    'confluence',
+    { scheme: 'https', host: 'example.atlassian.net' },
+  ],
+  [
+    'https://jira.example.org/Projects/ABC',
+    'project',
+    { key: 'ABC', scheme: 'https', host: 'jira.example.org' },
+  ],
+  ['https://example.org/Jira', 'app', { scheme: 'https', host: 'example.org' }],
+  [
+    'https://example.atlassian.net/Browse/ABC-1',
+    'issue',
+    { key: 'ABC', number: '1', scheme: 'https', host: 'example.atlassian.net' },
+  ],
+]
+
 describe('jira', () => {
   describe('getFeedHint', () => {
     it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      expect(jira.feeds.getFeedHint(value)).toEqual(expected)
+      expectFeedHint(jira, [value, expected], false)
     })
 
     it('should return the site hint for an empty key', () => {
@@ -393,11 +399,11 @@ describe('jira', () => {
     })
 
     it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expect(getMainFeedUrl(value, [jira])).toBe(expected)
+      expectMainFeedUrl(jira, [value, expected], false)
     })
 
     it.each(feedMainValues)('should keep the main URL %s', (value) => {
-      expect(getMainFeedUrl(value, [jira])).toBe(value)
+      expectMainFeedUrl(jira, [value, value], false)
     })
 
     it('should return undefined for a Data Center feed', () => {
@@ -617,10 +623,7 @@ describe('jira', () => {
 
   describe('pages', () => {
     it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(jira.pages, [value, key, params], false)
     })
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -628,21 +631,13 @@ describe('jira', () => {
     })
 
     it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
+      expectRead(jira.pages, [value, key, params], false, { isAnyHost: true })
     })
 
     it.each(rootPageCases)(
       'should read %s as the %s page under its origin',
       (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
+        expectRead(jira.pages, [value, key, params], false, { base: [] })
       },
     )
 
@@ -653,6 +648,22 @@ describe('jira', () => {
 
       expect(page?.key).toBe('issue')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgeAnyHostPageCases)(
+        'should read %s as the %s page on any host',
+        (value, key, params) => {
+          expectRead(jira.pages, [value, key, params], true, { isAnyHost: true })
+        },
+      )
+
+      it.each(edgeRootPageCases)(
+        'should read %s as the %s page under its origin',
+        (value, key, params) => {
+          expectRead(jira.pages, [value, key, params], true, { base: [] })
+        },
+      )
     })
   })
 })
