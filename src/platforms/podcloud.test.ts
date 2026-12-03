@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type {
+  FeedClaimCase,
+  FeedMainUrlCase,
+  PageCase,
+  PlayerCase,
+  PlayerMainUrlCase,
+} from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { podcloud } from './podcloud.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -43,6 +49,55 @@ const refusedPageValues: Array<string> = [
   'https://a.b.lepodcast.fr/',
   'https://example.com/',
   'not-a-url',
+]
+
+const playerCases: Array<PlayerCase> = [
+  ['https://podcloud.fr/podcast/oxymut/player', 'podcast', { show: 'oxymut' }],
+  ['https://podcloud.fr/podcast/oxymut', 'podcast', { show: 'oxymut' }],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player',
+    'episode',
+    { show: 'oxymut', episode: 'oxymut-appel-au-casting' },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting',
+    'episode',
+    { show: 'oxymut', episode: 'oxymut-appel-au-casting' },
+  ],
+  [
+    'https://podcloud.fr/podcast/xv-bras-xv-jambes/episode/episode%2F23/player',
+    'episode',
+    { show: 'xv-bras-xv-jambes', episode: 'episode/23' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://www.podcloud.fr/podcast/oxymut/player', 'podcast', { show: 'oxymut' }],
+  ['https://podcloud.fr/podcast/oxymut/player/', 'podcast', { show: 'oxymut' }],
+]
+
+// A player with options can name another item, so it stays unread.
+const refusedPlayerValues: Array<string> = [
+  'https://podcloud.fr/podcast/oxymut/player/guid:6404f24035f425550919c39b',
+  'https://podcloud.fr/podcast/oxymut/player/fixed-size',
+  'https://podcloud.fr/podcast/oxymut/zzzword/oxymut-appel-au-casting/player',
+  'https://podcloud.fr/zzzword/oxymut/player',
+  'https://oec.podcloud.fr/podcast/oxymut/player',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://podcloud.fr/podcast/oxymut/player?utm_source=newsletter',
+    'https://podcloud.fr/podcast/oxymut/player',
+  ],
+  [
+    'http://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting',
+    'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://www.podcloud.fr/podcast/oxymut/player', 'https://podcloud.fr/podcast/oxymut/player'],
 ]
 
 describe('podcloud', () => {
@@ -187,6 +242,30 @@ describe('podcloud', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(podcloud.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(podcloud.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(podcloud.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(podcloud.embeds, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(podcloud.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(podcloud.embeds, [value, expected], true)
+      })
     })
   })
 })
