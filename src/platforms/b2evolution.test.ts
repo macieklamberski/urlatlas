@@ -245,6 +245,39 @@ describe('b2evolution', () => {
   })
 
   describe('readUrl', () => {
+    it('should read the last skin of a link that names it twice', () => {
+      const value = 'https://example.com/index.php?blog=2&tempskin=x&tempskin=_rss2'
+      const feed = b2evolution.feeds.readUrl(value, { isAnyHost: true })
+      const expected = {
+        scheme: 'https',
+        host: 'example.com',
+        script: 'index.php',
+        query: { blog: '2' },
+      }
+
+      expect(feed?.key).toBe('posts')
+      expect(feed?.values).toEqual(expected)
+    })
+
+    it('should read the last list of a link that names it twice', () => {
+      const value = 'https://example.com/index.php?blog=2&disp=posts&tempskin=_rss2&disp=comments'
+      const feed = b2evolution.feeds.readUrl(value, { isAnyHost: true })
+
+      expect(feed?.key).toBe('comments')
+    })
+
+    it('should return undefined for a link whose last skin is no feed', () => {
+      const value = 'https://example.com/index.php?blog=2&tempskin=_rss2&tempskin=x'
+
+      expect(b2evolution.feeds.readUrl(value, { isAnyHost: true })).toBeUndefined()
+    })
+
+    it('should return undefined for a link with no skin', () => {
+      const value = 'https://example.com/index.php?blog=2'
+
+      expect(b2evolution.feeds.readUrl(value, { isAnyHost: true })).toBeUndefined()
+    })
+
     it('should read the comments feed of a blog on any host', () => {
       const value = 'https://example.com/index.php?blog=2&tempskin=_rss2&disp=comments'
       const options = { isAnyHost: true }
