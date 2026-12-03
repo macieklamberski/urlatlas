@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { acast } from './acast.js'
@@ -10,6 +9,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.acast.com/public/shows/bob-sea-podcast', { key: 'acast:podcast' }],
@@ -117,12 +117,9 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 
 describe('acast', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = acast.feeds.readUrl(value)
-
-      expect(acast.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(acast, [value, expected], false),
+    )
 
     it('should return undefined for a show page', () => {
       const value = 'https://shows.acast.com/bob-sea-podcast'
@@ -227,12 +224,9 @@ describe('acast', () => {
       expect(getMainFeedUrl(value, [acast])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = acast.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [acast])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(acast, [value, expected], false),
+    )
 
     it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.acast.com/public/shows/alicetravels'
@@ -254,13 +248,9 @@ describe('acast', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = acast.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(acast.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(acast.pages.readUrl(value)).toBeUndefined()
@@ -268,13 +258,9 @@ describe('acast', () => {
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = acast.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
-      expect(player?.isLenientMatch).not.toBe(true)
-    })
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
+      expectRead(acast.embeds, [value, key, params], false),
+    )
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(acast.embeds.readUrl(value)).toBeUndefined()

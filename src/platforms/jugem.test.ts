@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jugem } from './jugem.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -80,12 +80,9 @@ const refusedPageValues: Array<string> = [
 
 describe('jugem', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = jugem.feeds.readUrl(value)
-
-      expect(jugem.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(jugem, [value, expected], false),
+    )
 
     it('should return undefined for a theme page', () => {
       const value = 'http://jugem.jp/theme/c12/3456/'
@@ -285,19 +282,13 @@ describe('jugem', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = jugem.feeds.readUrl(value)
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(jugem, [value, expected], false),
+    )
 
-      expect(getMainFeedUrl(value, [jugem])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = jugem.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [jugem])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(jugem, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jugem])).toBeUndefined()
@@ -311,34 +302,22 @@ describe('jugem', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value)
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(jugem.pages, [value, key, params], false),
+    )
 
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
+      expectRead(jugem.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jugem.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = jugem.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(jugem.pages, [value, key, params], true),
+      )
     })
   })
 })

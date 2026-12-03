@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { aladin } from './aladin.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://blog.aladin.co.kr/alice/rss', { key: 'aladin:posts' }],
@@ -101,12 +101,9 @@ const refusedPageValues: Array<string> = [
 
 describe('aladin', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = aladin.feeds.readUrl(value)
-
-      expect(aladin.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(aladin, [value, expected], false),
+    )
 
     it('should return undefined for a blog page', () => {
       const value = 'https://blog.aladin.co.kr/alice'
@@ -219,12 +216,9 @@ describe('aladin', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = aladin.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [aladin])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(aladin, [value, expected], false),
+    )
 
     it('should keep a posts feed already on its main URL', () => {
       const value = 'https://blog.aladin.co.kr/alice/rss'
@@ -263,9 +257,9 @@ describe('aladin', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [aladin])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(aladin, [value, expected], true),
+      )
     })
   })
 
@@ -278,25 +272,18 @@ describe('aladin', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = aladin.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(aladin.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(aladin.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = aladin.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(aladin.pages, [value, key, params], true),
+      )
     })
   })
 })

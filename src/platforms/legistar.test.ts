@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { legistar } from './legistar.js'
 
 const feedClaimCases: Array<FeedClaimCase> = []
@@ -245,12 +245,9 @@ const refusedRootPageValues: Array<string> = []
 
 describe('legistar', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = legistar.feeds.readUrl(value)
-
-      expect(legistar.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(legistar, [value, expected], false),
+    )
 
     it('should return undefined for a legislation page', () => {
       const value =
@@ -327,9 +324,9 @@ describe('legistar', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(legistar.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(legistar, [value, expected], true),
+      )
     })
   })
 
@@ -550,28 +547,16 @@ describe('legistar', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(legistar.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(legistar.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)(
-      'should read %s as the %s page under its origin',
-      (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(page?.isLenientMatch).not.toBe(true)
-      },
+    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(legistar.pages, [value, key, params], false, { base: [] }),
     )
 
     it.each(refusedRootPageValues)('should return undefined for %s under its origin', (value) => {
@@ -590,22 +575,14 @@ describe('legistar', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(legistar.pages, [value, key, params], true),
+      )
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = legistar.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(legistar.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

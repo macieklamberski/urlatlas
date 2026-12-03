@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bubblelife } from './bubblelife.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://alice.bubblelife.com/rss?c=12345', { key: 'bubblelife:library' }],
@@ -164,12 +164,9 @@ const refusedPageValues: Array<string> = [
 
 describe('bubblelife', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = bubblelife.feeds.readUrl(value)
-
-      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(bubblelife, [value, expected], false),
+    )
 
     it('should return the library hint for a feed on a tenant with underscores', () => {
       const value = 'https://alice_bob.bubblelife.com/rss?c=1234567'
@@ -388,25 +385,18 @@ describe('bubblelife', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bubblelife.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(bubblelife.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bubblelife.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = bubblelife.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(bubblelife.pages, [value, key, params], true),
+      )
     })
   })
 })

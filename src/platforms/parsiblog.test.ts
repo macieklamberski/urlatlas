@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { parsiblog } from './parsiblog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -60,12 +60,9 @@ const refusedPageValues: Array<string> = [
 
 describe('parsiblog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = parsiblog.feeds.readUrl(value)
-
-      expect(parsiblog.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(parsiblog, [value, expected], false),
+    )
 
     it.each(slashlessFeedUrls)('should return undefined for %s, with no slash', (value) => {
       expect(parsiblog.feeds.getFeedHint(value)).toBeUndefined()
@@ -108,9 +105,9 @@ describe('parsiblog', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(parsiblog.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(parsiblog, [value, expected], true),
+      )
     })
   })
 
@@ -191,12 +188,9 @@ describe('parsiblog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = parsiblog.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [parsiblog])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(parsiblog, [value, expected], false),
+    )
 
     it('should keep an rss feed already on its main URL', () => {
       const value = 'http://alice.parsiblog.com/rss/'
@@ -231,25 +225,18 @@ describe('parsiblog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = parsiblog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(parsiblog.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(parsiblog.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = parsiblog.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(parsiblog.pages, [value, key, params], true),
+      )
     })
   })
 })

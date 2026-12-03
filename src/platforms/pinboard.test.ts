@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { pinboard } from './pinboard.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -99,12 +99,9 @@ const refusedPageValues: Array<string> = ['https://example.com/u:alice/', 'not-a
 
 describe('pinboard', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = pinboard.feeds.readUrl(value)
-
-      expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(pinboard, [value, expected], false),
+    )
 
     it('should return undefined for a user page', () => {
       const value = 'https://pinboard.in/u:alice/'
@@ -161,9 +158,9 @@ describe('pinboard', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(pinboard.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(pinboard, [value, expected], true),
+      )
     })
   })
 
@@ -307,12 +304,9 @@ describe('pinboard', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = pinboard.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [pinboard])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(pinboard, [value, expected], false),
+    )
 
     it('should keep a feed already on its main URL', () => {
       const value = 'https://feeds.pinboard.in/rss/u:alice/'
@@ -327,20 +321,16 @@ describe('pinboard', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [pinboard])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(pinboard, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = pinboard.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(pinboard.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pinboard.pages.readUrl(value)).toBeUndefined()
@@ -355,12 +345,9 @@ describe('pinboard', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = pinboard.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(pinboard.pages, [value, key, params], true),
+      )
     })
   })
 })

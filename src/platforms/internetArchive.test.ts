@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { internetArchive } from './internetArchive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -179,12 +179,9 @@ const refusedPageValues: Array<string> = [
 
 describe('internetArchive', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = internetArchive.feeds.readUrl(value)
-
-      expect(internetArchive.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(internetArchive, [value, expected], false),
+    )
 
     it('should return undefined for the feed of every item', () => {
       const value = 'https://archive.org/services/collection-rss.php'
@@ -242,19 +239,16 @@ describe('internetArchive', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(internetArchive.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(internetArchive, [value, expected], true),
+      )
     })
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = internetArchive.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(internetArchive, [value, expected], false),
+    )
 
     it('should keep a feed already on archive.org over https', () => {
       const value = 'https://archive.org/services/collection-rss.php?collection=example-collection'
@@ -278,9 +272,9 @@ describe('internetArchive', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [internetArchive])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(internetArchive, [value, expected], true),
+      )
     })
   })
 
@@ -400,13 +394,9 @@ describe('internetArchive', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = internetArchive.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(internetArchive.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(internetArchive.pages.readUrl(value)).toBeUndefined()
@@ -421,12 +411,9 @@ describe('internetArchive', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = internetArchive.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(internetArchive.pages, [value, key, params], true),
+      )
     })
   })
 })

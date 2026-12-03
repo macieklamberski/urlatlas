@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { cocolog } from './cocolog.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -96,12 +96,9 @@ const refusedPageValues: Array<string> = [
 
 describe('cocolog', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = cocolog.feeds.readUrl(value)
-
-      expect(cocolog.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(cocolog, [value, expected], false),
+    )
 
     it('should return undefined for a post page', () => {
       const value = 'https://example.cocolog-nifty.com/blog/2024/01/post-1a2b.html'
@@ -277,12 +274,9 @@ describe('cocolog', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = cocolog.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [cocolog])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(cocolog, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [cocolog])).toBeUndefined()
@@ -290,13 +284,9 @@ describe('cocolog', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = cocolog.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(cocolog.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(cocolog.pages.readUrl(value)).toBeUndefined()

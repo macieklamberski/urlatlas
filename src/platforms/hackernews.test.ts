@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { hackernews } from './hackernews.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -54,12 +54,9 @@ const refusedPageValues: Array<string> = [
 
 describe('hackernews', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = hackernews.feeds.readUrl(value)
-
-      expect(hackernews.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(hackernews, [value, expected], false),
+    )
 
     it('should return undefined for the Show HN page', () => {
       const value = 'https://news.ycombinator.com/show'
@@ -130,19 +127,13 @@ describe('hackernews', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = hackernews.feeds.readUrl(value)
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(hackernews, [value, expected], false),
+    )
 
-      expect(getMainFeedUrl(value, [hackernews])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = hackernews.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [hackernews])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(hackernews, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [hackernews])).toBeUndefined()
@@ -150,13 +141,9 @@ describe('hackernews', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = hackernews.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(hackernews.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(hackernews.pages.readUrl(value)).toBeUndefined()
@@ -171,12 +158,9 @@ describe('hackernews', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = hackernews.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(hackernews.pages, [value, key, params], true),
+      )
     })
   })
 })

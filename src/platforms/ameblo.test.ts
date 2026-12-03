@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { ameblo } from './ameblo.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rssblog.ameba.jp/bob6262/rss20.xml', { key: 'ameblo:posts', format: 'rss' }],
@@ -89,12 +89,9 @@ const refusedPageValues: Array<string> = [
 
 describe('ameblo', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = ameblo.feeds.readUrl(value)
-
-      expect(ameblo.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(ameblo, [value, expected], false),
+    )
 
     it('should return undefined for a blog page', () => {
       const value = 'https://ameblo.jp/bob6262/entry-12345678901.html'
@@ -211,19 +208,13 @@ describe('ameblo', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = ameblo.feeds.readUrl(value)
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(ameblo, [value, expected], false),
+    )
 
-      expect(getMainFeedUrl(value, [ameblo])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = ameblo.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [ameblo])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(ameblo, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [ameblo])).toBeUndefined()
@@ -231,13 +222,9 @@ describe('ameblo', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ameblo.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(ameblo.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ameblo.pages.readUrl(value)).toBeUndefined()
@@ -252,12 +239,9 @@ describe('ameblo', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = ameblo.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(ameblo.pages, [value, key, params], true),
+      )
     })
   })
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { gitea } from './gitea.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -488,12 +488,9 @@ const edgeRootPageCases: Array<PageCase> = [
 
 describe('gitea', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = gitea.feeds.readUrl(value)
-
-      expect(gitea.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(gitea, [value, expected], false),
+    )
 
     it('should return undefined for a user page', () => {
       const value = 'https://codeberg.org/alice'
@@ -965,47 +962,26 @@ describe('gitea', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(gitea.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(gitea.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)(
-      'should read %s as the %s page under its origin',
-      (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(page?.isLenientMatch).not.toBe(true)
-      },
+    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(gitea.pages, [value, key, params], false, { base: [] }),
     )
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(gitea.pages, [value, key, params], true),
+      )
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = gitea.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) => expectRead(gitea.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

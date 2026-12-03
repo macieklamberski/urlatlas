@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { wikidot } from './wikidot.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -94,12 +94,9 @@ const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('wikidot', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = wikidot.feeds.readUrl(value)
-
-      expect(wikidot.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(wikidot, [value, expected], false),
+    )
 
     it.each(feedCustomDomainCases)('should return undefined for %s on a custom domain', (value) => {
       expect(wikidot.feeds.getFeedHint(value)).toBeUndefined()
@@ -232,12 +229,9 @@ describe('wikidot', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = wikidot.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [wikidot])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(wikidot, [value, value], false),
+    )
 
     it.each(feedUnchangedCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [wikidot])).toBeUndefined()
@@ -245,16 +239,8 @@ describe('wikidot', () => {
   })
 
   describe('pages', () => {
-    it.each(rootPageCases)(
-      'should read %s as the %s page under its origin',
-      (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = wikidot.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(page?.isLenientMatch).not.toBe(true)
-      },
+    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(wikidot.pages, [value, key, params], false, { base: [] }),
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ivoox } from './ivoox.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -119,12 +119,9 @@ const refusedPageValues: Array<string> = [
 
 describe('ivoox', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = ivoox.feeds.readUrl(value)
-
-      expect(ivoox.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(ivoox, [value, expected], false),
+    )
 
     it.each(feedUnknownLocaleValues)('should return undefined for unknown locale %s', (value) => {
       expect(ivoox.feeds.getFeedHint(value)).toBeUndefined()
@@ -155,26 +152,20 @@ describe('ivoox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(ivoox.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(ivoox, [value, expected], true),
+      )
     })
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = ivoox.feeds.readUrl(value)
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(ivoox, [value, expected], false),
+    )
 
-      expect(getMainFeedUrl(value, [ivoox])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(feedMainValues)('should keep the main URL %s', (value) => {
-      const exactRead = ivoox.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [ivoox])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainValues)('should keep the main URL %s', (value) =>
+      expectMainFeedUrl(ivoox, [value, value], false),
+    )
 
     it('should return undefined for a podcast feed under a code that names no locale', () => {
       const value = 'https://www.ivoox.com/xx/example_fg_f12345_filtro_1.xml'
@@ -183,9 +174,9 @@ describe('ivoox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [ivoox])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(ivoox, [value, expected], true),
+      )
     })
   })
 
@@ -270,13 +261,9 @@ describe('ivoox', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ivoox.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(ivoox.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ivoox.pages.readUrl(value)).toBeUndefined()
@@ -291,12 +278,9 @@ describe('ivoox', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = ivoox.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(ivoox.pages, [value, key, params], true),
+      )
     })
   })
 })

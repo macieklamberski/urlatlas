@@ -3,6 +3,7 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { omeka } from './omeka.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -167,12 +168,9 @@ const refusedRootPageValues: Array<string> = [
 
 describe('omeka', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = omeka.feeds.readUrl(value)
-
-      expect(omeka.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(omeka, [value, expected], false),
+    )
 
     it('should return undefined for an item page', () => {
       const value = 'https://alice.omeka.net/items/show/123'
@@ -462,12 +460,9 @@ describe('omeka', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = omeka.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [omeka])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(omeka, [value, expected], false),
+    )
 
     it('should keep the items feed already on its main URL', () => {
       const value = 'https://alice.omeka.net/items/browse?output=rss2'
@@ -507,14 +502,9 @@ describe('omeka', () => {
   })
 
   describe('pages', () => {
-    it.each(assetPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = omeka.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(assetPageCases)('should read %s on any host as the %s page', (value, key, params) =>
+      expectRead(omeka.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it.each(rootPageCases)('should read %s under its root as the %s page', (value, key, params) => {
       const options = {

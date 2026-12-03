@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { phpbb } from './phpbb.js'
 
 const feedValues: Array<string> = [
@@ -312,14 +312,9 @@ describe('phpbb', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = phpbb.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(phpbb.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it('should read a topic page under the base given', () => {
       const value = 'http://www.example.com/community/viewtopic.php?t=345'
@@ -358,13 +353,9 @@ describe('phpbb', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const options = { isAnyHost: true }
-        const page: UrlMatch<string, UrlRow> | undefined = phpbb.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(phpbb.pages, [value, key, params], true, { isAnyHost: true }),
+      )
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { medium } from './medium.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -174,12 +174,9 @@ const refusedPageValues: Array<string> = [
 
 describe('medium', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = medium.feeds.readUrl(value)
-
-      expect(medium.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(medium, [value, expected], false),
+    )
 
     it('should return the posts hint and not the publication hint for a feed under an @ name', () => {
       const value = 'https://medium.com/feed/@carol'
@@ -268,9 +265,9 @@ describe('medium', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(medium.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(medium, [value, expected], true),
+      )
     })
   })
 
@@ -413,26 +410,17 @@ describe('medium', () => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = medium.feeds.readUrl(value)
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(medium, [value, expected], false),
+    )
 
-      expect(getMainFeedUrl(value, [medium])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(medium, [value, value], false),
+    )
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = medium.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [medium])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(tenantFeedUrls)('should keep the subdomain feed %s', (value) => {
-      const exactRead = medium.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [medium])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(tenantFeedUrls)('should keep the subdomain feed %s', (value) =>
+      expectMainFeedUrl(medium, [value, value], false),
+    )
 
     it.each(feedTrailingSlashUrls)('should return undefined for %s, a trailing slash', (value) => {
       expect(getMainFeedUrl(value, [medium])).toBeUndefined()
@@ -461,32 +449,25 @@ describe('medium', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [medium])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(medium, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = medium.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(medium.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(medium.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = medium.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(medium.pages, [value, key, params], true),
+      )
     })
   })
 

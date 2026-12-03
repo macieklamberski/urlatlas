@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { libsyn } from './libsyn.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -78,12 +78,9 @@ const refusedPageValues: Array<string> = [
 
 describe('libsyn', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = libsyn.feeds.readUrl(value)
-
-      expect(libsyn.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(libsyn, [value, expected], false),
+    )
 
     it('should return undefined for a podcast page', () => {
       const value = 'https://alice.libsyn.com/website'
@@ -170,9 +167,9 @@ describe('libsyn', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(libsyn.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(libsyn, [value, expected], true),
+      )
     })
   })
 
@@ -287,12 +284,9 @@ describe('libsyn', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = libsyn.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [libsyn])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(libsyn, [value, expected], false),
+    )
 
     it('should keep a show feed already on its main URL', () => {
       const value = 'https://feeds.libsyn.com/12345/rss'
@@ -339,13 +333,9 @@ describe('libsyn', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = libsyn.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(libsyn.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(libsyn.pages.readUrl(value)).toBeUndefined()

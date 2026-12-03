@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bitchute } from './bitchute.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimUrls = [
   'https://api.bitchute.com/feeds/rss/channel/alicechannel/',
@@ -161,12 +161,9 @@ describe('bitchute', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = bitchute.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [bitchute])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(bitchute, [value, expected], false),
+    )
 
     it('should keep a feed already on the api host', () => {
       const value = 'https://api.bitchute.com/feeds/rss/channel/alicechannel/'
@@ -181,20 +178,16 @@ describe('bitchute', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [bitchute])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(bitchute, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = bitchute.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(bitchute.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(bitchute.pages.readUrl(value)).toBeUndefined()
@@ -209,12 +202,9 @@ describe('bitchute', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = bitchute.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(bitchute.pages, [value, key, params], true),
+      )
     })
   })
 

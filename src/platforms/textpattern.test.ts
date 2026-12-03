@@ -3,6 +3,7 @@ import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { textpattern } from './textpattern.js'
 
 const feedValues: Array<string> = [
@@ -343,14 +344,9 @@ describe('textpattern', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(textpattern.pages, [value, key, params], false, { base: [] }),
+    )
 
     it('should read a page under a site root on a sub-path', () => {
       const value = 'https://example.com/blog/articles/1/hello'
@@ -389,16 +385,8 @@ describe('textpattern', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = textpattern.pages.readUrl(
-            value,
-            options,
-          )
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(textpattern.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

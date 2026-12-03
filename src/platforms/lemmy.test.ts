@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { lemmy } from './lemmy.js'
 
 const feedValues: Array<string> = [
@@ -440,14 +440,9 @@ describe('lemmy', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = lemmy.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
+      expectRead(lemmy.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it.each(refusedPageValues)(
       'should return undefined for %s, which names no platform',

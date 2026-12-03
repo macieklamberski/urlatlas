@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogspot } from './blogspot.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://example.blogspot.com/feeds/posts/default', { key: 'blogspot:posts', format: 'atom' }],
@@ -375,12 +376,9 @@ describe('blogspot', () => {
       expect(blogspot.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = blogspot.feeds.readUrl(value)
-
-      expect(blogspot.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(blogspot, [value, expected], false),
+    )
 
     it('should return undefined for a feed on the apex', () => {
       const value = 'https://blogspot.com/feeds/posts/default'
@@ -575,12 +573,9 @@ describe('blogspot', () => {
       expect(getMainFeedUrl(value, [blogspot])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = blogspot.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [blogspot])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(blogspot, [value, expected], false),
+    )
 
     it('should keep a feed already on blogspot.com over https', () => {
       const value = 'https://example.blogspot.com/feeds/posts/default'
@@ -646,26 +641,17 @@ describe('blogspot', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(blogspot.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(blogspot.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = blogspot.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
+      expectRead(blogspot.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it.each(refusedAnyHostPageValues)('should return undefined on any host for %s', (value) => {
       const options = { isAnyHost: true }

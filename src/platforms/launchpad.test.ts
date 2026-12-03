@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { launchpad } from './launchpad.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -139,12 +139,9 @@ describe('launchpad', () => {
   })
 
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = launchpad.feeds.readUrl(value)
-
-      expect(launchpad.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(launchpad, [value, expected], false),
+    )
 
     it('should return undefined for a project page', () => {
       const value = 'https://launchpad.net/example'
@@ -319,12 +316,9 @@ describe('launchpad', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should keep %s', (value) => {
-      const exactRead = launchpad.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [launchpad])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should keep %s', (value) =>
+      expectMainFeedUrl(launchpad, [value, value], false),
+    )
 
     it('should return undefined for a project page', () => {
       const value = 'https://launchpad.net/example'
@@ -334,13 +328,9 @@ describe('launchpad', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = launchpad.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(launchpad.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(launchpad.pages.readUrl(value)).toBeUndefined()
@@ -355,12 +345,9 @@ describe('launchpad', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = launchpad.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(launchpad.pages, [value, key, params], true),
+      )
     })
   })
 })

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectMainFeedUrl, expectRead } from './cases.js'
 import { kktix } from './kktix.js'
 
 const feedClaimValues: Array<string> = [
@@ -202,12 +202,9 @@ describe('kktix', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
-      const exactRead = kktix.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [kktix])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) =>
+      expectMainFeedUrl(kktix, [value, expected], false),
+    )
 
     it('should keep the main events feed', () => {
       const value = 'https://example.kktix.cc/events.atom'
@@ -223,13 +220,9 @@ describe('kktix', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = kktix.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(kktix.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(kktix.pages.readUrl(value)).toBeUndefined()

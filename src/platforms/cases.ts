@@ -1,5 +1,7 @@
-import type { UrlValue } from 'urlmason'
-import type { FeedHint } from '../types.js'
+import { expect } from 'bun:test'
+import type { UrlReadOptions, UrlValue } from 'urlmason'
+import type { FeedHint, Platform } from '../types.js'
+import { getMainFeedUrl } from '../utils/feeds.js'
 
 // A feed URL and the hint its table gives it.
 export type FeedClaimCase = [url: string, hint: FeedHint]
@@ -15,3 +17,52 @@ export type PlayerCase = [url: string, key: string, params: Record<string, UrlVa
 
 // A player URL and the main URL it is rewritten to.
 export type PlayerMainUrlCase = [url: string, mainUrl: string]
+
+type ReadTable = Pick<Platform['pages'], 'readUrl'>
+
+// A test asserts a table fact, a URL spelled as its row's template writes it, with
+// `isLenientMatch` false, and an edge spelling, one read only through a lenient mark, with true.
+
+// The hint a platform gives a feed URL, and whether its feed table reads it through a mark.
+export const expectFeedHint = (
+  platform: Platform,
+  [url, hint]: FeedClaimCase,
+  isLenientMatch: boolean,
+): void => {
+  const feed = platform.feeds.readUrl(url)
+  const result = {
+    hint: platform.feeds.getFeedHint(url),
+    isLenientMatch: feed?.isLenientMatch ?? false,
+  }
+
+  expect(result).toEqual({ hint, isLenientMatch })
+}
+
+// The main URL a platform writes for a feed URL, and whether its feed table reads it through a
+// mark.
+export const expectMainFeedUrl = (
+  platform: Platform,
+  [url, mainUrl]: FeedMainUrlCase,
+  isLenientMatch: boolean,
+): void => {
+  const feed = platform.feeds.readUrl(url)
+  const result = {
+    mainUrl: getMainFeedUrl(url, [platform]),
+    isLenientMatch: feed?.isLenientMatch ?? false,
+  }
+
+  expect(result).toEqual({ mainUrl, isLenientMatch })
+}
+
+// The row a table reads a page or player URL with, its values, and whether it reads the URL
+// through a mark.
+export const expectRead = (
+  table: ReadTable,
+  [url, key, params]: PageCase,
+  isLenientMatch: boolean,
+  options?: UrlReadOptions,
+): void => {
+  const read = table.readUrl(url, options)
+
+  expect(read).toEqual(expect.objectContaining({ key, values: params, isLenientMatch }))
+}

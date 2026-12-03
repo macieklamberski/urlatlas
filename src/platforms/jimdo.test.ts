@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jimdo } from './jimdo.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -38,12 +38,9 @@ const refusedPageValues: Array<string> = [
 
 describe('jimdo', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = jimdo.feeds.readUrl(value)
-
-      expect(jimdo.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(jimdo, [value, expected], false),
+    )
 
     it('should return undefined for a blog page on a site subdomain', () => {
       const value = 'https://example.jimdofree.com/blog/'
@@ -152,12 +149,9 @@ describe('jimdo', () => {
       expect(getMainFeedUrl(value, [jimdo])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = jimdo.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [jimdo])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(jimdo, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [jimdo])).toBeUndefined()
@@ -165,14 +159,9 @@ describe('jimdo', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jimdo.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
+      expectRead(jimdo.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { isAnyHost: true }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl } from './cases.js'
 import { statuspage } from './statuspage.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -27,12 +28,9 @@ const feedLeftAloneUrls = [
 
 describe('statuspage', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = statuspage.feeds.readUrl(value)
-
-      expect(statuspage.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(statuspage, [value, expected], false),
+    )
 
     it('should return undefined for a page on a status page subdomain', () => {
       const value = 'https://example.statuspage.io/incidents/abc123def456'
@@ -77,9 +75,9 @@ describe('statuspage', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(statuspage.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(statuspage, [value, expected], true),
+      )
     })
   })
 
@@ -145,12 +143,9 @@ describe('statuspage', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = statuspage.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [statuspage])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(statuspage, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [statuspage])).toBeUndefined()

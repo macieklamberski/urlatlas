@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { wix } from './wix.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -74,12 +74,9 @@ const refusedPageValues: Array<string> = [
 
 describe('wix', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = wix.feeds.readUrl(value)
-
-      expect(wix.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(wix, [value, expected], false),
+    )
 
     it('should return undefined for a page of a free site', () => {
       const value = 'https://alice.wixsite.com/mysite/post/hello'
@@ -233,12 +230,9 @@ describe('wix', () => {
       expect(getMainFeedUrl(value, [wix])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = wix.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [wix])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(wix, [value, expected], false),
+    )
 
     it('should keep a blog feed already on its main URL', () => {
       const value = 'https://alice.wixsite.com/mysite/blog-feed.xml'
@@ -266,26 +260,17 @@ describe('wix', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(wix.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wix.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = wix.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s on any host as the %s page', (value, key, params) =>
+      expectRead(wix.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it('should return undefined for an account host on any host', () => {
       const value = 'https://alice.wixsite.com/'

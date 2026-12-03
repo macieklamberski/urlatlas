@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedMainUrlCase, PageCase } from './cases.js'
+import { expectMainFeedUrl, expectRead } from './cases.js'
 import { webtoons } from './webtoons.js'
 
 const feedClaimValues: Array<string> = [
@@ -314,12 +314,9 @@ describe('webtoons', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) => {
-      const exactRead = webtoons.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [webtoons])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should return the main URL of %s', (value, expected) =>
+      expectMainFeedUrl(webtoons, [value, expected], false),
+    )
 
     it('should keep the main feed of a series', () => {
       const value = 'https://www.webtoons.com/en/challenge/example-series/rss?title_no=97265'
@@ -340,20 +337,16 @@ describe('webtoons', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should return the main URL of %s', (value, expected) => {
-        expect(getMainFeedUrl(value, [webtoons])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should return the main URL of %s', (value, expected) =>
+        expectMainFeedUrl(webtoons, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = webtoons.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(webtoons.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(webtoons.pages.readUrl(value)).toBeUndefined()
@@ -368,12 +361,9 @@ describe('webtoons', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = webtoons.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(webtoons.pages, [value, key, params], true),
+      )
     })
   })
 })

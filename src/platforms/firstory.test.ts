@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { firstory } from './firstory.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -55,12 +55,9 @@ const refusedPageValues: Array<string> = [
 
 describe('firstory', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = firstory.feeds.readUrl(value)
-
-      expect(firstory.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(firstory, [value, expected], false),
+    )
 
     it('should return undefined for a show page', () => {
       const value = 'https://open.firstory.me/user/example'
@@ -143,12 +140,9 @@ describe('firstory', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = firstory.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [firstory])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(firstory, [value, expected], false),
+    )
 
     it('should keep a show feed already on its main URL', () => {
       const value = 'https://feed.firstory.me/rss/user/ckabcdefgh0123456789klmno'
@@ -164,13 +158,9 @@ describe('firstory', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = firstory.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(firstory.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(firstory.pages.readUrl(value)).toBeUndefined()

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { jira } from './jira.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -313,12 +313,9 @@ const edgeRootPageCases: Array<PageCase> = [
 
 describe('jira', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = jira.feeds.readUrl(value)
-
-      expect(jira.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(jira, [value, expected], false),
+    )
 
     it('should return the site hint for an empty key', () => {
       const value = 'https://acme.atlassian.net/activity?key='
@@ -401,19 +398,13 @@ describe('jira', () => {
       expect(getMainFeedUrl(value, [jira])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = jira.feeds.readUrl(value)
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(jira, [value, expected], false),
+    )
 
-      expect(getMainFeedUrl(value, [jira])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(feedMainValues)('should keep the main URL %s', (value) => {
-      const exactRead = jira.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [jira])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainValues)('should keep the main URL %s', (value) =>
+      expectMainFeedUrl(jira, [value, value], false),
+    )
 
     it('should return undefined for a Data Center feed', () => {
       const value = 'https://jira.example.org/plugins/servlet/streams?key=ABC'
@@ -631,37 +622,20 @@ describe('jira', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(jira.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(jira.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
+      expectRead(jira.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(rootPageCases)(
-      'should read %s as the %s page under its origin',
-      (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(page?.isLenientMatch).not.toBe(true)
-      },
+    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(jira.pages, [value, key, params], false, { base: [] }),
     )
 
     it('should read a capitalized route word as a lenient match', () => {
@@ -676,24 +650,13 @@ describe('jira', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) => {
-          const options = { isAnyHost: true }
-          const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(jira.pages, [value, key, params], true, { isAnyHost: true }),
       )
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = jira.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) => expectRead(jira.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

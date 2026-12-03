@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { isProgrammer } from './isProgrammer.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -92,12 +92,9 @@ const refusedPageValues: Array<string> = [
 
 describe('isProgrammer', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = isProgrammer.feeds.readUrl(value)
-
-      expect(isProgrammer.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(isProgrammer, [value, expected], false),
+    )
 
     it('should return undefined for a post page', () => {
       const value = 'http://joe.is-programmer.com/posts/17753.html'
@@ -256,12 +253,9 @@ describe('isProgrammer', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = isProgrammer.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [isProgrammer])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(isProgrammer, [value, expected], false),
+    )
 
     it('should keep a posts feed already at /feed', () => {
       const value = 'http://erin.is-programmer.com/feed'
@@ -283,13 +277,9 @@ describe('isProgrammer', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = isProgrammer.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(isProgrammer.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(isProgrammer.pages.readUrl(value)).toBeUndefined()
@@ -304,12 +294,9 @@ describe('isProgrammer', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = isProgrammer.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(isProgrammer.pages, [value, key, params], true),
+      )
     })
   })
 })

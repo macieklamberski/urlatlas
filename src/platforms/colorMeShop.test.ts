@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { colorMeShop } from './colorMeShop.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -35,12 +35,9 @@ const refusedPageValues: Array<string> = [
 
 describe('colorMeShop', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = colorMeShop.feeds.readUrl(value)
-
-      expect(colorMeShop.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(colorMeShop, [value, expected], false),
+    )
 
     it('should return undefined for a product page', () => {
       const value = 'https://example.shop-pro.jp/?pid=12345'
@@ -196,13 +193,9 @@ describe('colorMeShop', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = colorMeShop.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(colorMeShop.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(colorMeShop.pages.readUrl(value)).toBeUndefined()

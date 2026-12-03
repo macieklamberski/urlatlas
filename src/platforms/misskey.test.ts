@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { misskey } from './misskey.js'
 
 const feedValues: Array<string> = [
@@ -225,14 +225,9 @@ describe('misskey', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(misskey.pages, [value, key, params], false, { base: [] }),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
@@ -252,13 +247,7 @@ describe('misskey', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = misskey.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) => expectRead(misskey.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

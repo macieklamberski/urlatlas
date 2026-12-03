@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedFormat, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { wordpress } from './wordpress.js'
 
 const feedSiteValues: Array<string> = [
@@ -745,12 +745,9 @@ describe('wordpress', () => {
       expect(wordpress.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = wordpress.feeds.readUrl(value)
-
-      expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(wordpress, [value, expected], false),
+    )
 
     it('should return the tag hint for the feed of the tag named feed', () => {
       const value = 'https://example.wordpress.com/tag/feed/feed/'
@@ -973,9 +970,9 @@ describe('wordpress', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(wordpress.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(wordpress, [value, expected], true),
+      )
     })
   })
 
@@ -1391,29 +1388,18 @@ describe('wordpress', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) => {
-      const exactRead = wordpress.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should rewrite %s to %s', (value, expected) =>
+      expectMainFeedUrl(wordpress, [value, expected], false),
+    )
 
     it.each(feedRssPathCases)(
       'should rewrite the /feed/rss/ spelling %s to %s',
-      (value, expected) => {
-        const exactRead = wordpress.feeds.readUrl(value)
-
-        expect(getMainFeedUrl(value, [wordpress])).toBe(expected)
-        expect(exactRead?.isLenientMatch).not.toBe(true)
-      },
+      (value, expected) => expectMainFeedUrl(wordpress, [value, expected], false),
     )
 
-    it.each(feedMainSpellings)('should keep the main spelling %s', (value) => {
-      const exactRead = wordpress.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [wordpress])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainSpellings)('should keep the main spelling %s', (value) =>
+      expectMainFeedUrl(wordpress, [value, value], false),
+    )
 
     it('should keep the http scheme of a tenant', () => {
       const value = 'http://example.unblog.fr/?feed=rss2'
@@ -1450,13 +1436,9 @@ describe('wordpress', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wordpress.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(wordpress.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wordpress.pages.readUrl(value)).toBeUndefined()
@@ -1487,12 +1469,9 @@ describe('wordpress', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = wordpress.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(wordpress.pages, [value, key, params], true),
+      )
     })
   })
 })

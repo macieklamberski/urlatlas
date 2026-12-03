@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { ucoz } from './ucoz.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -124,12 +124,9 @@ const edgeRootPageCases: Array<PageCase> = [
 
 describe('ucoz', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = ucoz.feeds.readUrl(value)
-
-      expect(ucoz.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(ucoz, [value, expected], false),
+    )
 
     it('should return undefined for a module page', () => {
       const value = 'https://example.ucoz.ru/news/'
@@ -198,9 +195,9 @@ describe('ucoz', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(ucoz.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(ucoz, [value, expected], true),
+      )
     })
   })
 
@@ -356,28 +353,16 @@ describe('ucoz', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(ucoz.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(ucoz.pages.readUrl(value)).toBeUndefined()
     })
 
-    it.each(rootPageCases)(
-      'should read %s as the %s page under its origin',
-      (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(page?.isLenientMatch).not.toBe(true)
-      },
+    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(ucoz.pages, [value, key, params], false, { base: [] }),
     )
 
     it('should read a capitalized route word as a lenient match', () => {
@@ -390,22 +375,13 @@ describe('ucoz', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(ucoz.pages, [value, key, params], true),
+      )
 
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = ucoz.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) => expectRead(ucoz.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

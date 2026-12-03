@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { spip } from './spip.js'
 
 const feedValues: Array<string> = [
@@ -238,14 +238,9 @@ describe('spip', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = spip.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
+      expectRead(spip.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it('should read an article of letters as no article', () => {
       const value = 'https://example.org/spip.php?page=article&id_article=latest'
@@ -264,13 +259,8 @@ describe('spip', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) => {
-          const options = { isAnyHost: true }
-          const page: UrlMatch<string, UrlRow> | undefined = spip.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(spip.pages, [value, key, params], true, { isAnyHost: true }),
       )
     })
   })

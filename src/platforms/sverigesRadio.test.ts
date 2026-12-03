@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { sverigesRadio } from './sverigesRadio.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -65,12 +65,9 @@ const refusedPageValues: Array<string> = [
 
 describe('sverigesRadio', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = sverigesRadio.feeds.readUrl(value)
-
-      expect(sverigesRadio.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(sverigesRadio, [value, expected], false),
+    )
 
     it('should return undefined for a program page', () => {
       const value = 'https://sverigesradio.se/example-program'
@@ -258,12 +255,9 @@ describe('sverigesRadio', () => {
       expect(getMainFeedUrl(value, [sverigesRadio])).toBeUndefined()
     })
 
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = sverigesRadio.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [sverigesRadio])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(sverigesRadio, [value, expected], false),
+    )
 
     it('should keep a program feed already on its main URL', () => {
       const value = 'https://api.sr.se/api/rss/program/12345'
@@ -327,13 +321,9 @@ describe('sverigesRadio', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = sverigesRadio.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(sverigesRadio.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(sverigesRadio.pages.readUrl(value)).toBeUndefined()

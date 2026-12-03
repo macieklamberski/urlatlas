@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { substack } from './substack.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -136,12 +136,9 @@ const refusedPageValues: Array<string> = [
 
 describe('substack', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = substack.feeds.readUrl(value)
-
-      expect(substack.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(substack, [value, expected], false),
+    )
 
     it('should return undefined for a newsletter post', () => {
       const value = 'https://example.substack.com/p/some-article'
@@ -557,12 +554,9 @@ describe('substack', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = substack.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [substack])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(substack, [value, expected], false),
+    )
 
     it('should keep a newsletter feed already on its main URL', () => {
       const value = 'https://example.substack.com/feed'
@@ -614,13 +608,9 @@ describe('substack', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = substack.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(substack.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(substack.pages.readUrl(value)).toBeUndefined()

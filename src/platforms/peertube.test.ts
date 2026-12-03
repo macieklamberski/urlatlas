@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { peertube } from './peertube.js'
 
 const feedValues: Array<string> = [
@@ -250,14 +250,9 @@ describe('peertube', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(peertube.pages, [value, key, params], false, { base: [] }),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
@@ -277,13 +272,8 @@ describe('peertube', () => {
     describe('edge spellings', () => {
       it.each(edgePageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = peertube.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(peertube.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

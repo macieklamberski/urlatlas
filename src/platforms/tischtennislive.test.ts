@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { tischtennislive } from './tischtennislive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -108,12 +108,9 @@ const refusedPageValues: Array<string> = [
 
 describe('tischtennislive', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = tischtennislive.feeds.readUrl(value)
-
-      expect(tischtennislive.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(tischtennislive, [value, expected], false),
+    )
 
     it('should return undefined for an association page', () => {
       const value = 'https://musterkreis.tischtennislive.de/?L1=Ergebnisse&L2=TTStaffeln&L2P=56789'
@@ -394,12 +391,9 @@ describe('tischtennislive', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = tischtennislive.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [tischtennislive])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(tischtennislive, [value, expected], false),
+    )
 
     it('should keep a results feed already on its main URL', () => {
       const value =
@@ -442,13 +436,9 @@ describe('tischtennislive', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = tischtennislive.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(tischtennislive.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(tischtennislive.pages.readUrl(value)).toBeUndefined()

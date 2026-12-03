@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow, UrlValues } from 'urlmason'
+import type { UrlValues } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { ning } from './ning.js'
 
 type NingKey = Parameters<typeof ning.feeds.getFeedUrl>[0]
@@ -529,12 +530,9 @@ const refusedPageValues: Array<string> = ['not-a-url']
 
 describe('ning', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = ning.feeds.readUrl(value)
-
-      expect(ning.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(ning, [value, expected], false),
+    )
 
     it('should return undefined for a topic page', () => {
       const value = 'https://example.ning.com/forum/topics/tour-and-travel'
@@ -633,9 +631,9 @@ describe('ning', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(ning.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(ning, [value, expected], true),
+      )
     })
   })
 
@@ -783,12 +781,9 @@ describe('ning', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = ning.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [ning])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(ning, [value, expected], false),
+    )
 
     it('should keep a topic feed already on its main URL', () => {
       const value = 'https://example.ning.com/forum/topics/tour-and-travel?feed=yes&xn_auth=no'
@@ -837,14 +832,9 @@ describe('ning', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = ning.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(ning.pages, [value, key, params], false, { base: [] }),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { wpengine } from './wpengine.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -54,12 +54,9 @@ const refusedPageValues: Array<string> = [
 
 describe('wpengine', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the WordPress hint of %s', (value, expected) => {
-      const exactRead = wpengine.feeds.readUrl(value)
-
-      expect(wpengine.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the WordPress hint of %s', (value, expected) =>
+      expectFeedHint(wpengine, [value, expected], false),
+    )
 
     it('should return undefined for a plugin feed under the feed path', () => {
       const value = 'https://example.wpengine.com/feed/podcast/'
@@ -154,25 +151,18 @@ describe('wpengine', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = wpengine.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(wpengine.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(wpengine.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = wpengine.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(wpengine.pages, [value, key, params], true),
+      )
     })
   })
 })

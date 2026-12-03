@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { pchome } from './pchome.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -82,12 +82,9 @@ const refusedPageValues: Array<string> = [
 
 describe('pchome', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = pchome.feeds.readUrl(value)
-
-      expect(pchome.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(pchome, [value, expected], false),
+    )
 
     it('should return undefined for a paper page', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123'
@@ -201,12 +198,9 @@ describe('pchome', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = pchome.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [pchome])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(pchome, [value, expected], false),
+    )
 
     it('should keep a posts feed already on its main URL', () => {
       const value = 'https://mypaper.pchome.com.tw/carol123/rss'
@@ -249,13 +243,9 @@ describe('pchome', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = pchome.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(pchome.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(pchome.pages.readUrl(value)).toBeUndefined()

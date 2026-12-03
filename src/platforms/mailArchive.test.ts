@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { mailArchive } from './mailArchive.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -98,12 +98,9 @@ const refusedPageValues: Array<string> = [
 
 describe('mailArchive', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = mailArchive.feeds.readUrl(value)
-
-      expect(mailArchive.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(mailArchive, [value, expected], false),
+    )
 
     it('should return undefined for a message page of a list', () => {
       const value = 'https://www.mail-archive.com/alice@example.org/msg1.html'
@@ -252,12 +249,9 @@ describe('mailArchive', () => {
       expect(getMainFeedUrl(value, [mailArchive])).toBeUndefined()
     })
 
-    it.each(feedUnchangedValues)('should keep %s', (value) => {
-      const exactRead = mailArchive.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [mailArchive])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedUnchangedValues)('should keep %s', (value) =>
+      expectMainFeedUrl(mailArchive, [value, value], false),
+    )
 
     it('should return undefined for a feed path on another host', () => {
       const value = 'http://example.com/alice@example.org/maillist.xml'
@@ -267,13 +261,9 @@ describe('mailArchive', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = mailArchive.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(mailArchive.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(mailArchive.pages.readUrl(value)).toBeUndefined()

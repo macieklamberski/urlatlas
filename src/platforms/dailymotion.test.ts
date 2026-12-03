@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FaviconEntry, FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type {
@@ -9,6 +8,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { dailymotion } from './dailymotion.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -156,12 +156,9 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
 
 describe('dailymotion', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = dailymotion.feeds.readUrl(value)
-
-      expect(dailymotion.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(dailymotion, [value, expected], false),
+    )
 
     it('should return the videos hint for a user feed with an underscore', () => {
       const value = 'https://www.dailymotion.com/rss/bob_official'
@@ -466,12 +463,9 @@ describe('dailymotion', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = dailymotion.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(dailymotion, [value, expected], false),
+    )
 
     it('should keep the videos feed itself', () => {
       const value = 'https://www.dailymotion.com/rss/alicetv'
@@ -504,20 +498,16 @@ describe('dailymotion', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [dailymotion])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(dailymotion, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = dailymotion.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(dailymotion.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(dailymotion.pages.readUrl(value)).toBeUndefined()
@@ -532,23 +522,16 @@ describe('dailymotion', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = dailymotion.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(dailymotion.pages, [value, key, params], true),
+      )
     })
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = dailymotion.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
-      expect(player?.isLenientMatch).not.toBe(true)
-    })
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
+      expectRead(dailymotion.embeds, [value, key, params], false),
+    )
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(dailymotion.embeds.readUrl(value)).toBeUndefined()
@@ -588,12 +571,9 @@ describe('dailymotion', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
-        const player: UrlMatch<string, UrlRow> | undefined = dailymotion.embeds.readUrl(value)
-
-        expect(player?.key).toBe(key)
-        expect(player?.values).toEqual(params)
-      })
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) =>
+        expectRead(dailymotion.embeds, [value, key, params], true),
+      )
 
       it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
         expect(dailymotion.embeds.getMainUrl(value)).toBe(expected)

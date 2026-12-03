@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { gnuboard } from './gnuboard.js'
 
 const feedValues: Array<string> = [
@@ -147,14 +147,9 @@ describe('gnuboard', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = gnuboard.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
+      expectRead(gnuboard.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it('should read a short URL under the install root given', () => {
       const value = 'https://example.com/g5/reviews/111'
@@ -195,13 +190,8 @@ describe('gnuboard', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) => {
-          const options = { isAnyHost: true }
-          const page: UrlMatch<string, UrlRow> | undefined = gnuboard.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(gnuboard.pages, [value, key, params], true, { isAnyHost: true }),
       )
     })
   })

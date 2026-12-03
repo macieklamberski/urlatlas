@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { squarespace } from './squarespace.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -302,12 +302,9 @@ const refusedAnyHostPageValues: Array<string> = [
 
 describe('squarespace', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = squarespace.feeds.readUrl(value)
-
-      expect(squarespace.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(squarespace, [value, expected], false),
+    )
 
     it.each(feedCustomDomainValues)(
       'should return undefined for %s on a custom domain',
@@ -383,9 +380,9 @@ describe('squarespace', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(squarespace.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(squarespace, [value, expected], true),
+      )
     })
   })
 
@@ -671,19 +668,13 @@ describe('squarespace', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = squarespace.feeds.readUrl(value)
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(squarespace, [value, value], false),
+    )
 
-      expect(getMainFeedUrl(value, [squarespace])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
-
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = squarespace.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [squarespace])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(squarespace, [value, expected], false),
+    )
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [squarespace])).toBeUndefined()
@@ -698,14 +689,9 @@ describe('squarespace', () => {
   })
 
   describe('pages', () => {
-    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) => {
-      const options = { isAnyHost: true }
-      const page: UrlMatch<string, UrlRow> | undefined = squarespace.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(anyHostPageCases)('should read %s as the %s page on any host', (value, key, params) =>
+      expectRead(squarespace.pages, [value, key, params], false, { isAnyHost: true }),
+    )
 
     it.each(refusedAnyHostPageValues)('should return undefined for %s on any host', (value) => {
       const options = { isAnyHost: true }
@@ -729,16 +715,8 @@ describe('squarespace', () => {
     describe('edge spellings', () => {
       it.each(edgeAnyHostPageCases)(
         'should read %s as the %s page on any host',
-        (value, key, params) => {
-          const options = { isAnyHost: true }
-          const page: UrlMatch<string, UrlRow> | undefined = squarespace.pages.readUrl(
-            value,
-            options,
-          )
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) =>
+          expectRead(squarespace.pages, [value, key, params], true, { isAnyHost: true }),
       )
     })
   })

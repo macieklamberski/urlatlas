@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buzzsprout } from './buzzsprout.js'
@@ -10,6 +9,7 @@ import type {
   PlayerCase,
   PlayerMainUrlCase,
 } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rss.buzzsprout.com/12345.rss', { key: 'buzzsprout:podcast' }],
@@ -116,12 +116,9 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 
 describe('buzzsprout', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = buzzsprout.feeds.readUrl(value)
-
-      expect(buzzsprout.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(buzzsprout, [value, expected], false),
+    )
 
     it('should return undefined for a podcast page', () => {
       const value = 'https://www.buzzsprout.com/12345'
@@ -160,9 +157,9 @@ describe('buzzsprout', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(buzzsprout.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(buzzsprout, [value, expected], true),
+      )
     })
   })
 
@@ -216,12 +213,9 @@ describe('buzzsprout', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = buzzsprout.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [buzzsprout])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(buzzsprout, [value, expected], false),
+    )
 
     it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://rss.buzzsprout.com/12345.rss'
@@ -242,43 +236,32 @@ describe('buzzsprout', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [buzzsprout])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(buzzsprout, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = buzzsprout.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(buzzsprout.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(buzzsprout.pages.readUrl(value)).toBeUndefined()
     })
 
     describe('edge spellings', () => {
-      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
-        const page: UrlMatch<string, UrlRow> | undefined = buzzsprout.pages.readUrl(value)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-      })
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) =>
+        expectRead(buzzsprout.pages, [value, key, params], true),
+      )
     })
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = buzzsprout.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
-      expect(player?.isLenientMatch).not.toBe(true)
-    })
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
+      expectRead(buzzsprout.embeds, [value, key, params], false),
+    )
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(buzzsprout.embeds.readUrl(value)).toBeUndefined()

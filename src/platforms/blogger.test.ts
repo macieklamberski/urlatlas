@@ -3,6 +3,7 @@ import type { FeedFormat, FeedHint } from '../types.js'
 import { getMainFeedUrl, getMainSiteUrl } from '../utils/feeds.js'
 import { blogger } from './blogger.js'
 import type { FeedMainUrlCase } from './cases.js'
+import { expectMainFeedUrl } from './cases.js'
 
 const feedMainUrlCases: Array<FeedMainUrlCase> = [
   [
@@ -122,12 +123,9 @@ describe('blogger', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = blogger.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [blogger])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(blogger, [value, expected], false),
+    )
 
     it('should return undefined for an alt no row lists', () => {
       const value = 'https://www.blogger.com/feeds/123/posts/default?alt=rss2'
@@ -199,9 +197,9 @@ describe('blogger', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [blogger])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(blogger, [value, expected], true),
+      )
     })
   })
 })

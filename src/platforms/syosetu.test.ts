@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { syosetu } from './syosetu.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -41,12 +41,9 @@ const refusedPageValues: Array<string> = [
 
 describe('syosetu', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = syosetu.feeds.readUrl(value)
-
-      expect(syosetu.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(syosetu, [value, expected], false),
+    )
 
     it('should return undefined for a feed without the format suffix', () => {
       const value = 'https://api.syosetu.com/writernovel/12345'
@@ -169,12 +166,9 @@ describe('syosetu', () => {
       expect(getMainFeedUrl(value, [syosetu])).toBe(expected)
     })
 
-    it.each(feedMainUrls)('should keep %s, already a main URL', (value) => {
-      const exactRead = syosetu.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [syosetu])).toBe(value)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrls)('should keep %s, already a main URL', (value) =>
+      expectMainFeedUrl(syosetu, [value, value], false),
+    )
 
     it.each(feedLeftAloneUrls)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [syosetu])).toBeUndefined()
@@ -188,13 +182,9 @@ describe('syosetu', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = syosetu.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(syosetu.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(syosetu.pages.readUrl(value)).toBeUndefined()

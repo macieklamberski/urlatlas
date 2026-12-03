@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 import { soundcloud } from './soundcloud.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -107,12 +107,9 @@ const refusedPageValues: Array<string> = [
 
 describe('soundcloud', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = soundcloud.feeds.readUrl(value)
-
-      expect(soundcloud.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(soundcloud, [value, expected], false),
+    )
 
     it('should return undefined for a user feed with a word in place of the id', () => {
       const value = 'https://feeds.soundcloud.com/users/soundcloud:users:alice/sounds.rss'
@@ -221,12 +218,9 @@ describe('soundcloud', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = soundcloud.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [soundcloud])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(soundcloud, [value, expected], false),
+    )
 
     it('should keep a tracks feed already on its main URL', () => {
       const value = 'https://feeds.soundcloud.com/users/soundcloud:users:12345/sounds.rss'
@@ -248,13 +242,9 @@ describe('soundcloud', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = soundcloud.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(soundcloud.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(soundcloud.pages.readUrl(value)).toBeUndefined()

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
+import { expectFeedHint, expectRead } from './cases.js'
 import { shopify } from './shopify.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -100,12 +100,9 @@ const refusedPageValues: Array<string> = [
 
 describe('shopify', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = shopify.feeds.readUrl(value)
-
-      expect(shopify.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(shopify, [value, expected], false),
+    )
 
     it('should return undefined for a feed under a well-formed code that names no language', () => {
       const value = 'https://example.myshopify.com/xx/blogs/news.atom'
@@ -292,16 +289,8 @@ describe('shopify', () => {
       expect(page?.isLenientMatch).toBe(true)
     })
 
-    it.each(rootPageCases)(
-      'should read %s as the %s page under its origin',
-      (value, key, params) => {
-        const options = { base: [] }
-        const page: UrlMatch<string, UrlRow> | undefined = shopify.pages.readUrl(value, options)
-
-        expect(page?.key).toBe(key)
-        expect(page?.values).toEqual(params)
-        expect(page?.isLenientMatch).not.toBe(true)
-      },
+    it.each(rootPageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(shopify.pages, [value, key, params], false, { base: [] }),
     )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
@@ -313,13 +302,7 @@ describe('shopify', () => {
     describe('edge spellings', () => {
       it.each(edgeRootPageCases)(
         'should read %s as the %s page under its origin',
-        (value, key, params) => {
-          const options = { base: [] }
-          const page: UrlMatch<string, UrlRow> | undefined = shopify.pages.readUrl(value, options)
-
-          expect(page?.key).toBe(key)
-          expect(page?.values).toEqual(params)
-        },
+        (value, key, params) => expectRead(shopify.pages, [value, key, params], true, { base: [] }),
       )
     })
   })

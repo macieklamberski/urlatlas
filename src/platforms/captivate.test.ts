@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://feeds.captivate.fm/bobcast/', { key: 'captivate:podcast' }],
@@ -78,12 +78,9 @@ const refusedPlayerValues: Array<string> = [
 
 describe('captivate', () => {
   describe('getFeedHint', () => {
-    it.each(feedClaimCases)('should return the hint of %s', (value, expected) => {
-      const exactRead = captivate.feeds.readUrl(value)
-
-      expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedClaimCases)('should return the hint of %s', (value, expected) =>
+      expectFeedHint(captivate, [value, expected], false),
+    )
 
     it('should return undefined for a show page', () => {
       const value = 'https://bobcast.captivate.fm/'
@@ -140,9 +137,9 @@ describe('captivate', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) => {
-        expect(captivate.feeds.getFeedHint(value)).toEqual(expected)
-      })
+      it.each(edgeFeedClaimCases)('should return the hint of %s', (value, expected) =>
+        expectFeedHint(captivate, [value, expected], true),
+      )
     })
   })
 
@@ -237,12 +234,9 @@ describe('captivate', () => {
   })
 
   describe('getMainFeedUrl', () => {
-    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      const exactRead = captivate.feeds.readUrl(value)
-
-      expect(getMainFeedUrl(value, [captivate])).toBe(expected)
-      expect(exactRead?.isLenientMatch).not.toBe(true)
-    })
+    it.each(feedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+      expectMainFeedUrl(captivate, [value, expected], false),
+    )
 
     it('should keep a podcast feed already on its main URL', () => {
       const value = 'https://feeds.captivate.fm/bobcast/'
@@ -257,20 +251,16 @@ describe('captivate', () => {
     })
 
     describe('edge spellings', () => {
-      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
-        expect(getMainFeedUrl(value, [captivate])).toBe(expected)
-      })
+      it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) =>
+        expectMainFeedUrl(captivate, [value, expected], true),
+      )
     })
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page', (value, key, params) => {
-      const page: UrlMatch<string, UrlRow> | undefined = captivate.pages.readUrl(value)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page', (value, key, params) =>
+      expectRead(captivate.pages, [value, key, params], false),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(captivate.pages.readUrl(value)).toBeUndefined()
@@ -278,13 +268,9 @@ describe('captivate', () => {
   })
 
   describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      const player: UrlMatch<string, UrlRow> | undefined = captivate.embeds.readUrl(value)
-
-      expect(player?.key).toBe(key)
-      expect(player?.values).toEqual(params)
-      expect(player?.isLenientMatch).not.toBe(true)
-    })
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) =>
+      expectRead(captivate.embeds, [value, key, params], false),
+    )
 
     it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
       expect(captivate.embeds.readUrl(value)).toBeUndefined()

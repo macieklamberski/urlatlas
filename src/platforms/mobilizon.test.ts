@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test'
-import type { UrlMatch, UrlRow } from 'urlmason'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
+import { expectRead } from './cases.js'
 import { mobilizon } from './mobilizon.js'
 
 const pageCases: Array<PageCase> = [
@@ -120,14 +120,9 @@ describe('mobilizon', () => {
   })
 
   describe('pages', () => {
-    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) => {
-      const options = { base: [] }
-      const page: UrlMatch<string, UrlRow> | undefined = mobilizon.pages.readUrl(value, options)
-
-      expect(page?.key).toBe(key)
-      expect(page?.values).toEqual(params)
-      expect(page?.isLenientMatch).not.toBe(true)
-    })
+    it.each(pageCases)('should read %s as the %s page under its origin', (value, key, params) =>
+      expectRead(mobilizon.pages, [value, key, params], false, { base: [] }),
+    )
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       const options = { base: [] }
