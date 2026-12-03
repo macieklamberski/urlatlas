@@ -71,9 +71,10 @@ const pageCases: Array<PageCase> = [
   [
     'https://example.com/thread-5-1-1.html',
     'site',
-    { script: 'thread-5-1-1.html', scheme: 'https', host: 'example.com' },
+    { page: 'thread-5-1-1.html', scheme: 'https', host: 'example.com' },
   ],
   ['https://example.com/bbs/', 'site', { scheme: 'https', host: 'example.com', base: ['bbs'] }],
+  ['https://example.com/bbs', 'site', { scheme: 'https', host: 'example.com', base: ['bbs'] }],
   ['https://example.com/', 'site', { scheme: 'https', host: 'example.com' }],
 ]
 
