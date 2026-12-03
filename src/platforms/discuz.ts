@@ -2,7 +2,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { digitsRegex, htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 const checks = { boardId: digitsRegex }
 
@@ -30,7 +30,10 @@ const pages = pageRows([
   { key: 'board', main: '{scheme}://{host}{/base*}/archiver/fid-{boardId}.html' },
   { key: 'board', main: '{scheme}://{host}{/base*}/archiver/?fid-{boardId}.html' },
   { key: 'site', main: '{scheme}://{host}{/base*}/archiver{/tail*}' },
-  { key: 'site', main: '{scheme}://{host}{/base*}/{script}' },
+  // The script is a PHP file. A rewritten page, as `thread-5-1-1.html`, sits in the install's
+  // folder and names no script, and a bare folder, as `/forum`, is the install itself.
+  { key: 'site', main: '{scheme}://{host}{/base*}/{script}', checks: { script: phpFileRegex } },
+  { key: 'site', main: '{scheme}://{host}{/base*}/{page}', checks: { page: htmlFileRegex } },
   { key: 'site', main: '{scheme}://{host}{/base*}/' },
 ])
 
