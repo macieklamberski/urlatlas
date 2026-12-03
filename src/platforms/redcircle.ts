@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -17,8 +18,42 @@ const pages = pageRows([
   { key: 'slug', main: '{scheme}://{host}/shows/{slug}{/tail*}' },
 ])
 
+// The loader script serves on api.podcache.net under the player's own path.
+const playerHosts = { exact: ['redcircle.com', 'api.podcache.net'] }
+
+// A player names its show and episode by uuid: `/ep/latest` renders an empty player.
+const embedChecks = { showUuid: uuidRegex, episodeUuid: uuidRegex }
+
+// An episode plays at `/embedded-player/sh/{show}/ep/{episode}` and a show at
+// `/embedded-show-webplayer/{show}`: `/embedded-show-player/sh/{show}` answers 404 on
+// redcircle.com. An episode's and a show's page name the same episode and show.
+const embeds = pageRows([
+  {
+    key: 'episode',
+    main: 'https://redcircle.com/embedded-player/sh/{showUuid}/ep/{episodeUuid}',
+    aliases: [
+      '{scheme}://{host}/embedded-player/sh/{showUuid}/ep/{episodeUuid}',
+      'https://redcircle.com/shows/{showUuid}/episodes/{episodeUuid}',
+    ],
+  },
+  {
+    key: 'show',
+    main: 'https://redcircle.com/embedded-show-webplayer/{showUuid}',
+    aliases: ['https://redcircle.com/shows/{showUuid}'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts: playerHosts,
+  checks: embedChecks,
+  isQueryKept: false,
+  lenient: { hostWww: true, trailingSlash: true },
+}
+
 export const redcircle = definePlatform({
   hosts,
   feeds: defineFeedUrls('redcircle', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
+  embeds: defineTable(embeds, embedOptions),
 })

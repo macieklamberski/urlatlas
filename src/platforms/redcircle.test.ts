@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { PageCase } from './cases.js'
-import { expectFeedHint, expectRead } from './cases.js'
+import type { PageCase, PlayerCase, PlayerMainUrlCase } from './cases.js'
+import { expectFeedHint, expectMainUrl, expectRead } from './cases.js'
 import { redcircle } from './redcircle.js'
 
 const feedClaimValues: Array<string> = [
@@ -47,6 +47,87 @@ const refusedPageValues: Array<string> = [
   'https://redcircle.com/showsx/japanese-with-alice',
   'https://redcircle.com/',
   'not-a-url',
+]
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    'episode',
+    {
+      showUuid: '638d4a39-ade6-47d8-9dd2-aa1cc5bef21a',
+      episodeUuid: 'cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    },
+  ],
+  [
+    'https://api.podcache.net/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'api.podcache.net',
+      showUuid: '638d4a39-ade6-47d8-9dd2-aa1cc5bef21a',
+      episodeUuid: 'cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    },
+  ],
+  [
+    'https://redcircle.com/shows/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/episodes/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    'episode',
+    {
+      showUuid: '638d4a39-ade6-47d8-9dd2-aa1cc5bef21a',
+      episodeUuid: 'cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    },
+  ],
+  [
+    'https://redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca?theme=dark',
+    'show',
+    { showUuid: '7bc4f231-9280-445a-a62b-b5727083ddca' },
+  ],
+  [
+    'https://redcircle.com/shows/7bc4f231-9280-445a-a62b-b5727083ddca',
+    'show',
+    { showUuid: '7bc4f231-9280-445a-a62b-b5727083ddca' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5/',
+    'episode',
+    {
+      showUuid: '638d4a39-ade6-47d8-9dd2-aa1cc5bef21a',
+      episodeUuid: 'cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/latest',
+  'https://redcircle.com/Embedded-Player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+  'https://redcircle.com/embedded-player/show/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+  'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a',
+  'https://redcircle.com/constructor/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+  'https://evil.test/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://api.podcache.net/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+    'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+  ],
+  [
+    'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5?utm_source=rss',
+    'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
+  ],
+  [
+    'https://redcircle.com/shows/7bc4f231-9280-445a-a62b-b5727083ddca',
+    'https://redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca',
+    'https://redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca',
+  ],
 ]
 
 describe('redcircle', () => {
@@ -180,6 +261,30 @@ describe('redcircle', () => {
 
       expect(page?.key).toBe('slug')
       expect(page?.isLenientMatch).toBe(true)
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(redcircle.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(redcircle.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(redcircle.embeds, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(redcircle.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(redcircle.embeds, [value, expected], true)
+      })
     })
   })
 })
