@@ -59,10 +59,12 @@ describe('podhome', () => {
       expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
     })
 
-    it('should return undefined for a podcast feed with its route in another letter case', () => {
+    it('should return the hint of a podcast feed with its route in another letter case', () => {
       const value = 'https://serve.podhome.fm/RSS/ABCDEF00-0000-4000-8000-000000000000'
 
-      expect(podhome.feeds.getFeedHint(value)).toBeUndefined()
+      const expected = { key: 'podhome:podcast' }
+
+      expect(podhome.feeds.getFeedHint(value)).toEqual(expected)
     })
   })
 

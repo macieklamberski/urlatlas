@@ -74,15 +74,10 @@ const pageCases: Array<PageCase> = [
   ],
 ]
 
-const edgePageCases: Array<PageCase> = [
-  [
-    'http://www.alice.is-programmer.com/',
-    'blog',
-    { blog: 'alice', domain: 'is-programmer.com', scheme: 'http' },
-  ],
-]
+const edgePageCases: Array<PageCase> = []
 
 const refusedPageValues: Array<string> = [
+  'http://www.alice.is-programmer.com/',
   'http://www.is-programmer.com/',
   'http://is-programmer.com/',
   'http://alice.example.com/',

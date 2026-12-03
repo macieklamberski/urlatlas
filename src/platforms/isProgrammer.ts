@@ -41,11 +41,11 @@ export const isProgrammer = definePlatform({
   feeds: defineFeedUrls('is-programmer', feeds, {
     hosts,
     checks,
-    lenient: { trailingSlash: true, tenantWww: true },
+    lenient: { trailingSlash: true, tenantWww: false },
   }),
   pages: definePageUrls(pages, {
     hosts,
     checks,
-    lenient: { textCase: true, tenantWww: true },
+    lenient: { textCase: true, tenantWww: false },
   }),
 })
