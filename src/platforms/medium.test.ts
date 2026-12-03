@@ -508,6 +508,22 @@ describe('medium', () => {
       expect(key).toBe(expected)
     })
 
+    it('should read the default avatar of a user as a placeholder', () => {
+      const value = 'https://cdn-images-1.medium.com/fit/c/150/150/1*dmbNkD5D-u45r44go_cf0g.png'
+      const expected = 'placeholder'
+      const key = medium.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
+    it('should read the default avatar as a placeholder on the image host pages link', () => {
+      const value = 'https://miro.medium.com/v2/resize:fill:96:96/1*dmbNkD5D-u45r44go_cf0g.png'
+      const expected = 'placeholder'
+      const key = medium.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should read the wordmark as a placeholder', () => {
       const value = 'https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png'
       const expected = 'placeholder'
