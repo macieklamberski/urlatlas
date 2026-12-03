@@ -1,3 +1,6 @@
+import { coerceArray } from 'trousse'
+import type { UrlMap, UrlMatch, UrlReadOptions } from 'urlmason'
+import type { FeedFormat, FeedUrlRow } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -7,58 +10,148 @@ import { digitsRegex } from '../utils/urls.js'
 const checks = { postId: digitsRegex }
 
 // An install runs on its own domain and is known only by its marker, so its feeds are built here
-// but not claimed. A feed is the blog's feed link with another skin: the base holds the folder of
-// the link, the script its file when the link names one, and the query the pairs that name the
-// blog, as `blog=2`. A post's comments feed narrows the blog's by the post's `p`, on the post's
-// link or on the blog's.
+// but not claimed, and these rows only build. A feed is the blog's feed link with another skin:
+// the base holds the folder of the link, the script its file when the link names one, and the
+// query the pairs that name the blog, as `blog=2`. A post's comments feed narrows the blog's by
+// the post's `p`, on the post's link or on the blog's.
 const feeds = feedRows([
   {
     key: 'post-comments',
     main: '{scheme}://{host}{/base*}/{script}?tempskin=_rss2&disp=comments&p={postId}{&query*}',
     format: 'rss',
+    isBuildOnly: true,
   },
   {
     key: 'post-comments',
     main: '{scheme}://{host}{/base*}/?tempskin=_rss2&disp=comments&p={postId}{&query*}',
     format: 'rss',
+    isBuildOnly: true,
   },
   {
     key: 'posts',
     main: '{scheme}://{host}{/base*}/{script}?tempskin=_rss2{&query*}',
     format: 'rss',
+    isBuildOnly: true,
   },
-  { key: 'posts', main: '{scheme}://{host}{/base*}/?tempskin=_rss2{&query*}', format: 'rss' },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}{/base*}/?tempskin=_rss2{&query*}',
+    format: 'rss',
+    isBuildOnly: true,
+  },
   {
     key: 'posts',
     main: '{scheme}://{host}{/base*}/{script}?tempskin=_atom{&query*}',
     format: 'atom',
+    isBuildOnly: true,
   },
-  { key: 'posts', main: '{scheme}://{host}{/base*}/?tempskin=_atom{&query*}', format: 'atom' },
+  {
+    key: 'posts',
+    main: '{scheme}://{host}{/base*}/?tempskin=_atom{&query*}',
+    format: 'atom',
+    isBuildOnly: true,
+  },
   {
     key: 'comments',
     main: '{scheme}://{host}{/base*}/{script}?tempskin=_rss2&disp=comments{&query*}',
     format: 'rss',
+    isBuildOnly: true,
   },
   {
     key: 'comments',
     main: '{scheme}://{host}{/base*}/?tempskin=_rss2&disp=comments{&query*}',
     format: 'rss',
+    isBuildOnly: true,
   },
   {
     key: 'comments',
     main: '{scheme}://{host}{/base*}/{script}?tempskin=_atom&disp=comments{&query*}',
     format: 'atom',
+    isBuildOnly: true,
   },
   {
     key: 'comments',
     main: '{scheme}://{host}{/base*}/?tempskin=_atom&disp=comments{&query*}',
     format: 'atom',
+    isBuildOnly: true,
   },
+  // A link is read by its whole query, which `readFeedUrl` sorts into a feed below.
+  { key: 'posts', main: '{scheme}://{host}{/base*}/{script}{?query*}', format: 'rss' },
+  { key: 'posts', main: '{scheme}://{host}{/base*}/{?query*}', format: 'rss' },
 ])
 
 const pages = pageRows([])
 
+const table = defineFeedUrls('b2evolution', feeds, { checks })
+
+// The skins of a feed and its format.
+const skinFormats: Record<string, FeedFormat> = { _rss2: 'rss', _atom: 'atom' }
+
+// A link may name `tempskin` or `disp` twice, as `?tempskin=x&tempskin=_rss2`, and b2evolution's
+// PHP reads the last copy, so the read takes the last copy of each. A query that names no feed
+// skin reads as no feed. The match comes back as the build row's, with the post as `postId` and
+// the pairs that pick the feed out of the query.
+type FeedKey = 'posts' | 'comments' | 'post-comments'
+
+const readFeedUrl = (
+  url: string,
+  options?: UrlReadOptions,
+): UrlMatch<FeedKey, FeedUrlRow> | undefined => {
+  const match = table.readUrl(url, options)
+  const query = match?.values.query as UrlMap | undefined
+
+  if (!match || !query) {
+    return
+  }
+
+  const getLast = (name: string): string | undefined => coerceArray(query[name]).at(-1)
+  const format = skinFormats[getLast('tempskin') ?? '']
+  const disp = getLast('disp')
+  const postId = getLast('p')
+
+  if (!format || (disp !== undefined && disp !== 'posts' && disp !== 'comments')) {
+    return
+  }
+
+  const commentsKey: FeedKey = postId === undefined ? 'comments' : 'post-comments'
+  const key: FeedKey = disp === 'comments' ? commentsKey : 'posts'
+
+  if (key === 'post-comments' && !digitsRegex.test(postId ?? '')) {
+    return
+  }
+
+  const isScript = match.values.script !== undefined
+  const row = table.rows.find((candidate) => {
+    return (
+      candidate.key === key &&
+      candidate.format === format &&
+      candidate.isBuildOnly &&
+      candidate.main.includes('{script}') === isScript
+    )
+  })
+  const { tempskin, disp: _disp, p, ...rest } = query
+
+  if (!row) {
+    return
+  }
+
+  const { query: _query, ...values } = match.values
+
+  const feed: UrlMatch<FeedKey, FeedUrlRow> = {
+    ...match,
+    key,
+    row,
+    values: {
+      ...values,
+      ...(Object.keys(rest).length > 0 ? { query: rest } : {}),
+      ...(key === 'post-comments' ? { postId } : {}),
+    },
+  }
+
+  return feed
+}
+
 export const b2evolution = definePlatform({
-  feeds: defineFeedUrls('b2evolution', feeds, { checks }),
+  feeds: { ...table, readUrl: readFeedUrl },
   pages: definePageUrls(pages),
 })
