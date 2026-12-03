@@ -34,6 +34,12 @@ const pageCases: Array<PageCase> = [
   ['https://www.dailymotion.com/bfmtv', 'user', { username: 'bfmtv' }],
   ['https://www.dailymotion.com/BFMTV', 'user', { username: 'BFMTV' }],
   ['https://www.dailymotion.com/playlist/x7vjjm', 'playlist', { id: 'x7vjjm' }],
+  ['https://www.dailymotion.com/video/x7tgad0', 'video', { id: 'x7tgad0' }],
+  [
+    'https://www.dailymotion.com/video/x7tgad0_some-title',
+    'video',
+    { id: 'x7tgad0', slug: 'some-title' },
+  ],
   [
     'https://www.dailymotion.com/playlist/X7VJJM_BFM-Story_bfm-story',
     'playlist',
@@ -64,13 +70,23 @@ const refusedPageValues: Array<string> = [
   'https://www.dailymotion.com/us/',
   'https://www.dailymotion.com/playlist/xdf7sa.old',
   'https://www.dailymotion.com/channel/news.tv',
-  'https://www.dailymotion.com/video/x8abc12',
   'https://example.com/bfmtv',
   'https://example.com/dailymotion',
   'not-a-url',
 ]
 
 const playerCases: Array<PlayerCase> = [
+  ['https://dai.ly/x7tgad0', 'video', { id: 'x7tgad0' }],
+  [
+    'https://dailymotion.fr/fr/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.fr', language: 'fr', id: 'x7tgad0' },
+  ],
+  [
+    'https://dailymotion.com/playlist/x6zqmk_some-playlist',
+    'playlist',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x6zqmk', slug: 'some-playlist' },
+  ],
   ['https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0', 'video', { id: 'x7tgad0' }],
   ['https://geo.dailymotion.com/player.html?video=x7tgad0', 'video', { id: 'x7tgad0' }],
   [
@@ -87,6 +103,41 @@ const playerCases: Array<PlayerCase> = [
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://www.dailymotion.com/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0' },
+  ],
+  [
+    'https://www.dailymotion.com/video/x7tgad0_some-title',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0', slug: 'some-title' },
+  ],
+  [
+    'https://www.dailymotion.com/fra/video/x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', language: 'fra', id: 'x7tgad0' },
+  ],
+  [
+    'https://www.dailymotion.com/embed?video=x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0' },
+  ],
+  [
+    'https://www.dailymotion.com/embed/?video=x7tgad0',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0' },
+  ],
+  [
+    'https://www.dailymotion.com/embed/video/x7tgad0/',
+    'video',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x7tgad0' },
+  ],
+  [
+    'https://www.dailymotion.com/playlist/x6zqmk',
+    'playlist',
+    { scheme: 'https', host: 'dailymotion.com', id: 'x6zqmk' },
+  ],
   [
     'https://www.dailymotion.com/embed/video/x7tgad0',
     'video',
@@ -130,13 +181,12 @@ const edgePlayerCases: Array<PlayerCase> = [
 ]
 
 const refusedPlayerValues: Array<string> = [
-  'https://www.dailymotion.com/video/x7tgad0',
-  'https://dai.ly/x7tgad0',
   'https://www.dailymotion.com/embed/tag/x7tgad0',
   'https://www.dailymotion.de/embed/video/x7tgad0',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://dai.ly/x7tgad0', 'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0'],
   [
     'https://geo.dailymotion.com/player.html?video=x7tgad0&startTime=42&utm_source=feed',
     'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0&startTime=42',
@@ -148,6 +198,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.dailymotion.com/video/x7tgad0_some-title?playlist=x6zqmk',
+    'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0&playlist=x6zqmk',
+  ],
   [
     'https://www.dailymotion.com/embed/video/x7tgad0',
     'https://geo.dailymotion.com/player/xpiw2.html?video=x7tgad0',

@@ -28,7 +28,9 @@ const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usernameRegex }
 
 // A share URL appends `_` and a title slug to an id, and an id has no `_`.
-const embedChecks = { language: isLocaleOrRegion, id: /^[^_]+$/ }
+const videoIdRegex = /^[^_]+$/
+
+const embedChecks = { language: isLocaleOrRegion, id: videoIdRegex }
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = feedRows([
@@ -68,6 +70,12 @@ const pages = pageRows([
     main: 'https://www.dailymotion.com/playlist/{id}{/tail*}',
     checks: { id: wordOrHyphenRegex },
   },
+  {
+    key: 'video',
+    main: 'https://www.dailymotion.com/video/{id}_{slug}',
+    checks: { id: videoIdRegex },
+  },
+  { key: 'video', main: 'https://www.dailymotion.com/video/{id}', checks: { id: videoIdRegex } },
   { key: 'search', main: 'https://www.dailymotion.com/search/{query}{/tail*}' },
   { key: 'channel', main: 'https://www.dailymotion.com/channel/{channel}{/tail*}' },
   {
@@ -106,6 +114,8 @@ const videoAltQuery = '{&startTime,loop,playlist}'
 // The embed route answers 302 to geo.dailymotion.com/player.html, which answers 403 off
 // Dailymotion's allowlist. The player id `xpiw2`, the one in Dailymotion's documentation, plays
 // anywhere. The video rows sit above the playlist rows, so a video inside a playlist is a video.
+// A video or playlist page plays the same video in a frame, and `dai.ly` answers 301 to the video
+// page. A two- or three-letter language in front of the route names the same video.
 const embeds = pageRows([
   {
     key: 'video',
@@ -118,6 +128,12 @@ const embeds = pageRows([
       `{scheme}://{host}/embed/{language}/video/{id}${videoQuery}`,
       `{scheme}://{host}/swf/{id}${videoQuery}`,
       `{scheme}://{host}/swf/video/{id}${videoQuery}`,
+      `{scheme}://{host}/embed?video={id}${videoAltQuery}`,
+      `{scheme}://{host}/video/{id}_{slug}${videoQuery}`,
+      `{scheme}://{host}/video/{id}${videoQuery}`,
+      `{scheme}://{host}/{language}/video/{id}_{slug}${videoQuery}`,
+      `{scheme}://{host}/{language}/video/{id}${videoQuery}`,
+      `https://dai.ly/{id}${videoQuery}`,
     ],
   },
   {
@@ -131,6 +147,10 @@ const embeds = pageRows([
       '{scheme}://{host}/embed/playlist/{id}',
       '{scheme}://{host}/embed/{language}/playlist/{id}_{slug}',
       '{scheme}://{host}/embed/{language}/playlist/{id}',
+      '{scheme}://{host}/playlist/{id}_{slug}',
+      '{scheme}://{host}/playlist/{id}',
+      '{scheme}://{host}/{language}/playlist/{id}_{slug}',
+      '{scheme}://{host}/{language}/playlist/{id}',
     ],
   },
 ])
@@ -140,7 +160,7 @@ const embedOptions = {
   hosts: playerHosts,
   checks: embedChecks,
   isQueryKept: false,
-  lenient: { hostWww: true },
+  lenient: { hostWww: true, trailingSlash: true },
 }
 
 export const dailymotion = definePlatform({
