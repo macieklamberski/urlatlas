@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -30,8 +31,29 @@ const pages = pageRows([
   { key: 'podcast', main: 'https://{show}.podbean.com{/tail*}' },
 ])
 
+// An episode id is hyphen-joined runs of letters and digits, as `wyvke-1aefb6c-pb`, so the route
+// words `audio` and `multi` under `/media/player/` name no episode.
+const embedChecks = { id: /^[\da-z]+(?:-[\da-z]+)+$/i }
+
+// The legacy `/media/player/{id}` answers 301 to the v2 player of the same episode.
+const embeds = pageRows([
+  {
+    key: 'episode',
+    main: 'https://www.podbean.com/player-v2/?i={id}',
+    aliases: ['https://www.podbean.com/media/player/{id}'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  checks: embedChecks,
+  isQueryKept: false,
+  lenient: { hostWww: true, trailingSlash: true },
+}
+
 export const podbean = definePlatform({
   hosts,
   feeds: defineFeedUrls('podbean', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts }),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })
