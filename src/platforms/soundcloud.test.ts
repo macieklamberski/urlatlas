@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type {
+  FeedClaimCase,
+  FeedMainUrlCase,
+  PageCase,
+  PlayerCase,
+  PlayerMainUrlCase,
+} from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { soundcloud } from './soundcloud.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -103,6 +109,224 @@ const refusedPageValues: Array<string> = [
   'https://soundcloud.com/%40alice',
   'https://example.com/alice',
   'not-a-url',
+]
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/293',
+    'track',
+    { trackId: '293' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/293',
+    'track',
+    { trackId: '293' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi-v2.soundcloud.com%2Ftracks%2F293',
+    'track',
+    { apiOrigin: 'https://api-v2.soundcloud.com', trackId: '293' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F293',
+    'track',
+    { apiOrigin: 'http://api.soundcloud.com', trackId: '293' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%253Atracks%253A293',
+    'track',
+    { apiOrigin: 'https://api.soundcloud.com', trackId: '293' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%3Atracks%3A293',
+    'track',
+    { apiOrigin: 'https://api.soundcloud.com', trackId: '293' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1973903363&secret_token=s-fBVlZAx2dIY',
+    'track',
+    { trackId: '1973903363', secret_token: 's-fBVlZAx2dIY' },
+  ],
+  [
+    'https://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F68669052',
+    'track',
+    { apiOrigin: 'http://api.soundcloud.com', trackId: '68669052', scheme: 'https' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/44018&start_track=2',
+    'playlist',
+    { playlistId: '44018', start_track: '2' },
+  ],
+  [
+    'https://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F44018',
+    'playlist',
+    { apiOrigin: 'http://api.soundcloud.com', playlistId: '44018', scheme: 'https' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/users/183',
+    'user',
+    { userId: '183' },
+  ],
+  [
+    'https://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Fusers%2F183',
+    'user',
+    { apiOrigin: 'http://api.soundcloud.com', userId: '183', scheme: 'https' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/sets/soulhack',
+    'playlist',
+    { username: 'forss', set: 'soulhack' },
+  ],
+  [
+    'https://soundcloud.com/forss/sets/soulhack',
+    'playlist',
+    { host: 'soundcloud.com', username: 'forss', set: 'soulhack', scheme: 'https' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood',
+    'track',
+    { username: 'forss', track: 'flickermood' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//www.soundcloud.com/forss/flickermood',
+    'track',
+    { pageOrigin: 'https://www.soundcloud.com', username: 'forss', track: 'flickermood' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=http%3A//m.soundcloud.com/forss/flickermood',
+    'track',
+    { pageOrigin: 'http://m.soundcloud.com', username: 'forss', track: 'flickermood' },
+  ],
+  [
+    'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Ferwtenpeller%2Fwar-of-the-worlds',
+    'track',
+    {
+      pageOrigin: 'http://soundcloud.com',
+      username: 'erwtenpeller',
+      track: 'war-of-the-worlds',
+      scheme: 'http',
+    },
+  ],
+  [
+    'https://soundcloud.com/forss/flickermood',
+    'track',
+    { host: 'soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+  ],
+  [
+    'https://www.soundcloud.com/forss/flickermood',
+    'track',
+    { host: 'www.soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+  ],
+  [
+    'https://m.soundcloud.com/forss/flickermood',
+    'track',
+    { host: 'm.soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94Qjk1b3m',
+    'track',
+    {
+      host: 'soundcloud.com',
+      username: 'porzadnyagile',
+      track: '063-ocena-stanu-zwinnosci-firmy',
+      secret_token: 's-vd94Qjk1b3m',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss',
+    'user',
+    { username: 'forss' },
+  ],
+  [
+    'https://soundcloud.com/forss',
+    'user',
+    { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://w.soundcloud.com/player?url=https%3A//api.soundcloud.com/tracks/293',
+    'track',
+    { trackId: '293' },
+  ],
+  [
+    'https://soundcloud.com/forss/flickermood/',
+    'track',
+    { host: 'soundcloud.com', username: 'forss', track: 'flickermood', scheme: 'https' },
+  ],
+  [
+    'https://soundcloud.com/forss/',
+    'user',
+    { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://w.soundcloud.com/player/?url=https%3A//example.com/x',
+  'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/abc',
+  'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/Playlists/44018',
+  'https://w.soundcloud.com/player/?url=https%3A//feeds.soundcloud.com/stream/2386923495-linear-digressions-ai.mp3',
+  'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/forss/flickermood%3Fsi%3Dabc',
+  'https://soundcloud.com/robots.txt',
+  'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94-jk1b3m',
+  'https://evil.test/player/?url=https%3A//api.soundcloud.com/tracks/293',
+  'https://w.soundcloud.com/player/',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/960916747&color=%23ff5500&auto_play=true&show_teaser=false',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/960916747',
+  ],
+  [
+    'https://w.soundcloud.com/player/?visual=true&url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F1973903363&show_artwork=true&secret_token=s-fBVlZAx2dIY',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/1973903363&secret_token=s-fBVlZAx2dIY',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi-v2.soundcloud.com%2Ftracks%2F293',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/293',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2Fsoundcloud%253Atracks%253A293',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/293',
+  ],
+  [
+    'https://w.soundcloud.com/player/?start_track=0&url=https%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F44018',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/44018&start_track=0',
+  ],
+  [
+    'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F68669052&show_comments=true',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/68669052',
+  ],
+  [
+    'https://www.soundcloud.com/forss/flickermood',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/flickermood',
+  ],
+  [
+    'https://soundcloud.com/forss/sets/soulhack',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/sets/soulhack',
+  ],
+  [
+    'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94Qjk1b3m',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy&secret_token=s-vd94Qjk1b3m',
+  ],
+  [
+    'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Ferwtenpeller%2Fwar-of-the-worlds',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/erwtenpeller/war-of-the-worlds',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://soundcloud.com/forss/flickermood/',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/flickermood',
+  ],
+  [
+    'https://w.soundcloud.com/player?url=https%3A//api.soundcloud.com/tracks/293',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/293',
+  ],
 ]
 
 describe('soundcloud', () => {
@@ -248,6 +472,37 @@ describe('soundcloud', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(soundcloud.pages.readUrl(value)).toBeUndefined()
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(soundcloud.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(soundcloud.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(soundcloud.embeds, [value, expected], false)
+    })
+
+    it('should build the widget from the values of a user page', () => {
+      const value = soundcloud.pages.readUrl('https://soundcloud.com/forss')?.values
+      const expected = 'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss'
+
+      expect(soundcloud.embeds.buildUrl('user', value)).toBe(expected)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(soundcloud.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(soundcloud.embeds, [value, expected], true)
+      })
     })
   })
 
