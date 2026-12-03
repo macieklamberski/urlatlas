@@ -23,7 +23,7 @@ const rootPageCases: Array<PageCase> = [
   [
     'https://example.org/alice/page/2',
     'blog',
-    { blog: 'alice', scheme: 'https', host: 'example.org' },
+    { blog: 'alice', page: '2', scheme: 'https', host: 'example.org' },
   ],
   ['https://example.org/page/', 'blog', { blog: 'page', scheme: 'https', host: 'example.org' }],
   [

@@ -40,9 +40,9 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.plurk.com/u/alice', 'user', { username: 'alice' }],
   ['https://www.plurk.com/m/u/alice', 'user', { username: 'alice' }],
   ['https://www.plurk.com/m/alice/friends', 'user', { username: 'alice' }],
-  ['https://www.plurk.com/p', 'user', { username: 'p' }],
+  ['https://www.plurk.com/p', 'app', {}],
   ['https://www.plurk.com/m/', 'user', { username: 'm' }],
-  ['https://www.plurk.com/u', 'user', { username: 'u' }],
+  ['https://www.plurk.com/u', 'app', {}],
 ]
 
 const refusedPageValues: Array<string> = [

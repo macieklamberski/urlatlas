@@ -20,8 +20,8 @@ const feeds = feedRows([
 ])
 
 const pages = pageRows([
-  { key: 'topic', main: '{scheme}://{host}/topics/{topic}{/tail*}' },
-  { key: 'blog', main: '{scheme}://{host}{/tail*}' },
+  { key: 'topic', main: '{scheme}://{blog}.{domain}/topics/{topic}{/tail*}' },
+  { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])
 
 const pageTable = definePageUrls(pages, { hosts })
