@@ -134,6 +134,10 @@
     "reddit:icon": false // No sample picked yet: it comes from the about.json the api rows build.
   },
   "soundcloud": {
+    "soundcloud:artwork": [
+      "https://i1.sndcdn.com/artworks-000067273316-smsiqx-t500x500.jpg",
+      "https://i1.sndcdn.com/artworks-000067273316-smsiqx-original.jpg"
+    ],
     "soundcloud:icon": [
       "https://i1.sndcdn.com/avatars-000012778523-59quu3-t500x500.jpg",
       "https://i1.sndcdn.com/avatars-000012778523-59quu3-original.png"

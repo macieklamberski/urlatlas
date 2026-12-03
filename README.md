@@ -133,7 +133,7 @@ getMainFeedUrl(substack, defaultPlatforms)
 
 ### Find a favicon
 
-A favicon row has one of three roles. `icon` is an image URL. `api` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. `placeholder` is the generic image a platform shows for an account with no picture.
+A favicon row has one of four roles. `icon` is an image URL. `api` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. `placeholder` is the generic image a platform shows for an account with no picture. `artwork` is the cover of one item, as a track's, which is no icon of its account.
 
 ```ts
 import { github, gitlab, reddit } from 'urlatlas'
