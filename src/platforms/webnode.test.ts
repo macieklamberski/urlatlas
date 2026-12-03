@@ -213,6 +213,13 @@ describe('webnode', () => {
     it.each(feedMainUrlCases)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [webnode])).toBeUndefined()
     })
+
+    it('should drop www in front of a site under http', () => {
+      const value = 'http://www.example.webnode.page/rss/all.xml'
+      const expected = 'http://example.webnode.page/rss/all.xml'
+
+      expect(getMainFeedUrl(value, [webnode])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

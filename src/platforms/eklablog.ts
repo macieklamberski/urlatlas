@@ -23,6 +23,9 @@ const pages = pageRows([
 
 export const eklablog = definePlatform({
   hosts,
-  feeds: defineFeedUrls('eklablog', feeds, { hosts, lenient: { trailingSlash: true } }),
+  feeds: defineFeedUrls('eklablog', feeds, {
+    hosts,
+    lenient: { tenantWww: true, trailingSlash: true },
+  }),
   pages: definePageUrls(pages, { hosts: pageHosts }),
 })

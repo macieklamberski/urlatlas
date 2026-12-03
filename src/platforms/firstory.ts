@@ -21,6 +21,6 @@ const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const firstory = definePlatform({
   hosts,
-  feeds: defineFeedUrls('firstory', feeds),
-  pages: definePageUrls(pages, { hosts, lenient: { tenantWww: true } }),
+  feeds: defineFeedUrls('firstory', feeds, { lenient: { hostWww: false } }),
+  pages: definePageUrls(pages, { hosts, lenient: { hostWww: false, tenantWww: true } }),
 })

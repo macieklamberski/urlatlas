@@ -316,6 +316,13 @@ describe('comicfury', () => {
 
       expect(getMainFeedUrl(value, [comicfury])).toBeUndefined()
     })
+
+    it('should drop www in front of a comic under http', () => {
+      const value = 'http://www.alice.thecomicseries.com/rss'
+      const expected = 'http://alice.thecomicseries.com/rss'
+
+      expect(getMainFeedUrl(value, [comicfury])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

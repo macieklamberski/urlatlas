@@ -70,7 +70,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['https://www.reddit.com/r/ExampleSub.rss', 'https://www.reddit.com/r/ExampleSub/.rss'],
   [
     'https://www.reddit.com/r/examplesub+othersub.rss',
-    'https://www.reddit.com/r/examplesub%2Bothersub/.rss',
+    'https://www.reddit.com/r/examplesub+othersub/.rss',
   ],
   [
     'https://www.reddit.com/r/examplesub.rss?limit=5',

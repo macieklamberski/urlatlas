@@ -812,6 +812,13 @@ describe('ning', () => {
 
       expect(getMainFeedUrl(value, [ning])).toBeUndefined()
     })
+
+    it('should drop www in front of a network under http', () => {
+      const value = 'http://www.example.ning.com/activity/log/list?fmt=rss'
+      const expected = 'http://example.ning.com/activity/log/list?fmt=rss'
+
+      expect(getMainFeedUrl(value, [ning])).toBe(expected)
+    })
   })
 
   describe('pages', () => {

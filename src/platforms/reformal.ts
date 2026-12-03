@@ -13,6 +13,6 @@ const pages = pageRows([{ key: 'project', main: '{scheme}://{host}{/tail*}' }])
 
 export const reformal = definePlatform({
   hosts,
-  feeds: defineFeedUrls('reformal', feeds, { hosts }),
+  feeds: defineFeedUrls('reformal', feeds, { hosts, lenient: { tenantWww: true } }),
   pages: definePageUrls(pages, { hosts }),
 })

@@ -1,6 +1,7 @@
 import type {
   UrlHosts,
   UrlMatch,
+  UrlRawValues,
   UrlReadOptions,
   UrlRow,
   UrlTable,
@@ -36,6 +37,8 @@ export type PlatformTableOptions = UrlTableOptions
 // one key has several.
 export type FeedBuildOptions = {
   values?: UrlValues
+  // Each value as a read wrote it, from its match, so a build keeps a raw `+` as the URL wrote it.
+  rawValues?: UrlRawValues
   format?: FeedFormat
   variant?: string
 }
@@ -73,6 +76,8 @@ export type FaviconUrlRow<Key extends FaviconKey = FaviconKey> = UrlRow<Key> & {
 // take the same values.
 export type FaviconBuildOptions = {
   values?: UrlValues
+  // Each value as a read wrote it, from its match, so a build keeps a raw `+` as the URL wrote it.
+  rawValues?: UrlRawValues
   variant?: string
 }
 

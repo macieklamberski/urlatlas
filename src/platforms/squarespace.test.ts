@@ -208,6 +208,16 @@ const feedMainUrls = [
 
 const anyHostPageCases: Array<PageCase> = [
   [
+    'https://example.com/blog/category/C%2B%2B',
+    'category',
+    {
+      collection: 'blog',
+      category: 'C++',
+      scheme: 'https',
+      host: 'example.com',
+    },
+  ],
+  [
     'https://example.com/resources/category/Bible+Talks',
     'category',
     {
@@ -656,6 +666,13 @@ describe('squarespace', () => {
 
     it.each(feedUnchangedValues)('should return undefined for %s', (value) => {
       expect(getMainFeedUrl(value, [squarespace])).toBeUndefined()
+    })
+
+    it('should drop www in front of a site under http', () => {
+      const value = 'http://www.alice.squarespace.com/blog?format=rss'
+      const expected = 'http://alice.squarespace.com/blog?format=rss'
+
+      expect(getMainFeedUrl(value, [squarespace])).toBe(expected)
     })
   })
 

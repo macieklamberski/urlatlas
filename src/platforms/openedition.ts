@@ -60,6 +60,6 @@ const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/ta
 
 export const openedition = definePlatform({
   hosts,
-  feeds: defineFeedUrls('openedition', feeds, { checks }),
-  pages: definePageUrls(pages, { hosts, checks }),
+  feeds: defineFeedUrls('openedition', feeds, { checks, lenient: { hostWww: false } }),
+  pages: definePageUrls(pages, { hosts, checks, lenient: { hostWww: false } }),
 })

@@ -30,7 +30,7 @@ const feedMainUrlCases: Array<FeedMainUrlCase> = [
   ['http://alice.twoday.net/index.rdf', 'http://alice.twoday.net/rss'],
   [
     'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/rss',
-    'https://alice.twoday.net/topics/Wo%2Bder%2BHase%2Bhinlief/index.rdf',
+    'https://alice.twoday.net/topics/Wo+der+Hase+hinlief/index.rdf',
   ],
 ]
 

@@ -44,6 +44,7 @@ const withBloggerFeedHint = <Table extends HintTable>(table: Table): Table => {
 const options: UrlTableOptions = {
   hosts,
   isQueryKept: false,
+  lenient: { tenantWww: true },
 }
 
 // A post path names its year and month in digits.
@@ -299,7 +300,7 @@ const pages = pageRows([
 export const blogspot = definePlatform({
   hosts,
   feeds: withBloggerFeedHint(defineFeedUrls('blogspot', feeds, options)),
-  sites: defineTable(sites, { hosts, lenient: { slashRun: true } }),
+  sites: defineTable(sites, { hosts, lenient: { slashRun: true, hostWww: true, tenantWww: true } }),
   pages: definePageUrls(pages, {
     hosts,
     checks,
