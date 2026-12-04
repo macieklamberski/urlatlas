@@ -197,9 +197,21 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // frame, and `youtu.be`, `/video/` and `/w/` answer 301 or 303 to the watch page. `/v/` and `/e/`
 // are the Flash era's player paths, and `youtube.googleapis.com/v/` its other host, which answers
 // 404 today and old Blogger feeds still carry. A Flash URL often glues its query onto the id with
-// `&` and no `?`, as `/v/{id}&hl=en`. A live stream embed names its channel. A playlist plays as
-// `videoseries`, and an embed of a legacy username's uploads names the user in `list`.
+// `&` and no `?`, as `/v/{id}&hl=en`, and an embed does too, as `/embed/{id}&t=6s`. A live stream
+// embed names its channel. A playlist plays as `videoseries`, and an embed of a legacy username's
+// uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither, and would
+// read as a video ID of the same length.
 const embeds = pageRows([
+  {
+    key: 'playlist',
+    main: 'https://www.youtube.com/embed/videoseries',
+    aliases: ['{scheme}://{host}/embed/videoseries'],
+  },
+  {
+    key: 'live-stream',
+    main: 'https://www.youtube.com/embed/live_stream',
+    aliases: ['{scheme}://{host}/embed/live_stream'],
+  },
   {
     key: 'video',
     main: `https://www.youtube.com/embed/{videoId}${playerQuery}`,
@@ -215,6 +227,7 @@ const embeds = pageRows([
       `{scheme}://{host}/watch/{videoId}${playerQuery}`,
       `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
+      '{scheme}://{host}/embed/{videoId}&{settings}',
       '{scheme}://{host}/v/{videoId}&{settings}',
       `https://youtu.be/{videoId}${playerQuery}`,
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
@@ -243,12 +256,15 @@ const embeds = pageRows([
   },
 ])
 
-// A player keeps no parameter its rows do not name.
+// A player keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
+// as `&amp;` or `&#038;`, once or twice, and every spelling reads as `&`.
 const embedOptions = {
   hosts: playerHosts,
   checks: playerChecks,
+  isFragmentKept: false,
   isQueryKept: false,
   lenient: {
+    ampersandEntity: true,
     hostWww: true,
     slashRun: true,
     textCase: true,
