@@ -280,6 +280,6 @@ export const youtube = definePlatform({
     checks: pageChecks,
     lenient: { textCase: true, trailingSlash: true },
   }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('youtube', favicons),
 })
