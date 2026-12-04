@@ -86,6 +86,11 @@ const playerCases: Array<PlayerCase> = [
     'show',
     { showUuid: '7bc4f231-9280-445a-a62b-b5727083ddca' },
   ],
+  [
+    'https://api.podcache.net/embedded-show-player/sh/7bc4f231-9280-445a-a62b-b5727083ddca',
+    'show',
+    { showUuid: '7bc4f231-9280-445a-a62b-b5727083ddca' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -104,6 +109,8 @@ const refusedPlayerValues: Array<string> = [
   'https://redcircle.com/Embedded-Player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
   'https://redcircle.com/embedded-player/show/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
   'https://redcircle.com/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a',
+  'https://redcircle.com/embedded-show-player/sh/7bc4f231-9280-445a-a62b-b5727083ddca',
+  'https://api.podcache.net/embedded-show-player/sh/my-show',
   'https://redcircle.com/constructor/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
   'https://evil.test/embedded-player/sh/638d4a39-ade6-47d8-9dd2-aa1cc5bef21a/ep/cb6cd735-0017-48dd-b387-ecc8a20818e5',
 ]
@@ -119,6 +126,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
   [
     'https://redcircle.com/shows/7bc4f231-9280-445a-a62b-b5727083ddca',
+    'https://redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca',
+  ],
+  [
+    'https://api.podcache.net/embedded-show-player/sh/7bc4f231-9280-445a-a62b-b5727083ddca?theme=light',
     'https://redcircle.com/embedded-show-webplayer/7bc4f231-9280-445a-a62b-b5727083ddca',
   ],
 ]

@@ -73,6 +73,21 @@ const playerCases: Array<PlayerCase> = [
     'podcast',
     { scheme: 'https', host: 'cloudonaut.podigee.io' },
   ],
+  [
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'redfield.podigee.io',
+      episode: '183-r-183',
+      token: 'j0d6cKXw8sAaSGMikUmG5A',
+    },
+  ],
+  [
+    'https://redfield.podigee.io/embed?token=j0d6cKXw8sAaSGMikUmG5A',
+    'podcast',
+    { scheme: 'https', host: 'redfield.podigee.io', token: 'j0d6cKXw8sAaSGMikUmG5A' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -98,8 +113,12 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
   ],
   [
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A&utm_source=x',
     'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
-    'https://redfield.podigee.io/183-r-183/embed?context=external',
+  ],
+  [
+    'https://redfield.podigee.io/183-r-183/embed?token=j0d6cKXw8sAaSGMikUmG5A',
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
   ],
   ['https://cloudonaut.podigee.io/embed', 'https://cloudonaut.podigee.io/embed?context=external'],
 ]

@@ -25,17 +25,18 @@ const pages = pageRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
 
 // A show's `/embed` and an episode's `/{episode}/embed` answer 302 to the player, and under `http`
 // a 301 to `https` first. Podigee resolves an episode by the number its slug opens with. The embed
-// code writes `?context=external`, and a player keeps no other parameter.
+// code writes `?context=external`, and a private show's `token`, which the player's configuration
+// URL carries on. A player keeps no other parameter.
 const embeds = pageRows([
   {
     key: 'episode',
-    main: '{scheme}://{host}/{episode}/embed?context=external',
-    aliases: ['{scheme}://{host}/{episode}/embed'],
+    main: '{scheme}://{host}/{episode}/embed?context=external{&token}',
+    aliases: ['{scheme}://{host}/{episode}/embed{?token}'],
   },
   {
     key: 'podcast',
-    main: '{scheme}://{host}/embed?context=external',
-    aliases: ['{scheme}://{host}/embed'],
+    main: '{scheme}://{host}/embed?context=external{&token}',
+    aliases: ['{scheme}://{host}/embed{?token}'],
   },
 ])
 

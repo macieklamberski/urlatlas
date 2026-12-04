@@ -26,7 +26,8 @@ const embedChecks = { showUuid: uuidRegex, episodeUuid: uuidRegex }
 
 // An episode plays at `/embedded-player/sh/{show}/ep/{episode}` and a show at
 // `/embedded-show-webplayer/{show}`: `/embedded-show-player/sh/{show}` answers 404 on
-// redcircle.com. An episode's and a show's page name the same episode and show.
+// redcircle.com. An episode's and a show's page name the same episode and show. The show loader
+// on api.podcache.net answers 401, and old posts still carry it.
 const embeds = pageRows([
   {
     key: 'episode',
@@ -39,7 +40,10 @@ const embeds = pageRows([
   {
     key: 'show',
     main: 'https://redcircle.com/embedded-show-webplayer/{showUuid}',
-    aliases: ['https://redcircle.com/shows/{showUuid}'],
+    aliases: [
+      'https://redcircle.com/shows/{showUuid}',
+      'https://api.podcache.net/embedded-show-player/sh/{showUuid}',
+    ],
   },
 ])
 
