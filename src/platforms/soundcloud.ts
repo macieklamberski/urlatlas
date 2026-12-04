@@ -4,7 +4,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
-import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
+import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['soundcloud.com', 'www.soundcloud.com', 'm.soundcloud.com'] }
 
@@ -28,6 +28,7 @@ const embedChecks = {
   track: wordOrHyphenRegex,
   set: wordOrHyphenRegex,
   secret_token: /^s-\w+$/,
+  code: wordRegex,
 }
 
 const feeds = feedRows([
@@ -68,7 +69,8 @@ const widgetQuery = '{&secret_token,start_track}'
 // player.soundcloud.com served the Flash player under the same `url=` and has no DNS record, and
 // old posts still carry it. A page on www or m plays as the page on the apex, and a private
 // track's token in the page's path is the widget's `secret_token`. The widget answers 404 for a
-// page URL with a trailing slash, so the main URL writes none.
+// page URL with a trailing slash, so the main URL writes none. A share link on on.soundcloud.com
+// redirects to the page it names, and the widget plays it as its `url=`.
 const embeds = pageRows([
   {
     key: 'track',
@@ -123,6 +125,11 @@ const embeds = pageRows([
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}${widgetQuery}`,
       '{scheme}://{host}/{username}',
     ],
+  },
+  {
+    key: 'share',
+    main: `https://w.soundcloud.com/player/?url=https://on.soundcloud.com/{code}${widgetQuery}`,
+    aliases: ['{scheme}://on.soundcloud.com/{code}'],
   },
 ])
 

@@ -243,6 +243,16 @@ const playerCases: Array<PlayerCase> = [
     'user',
     { host: 'soundcloud.com', username: 'forss', scheme: 'https' },
   ],
+  [
+    'https://on.soundcloud.com/0najajuRGrJ1TMJv89',
+    'share',
+    { code: '0najajuRGrJ1TMJv89', scheme: 'https' },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//on.soundcloud.com/oc32m',
+    'share',
+    { code: 'oc32m' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -273,6 +283,9 @@ const refusedPlayerValues: Array<string> = [
   'https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy/s-vd94-jk1b3m',
   'https://evil.test/player/?url=https%3A//api.soundcloud.com/tracks/293',
   'https://w.soundcloud.com/player/',
+  'https://on.soundcloud.com/?link=https%3A//example.com/x',
+  'https://on.soundcloud.com/robots.txt',
+  'https://on.soundcloud.com/oc32m/extra',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -315,6 +328,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Ferwtenpeller%2Fwar-of-the-worlds',
     'https://w.soundcloud.com/player/?url=https://soundcloud.com/erwtenpeller/war-of-the-worlds',
+  ],
+  [
+    'https://on.soundcloud.com/oc32m?utm_source=clipboard',
+    'https://w.soundcloud.com/player/?url=https://on.soundcloud.com/oc32m',
   ],
 ]
 
