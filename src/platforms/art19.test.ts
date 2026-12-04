@@ -76,6 +76,21 @@ const playerCases: Array<PlayerCase> = [
     'show',
     { show: '58dacbdc-646e-4585-9914-19c3de11d1ba' },
   ],
+  [
+    'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd',
+    'episode',
+    {
+      host: 'art19.com',
+      show: 'broadcast-dialogue',
+      episode: '949de556-7d25-406a-8a27-9823364183bd',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://art19.com/shows/broadcast-dialogue',
+    'show',
+    { host: 'art19.com', show: 'broadcast-dialogue', scheme: 'https' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -92,8 +107,8 @@ const edgePlayerCases: Array<PlayerCase> = [
 ]
 
 const refusedPlayerValues: Array<string> = [
-  'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd',
-  'https://art19.com/shows/broadcast-dialogue',
+  'https://art19.com/shows/broadcast-dialogue/episodes',
+  'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd/extra',
   'https://art19.com/shows/broadcast-dialogue/embed/extra',
   'https://art19.com/x/shows/broadcast-dialogue/embed',
   'https://art19.com/shows/broadcast-dialogue/x/949de556-7d25-406a-8a27-9823364183bd/embed',
@@ -113,6 +128,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://art19.com/shows/broadcast-dialogue/embed',
     'https://art19.com/shows/broadcast-dialogue/embed',
+  ],
+  [
+    'https://www.art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd',
+    'https://art19.com/shows/broadcast-dialogue/episodes/949de556-7d25-406a-8a27-9823364183bd/embed',
+  ],
+  [
+    'https://art19.com/shows/58dacbdc-646e-4585-9914-19c3de11d1ba',
+    'https://art19.com/shows/58dacbdc-646e-4585-9914-19c3de11d1ba/embed',
   ],
   [
     'https://art19.com/shows/broadcast-dialogue/episodes/949DE556-7D25-406A-8A27-9823364183BD/embed',

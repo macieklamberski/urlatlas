@@ -75,6 +75,16 @@ const playerCases: Array<PlayerCase> = [
     'story',
     { storyId: 'cmk1xu3df002q01s51t9h9tue' },
   ],
+  [
+    'https://open.firstory.fm/story/cmm2q46gw0o4d01y9g95lctm9',
+    'story',
+    { storyId: 'cmm2q46gw0o4d01y9g95lctm9' },
+  ],
+  [
+    'https://open.firstory.me/story/cmm2q46gw0o4d01y9g95lctm9',
+    'story',
+    { storyId: 'cmm2q46gw0o4d01y9g95lctm9' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -96,7 +106,7 @@ const refusedPlayerValues: Array<string> = [
   'https://open.firstory.fm/x/embed/story/cmm2q46gw0o4d01y9g95lctm9',
   'https://open.firstory.fm/embed/clip/cmm2q46gw0o4d01y9g95lctm9',
   'https://open.firstory.fm/embed/user/clr09edvi002601tzc2jy3cfi',
-  'https://open.firstory.fm/story/cmm2q46gw0o4d01y9g95lctm9',
+  'https://open.firstory.fm/story/cmm2q46gw0o4d01y9g95lctm9/extra',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -108,9 +118,17 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://open.firstory.me/embed/story/cmm2q46gw0o4d01y9g95lctm9?description=1',
     'https://open.firstory.fm/embed/story/cmm2q46gw0o4d01y9g95lctm9',
   ],
+  [
+    'https://open.firstory.me/story/cmm2q46gw0o4d01y9g95lctm9',
+    'https://open.firstory.fm/embed/story/cmm2q46gw0o4d01y9g95lctm9',
+  ],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://open.firstory.fm/story/cmm2q46gw0o4d01y9g95lctm9/',
+    'https://open.firstory.fm/embed/story/cmm2q46gw0o4d01y9g95lctm9',
+  ],
   [
     'https://open.firstory.fm/embed/story/cmm2q46gw0o4d01y9g95lctm9/',
     'https://open.firstory.fm/embed/story/cmm2q46gw0o4d01y9g95lctm9',
