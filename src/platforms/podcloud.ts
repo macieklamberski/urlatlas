@@ -39,5 +39,5 @@ export const podcloud = definePlatform({
   hosts,
   feeds: defineFeedUrls('podcloud', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

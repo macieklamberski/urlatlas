@@ -40,5 +40,5 @@ export const transistor = definePlatform({
   hosts,
   feeds: defineFeedUrls('transistor', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

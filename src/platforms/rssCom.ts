@@ -46,5 +46,5 @@ export const rssCom = definePlatform({
   hosts,
   feeds: defineFeedUrls('rss-com', feeds),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

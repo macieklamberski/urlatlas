@@ -75,5 +75,5 @@ export const buzzsprout = definePlatform({
   hosts,
   feeds: defineFeedUrls('buzzsprout', feeds, { checks }),
   pages: definePageUrls(pages, { checks }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

@@ -153,6 +153,6 @@ export const soundcloud = definePlatform({
   hosts,
   feeds: defineFeedUrls('soundcloud', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('soundcloud', favicons, { hosts: imageHosts }),
 })

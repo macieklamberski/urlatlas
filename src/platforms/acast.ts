@@ -78,7 +78,7 @@ export const acast = definePlatform({
   hosts,
   feeds: defineFeedUrls('acast', feeds),
   pages: definePageUrls(pages),
-  embeds: defineTable(embeds, {
+  embeds: /* @__PURE__ */ defineTable(embeds, {
     checks: embedChecks,
     lenient: { hostWww: true },
   }),

@@ -477,5 +477,5 @@ export const flickr = definePlatform({
     checks,
     lenient: { trailingSlash: true, textCase: true },
   }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

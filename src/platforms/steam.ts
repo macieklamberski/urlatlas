@@ -134,6 +134,6 @@ export const steam = definePlatform({
   hosts,
   feeds: defineFeedUrls('steam', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('steam', favicons),
 })

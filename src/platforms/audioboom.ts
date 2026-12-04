@@ -77,5 +77,5 @@ export const audioboom = definePlatform({
   hosts,
   feeds: defineFeedUrls('audioboom', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

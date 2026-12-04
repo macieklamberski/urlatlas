@@ -46,5 +46,5 @@ export const firstory = definePlatform({
   hosts,
   feeds: defineFeedUrls('firstory', feeds, { lenient: { hostWww: false } }),
   pages: definePageUrls(pages, { hosts, lenient: { hostWww: false, tenantWww: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

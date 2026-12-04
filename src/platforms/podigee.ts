@@ -49,5 +49,5 @@ export const podigee = definePlatform({
   hosts,
   feeds: defineFeedUrls('podigee', feeds, { hosts, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { hosts }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

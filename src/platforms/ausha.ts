@@ -56,5 +56,5 @@ export const ausha = definePlatform({
   hosts,
   feeds: defineFeedUrls('ausha', feeds),
   pages: definePageUrls(pages, { hosts }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

@@ -56,5 +56,5 @@ export const art19 = definePlatform({
   hosts,
   feeds: defineFeedUrls('art19', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

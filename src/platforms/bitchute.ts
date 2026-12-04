@@ -55,7 +55,7 @@ export const bitchute = definePlatform({
   hosts,
   feeds: defineFeedUrls('bitchute', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('bitchute', favicons, {
     hosts: channelImageHosts,
   }),

@@ -57,5 +57,5 @@ export const fc2 = definePlatform({
   hosts,
   feeds: defineFeedUrls('fc2', feeds, { ...options, checks }),
   pages: definePageUrls(pages, { ...options, checks, lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

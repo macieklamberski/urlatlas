@@ -59,5 +59,5 @@ export const hearthis = definePlatform({
   hosts,
   feeds: defineFeedUrls('hearthis', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

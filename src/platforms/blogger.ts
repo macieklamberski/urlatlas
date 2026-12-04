@@ -86,5 +86,5 @@ export const blogger = definePlatform({
   feeds: defineFeedUrls('blogger', feeds, { isQueryKept: false }),
   sites: defineTable(sites, { lenient: { hostWww: true } }),
   pages: definePageUrls(pages),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
 })

@@ -177,6 +177,6 @@ export const dailymotion = definePlatform({
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('dailymotion', favicons, { hosts: imageHosts }),
 })

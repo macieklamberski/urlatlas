@@ -95,6 +95,6 @@ const embedOptions = {
 export const peertube = definePlatform({
   feeds: defineFeedUrls('peertube', feeds),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('peertube', favicons),
 })

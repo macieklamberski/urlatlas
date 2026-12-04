@@ -329,6 +329,6 @@ export const reddit = definePlatform({
   hosts,
   feeds: defineFeedUrls('reddit', feeds, { hosts: { exact: mirrorHosts } }),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true, trailingSlash: true } }),
-  embeds: defineTable(embeds, embedOptions),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('reddit', favicons),
 })
