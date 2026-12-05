@@ -118,6 +118,10 @@ const refusedPlayerValues: Array<string> = [
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
+    'https://storymaps.arcgis.com/Stories/ec8a4b675cac476380df910304a47547',
+    'https://storymaps.arcgis.com/stories/ec8a4b675cac476380df910304a47547',
+  ],
+  [
     'https://www.arcgis.com/apps/mapviewer/index.html?webmap=02b63130e0ad4462a904215858213ee7',
     'https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=02b63130e0ad4462a904215858213ee7',
   ],
