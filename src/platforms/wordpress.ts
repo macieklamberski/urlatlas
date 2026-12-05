@@ -138,7 +138,6 @@ const dateArchiveChecks = { date: isDateArchive }
 const feedRssChecks = { host: isFeedRssHost }
 
 const pageChecks = {
-  postId: digitsRegex,
   category: categoryPathRegex,
   date: datePathRegex,
   post: isPostPath,
@@ -220,8 +219,8 @@ export const wordpressSitePages = urlRows([
   { key: 'category', main: `${tenant}/category{/category*}` },
   { key: 'tag', main: `${tenant}/tag/{tag}{/tail*}` },
   { key: 'author', main: `${tenant}/author/{author}{/tail*}` },
-  { key: 'date-archive', main: `${tenant}{/date*}/page/{page}` },
-  { key: 'date-archive', main: `${tenant}{/date*}` },
+  { key: 'date-archive', main: `${tenant}{/date*}/page/{page}`, checks: dateArchiveChecks },
+  { key: 'date-archive', main: `${tenant}{/date*}`, checks: dateArchiveChecks },
   { key: 'post', main: `${tenant}{/post*}/page/{page}` },
   { key: 'post', main: `${tenant}{/post*}/amp` },
   { key: 'post', main: `${tenant}{/post*}/embed` },
@@ -237,11 +236,9 @@ export const wordpressPageOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. On
-// hypotheses.org a post lives at /{postId}, so a path of digits there is a post.
+// An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed.
 const pages = urlRows([
   { key: 'platform-feed', main: 'https://home.blog/feed/', lenient: { trailingSlash: false } },
-  { key: 'post', main: '{scheme}://{blog}.hypotheses.org/{postId}' },
   ...wordpressSitePages,
 ])
 
