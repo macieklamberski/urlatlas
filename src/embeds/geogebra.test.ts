@@ -59,6 +59,30 @@ const playerCases: Array<PlayerCase> = [
       height: '400',
     },
   ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/border/888888/height/551/sri/true/width/839',
+    'material',
+    {
+      scheme: 'https',
+      host: 'www.geogebra.org',
+      materialId: 'yqZMrWXI',
+      before: ['border', '888888'],
+      height: '551',
+      between: ['sri', 'true'],
+      width: '839',
+    },
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/height/551/width/839',
+    'material',
+    {
+      scheme: 'https',
+      host: 'www.geogebra.org',
+      materialId: 'yqZMrWXI',
+      height: '551',
+      width: '839',
+    },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -74,7 +98,6 @@ const refusedPlayerValues: Array<string> = [
   'https://www.geogebra.org/material/iframe/id',
   'https://www.geogebra.org/material/xyz/id/yqZMrWXI',
   'https://www.geogebra.org/material/iframe/width/500/id/yqZMrWXI',
-  'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/border/eeeeee',
   'https://www.geogebra.org/x/material/iframe/id/yqZMrWXI',
   'https://www.geogebra.org/m',
   'https://www.geogebra.org/m/NM8q9xuS/extra',
@@ -115,6 +138,26 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.geogebra.org/material/iframe/id/VgXvS7qM/width/775/height/424/border/888888/rc/false/ai/false/sdz/true/smb/false/stb/false/stbh/true/ld/false/sri/true/at/auto',
     'https://www.geogebra.org/material/iframe/id/VgXvS7qM/width/775/height/424',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/border/888888/height/551/sri/true/width/839',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/839/height/551',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/ai/false/height/551/width/839',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/839/height/551',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/height/551/sri/true/width/839',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/839/height/551',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/839/border/888888',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/height/551/border/888888',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI',
   ],
 ]
 

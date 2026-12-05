@@ -12,7 +12,10 @@ const checks = { id: digitsRegex, h: hexRegex, eventId: digitsRegex, showcaseId:
 // player's `moogaloop.swf?clip_id=` name the same video: the Flash route answers 404 today and old
 // posts still carry it. `player2.vimeo.com` has no DNS today and real players still name it. An
 // album is what Vimeo called a showcase before 2018, and `/album/{id}` answers 301 to the
-// showcase. An event's page and its interaction panel play the same livestream as its embed.
+// showcase. An event's page and its interaction panel play the same livestream as its embed, and
+// `player.vimeo.com/event/{id}` answers 404 while the same id plays on the embed. A review link
+// names the video and a hash two segments further down, and the player ignores a hash on a public
+// video.
 const embeds = urlRows([
   {
     key: 'video',
@@ -20,6 +23,7 @@ const embeds = urlRows([
     aliases: [
       'https://player2.vimeo.com/video/{id}{?h,loop}',
       'https://vimeo.com/{id}/{h}{?loop}',
+      'https://vimeo.com/{user}/review/{id}/{h}{?loop}',
       'https://vimeo.com/{id}{?h,loop}',
       'https://vimeo.com/channels/{channel}/{id}{?loop}',
       'https://vimeo.com/groups/{group}/videos/{id}{?loop}',
@@ -51,6 +55,7 @@ const embeds = urlRows([
     aliases: [
       'https://vimeo.com/event/{eventId}/embed/interaction',
       'https://vimeo.com/event/{eventId}',
+      'https://player.vimeo.com/event/{eventId}',
     ],
   },
 ])
