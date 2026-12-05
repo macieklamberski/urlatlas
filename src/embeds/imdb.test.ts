@@ -1,0 +1,93 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { imdb } from './imdb.js'
+
+const playerCases: Array<PlayerCase> = [
+  ['https://www.imdb.com/video/embed/vi3012802841/', 'video', { id: 'vi3012802841' }],
+  ['https://www.imdb.com/videoembed/vi2742270233', 'video', { id: 'vi2742270233' }],
+  [
+    'http://www.imdb.com/video/imdb/vi3012802841/imdb/embed?autoplay=false&width=480',
+    'video',
+    { source: 'imdb', id: 'vi3012802841' },
+  ],
+  [
+    'https://www.imdb.com/video/wab/vi3494577433/imdb/embed?autoplay=false',
+    'video',
+    { source: 'wab', id: 'vi3494577433' },
+  ],
+  ['https://www.imdb.com/videoembed/VI22062873_x', 'video', { id: 'VI22062873_x' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://www.imdb.com/video/embed/vi3012802841', 'video', { id: 'vi3012802841' }],
+  ['https://imdb.com/video/embed/vi3012802841/', 'video', { id: 'vi3012802841' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://www.imdb.com/title/tt5013056',
+  'https://www.imdb.com/x/embed/vi3012802841/',
+  'https://www.imdb.com/video/imdb/vi3012802841',
+  'https://www.imdb.com/x/imdb/vi3012802841/imdb/embed',
+  'https://www.imdb.com/video/imdb/vi3012802841/x/embed',
+  'https://www.imdb.com/video/imdb/vi3012802841/imdb/x',
+  'https://www.imdb.com/video/embed/vi3012802841/extra',
+  'https://evil.test/videoembed/vi2742270233',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.imdb.com/videoembed/vi2742270233',
+    'https://www.imdb.com/video/embed/vi2742270233/',
+  ],
+  [
+    'http://www.imdb.com/video/imdb/vi3012802841/imdb/embed?autoplay=false&width=480',
+    'https://www.imdb.com/video/embed/vi3012802841/',
+  ],
+  [
+    'https://www.imdb.com/videoembed/VI22062873_x',
+    'https://www.imdb.com/video/embed/VI22062873_x/',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.imdb.com/video/embed/vi3012802841',
+    'https://www.imdb.com/video/embed/vi3012802841/',
+  ],
+  [
+    'https://www.imdb.com/VideoEmbed/vi2742270233',
+    'https://www.imdb.com/video/embed/vi2742270233/',
+  ],
+]
+
+describe('imdb', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(imdb, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(imdb.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(imdb, [value, expected], false)
+  })
+
+  it('should build the player of a video', () => {
+    const value = { id: 'vi3012802841' }
+    const expected = 'https://www.imdb.com/video/embed/vi3012802841/'
+
+    expect(imdb.buildUrl('video', value)).toBe(expected)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(imdb, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(imdb, [value, expected], true)
+    })
+  })
+})
