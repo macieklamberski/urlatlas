@@ -12,7 +12,8 @@ const checks = { id: digitsRegex, community: wordRegex }
 
 // A community's posts feed is its first library's feed, so a feed URL reads back as a library. A
 // topic feed narrows a library to one topic. The news alert row goes before the library rows,
-// whose `{id}` would read its suffixed id.
+// whose `{id}` would read its suffixed id. The feed path and its parameter names are served in any
+// letter case: `/RSS?C=` serves the bytes of `/rss?c=`.
 const feeds = feedRows([
   { key: 'topic', main: '{scheme}://{host}/rss?c={id}&t={topic}' },
   { key: 'news-alerts', main: '{scheme}://{host}/rss?c={id},nofriends' },
@@ -33,7 +34,11 @@ const pages = urlRows([
 
 export const bubblelife = definePlatform({
   hosts,
-  feeds: defineFeedUrls('bubblelife', feeds, { hosts, checks }),
+  feeds: defineFeedUrls('bubblelife', feeds, {
+    hosts,
+    checks,
+    lenient: { textCase: true },
+  }),
   pages: definePageUrls(pages, {
     hosts,
     checks,
