@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedHint } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
+import type {
+  FeedClaimCase,
+  FeedMainUrlCase,
+  PageCase,
+  PlayerCase,
+  PlayerMainUrlCase,
+} from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
 import { isYoutubeFeedPlaylistId, youtube } from './youtube.js'
 
 type YoutubeKey = Parameters<typeof youtube.feeds.getFeedUrl>[0]
@@ -271,6 +277,242 @@ const edgePageCases: Array<PageCase> = [
 ]
 
 const refusedPageValues: Array<string> = ['https://example.com/@channel', 'not-a-url']
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ&t=6s',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', settings: 't=6s', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/v/___FQjFSEQ8&hl=en',
+    'video',
+    { host: 'www.youtube.com', videoId: '___FQjFSEQ8', settings: 'hl=en', scheme: 'https' },
+  ],
+  [
+    'https://youtube.googleapis.com/v/dQw4w9WgXcQ&fs=1',
+    'video',
+    { videoId: 'dQw4w9WgXcQ', settings: 'fs=1' },
+  ],
+  [
+    'https://www.youtube.com/embed?listType=playlist&list=PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_',
+    'playlist',
+    { host: 'www.youtube.com', list: 'PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed/live_stream?channel=UCX6OQ3DkcsbYNE6H8uQQuVA',
+    'live-stream',
+    { channelId: 'UCX6OQ3DkcsbYNE6H8uQQuVA' },
+  ],
+  [
+    'https://www.youtube.com/watch_popup?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/watch/_aKg3v9KBKo',
+    'video',
+    { host: 'www.youtube.com', videoId: '_aKg3v9KBKo', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed/watch?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  ['https://www.youtube.com/embed/dQw4w9WgXcQ', 'video', { videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10&end=20',
+    'video',
+    { videoId: 'dQw4w9WgXcQ', start: '10', end: '20' },
+  ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'video',
+    {
+      host: 'www.youtube.com',
+      videoId: 'dQw4w9WgXcQ',
+      list: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+      scheme: 'https',
+    },
+  ],
+  ['https://youtu.be/dQw4w9WgXcQ', 'video', { videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://www.youtube.com/shorts/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/live/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/v/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/e/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/video/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/w/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube-nocookie.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  ['https://youtube.googleapis.com/v/dQw4w9WgXcQ', 'video', { videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://m.youtube.com/watch?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'm.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed/videoseries?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'playlist',
+    { list: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI' },
+  ],
+  [
+    'https://www.youtube.com/embed/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'playlist',
+    { host: 'www.youtube.com', list: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'playlist',
+    { host: 'www.youtube.com', list: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'playlist',
+    { host: 'www.youtube.com', list: 'PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI', scheme: 'https' },
+  ],
+  [
+    'https://www.youtube.com/embed?listType=user_uploads&list=YouTube',
+    'uploads',
+    { user: 'YouTube' },
+  ],
+  ['https://www.youtube.com/embed/videoseries', 'playlist', {}],
+  ['https://www.youtube.com/embed/live_stream', 'live-stream', {}],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent&amp;amp;start=30',
+    'video',
+    { videoId: 'dQw4w9WgXcQ', start: '30' },
+  ],
+  [
+    'https://www.youtube.com/watch?v=ohNqsS0sh6w&#038;list=RDohNqsS0sh6w&#038;start_radio=1',
+    'video',
+    { host: 'www.youtube.com', videoId: 'ohNqsS0sh6w', list: 'RDohNqsS0sh6w', scheme: 'https' },
+  ],
+  ['https://www.youtube.com/embed//dQw4w9WgXcQ', 'video', { videoId: 'dQw4w9WgXcQ' }],
+  [
+    'https://www.youtube.com/Watch?v=dQw4w9WgXcQ',
+    'video',
+    { host: 'www.youtube.com', videoId: 'dQw4w9WgXcQ', scheme: 'https' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://www.youtube.com/@MrBeast',
+  'https://www.youtube.com/embed/abc',
+  'https://example.com/embed/dQw4w9WgXcQ',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://www.youtube.com/embed/dQw4w9WgXcQ&t=6s', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/embed/dQw4w9WgXcQ#t=24', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10#t=24',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=10',
+  ],
+  ['https://www.youtube.com/v/___FQjFSEQ8&hl=en', 'https://www.youtube.com/embed/___FQjFSEQ8'],
+  [
+    'https://youtube.googleapis.com/v/dQw4w9WgXcQ&fs=1',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  [
+    'https://www.youtube.com/embed?listType=playlist&list=PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_',
+    'https://www.youtube.com/embed/videoseries?list=PLD3POU3BaKKMROzqVA0J4gWOjBCqtUWY_',
+  ],
+  [
+    'https://www.youtube.com/watch_popup?v=dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  ['https://www.youtube.com/watch/_aKg3v9KBKo', 'https://www.youtube.com/embed/_aKg3v9KBKo'],
+  [
+    'https://www.youtube.com/embed/watch?v=dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+  ],
+  ['https://youtu.be/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/shorts/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/live/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/v/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/e/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/video/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/w/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ',
+  ],
+  ['https://youtube.googleapis.com/v/dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://m.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  [
+    'https://www.youtube.com/embed/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'https://www.youtube.com/embed/videoseries?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+  ],
+  [
+    'https://www.youtube.com/embed?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'https://www.youtube.com/embed/videoseries?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+  ],
+  [
+    'https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+    'https://www.youtube.com/embed/videoseries?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI',
+  ],
+  [
+    'https://www.youtube.com/embed/videoseries?autoplay=1',
+    'https://www.youtube.com/embed/videoseries',
+  ],
+  [
+    'https://www.youtube.com/embed/live_stream?autoplay=1',
+    'https://www.youtube.com/embed/live_stream',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?wmode=transparent&amp;amp;start=30',
+    'https://www.youtube.com/embed/dQw4w9WgXcQ?start=30',
+  ],
+  [
+    'https://www.youtube.com/watch?v=ohNqsS0sh6w&#038;list=RDohNqsS0sh6w&#038;start_radio=1',
+    'https://www.youtube.com/embed/ohNqsS0sh6w?list=RDohNqsS0sh6w',
+  ],
+  ['https://www.youtube.com/embed//dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+  ['https://www.youtube.com/Watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/embed/dQw4w9WgXcQ'],
+]
 
 const feedPlaylistIds: Array<string> = [
   'PLaBcDeFgHUU34kLmNoPqRsTuVwXyZ_012',
@@ -599,6 +841,30 @@ describe('youtube', () => {
     describe('edge spellings', () => {
       it.each(edgeFeedMainUrlCases)('should write %s as its main URL', (value, expected) => {
         expectMainFeedUrl(youtube, [value, expected], true)
+      })
+    })
+  })
+
+  describe('embeds', () => {
+    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(youtube.embeds, [value, key, params], false)
+    })
+
+    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+      expect(youtube.embeds.readUrl(value)).toBeUndefined()
+    })
+
+    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(youtube.embeds, [value, expected], false)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+        expectRead(youtube.embeds, [value, key, params], true)
+      })
+
+      it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+        expectMainUrl(youtube.embeds, [value, expected], true)
       })
     })
   })
