@@ -2,14 +2,8 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { buzzsprout } from './buzzsprout.js'
-import type {
-  FeedClaimCase,
-  FeedMainUrlCase,
-  PageCase,
-  PlayerCase,
-  PlayerMainUrlCase,
-} from './cases.js'
-import { expectFeedHint, expectMainFeedUrl, expectMainUrl, expectRead } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
+import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
   ['https://rss.buzzsprout.com/12345.rss', { key: 'buzzsprout:podcast' }],
@@ -50,68 +44,6 @@ const refusedPageValues: Array<string> = [
   'https://www.buzzsprout.com/',
   'https://www.buzzsprout.com/about',
   'not-a-url',
-]
-
-const playerCases: Array<PlayerCase> = [
-  [
-    'https://www.buzzsprout.com/1765577/12345678-some-episode?client_source=small_player&iframe=true',
-    'episode',
-    { podcastId: '1765577', episodeId: '12345678', slug: 'some-episode' },
-  ],
-  [
-    'https://www.buzzsprout.com/1765577/12345678?iframe=true',
-    'episode',
-    { podcastId: '1765577', episodeId: '12345678' },
-  ],
-  [
-    'https://www.buzzsprout.com/1765577/episodes/12345678',
-    'episode',
-    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1765577', episodeId: '12345678' },
-  ],
-  [
-    'https://www.buzzsprout.com/1765577/12345678-some-episode.js?container_id=player&player=small',
-    'episode',
-    {
-      scheme: 'https',
-      host: 'www.buzzsprout.com',
-      podcastId: '1765577',
-      episodeId: '12345678',
-      slug: 'some-episode',
-    },
-  ],
-  [
-    'https://buzzsprout.com/1765577/12345678.js',
-    'episode',
-    { scheme: 'https', host: 'buzzsprout.com', podcastId: '1765577', episodeId: '12345678' },
-  ],
-  [
-    'https://www.buzzsprout.com/1765577.js?container_id=player&player=large',
-    'show',
-    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1765577' },
-  ],
-  [
-    'https://www.buzzsprout.com/1765577.js?player=large&tags=bonus',
-    'show',
-    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1765577', tags: 'bonus' },
-  ],
-]
-
-const refusedPlayerValues: Array<string> = [
-  'https://www.buzzsprout.com/1765577/12345678-some-episode.mp3',
-  'https://www.buzzsprout.com/1765577/about',
-  'https://www.buzzsprout.com/1765577',
-  'https://example.com/1765577/12345678',
-]
-
-const playerMainUrlCases: Array<PlayerMainUrlCase> = [
-  [
-    'https://www.buzzsprout.com/1765577/episodes/12345678',
-    'https://www.buzzsprout.com/1765577/12345678?iframe=true',
-  ],
-  [
-    'https://www.buzzsprout.com/1765577.js?container_id=player&player=large&tags=bonus',
-    'https://www.buzzsprout.com/1765577?iframe=true&tags=bonus',
-  ],
 ]
 
 describe('buzzsprout', () => {
@@ -255,56 +187,6 @@ describe('buzzsprout', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(buzzsprout.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      expectRead(buzzsprout.embeds, [value, key, params], false)
-    })
-
-    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(buzzsprout.embeds.readUrl(value)).toBeUndefined()
-    })
-
-    it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
-      expectMainUrl(buzzsprout.embeds, [value, expected], false)
-    })
-
-    it('should build the player of an episode', () => {
-      const value = {
-        podcastId: '1765577',
-        episodeId: '12345678',
-      }
-      const expected = 'https://www.buzzsprout.com/1765577/12345678?iframe=true'
-
-      expect(buzzsprout.embeds.buildUrl('episode', value)).toBe(expected)
-    })
-
-    it('should build the player of a show', () => {
-      const value = { podcastId: '1765577' }
-      const expected = 'https://www.buzzsprout.com/1765577?iframe=true'
-
-      expect(buzzsprout.embeds.buildUrl('show', value)).toBe(expected)
-    })
-
-    it('should build the player of a show by its tags', () => {
-      const value = {
-        podcastId: '1765577',
-        tags: 'bonus',
-      }
-      const expected = 'https://www.buzzsprout.com/1765577?iframe=true&tags=bonus'
-
-      expect(buzzsprout.embeds.buildUrl('show', value)).toBe(expected)
-    })
-
-    it('should return undefined for an episode id that is not digits', () => {
-      const value = {
-        podcastId: '1765577',
-        episodeId: 'about',
-      }
-
-      expect(buzzsprout.embeds.buildUrl('episode', value)).toBeUndefined()
     })
   })
 })

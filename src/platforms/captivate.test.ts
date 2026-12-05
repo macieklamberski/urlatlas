@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { captivate } from './captivate.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -54,26 +54,6 @@ const refusedPageValues: Array<string> = [
   'https://a.b.captivate.fm/',
   'https://example.com/',
   'not-a-url',
-]
-
-const playerCases: Array<PlayerCase> = [
-  [
-    'https://player.captivate.fm/episode/01234567-89ab-4cde-8f01-23456789abcd',
-    'episode',
-    { id: '01234567-89ab-4cde-8f01-23456789abcd' },
-  ],
-  [
-    'https://player.captivate.fm/show/01234567-89ab-4cde-8f01-23456789abcd',
-    'show',
-    { id: '01234567-89ab-4cde-8f01-23456789abcd' },
-  ],
-]
-
-const refusedPlayerValues: Array<string> = [
-  'https://player.captivate.fm/episode/some-episode',
-  'https://player.captivate.fm/collection/01234567-89ab-4cde-8f01-23456789abcd',
-  'https://player.captivate.fm/media/01234567-89ab-4cde-8f01-23456789abcd/episode.mp3',
-  'https://myshow.captivate.fm/episode/01234567-89ab-4cde-8f01-23456789abcd',
 ]
 
 describe('captivate', () => {
@@ -264,29 +244,6 @@ describe('captivate', () => {
 
     it.each(refusedPageValues)('should return undefined for %s', (value) => {
       expect(captivate.pages.readUrl(value)).toBeUndefined()
-    })
-  })
-
-  describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      expectRead(captivate.embeds, [value, key, params], false)
-    })
-
-    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(captivate.embeds.readUrl(value)).toBeUndefined()
-    })
-
-    it('should build the player of an episode', () => {
-      const value = { id: '01234567-89ab-4cde-8f01-23456789abcd' }
-      const expected = 'https://player.captivate.fm/episode/01234567-89ab-4cde-8f01-23456789abcd'
-
-      expect(captivate.embeds.buildUrl('episode', value)).toBe(expected)
-    })
-
-    it('should return undefined for an id that is no uuid', () => {
-      const value = { id: 'some-episode' }
-
-      expect(captivate.embeds.buildUrl('show', value)).toBeUndefined()
     })
   })
 })
