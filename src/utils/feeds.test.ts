@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { includesAnyOf, isLocale } from 'trousse'
-import { defineTable, type UrlValue } from 'urlmason'
+import { defineTable, type UrlValue, type UrlValues } from 'urlmason'
 import type { FeedEntry, FeedHint, FeedSpellings, FeedUrlRow } from '../types.js'
 import { defineFeedUrls, getMainFeedUrl, withFeedBuildHooks } from './feeds.js'
 import { definePlatform } from './platforms.js'
@@ -2307,5 +2307,28 @@ describe('withFeedBuildHooks', () => {
     const value = { scheme: 'https' }
 
     expect(hooked.getFeedUrl('tag', { values: value })).toBeUndefined()
+  })
+
+  it('should build from the raw values the hook gives', () => {
+    const tagsTable = defineFeedUrls(
+      'example',
+      [{ key: 'tags', main: '{scheme}://{host}/tags{/tags*}/feed' }],
+      { hosts: { tenant: ['example.net'] } },
+    )
+    const reverseTags = (values: UrlValues): UrlValues => {
+      return Array.isArray(values.tags) ? { ...values, tags: values.tags.toReversed() } : values
+    }
+    const reversed = withFeedBuildHooks(tagsTable, {
+      values: reverseTags,
+      rawValues: reverseTags,
+    })
+    const match = tagsTable.readUrl('https://alice.example.net/tags/c+plus/rust/feed')
+    const options = {
+      values: match?.values,
+      rawValues: match?.rawValues,
+    }
+    const expected = 'https://alice.example.net/tags/rust/c+plus/feed'
+
+    expect(reversed.getFeedUrl('tags', options)).toBe(expected)
   })
 })

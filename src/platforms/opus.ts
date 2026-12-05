@@ -1,5 +1,5 @@
-import type { UrlReadOptions } from 'urlmason'
-import { defineFeedUrls } from '../utils/feeds.js'
+import type { UrlReadOptions, UrlValues } from 'urlmason'
+import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { flattenPathPairs, type PathPair, parsePathPairs } from '../utils/pairs.js'
 import { definePlatform } from '../utils/platforms.js'
@@ -59,6 +59,20 @@ const comparePairs = ([left]: PathPair, [right]: PathPair): number => {
   return left.localeCompare(right)
 }
 
+// A build writes the pairs as the main URL does. Its raw values run through the same step, since
+// a raw value pairs with its value by list position.
+const orderPairs = (values: UrlValues): UrlValues => {
+  const pairs = Array.isArray(values.pairs) ? parsePathPairs(values.pairs) : undefined
+
+  if (!pairs) {
+    return values
+  }
+
+  const mainPairs = pairs.filter(([key]) => !droppedKeys.includes(key)).toSorted(comparePairs)
+
+  return { ...values, pairs: flattenPathPairs(mainPairs) }
+}
+
 // Zend reads the search parameters as key and value pairs after the route, in any order. An empty
 // value, as `doctypefq//id/5`, reads nothing.
 const feeds = feedRows([
@@ -93,7 +107,10 @@ const pages = urlRows([
   },
 ])
 
-const table = defineFeedUrls('opus', feeds, { isFallThrough: true })
+const table = withFeedBuildHooks(defineFeedUrls('opus', feeds, { isFallThrough: true }), {
+  values: orderPairs,
+  rawValues: orderPairs,
+})
 
 // A site is known only by its markup, so its feeds are read on any host the caller names. Zend
 // reads a `+` in a value as a space, so a literal `+` cannot be written.
@@ -110,13 +127,10 @@ const getMainFeedUrl = (url: string, options?: UrlReadOptions): string | undefin
     return
   }
 
-  const mainPairs = pairs
-    .map(([key, value]): PathPair => [key, value.replaceAll('+', ' ')])
-    .filter(([key]) => !droppedKeys.includes(key))
-    .toSorted(comparePairs)
+  const spacedPairs = pairs.map(([key, value]): PathPair => [key, value.replaceAll('+', ' ')])
 
   return table.getFeedUrl(match.key, {
-    values: { ...match.values, pairs: flattenPathPairs(mainPairs) },
+    values: { ...match.values, pairs: flattenPathPairs(spacedPairs) },
   })
 }
 
