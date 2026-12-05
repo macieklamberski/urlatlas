@@ -1,4 +1,4 @@
-import { defineTable, type UrlValues } from 'urlmason'
+import { defineTable, type UrlRawValues, type UrlValues } from 'urlmason'
 import type {
   FeedEntry,
   FeedFormat,
@@ -110,6 +110,9 @@ export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends Feed
 export type FeedBuildHooks = {
   // Respells the values of a build before its rows see them.
   values?: (values: UrlValues, key: string) => UrlValues
+  // Respells the raw values of a build as its values hook does, since a raw value pairs with its
+  // value by name and by list position.
+  rawValues?: (rawValues: UrlRawValues, key: string) => UrlRawValues
   // Respells each URL a build writes.
   url?: (url: string, key: string) => string
 }
@@ -122,6 +125,17 @@ export const withFeedBuildHooks = <Key extends string, Row>(
 ): FeedUrlTable<Key, Row> => {
   const prepareValues = (key: string, values: UrlValues | undefined): UrlValues | undefined => {
     return hooks.values ? hooks.values(values ?? {}, key) : values
+  }
+
+  const prepareRawValues = (
+    key: string,
+    rawValues: UrlRawValues | undefined,
+  ): UrlRawValues | undefined => {
+    if (!hooks.rawValues || !rawValues) {
+      return rawValues
+    }
+
+    return hooks.rawValues(rawValues, key)
   }
 
   const respellUrl = (key: string, url: string): string => {
@@ -157,7 +171,7 @@ export const withFeedBuildHooks = <Key extends string, Row>(
       getFeedUrl: (key, { values, rawValues, format, variant } = {}) => {
         const url = page.getFeedUrl(key, {
           values: prepareValues(key, values),
-          rawValues,
+          rawValues: prepareRawValues(key, rawValues),
           format,
           variant,
         })
@@ -169,7 +183,7 @@ export const withFeedBuildHooks = <Key extends string, Row>(
           key,
           page.getFeedEntry(key, {
             values: prepareValues(key, values),
-            rawValues,
+            rawValues: prepareRawValues(key, rawValues),
             format,
             variant,
           }),
@@ -178,7 +192,7 @@ export const withFeedBuildHooks = <Key extends string, Row>(
       getFeedSpellings: (key, { values, rawValues, format, variant } = {}) => {
         const entry = page.getFeedSpellings(key, {
           values: prepareValues(key, values),
-          rawValues,
+          rawValues: prepareRawValues(key, rawValues),
           format,
           variant,
         })
