@@ -17,9 +17,6 @@ const feeds = feedRows([
     key: 'meeting',
     main: '{scheme}://{host}/Feed.ashx?M=CalendarDetail&ID={id}&GUID={guid}',
   },
-  // A detail page links its feed on the client's own domain, so it is read on any host.
-  { key: 'legislation', main: '{scheme}://{host}/Feed.ashx?M=LD&ID={id}&GUID={guid}' },
-  { key: 'meeting', main: '{scheme}://{host}/Feed.ashx?M=CalendarDetail&ID={id}&GUID={guid}' },
 ])
 
 // A detail page sits at the site's root and names its record by id and GUID. Feed.ashx answers 410
