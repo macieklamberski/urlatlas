@@ -1,0 +1,208 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { srgplay } from './srgplay.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+    'video',
+    { id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3' },
+  ],
+  [
+    'https://www.srf.ch/play/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    'media',
+    { srfUrn: 'urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1' },
+  ],
+  ['https://www.rts.ch/play/embed?urn=urn:rts:video:5590499', 'video', { id: '5590499' }],
+  [
+    'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    'media',
+    { rsiUrn: 'urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1' },
+  ],
+  [
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:video:4096750a-35ed-46e4-a367-007096fd0167',
+    'video',
+    { id: '4096750a-35ed-46e4-a367-007096fd0167' },
+  ],
+  [
+    'https://tp.srgssr.ch/p/srf/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3&start=',
+    'video',
+    { unit: 'srf', route: 'embed', id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3' },
+  ],
+  [
+    'https://tp.srgssr.ch/p/srf?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
+    'video',
+    { unit: 'srf', id: '9d7b27a9-8178-48f2-ac15-8e4169987f3e' },
+  ],
+  [
+    'https://tp.srgssr.ch/p/srf/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    'media',
+    {
+      unit: 'srf',
+      route: 'embed',
+      srfUrn: 'urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    },
+  ],
+  [
+    'https://tp.srgssr.ch/p/rsi/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    'media',
+    {
+      unit: 'rsi',
+      route: 'embed',
+      rsiUrn: 'urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    },
+  ],
+  [
+    'https://www.srf.ch/play/tv/hinter-den-hecken/video/wohngarten-in-lanterswil-tg-staffel-2-folge-10?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+    'video',
+    {
+      show: 'hinter-den-hecken',
+      slug: 'wohngarten-in-lanterswil-tg-staffel-2-folge-10',
+      id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3',
+    },
+  ],
+  [
+    'https://www.srf.ch/play/tv/popupvideoplayer?id=09c4a927-c156-46b7-8f53-c6a6302bfd88&startTime=22.597',
+    'video',
+    { id: '09c4a927-c156-46b7-8f53-c6a6302bfd88', startTime: '22.597' },
+  ],
+  ['https://www.rts.ch/play/tv/popupvideoplayer?id=5590499', 'video', { id: '5590499' }],
+  [
+    'http://www.srf.ch/player/tv/tagesschau--vom-19-07-2013/videoembed/g20-will-steuerschlupfloecher-stopfen?id=620986d4-4b67-4c35-9be7-e80ef4baa706&mode=embed',
+    'video',
+    {
+      show: 'tagesschau--vom-19-07-2013',
+      slug: 'g20-will-steuerschlupfloecher-stopfen',
+      id: '620986d4-4b67-4c35-9be7-e80ef4baa706',
+    },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+    'video',
+    { id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3' },
+  ],
+  ['https://www.rts.ch/play/embed/?urn=urn:rts:video:5590499', 'video', { id: '5590499' }],
+  [
+    'https://www.srf.ch/PLAY/EMBED?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+    'video',
+    { id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://tp.srgssr.ch/p/swi/embed?urn=urn:swi:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+  'https://tp.srgssr.ch/p/srf/embed?urn=urn:zzz:video:cfb39f35-b1f7-4937',
+  'https://tp.srgssr.ch/p/srf/embed?urn=cfb39f35-b1f7-4937',
+  'https://tp.srgssr.ch/p/srf/embed',
+  'https://tp.srgssr.ch/play/tv/popupvideoplayer?id=09c4a927-c156-46b7-8f53-c6a6302bfd88',
+  'https://www.srf.ch/play/embedded?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+  'https://www.srf.ch/x/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+  'https://www.srf.ch/play/tv/popupvideoplayer',
+  'https://www.srf.ch/play/tv',
+  'https://www.rts.ch/embed/NSLL',
+  'https://download-media.srf.ch/world/audio/2014/03/episode.mp3',
+  'https://srf.ch.evil.test/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://tp.srgssr.ch/p/srf/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3&start=',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+  ],
+  [
+    'https://tp.srgssr.ch/p/srf/portal-detail?urn=urn%3Asrf%3Avideo%3A9d7b27a9-8178-48f2-ac15-8e4169987f3e&autoplay=true&start=0',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
+  ],
+  [
+    'https://tp.srgssr.ch/p/srf/embed?urn=urn:rts:video:a15ce9d3-7446-3deb-a710-70bddfd5239c',
+    'https://www.rts.ch/play/embed?urn=urn:rts:video:a15ce9d3-7446-3deb-a710-70bddfd5239c',
+  ],
+  [
+    'https://tp.srgssr.ch/p/rtr/embed?urn=urn:rtr:video:4096750a-35ed-46e4-a367-007096fd0167',
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:video:4096750a-35ed-46e4-a367-007096fd0167',
+  ],
+  [
+    'https://tp.srgssr.ch/p/rsi/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+  ],
+  [
+    'https://www.rts.ch/play/embed?urn=urn:rts:video:5590499&subdivisions=false&autoPlay=true',
+    'https://www.rts.ch/play/embed?urn=urn:rts:video:5590499',
+  ],
+  [
+    'https://www.srf.ch/play/tv/-/video/-?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
+  ],
+  [
+    'https://www.srf.ch/play/tv/popupvideoplayer?id=09c4a927-c156-46b7-8f53-c6a6302bfd88&startTime=22.597',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:09c4a927-c156-46b7-8f53-c6a6302bfd88&startTime=22.597',
+  ],
+  [
+    'https://www.rtr.ch/play/tv/popupvideoplayer?id=4096750a-35ed-46e4-a367-007096fd0167',
+    'https://www.rtr.ch/play/embed?urn=urn:rtr:video:4096750a-35ed-46e4-a367-007096fd0167',
+  ],
+  [
+    'http://www.srf.ch/player/tv/tagesschau--vom-19-07-2013/videoembed/g20-will-steuerschlupfloecher-stopfen?id=620986d4-4b67-4c35-9be7-e80ef4baa706&mode=embed',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:620986d4-4b67-4c35-9be7-e80ef4baa706',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://srf.ch/play/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+    'https://www.srf.ch/play/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+  ],
+  [
+    'https://www.rts.ch/play/embed/?urn=urn:rts:video:5590499',
+    'https://www.rts.ch/play/embed?urn=urn:rts:video:5590499',
+  ],
+]
+
+describe('srgplay', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(srgplay, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(srgplay.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(srgplay, [value, expected], false)
+  })
+
+  it('should build the player of a video urn', () => {
+    const value = { id: 'cfb39f35-b1f7-4937-a806-68bea0e611d3' }
+    const expected =
+      'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3'
+
+    expect(srgplay.buildUrl('video', value)).toBe(expected)
+  })
+
+  it('should build the player of a urn on the host of its unit', () => {
+    const value = { rsiUrn: 'urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1' }
+    const expected =
+      'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1'
+
+    expect(srgplay.buildUrl('media', value)).toBe(expected)
+  })
+
+  it.todo('should write the shared player with several segments after the unit', () => {
+    // `tp.srgssr.ch/p/srf/zzz/x/y?urn=…` answers 301 onto the SRF player. The row needs a
+    // `{/tail*}` after the unit, and urlmason 1.7.1 writes no main URL for a URL behind one.
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(srgplay, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(srgplay, [value, expected], true)
+    })
+  })
+})
