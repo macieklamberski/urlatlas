@@ -58,6 +58,12 @@ const playerCases: Array<PlayerCase> = [
     'event',
     { eventId: '4936964', h: '8e4964f838' },
   ],
+  ['https://player.vimeo.com/event/4250496', 'event', { eventId: '4250496' }],
+  [
+    'https://vimeo.com/user170863801/review/76979871/a52724358e',
+    'video',
+    { user: 'user170863801', id: '76979871', h: 'a52724358e' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -86,7 +92,7 @@ const refusedPlayerValues: Array<string> = [
   'https://vimeo.com/event/6084402/embed/schedule',
   'https://vimeo.com/showcase/highlights',
   'https://vimeo.com/76979871/a52724358e%3f',
-  'https://player.vimeo.com/event/4250496',
+  'https://vimeo.com/user170863801/review/76979871',
   'https://evil.test/76979871',
   'http://vimeo.com/moogaloop.swf?server=vimeo.com',
 ]
@@ -132,6 +138,11 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://vimeo.com/event/6069361/embed/26ae1fa0b6/interaction',
     'https://vimeo.com/event/6069361/embed/26ae1fa0b6',
+  ],
+  ['https://player.vimeo.com/event/4250496', 'https://vimeo.com/event/4250496/embed'],
+  [
+    'https://vimeo.com/user170863801/review/76979871/a52724358e',
+    'https://player.vimeo.com/video/76979871?h=a52724358e',
   ],
 ]
 

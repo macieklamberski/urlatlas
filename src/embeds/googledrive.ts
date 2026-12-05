@@ -15,7 +15,8 @@ const fileQuery = '{?resourcekey}'
 // `/file/d/{id}/preview` frames the file. Its page, `/view`, and `/edit` refuse framing with
 // `x-frame-options: SAMEORIGIN`, and a bare `/file/d/{id}`, with or without its slash, redirects
 // to `/edit`. A Workspace prefix, `/a/{workspace}/`, only picks the sign-in and serves the same
-// file. The route words answer 404 in capitals and behind a trailing slash.
+// file. The route words answer 404 in capitals and behind a trailing slash. `/open?id={id}`
+// answers 307 to the file's page on either host.
 const embeds = urlRows([
   {
     key: 'file',
@@ -34,6 +35,7 @@ const embeds = urlRows([
       `{scheme}://{host}/file/u/{account}/d/{id}/preview${fileQuery}`,
       `{scheme}://{host}/file/u/{account}/d/{id}/view${fileQuery}`,
       `{scheme}://{host}/file/u/{account}/d/{id}/edit${fileQuery}`,
+      '{scheme}://{host}/open?id={id}{&resourcekey}',
     ],
   },
 ])
