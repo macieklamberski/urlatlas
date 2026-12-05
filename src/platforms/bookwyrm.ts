@@ -3,6 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { hexRegex } from '../utils/urls.js'
 
 // An instance runs on its own domain and is known only by its marker, so its feeds are built here
 // but not claimed.
@@ -36,9 +37,14 @@ const pages = pageRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/user/{username}{/tail*}' },
 ])
 
-// A user who never uploaded an avatar is served default_avi.jpg.
+// A user who never uploaded an avatar is served default_avi.jpg. An instance that names its static
+// files by their content serves the same file under a hash of it, the same hash on every instance.
 const favicons = faviconRows([
-  { key: 'placeholder', main: '{scheme}://{host}{/base*}/images/default_avi.jpg' },
+  {
+    key: 'placeholder',
+    main: '{scheme}://{host}{/base*}/images/default_avi.jpg',
+    aliases: ['{scheme}://{host}{/base*}/images/default_avi.{hash}.jpg'],
+  },
   {
     key: 'api',
     main: '{scheme}://{host}{/base*}/user/{username}.json',
@@ -50,5 +56,5 @@ const favicons = faviconRows([
 export const bookwyrm = definePlatform({
   feeds: defineFeedUrls('bookwyrm', feeds, { lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
-  favicons: defineFaviconUrls('bookwyrm', favicons),
+  favicons: defineFaviconUrls('bookwyrm', favicons, { checks: { hash: hexRegex } }),
 })
