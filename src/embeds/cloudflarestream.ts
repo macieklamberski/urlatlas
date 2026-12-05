@@ -12,7 +12,7 @@ const accountHosts = { tenant: ['cloudflarestream.com'] }
 const embeds = pageRows([
   {
     key: 'video',
-    main: '{scheme}://{host}/{videoId}/iframe{?startTime,loop}',
+    main: 'https://{host}/{videoId}/iframe{?startTime,loop}',
     aliases: ['{scheme}://{host}/{videoId}/watch{?startTime,loop}'],
   },
   {
