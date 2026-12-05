@@ -16,7 +16,7 @@ const feedValues: Array<string> = [
 const pageCases: Array<PageCase> = [
   [
     'https://bookwyrm.social/user/mouse',
-    'user',
+    'profile',
     { username: 'mouse', scheme: 'https', host: 'bookwyrm.social' },
   ],
   [
@@ -61,8 +61,21 @@ const pageCases: Array<PageCase> = [
   ],
   [
     'http://example.org/books/user/alice@example.com',
+    'profile',
+    { username: 'alice@example.com', scheme: 'http', host: 'example.org', base: ['books'] },
+  ],
+  [
+    'http://example.org/books/user/alice@example.com/lists',
     'user',
     { username: 'alice@example.com', scheme: 'http', host: 'example.org', base: ['books'] },
+  ],
+]
+
+const edgePageCases: Array<PageCase> = [
+  [
+    'https://bookwyrm.social/user/mouse/',
+    'profile',
+    { username: 'mouse', scheme: 'https', host: 'bookwyrm.social' },
   ],
 ]
 
@@ -267,8 +280,14 @@ describe('bookwyrm', () => {
       const options = { isAnyHost: true }
       const page = bookwyrm.pages.readUrl(value, options)
 
-      expect(page?.key).toBe('user')
+      expect(page?.key).toBe('profile')
       expect(page?.isLenientMatch).toBe(true)
+    })
+
+    describe('edge spellings', () => {
+      it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
+        expectRead(bookwyrm.pages, [value, key, params], true, { isAnyHost: true })
+      })
     })
   })
 
