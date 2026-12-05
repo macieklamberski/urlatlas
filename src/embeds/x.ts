@@ -1,13 +1,13 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex, wordRegex } from '../utils/urls.js'
+import { digitsRegex, versionRegex, wordRegex } from '../utils/urls.js'
 
 // A post's status page also answers on the mobile host.
 const embedHosts = { exact: ['x.com', 'twitter.com', 'mobile.twitter.com'] }
 
 // A post id is digits and a handle word characters. The retired card frame names its version as
 // `v1`.
-const checks = { id: digitsRegex, handle: wordRegex, version: /^v\d+$/ }
+const checks = { id: digitsRegex, handle: wordRegex, version: versionRegex }
 
 // The player is platform.twitter.com, which platform.x.com answers 302 to. A status page under any
 // handle, or under none, names the same post, and the 2015 to 2017 video and card frames do too:

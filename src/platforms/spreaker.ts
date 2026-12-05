@@ -4,7 +4,7 @@ import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['spreaker.com', 'www.spreaker.com'] }
+export const hosts = { exact: ['spreaker.com', 'www.spreaker.com'] }
 
 // A show id is digits, and a word in its place answers 404.
 const checks = { showId: digitsRegex }

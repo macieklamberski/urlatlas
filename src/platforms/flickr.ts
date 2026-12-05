@@ -4,7 +4,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 
-const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
+export const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
 // The API host serves every feed the www host serves. Every feed is Atom by default and RSS 2.0
 // under `format=rss_200`.
 const feedHosts = [...hosts.exact, 'api.flickr.com']

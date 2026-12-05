@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { libsyn } from './libsyn.js'
+
+const playerCases: Array<PlayerCase> = [
+  ['https://play.libsyn.com/embed/episode/id/41557470/', 'episode', { id: '41557470' }],
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/time-start/00:12:30/',
+    'episode',
+    { id: '41557470', timeStart: '00:12:30' },
+  ],
+  [
+    'https://html5-player.libsyn.com/embed/episode/id/41382385/theme/custom/direction/forward/custom-color/87A93A/autonext/no/thumbnail/yes/autoplay/no/preload/no/no_addthis/no/render-playlist/no',
+    'episode',
+    {
+      host: 'html5-player.libsyn.com',
+      id: '41382385',
+      options: [
+        'theme',
+        'custom',
+        'direction',
+        'forward',
+        'custom-color',
+        '87A93A',
+        'autonext',
+        'no',
+        'thumbnail',
+        'yes',
+        'autoplay',
+        'no',
+        'preload',
+        'no',
+        'no_addthis',
+        'no',
+        'render-playlist',
+        'no',
+      ],
+      scheme: 'https',
+    },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/theme/modern/time-start/00:12:30/',
+    'episode',
+    {
+      host: 'play.libsyn.com',
+      id: '41557470',
+      before: ['theme', 'modern'],
+      timeStart: '00:12:30',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://play.libsyn.com/embed/episode/id/41612765/height/192/theme/modern/size/large/',
+    'episode',
+    {
+      host: 'play.libsyn.com',
+      id: '41612765',
+      options: ['height', '192', 'theme', 'modern', 'size', 'large'],
+      scheme: 'https',
+    },
+  ],
+  ['https://play.libsyn.com/embed/episode/id/41557470', 'episode', { id: '41557470' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://play.libsyn.com/embed/episode/id/abc/',
+  'https://play.libsyn.com/embed/show/id/12345/height/200/',
+  'https://play.libsyn.com/player/episode/id/5508311/',
+  'https://play.libsyn.com/about',
+  'https://traffic.libsyn.com/show/episode.mp3',
+  'https://libsyn.com.evil.test/embed/episode/id/5508311/height/90/',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/height/192/theme/modern/size/large/thumbnail/yes/custom-color/a1a29c/time-start/00:00:00/playlist-height/200/direction/backward/download/yes/font-color/FFFFFF',
+    'https://play.libsyn.com/embed/episode/id/41557470/time-start/00:00:00/',
+  ],
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/',
+    'https://play.libsyn.com/embed/episode/id/41557470/',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470/theme/modern/time-start/00:12:30/',
+    'https://play.libsyn.com/embed/episode/id/41557470/time-start/00:12:30/',
+  ],
+  [
+    'https://html5-player.libsyn.com/embed/episode/id/5508311/height/90/width/700/theme/custom/',
+    'https://play.libsyn.com/embed/episode/id/5508311/',
+  ],
+  [
+    'https://play.libsyn.com/embed/episode/id/41557470',
+    'https://play.libsyn.com/embed/episode/id/41557470/',
+  ],
+]
+
+describe('libsyn', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(libsyn, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(libsyn.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(libsyn, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(libsyn, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(libsyn, [value, expected], true)
+    })
+  })
+})
