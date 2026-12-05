@@ -12,6 +12,8 @@ export const wordRegex = /^\w+$/
 export const wordOrHyphenRegex = /^[\w-]+$/
 // Letters, digits, underscores, dots and hyphens.
 export const wordDotOrHyphenRegex = /^[\w.-]+$/
+// Letters and digits.
+export const alphanumericRegex = /^[a-z0-9]+$/i
 // Letters, digits and hyphens.
 export const alphanumericOrHyphenRegex = /^[a-z0-9-]+$/i
 // Hex digits and hyphens.
