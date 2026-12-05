@@ -15,6 +15,16 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { videoId: '20110429BeKRJW90', scheme: 'http' },
   ],
+  [
+    'https://admin.blog.fc2.com/fc2video2.php?id=20230116F3WJd7kn&uno=12879754',
+    'video',
+    { videoId: '20230116F3WJd7kn', scheme: 'https' },
+  ],
+  [
+    'http://admin.blog.fc2.com/fc2video2.php?id=20150612T5yKXfrt&rel=1&uno=2136975',
+    'video',
+    { videoId: '20150612T5yKXfrt', scheme: 'http' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -39,6 +49,9 @@ const refusedPlayerValues: Array<string> = [
   'https://example.com/embed/player/20200926MmXGa7y7/',
   'http://video.fc2.com/flv2.swf?d=91&rel=1',
   'http://video.fc2.com/x/flv2.swf?i=20110429BeKRJW90',
+  'https://admin.blog.fc2.com/fc2video2.php?uno=12879754',
+  'https://evil.test/fc2video2.php?admin.blog.fc2.com/fc2video2.php&id=20230116F3WJd7kn',
+  'https://blog.fc2.com/fc2video2.php?id=20230116F3WJd7kn',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -53,6 +66,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://video.fc2.com/flv2.swf?t=201407280507&i=20100506H02nTqDg&d=20&rel=1',
     'https://video.fc2.com/embed/player/20100506H02nTqDg/',
+  ],
+  [
+    'https://admin.blog.fc2.com/fc2video2.php?id=20101012GXMya76M&s=1&rel=1&uno=7288880',
+    'https://video.fc2.com/embed/player/20101012GXMya76M/',
   ],
 ]
 

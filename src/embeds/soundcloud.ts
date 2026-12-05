@@ -26,6 +26,10 @@ const checks = {
 // The parameters a widget keeps: a private item's token and the track a list starts on.
 const widgetQuery = '{&secret_token,start_track}'
 
+// A private item's token inside the URL in `url=`, which the main URL moves into the widget's own
+// query.
+const nestedQuery = '?secret_token={secret_token}{&start_track}'
+
 // The widget on w.soundcloud.com is the player: the site answers `x-frame-options: SAMEORIGIN`,
 // so a framed page shows nothing. The widget plays a reference on `api-v2`, over http, or spelled
 // as the URN `soundcloud:tracks:{id}`, its colons escaped or not, as it plays the plain one.
@@ -43,6 +47,8 @@ const embeds = urlRows([
       `https://w.soundcloud.com/player/?url={apiOrigin}/tracks/soundcloud:tracks:{trackId}${widgetQuery}`,
       `https://w.soundcloud.com/player/?url={apiOrigin}/tracks/soundcloud%253Atracks%253A{trackId}${widgetQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/tracks/{trackId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/tracks/{trackId}${nestedQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/tracks/{trackId}${nestedQuery}`,
     ],
   },
   {
@@ -51,6 +57,8 @@ const embeds = urlRows([
     aliases: [
       `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/{playlistId}${nestedQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${nestedQuery}`,
     ],
   },
   {
@@ -67,6 +75,8 @@ const embeds = urlRows([
     aliases: [
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${widgetQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/sets/{set}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${nestedQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/sets/{set}${nestedQuery}`,
       '{scheme}://{host}/{username}/sets/{set}',
     ],
   },
@@ -76,6 +86,8 @@ const embeds = urlRows([
     aliases: [
       `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${widgetQuery}`,
       `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/{track}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${nestedQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/{track}${nestedQuery}`,
       '{scheme}://{host}/{username}/{track}/{secret_token}',
       '{scheme}://{host}/{username}/{track}',
     ],

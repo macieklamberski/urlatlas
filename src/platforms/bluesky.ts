@@ -3,7 +3,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 
-const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
+export const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
 // web-cdn.bsky.app and main.bsky.dev serve the same app and the same feeds under the same paths.
 // main.bsky.dev links each post on main.bsky.dev.

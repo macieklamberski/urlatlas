@@ -7,7 +7,7 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://yandex.ru/map-widget/v1/?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde&source=constructor',
     'map',
-    { um: 'constructor:e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde' },
+    { id: 'e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde' },
   ],
   [
     'https://yandex.com/map-widget/v1/?um=constructor%3A56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4&source=constructor',
@@ -15,7 +15,7 @@ const playerCases: Array<PlayerCase> = [
     {
       scheme: 'https',
       host: 'yandex.com',
-      um: 'constructor:56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4',
+      id: '56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4',
     },
   ],
   [
@@ -24,7 +24,7 @@ const playerCases: Array<PlayerCase> = [
     {
       scheme: 'https',
       host: 'yandex.by',
-      um: 'constructor:0242b1593be31838cd4117b8071e0f6d04082335598e31436a84d2e2a02ddd17',
+      id: '0242b1593be31838cd4117b8071e0f6d04082335598e31436a84d2e2a02ddd17',
       source: 'mapframe',
       ll: '27.562149,53.939212',
       z: '16',
@@ -34,7 +34,7 @@ const playerCases: Array<PlayerCase> = [
     'https://yandex.ru/map-widget/v1/?lang=ru_RU&scroll=true&um=constructor%3Acdaf1d35825766e91a2eecbac1476a02c410ff570830efd17ecaffeb5effbfb9',
     'map',
     {
-      um: 'constructor:cdaf1d35825766e91a2eecbac1476a02c410ff570830efd17ecaffeb5effbfb9',
+      id: 'cdaf1d35825766e91a2eecbac1476a02c410ff570830efd17ecaffeb5effbfb9',
       lang: 'ru_RU',
     },
   ],
@@ -44,14 +44,14 @@ const playerCases: Array<PlayerCase> = [
     {
       scheme: 'https',
       host: 'yandex.com.tr',
-      um: 'constructor:e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
+      id: 'e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
     },
   ],
   [
     'https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A669755b2ef0f5d7045582d539cdbb5a036d042af257453807f832e99a561f2f6&width=1280&height=720&lang=ru_RU&scroll=true',
     'map',
     {
-      um: 'constructor:669755b2ef0f5d7045582d539cdbb5a036d042af257453807f832e99a561f2f6',
+      id: '669755b2ef0f5d7045582d539cdbb5a036d042af257453807f832e99a561f2f6',
       lang: 'ru_RU',
     },
   ],
@@ -81,13 +81,18 @@ const playerCases: Array<PlayerCase> = [
       z: '16',
     },
   ],
+  [
+    'https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=KuFkL5um1Q8O6zD79_lWgD7kyj2EPZeQ&width=100%&height=400&lang=ru_RU&sourceType=constructor&scroll=true',
+    'map',
+    { id: 'KuFkL5um1Q8O6zD79_lWgD7kyj2EPZeQ', lang: 'ru_RU' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
   [
     'https://yandex.ru/MAP-WIDGET/V1/?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde&source=constructor',
     'map',
-    { um: 'constructor:e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde' },
+    { id: 'e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde' },
   ],
   [
     'https://www.yandex.com/map-widget/v1?um=constructor%3A56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4',
@@ -95,7 +100,7 @@ const edgePlayerCases: Array<PlayerCase> = [
     {
       scheme: 'https',
       host: 'yandex.com',
-      um: 'constructor:56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4',
+      id: '56f6b30938b701761416476fec0fe35e1bbe8a78cf22463ba3977ec6c75398f4',
     },
   ],
   ['https://yandex.ru/MAP-WIDGET/V1/-/CCUnYRDQkD/', 'shortLink', { code: 'CCUnYRDQkD' }],
@@ -109,7 +114,6 @@ const edgePlayerCases: Array<PlayerCase> = [
 const refusedPlayerValues: Array<string> = [
   'https://yandex.ru/map-widget/v1/?um=mymaps%3AqEHy4cZYI-R3HiM5ZochZj1G-VHYfrts',
   'https://yandex.ru/map-widget/v1/?um=mymaps%3Aconstructor%3AqEHy4cZYI-R3HiM5ZochZj1G-VHYfrts',
-  'https://yandex.ru/map-widget/v1/?um=CONSTRUCTOR%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
   'https://api-maps.yandex.ru/services/constructor/1.0/js/?um=mymaps%3AqEHy4cZYI-R3HiM5ZochZj1G-VHYfrts&lang=ru_RU',
   'https://api-maps.yandex.ru/services/constructor/1.0/js/?width=600&height=450',
   'https://yandex.ru/map-widget/v1/?z=13&l=map',
@@ -120,6 +124,8 @@ const refusedPlayerValues: Array<string> = [
   'https://maps.yandex.ru/map-widget/v1/?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
   'https://evil.test/map-widget/v1/?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
   'https://evil.test/services/constructor/1.0/js/?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
+  'https://evil.test/services/constructor/1.0/js/?sid=XrE3bAUZf88xO0B6nFH3wQbCoNJFhYBD&width=600&height=450&api-maps.yandex.ru/services/constructor/',
+  'https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -143,6 +149,22 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor:ddca94115ee827d1f17a37eef3b95c46025b7747fb74c35ca4165b13f365c9b0&width=500&height=400',
     'https://yandex.ru/map-widget/v1/?um=constructor:ddca94115ee827d1f17a37eef3b95c46025b7747fb74c35ca4165b13f365c9b0&source=constructor',
   ],
+  [
+    'https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=XrE3bAUZf88xO0B6nFH3wQbCoNJFhYBD',
+    'https://yandex.ru/map-widget/v1/?um=constructor:XrE3bAUZf88xO0B6nFH3wQbCoNJFhYBD&source=constructor',
+  ],
+  [
+    'https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=omUAJBOvuV6_W7wN2pfyzwWVFfVY_688&width=500&height=450',
+    'https://yandex.ru/map-widget/v1/?um=constructor:omUAJBOvuV6_W7wN2pfyzwWVFfVY_688&source=constructor',
+  ],
+  [
+    'https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=XrE3bAUZf88xO0B6nFH3wQbCoNJFhYBD&um=constructor%3A0bdc5302cc22f4161a42bca393a443877882d9635d96fa30ee7dc6617ef95c10&width=700&height=450&lang=ru_RU&scroll=true',
+    'https://yandex.ru/map-widget/v1/?um=constructor:0bdc5302cc22f4161a42bca393a443877882d9635d96fa30ee7dc6617ef95c10&source=constructor&lang=ru_RU',
+  ],
+  [
+    'https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=..%2FXrE3bAUZf88xO0B6nFH3wQbCoNJFhYBD&width=500&height=400',
+    'https://yandex.ru/map-widget/v1/?um=constructor:../XrE3bAUZf88xO0B6nFH3wQbCoNJFhYBD&source=constructor',
+  ],
   ['https://yandex.ru/maps/-/CCUnYRDQkD', 'https://yandex.ru/map-widget/v1/-/CCUnYRDQkD'],
   ['https://api-maps.yandex.ru/frame/v1/-/CVXW56JA', 'https://yandex.ru/map-widget/v1/-/CVXW56JA'],
   [
@@ -158,6 +180,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://www.yandex.ru/MAP-WIDGET/V1?um=constructor%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde&source=constructor',
+    'https://yandex.ru/map-widget/v1/?um=constructor:e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde&source=constructor',
+  ],
+  [
+    'https://yandex.ru/map-widget/v1/?um=CONSTRUCTOR%3Ae4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde',
     'https://yandex.ru/map-widget/v1/?um=constructor:e4b22aa7bfb87876b4821a8ea1ec86773f720ba6a4818bb58e0e073c50bc9dde&source=constructor',
   ],
   ['https://yandex.by/MAPS/-/CCUmMWx~KA/', 'https://yandex.by/map-widget/v1/-/CCUmMWx~KA'],
@@ -178,13 +204,6 @@ describe('yandexMaps', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(yandexMaps, [value, expected], false)
-  })
-
-  it.todo('should write the older script sid as the Constructor map it names', () => {
-    // `api-maps.yandex.ru/services/constructor/1.0/js/?sid={id}` loads the map the widget opens
-    // as `um=constructor:{id}`, and the widget shows no map for `?sid=`. Expected: the main URL
-    // `https://yandex.ru/map-widget/v1/?um=constructor:{id}&source=constructor`, once a row may
-    // compose the `um` value from the sid.
   })
 
   describe('edge spellings', () => {

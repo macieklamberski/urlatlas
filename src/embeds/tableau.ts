@@ -12,7 +12,9 @@ const checks = { sheet: sheetRegex }
 // `/app/profile/{profile}/viz/{workbook}/{sheet}`, which refuses framing. The retired
 // `public.tableausoftware.com` answers 301 to the same view. The older viz page on
 // `/profile/{profile}` names the view in its fragment, at most with the player's query behind it.
-// The route words answer 404 in capitals and with a trailing slash.
+// A snapshot image is `/static/images/{first two letters}/{workbook}/{sheet}/{file}`, and the
+// retired image hosts answer 301 to `public.tableau.com`. The route words answer 404 in capitals
+// and with a trailing slash.
 const embeds = urlRows([
   {
     key: 'view',
@@ -23,6 +25,9 @@ const embeds = urlRows([
       'https://public.tableau.com/app/profile/{profile}/viz/{workbook}/{sheet}',
       'https://public.tableau.com/profile/{profile}#!/vizhome/{workbook}/{sheet}',
       'https://public.tableau.com/profile/{profile}#!/vizhome/{workbook}/{sheet}?{+query}',
+      'https://public.tableau.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
+      'https://public.tableausoftware.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
+      'https://publicrevizit.tableausoftware.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
     ],
   },
 ])

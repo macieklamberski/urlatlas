@@ -150,7 +150,11 @@ const pages = urlRows([
   { key: 'other', main: '{scheme}://{host}{/tail*}' },
 ])
 
-// The hosts that serve the player routes: YouTube's own and its privacy-enhanced host.
+// An Invidious or Piped instance runs on any host, which opens on its software's name.
+const frontendHostRegex = /^(?:invidious|piped)\..+$/
+
+// The hosts that serve the player routes: YouTube's own and its privacy-enhanced host, and the
+// Invidious and Piped instances, which serve YouTube's routes for the same video IDs.
 const playerHosts = {
   exact: [
     'youtube.com',
@@ -159,6 +163,11 @@ const playerHosts = {
     'music.youtube.com',
     'youtube-nocookie.com',
     'www.youtube-nocookie.com',
+    frontendHostRegex,
+    'invidio.us', // Invidious
+    'yewtu.be', // Invidious
+    'inv.nadeko.net', // Invidious
+    'inv.riverside.rocks', // Invidious
   ],
 }
 
@@ -185,7 +194,8 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // cues nothing. The 2010 site kept the video in the fragment, as `/watch#!v={id}` and a channel's
 // grid `/user/{name}#p/u/1/{id}`. A playlist plays as `videoseries`, and an embed of a legacy
 // username's uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither,
-// and would read as a video ID of the same length.
+// and would read as a video ID of the same length. FC2's blog player shell on static.fc2.com
+// builds the YouTube player of its `id`.
 const embeds = urlRows([
   {
     key: 'playlist',
@@ -222,6 +232,7 @@ const embeds = urlRows([
       `https://youtu.be/{videoId}${playerQuery}`,
       `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
       'https://youtube.googleapis.com/v/{videoId}&{settings}',
+      '{scheme}://static.fc2.com/misc/blog/view/ext_youtube_player.html?id={videoId}',
     ],
   },
   {

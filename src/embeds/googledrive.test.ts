@@ -69,6 +69,11 @@ const playerCases: Array<PlayerCase> = [
       id: '1y5iOrW7Epj-cNdscnRAVDzUCKaMjjo6r',
     },
   ],
+  [
+    'https://drive.google.com/open?id=1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_',
+    'file',
+    { scheme: 'https', host: 'drive.google.com', id: '1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_' },
+  ],
 ]
 
 const refusedPlayerValues: Array<string> = [
@@ -78,7 +83,7 @@ const refusedPlayerValues: Array<string> = [
   'https://drive.google.com/x/example.com/file/d/0B9tSCABkwqlyRzNlZGNaZ0hIYU0/preview',
   'https://drive.google.com/embeddedfolderview?id=1UVR7LiwlrKoff6cJI32-H6zWrwyu4-4R',
   'https://drive.google.com/drive/folders/1UVR7LiwlrKoff6cJI32-H6zWrwyu4-4R',
-  'https://drive.google.com/open?id=1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_',
+  'https://drive.google.com/open/view?id=1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_',
   'https://docs.google.com/document/d/1UVR7LiwlrKoff6cJI32-H6zWrwyu4-4R/edit',
   'https://sites.google.com/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
   'https://evil.test/file/d/1bCH3PkxgHe32KzhMFq9SDhsDHgkuZk6Q/preview',
@@ -108,6 +113,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://drive.google.com/file/d/1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f/view?usp=drive_link',
     'https://drive.google.com/file/d/1mfIjYMk3XStUeBh5Wo3GTofVdqVbEK1f/preview',
+  ],
+  [
+    'https://docs.google.com/open?id=1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_&usp=sharing',
+    'https://drive.google.com/file/d/1-Y-8cPyGXZKDSo4wl4HgZ6-t2c1pH10_/preview',
+  ],
+  [
+    'https://drive.google.com/open?id=0Bzq4uXIf8dNTVS1wQl9sME5FcFE&resourcekey=0-aeSGEHR1GEcB98yGmsP_XA',
+    'https://drive.google.com/file/d/0Bzq4uXIf8dNTVS1wQl9sME5FcFE/preview?resourcekey=0-aeSGEHR1GEcB98yGmsP_XA',
   ],
 ]
 

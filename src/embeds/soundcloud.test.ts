@@ -46,6 +46,26 @@ const playerCases: Array<PlayerCase> = [
     { apiOrigin: 'http://api.soundcloud.com', trackId: '68669052', scheme: 'https' },
   ],
   [
+    'https://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F42888746%3Fsecret_token%3Ds-zV49D&secret_url=true',
+    'track',
+    {
+      apiOrigin: 'http://api.soundcloud.com',
+      trackId: '42888746',
+      secret_token: 's-zV49D',
+      scheme: 'https',
+    },
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy%3Fsecret_token%3Ds-vd94Qjk1b3m',
+    'track',
+    {
+      pageOrigin: 'https://soundcloud.com',
+      username: 'porzadnyagile',
+      track: '063-ocena-stanu-zwinnosci-firmy',
+      secret_token: 's-vd94Qjk1b3m',
+    },
+  ],
+  [
     'https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/44018&start_track=2',
     'playlist',
     { playlistId: '44018', start_track: '2' },
@@ -179,6 +199,7 @@ const refusedPlayerValues: Array<string> = [
   'https://on.soundcloud.com/?link=https%3A//example.com/x',
   'https://on.soundcloud.com/robots.txt',
   'https://on.soundcloud.com/oc32m/extra',
+  'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F42888746%3Fsecret_token%3D42',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -205,6 +226,22 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F68669052&show_comments=true',
     'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/68669052',
+  ],
+  [
+    'https://player.soundcloud.com/player.swf?url=http%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F42888746%3Fsecret_token%3Ds-zV49D&secret_url=true',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/42888746&secret_token=s-zV49D',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Fplaylists%2F44018%3Fsecret_token%3Ds-AbC12&start_track=2',
+    'https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/44018&secret_token=s-AbC12&start_track=2',
+  ],
+  [
+    'https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy%3Fsecret_token%3Ds-vd94Qjk1b3m',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/porzadnyagile/063-ocena-stanu-zwinnosci-firmy&secret_token=s-vd94Qjk1b3m',
+  ],
+  [
+    'http://player.soundcloud.com/player.swf?url=http%3A%2F%2Fsoundcloud.com%2Fforss%2Fsets%2Fsoulhack%3Fsecret_token%3Ds-AbC12',
+    'https://w.soundcloud.com/player/?url=https://soundcloud.com/forss/sets/soulhack&secret_token=s-AbC12',
   ],
   [
     'https://www.soundcloud.com/forss/flickermood',
