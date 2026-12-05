@@ -53,11 +53,12 @@ const pageCases: Array<PageCase> = [
   ['https://dblp.org/pid/10/3248', 'person', { group: '10', personId: '3248' }],
   ['https://dblp.org/db/series/lncs/index.html', 'home', {}],
   ['https://dblp.org/db/conf/index.html', 'home', {}],
+  ['https://dblp.org/Rec/Conf/igarss/HuTJZY23', 'home', {}],
+  ['https://dblp.org/DB/Conf/igarss/index.html', 'home', {}],
   ['https://dblp.org/', 'home', {}],
 ]
 
 const edgePageCases: Array<PageCase> = [
-  ['https://dblp.org/Rec/Conf/igarss/HuTJZY23', 'venue', { type: 'conf', venue: 'igarss' }],
   ['https://www.dblp.org/pid/10/3248.html', 'person', { group: '10', personId: '3248' }],
 ]
 

@@ -37,8 +37,5 @@ const pages = urlRows([
 export const dblp = definePlatform({
   hosts,
   feeds: defineFeedUrls('dblp', feeds, { checks }),
-  pages: definePageUrls(pages, {
-    checks,
-    lenient: { valueCase: ['type'], textCase: true },
-  }),
+  pages: definePageUrls(pages, { checks }),
 })
