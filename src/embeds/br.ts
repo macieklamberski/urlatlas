@@ -7,7 +7,9 @@ const checks = { id: /^av:[0-9a-f]+$/ }
 
 // BR's Mediathek player frames `/mediathek/embed/{token}`, and the embed code writes a slug in
 // front of the token, which the player ignores. A segment behind the token, as `/extra`, answers
-// 404, while the token plays on the player. The route words answer 404 in capitals.
+// 404, while the token plays on the player. The retired video page `/mediathek/video/{slug}-{id}`
+// answers 301 onto the ARD Mediathek's landing page, and its tokens play on the player. The route
+// words answer 404 in capitals.
 const embeds = urlRows([
   {
     key: 'video',
@@ -15,6 +17,7 @@ const embeds = urlRows([
     aliases: [
       'https://www.br.de/mediathek/embed/{slug}-{id}',
       'https://www.br.de/mediathek/embed/{id}{/tail*}',
+      'https://www.br.de/mediathek/video/{slug}-{id}',
     ],
   },
 ])
