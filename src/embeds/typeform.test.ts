@@ -11,16 +11,20 @@ const playerCases: Array<PlayerCase> = [
     'form',
     { scheme: 'https', host: 'sessionlab.typeform.com', formId: 'WCfVwJTK' },
   ],
+  ['https://form.eu.typeform.com/to/MTt3Pw7K', 'form', { formId: 'MTt3Pw7K' }],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
   ['https://form.typeform.com/to/MTt3Pw7K/', 'form', { formId: 'MTt3Pw7K' }],
+  ['https://form.eu.typeform.com/to/MTt3Pw7K/', 'form', { formId: 'MTt3Pw7K' }],
 ]
 
 const refusedPlayerValues: Array<string> = [
   'https://form.typeform.com/TO/MTt3Pw7K',
   'https://form.typeform.com/to',
   'https://form.typeform.com/to/MTt3Pw7K/extra',
+  'https://form.eu.typeform.com/TO/MTt3Pw7K',
+  'https://form.eu.typeform.com/to/MTt3Pw7K/extra',
   'https://typeform.com/to/MTt3Pw7K',
   'https://www.typeform.com/to/MTt3Pw7K',
   'https://www.typeform.com/explore',
@@ -35,10 +39,16 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://form.typeform.com/to/MTt3Pw7K',
   ],
   ['http://form.typeform.com/to/MTt3Pw7K#name=ada', 'https://form.typeform.com/to/MTt3Pw7K'],
+  [
+    'https://form.eu.typeform.com/to/MTt3Pw7K?typeform-embed=oembed',
+    'https://form.eu.typeform.com/to/MTt3Pw7K',
+  ],
+  ['http://form.eu.typeform.com/to/MTt3Pw7K', 'https://form.eu.typeform.com/to/MTt3Pw7K'],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://sessionlab.typeform.com/to/WCfVwJTK/', 'https://form.typeform.com/to/WCfVwJTK'],
+  ['https://form.eu.typeform.com/to/MTt3Pw7K/', 'https://form.eu.typeform.com/to/MTt3Pw7K'],
 ]
 
 describe('typeform', () => {
@@ -52,6 +62,16 @@ describe('typeform', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(typeform, [value, expected], false)
+  })
+
+  it('should build the EU player of a form', () => {
+    const value = typeform.buildUrl(
+      'form',
+      { formId: 'MTt3Pw7K' },
+      { select: (row) => row.variant === 'eu' },
+    )
+
+    expect(value).toBe('https://form.eu.typeform.com/to/MTt3Pw7K')
   })
 
   describe('edge spellings', () => {
