@@ -10,12 +10,15 @@ const embedHosts = { exact: ['www.geogebra.org', 'geogebra.org', 'tube.geogebra.
 // size the applet is laid out at before it is scaled into the frame, and the applet lays out at
 // 800 by 600 without them, so they decide what the frame shows. The material page, the Classic
 // app, the retired `simple` and `show` routes and both short hosts name the same material. The
-// share dialog writes display options as more pairs behind the size, which no row reads.
+// share dialog writes display options as more pairs behind the size, which the main URL drops.
 const embeds = pageRows([
   {
     key: 'material',
     main: 'https://www.geogebra.org/material/iframe/id/{materialId}/width/{width}/height/{height}',
-    aliases: ['{scheme}://{host}/material/iframe/id/{materialId}/width/{width}/height/{height}'],
+    aliases: [
+      '{scheme}://{host}/material/iframe/id/{materialId}/width/{width}/height/{height}',
+      '{scheme}://{host}/material/iframe/id/{materialId}/width/{width}/height/{height}{/tail*}',
+    ],
   },
   {
     key: 'material',

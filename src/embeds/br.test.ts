@@ -22,6 +22,11 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { id: 'av:5dc03b7808e85c001af059a0' },
   ],
+  [
+    'https://www.br.de/mediathek/embed/av:6929a0fc6be9690008c09f76/extra',
+    'video',
+    { id: 'av:6929a0fc6be9690008c09f76' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -43,6 +48,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.br.de/mediathek/embed/av:5dc0%2Fabc',
   'https://www.br.de/MEDIATHEK/EMBED/av:5dc03b7808e85c001af059a0',
   'https://www.br.de/foo/embed/av:5dc03b7808e85c001af059a0',
+  'https://www.br.de/mediathek/embed/kampf-ums-wasserloch/extra',
   'https://www.br.de/mediathek/podcast/embed?episode=1365100',
   'https://evil.test/mediathek/embed/av:5dc03b7808e85c001af059a0',
   'https://br.de.evil.test/mediathek/embed/av:5dc03b7808e85c001af059a0',
@@ -60,6 +66,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.br.de/mediathek/embed/av%3A5dc03b7808e85c001af059a0',
     'https://www.br.de/mediathek/embed/av:5dc03b7808e85c001af059a0',
+  ],
+  [
+    'https://www.br.de/mediathek/embed/av:6929a0fc6be9690008c09f76/extra',
+    'https://www.br.de/mediathek/embed/av:6929a0fc6be9690008c09f76',
   ],
 ]
 
@@ -88,11 +98,6 @@ describe('br', () => {
     const expected = 'https://www.br.de/mediathek/embed/av:5dc03b7808e85c001af059a0'
 
     expect(br.buildUrl('video', value)).toBe(expected)
-  })
-
-  it.todo('should read a token with a segment behind it', () => {
-    // `/mediathek/embed/av:6929a0fc6be9690008c09f76/extra` plays the token. A row with an open tail
-    // gets no main URL.
   })
 
   it.todo('should read the retired video page as the player', () => {

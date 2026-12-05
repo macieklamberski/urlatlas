@@ -24,6 +24,11 @@ const edgePlayerCases: Array<PlayerCase> = [
     { articleNumber: '46292361', pid: 'p06sf6tr' },
   ],
   ['https://www.bbc.co.uk/programmes/p01tclqw/player/', 'programme', { pid: 'p01tclqw' }],
+  [
+    'http://www.bbc.co.uk/iplayer/playlist/p00l180n/suppress_masterbrand/suppress_related_episodes',
+    'programme',
+    { scheme: 'http', host: 'www.bbc.co.uk', pid: 'p00l180n' },
+  ],
 ]
 
 const refusedPlayerValues: Array<string> = [
@@ -37,6 +42,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.bbc.co.uk/syndicationportal/playlist/index/value/15064396',
   'https://evil.test/news/av/embed/p06sf6tr/46292361',
   'https://evil.test/iplayer/playlist/p017rsj2',
+  'https://evil.test/iplayer/playlist/p00l180n/suppress_masterbrand',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -67,6 +73,10 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://www.bbc.co.uk/comedy/forge-assets/extra/playlist/p0040t7d.xml',
     'https://www.bbc.co.uk/programmes/p0040t7d/player',
+  ],
+  [
+    'http://www.bbc.co.uk/iplayer/playlist/p00l180n/suppress_masterbrand/suppress_related_episodes',
+    'https://www.bbc.co.uk/programmes/p00l180n/player',
   ],
   [
     'https://www.bbc.com/programmes/p01tclqw/player',
@@ -102,11 +112,6 @@ describe('bbc', () => {
     const expected = 'https://www.bbc.co.uk/programmes/p017rsj2/player'
 
     expect(bbc.buildUrl('programme', value)).toBe(expected)
-  })
-
-  it.todo('should read an iPlayer playlist with switches behind the pid', () => {
-    // `/iplayer/playlist/p00l180n/suppress_masterbrand/suppress_related_episodes` names the pid
-    // before segments that only set the retired player. A row with an open tail gets no main URL.
   })
 
   describe('edge spellings', () => {
