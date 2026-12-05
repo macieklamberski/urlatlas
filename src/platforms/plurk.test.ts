@@ -41,7 +41,9 @@ const edgePageCases: Array<PageCase> = [
   ['https://www.plurk.com/m/u/alice', 'user', { username: 'alice' }],
   ['https://www.plurk.com/m/alice/friends', 'user', { username: 'alice' }],
   ['https://www.plurk.com/p', 'app', {}],
-  ['https://www.plurk.com/m/', 'user', { username: 'm' }],
+  ['https://www.plurk.com/m/', 'app', {}],
+  ['https://www.plurk.com/p/', 'app', {}],
+  ['https://www.plurk.com/u/', 'app', {}],
   ['https://www.plurk.com/u', 'app', {}],
 ]
 

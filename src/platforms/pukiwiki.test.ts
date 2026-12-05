@@ -29,8 +29,16 @@ const anyHostPageCases: Array<PageCase> = [
   ['http://example.com/wiki/FrontPage/', 'page', { scheme: 'http', host: 'example.com' }],
   ['http://example.com/wiki/', 'page', { scheme: 'http', host: 'example.com' }],
   ['http://example.com/wiki/FrontPage', 'page', { scheme: 'http', host: 'example.com' }],
-  ['http://example.com/wiki/dtm.php?FrontPage', 'script', { scheme: 'http', host: 'example.com' }],
-  ['http://example.com/wiki/dtm.php', 'script', { scheme: 'http', host: 'example.com' }],
+  [
+    'http://example.com/wiki/dtm.php?FrontPage',
+    'script',
+    { scheme: 'http', host: 'example.com', base: ['wiki'], script: 'dtm.php' },
+  ],
+  [
+    'http://example.com/wiki/dtm.php',
+    'script',
+    { scheme: 'http', host: 'example.com', base: ['wiki'], script: 'dtm.php' },
+  ],
   ['https://example.com/', 'script', { scheme: 'https', host: 'example.com' }],
   [
     'http://example.com/index.php',
@@ -41,7 +49,7 @@ const anyHostPageCases: Array<PageCase> = [
   [
     'http://example.com/examplewiki/index.php?FrontPage',
     'script',
-    { scheme: 'http', host: 'example.com' },
+    { scheme: 'http', host: 'example.com', base: ['examplewiki'], script: 'index.php' },
   ],
 ]
 
@@ -146,6 +154,15 @@ describe('pukiwiki', () => {
       const options = { isAnyHost: true }
 
       expect(pukiwiki.pages.readUrl(value, options)).toBeUndefined()
+    })
+
+    it('should build the feed of a script page in a folder from its read', () => {
+      const value = 'http://example.com/examplewiki/index.php?FrontPage'
+      const expected = 'http://example.com/examplewiki/index.php?cmd=rss'
+      const page = pukiwiki.pages.readUrl(value, { isAnyHost: true })
+      const values = { ...page?.values }
+
+      expect(pukiwiki.feeds.getFeedUrl('recent-changes', { values })).toBe(expected)
     })
 
     it('should read a capitalized route word as a lenient match', () => {
