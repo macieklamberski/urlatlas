@@ -1,0 +1,11 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
+import { faviconRows } from '../utils/rows.js'
+
+// A blog that does not exist carries a generic image off this host.
+// A blog without a profile image, and a missing blog, show the site's share icon.
+const favicons = faviconRows([
+  { key: 'placeholder', main: 'https://ssl.pstatic.net/static/blog/icon/og_270x270.png' },
+  { key: 'icon', main: 'https://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
+])
+
+export const naverBlog = /* @__PURE__ */ defineFaviconUrls('naver-blog', favicons)

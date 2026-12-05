@@ -30,6 +30,10 @@
       "types": "./dist/embeds.d.mts",
       "default": "./dist/embeds.mjs"
     },
+    "./favicons": {
+      "types": "./dist/favicons.d.mts",
+      "default": "./dist/favicons.mjs"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -40,7 +44,7 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "build": "tsdown src/index.ts src/embeds.ts --format esm --dts --clean --unbundle"
+    "build": "tsdown src/index.ts src/embeds.ts src/favicons.ts --format esm --dts --clean --unbundle"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

@@ -1,10 +1,9 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
-const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
+export const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
 
 // A Gitea name never starts with a dot, so `/.rss` names no user.
 const noLeadingDotRegex = /^[^.].*$/
@@ -65,13 +64,8 @@ const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}{/base*}/{owner}' },
 ])
 
-const favicons = faviconRows([
-  { key: 'icon', main: '{scheme}://{host}{/base*}/user/avatar/{owner}/512' },
-])
-
 export const gitea = definePlatform({
   hosts,
   feeds: defineFeedUrls('gitea', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true, trailingSlash: true } }),
-  favicons: defineFaviconUrls('gitea', favicons, { hosts }),
 })

@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -19,18 +18,8 @@ const feeds = feedRows([
 
 const pages = urlRows([{ key: 'profile', main: '{scheme}://{host}/profile/{handle}{/tail*}' }])
 
-const favicons = faviconRows([
-  {
-    key: 'api',
-    main: 'https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={handle}',
-    isBuildOnly: true,
-    pointers: ['/avatar'],
-  },
-])
-
 export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true, hostWww: false } }),
-  favicons: defineFaviconUrls('bluesky', favicons),
 })

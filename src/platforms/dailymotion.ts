@@ -1,9 +1,8 @@
 import { isLocale } from 'trousse'
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
@@ -71,29 +70,8 @@ const pages = urlRows([
   },
 ])
 
-const imageHosts = { exact: [/^s\d+\.dmcdn\.net$/] }
-
-// An account without an avatar gets the generic silhouette under /d/.
-const favicons = faviconRows([
-  { key: 'placeholder', main: '{scheme}://{host}/d/{image}/{size}' },
-  {
-    key: 'api',
-    main: 'https://api.dailymotion.com/user/{username}?fields=avatar_720_url',
-    isBuildOnly: true,
-    pointers: ['/avatar_720_url'],
-  },
-  // The API answers with the literal key `owner.avatar_720_url`, not a nested owner.
-  {
-    key: 'api',
-    main: 'https://api.dailymotion.com/playlist/{id}?fields=owner.avatar_720_url',
-    isBuildOnly: true,
-    pointers: ['/owner.avatar_720_url'],
-  },
-])
-
 export const dailymotion = definePlatform({
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, textCase: true } }),
-  favicons: defineFaviconUrls('dailymotion', favicons, { hosts: imageHosts }),
 })

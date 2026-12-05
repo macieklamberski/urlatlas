@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedEntry } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -245,19 +245,6 @@ describe('nebula', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(nebula.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('favicons', () => {
-    it('should build the content API URL of a channel with its pointer', () => {
-      const value = { slug: 'realengineering' }
-      const expected: FaviconEntry = {
-        uri: 'https://content.api.nebula.app/content/realengineering/',
-        key: 'api',
-        pointers: ['/images/avatar/src'],
-      }
-
-      expect(nebula.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

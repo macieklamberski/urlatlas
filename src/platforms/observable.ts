@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
 
@@ -37,18 +36,8 @@ const pages = urlRows([
   { key: 'user', main: 'https://observablehq.com/@{owner}{/tail*}' },
 ])
 
-const favicons = faviconRows([
-  {
-    key: 'api',
-    main: 'https://api.observablehq.com/user/@{owner}',
-    isBuildOnly: true,
-    pointers: ['/avatar_url'],
-  },
-])
-
 export const observable = definePlatform({
   hosts,
   feeds: defineFeedUrls('observable', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
-  favicons: defineFaviconUrls('observable', favicons),
 })

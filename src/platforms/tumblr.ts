@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenant: ['tumblr.com'] }
@@ -33,10 +32,6 @@ const pages = urlRows([
   { key: 'blog', main: '{scheme}://{blog}.tumblr.com{/tail*}' },
 ])
 
-const favicons = faviconRows([
-  { key: 'icon', main: 'https://api.tumblr.com/v2/blog/{blog}/avatar/512' },
-])
-
 export const tumblr = definePlatform({
   hosts,
   feeds: defineFeedUrls('tumblr', feeds, {
@@ -49,5 +44,4 @@ export const tumblr = definePlatform({
     checks,
     lenient: { textCase: true },
   }),
-  favicons: defineFaviconUrls('tumblr', favicons),
 })

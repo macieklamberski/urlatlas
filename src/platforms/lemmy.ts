@@ -1,10 +1,9 @@
 import { getAnyOf, isString } from 'trousse'
 import type { UrlValues } from 'urlmason'
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // Lemmy is self-hosted, so nothing in a feed URL names it and the table only builds. A sort and a
 // limit from the page carry into the feed, and the row with the most of them filled is built.
@@ -55,21 +54,6 @@ const pages = urlRows([
   { key: 'home', main: '{scheme}://{host}{/base*}{/tail*}{?sort,limit}' },
 ])
 
-const favicons = faviconRows([
-  {
-    key: 'api',
-    main: '{scheme}://{host}/api/v3/community?name={community}',
-    isBuildOnly: true,
-    pointers: ['/community_view/community/icon'],
-  },
-  {
-    key: 'api',
-    main: '{scheme}://{host}/api/v3/user?username={username}&limit=1',
-    isBuildOnly: true,
-    pointers: ['/person_view/person/avatar'],
-  },
-])
-
 const table = defineFeedUrls('lemmy', feeds)
 
 // The sorts Lemmy serves, in the one letter case it accepts: `sort=TopWeek` answers the feed and
@@ -109,5 +93,4 @@ const getSortValues = (values: UrlValues): UrlValues => {
 export const lemmy = definePlatform({
   feeds: withFeedBuildHooks(table, { values: getSortValues }),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
-  favicons: defineFaviconUrls('lemmy', favicons),
 })

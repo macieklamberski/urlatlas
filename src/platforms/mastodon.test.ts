@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedEntry } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -388,20 +388,6 @@ describe('mastodon', () => {
           expectRead(mastodon.pages, [value, key, params], true, { base: [] })
         },
       )
-    })
-  })
-
-  describe('favicons', () => {
-    it('should build the lookup URL of an account on its instance', () => {
-      const value = { username: 'Gargron' }
-      const expected: FaviconEntry = {
-        uri: 'https://mastodon.social/api/v1/accounts/lookup?acct=Gargron',
-        key: 'api',
-        pointers: ['/avatar'],
-      }
-      const site = mastodon.favicons.forSite('https://mastodon.social/@Gargron')
-
-      expect(site?.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

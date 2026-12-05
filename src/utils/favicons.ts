@@ -1,4 +1,3 @@
-import { isPresent } from 'trousse'
 import { defineTable, type UrlValues } from 'urlmason'
 import type {
   AnyFaviconUrlTable,
@@ -7,7 +6,6 @@ import type {
   FaviconKey,
   FaviconUrlRow,
   FaviconUrlTable,
-  Platform,
   PlatformTableOptions,
 } from '../types.js'
 import type { ExactRow } from './rows.js'
@@ -169,7 +167,7 @@ export const withFaviconBuildHooks = <Key extends FaviconKey, Row>(
 }
 
 // The main URL of an image, from the first favicon table that reads the URL.
-export const getMainFaviconUrlOfTables = (
+export const getMainFaviconUrl = (
   url: string,
   tables: Array<AnyFaviconUrlTable>,
 ): string | undefined => {
@@ -178,12 +176,4 @@ export const getMainFaviconUrlOfTables = (
       return table.getMainFaviconUrl(url)
     }
   }
-}
-
-// The main URL of an image, from the first platform whose favicon table reads the URL.
-export const getMainFaviconUrl = (url: string, platforms: Array<Platform>): string | undefined => {
-  return getMainFaviconUrlOfTables(
-    url,
-    platforms.map((platform) => platform.favicons).filter(isPresent),
-  )
 }

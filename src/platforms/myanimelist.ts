@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['myanimelist.net', 'www.myanimelist.net'] }
 
@@ -39,16 +38,8 @@ const pages = urlRows([
   { key: 'news', main: 'https://myanimelist.net{/tail*}' },
 ])
 
-// A user without an avatar gets no image under this path.
-// A profile without an uploaded image shows a question mark, at 23 and 50 pixels.
-const favicons = faviconRows([
-  { key: 'icon', main: 'https://cdn.myanimelist.net/s/common/userimages/{image}{?s}' },
-  { key: 'placeholder', main: 'https://cdn.myanimelist.net/images/questionmark_{size}.gif' },
-])
-
 export const myanimelist = definePlatform({
   hosts,
   feeds: defineFeedUrls('myanimelist', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
-  favicons: defineFaviconUrls('myanimelist', favicons),
 })

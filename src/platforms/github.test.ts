@@ -422,20 +422,4 @@ describe('github', () => {
       })
     })
   })
-
-  describe('favicons', () => {
-    it('should build the avatar of an owner', () => {
-      const value = { owner: 'octocat' }
-      const expected = 'https://github.com/octocat.png'
-
-      expect(github.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
-    })
-
-    it('should build the avatar of an organization', () => {
-      const value = { org: 'acme' }
-      const expected = 'https://github.com/acme.png'
-
-      expect(github.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
-    })
-  })
 })

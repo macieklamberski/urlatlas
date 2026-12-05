@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'bun:test'
+import { soundcloud } from './soundcloud.js'
+
+describe('soundcloud', () => {
+  it('should read a track artwork as artwork, not an icon', () => {
+    const value = 'https://i1.sndcdn.com/artworks-000067273316-smsiqx-t500x500.jpg'
+    const expected = 'artwork'
+    const key = soundcloud.readUrl(value)?.key
+
+    expect(key).toBe(expected)
+  })
+
+  it('should read an avatar', () => {
+    const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-t500x500.jpg'
+    const expected = 'icon'
+    const key = soundcloud.readUrl(value)?.key
+
+    expect(key).toBe(expected)
+  })
+
+  it('should write a large avatar at 500 pixels', () => {
+    const value = 'https://i1.sndcdn.com/avatars-1jBSOhYXPHd4flnl-arz4BA-large.jpg'
+    const expected = 'https://i1.sndcdn.com/avatars-1jBSOhYXPHd4flnl-arz4BA-t500x500.jpg'
+
+    expect(soundcloud.getMainFaviconUrl(value)).toBe(expected)
+  })
+
+  it('should keep a 500 pixel avatar as written', () => {
+    const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-t500x500.jpg'
+
+    expect(soundcloud.getMainFaviconUrl(value)).toBe(value)
+  })
+
+  it('should keep an original avatar as written', () => {
+    const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-original.png'
+
+    const key = soundcloud.readUrl(value)?.key
+
+    expect(soundcloud.getMainFaviconUrl(value)).toBe(value)
+    expect(key).toBe('icon')
+  })
+})

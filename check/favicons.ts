@@ -6,7 +6,7 @@ import {
   parseJson,
   parseUrl,
 } from 'trousse'
-import { defaultPlatforms } from '../src/index.js'
+import * as faviconTables from '../src/favicons.js'
 import type { FaviconUrlRow } from '../src/types.js'
 import favicons from './favicons.jsonc'
 import { checkPlatforms, fetchWithFallback } from './utils.js'
@@ -92,13 +92,7 @@ const checkSample = async ({ url, row }: Sample): Promise<string | undefined> =>
 const checkList: Record<string, Record<string, unknown>> = favicons
 const samples: Record<string, Sample> = {}
 
-for (const platform of defaultPlatforms) {
-  const table = platform.favicons
-
-  if (!table) {
-    continue
-  }
-
+for (const table of Object.values(faviconTables)) {
   const listed = Object.values(checkList).find((entries) => {
     return Object.keys(entries).some((id) => id.startsWith(`${table.platform}:`))
   })

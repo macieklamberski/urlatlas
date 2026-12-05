@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['zenn.dev', 'www.zenn.dev'] }
 
@@ -25,21 +24,8 @@ const pages = urlRows([
   { key: 'post', main: 'https://zenn.dev/{username}{/tail*}' },
 ])
 
-// Zenn serves its own logo for a missing profile and a generic topic.png for a topic without an
-// image, both under /images/, and serves the logo under /Images/ too. Uploaded icons live under
-// /user-upload/.
-const favicons = faviconRows([
-  {
-    key: 'placeholder',
-    main: 'https://static.zenn.studio/images{/path*}',
-    aliases: ['https://static.zenn.studio/Images{/path*}'],
-  },
-  { key: 'placeholder', main: 'https://zenn.dev/images{/path*}' },
-])
-
 export const zenn = definePlatform({
   hosts,
   feeds: defineFeedUrls('zenn', feeds),
   pages: definePageUrls(pages, { lenient: { textCase: true, trailingSlash: true } }),
-  favicons: defineFaviconUrls('zenn', favicons),
 })

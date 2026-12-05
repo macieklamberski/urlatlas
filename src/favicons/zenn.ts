@@ -1,0 +1,16 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
+import { faviconRows } from '../utils/rows.js'
+
+// Zenn serves its own logo for a missing profile and a generic topic.png for a topic without an
+// image, both under /images/, and serves the logo under /Images/ too. Uploaded icons live under
+// /user-upload/.
+const favicons = faviconRows([
+  {
+    key: 'placeholder',
+    main: 'https://static.zenn.studio/images{/path*}',
+    aliases: ['https://static.zenn.studio/Images{/path*}'],
+  },
+  { key: 'placeholder', main: 'https://zenn.dev/images{/path*}' },
+])
+
+export const zenn = /* @__PURE__ */ defineFaviconUrls('zenn', favicons)

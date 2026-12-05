@@ -1,0 +1,10 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
+import { faviconRows } from '../utils/rows.js'
+
+// An organization's discussions page names the organization `org`.
+const favicons = faviconRows([
+  { key: 'icon', main: 'https://github.com/{owner}.png' },
+  { key: 'icon', main: 'https://github.com/{org}.png', isBuildOnly: true },
+])
+
+export const github = /* @__PURE__ */ defineFaviconUrls('github', favicons)

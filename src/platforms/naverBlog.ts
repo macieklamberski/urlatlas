@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
@@ -58,16 +57,8 @@ const pages = urlRows([
   { key: 'blog', main: '{scheme}://{host}/{blogId}' },
 ])
 
-// A blog that does not exist carries a generic image off this host.
-// A blog without a profile image, and a missing blog, show the site's share icon.
-const favicons = faviconRows([
-  { key: 'placeholder', main: 'https://ssl.pstatic.net/static/blog/icon/og_270x270.png' },
-  { key: 'icon', main: 'https://blogpfthumb-phinf.pstatic.net{/path*}{?type}' },
-])
-
 export const naverBlog = definePlatform({
   hosts,
   feeds: defineFeedUrls('naver-blog', feeds, { checks }),
   pages: definePageUrls(pages, { hosts, checks, lenient: { textCase: true, trailingSlash: true } }),
-  favicons: defineFaviconUrls('naver-blog', favicons),
 })
