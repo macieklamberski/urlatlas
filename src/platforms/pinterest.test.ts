@@ -272,6 +272,17 @@ describe('pinterest', () => {
       expect(pinterest.pages.readUrl(value)).toBeUndefined()
     })
 
+    it('should build the profile, not a tab, for a user', () => {
+      const value = {
+        scheme: 'https',
+        host: 'www.pinterest.com',
+        username: 'alice',
+      }
+      const expected = 'https://www.pinterest.com/alice'
+
+      expect(pinterest.pages.buildUrl('user', value)).toBe(expected)
+    })
+
     describe('edge spellings', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(pinterest.pages, [value, key, params], true)
