@@ -30,6 +30,34 @@ const playerCases: Array<PlayerCase> = [
     'program',
     { version: 'v1', language: 'fr', id: '025816-000-A' },
   ],
+  [
+    'https://www.arte.tv/player/v7/index.html?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fconfig%2Fde%2F115775-001-A&lang=de',
+    'program',
+    {
+      playerVersion: 'v7',
+      extension: 'html',
+      version: 'v2',
+      language: 'de',
+      id: '115775-001-A',
+    },
+  ],
+  [
+    'https://www.arte.tv/player/v3/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv1%2Fconfig%2Ffr%2F025816-000-A%3Fautostart%3D0%26lifeCycle%3D1&lang=fr_FR&mute=0',
+    'program',
+    {
+      playerVersion: 'v3',
+      extension: 'php',
+      version: 'v1',
+      language: 'fr',
+      id: '025816-000-A',
+      configQuery: 'autostart=0&lifeCycle=1',
+    },
+  ],
+  [
+    'https://www.arte.tv/player/index.html?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fconfig%2Ffr%2F090637-075-A&lang=fr',
+    'program',
+    { extension: 'html', version: 'v2', language: 'fr', id: '090637-075-A' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -51,6 +79,12 @@ const refusedPlayerValues: Array<string> = [
   'https://api.arte.tv/api/guide/v2/config/fr/090637-075-A',
   'https://evil.test/embeds/fr/095172-005-A',
   'https://arte.tv.evil.test/embeds/fr/095172-005-A',
+  'https://www.arte.tv/player/v5/index.php?json_url=https%3A%2F%2Fevil.test%2Fapi%2Fplayer%2Fv2%2Fconfig%2Ffr%2F090637-075-A',
+  'https://www.arte.tv/player/v3/index.php?json_url=http%3A%2F%2Fconcert.arte.tv%2Ffr%2Fplayer%2F48551&lang=fr_FR',
+  'https://www.arte.tv/x/player/v5/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fconfig%2Ffr%2F090637-075-A',
+  'https://www.arte.tv/player/v5/index.php/extra?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fconfig%2Ffr%2F090637-075-A',
+  'https://www.arte.tv/player/v5/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fweb%2Fplayer%2Fv2%2Fconfig%2Ffr%2F090637-075-A',
+  'https://www.arte.tv/player/v5/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fplaylist%2Ffr%2F090637-075-A',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -69,6 +103,18 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://api.arte.tv/api/player/v1/config/fr/025816-000-A?autostart=0&lifeCycle=1',
     'https://www.arte.tv/embeds/fr/025816-000-A',
+  ],
+  [
+    'https://www.arte.tv/player/v5/index.php?lang=es_ES&json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv2%2Fconfig%2Fes%2F051485-024-A&autostart=false&mute=0',
+    'https://www.arte.tv/embeds/es/051485-024-A',
+  ],
+  [
+    'https://www.arte.tv/player/v3/index.php?json_url=https%3A%2F%2Fapi.arte.tv%2Fapi%2Fplayer%2Fv1%2Fconfig%2Ffr%2F025816-000-A%3Fautostart%3D0%26lifeCycle%3D1&lang=fr_FR&mute=0',
+    'https://www.arte.tv/embeds/fr/025816-000-A',
+  ],
+  [
+    'https://www.arte.tv/player/index.php?json_url=https://api.arte.tv/api/player/v2/config/de/115775-001-A&lang=de',
+    'https://www.arte.tv/embeds/de/115775-001-A',
   ],
 ]
 
@@ -97,11 +143,6 @@ describe('arte', () => {
     const expected = 'https://www.arte.tv/embeds/de/124030-000-A'
 
     expect(arte.buildUrl('program', value)).toBe(expected)
-  })
-
-  it.todo('should read the program a retired player names in its config URL', () => {
-    // `/player/v5/index.php?json_url=…` carries the config URL in a query value, which no row can
-    // split into the language and the id. The config URL itself reads as the program.
   })
 
   describe('edge spellings', () => {
