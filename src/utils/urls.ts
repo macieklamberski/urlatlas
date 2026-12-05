@@ -26,6 +26,8 @@ export const phpFileRegex = /^.*\.php$/i
 export const htmlFileRegex = /^.*\.html?$/i
 // Hex digits, as an id written in base 16.
 export const hexRegex = /^[0-9a-f]+$/i
+// `v` and digits, as a version written `v4`.
+export const versionRegex = /^v\d+$/
 export const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 // A host entry for a brand's own domain under any suffix, as `example.de`, `example.co.uk` and

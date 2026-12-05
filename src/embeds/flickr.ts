@@ -1,0 +1,78 @@
+import { defineTable } from 'urlmason'
+import { hosts, isFlickrNsid } from '../platforms/flickr.js'
+import { urlRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+// A photo and an album are named by digits, and a group on the player only by NSID.
+const checks = { photoId: digitsRegex, set: digitsRegex, groupId: isFlickrNsid }
+
+// Only embedr.flickr.com and the page player at `/player/` answer without `x-frame-options:
+// SAMEORIGIN`, so a framed album, pool or stream page plays as the embedr player it names. The
+// page player takes a photo under any owner, `_` included, and ignores the context it was opened
+// in and the secret behind it. embedr serves a photostream and a group only by NSID, so a stream
+// under a path alias plays on the page player. The legacy slideshow frame names its album, group
+// or member in the query, and the album wins over the other two.
+const embeds = urlRows([
+  {
+    key: 'photo',
+    main: 'https://www.flickr.com/photos/{userId}/{photoId}/player/',
+    aliases: [
+      '{scheme}://{host}/photos/{userId}/{photoId}/player/',
+      '{scheme}://{host}/photos/{userId}/{photoId}/player/{secret}/',
+      '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}/player/',
+      '{scheme}://{host}/photos/{userId}/{photoId}/in/{context}/player/{secret}/',
+    ],
+  },
+  {
+    key: 'photo',
+    main: 'https://embedr.flickr.com/photos/{photoId}',
+  },
+  {
+    key: 'album',
+    main: 'https://embedr.flickr.com/photosets/{set}',
+    aliases: [
+      '{scheme}://{host}/photos/{userId}/sets/{set}',
+      '{scheme}://{host}/photos/{userId}/sets/{set}/show',
+      '{scheme}://{host}/photos/{userId}/albums/{set}',
+      '{scheme}://{host}/photos/{userId}/albums/{set}/player',
+      '{scheme}://{host}/slideShow/index.gne?set_id={set}',
+    ],
+  },
+  {
+    key: 'group',
+    main: 'https://embedr.flickr.com/groups/{groupId}',
+    aliases: [
+      '{scheme}://{host}/groups/{groupId}/pool/show',
+      '{scheme}://{host}/slideShow/index.gne?group_id={groupId}',
+    ],
+  },
+  {
+    key: 'photostream',
+    main: 'https://embedr.flickr.com/photostreams/{userId}',
+    aliases: [
+      '{scheme}://{host}/photos/{userId}/show',
+      '{scheme}://{host}/slideShow/index.gne?user_id={userId}',
+    ],
+    checks: { userId: isFlickrNsid },
+  },
+  {
+    key: 'photostream',
+    main: 'https://www.flickr.com/photos/{userId}/player',
+    aliases: [
+      '{scheme}://{host}/photos/{userId}/show',
+      '{scheme}://{host}/slideShow/index.gne?user_id={userId}',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name. A URL a row's check refuses passes on to the
+// rows below it, as a stream under a path alias to the page player.
+const embedOptions = {
+  hosts,
+  checks,
+  isQueryKept: false,
+  isFallThrough: true,
+  lenient: { textCase: true, trailingSlash: true },
+}
+
+export const flickr = /* @__PURE__ */ defineTable(embeds, embedOptions)

@@ -3,7 +3,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 
-const hosts = { exact: ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com'] }
+export const hosts = { exact: ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com'] }
 
 // A channel page links no feed. The www feed redirects to api.bitchute.com, the spelling feeds are
 // stored at, so the table reads both and builds the api one. old.bitchute.com serves the same
