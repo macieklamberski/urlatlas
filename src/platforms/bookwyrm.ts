@@ -20,8 +20,14 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://{host}{/base*}/user/{username}/rss-comments' },
 ])
 
-// Every other page under a user reads as that user.
+// The profile root always carries the user's avatar, while a shelf page does not. Every other
+// page under a user reads as that user.
 const pages = pageRows([
+  {
+    key: 'profile',
+    main: '{scheme}://{host}{/base*}/user/{username}',
+    lenient: { trailingSlash: true },
+  },
   {
     key: 'shelf',
     main: '{scheme}://{host}{/base*}/user/{username}/books/{shelf}{/tail*}',
