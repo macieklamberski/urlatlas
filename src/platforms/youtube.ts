@@ -1,3 +1,4 @@
+import { defineTable } from 'urlmason'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -166,6 +167,111 @@ const favicons = faviconRows([
   },
 ])
 
+// The hosts that serve the player routes: YouTube's own and its privacy-enhanced host.
+const playerHosts = {
+  exact: [
+    'youtube.com',
+    'www.youtube.com',
+    'm.youtube.com',
+    'music.youtube.com',
+    'youtube-nocookie.com',
+    'www.youtube-nocookie.com',
+  ],
+}
+
+// A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens.
+const playerChecks = {
+  videoId: /^[\w-]{11}$/,
+  channelId: channelIdRegex,
+  list: wordOrHyphenRegex,
+  user: wordOrHyphenRegex,
+}
+
+// The parameters a player keeps: where it starts and ends, the playlist it plays in, a clip, and
+// looping, which needs `playlist`.
+const playerQuery = '{?start,end,list,index,clip,clipt,playlist,loop}'
+// The same parameters behind the `v` a row writes itself.
+const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
+
+// The embed route is the player. A watch page, a Short and a live page play the same video in a
+// frame, and `youtu.be`, `/video/` and `/w/` answer 301 or 303 to the watch page. `/v/` and `/e/`
+// are the Flash era's player paths, and `youtube.googleapis.com/v/` its other host, which answers
+// 404 today and old Blogger feeds still carry. A Flash URL often glues its query onto the id with
+// `&` and no `?`, as `/v/{id}&hl=en`, and an embed does too, as `/embed/{id}&t=6s`. A live stream
+// embed names its channel. A playlist plays as `videoseries`, and an embed of a legacy username's
+// uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither, and would
+// read as a video ID of the same length.
+const embeds = pageRows([
+  {
+    key: 'playlist',
+    main: 'https://www.youtube.com/embed/videoseries',
+    aliases: ['{scheme}://{host}/embed/videoseries'],
+  },
+  {
+    key: 'live-stream',
+    main: 'https://www.youtube.com/embed/live_stream',
+    aliases: ['{scheme}://{host}/embed/live_stream'],
+  },
+  {
+    key: 'video',
+    main: `https://www.youtube.com/embed/{videoId}${playerQuery}`,
+    aliases: [
+      `{scheme}://{host}/embed/{videoId}${playerQuery}`,
+      `{scheme}://{host}/watch?v={videoId}${playerAltQuery}`,
+      `{scheme}://{host}/shorts/{videoId}${playerQuery}`,
+      `{scheme}://{host}/live/{videoId}${playerQuery}`,
+      `{scheme}://{host}/v/{videoId}${playerQuery}`,
+      `{scheme}://{host}/e/{videoId}${playerQuery}`,
+      `{scheme}://{host}/video/{videoId}${playerQuery}`,
+      `{scheme}://{host}/w/{videoId}${playerQuery}`,
+      `{scheme}://{host}/watch/{videoId}${playerQuery}`,
+      `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
+      `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
+      '{scheme}://{host}/embed/{videoId}&{settings}',
+      '{scheme}://{host}/v/{videoId}&{settings}',
+      `https://youtu.be/{videoId}${playerQuery}`,
+      `https://youtube.googleapis.com/v/{videoId}${playerQuery}`,
+      'https://youtube.googleapis.com/v/{videoId}&{settings}',
+    ],
+  },
+  {
+    key: 'live-stream',
+    main: 'https://www.youtube.com/embed/live_stream?channel={channelId}',
+    aliases: ['{scheme}://{host}/embed/live_stream?channel={channelId}'],
+  },
+  {
+    key: 'uploads',
+    main: 'https://www.youtube.com/embed?listType=user_uploads&list={user}',
+  },
+  {
+    key: 'playlist',
+    main: 'https://www.youtube.com/embed/videoseries?list={list}',
+    aliases: [
+      '{scheme}://{host}/embed/videoseries?list={list}',
+      '{scheme}://{host}/embed/playlist?list={list}',
+      '{scheme}://{host}/embed?list={list}',
+      '{scheme}://{host}/embed?listType=playlist&list={list}',
+      '{scheme}://{host}/playlist?list={list}',
+    ],
+  },
+])
+
+// A player keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
+// as `&amp;` or `&#038;`, once or twice, and every spelling reads as `&`.
+const embedOptions = {
+  hosts: playerHosts,
+  checks: playerChecks,
+  isFragmentKept: false,
+  isQueryKept: false,
+  lenient: {
+    ampersandEntity: true,
+    hostWww: true,
+    slashRun: true,
+    textCase: true,
+    trailingSlash: true,
+  },
+}
+
 export const youtube = definePlatform({
   hosts,
   feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
@@ -174,5 +280,6 @@ export const youtube = definePlatform({
     checks: pageChecks,
     lenient: { textCase: true, trailingSlash: true },
   }),
+  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('youtube', favicons),
 })
