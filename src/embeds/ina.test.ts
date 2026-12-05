@@ -1,0 +1,132 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { ina } from './ina.js'
+
+const playerCases: Array<PlayerCase> = [
+  ['https://player.ina.fr/embed/I04224962', 'video', { id: 'I04224962' }],
+  [
+    'http://player.ina.fr/player/embed/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
+    'video',
+    {
+      scheme: 'http',
+      id: 'I04224962',
+      playerId: '1',
+      playerKey: '1b0bd203fbcd702f9bc9b10ac3d0fc21',
+      width: '460',
+      height: '259',
+    },
+  ],
+  [
+    'https://player.ina.fr/player/embed/CPC7505456905/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/wide/1',
+    'video',
+    {
+      scheme: 'https',
+      id: 'CPC7505456905',
+      playerId: '1',
+      playerKey: '1b0bd203fbcd702f9bc9b10ac3d0fc21',
+      width: 'wide',
+      height: '1',
+    },
+  ],
+  [
+    'http://www.ina.fr/video/ticket/CPC89000193/1019544/f6d4ef1e5d2a7f5359b350d693da3394',
+    'video',
+    {
+      scheme: 'http',
+      id: 'CPC89000193',
+      playerId: '1019544',
+      playerKey: 'f6d4ef1e5d2a7f5359b350d693da3394',
+    },
+  ],
+  [
+    'http://www.ina.fr/player/embed/w/320/h/240/id_notice/I00017198/id_utilisateur/935300/hash/b048361c1bcc0386715136cebd84f8f1',
+    'video',
+    {
+      scheme: 'http',
+      width: '320',
+      height: '240',
+      id: 'I00017198',
+      user: '935300',
+      hash: 'b048361c1bcc0386715136cebd84f8f1',
+    },
+  ],
+  ['https://www.ina.fr/video/I04224962', 'video', { scheme: 'https', id: 'I04224962' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://player.ina.fr/embed/I04224962/', 'video', { id: 'I04224962' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://player.ina.fr/EMBED/I04224962',
+  'https://player.ina.fr/player/embed/I04224962',
+  'https://player.ina.fr/player/watch/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
+  'https://www.ina.fr/video/watch/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394/425/319',
+  'https://www.ina.fr/audio/embed/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394/425/319',
+  'https://www.ina.fr/player/embed/x/player/embed/w/320/h/240/id_notice/I00017198/id_utilisateur/935300/hash/b048361c1bcc0386715136cebd84f8f1',
+  'https://www.ina.fr/player/embed/w/320/h/240/id_notice/I00017198/id_utilisateur/935300/hash/b048361c1bcc0386715136cebd84f8f1/extra',
+  'https://evil.test/player/embed/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'http://player.ina.fr/player/embed/I04224962/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
+    'https://player.ina.fr/embed/I04224962',
+  ],
+  [
+    'https://player.ina.fr/embed/I04224962?pid=1&key=1b0bd203fbcd702f9bc9b10ac3d0fc21&autoplay=1',
+    'https://player.ina.fr/embed/I04224962',
+  ],
+  [
+    'https://www.ina.fr/video/embed/CPC82053053/1019544/f6d4ef1e5d2a7f5359b350d693da3394/425/319',
+    'https://player.ina.fr/embed/CPC82053053',
+  ],
+  [
+    'http://www.ina.fr/video/ticket/CPC89000193/1019544/f6d4ef1e5d2a7f5359b350d693da3394',
+    'https://player.ina.fr/embed/CPC89000193',
+  ],
+  [
+    'http://www.ina.fr/player/embed/w/320/h/240/id_notice/I00017198/id_utilisateur/935300/hash/b048361c1bcc0386715136cebd84f8f1',
+    'https://player.ina.fr/embed/I00017198',
+  ],
+  ['https://www.ina.fr/video/2478477001020', 'https://player.ina.fr/embed/2478477001020'],
+  [
+    'https://player.ina.fr/player/embed/..%2Fother/1/1b0bd203fbcd702f9bc9b10ac3d0fc21/460/259',
+    'https://player.ina.fr/embed/..%2Fother',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://player.ina.fr/embed/I04224962/', 'https://player.ina.fr/embed/I04224962'],
+]
+
+describe('ina', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(ina, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(ina.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(ina, [value, expected], false)
+  })
+
+  it.todo('should write a player URL with segments past the box as the player', () => {
+    // `player.ina.fr/player/embed/00034548/1/{key}/560/315/0/148db8` and `/425/319/0` on the
+    // `www.ina.fr/video/embed/` route carry more segments than the alias names. Expected: the
+    // main URL `https://player.ina.fr/embed/00034548`, once an alias may end in an open tail.
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(ina, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(ina, [value, expected], true)
+    })
+  })
+})

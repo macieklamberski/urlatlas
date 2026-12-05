@@ -1,0 +1,27 @@
+import { defineTable } from 'urlmason'
+import { pageRows } from '../utils/rows.js'
+
+// The player plays an item named by its id alone. The old player route answers 301 onto it with
+// a player id and key, under which it plays nothing. The retired Flash ticket and script loader
+// routes answer 404, while their ids play. A route word in another case answers 404.
+const embeds = pageRows([
+  {
+    key: 'video',
+    main: 'https://player.ina.fr/embed/{id}',
+    aliases: [
+      '{scheme}://player.ina.fr/player/embed/{id}/{playerId}/{playerKey}/{width}/{height}',
+      '{scheme}://www.ina.fr/video/embed/{id}/{playerId}/{playerKey}/{width}/{height}',
+      '{scheme}://www.ina.fr/video/ticket/{id}/{playerId}/{playerKey}',
+      '{scheme}://www.ina.fr/player/embed/w/{width}/h/{height}/id_notice/{id}/id_utilisateur/{user}/hash/{hash}',
+      '{scheme}://www.ina.fr/video/{id}',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
+export const ina = /* @__PURE__ */ defineTable(embeds, embedOptions)
