@@ -16,11 +16,16 @@ const embedHosts = {
 // The plugin's `href` names the video's page on any Facebook host.
 const pageOriginRegex = /^https?:\/\/(?:(?:www|m|web|business)\.)?facebook\.com$/
 
+// The SDK wrote its Graph API version in front of the plugin's path, as `/v2.5/plugins/` and
+// `/v17.0/plugins/`, and the plugin serves the same post or video under it.
+const graphVersionRegex = /^v[\d.]+$/
+
 // A post id is digits, digits behind a `:0`, or a `pfbid` token, and ends at a slash, which in the
 // plugin's `href` would otherwise read into it.
 const postIdRegex = /^[^/]+$/
 
 const checks = {
+  version: graphVersionRegex,
   videoId: digitsRegex,
   postId: postIdRegex,
   photoId: digitsRegex,
@@ -40,12 +45,19 @@ const embeds = urlRows([
     main: 'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v={videoId}{&t}',
     aliases: [
       '{scheme}://{host}/plugins/video.php?href={origin}/watch/?v={videoId}{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/watch/?v={videoId}{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/{page}/videos/{videoId}/{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/{page}/videos/{videoId}/{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/{page}/videos/{videoId}{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/{page}/videos/{videoId}{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/reel/{videoId}/{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/reel/{videoId}/{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/reel/{videoId}{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/reel/{videoId}{&t}',
       '{scheme}://{host}/plugins/post.php?href={origin}/reel/{videoId}/',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/reel/{videoId}/',
       '{scheme}://{host}/plugins/post.php?href={origin}/reel/{videoId}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/reel/{videoId}',
       '{scheme}://{host}/watch/?v={videoId}{&t}',
       '{scheme}://{host}/{page}/videos/{videoId}/',
       '{scheme}://{host}/{page}/videos/{videoId}',
@@ -60,7 +72,9 @@ const embeds = urlRows([
     main: 'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/{page}/posts/{postId}',
     aliases: [
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/posts/{postId}/',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/posts/{postId}/',
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/posts/{postId}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/posts/{postId}',
       '{scheme}://{host}/{page}/posts/{postId}/',
       '{scheme}://{host}/{page}/posts/{postId}',
     ],
@@ -70,14 +84,23 @@ const embeds = urlRows([
     main: 'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid={photoId}',
     aliases: [
       '{scheme}://{host}/plugins/post.php?href={origin}/photo/?fbid={photoId}%26set={set}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/photo/?fbid={photoId}%26set={set}',
       '{scheme}://{host}/plugins/post.php?href={origin}/photo/?fbid={photoId}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/photo/?fbid={photoId}',
       '{scheme}://{host}/plugins/post.php?href={origin}/photo?fbid={photoId}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/photo?fbid={photoId}',
       '{scheme}://{host}/plugins/post.php?href={origin}/photo.php?fbid={photoId}%26type={type}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/photo.php?fbid={photoId}%26type={type}',
       '{scheme}://{host}/plugins/post.php?href={origin}/photo.php?fbid={photoId}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/photo.php?fbid={photoId}',
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/photos/{album}/{photoId}/',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/photos/{album}/{photoId}/',
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/photos/{photoId}/?type={type}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/photos/{photoId}/?type={type}',
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/photos/{photoId}/',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/photos/{photoId}/',
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/photos/{photoId}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/photos/{photoId}',
       '{scheme}://{host}/photo/?fbid={photoId}',
       '{scheme}://{host}/photo?fbid={photoId}',
       '{scheme}://{host}/photo.php?fbid={photoId}',

@@ -186,6 +186,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.facebook.com/nasa/photos/',
   'https://www.facebook.com/photo.php?fbid=banana',
   'https://www.facebook.com/plugins/post.php?href=https://evil.test/nasa/posts/123',
+  'https://www.facebook.com/x/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FPageName%2Fposts%2F123',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -235,6 +236,18 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
   [
     'https://www.facebook.com/renodancecompany/photos/317243261734291/?type=1',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
+  ],
+  [
+    'https://www.facebook.com/v2.5/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FBlowflyOfficial%2Fposts%2F10153426898243990',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/BlowflyOfficial/posts/10153426898243990',
+  ],
+  [
+    'https://www.facebook.com/v17.0/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D873906321076441',
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=873906321076441',
+  ],
+  [
+    'https://www.facebook.com/v17.0/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D317243261734291',
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
   ],
 ]
