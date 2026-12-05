@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['ameblo.jp', 'www.ameblo.jp'] }
 
@@ -36,25 +35,8 @@ const pages = urlRows([
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },
 ])
 
-// The image server crops a profile image to a square of the size `cpd` names.
-// A blog without a profile image shows the shared `noimage_default.gif`. Its row comes first, since
-// the icon row reads every image under `/profile_images/`.
-const favicons = faviconRows([
-  {
-    key: 'placeholder',
-    main: 'https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif',
-    aliases: ['https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif{?cpd}'],
-  },
-  {
-    key: 'icon',
-    main: 'https://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
-    aliases: ['https://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
-  },
-])
-
 export const ameblo = definePlatform({
   hosts,
   feeds: defineFeedUrls('ameblo', feeds, { hosts }),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true } }),
-  favicons: defineFaviconUrls('ameblo', favicons),
 })

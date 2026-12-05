@@ -408,13 +408,4 @@ describe('microblog', () => {
       })
     })
   })
-
-  describe('favicons', () => {
-    it('should build the avatar of a user', () => {
-      const value = { username: 'manton' }
-      const expected = 'https://micro.blog/manton/avatar.jpg'
-
-      expect(microblog.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
-    })
-  })
 })

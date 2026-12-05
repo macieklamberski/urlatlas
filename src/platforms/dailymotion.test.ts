@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -440,44 +440,6 @@ describe('dailymotion', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(dailymotion.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('favicons', () => {
-    it('should build the API URL of a user with its pointer', () => {
-      const value = { username: 'dailymotion' }
-      const expected: FaviconEntry = {
-        uri: 'https://api.dailymotion.com/user/dailymotion?fields=avatar_720_url',
-        key: 'api',
-        pointers: ['/avatar_720_url'],
-      }
-
-      expect(dailymotion.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
-    })
-
-    it('should build the API URL of a playlist with a pointer to its dotted key', () => {
-      const value = { id: 'x6hynp' }
-      const expected: FaviconEntry = {
-        uri: 'https://api.dailymotion.com/playlist/x6hynp?fields=owner.avatar_720_url',
-        key: 'api',
-        pointers: ['/owner.avatar_720_url'],
-      }
-
-      expect(dailymotion.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
-    })
-
-    it('should read the generic silhouette as a placeholder', () => {
-      const value = 'https://s1.dmcdn.net/d/5000002HraHpp/720x720'
-      const expected = 'placeholder'
-      const key = dailymotion.favicons.readUrl(value)?.key
-
-      expect(key).toBe(expected)
-    })
-
-    it('should not read an uploaded avatar', () => {
-      const value = 'https://s1.dmcdn.net/u/QIeO1h3O8dH9GPIR/720x720'
-
-      expect(dailymotion.favicons.readUrl(value)).toBeUndefined()
     })
   })
 })

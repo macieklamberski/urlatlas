@@ -1,10 +1,9 @@
 import { defineTable } from 'urlmason'
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
-import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { feedRows, urlRows } from '../utils/rows.js'
+import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -151,22 +150,6 @@ const pages = urlRows([
   { key: 'other', main: '{scheme}://{host}{/tail*}' },
 ])
 
-// A channel avatar names its size after `=s`.
-const favicons = faviconRows([
-  {
-    key: 'icon',
-    main: 'https://yt3.googleusercontent.com/{+image}=s900-{options}',
-    aliases: ['https://yt3.googleusercontent.com/{+image}=s{size}-{options}'],
-    checks: { size: digitsRegex },
-  },
-  {
-    key: 'icon',
-    main: 'https://yt3.ggpht.com/{+image}=s900-{options}',
-    aliases: ['https://yt3.ggpht.com/{+image}=s{size}-{options}'],
-    checks: { size: digitsRegex },
-  },
-])
-
 // The hosts that serve the player routes: YouTube's own and its privacy-enhanced host.
 const playerHosts = {
   exact: [
@@ -281,5 +264,4 @@ export const youtube = definePlatform({
     lenient: { textCase: true, trailingSlash: true },
   }),
   embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
-  favicons: defineFaviconUrls('youtube', favicons),
 })

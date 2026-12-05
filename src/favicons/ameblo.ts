@@ -1,0 +1,20 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
+import { faviconRows } from '../utils/rows.js'
+
+// The image server crops a profile image to a square of the size `cpd` names.
+// A blog without a profile image shows the shared `noimage_default.gif`. Its row comes first, since
+// the icon row reads every image under `/profile_images/`.
+const favicons = faviconRows([
+  {
+    key: 'placeholder',
+    main: 'https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif',
+    aliases: ['https://stat.profile.ameba.jp/profile_images/common/noimage_default.gif{?cpd}'],
+  },
+  {
+    key: 'icon',
+    main: 'https://stat.profile.ameba.jp/profile_images{/path*}?cpd=200',
+    aliases: ['https://stat.profile.ameba.jp/profile_images{/path*}{?cpd}'],
+  },
+])
+
+export const ameblo = /* @__PURE__ */ defineFaviconUrls('ameblo', favicons)

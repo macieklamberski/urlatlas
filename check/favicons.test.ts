@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import { isString, parseUrl } from 'trousse'
-import { defaultPlatforms } from '../src/index.js'
+import * as faviconTables from '../src/favicons.js'
+import type { AnyFaviconUrlTable } from '../src/types.js'
 import favicons from './favicons.jsonc'
 
 const checkList: Record<string, Record<string, unknown>> = favicons
@@ -10,11 +11,11 @@ const entries = Object.values(checkList).flatMap((ids) => Object.entries(ids))
 // it, a variant.
 const rowCounts: Record<string, number> = {}
 
-for (const { favicons: table } of defaultPlatforms) {
-  for (const row of table?.rows ?? []) {
+for (const table of Object.values<AnyFaviconUrlTable>(faviconTables)) {
+  for (const row of table.rows) {
     const id = row.variant
-      ? `${table?.platform}:${row.key}:${row.variant}`
-      : `${table?.platform}:${row.key}`
+      ? `${table.platform}:${row.key}:${row.variant}`
+      : `${table.platform}:${row.key}`
 
     rowCounts[id] = (rowCounts[id] ?? 0) + 1
   }

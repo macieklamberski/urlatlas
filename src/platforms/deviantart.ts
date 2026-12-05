@@ -1,10 +1,7 @@
-import { isString } from 'trousse'
-import type { UrlValues } from 'urlmason'
-import { defineFaviconUrls, withFaviconBuildHooks } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['deviantart.com', 'www.deviantart.com'] }
@@ -81,34 +78,8 @@ const pages = urlRows([
   },
 ])
 
-const favicons = faviconRows([
-  {
-    key: 'icon',
-    main: 'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.jpg',
-    aliases: [
-      'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.gif',
-      'https://a.deviantart.net/avatars-big/{first}/{second}/{username}.png',
-    ],
-  },
-])
-
-// The avatar host files a name under its first and second letter, and answers 404 to a capital,
-// as /avatars-big/Y/u/Yuumei.jpg.
-const getAvatarValues = (values: UrlValues): UrlValues => {
-  if (!isString(values.username)) {
-    return values
-  }
-
-  const username = values.username.toLowerCase()
-
-  return { ...values, username, first: username[0], second: username[1] }
-}
-
 export const deviantart = definePlatform({
   hosts,
   feeds: defineFeedUrls('deviantart', feeds),
   pages: definePageUrls(pages, { lenient: { trailingSlash: true, textCase: true } }),
-  favicons: withFaviconBuildHooks(defineFaviconUrls('deviantart', favicons), {
-    values: getAvatarValues,
-  }),
 })

@@ -1,9 +1,8 @@
 import { isLocale } from 'trousse'
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['habr.com', 'www.habr.com'] }
@@ -191,14 +190,8 @@ const pages = urlRows([
   },
 ])
 
-// A user without an avatar gets one of the numbered generic pictures.
-const favicons = faviconRows([
-  { key: 'placeholder', main: 'https://assets.habr.com{/release*}/img/avatars/{number}.png' },
-])
-
 export const habr = definePlatform({
   hosts,
   feeds: defineFeedUrls('habr', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { textCase: true } }),
-  favicons: defineFaviconUrls('habr', favicons),
 })

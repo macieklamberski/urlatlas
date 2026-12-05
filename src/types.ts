@@ -125,8 +125,6 @@ export type PlatformBase = {
   sites?: AnyUrlTable
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
   pages: AnyUrlTable
-  // The favicon and avatar URLs of the platform, each row keyed by its role.
-  favicons?: AnyFaviconUrlTable
 }
 
 // Any favicon table. A table takes only its own keys, so only a table of no keys stands for every
