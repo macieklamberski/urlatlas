@@ -41,7 +41,7 @@ const decodeReservedValues = <Match extends { row: UrlRow; values: UrlValues }>(
 // that tells rows apart, passes it to the next row that fits, so a looser row can take it. A read
 // returns every value decoded, a `{+name}` value too, so `Win%2064/Release` reads as
 // `Win 64/Release` and a build encodes it once.
-export const definePageUrls = <const Row extends UrlRow>(
+export const definePageUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlRow>(
   rows: Array<ExactRow<Row, UrlRow>>,
   options: PlatformTableOptions = {},
 ): UrlTable<Row['key'], Row> => {

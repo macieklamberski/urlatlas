@@ -1,4 +1,3 @@
-import { defineTable } from 'urlmason'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -29,16 +28,9 @@ const favicons = faviconRows([
   },
 ])
 
-// The player lives on embed.bsky.app alone, whatever host the post was read on. It answers 400 to
-// a handle and takes a DID.
-const embeds = pageRows([
-  { key: 'post', main: 'https://embed.bsky.app/embed/{handle}/app.bsky.feed.post/{rkey}' },
-])
-
 export const bluesky = definePlatform({
   hosts,
   feeds: defineFeedUrls('bluesky', feeds),
   pages: definePageUrls(pages, { hosts, lenient: { textCase: true, hostWww: false } }),
-  embeds: defineTable(embeds, { lenient: { hostWww: true } }),
   favicons: defineFaviconUrls('bluesky', favicons),
 })

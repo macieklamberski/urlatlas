@@ -26,6 +26,10 @@
       "types": "./dist/index.d.mts",
       "default": "./dist/index.mjs"
     },
+    "./embeds": {
+      "types": "./dist/embeds.d.mts",
+      "default": "./dist/embeds.mjs"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -36,7 +40,7 @@
   },
   "scripts": {
     "prepare": "lefthook install",
-    "build": "tsdown src/index.ts --format esm --dts --clean --unbundle"
+    "build": "tsdown src/index.ts src/embeds.ts --format esm --dts --clean --unbundle"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import type { FaviconEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import { bluesky } from './bluesky.js'
-import type { FeedClaimCase, FeedMainUrlCase, PageCase, PlayerCase } from './cases.js'
+import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
 
 const feedClaimCases: Array<FeedClaimCase> = [
@@ -102,20 +102,6 @@ const refusedPageValues: Array<string> = [
   'https://example.com/profile/user',
   'https://example.com/user',
   'not-a-url',
-]
-
-const playerCases: Array<PlayerCase> = [
-  [
-    'https://embed.bsky.app/embed/did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3kgaz2bsxbs2y',
-    'post',
-    { handle: 'did:plc:z72i7hdynmk6r22z27h6tvur', rkey: '3kgaz2bsxbs2y' },
-  ],
-]
-
-const refusedPlayerValues: Array<string> = [
-  'https://bsky.app/profile/alice.bsky.social/post/3kgaz2bsxbs2y',
-  'https://embed.bsky.app/embed/alice.bsky.social/app.bsky.feed.like/3kgaz2bsxbs2y',
-  'https://example.com/embed/alice.bsky.social/app.bsky.feed.post/3kgaz2bsxbs2y',
 ]
 
 describe('bluesky', () => {
@@ -245,27 +231,6 @@ describe('bluesky', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(bluesky.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('embeds', () => {
-    it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
-      expectRead(bluesky.embeds, [value, key, params], false)
-    })
-
-    it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
-      expect(bluesky.embeds.readUrl(value)).toBeUndefined()
-    })
-
-    it('should build the player of a post', () => {
-      const value = {
-        handle: 'did:plc:z72i7hdynmk6r22z27h6tvur',
-        rkey: '3kgaz2bsxbs2y',
-      }
-      const expected =
-        'https://embed.bsky.app/embed/did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3kgaz2bsxbs2y'
-
-      expect(bluesky.embeds.buildUrl('post', value)).toBe(expected)
     })
   })
 

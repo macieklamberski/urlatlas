@@ -6,7 +6,7 @@ export type ExactRow<Row, Base> = Row & Record<Exclude<keyof Row, keyof Base>, n
 
 // The rows of a feed table as given, each key a literal type the table's methods take and each
 // template a literal type its reads are typed from.
-export const feedRows = <const Row extends FeedUrlRow>(
+export const feedRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FeedUrlRow>(
   rows: Array<ExactRow<Row, FeedUrlRow>>,
 ): Array<Row> => {
   return rows
@@ -14,7 +14,7 @@ export const feedRows = <const Row extends FeedUrlRow>(
 
 // The rows of a page, site or player table as given, each key a literal type the table's methods
 // take and each template a literal type its reads are typed from.
-export const pageRows = <const Row extends UrlRow>(
+export const pageRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends UrlRow>(
   rows: Array<ExactRow<Row, UrlRow>>,
 ): Array<Row> => {
   return rows
@@ -22,7 +22,7 @@ export const pageRows = <const Row extends UrlRow>(
 
 // The rows of a favicon table as given, each key a role the table's methods take and each template
 // a literal type its reads are typed from.
-export const faviconRows = <const Row extends FaviconUrlRow>(
+export const faviconRows = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FaviconUrlRow>(
   rows: Array<ExactRow<Row, FaviconUrlRow>>,
 ): Array<Row> => {
   return rows
