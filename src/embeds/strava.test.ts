@@ -1,0 +1,132 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { strava } from './strava.js'
+
+const playerCases: Array<PlayerCase> = [
+  ['https://strava-embeds.com/activity/2243948928', 'activity', { activityId: '2243948928' }],
+  [
+    'https://strava-embeds.com/route/3402113647713460798',
+    'route',
+    { routeId: '3402113647713460798' },
+  ],
+  [
+    'https://strava-embeds.com/route/3498503191028593260?token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
+    'route',
+    { routeId: '3498503191028593260', token: 'Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA' },
+  ],
+  [
+    'https://www.strava.com/activities/2243948928',
+    'activity',
+    { scheme: 'https', host: 'www.strava.com', activityId: '2243948928' },
+  ],
+  [
+    'https://www.strava.com/routes/3402113647713460798',
+    'route',
+    { scheme: 'https', host: 'www.strava.com', routeId: '3402113647713460798' },
+  ],
+  [
+    'https://www.strava.com/activities/2243948928/embed/ca9c763ae38ff1185efd6519fe41dcfc4896619e',
+    'activity',
+    {
+      scheme: 'https',
+      host: 'www.strava.com',
+      activityId: '2243948928',
+      embedToken: 'ca9c763ae38ff1185efd6519fe41dcfc4896619e',
+    },
+  ],
+  [
+    'http://app.strava.com/runs/25546797/embed/c4f8dbaa8bd6757167ccef33043bc88b1e8edf6c',
+    'activity',
+    {
+      scheme: 'http',
+      host: 'app.strava.com',
+      activityId: '25546797',
+      embedToken: 'c4f8dbaa8bd6757167ccef33043bc88b1e8edf6c',
+    },
+  ],
+  [
+    'https://strava-embeds.com/activity/my-morning-ride',
+    'activity',
+    { activityId: 'my-morning-ride' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://strava-embeds.com/Activity/2243948928', 'activity', { activityId: '2243948928' }],
+  ['https://strava-embeds.com/activity/2243948928/', 'activity', { activityId: '2243948928' }],
+  [
+    'https://www.strava.com/activities/2243948928/',
+    'activity',
+    { scheme: 'https', host: 'www.strava.com', activityId: '2243948928' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://www.strava.com/',
+  'https://strava-embeds.com/segments/17975533403',
+  'https://strava-embeds.com/activity/2243948928/extra',
+  'https://www.strava.com/athletes/6960345/latest-rides/100b02c4aa5c99ec4b7a1d1',
+  'https://www.strava.com/clubs/33153/latest-rides/05a215fe38ff1185efd6519fe41',
+  'https://evil.test/activities/2243948928/embed/ca9c7',
+  'https://strava-embeds.com.evil.test/activity/2243948928',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://strava-embeds.com/route/3402113647713460798?fullWidth=true&style=standard&clubId=1495648&fromEmbed=true#ns=c21c0aec-0a2d-4a1a-9482-fc9bc93fc379&mapHash=8.34/42.504/-72.523',
+    'https://strava-embeds.com/route/3402113647713460798',
+  ],
+  [
+    'https://strava-embeds.com/route/3498503191028593260?style=standard&fromEmbed=true&token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
+    'https://strava-embeds.com/route/3498503191028593260?token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
+  ],
+  [
+    'https://www.strava.com/activities/2243948928/embed/ca9c763ae38ff1185efd6519fe41dcfc4896619e',
+    'https://strava-embeds.com/activity/2243948928',
+  ],
+  [
+    'http://app.strava.com/runs/25546797/embed/c4f8dbaa8bd6757167ccef33043bc88b1e8edf6c',
+    'https://strava-embeds.com/activity/25546797',
+  ],
+  ['https://www.strava.com/activities/2243948928', 'https://strava-embeds.com/activity/2243948928'],
+  [
+    'https://strava.com/routes/3402113647713460798',
+    'https://strava-embeds.com/route/3402113647713460798',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://strava-embeds.com/Activity/2243948928/',
+    'https://strava-embeds.com/activity/2243948928',
+  ],
+  [
+    'https://strava-embeds.com/route/3402113647713460798?style=standard&amp;token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
+    'https://strava-embeds.com/route/3402113647713460798?token=Lk5027SO0Yu2iIF-TkH_hXz47g9Jr-mT7ANe6CTpqkA',
+  ],
+]
+
+describe('strava', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(strava, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(strava.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(strava, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(strava, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(strava, [value, expected], true)
+    })
+  })
+})
