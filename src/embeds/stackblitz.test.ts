@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { stackblitz } from './stackblitz.js'
+
+const playerCases: Array<PlayerCase> = [
+  ['https://stackblitz.com/edit/angular-ivy-snow?embed=1', 'project', { id: 'angular-ivy-snow' }],
+  ['https://stackblitz.com/edit/angular-ivy-snow', 'project', { id: 'angular-ivy-snow' }],
+  [
+    'https://stackblitz.com/edit/Angular-Ivy-Atksbw?embed=1',
+    'project',
+    { id: 'Angular-Ivy-Atksbw' },
+  ],
+  [
+    'https://stackblitz.com/edit/vitejs-vite-jfnozz?embed=1&file=index.html',
+    'project',
+    { id: 'vitejs-vite-jfnozz', file: 'index.html' },
+  ],
+  [
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&initialpath=/about',
+    'project',
+    { id: 'angular-ivy-snow', initialpath: '/about' },
+  ],
+  [
+    'https://stackblitz.com/edit/angular-ivy-snow?startScript=build%2Cserve',
+    'project',
+    { id: 'angular-ivy-snow', startScript: 'build,serve' },
+  ],
+  ['https://stackblitz.com/run/angular-ivy-snow', 'project', { id: 'angular-ivy-snow' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://www.stackblitz.com/edit/angular-ivy-snow', 'project', { id: 'angular-ivy-snow' }],
+  ['https://stackblitz.com/EDIT/angular-ivy-snow?embed=1', 'project', { id: 'angular-ivy-snow' }],
+  ['https://stackblitz.com/edit/angular-ivy-snow/?embed=1', 'project', { id: 'angular-ivy-snow' }],
+  [
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&initialPath=/about',
+    'project',
+    { id: 'angular-ivy-snow', initialpath: '/about' },
+  ],
+  [
+    'https://stackblitz.com/edit/vitejs-vite-v6ih3h?embed=1&amp;file=index.html',
+    'project',
+    { id: 'vitejs-vite-v6ih3h', file: 'index.html' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://stackblitz.com/',
+  'https://stackblitz.com/edit',
+  'https://stackblitz.com/run?embed=1',
+  'https://stackblitz.com/@trungvose',
+  'https://stackblitz.com/edit/angular-ivy-snow.jpg',
+  'https://stackblitz.com/edit/favicon.ico?embed=1',
+  'https://stackblitz.com/github/okikio/astro-form-data/main?embed=1',
+  'https://stackblitz.com/fork/github/vuejs/core?embed=1',
+  'https://developer.stackblitz.com/edit/angular-ivy-snow',
+  'https://native-elements.stackblitz.io/',
+  'https://stackblitz.com.evil.test/edit/angular-ivy-snow',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&view=preview&utm_source=newsletter',
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1',
+  ],
+  [
+    'https://stackblitz.com/edit/angular-ivy-snow?hideExplorer=1',
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1',
+  ],
+  [
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&file=src%2Fmain.ts&view=preview',
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&file=src/main.ts',
+  ],
+  [
+    'https://stackblitz.com/run/angular-ivy-snow?embed=1&view=preview',
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1',
+  ],
+  [
+    'http://stackblitz.com/edit/angular-ivy-snow?startScript=build%2Cserve',
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&startScript=build,serve',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.stackblitz.com/Run/angular-ivy-snow/?initialPath=/about',
+    'https://stackblitz.com/edit/angular-ivy-snow?embed=1&initialpath=/about',
+  ],
+]
+
+describe('stackblitz', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(stackblitz, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(stackblitz.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(stackblitz, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(stackblitz, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(stackblitz, [value, expected], true)
+    })
+  })
+})
