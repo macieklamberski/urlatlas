@@ -125,8 +125,6 @@ export type PlatformBase = {
   sites?: AnyUrlTable
   // The page URLs of the platform, a table with no rows until the platform gets its page rows.
   pages: AnyUrlTable
-  // The player URLs of the platform's embed code, each row one kind of player.
-  embeds?: AnyUrlTable
   // The favicon and avatar URLs of the platform, each row keyed by its role.
   favicons?: AnyFaviconUrlTable
 }

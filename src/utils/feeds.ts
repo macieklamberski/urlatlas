@@ -18,7 +18,7 @@ type FeedPage<Key extends string> = Pick<
 
 // One table of a platform's feed URLs, each row keyed by its kind. A hint is keyed
 // `{platform}:{kind}`, as `dailymotion:playlist`.
-export const defineFeedUrls = <const Row extends FeedUrlRow>(
+export const defineFeedUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FeedUrlRow>(
   platform: string,
   rows: Array<ExactRow<Row, FeedUrlRow>>,
   options: PlatformTableOptions = {},
