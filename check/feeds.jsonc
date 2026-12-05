@@ -398,6 +398,11 @@
       "https://dasauge.es/workspaces/feed"
     ]
   },
+  "dblp": {
+    "dblp:person": false, // dblp answers every script with an Anubis bot challenge.
+    "dblp:updates": false, // dblp answers every script with an Anubis bot challenge.
+    "dblp:venue": false // dblp answers every script with an Anubis bot challenge.
+  },
   "deviantart": {
     "deviantart:daily-deviations": "https://backend.deviantart.com/rss.xml?q=special:dd",
     "deviantart:deviations": "https://backend.deviantart.com/rss.xml?type=deviation&q=by:yuumei+sort:time+meta:all",
