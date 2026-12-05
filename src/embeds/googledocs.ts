@@ -7,7 +7,28 @@ import { urlRows } from '../utils/rows.js'
 // `/preview` by its Drive id, and its editor and the bare doc path name the same doc. `tab` picks
 // the tab that shows. A Workspace prefix, `/a/{domain}/`, only picks the sign-in. The server
 // matches route words in lowercase only and answers 404 from a trailing slash on `/preview`.
+// A heading id, which `#heading=` and the bare fragment both carry.
+const headingRegex = /^h\.\w+$/
+
+const checks = { heading: headingRegex }
+
 const embeds = urlRows([
+  {
+    key: 'published',
+    main: 'https://docs.google.com/document/d/e/{token}/pub{?embedded}#{heading}',
+    aliases: [
+      'https://docs.google.com/document/d/e/{token}/pub{?embedded}#heading={heading}',
+      'https://docs.google.com/a/{workspace}/document/d/e/{token}/pub{?embedded}#heading={heading}',
+    ],
+  },
+  {
+    key: 'published',
+    main: 'https://docs.google.com/document/d/{docId}/pub{?embedded}#{heading}',
+    aliases: [
+      'https://docs.google.com/document/d/{docId}/pub{?embedded}#heading={heading}',
+      'https://docs.google.com/a/{workspace}/document/d/{docId}/pub{?embedded}#heading={heading}',
+    ],
+  },
   {
     key: 'published',
     main: 'https://docs.google.com/document/d/e/{token}/pub{?embedded}',
@@ -37,8 +58,10 @@ const embeds = urlRows([
 ])
 
 // A player keeps no parameter its rows do not name. A fragment names a heading or a bookmark the
-// doc opens at.
+// doc opens at. A published doc scrolls to a heading named `#h.{id}`, framed too, and stays at the
+// top on the editor's `#heading=h.{id}`.
 const embedOptions = {
+  checks,
   isQueryKept: false,
 }
 
