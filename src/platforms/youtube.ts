@@ -201,7 +201,7 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // embed names its channel. A playlist plays as `videoseries`, and an embed of a legacy username's
 // uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither, and would
 // read as a video ID of the same length.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'playlist',
     main: 'https://www.youtube.com/embed/videoseries',
