@@ -44,6 +44,11 @@ const playerCases: Array<PlayerCase> = [
     'scheduler',
     { owner: '19367985' },
   ],
+  [
+    'https://app.squarespacescheduling.com/schedule.php?owner=19367985',
+    'scheduler',
+    { scheme: 'https', host: 'app.squarespacescheduling.com', owner: '19367985' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -80,6 +85,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://embed.acuityscheduling.com/embed/button/19367985.js',
     'https://app.acuityscheduling.com/schedule.php?owner=19367985',
+  ],
+  [
+    'https://app.squarespacescheduling.com/schedule.php?owner=23693742&appointmentType=26405522&ref=pamelajhobart.com',
+    'https://app.acuityscheduling.com/schedule.php?owner=23693742&appointmentType=26405522',
   ],
 ]
 

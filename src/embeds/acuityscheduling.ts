@@ -2,8 +2,14 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
 // `secure.` and the apex answer 302 onto `app.` with the query kept, and so does `www.`.
+// Squarespace Scheduling's host serves the same scheduler under the same owners.
 const schedulerHosts = {
-  exact: ['app.acuityscheduling.com', 'secure.acuityscheduling.com', 'acuityscheduling.com'],
+  exact: [
+    'app.acuityscheduling.com',
+    'secure.acuityscheduling.com',
+    'acuityscheduling.com',
+    'app.squarespacescheduling.com',
+  ],
 }
 
 // The embed code frames the scheduler as `schedule.php?owner={owner}`, which answers 302 onto a
