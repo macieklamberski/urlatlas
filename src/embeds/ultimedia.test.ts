@@ -14,6 +14,16 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { accountKey: '01999636', videoId: '83vrlm' },
   ],
+  [
+    'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/zone/1/showtitle/1/',
+    'video',
+    { accountKey: '01357940', videoId: 'ml3ffr' },
+  ],
+  [
+    'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/autoplay/no/',
+    'video',
+    { accountKey: '01999636', videoId: '83vrlm' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -40,6 +50,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.ultimedia.com/deliver/musique/iframe/mdtk/01999636/src/83vrlm/',
   'https://www.ultimedia.com/x/deliver/generic/iframe/mdtk/01999636/src/83vrlm/',
   'https://www.ultimedia.com/deliver/generic/iframe/xmdtk/01357940/src/ml3ffr/',
+  'https://www.ultimedia.com/deliver/generic/iframe/xmdtk/01357940/src/ml3ffr/zone/1/',
   'http://www.ultimedia.com/swf/iframe_pub.php?id=x5ll53&mdtk=04516441',
   'https://evil.test/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/',
 ]
@@ -47,6 +58,14 @@ const refusedPlayerValues: Array<string> = [
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/?utm_source=newsletter',
+    'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/',
+  ],
+  [
+    'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/zone/1/showtitle/1/',
+    'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01357940/src/ml3ffr/',
+  ],
+  [
+    'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/muteForced/1/',
     'https://www.ultimedia.com/deliver/generic/iframe/mdtk/01999636/src/83vrlm/',
   ],
 ]
@@ -69,11 +88,6 @@ describe('ultimedia', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(ultimedia, [value, expected], false)
-  })
-
-  it.todo('should write the player behind its placement and flag segments as its main URL', () => {
-    // `/src/{videoId}/zone/1/showtitle/1/` plays the same video, and an open tail on an alias
-    // gets no main URL yet.
   })
 
   describe('edge spellings', () => {
