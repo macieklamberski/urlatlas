@@ -6,12 +6,16 @@ import { pageRows } from '../utils/rows.js'
 const checks = { id: /^av:[0-9a-f]+$/ }
 
 // BR's Mediathek player frames `/mediathek/embed/{token}`, and the embed code writes a slug in
-// front of the token, which the player ignores. The route words answer 404 in capitals.
+// front of the token, which the player ignores. A segment behind the token, as `/extra`, answers
+// 404, while the token plays on the player. The route words answer 404 in capitals.
 const embeds = pageRows([
   {
     key: 'video',
     main: 'https://www.br.de/mediathek/embed/{id}',
-    aliases: ['https://www.br.de/mediathek/embed/{slug}-{id}'],
+    aliases: [
+      'https://www.br.de/mediathek/embed/{slug}-{id}',
+      'https://www.br.de/mediathek/embed/{id}{/tail*}',
+    ],
   },
 ])
 
