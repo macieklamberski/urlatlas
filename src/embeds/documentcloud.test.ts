@@ -5,6 +5,26 @@ import { documentcloud } from './documentcloud.js'
 
 const playerCases: Array<PlayerCase> = [
   [
+    'https://www.documentcloud.org/documents/22187494-chino_2019-20_attachments#document/p14',
+    'document',
+    { documentId: '22187494', slug: 'chino_2019-20_attachments', pageFragment: 'p14' },
+  ],
+  [
+    'https://www.documentcloud.org/documents/2690873-WA-AG-Documents-20151024.html#document/p33/a271811',
+    'document',
+    {
+      documentId: '2690873',
+      slug: 'WA-AG-Documents-20151024',
+      pageFragment: 'p33',
+      noteFragment: 'a271811',
+    },
+  ],
+  [
+    'https://beta.documentcloud.org/documents/20424018-attorney-general-william-barr-resignation-letter',
+    'document',
+    { documentId: '20424018', slug: 'attorney-general-william-barr-resignation-letter' },
+  ],
+  [
     'https://embed.documentcloud.org/documents/20705673-open-letter-acj-moud-051021/',
     'document',
     { documentId: '20705673', slug: 'open-letter-acj-moud-051021' },
@@ -67,6 +87,18 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.documentcloud.org/documents/1001187-thomas-deon-charging-papers.html#document/p1',
+    'https://embed.documentcloud.org/documents/1001187-thomas-deon-charging-papers/#document/p1',
+  ],
+  [
+    'https://www.documentcloud.org/documents/2690873-WA-AG-Documents-20151024.html#document/p33/a271811',
+    'https://embed.documentcloud.org/documents/2690873-WA-AG-Documents-20151024/#document/p33/a271811',
+  ],
+  [
+    'https://beta.documentcloud.org/documents/20424018-attorney-general-william-barr-resignation-letter?embed=1',
+    'https://embed.documentcloud.org/documents/20424018-attorney-general-william-barr-resignation-letter/',
+  ],
   [
     'https://embed.documentcloud.org/documents/3694123-Feedback-on-the-Nakshe-Portal/?embed=1',
     'https://embed.documentcloud.org/documents/3694123-Feedback-on-the-Nakshe-Portal/',
