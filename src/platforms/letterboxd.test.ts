@@ -204,6 +204,19 @@ describe('letterboxd', () => {
         expectRead(letterboxd.pages, [value, key, params], true)
       })
     })
+
+    it('should build the films page of a member', () => {
+      const value = { username: 'dave' }
+      const expected = 'https://letterboxd.com/dave/films/'
+
+      expect(letterboxd.pages.buildUrl('films', value)).toBe(expected)
+    })
+
+    it('should return undefined for the films page of a dotted name', () => {
+      const value = { username: 'robots.txt' }
+
+      expect(letterboxd.pages.buildUrl('films', value)).toBeUndefined()
+    })
   })
 
   describe('favicons', () => {
