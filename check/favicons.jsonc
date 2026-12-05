@@ -83,7 +83,9 @@
     ],
     "medium:placeholder": [
       "https://miro.medium.com/v2/resize:fill:150:150/1*TGH72Nnw24QL3iV9IOm4VA.png",
-      "https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png"
+      "https://cdn-images-1.medium.com/fit/c/150/150/1*TGH72Nnw24QL3iV9IOm4VA.png",
+      "https://miro.medium.com/v2/resize:fill:96:96/1*dmbNkD5D-u45r44go_cf0g.png",
+      "https://cdn-images-1.medium.com/fit/c/150/150/1*dmbNkD5D-u45r44go_cf0g.png"
     ]
   },
   "microblog": {
@@ -126,13 +128,18 @@
     "producthunt:icon": [
       "https://ph-files.imgix.net/5e906c86-5776-4ef0-9841-2b76dea8e255.jpeg",
       "https://ph-files.imgix.net/5e906c86-5776-4ef0-9841-2b76dea8e255.jpeg?fit=crop&w=256&h=256"
-    ]
+    ],
+    "producthunt:placeholder": "https://ph-static.imgix.net/product-hunt-logo-horizontal-orange-background.png?auto=format"
   },
   "reddit": {
     "reddit:api": false, // Reddit answers 403 to clients that are not browsers.
     "reddit:icon": false // No sample picked yet: it comes from the about.json the api rows build.
   },
   "soundcloud": {
+    "soundcloud:artwork": [
+      "https://i1.sndcdn.com/artworks-000067273316-smsiqx-t500x500.jpg",
+      "https://i1.sndcdn.com/artworks-000067273316-smsiqx-original.jpg"
+    ],
     "soundcloud:icon": [
       "https://i1.sndcdn.com/avatars-000012778523-59quu3-t500x500.jpg",
       "https://i1.sndcdn.com/avatars-000012778523-59quu3-original.png"

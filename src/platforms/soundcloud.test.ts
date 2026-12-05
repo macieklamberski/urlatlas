@@ -252,18 +252,20 @@ describe('soundcloud', () => {
   })
 
   describe('favicons', () => {
+    it('should read a track artwork as artwork, not an icon', () => {
+      const value = 'https://i1.sndcdn.com/artworks-000067273316-smsiqx-t500x500.jpg'
+      const expected = 'artwork'
+      const key = soundcloud.favicons.readUrl(value)?.key
+
+      expect(key).toBe(expected)
+    })
+
     it('should read an avatar', () => {
       const value = 'https://i1.sndcdn.com/avatars-000012345678-abcdef-t500x500.jpg'
       const expected = 'icon'
       const key = soundcloud.favicons.readUrl(value)?.key
 
       expect(key).toBe(expected)
-    })
-
-    it('should not read the artwork of a track', () => {
-      const value = 'https://i1.sndcdn.com/artworks-000098765432-ghijkl-t500x500.jpg'
-
-      expect(soundcloud.favicons.readUrl(value)).toBeUndefined()
     })
 
     it('should write a large avatar at 500 pixels', () => {

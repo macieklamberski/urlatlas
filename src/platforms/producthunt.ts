@@ -21,6 +21,11 @@ const pages = pageRows([
 // A product's logo is built from the `logoUuid` of its page. A topic image comes in any shape, and
 // imgix crops it to a square.
 const favicons = faviconRows([
+  // The topics index and a missing topic carry Product Hunt's own logo as their image.
+  {
+    key: 'placeholder',
+    main: 'https://ph-static.imgix.net/product-hunt-logo-horizontal-orange-background.png{?auto}',
+  },
   { key: 'icon', main: 'https://ph-files.imgix.net/{logoUuid}', isBuildOnly: true },
   {
     key: 'icon',

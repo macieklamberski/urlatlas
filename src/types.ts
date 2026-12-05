@@ -61,9 +61,9 @@ export type FeedUrlTable<Key extends string = string, Row = FeedUrlRow<Key>> = {
   ) => Pick<FeedUrlTable<Key, Row>, 'getFeedUrl' | 'getFeedEntry' | 'getFeedSpellings'> | undefined
 }
 
-// The role of a favicon row: an image URL, a JSON URL that holds the image, or a generic image to
-// refuse.
-export type FaviconKey = 'icon' | 'api' | 'placeholder'
+// The role of a favicon row: an image URL, a JSON URL that holds the image, a generic image to
+// refuse, or the cover art of one item, as a track's, which is no icon of its account.
+export type FaviconKey = 'icon' | 'api' | 'placeholder' | 'artwork'
 
 export type FaviconUrlRow<Key extends FaviconKey = FaviconKey> = UrlRow<Key> & {
   // RFC 6901 JSON Pointers to the image field of an `api` row's response, tried in order.
