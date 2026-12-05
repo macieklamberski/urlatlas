@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // m.ok.ru serves the same player and video page. odnoklassniki.ru, the network's old domain,
 // answers 301 onto the same path on ok.ru.
@@ -7,7 +7,7 @@ const playerHosts = { exact: ['ok.ru', 'm.ok.ru', 'odnoklassniki.ru'] }
 
 // The player answers 301 from `www` and from a trailing slash, and reads its route word in any
 // case. The video page names the same video.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://ok.ru/videoembed/{id}',

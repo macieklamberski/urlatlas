@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['eklablog.com'] }
 
@@ -14,7 +14,7 @@ const feeds = feedRows([
   { key: 'comments', main: '{scheme}://{host}/rss/comments' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   // Every blog page loads its login ping script from connect.eklablog.com, on a custom domain too.
   { key: 'connect', main: '{scheme}://connect.eklablog.com{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['qiita.com', 'www.qiita.com'] }
 
@@ -31,7 +31,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: 'https://qiita.com/tags/{tag}{/tail*}' },
   { key: 'organization', main: 'https://qiita.com/organizations/{organization}{/tail*}' },
   { key: 'popularItems', main: 'https://qiita.com/popular-items{/tail*}' },

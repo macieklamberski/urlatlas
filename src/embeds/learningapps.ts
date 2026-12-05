@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { alphanumericRegex, digitsRegex } from '../utils/urls.js'
 
 // An exercise is named by its number or its public key, both letters and digits.
@@ -10,7 +10,7 @@ const checks = { id: alphanumericRegex }
 // and the page `/display?v={id}` name the same exercise. `www` answers 302 to the home page, and
 // the route words answer in lowercase only. The exercise's page `/{number}` names it by its number
 // alone.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'exercise',
     main: 'https://learningapps.org/watch?app={id}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The retired `video.pbs.org` and the member stations' hosts answer 301 onto `player.pbs.org` on
 // the same path, or serve the same player. `video.nhptv.org` no longer resolves, and its ids play
@@ -24,7 +24,7 @@ const playbackQuery = '{?start,end,chapter}'
 // base64url slug. The route words answer 404 in capitals, and a path without its trailing slash
 // answers 301 onto the slash. The retired Flash player named a video through a portal URL on
 // `video.pbs.org`, the numeric id after `videoPlayerInfo` and the slug after `videoinfo`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'widget',
     main: `https://player.pbs.org/widget/partnerplayer/{id}/${playbackQuery}`,

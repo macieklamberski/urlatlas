@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['bearblog.dev'] }
 
@@ -51,7 +51,7 @@ const feeds = feedRows([
 ])
 
 // The apex shows the trending posts of every blog. A blog narrows its posts to a tag by `q`.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'discover', main: 'https://bearblog.dev{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}?q={tag}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },

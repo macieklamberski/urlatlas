@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['flipboard.com', 'www.flipboard.com'] }
 
@@ -22,7 +22,7 @@ const feeds = feedRows([
 ])
 
 // A third segment is an article flipped into a magazine, which has no feed and no row.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'topic', main: 'https://flipboard.com/topic/{topic}' },
   {
     key: 'profile',

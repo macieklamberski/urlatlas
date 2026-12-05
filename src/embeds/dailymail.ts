@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Each edition's host serves the same player and answers 301 onto the reader's own edition, so a
 // rewrite keeps the edition it was given. The player answers 404 without `.html` and for the route
 // in capitals. The video page `/video/{channel}/video-{id}/{slug}.html` names the same video, and
 // `/video/video-{id}.html` answers 301 onto it.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.dailymail.co.uk/embed/video/{id}.html',

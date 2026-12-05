@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A share link writes flags behind the slide in its fragment, cut off at the first `&`.
 const checks = { startSlide: /^[^&]+$/ }
@@ -16,7 +16,7 @@ const legacyQuery = '{&slide}'
 // `/presentation/d/{id}/embed`. A Workspace prefix, `/a/{workspace}/`, only picks the sign-in and
 // serves the same deck. A share link writes the slide it opens on in the fragment. The route words
 // answer 404 in capitals and with a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'deck',
     main: `https://docs.google.com/presentation/d/e/{publishedId}/embed${deckQuery}#slide={startSlide}`,

@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The former `mrctv.org` and `www.mrctv.org` answer 301 onto the player with the id kept. The
 // route word in another case and a trailing slash answer 301 onto the player too.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://mrcvideo.org/embed/{id}',

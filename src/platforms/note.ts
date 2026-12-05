@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['note.com', 'note.mu'] }
@@ -31,7 +31,7 @@ const feeds = feedRows([
 ])
 
 // A hashtag page redirects to /tag/{tag}. A note sits under its author, as /{username}/n/{note}.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'hashtag',
     main: '{scheme}://{host}/hashtag/{tag}{/tail*}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['ch.nicovideo.jp'] }
@@ -13,7 +13,7 @@ const feeds = feedRows([
 ])
 
 // A channel name is letters, digits, underscores and hyphens.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'live',
     main: 'https://ch.nicovideo.jp/{channel}/live{/tail*}',

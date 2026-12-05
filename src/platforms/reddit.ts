@@ -3,7 +3,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const mirrorHosts = ['old.reddit.com', 'new.reddit.com']
@@ -127,7 +127,7 @@ const feeds = feedRows([
 ])
 
 // A subreddit, a user and a multireddit name holds no dot, so `/r/{subreddit}.rss` reads the name.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'home', main: '{scheme}://{host}' },
   {
     key: 'site-sort',

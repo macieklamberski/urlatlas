@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // threads.com answers 301 onto www, and threads.net serves the same frame without a redirect.
 const embedHosts = { exact: ['threads.com', 'threads.net'] }
@@ -7,7 +7,7 @@ const embedHosts = { exact: ['threads.com', 'threads.net'] }
 // The frame is the permalink with `/embed/` appended, and it plays the post for any handle in its
 // path, so the short `/t/{id}` permalink names the same post. The post page names it too. The
 // route words answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'post',
     main: 'https://www.threads.com/@{handle}/post/{id}/embed/',

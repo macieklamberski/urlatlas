@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A file lives in one data centre, and only that centre's public domain serves it. The app host
 // `workdrive.zoho.com` answers 302 from `/embed/{fileId}` to `workdrive.zohoexternal.com`, and
@@ -7,7 +7,7 @@ import { pageRows } from '../utils/rows.js'
 // and `/external/{linkId}` a share link's page, whose `/embed` suffix serves the same page. Both
 // routes answer 500 in capitals and with a trailing slash. `loop` is the only playback parameter
 // the dialog writes besides autoplay.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'file',
     main: 'https://workdrive.zohoexternal.com/embed/{fileId}{?loop}',

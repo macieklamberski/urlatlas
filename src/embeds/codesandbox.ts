@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The host serves files too, and no sandbox slug holds a dot.
@@ -9,7 +9,7 @@ const checks = { id: dotlessRegex }
 // plays on its page `/p/{kind}/{id}` with `embed=1`, which its `/embed/{id}` answers 307 onto. The
 // player answers 301 from www and serves a trailing slash. `module` and `file` name the file the
 // editor opens on.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'project',
     main: 'https://codesandbox.io/p/{kind}/{id}?embed=1{&file}',

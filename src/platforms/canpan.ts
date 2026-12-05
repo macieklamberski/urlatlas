@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['blog.canpan.info'] }
 
@@ -10,7 +10,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://blog.canpan.info/{blog}/index1_0.rdf', format: 'rdf' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://blog.canpan.info/{blog}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: 'https://blog.canpan.info/{blog}{/tail*}' }])
 
 export const canpan = definePlatform({
   hosts,

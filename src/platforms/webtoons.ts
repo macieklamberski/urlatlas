@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['webtoons.com', 'www.webtoons.com', 'm.webtoons.com'] }
@@ -28,7 +28,7 @@ const feeds = feedRows([
 ])
 
 // A series is named by `title_no` on its episode list and on the viewer of one episode.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'canvas',
     main: '{scheme}://{host}/{language}/canvas/{name}/list?title_no={titleNo}',

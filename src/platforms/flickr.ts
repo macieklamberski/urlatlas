@@ -2,7 +2,7 @@ import { isAnyOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['flickr.com', 'www.flickr.com'] }
 // The API host serves every feed the www host serves. Every feed is Atom by default and RSS 2.0
@@ -370,7 +370,7 @@ const feeds = feedRows([
 
 // A member page names the member by NSID or by the path alias the account picked, which the feeds
 // do not take, so `userId` is unchecked. A group page names the group by NSID alone.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'forum', main: 'https://flickr.com/help/forum{/tail*}' },
   { key: 'tag', main: 'https://flickr.com/photos/tags/{tags}{/tail*}' },
   // The tag index lists popular tags and names no member.

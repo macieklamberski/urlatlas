@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['bigcartel.com'] }
@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'products', main: '{scheme}://{host}/products.xml' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'store', main: '{scheme}://{store}.{domain}{/tail*}' },
   // Every store loads its theme's stylesheet from this path, on its own domain too.
   { key: 'asset', main: '{scheme}://{host}/theme_stylesheets/{theme}/{version}/theme.css' },

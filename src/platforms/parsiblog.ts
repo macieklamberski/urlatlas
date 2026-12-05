@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['parsiblog.com', 'parsiblog.ir'] }
 
@@ -34,7 +34,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'http://{blog}.{domain}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: 'http://{blog}.{domain}{/tail*}' }])
 
 export const parsiblog = definePlatform({
   hosts,

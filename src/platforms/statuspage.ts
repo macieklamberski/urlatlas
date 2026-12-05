@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['statuspage.io'] }
 
@@ -12,7 +12,7 @@ const feeds = feedRows([
   { key: 'history', main: '{scheme}://{host}/history.atom', format: 'atom' },
 ])
 
-const pages = pageRows([])
+const pages = urlRows([])
 
 export const statuspage = definePlatform({
   hosts,

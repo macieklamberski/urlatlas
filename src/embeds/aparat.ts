@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // A video hash is letters and digits, in the case it was issued in.
@@ -9,7 +9,7 @@ const checks = { id: wordRegex }
 // path without its `/vt/frame` tail serves the same shell. The script facade `/embed/{id}` writes
 // the player frame for the hash, and the video page names the same video. The route words are
 // lowercase only: `/VIDEO/…` answers the site's own page.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.aparat.com/video/video/embed/videohash/{id}/vt/frame',

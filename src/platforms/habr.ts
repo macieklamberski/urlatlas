@@ -3,7 +3,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['habr.com', 'www.habr.com'] }
@@ -115,7 +115,7 @@ const feeds = feedRows([
 
 // A page without a language prefix is the Russian site, and its rows are aliases with no
 // language. A company article sits under the company, so it is read before the company page.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'hub',
     main: 'https://habr.com/{language}/hubs/{hub}{/tail*}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A music item is one of the kinds Apple's player embeds, and its id is digits, or a playlist's
 // `pl.` or a station's `ra.` id.
@@ -9,7 +9,7 @@ const checks = { kind: kindRegex }
 
 // The retired music tool names a music item and its locale as `country`. The music player answers
 // the same page for any path, so its main URL keeps the path as written.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'music',
     main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',

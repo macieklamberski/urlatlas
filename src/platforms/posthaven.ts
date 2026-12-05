@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['posthaven.com'] }
 
@@ -12,7 +12,7 @@ const feeds = feedRows([
 ])
 
 // A feed URL names the tag its feed is built from.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}.atom' },
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },

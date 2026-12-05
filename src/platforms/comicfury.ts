@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = {
   exact: ['comicfury.com', 'www.comicfury.com'],
@@ -26,7 +26,7 @@ const feeds = feedRows([
 ])
 
 // On the apex a comic's profile names it in the `url` query, and its reader in the path.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'profile', main: 'https://comicfury.com/comicprofile.php?url={comic}' },
   { key: 'reader', main: 'https://comicfury.com/read/{comic}{/tail*}' },
   { key: 'comic', main: '{scheme}://{comic}.{domain}{/tail*}' },

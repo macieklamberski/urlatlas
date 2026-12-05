@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.hu', 'www.blog.hu'], tenant: ['blog.hu'] }
@@ -56,7 +56,7 @@ const feeds = feedRows([
 
 // A user's page sits on the apex. A post page of a blog is dated, /{year}/{month}/{day}/{slug},
 // and a tag page lists the posts with one tag.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: 'https://blog.hu/user/{userId}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/{year}/{month}/{day}/{slug}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}/tags/{tag}' },

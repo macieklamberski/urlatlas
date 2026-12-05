@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['vimeo.com', 'www.vimeo.com'] }
@@ -30,7 +30,7 @@ const feeds = feedRows([
 // A channel, a group and an album are fixed routes above the user's own pages. `/album/{id}`
 // redirects to `/showcase/{id}`, and only `/album/{id}/rss` serves the feed. An album page
 // reads any id, and the feed build refuses one that is not digits.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'channel', main: '{scheme}://{host}/channels/{channel}{/tail*}' },
   { key: 'group', main: '{scheme}://{host}/groups/{group}{/tail*}' },
   {

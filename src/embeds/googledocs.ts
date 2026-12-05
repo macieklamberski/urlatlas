@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A doc published to the web is framed on `/pub` by its publish token under `/d/e/`, or by its
 // Drive id, and `embedded` drops the published-by header and footer. The retired
@@ -7,7 +7,7 @@ import { pageRows } from '../utils/rows.js'
 // `/preview` by its Drive id, and its editor and the bare doc path name the same doc. `tab` picks
 // the tab that shows. A Workspace prefix, `/a/{domain}/`, only picks the sign-in. The server
 // matches route words in lowercase only and answers 404 from a trailing slash on `/preview`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'published',
     main: 'https://docs.google.com/document/d/e/{token}/pub{?embedded}',

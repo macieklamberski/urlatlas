@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['audioboom.com', 'www.audioboom.com'] }
@@ -16,7 +16,7 @@ const feeds = feedRows([
 
 // A page answers at /channels/{id} and at its canonical /channels/{id}-{slug}, and a playlist the
 // same way.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'playlist',
     main: '{scheme}://{host}/playlists/{playlistId}{/tail*}',

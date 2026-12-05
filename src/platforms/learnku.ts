@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['learnku.com', 'www.learnku.com'] }
 
@@ -10,7 +10,7 @@ const feeds = feedRows([
   { key: 'community', main: 'https://learnku.com/{community}/feed' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'home', main: 'https://learnku.com' },
   { key: 'community', main: 'https://learnku.com/{community}{/tail*}' },
 ])

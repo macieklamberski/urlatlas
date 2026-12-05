@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['laget.se', 'www.laget.se'], tenant: ['laget.se'] }
@@ -20,7 +20,7 @@ const feeds = feedRows([
 
 // A team's pages sit under its name on the main host. Every other page on the domain is the
 // platform's own.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'team',
     main: '{scheme}://www.laget.se/{team}{/tail*}',

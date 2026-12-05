@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['myanimelist.net', 'www.myanimelist.net'] }
 
@@ -24,7 +24,7 @@ const feeds = feedRows([
 
 // The lists, the history and the tabs under a profile are pages of their user. Any other page
 // reads as the news.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'featured', main: 'https://myanimelist.net/featured{/tail*}' },
   { key: 'profile', main: 'https://myanimelist.net/profile/{username}' },
   {

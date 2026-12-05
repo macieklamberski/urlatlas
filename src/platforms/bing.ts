@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // Unverified: cn.bing.com redirects to www.bing.com outside China, so its feed was never read.
 const hosts = { exact: ['bing.com', 'cn.bing.com', 'www.bing.com'] }
@@ -14,7 +14,7 @@ const feeds = feedRows([
   { key: 'news', main: '{scheme}://{host}/news/search?q={query}&format=rss' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'search', main: '{scheme}://{host}/search?q={query}' },
   { key: 'news', main: '{scheme}://{host}/news/search?q={query}' },
 ])

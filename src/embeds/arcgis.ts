@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The portal answers 301 from `arcgis.com` onto `www.arcgis.com`. An organization's own host,
@@ -21,7 +21,7 @@ const embedViewerQuery = '{&extent,locale}'
 // writes: the map without the viewer's panels. The retired OnePane template answers 404 for every
 // web map, and its `gcsextent` is the box the classic embed viewer reads as `extent`. The portal
 // answers 404 to its paths in another case.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'webmap',
     main: `https://www.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap={id}${mapViewerQuery}`,

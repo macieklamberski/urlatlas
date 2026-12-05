@@ -1,13 +1,13 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // A site of any domain is known only by its marker, so its feed is built here but not claimed.
 const feeds = feedRows([{ key: 'podcast', main: '{scheme}://{host}{/base*}/feed/podcast/' }])
 
 // Each episode's play-in-new-window link opens `/?powerpress_pinw={episode}` in the site's folder.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'player', main: '{scheme}://{host}{/base*}?powerpress_pinw={episode}' },
 ])
 

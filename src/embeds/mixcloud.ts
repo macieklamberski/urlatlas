@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A show is an account and a slug, each one segment of the path `feed` holds.
 const segmentRegex = /^[^/]+$/
@@ -13,7 +13,7 @@ const checks = { user: userRegex, slug: segmentRegex }
 // loader by the page URL. www answers 301 onto the widget host player-widget.mixcloud.com.
 // The show's own page names it too. A site route of two segments, as `/discover/jazz/`, reads as a
 // show the widget answers with an empty shell.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'show',
     main: 'https://www.mixcloud.com/widget/iframe/?feed=/{user}/{slug}/',

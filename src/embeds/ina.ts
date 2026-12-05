@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player plays an item named by its id alone. The old player route answers 301 onto it with
 // a player id and key, under which it plays nothing. The retired Flash ticket and script loader
 // routes answer 404, while their ids play. A route word in another case answers 404. The old
 // player routes carry segments behind the size, as `/0/148db8`, that name no other item.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://player.ina.fr/embed/{id}',

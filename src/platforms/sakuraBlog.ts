@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['sblo.jp'] }
 
@@ -16,7 +16,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'http://{host}/index.rdf', format: 'rdf' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: '{scheme}://{host}{/tail*}' }])
 
 export const sakuraBlog = definePlatform({
   hosts,

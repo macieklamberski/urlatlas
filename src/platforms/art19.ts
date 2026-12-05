@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['art19.com', 'www.art19.com'] }
@@ -19,7 +19,7 @@ const isPageSlug = (value: string): boolean => {
   return !uuidRegex.test(value)
 }
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'show', main: 'https://art19.com/shows/{slug}{/tail*}', checks: { slug: isPageSlug } },
 ])
 

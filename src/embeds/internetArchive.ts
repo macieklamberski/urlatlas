@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { wordDotOrHyphenRegex } from '../utils/urls.js'
 
 // An identifier is letters, digits, underscores, dots and hyphens, so a player query glued onto it
@@ -13,7 +13,7 @@ const playerQuery = '{?playlist,list_height,start,end}'
 // `/embed/{id}` plays an item's first file, and a file path behind the id plays that file. An
 // item's page frames the same player. `/stream/{id}`, the retired book reader, answers 301 to the
 // item's page, and the book file it names is no file the player takes.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'item',
     main: `https://archive.org/embed/{id}{/file*}${playerQuery}`,

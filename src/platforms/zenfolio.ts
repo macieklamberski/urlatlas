@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['zenfolio.com'] }
 
@@ -19,7 +19,7 @@ const feeds = feedRows([
 ])
 
 // Every site loads its stylesheet from cdn.zenfolio.com/zf/, on a custom domain too.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'asset', main: '{scheme}://cdn.zenfolio.com/zf{/tail*}' },
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },

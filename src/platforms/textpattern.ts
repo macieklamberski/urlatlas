@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A site on any host is known only by its generator tag, which a feed URL does not carry, so the
@@ -18,7 +18,7 @@ const feeds = feedRows([
 // A page is read in the site folder its feed link names. A clean URL names the section first and
 // a category under `/category/`, and a messy one names them in `?s=` and `?c=` on any path. An
 // author page and a file download belong to the whole site, and a dotted segment is a file.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{host}{/base*}{/tail*}?c={category}' },
   { key: 'section', main: '{scheme}://{host}{/base*}{/tail*}?s={section}' },
   { key: 'category', main: '{scheme}://{host}{/base*}/category/{category}{/tail*}' },

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A vid names a video and never holds a dot, so a file name in it names no player.
@@ -9,7 +9,7 @@ const checks = { vid: dotlessRegex }
 // `/iframe/player.html` is a stub that moves onto it, and `/iframe/preview.html` is the mobile
 // player of the same era. The watch page names the same video. The retired Flash player named the
 // video in `vid` on the static and the image cache host.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://v.qq.com/txp/iframe/player.html?vid={vid}',

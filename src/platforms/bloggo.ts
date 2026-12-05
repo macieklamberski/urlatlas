@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['bloggo.nu'] }
 
@@ -11,7 +11,7 @@ const feeds = feedRows([
 ])
 
 // A post sits one segment deep.
-const pages = pageRows([
+const pages = urlRows([
   // The about page belongs to the blog, not to a post.
   { key: 'blog', main: '{scheme}://{host}/about' },
   { key: 'post', main: '{scheme}://{host}/{slug}' },

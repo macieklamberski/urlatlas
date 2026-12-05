@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `embed-ssl.ted.com` answers 301 onto `embed.ted.com`. `ted.com` serves the talk's page.
 const hosts = { exact: ['embed.ted.com', 'embed-ssl.ted.com', 'ted.com'] }
@@ -9,7 +9,7 @@ const hosts = { exact: ['embed.ted.com', 'embed-ssl.ted.com', 'ted.com'] }
 // `/talks/lang/{language}/{slug}` 308 onto the player with `language`, which picks the title and
 // subtitles. The talk's page names the same talk. Route words read in any case, the slug does not.
 // The `.html` spelling on `embed.ted.com` writes its host, or the main URL reads it as the slug.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'talk',
     main: 'https://embed.ted.com/talks/{slug}{?language}',

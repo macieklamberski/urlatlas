@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The apex and www answer 301 onto puzzleme.amuselabs.com. Other subdomains, such as `cdn3.`,
 // serve their own sets under the same path, which puzzleme.amuselabs.com answers with an error
@@ -10,7 +10,7 @@ const hosts = { exact: ['amuselabs.com', 'www.amuselabs.com', 'puzzleme.amuselab
 // within the publisher's set. `embed=1` turns the page into the embedded player, without the
 // site's own chrome, so the main URL writes it where a frame left it out. The route and the kind
 // answer 404 in capitals and with a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'puzzle',
     main: 'https://puzzleme.amuselabs.com/pmm/{kind}?id={id}&set={set}&embed=1',

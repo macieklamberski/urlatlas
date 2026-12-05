@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -115,7 +115,7 @@ const feeds = feedRows([
 // in `list`, and a row reads it beside the page's own values. A list that has no feed or that the
 // list type names as something else passes the page to the same row without it. An embed's
 // `user_uploads` list names a legacy username.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'channel',
     main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}{?list,listType}',

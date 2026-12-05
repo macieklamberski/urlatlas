@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['alloforum.com'] }
@@ -26,7 +26,7 @@ const feeds = feedRows([
 
 // A category page ends in its page number. The subcategory row comes first, since a subcategory
 // page also fits the category template, and any other page on a forum host is the forum's.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'subcategory',
     main: '{scheme}://{forum}.{domain}/{slug}-c{categoryId}-{subcategorySlug}-s{subcategoryId}-{page}.html',

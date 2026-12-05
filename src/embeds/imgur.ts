@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // The mobile host and www answer 301 onto imgur.com. `i.imgur.com` serves files and names a post
@@ -13,7 +13,7 @@ const checks = { id: wordRegex }
 // page names an album, behind a slug or not, and `/topic/` answers 301 onto `/t/`. A subreddit
 // gallery page answers 301 onto the image, and the retired gifv frame on `i.imgur.com` names the
 // image too. The route words answer 301 to the home page in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'album',
     main: 'https://imgur.com/a/{id}/embed',

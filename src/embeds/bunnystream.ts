@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // iframe.mediadelivery.net serves the older player, still answering, and video.bunnycdn.com
 // answers 302 from both routes onto it.
@@ -10,7 +10,7 @@ const playerHosts = {
 // A video is named by its library and its id. `t` is where it starts, `loop` whether it replays,
 // and `token` with `expires` the pair a library with embed authentication needs. The full-window
 // `/play` page plays the same video. The player answers 404 from a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://player.mediadelivery.net/embed/{libraryId}/{videoId}{?t,loop,token,expires}',

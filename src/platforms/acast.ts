@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = {
   exact: ['shows.acast.com', 'play.acast.com', 'embed.acast.com', 'player.acast.com'],
@@ -25,7 +25,7 @@ const feeds = feedRows([
 
 // play.acast.com answers 302 to shows.acast.com and keeps the slug behind /s/. player.acast.com
 // answers 302 to embed.acast.com, whose embed code writes `/$/{slug}/{episode}`, so `$` is no slug.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'show',
     main: 'https://play.acast.com/s/{slug}{/tail*}',

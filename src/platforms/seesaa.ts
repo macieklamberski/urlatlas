@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
 const hosts = {
@@ -37,7 +37,7 @@ const feeds = feedRows([
   { key: 'podcast', main: 'https://{host}/index_custom.rdf', format: 'rss' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' }])
 
 export const seesaa = definePlatform({
   hosts,

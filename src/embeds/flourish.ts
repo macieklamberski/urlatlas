@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The share host serves its own files beside a graphic's page, as `/resources/embed.js`, and no
@@ -10,7 +10,7 @@ const checks = { id: dotlessRegex }
 // does not exist, and the share host answers 301 from `/embed` to the player. The share page
 // frames the same player and answers 302 from no trailing slash to one. Both hosts answer 403 to
 // a route word in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'graphic',
     main: 'https://flo.uri.sh/{kind}/{id}/embed',

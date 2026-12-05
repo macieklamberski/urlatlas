@@ -3,7 +3,7 @@ import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['omeka.net'] }
@@ -74,7 +74,7 @@ const feeds = feedRows([
 // root. The core `application/views/scripts/` path is any Zend Framework 1 layout, so only Omeka's
 // own files under it count. A browse query keeps no paging, search button or output, as Omeka's
 // feed links drop them.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/plugins/{plugin}/views/public{/tail*}' },
   { key: 'asset', main: '{scheme}://{host}{/base*}/plugins/{plugin}/views/shared{/tail*}' },
   { key: 'asset', main: '{scheme}://{host}{/base*}/application/views/scripts/css/public.css' },

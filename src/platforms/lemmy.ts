@@ -4,7 +4,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 // Lemmy is self-hosted, so nothing in a feed URL names it and the table only builds. A sort and a
 // limit from the page carry into the feed, and the row with the most of them filled is built.
@@ -47,7 +47,7 @@ const feeds = feedRows([
 
 // A community and a user page carry their sort and limit in the query, as the home page does.
 // A feed URL names the community or the user its feed is built from.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'community', main: '{scheme}://{host}{/base*}/feeds/c/{community}.xml{?sort,limit}' },
   { key: 'user', main: '{scheme}://{host}{/base*}/feeds/u/{username}.xml{?sort,limit}' },
   { key: 'community', main: '{scheme}://{host}{/base*}/c/{community}{/tail*}{?sort,limit}' },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // `www.bgm.tv` answers a redirect to the same page on the apex.
 const hosts = { exact: ['bgm.tv', 'www.bgm.tv', 'bangumi.tv', 'chii.in'] }
@@ -24,7 +24,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}/user/{username}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}{/tail*}' },
 ])

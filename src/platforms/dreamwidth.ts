@@ -3,7 +3,7 @@ import type { UrlValues } from 'urlmason'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 import { getHostLabel } from '../utils/values.js'
 
@@ -54,7 +54,7 @@ const feeds = feedRows([
 
 // The site's own host names a journal in the path, under /users/ or /~. Any other host is a
 // journal's. A tag page names its tag after the journal.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'journal',
     main: 'https://www.dreamwidth.org/users/{username}/tag/{tag}{/tail*}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 const playerHosts = { exact: ['cdn.jwplayer.com', 'content.jwplatform.com'] }
 
@@ -14,7 +14,7 @@ const checks = { mediaId: mediaIdRegex }
 // page and the loader script name the same player. The setup script names the media through the
 // media API or a retired playlist feed, and `jwpsrv.com/feed/` answers 404 for ids the player
 // plays.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'media',
     main: 'https://cdn.jwplayer.com/players/{mediaId}-{playerId}.html',

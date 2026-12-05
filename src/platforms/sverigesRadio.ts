@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex, digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['sverigesradio.se', 'www.sverigesradio.se'] }
@@ -37,7 +37,7 @@ const feeds = feedRows([
 
 // A legacy page names its program by id alone, on any path. A program page redirects to
 // /poddar/{slug}.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'legacy-program', main: '{scheme}://{host}{/tail*}?programid={programId}' },
   { key: 'program', main: '{scheme}://{host}/poddar/{slug}{/tail*}' },
   { key: 'program', main: '{scheme}://{host}/{slug}{/tail*}' },

@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['lobste.rs'] }
@@ -45,7 +45,7 @@ const feeds = feedRows([
 
 // A comma joins several tags, as /t/{tag1},{tag2}. A page the rows above refuse reads as the home
 // page.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}/t/{tags}{/tail*}', checks: { tags: tagsRegex } },
   { key: 'domain', main: '{scheme}://{host}/domains/{domain}{/tail*}' },
   {

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['podcasts.apple.com'] }
@@ -13,7 +13,7 @@ const checks = { id: digitsRegex }
 const feeds = feedRows([])
 
 // A podcast page is `/{locale}/podcast/{name}/id{id}`, with the locale and the name optional.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'podcast',
     main: 'https://podcasts.apple.com/{locale}/podcast/{name}/id{id}{/tail*}',

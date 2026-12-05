@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['podbean.com'] }
 
@@ -25,7 +25,7 @@ const feeds = feedRows([
 ])
 
 // The feed host serves every show by path, so its label names no show.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'feedHost', main: 'https://feed.podbean.com{/tail*}' },
   { key: 'podcast', main: 'https://{show}.podbean.com{/tail*}' },
 ])

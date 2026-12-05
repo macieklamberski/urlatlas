@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // An item id is letters and digits.
 const itemIdRegex = /^[\da-z]+$/i
@@ -13,7 +13,7 @@ const checks = { id: itemIdRegex, language: isLocale }
 // item. A playlist under its owner answers 301 to the playlist. The `uri` parameter names the item
 // as a Spotify URI or as its page, on the player route and on the retired `embed.spotify.com`,
 // whose owner spelling answers 404 today.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'track',
     main: 'https://open.spotify.com/embed/track/{id}{?t}',

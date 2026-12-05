@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player is `www.ardmediathek.de/embed/{id}`, and `startTime` sets where it starts. The
 // video's page names the same video, by its id alone or behind the show, the title and the
 // channel. The retired routes under a channel, `/{channel}/embed/{id}`, which answers 404, and
 // `/{channel}/player/{id}`, which answers 410, name ids that play on the player.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.ardmediathek.de/embed/{id}{?startTime}',

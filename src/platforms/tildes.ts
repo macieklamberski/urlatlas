@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['tildes.net', 'www.tildes.net'] }
 
@@ -26,7 +26,7 @@ const feeds = feedRows([
 ])
 
 // A group's topics and the topics of every group each narrow to a tag by the `tag` query.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'group', main: 'https://tildes.net/~{group}{/tail*}?tag={tag}' },
   { key: 'group', main: 'https://tildes.net/~{group}{/tail*}' },
   { key: 'home', main: 'https://tildes.net{/tail*}?tag={tag}' },

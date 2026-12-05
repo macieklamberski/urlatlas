@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['goodreads.com', 'www.goodreads.com'] }
@@ -34,7 +34,7 @@ const feeds = feedRows([
 
 // A user page answers at /user/show/{id} and at its canonical /user/show/{id}-{slug}, and a review
 // list the same way, with the shelf it shows in the query.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'user',
     main: '{scheme}://{host}/user/show/{userId}{/tail*}',

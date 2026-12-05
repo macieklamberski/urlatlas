@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -75,7 +75,7 @@ const feeds = feedRows([
 ])
 
 // Wiley serves a most cited feed beside the feeds of every host.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'wiley-journal',
     main: 'https://onlinelibrary.wiley.com/toc/{code}{/tail*}',

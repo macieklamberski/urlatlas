@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['codeberg.org', 'www.codeberg.org', 'gitea.com', 'www.gitea.com'] }
 
@@ -53,7 +53,7 @@ const feeds = feedRows([
 
 // A branch name can contain a slash, as in v11.0/forgejo, and only Gitea knows where it ends, so
 // the branch and the file path behind it are read as one value.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}/src/branch{/branchPath*}' },
   { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}/commits/branch{/branchPath*}' },
   { key: 'repo', main: '{scheme}://{host}{/base*}/{owner}/{repo}{/tail*}' },

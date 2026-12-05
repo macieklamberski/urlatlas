@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 const checks = { boardId: digitsRegex }
@@ -23,7 +23,7 @@ const legacyFeeds = feedRows([
 // sits in an `archiver` folder inside it. A board page names the board in a `fid` parameter, in a
 // rewritten `forum-{id}-{page}` segment, or on the archiver in the path or in the name of a flag.
 // Every other page reads as the site.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'board', main: '{scheme}://{host}{/base*}/{script}?fid={boardId}' },
   { key: 'board', main: '{scheme}://{host}{/base*}/?fid={boardId}' },
   { key: 'board', main: '{scheme}://{host}{/base*}/forum-{boardId}-{rest}{/tail*}' },

@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Sleazy Fork runs the same software. Each site serves its feeds on an `api` host in front of its
@@ -46,7 +46,7 @@ const feeds = feedRows([
 
 // A page path may open with a locale, and a user or script segment is `{id}-{slug}`, the slug
 // optional.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}/{locale}/users/{userId}-{name}{/tail*}' },
   { key: 'user', main: '{scheme}://{host}/{locale}/users/{userId}{/tail*}' },
   { key: 'user', main: '{scheme}://{host}/users/{userId}-{name}{/tail*}' },

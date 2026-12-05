@@ -3,7 +3,7 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { flattenPathPairs, type PathPair, parsePathPairs } from '../utils/pairs.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // OPUS drops these from the search parameters when it prints the page's feed link.
@@ -79,7 +79,7 @@ const feeds = feedRows([
 
 // Every OPUS 4 layout ships the core `frontdoorutil.js` under the install root, as
 // `/opus4/layouts/opus4-zwi2/js/frontdoorutil.js`, whatever the layout is named.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/layouts/{layout}/js/frontdoorutil.js' },
   {
     key: 'collection',

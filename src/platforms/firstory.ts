@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['open.firstory.me', 'open.firstory.fm'], tenant: ['firstory.cc'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
+const pages = urlRows([{ key: 'show', main: '{scheme}://{host}{/tail*}' }])
 
 export const firstory = definePlatform({
   hosts,

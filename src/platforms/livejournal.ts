@@ -3,7 +3,7 @@ import type { UrlValues } from 'urlmason'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 import { getHostLabel } from '../utils/values.js'
 
@@ -82,7 +82,7 @@ const feeds = feedRows([
 
 // The www, users and community hosts name a journal in the path, and a journal's own subdomain
 // names it in the host. A tag page names its tag after the journal.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'tag',
     main: '{scheme}://www.livejournal.com/users/{journal}/tag/{tag}{/tail*}',

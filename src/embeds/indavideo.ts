@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // embed.indavideo.hu answers 302 onto indavideo.hu for the same path.
 const playerHosts = { exact: ['indavideo.hu', 'embed.indavideo.hu'] }
@@ -12,7 +12,7 @@ const checks = { id: videoIdRegex }
 // The player answers 301 from a trailing slash. The video page names the same video. The retired
 // Flash players named the video in `vID`, and the same id plays on the current player. The route
 // words are lowercase only.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://indavideo.hu/player/video/{id}',

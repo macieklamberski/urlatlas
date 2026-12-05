@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['weebly.com'] }
@@ -20,7 +20,7 @@ const feeds = feedRows([
 // A blog sits under its page slug, as /articles/feed, and the default one under /blog. A page
 // address ends in an extension, as /articles.html, which redirects to the bare slug. A site's own
 // page is one segment with an optional `.html`, and any other dot marks a file, as /favicon.ico.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'home', main: '{scheme}://{host}' },
   {
     key: 'blog',

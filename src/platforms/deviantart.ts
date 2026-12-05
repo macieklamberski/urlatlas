@@ -4,7 +4,7 @@ import { defineFaviconUrls, withFaviconBuildHooks } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['deviantart.com', 'www.deviantart.com'] }
@@ -52,7 +52,7 @@ const feeds = feedRows([
 
 // A user is named in letters, digits, underscores and hyphens, so a dotted segment is a file of
 // the site. The tag row reads /tag/favourites before the favourites row reads it as a user's.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'dailyDeviations', main: 'https://www.deviantart.com/daily-deviations' },
   {
     key: 'tag',

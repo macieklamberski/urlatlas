@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. The feed is the view's own URL with the feed format in its query: the base holds
@@ -32,7 +32,7 @@ const feeds = feedRows([
 ])
 
 // A view names its component in `option`, and only then do the routing pairs name the view.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'view',
     main: '{scheme}://{host}{/base*}/{page}?option={option}{&view,layout,id,catid,Itemid,lang}',

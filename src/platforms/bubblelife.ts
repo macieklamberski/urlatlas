@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['bubblelife.com'] }
@@ -22,7 +22,7 @@ const feeds = feedRows([
 
 // A library page links its RSS info page in the footer only when the library exists. A community
 // is served in any letter case, and its pages link it in lowercase.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'library-rssinfo',
     main: '{scheme}://{host}/community/{community}/library/{id}/type/rssinfo',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['kickstarter.com', 'www.kickstarter.com'] }
 
@@ -15,7 +15,7 @@ const feeds = feedRows([
   { key: 'page', main: 'https://www.kickstarter.com/pages/{name}.atom' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'project', main: 'https://www.kickstarter.com/projects/{creator}/{project}{/tail*}' },
   { key: 'page', main: 'https://www.kickstarter.com/pages/{name}{/tail*}' },
   { key: 'home', main: 'https://www.kickstarter.com{/tail*}' },

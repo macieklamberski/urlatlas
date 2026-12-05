@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `bbc.co.uk` answers 301 from the news and World Service players onto `bbc.com`, and `bbc.com`
@@ -16,7 +16,7 @@ const checks = { articleNumber: digitsRegex }
 // names the same one. The retired Flash player named the pid in an iPlayer or comedy playlist URL,
 // and those pids play on the programmes player, with or without the Flash player's switches behind
 // the pid. The route words answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'news',
     main: 'https://www.bbc.com/news/av-embeds/{articleNumber}/vpid/{pid}',

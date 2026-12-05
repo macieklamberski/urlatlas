@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The bare domain answers 302 onto `www`. The retired `tube` host no longer resolves, and its
 // numeric ids still name materials: the materials API answers for them under their new id, and the
@@ -11,7 +11,7 @@ const embedHosts = { exact: ['www.geogebra.org', 'geogebra.org', 'tube.geogebra.
 // 800 by 600 without them, so they decide what the frame shows. The material page, the Classic
 // app, the retired `simple` and `show` routes and both short hosts name the same material. The
 // share dialog writes display options as more pairs behind the size, which the main URL drops.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'material',
     main: 'https://www.geogebra.org/material/iframe/id/{materialId}/width/{width}/height/{height}',

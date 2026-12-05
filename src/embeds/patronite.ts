@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The widget renders by its numeric id alone, and the slug names the creator page. `small` is the
 // only size the route serves, and it answers 404 without both color segments.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'widget',
     main: 'https://patronite.pl/widget/{slug}/{id}/small/light/colorful',

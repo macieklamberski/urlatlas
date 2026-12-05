@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The form's own route, `/embed/`, names no campaign.
 const slugRegex = /^(?!embed$)[^/]+$/i
@@ -9,7 +9,7 @@ const checks = { slug: slugRegex }
 // The campaign page names the same campaign as its form. `amount` prefills the donation,
 // `default_interval` picks a one-time or a recurring gift and `language` the form's language. www
 // answers 301 onto the apex.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'form',
     main: 'https://donorbox.org/embed/{slug}{?amount,default_interval,language}',

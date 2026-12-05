@@ -1,12 +1,12 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The trailer player is `player.allocine.fr/{cmedia}.html`, the embed the video page names. The
 // blog player, `iblogvision.aspx?cmedia={cmedia}`, and the retired Flash player,
 // `/blogvision/{cmedia}`, which answers 410, take the same id. The video page names the trailer by
 // `cmedia` beside the film's id, and plays the trailer whatever film id it carries. The server
 // answers the route words in lowercase only.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://player.allocine.fr/{cmedia}.html',

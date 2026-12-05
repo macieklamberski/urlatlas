@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Each country host serves the same widget in its own language, as `yandex.com` in English, so a
@@ -17,7 +17,7 @@ const checks = { um: /^constructor:.+$/ }
 // route alike. A coordinate frame opens where its query says, and an organisation by its `oid`.
 // The `yandex.ru` rows repeat the spellings of the rows above them, since a `yandex.ru` URL is read
 // by them first.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'map',
     main: '{scheme}://{host}/map-widget/v1/?um={um}&source=constructor{&ll,z,l,lang}',

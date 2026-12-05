@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A video id is digits, which tells the legacy video page `/v/{id}` from the player's own files
@@ -11,7 +11,7 @@ const checks = { id: digitsRegex }
 // names the player `video-embed.html`, which answers 404 when the id comes as `id` or the route in
 // capitals. The share snippet's `embed.js` script writes that player for its `id`. The legacy
 // video page `/v/{id}/{slug}/` answers 301 onto the video page, which names the same video.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'foxnews',
     main: 'https://video.foxnews.com/v/video-embed.html?video_id={id}',

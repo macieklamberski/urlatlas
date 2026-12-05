@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Matterport's oEmbed writes the showcase `/show/?m={id}`. The start pose a shared location link
 // writes places the camera, and `lang` sets the showcase's language. `/SHOW/` answers the
 // account app, which refuses framing, so the route keeps its case.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'model',
     main: 'https://my.matterport.com/show/?m={id}{&start,sm,sp,sq,sr,ss,sf,sz,lang}',

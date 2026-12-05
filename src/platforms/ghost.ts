@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['ghost.io'] }
 
@@ -22,7 +22,7 @@ const feeds = feedRows([
 ])
 
 // Every other page of a site, a post included, is a page of the blog.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}/tag/{tag}{/tail*}' },
   { key: 'author', main: '{scheme}://{host}/author/{author}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },

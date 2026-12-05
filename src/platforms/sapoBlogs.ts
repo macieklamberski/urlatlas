@@ -2,7 +2,7 @@ import type { UrlReadOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 import { readPlusAsSpace } from '../utils/values.js'
 
@@ -21,7 +21,7 @@ const feeds = feedRows([
 
 // A post page ends in its id, as /a-new-address-1234567 or /12345.html. A tag can hold a slash,
 // and the later pages of its listing name it in the query of the home page.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{blog}.{domain}/{slug}-{postId}',

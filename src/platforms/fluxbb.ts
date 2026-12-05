@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 // A board is self-hosted on any domain, so the table only builds its feeds.
@@ -39,7 +39,7 @@ const feeds = feedRows([
 ])
 
 // A board sits in a directory, which a page names with or without a script in it.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'forum', main: '{scheme}://{host}{/base*}/viewforum.php?id={forumId}' },
   { key: 'topic', main: '{scheme}://{host}{/base*}/viewtopic.php?id={topicId}' },
   { key: 'board', main: '{scheme}://{host}{/base*}' },

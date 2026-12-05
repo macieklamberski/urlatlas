@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Every language host of scribd.com, as `fr.` and `de.`, serves the same routes, and so did `d.`,
 // the host of the retired Flash viewer.
@@ -14,7 +14,7 @@ const documentQuery = '{?access_key,start_page}'
 // id, and under `/mobile`, the mobile site's prefix. The Flash viewer, dead since 2020, named the
 // same document in `document_id`, on Scribd's hosts and on `d1.scribdassets.com`. The other hosts
 // of `scribdassets.com` serve document images on the same routes, so none of them reads.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'document',
     main: `https://www.scribd.com/embeds/{id}/content${documentQuery}`,

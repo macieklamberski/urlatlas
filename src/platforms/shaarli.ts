@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { htmlFileRegex, phpFileRegex } from '../utils/urls.js'
 
 // An instance of any domain is known only by its marker, so its feeds are built here but not
@@ -19,7 +19,7 @@ const feeds = feedRows([
 
 // Shaarli 0.12 and later print the mount path in the page. An older install routes every page
 // through one `index.php`, so the directory of a script is the mount path.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/base*}' },
   {
     key: 'site',

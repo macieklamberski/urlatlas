@@ -4,7 +4,7 @@ import type { FeedFormat, FeedUrlRow, FeedUrlTable } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 type DefineWordpressFeeds = (hosts: UrlHosts) => FeedUrlTable
@@ -208,7 +208,7 @@ const feeds = feedRows([
 // The pages of any WordPress site. A later page of a listing, `/page/2/`, and a post's AMP, embed,
 // trackback and comment pages are the listing or the post itself. WordPress's own folders and
 // scripts, its search results and a feed endpoint are no post, so they read as the site.
-export const wordpressSitePages = pageRows([
+export const wordpressSitePages = urlRows([
   { key: 'site', main: `${tenant}/wp-admin{/tail*}` },
   { key: 'site', main: `${tenant}/wp-content{/tail*}` },
   { key: 'site', main: `${tenant}/wp-includes{/tail*}` },
@@ -239,7 +239,7 @@ export const wordpressPageOptions = {
 
 // An unregistered {name}.home.blog redirects to home.blog, whose every page links its feed. On
 // hypotheses.org a post lives at /{postId}, so a path of digits there is a post.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'platform-feed', main: 'https://home.blog/feed/', lenient: { trailingSlash: false } },
   { key: 'post', main: '{scheme}://{blog}.hypotheses.org/{postId}' },
   ...wordpressSitePages,

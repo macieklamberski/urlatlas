@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 // An instance runs on its own domain and is known only by its marker, so its feeds are built here
 // but not claimed.
@@ -21,7 +21,7 @@ const feeds = feedRows([
 ])
 
 // Every other page under a user reads as that user.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'shelf',
     main: '{scheme}://{host}{/base*}/user/{username}/books/{shelf}{/tail*}',

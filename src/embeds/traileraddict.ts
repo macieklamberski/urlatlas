@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player is `/iframe.php?id={id}`, the `embedUrl` a watch page names. The Flash player's
 // `/emd/` and `/emb/` routes answer 301 to the trailer's watch page, which answers 301 from any
 // slug to its own. The short host `v.traileraddict.com` took the same id and no longer resolves.
 // The route words answer in lowercase only: `/EMD/` answers 301 to `/emd/`, and `/IFRAME.PHP` 404.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://traileraddict.com/iframe.php?id={id}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['royalroad.com', 'www.royalroad.com'] }
@@ -24,7 +24,7 @@ const feeds = feedRows([
 ])
 
 // A chapter URL sits under its fiction, so it carries the fiction id too.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'fiction', main: 'https://www.royalroad.com/fiction/{fictionId}{/tail*}' },
 ])
 

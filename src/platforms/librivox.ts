@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['librivox.org'] }
@@ -17,7 +17,7 @@ const feeds = feedRows([
 ])
 
 // An audiobook page is one segment, its slug. Every other page is the site's.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'audiobook', main: 'https://librivox.org/{slug}' },
   { key: 'site', main: 'https://librivox.org{/tail*}' },
 ])

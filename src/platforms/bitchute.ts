@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bitchute.com', 'www.bitchute.com', 'old.bitchute.com'] }
 
@@ -18,7 +18,7 @@ const feeds = feedRows([
   { key: 'channel', main: 'https://old.bitchute.com/feeds/rss/channel/{channel}/' },
 ])
 
-const pages = pageRows([{ key: 'channel', main: '{scheme}://{host}/channel/{channel}{/tail*}' }])
+const pages = urlRows([{ key: 'channel', main: '{scheme}://{host}/channel/{channel}{/tail*}' }])
 
 const channelImageHosts = { exact: [/^static-\d+\.bitchute\.com$/] }
 

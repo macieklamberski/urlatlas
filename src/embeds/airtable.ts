@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A shared view is `shr…` and its base `app…`, and the server matches both prefixes in that case
 // only. An interface page `pag…` and a table `tbl…` take the same routes and are no shared view.
@@ -9,7 +9,7 @@ const checks = { baseId: /^app[a-zA-Z\d]+$/, shareId: /^shr[a-zA-Z\d]+$/ }
 // which redirects to the first with a base no URL carries. The view's page names the same view and
 // refuses framing. The server matches route words in lowercase only, and answers 301 from a
 // trailing slash and from www.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'view',
     main: 'https://airtable.com/embed/{baseId}/{shareId}',

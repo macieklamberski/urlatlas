@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['exblog.jp'] }
@@ -15,7 +15,7 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}/atom.xml', format: 'atom' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{blog}.{domain}/i{category}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])

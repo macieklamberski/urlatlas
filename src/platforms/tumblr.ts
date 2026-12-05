@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['tumblr.com', 'www.tumblr.com'], tenant: ['tumblr.com'] }
@@ -25,7 +25,7 @@ const feeds = feedRows([
 
 // www.tumblr.com shows a blog at /{blog} and at the legacy /blog/view/{blog}, and its tagged posts
 // at /{blog}/tagged/{tag}.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'blog', main: '{scheme}://tumblr.com/blog/view/{blog}{/tail*}' },
   { key: 'tag', main: '{scheme}://tumblr.com/{blog}/tagged/{tag}{/tail*}' },
   { key: 'blog', main: '{scheme}://tumblr.com/{blog}{/tail*}' },

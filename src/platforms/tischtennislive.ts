@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['tischtennislive.de'] }
@@ -36,7 +36,7 @@ const feeds = feedRows([
 ])
 
 // A page links its group's or league's results feed, which names the group or the league.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'group',
     main: '{scheme}://{host}/Export/Tischtennis/RSS.aspx?Typ=Gruppe&ID={group}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['purot.net'] }
 
@@ -26,7 +26,7 @@ const feeds = feedRows([
   { key: 'user-activity', main: '{scheme}://{host}/changes/profile/{user}?mode=rss' },
 ])
 
-const pages = pageRows([{ key: 'wiki', main: '{scheme}://{wiki}.{domain}{/tail*}' }])
+const pages = urlRows([{ key: 'wiki', main: '{scheme}://{wiki}.{domain}{/tail*}' }])
 
 export const purot = definePlatform({
   hosts,

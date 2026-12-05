@@ -2,7 +2,7 @@ import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['www.blogger.com', 'blogger.com', 'beta.blogger.com'] }
 
@@ -51,7 +51,7 @@ const feeds = feedRows([
   },
 ])
 
-const sites = pageRows([
+const sites = urlRows([
   {
     key: 'site',
     main: 'https://www.blogger.com/{+rest}',
@@ -60,7 +60,7 @@ const sites = pageRows([
   { key: 'site', main: 'https://www.blogger.com', aliases: ['https://beta.blogger.com'] },
 ])
 
-const pages = pageRows([])
+const pages = urlRows([])
 
 export const blogger = definePlatform({
   hosts,

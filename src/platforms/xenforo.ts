@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // A forum path is its slug and its numeric id, as `general.2`.
 const forumPathRegex = /^.+\.\d+$/
@@ -21,7 +21,7 @@ const feeds = feedRows([
 
 // XF2 serves a forum at `/f/{slug.id}` or, on the default route, `/forums/{slug.id}`, under the
 // path the board is mounted under, as `/community`. The route is the row's variant.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'forum',
     variant: 'forums',

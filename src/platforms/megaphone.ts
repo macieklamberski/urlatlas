@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['feeds.megaphone.fm', 'playlist.megaphone.fm', 'player.megaphone.fm'] }
@@ -16,7 +16,7 @@ const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.megaphone.fm/{sho
 
 // The playlist embed names its show in `p`. The episode player names its episode in `e` or in its
 // path.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'playlist', main: 'https://playlist.megaphone.fm{/tail*}?p={showId}' },
   { key: 'episode', main: 'https://player.megaphone.fm{/tail*}?e={episodeId}' },
   { key: 'episode', main: 'https://player.megaphone.fm/{episodeId}' },

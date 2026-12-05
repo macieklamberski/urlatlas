@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['hearthis.at', 'www.hearthis.at'] }
 
@@ -26,7 +26,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'profile', main: 'https://hearthis.at/{username}{/tail*}' }])
+const pages = urlRows([{ key: 'profile', main: 'https://hearthis.at/{username}{/tail*}' }])
 
 export const hearthis = definePlatform({
   hosts,

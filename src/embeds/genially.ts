@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A creation id is hex, which refuses a site page such as `genially.com/pricing`.
@@ -9,7 +9,7 @@ const checks = { id: hexRegex }
 // share link. The retired `view.genial.ly` host, `genially.com/{id}` and the retired
 // `/View/Index/{id}` route on `genial.ly` and `genially.com` answer 301 onto the player.
 // `genially.com/view/{id}` answers 404, while the same id plays on the player.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'creation',
     main: 'https://view.genially.com/{id}',

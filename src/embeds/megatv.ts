@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player answers 200 for any `p` and plays another post's video for an unknown one. The apex
 // and `/embed?p=` answer 301 onto the player. The route word and the query name in another case
 // answer 404 and 405.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.megatv.com/embed/?p={id}',

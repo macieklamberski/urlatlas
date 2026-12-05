@@ -2,7 +2,7 @@ import { isAnyOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['libsyn.com'] }
@@ -49,7 +49,7 @@ const feeds = feedRows([
 ])
 
 // The feeds and sites hosts name a show by its id in the first segment. Any other host is a show's.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'feed', main: 'https://feeds.libsyn.com/{showId}{/tail*}' },
   { key: 'site', main: 'https://sites.libsyn.com/{showId}{/tail*}' },
   { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}', checks: { slug: isShowLabel } },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['mypaper.pchome.com.tw', 'mypaper.m.pchome.com.tw'] }
@@ -14,7 +14,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://mypaper.pchome.com.tw/{username}/rss' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{host}/{username}/category/{category}{/tail*}' },
   { key: 'paper', main: '{scheme}://{host}/{username}{/tail*}' },
 ])

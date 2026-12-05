@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The snippet frames a poll on `/embed/{id}`, which redirects to the poll's current or archived
 // copy. Older snippets write `/embed/polls/{id}`, and the poll page names the same poll. The server
 // matches route words in lowercase only, answers the same with a trailing slash and 301 from www.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'poll',
     main: 'https://strawpoll.com/embed/{pollId}',

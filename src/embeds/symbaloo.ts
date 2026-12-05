@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The apex answers 301 to www. `edu.symbaloo.com` serves the same webmix in its own chrome, and
 // `cdn01.symbaloo.com` serves files.
@@ -8,7 +8,7 @@ const hosts = { exact: ['www.symbaloo.com', 'edu.symbaloo.com'] }
 // A published webmix is framed by its slug, which answers in any case, and one shared by link by
 // its token. The webmix page `/mix/{slug}` and the share page `/shared/{token}` name the same
 // webmix and refuse framing. The route words answer in lowercase only.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'shared',
     main: 'https://www.symbaloo.com/embed/shared/{token}',

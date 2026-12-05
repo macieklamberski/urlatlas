@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 // A document is its numeric id and its slug. The slug holds no dot, so a file behind the document's
@@ -10,7 +10,7 @@ const checks = { documentId: digitsRegex, slug: dotlessRegex }
 // and the old snippet's `DV.load` script and the document's page name the same document. A page or
 // a note of a document has a player of its own, and the old host wrote a note as `.html` behind
 // the document.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'document',
     main: 'https://embed.documentcloud.org/documents/{documentId}-{slug}/',

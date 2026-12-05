@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The date is the show's day as the path spells it, `{year}/{month}/{day}`, with or without a
@@ -10,7 +10,7 @@ const checks = { year: digitsRegex, month: digitsRegex, day: digitsRegex }
 // Each kind's page names the same item. The retired v2 loader script,
 // `/embed_show_v2/{width}/{date}/story/{slug}`, answers 404 and named a story by the same date
 // and slug.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'story',
     main: 'https://www.democracynow.org/embed/story/{year}/{month}/{day}/{slug}',

@@ -2,7 +2,7 @@ import { stripWww } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { getBrandDomainCheck, positiveIntegerRegex } from '../utils/urls.js'
 
 // uCoz's own `ucoz.*` domains: the apex and `www` run uCoz itself, and a site lives under one. A
@@ -39,7 +39,7 @@ const feeds = feedRows([
 
 // The apex and `www` run uCoz itself. A site on its own domain is known only by its
 // cookie, so its path is read under its origin. Forum section 0 is the forum index.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{domain}{/tail*}', checks: { domain: isOwnSiteHost } },
   { key: 'forum-section', main: '{scheme}://{host}/forum/{sectionId}-{topic}{/tail*}' },

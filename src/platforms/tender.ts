@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['tenderapp.com'] }
 
@@ -42,7 +42,7 @@ const feeds = feedRows([
 
 // A site's root comes from its settings script, and a site with none in reach sits under /help
 // when the page does.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
   { key: 'discussion', main: '{scheme}://{host}{/base*}/discussions/{category}/{discussion}' },
   {
