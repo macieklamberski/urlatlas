@@ -23,6 +23,8 @@ const edgeFeedClaimCases: Array<FeedClaimCase> = [
 const pageCases: Array<PageCase> = [
   ['http://example.tumblr.com/post/123', 'blog', { scheme: 'http', blog: 'example' }],
   ['https://tumblr.com/example', 'blog', { scheme: 'https', blog: 'example' }],
+  ['https://tumblr.com/blog/example', 'blog', { scheme: 'https', blog: 'example' }],
+  ['https://tumblr.com/blog/view', 'app', { scheme: 'https' }],
 ]
 
 const edgePageCases: Array<PageCase> = [
@@ -34,7 +36,8 @@ const edgePageCases: Array<PageCase> = [
     { scheme: 'https', blog: 'example', tag: 'updates' },
   ],
   ['https://www.tumblr.com/Blog/view/example', 'blog', { scheme: 'https', blog: 'example' }],
-  ['https://www.tumblr.com/blog/view', 'blog', { scheme: 'https', blog: 'blog' }],
+  ['https://www.tumblr.com/blog/example/drafts', 'blog', { scheme: 'https', blog: 'example' }],
+  ['https://www.tumblr.com/blog/view/', 'app', { scheme: 'https' }],
 ]
 
 const refusedPageValues: Array<string> = [
