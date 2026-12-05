@@ -7,7 +7,7 @@ import { dotlessRegex } from '../utils/urls.js'
 const hosts = { exact: ['gist.github.com'] }
 
 // A GitHub name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const checks = { username: dotlessRegex }
+export const checks = { username: dotlessRegex }
 
 // GitHub serves `/{username}/forks.atom` as the user's own gists, and the forked gists only at
 // `/{username}/forked.atom`.
