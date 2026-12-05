@@ -1,0 +1,44 @@
+import { defineTable } from 'urlmason'
+import { pageRows } from '../utils/rows.js'
+import { alphanumericRegex } from '../utils/urls.js'
+
+// The apex answers 301 onto www.
+const pageHosts = { exact: ['www.figma.com'] }
+
+// The community catalogue's `community/file/{id}` fills the same three segments as a file, with the
+// key `file` for every file there is.
+const isFileKind = (kind: string): boolean => {
+  return kind !== 'community'
+}
+
+// A file key is base62, so a hyphenated slug in its place names no file.
+const checks = { kind: isFileKind, key: alphanumericRegex }
+
+// The player is the file's path on `embed.figma.com`, under its kind, as `design`, `proto`,
+// `board` or `deck`. `embed-host` makes the route a player at all, which without it answers 400,
+// and names the site that frames it, `oembed` in Figma's oEmbed answer. The file's page names the
+// same file. `node-id` names the frame the player opens on,
+// `page-id` the page that holds it, `starting-point-node-id` the node a prototype's flow starts
+// from and `version-id` the version. The host answers 404 from a trailing slash and from its kind
+// in capitals.
+const embeds = pageRows([
+  {
+    key: 'file',
+    main: 'https://embed.figma.com/{kind}/{key}/{name}?embed-host=share{&node-id,page-id,starting-point-node-id,version-id}',
+    aliases: [
+      'https://embed.figma.com/{kind}/{key}/{name}?embed-host={embedHost}{&node-id,page-id,starting-point-node-id,version-id}',
+      'https://embed.figma.com/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
+      '{scheme}://{host}/{kind}/{key}/{name}{?node-id,page-id,starting-point-node-id,version-id}',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts: pageHosts,
+  checks,
+  isQueryKept: false,
+  lenient: { ampersandEntity: true, hostWww: true },
+}
+
+export const figma = /* @__PURE__ */ defineTable(embeds, embedOptions)
