@@ -1,6 +1,7 @@
 export { acast } from './embeds/acast.js'
 export { anyflip } from './embeds/anyflip.js'
 export { aparat } from './embeds/aparat.js'
+export { appleMusic } from './embeds/appleMusic.js'
 export { applePodcasts } from './embeds/applePodcasts.js'
 export { arcgis } from './embeds/arcgis.js'
 export { audiomack } from './embeds/audiomack.js'
