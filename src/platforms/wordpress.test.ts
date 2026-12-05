@@ -566,7 +566,11 @@ const feedPageSpellingCases: Array<[string, FeedFormat, FeedSpellings]> = [
 
 const pageCases: Array<PageCase> = [
   ['https://home.blog/feed/', 'platform-feed', {}],
-  ['https://dave.hypotheses.org/1009', 'post', { scheme: 'https', blog: 'dave', postId: '1009' }],
+  [
+    'https://dave.hypotheses.org/1009',
+    'post',
+    { post: ['1009'], scheme: 'https', host: 'dave.hypotheses.org' },
+  ],
   [
     'https://dave.hypotheses.org/1009/comments',
     'post',
@@ -1298,6 +1302,29 @@ describe('wordpress', () => {
         expect(spellings).toEqual(expected)
       },
     )
+
+    it('should return the comments feed of a hypotheses.org post from its page values', () => {
+      const value = 'https://dave.hypotheses.org/1009'
+      const expected: FeedSpellings = {
+        uri: [
+          'https://dave.hypotheses.org/1009/feed/',
+          'https://dave.hypotheses.org/1009/?feed=rss',
+          'https://dave.hypotheses.org/1009/feed/rss2/',
+          'https://dave.hypotheses.org/1009/?feed=rss2',
+        ],
+        hint: {
+          key: 'wordpress:post-comments',
+          format: 'rss',
+        },
+      }
+      const page = wordpress.pages.readUrl(value)
+      const spellings = wordpress.feeds.getFeedSpellings('post-comments', {
+        values: page?.values,
+        format: 'rss',
+      })
+
+      expect(spellings).toEqual(expected)
+    })
 
     it('should keep the http scheme of a root in every spelling', () => {
       const value = {
