@@ -50,6 +50,21 @@ const playerCases: Array<PlayerCase> = [
     'activity',
     { activityId: 'my-morning-ride' },
   ],
+  [
+    'https://www.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+    'athlete',
+    { athleteId: '272804', token: '133c0d3a53054081d3d78462df746abb727dfd78' },
+  ],
+  [
+    'http://app.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+    'athlete',
+    {
+      scheme: 'http',
+      host: 'app.strava.com',
+      athleteId: '272804',
+      token: '133c0d3a53054081d3d78462df746abb727dfd78',
+    },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -93,6 +108,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://strava.com/routes/3402113647713460798',
     'https://strava-embeds.com/route/3402113647713460798',
+  ],
+  [
+    'http://app.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+    'https://www.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+  ],
+  [
+    'https://www.strava.com/athletes/58546/activity-summary/d2f6253e9d1621d8f5eacc4cc65a53557327f4e9?show_rides=true',
+    'https://www.strava.com/athletes/58546/activity-summary/d2f6253e9d1621d8f5eacc4cc65a53557327f4e9',
   ],
 ]
 
