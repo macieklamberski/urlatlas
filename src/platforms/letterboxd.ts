@@ -22,6 +22,8 @@ const feeds = feedRows([
 const pages = urlRows([
   { key: 'journal', main: 'https://letterboxd.com/journal{/tail*}' },
   { key: 'member', main: 'https://letterboxd.com/{username}{/tail*}' },
+  // A films page reads as its member's page, and carries the member's avatar.
+  { key: 'films', main: 'https://letterboxd.com/{username}/films/', isBuildOnly: true },
 ])
 
 // A resized avatar carries its crop box in the file name.
