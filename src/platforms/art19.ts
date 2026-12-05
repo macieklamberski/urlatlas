@@ -4,7 +4,7 @@ import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
-const hosts = { exact: ['art19.com', 'www.art19.com'] }
+export const hosts = { exact: ['art19.com', 'www.art19.com'] }
 
 // Stored feeds also name a show by its uuid, and the one segment placeholder claims both spellings.
 const feeds = feedRows([

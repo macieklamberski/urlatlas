@@ -10,7 +10,7 @@ const hosts = { exact: ['feeds.megaphone.fm', 'playlist.megaphone.fm', 'player.m
 const episodeIdRegex = /^[A-Z]+\d+$/
 
 // A show id is word characters and hyphens. The feeds host also serves files, as robots.txt.
-const checks = { showId: wordOrHyphenRegex, episodeId: episodeIdRegex }
+export const checks = { showId: wordOrHyphenRegex, episodeId: episodeIdRegex }
 
 const feeds = feedRows([{ key: 'podcast', main: 'https://feeds.megaphone.fm/{showId}' }])
 

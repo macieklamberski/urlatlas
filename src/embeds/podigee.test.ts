@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { podigee } from './podigee.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
+    'episode',
+    { scheme: 'https', host: 'cloudonaut.podigee.io', episode: '72-serverless-and-devops-a-match' },
+  ],
+  [
+    'https://cloudonaut.podigee.io/an-unnumbered-episode/embed',
+    'episode',
+    { scheme: 'https', host: 'cloudonaut.podigee.io', episode: 'an-unnumbered-episode' },
+  ],
+  [
+    'https://alleineistschwer.podigee.io/embed?context=external',
+    'podcast',
+    { scheme: 'https', host: 'alleineistschwer.podigee.io' },
+  ],
+  [
+    'https://cloudonaut.podigee.io/embed',
+    'podcast',
+    { scheme: 'https', host: 'cloudonaut.podigee.io' },
+  ],
+  [
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
+    'episode',
+    {
+      scheme: 'https',
+      host: 'redfield.podigee.io',
+      episode: '183-r-183',
+      token: 'j0d6cKXw8sAaSGMikUmG5A',
+    },
+  ],
+  [
+    'https://redfield.podigee.io/embed?token=j0d6cKXw8sAaSGMikUmG5A',
+    'podcast',
+    { scheme: 'https', host: 'redfield.podigee.io', token: 'j0d6cKXw8sAaSGMikUmG5A' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed/',
+    'episode',
+    { scheme: 'https', host: 'cloudonaut.podigee.io', episode: '72-serverless-and-devops-a-match' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://www.podigee.io/42-an-episode/embed?context=external',
+  'https://www.podigee.io/embed?context=external',
+  'https://podigee.io/embed',
+  'https://player.podigee-cdn.net/72-an-episode/embed',
+  'https://cloudonaut.podigee.io/72-an-episode/embed/extra',
+  'https://evil.test/42-an-episode/embed?context=external',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed',
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
+  ],
+  [
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A&utm_source=x',
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
+  ],
+  [
+    'https://redfield.podigee.io/183-r-183/embed?token=j0d6cKXw8sAaSGMikUmG5A',
+    'https://redfield.podigee.io/183-r-183/embed?context=external&token=j0d6cKXw8sAaSGMikUmG5A',
+  ],
+  ['https://cloudonaut.podigee.io/embed', 'https://cloudonaut.podigee.io/embed?context=external'],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed/',
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
+  ],
+]
+
+describe('podigee', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(podigee, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(podigee.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(podigee, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(podigee, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(podigee, [value, expected], true)
+    })
+  })
+})
