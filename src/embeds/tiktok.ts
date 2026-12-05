@@ -10,8 +10,9 @@ const checks = { id: digitsRegex }
 
 // TikTok's oEmbed writes the player `/player/v1/{id}`, and the older `/embed/v2/{id}` and
 // `/embed/{id}` serve the same player page. The watch page under any handle names the video, and
-// the retired mobile share link `m.tiktok.com/v/{id}.html` answers 301 onto it. The route words
-// answer 404 in capitals.
+// so does a photo post's page, which the oEmbed answers with the same player. The retired mobile
+// share link `m.tiktok.com/v/{id}.html` answers 301 onto the watch page. The route words answer
+// 404 in capitals.
 const embeds = urlRows([
   {
     key: 'video',
@@ -21,6 +22,7 @@ const embeds = urlRows([
       '{scheme}://{host}/embed/v2/{id}{?lang}',
       '{scheme}://{host}/embed/{id}{?lang}',
       '{scheme}://{host}/@{handle}/video/{id}',
+      '{scheme}://{host}/@{handle}/photo/{id}',
       '{scheme}://{host}/video/{id}',
       'https://m.tiktok.com/v/{id}.html',
     ],

@@ -48,6 +48,7 @@ const embeds = urlRows([
       'https://tp.srgssr.ch/p/{unit}/{route}?urn={rsiUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}{/tail*}?urn={rsiUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn={rsiUrn}{&startTime}',
+      'https://www.rsi.ch/play/tv/{show}/video/{slug}?urn={rsiUrn}{&startTime}',
     ],
   },
   {

@@ -74,6 +74,15 @@ const playerCases: Array<PlayerCase> = [
   ],
   ['https://www.rts.ch/play/tv/popupvideoplayer?id=5590499', 'video', { id: '5590499' }],
   [
+    'https://www.rsi.ch/play/tv/prima-ora/video/la-giornata-internazionale-del-bastone-bianco?urn=urn:rsi:video:3200892',
+    'media',
+    {
+      show: 'prima-ora',
+      slug: 'la-giornata-internazionale-del-bastone-bianco',
+      rsiUrn: 'urn:rsi:video:3200892',
+    },
+  ],
+  [
     'http://www.srf.ch/player/tv/tagesschau--vom-19-07-2013/videoembed/g20-will-steuerschlupfloecher-stopfen?id=620986d4-4b67-4c35-9be7-e80ef4baa706&mode=embed',
     'video',
     {
@@ -138,6 +147,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://tp.srgssr.ch/p/rsi/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
     'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
+  ],
+  [
+    'https://www.rsi.ch/play/tv/-/video/-?urn=urn:rsi:video:3200892',
+    'https://www.rsi.ch/play/embed?urn=urn:rsi:video:3200892',
   ],
   [
     'https://www.rts.ch/play/embed?urn=urn:rts:video:5590499&subdivisions=false&autoPlay=true',

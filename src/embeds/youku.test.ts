@@ -13,6 +13,16 @@ const playerCases: Array<PlayerCase> = [
     { version: 'v1.0.0080', player: 'qplayer', id: 'XMTE4Mzc2NTcy' },
   ],
   ['https://v.youku.com/v_show/id_XMzcyOTE3NDQ=.html', 'video', { id: 'XMzcyOTE3NDQ=' }],
+  [
+    'http://player.youku.com/player.php/Type/Folder/Fid/3973501/Ob/1/Pt/2/sid/XMTM0ODQyODI0/v.swf',
+    'video',
+    { folder: '3973501', order: '1', position: '2', id: 'XMTM0ODQyODI0' },
+  ],
+  [
+    'http://player.youku.com/player.php/Type/Folder/Fid/23447322/Ob/1/sid/XODY3NzcyMDQw/v.swf',
+    'video',
+    { folder: '23447322', order: '1', id: 'XODY3NzcyMDQw' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -49,6 +59,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://v.youku.com/v_show/id_XODA2NTQwODc2.html',
     'https://player.youku.com/embed/XODA2NTQwODc2',
+  ],
+  [
+    'http://player.youku.com/player.php/Type/Folder/Fid/3973501/Ob/1/Pt/2/sid/XMTM0ODQyODI0/v.swf',
+    'https://player.youku.com/embed/XMTM0ODQyODI0',
+  ],
+  [
+    'http://player.youku.com/player.php/Type/Folder/Fid/23447322/Ob/1/sid/XODY3NzcyMDQw/v.swf',
+    'https://player.youku.com/embed/XODY3NzcyMDQw',
   ],
 ]
 

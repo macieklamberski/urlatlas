@@ -31,6 +31,19 @@ const playerCases: Array<PlayerCase> = [
   ],
 ]
 
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://linkedin.com/embed/feed/update/urn:li:ugcPost:7452779456496050176',
+    'post',
+    { urn: 'urn:li:ugcPost:7452779456496050176' },
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7452779456496050176/',
+    'post',
+    { urn: 'urn:li:ugcPost:7452779456496050176' },
+  ],
+]
+
 const refusedPlayerValues: Array<string> = [
   'https://www.linkedin.com/EMBED/FEED/UPDATE/urn:li:share:6626097641602281472',
   'https://www.linkedin.com/embed/feed/comment/urn:li:comment:6626097641602281472',
@@ -60,6 +73,13 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
 ]
 
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://linkedin.com/feed/update/urn:li:ugcPost:7452779456496050176/',
+    'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7452779456496050176',
+  ],
+]
+
 describe('linkedin', () => {
   it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
     expectRead(linkedin, [value, key, params], false)
@@ -78,8 +98,13 @@ describe('linkedin', () => {
     // plays `urn:li:activity:{id}`. A row writing that urn needs a main URL another row writes.
   })
 
-  it.todo('should read the frame on linkedin.com without www', () => {
-    // `linkedin.com/embed/feed/update/{urn}` answered a bot check to a probe on 2026-12-05, so
-    // whether it answers 301 onto www is unverified.
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(linkedin, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(linkedin, [value, expected], true)
+    })
   })
 })

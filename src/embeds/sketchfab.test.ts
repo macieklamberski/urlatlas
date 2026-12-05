@@ -73,6 +73,10 @@ const refusedPlayerValues: Array<string> = [
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
+    'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed?autostart=1&annotation=1',
+    'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed?annotation=1',
+  ],
+  [
     'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed?ui_theme=dark&dnt=1',
     'https://sketchfab.com/models/00b8203bcdc2464bbac4b159be66e838/embed',
   ],
