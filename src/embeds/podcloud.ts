@@ -1,25 +1,51 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 
+// The player reads the segments after `player` as options, each split on `;`. `guid:{item}` loads
+// that item and `playlist:{playlist}` a playlist, in place of the show's or episode's. The rest,
+// as `fixed-size` or `list:opened`, change only the display, so a check keeps the two that pick
+// what plays out of the display options.
+const checks = { options: /^(?!(?:.*[/;])?(?:guid|playlist):).*$/i }
+
 // The player of a show answers 302 to the player of its latest episode. A show's and an episode's
-// page name the same show and episode. The player reads every segment after `player` as an option,
-// and `guid:` and `playlist:` among them pick another item, so a player with options stays
-// unread.
+// page name the same show and episode. An item and a playlist play the same under the show's
+// player as under an episode's, and the show's is the shorter spelling.
 const embeds = urlRows([
+  {
+    key: 'playlist',
+    main: 'https://podcloud.fr/podcast/{show}/player/playlist:{playlist}',
+    aliases: ['https://podcloud.fr/podcast/{show}/episode/{episode}/player/playlist:{playlist}'],
+  },
+  {
+    key: 'episode',
+    main: 'https://podcloud.fr/podcast/{show}/player/guid:{guid}',
+    aliases: [
+      'https://podcloud.fr/podcast/{show}/player/{option};guid:{guid}',
+      'https://podcloud.fr/podcast/{show}/episode/{episode}/player/guid:{guid}',
+      'https://podcloud.fr/podcast/{show}/episode/{episode}/player/{option};guid:{guid}',
+    ],
+  },
   {
     key: 'episode',
     main: 'https://podcloud.fr/podcast/{show}/episode/{episode}/player',
-    aliases: ['https://podcloud.fr/podcast/{show}/episode/{episode}'],
+    aliases: [
+      'https://podcloud.fr/podcast/{show}/episode/{episode}/player{/options*}',
+      'https://podcloud.fr/podcast/{show}/episode/{episode}',
+    ],
   },
   {
     key: 'podcast',
     main: 'https://podcloud.fr/podcast/{show}/player',
-    aliases: ['https://podcloud.fr/podcast/{show}'],
+    aliases: [
+      'https://podcloud.fr/podcast/{show}/player{/options*}',
+      'https://podcloud.fr/podcast/{show}',
+    ],
   },
 ])
 
 // A player keeps no parameter its rows do not name.
 const embedOptions = {
+  checks,
   isQueryKept: false,
   lenient: { hostWww: true, trailingSlash: true },
 }

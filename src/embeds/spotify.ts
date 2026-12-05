@@ -21,6 +21,7 @@ const embeds = urlRows([
       'https://open.spotify.com/embed-podcast/track/{id}{?t}',
       'https://open.spotify.com/intl-{language}/track/{id}{?t}',
       'https://open.spotify.com/track/{id}{?t}',
+      'https://open.spotify.com/Track/{id}{?t}',
       'https://open.spotify.com/embed?uri=spotify:track:{id}',
       'https://open.spotify.com/embed?uri=https://open.spotify.com/track/{id}',
       'https://embed.spotify.com/?uri=spotify:track:{id}',

@@ -4,7 +4,8 @@ import { uuidRegex } from '../utils/urls.js'
 
 const checks = { id: uuidRegex }
 
-// The player lives on player.captivate.fm, which is no show, by a route word and a uuid.
+// The player lives on player.captivate.fm, which is no show, by a route word and a uuid. A trailing
+// slash serves the same player.
 const embeds = urlRows([
   { key: 'episode', main: 'https://player.captivate.fm/episode/{id}' },
   { key: 'show', main: 'https://player.captivate.fm/show/{id}' },
@@ -12,5 +13,6 @@ const embeds = urlRows([
 
 export const captivate = /* @__PURE__ */ defineTable(embeds, {
   checks,
-  lenient: { hostWww: true },
+  isFragmentKept: false,
+  lenient: { hostWww: true, trailingSlash: true },
 })

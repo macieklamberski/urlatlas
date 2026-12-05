@@ -49,7 +49,6 @@ const edgePlayerCases: Array<PlayerCase> = [
 const refusedPlayerValues: Array<string> = [
   'https://www.threads.com/@jeremyburge',
   'https://www.threads.com/@jeremyburge/POST/DM1953uN6IJ/embed/',
-  'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/EMBED/',
   'https://www.threads.com/T/Cu0kxb8vjmv',
   'https://www.threads.com/@jeremyburge/reply/DM1953uN6IJ/embed/',
   'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/embedx/',
@@ -59,6 +58,10 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://threads.com/@jeremyburge/post/DM1953uN6IJ/EMBED/',
+    'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/embed/',
+  ],
   [
     'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/embed/?theme=dark',
     'https://www.threads.com/@jeremyburge/post/DM1953uN6IJ/embed/',
