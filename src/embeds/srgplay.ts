@@ -16,7 +16,7 @@ const checks = {
 }
 
 // Each unit's player is `www.{host}/play/embed?urn=`. The shared player on `tp.srgssr.ch` answers
-// 301 onto it from any route word after the unit, or none. A video's page names the same urn, as
+// 301 onto it from any route words after the unit, or none. A video's page names the same urn, as
 // does the popup player by the id after `urn:{unit}:video:`. SRF's retired per-show player answers
 // 404, and its ids play on the current one. A video urn is read by the rows that write
 // `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL.
@@ -26,6 +26,7 @@ const embeds = pageRows([
     main: 'https://www.srf.ch/play/embed?urn={srfUrn}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn={srfUrn}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn={srfUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn={srfUrn}{&startTime}',
       'https://www.srf.ch/play/tv/{show}/video/{slug}?urn={srfUrn}{&startTime}',
     ],
@@ -35,6 +36,7 @@ const embeds = pageRows([
     main: 'https://www.rts.ch/play/embed?urn={rtsUrn}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn={rtsUrn}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn={rtsUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn={rtsUrn}{&startTime}',
       'https://www.rts.ch/play/tv/{show}/video/{slug}?urn={rtsUrn}{&startTime}',
     ],
@@ -44,6 +46,7 @@ const embeds = pageRows([
     main: 'https://www.rsi.ch/play/embed?urn={rsiUrn}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn={rsiUrn}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn={rsiUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn={rsiUrn}{&startTime}',
     ],
   },
@@ -52,6 +55,7 @@ const embeds = pageRows([
     main: 'https://www.rtr.ch/play/embed?urn={rtrUrn}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn={rtrUrn}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn={rtrUrn}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn={rtrUrn}{&startTime}',
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn={rtrUrn}{&startTime}',
     ],
@@ -61,6 +65,7 @@ const embeds = pageRows([
     main: 'https://www.srf.ch/play/embed?urn=urn:srf:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:srf:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:srf:video:{id}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn=urn:srf:video:{id}{&startTime}',
       'https://www.srf.ch/play/tv/{show}/video/{slug}?urn=urn:srf:video:{id}{&startTime}',
       'https://www.srf.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
@@ -72,6 +77,7 @@ const embeds = pageRows([
     main: 'https://www.rts.ch/play/embed?urn=urn:rts:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rts:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rts:video:{id}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn=urn:rts:video:{id}{&startTime}',
       'https://www.rts.ch/play/tv/{show}/video/{slug}?urn=urn:rts:video:{id}{&startTime}',
       'https://www.rts.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
@@ -82,6 +88,7 @@ const embeds = pageRows([
     main: 'https://www.rtr.ch/play/embed?urn=urn:rtr:video:{id}{&startTime}',
     aliases: [
       'https://tp.srgssr.ch/p/{unit}/{route}?urn=urn:rtr:video:{id}{&startTime}',
+      'https://tp.srgssr.ch/p/{unit}{/tail*}?urn=urn:rtr:video:{id}{&startTime}',
       'https://tp.srgssr.ch/p/{unit}?urn=urn:rtr:video:{id}{&startTime}',
       'https://www.rtr.ch/play/tv/{show}/video/{slug}?urn=urn:rtr:video:{id}{&startTime}',
       'https://www.rtr.ch/play/tv/popupvideoplayer?id={id}{&startTime}',
