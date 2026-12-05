@@ -5,6 +5,11 @@ import { buzzsprout } from './buzzsprout.js'
 
 const playerCases: Array<PlayerCase> = [
   [
+    'https://www.buzzsprout.com/1735722',
+    'show',
+    { scheme: 'https', host: 'www.buzzsprout.com', podcastId: '1735722' },
+  ],
+  [
     'https://www.buzzsprout.com/1765577/12345678-some-episode?client_source=small_player&iframe=true',
     'episode',
     { podcastId: '1765577', episodeId: '12345678', slug: 'some-episode' },
@@ -50,11 +55,11 @@ const playerCases: Array<PlayerCase> = [
 const refusedPlayerValues: Array<string> = [
   'https://www.buzzsprout.com/1765577/12345678-some-episode.mp3',
   'https://www.buzzsprout.com/1765577/about',
-  'https://www.buzzsprout.com/1765577',
   'https://example.com/1765577/12345678',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://www.buzzsprout.com/1735722', 'https://www.buzzsprout.com/1735722?iframe=true'],
   [
     'https://www.buzzsprout.com/1765577/episodes/12345678',
     'https://www.buzzsprout.com/1765577/12345678?iframe=true',
