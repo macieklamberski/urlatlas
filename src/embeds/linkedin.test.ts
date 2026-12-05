@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { linkedin } from './linkedin.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:6626097641602281472',
+    'post',
+    { urn: 'urn:li:share:6626097641602281472' },
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7464944835901325312',
+    'post',
+    { urn: 'urn:li:ugcPost:7464944835901325312' },
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn%3Ali%3Ashare%3A6626097641602281472',
+    'post',
+    { urn: 'urn:li:share:6626097641602281472' },
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7493943835853750272',
+    'post',
+    { urn: 'urn:li:activity:7493943835853750272' },
+  ],
+  [
+    'https://www.linkedin.com/feed/update/urn:li:share:7382521851400372224',
+    'post',
+    { scheme: 'https', urn: 'urn:li:share:7382521851400372224' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://www.linkedin.com/EMBED/FEED/UPDATE/urn:li:share:6626097641602281472',
+  'https://www.linkedin.com/embed/feed/comment/urn:li:comment:6626097641602281472',
+  'https://www.linkedin.com/embed/posts/update/urn:li:share:6626097641602281472',
+  'https://www.linkedin.com/posts/feed/update/urn:li:share:6626097641602281472',
+  'https://www.linkedin.com/embeds/publishingEmbed.html?articleId=787445654',
+  'https://www.linkedin.com/in/gokhangerdan',
+  'https://evil.test/embed/feed/update/urn:li:share:6626097641602281472',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:7382521851400372224?collapsed=1',
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:7382521851400372224',
+  ],
+  [
+    'http://www.linkedin.com/feed/update/urn:li:activity:6399565589790236672',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:6399565589790236672',
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn%3Ali%3Ashare%3A6626097641602281472',
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:6626097641602281472',
+  ],
+  [
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:123%2F..%2Fx',
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:123%2F..%2Fx',
+  ],
+]
+
+describe('linkedin', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(linkedin, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(linkedin.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(linkedin, [value, expected], false)
+  })
+
+  it.todo('should read a share page as the frame of its activity', () => {
+    // `linkedin.com/posts/{slug}-activity-{id}-{token}` names the post's activity, and the frame
+    // plays `urn:li:activity:{id}`. A row writing that urn needs a main URL another row writes.
+  })
+
+  it.todo('should read the frame on linkedin.com without www', () => {
+    // `linkedin.com/embed/feed/update/{urn}` answered a bot check to a probe on 2026-12-05, so
+    // whether it answers 301 onto www is unverified.
+  })
+})
