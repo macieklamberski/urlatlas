@@ -1,0 +1,107 @@
+import { defineTable } from 'urlmason'
+import { hosts } from '../platforms/soundcloud.js'
+import { urlRows } from '../utils/rows.js'
+import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+
+// The widget names its item by a URL in `url=`: an API reference on `api` or `api-v2`, over http or
+// https, or a page on any page host. A track, playlist or user ID is digits, and a page's segments
+// are a permalink's letters, digits, underscores and hyphens, so a file such as robots.txt is no
+// page. A private track's token is `s-` followed by word characters.
+const apiOriginRegex = /^https?:\/\/api(?:-v2)?\.soundcloud\.com$/
+const pageOriginRegex = /^https?:\/\/(?:www\.|m\.)?soundcloud\.com$/
+
+const checks = {
+  trackId: digitsRegex,
+  playlistId: digitsRegex,
+  userId: digitsRegex,
+  apiOrigin: apiOriginRegex,
+  pageOrigin: pageOriginRegex,
+  username: wordOrHyphenRegex,
+  track: wordOrHyphenRegex,
+  set: wordOrHyphenRegex,
+  secret_token: /^s-\w+$/,
+  code: wordRegex,
+}
+
+// The parameters a widget keeps: a private item's token and the track a list starts on.
+const widgetQuery = '{&secret_token,start_track}'
+
+// The widget on w.soundcloud.com is the player: the site answers `x-frame-options: SAMEORIGIN`,
+// so a framed page shows nothing. The widget plays a reference on `api-v2`, over http, or spelled
+// as the URN `soundcloud:tracks:{id}`, its colons escaped or not, as it plays the plain one.
+// player.soundcloud.com served the Flash player under the same `url=` and has no DNS record, and
+// old posts still carry it. A page on www or m plays as the page on the apex, and a private
+// track's token in the page's path is the widget's `secret_token`. The widget answers 404 for a
+// page URL with a trailing slash, so the main URL writes none. A share link on on.soundcloud.com
+// redirects to the page it names, and the widget plays it as its `url=`.
+const embeds = urlRows([
+  {
+    key: 'track',
+    main: `https://w.soundcloud.com/player/?url=https://api.soundcloud.com/tracks/{trackId}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={apiOrigin}/tracks/{trackId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/tracks/soundcloud:tracks:{trackId}${widgetQuery}`,
+      `https://w.soundcloud.com/player/?url={apiOrigin}/tracks/soundcloud%253Atracks%253A{trackId}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/tracks/{trackId}${widgetQuery}`,
+    ],
+  },
+  {
+    key: 'playlist',
+    main: `https://w.soundcloud.com/player/?url=https://api.soundcloud.com/playlists/{playlistId}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/playlists/{playlistId}${widgetQuery}`,
+    ],
+  },
+  {
+    key: 'user',
+    main: `https://w.soundcloud.com/player/?url=https://api.soundcloud.com/users/{userId}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={apiOrigin}/users/{userId}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={apiOrigin}/users/{userId}${widgetQuery}`,
+    ],
+  },
+  {
+    key: 'playlist',
+    main: `https://w.soundcloud.com/player/?url=https://soundcloud.com/{username}/sets/{set}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/sets/{set}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/sets/{set}${widgetQuery}`,
+      '{scheme}://{host}/{username}/sets/{set}',
+    ],
+  },
+  {
+    key: 'track',
+    main: `https://w.soundcloud.com/player/?url=https://soundcloud.com/{username}/{track}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}/{track}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}/{track}${widgetQuery}`,
+      '{scheme}://{host}/{username}/{track}/{secret_token}',
+      '{scheme}://{host}/{username}/{track}',
+    ],
+  },
+  {
+    key: 'user',
+    main: `https://w.soundcloud.com/player/?url=https://soundcloud.com/{username}${widgetQuery}`,
+    aliases: [
+      `https://w.soundcloud.com/player/?url={pageOrigin}/{username}${widgetQuery}`,
+      `{scheme}://player.soundcloud.com/player.swf?url={pageOrigin}/{username}${widgetQuery}`,
+      '{scheme}://{host}/{username}',
+    ],
+  },
+  {
+    key: 'share',
+    main: `https://w.soundcloud.com/player/?url=https://on.soundcloud.com/{code}${widgetQuery}`,
+    aliases: ['{scheme}://on.soundcloud.com/{code}'],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts,
+  checks,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
+export const soundcloud = /* @__PURE__ */ defineTable(embeds, embedOptions)
