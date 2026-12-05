@@ -1,4 +1,5 @@
 export { acast } from './embeds/acast.js'
+export { applePodcasts } from './embeds/applePodcasts.js'
 export { bluesky } from './embeds/bluesky.js'
 export { buzzsprout } from './embeds/buzzsprout.js'
 export { captivate } from './embeds/captivate.js'
