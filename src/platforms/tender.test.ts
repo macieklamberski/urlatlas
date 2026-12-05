@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FeedEntry } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, PageCase } from './cases.js'
 import { expectFeedHint, expectRead } from './cases.js'
@@ -310,6 +310,21 @@ describe('tender', () => {
 
       expect(tender.feeds.getFeedSpellings('discussion', { values: value })).toEqual(expected)
     })
+
+    it('should return the root and /help spellings of the discussions feed of a /help page', () => {
+      const value = 'https://support.example.com/help/kb'
+      const expected: FeedSpellings = {
+        uri: [
+          'https://support.example.com/discussions.atom',
+          'https://support.example.com/help/discussions.atom',
+        ],
+        hint: { key: 'tender:discussions' },
+      }
+      const page = tender.pages.readUrl(value, { isAnyHost: true })
+      const spellings = tender.feeds.getFeedSpellings('discussions', { values: page?.values })
+
+      expect(spellings).toEqual(expected)
+    })
   })
 
   describe('getMainFeedUrl', () => {
@@ -321,6 +336,13 @@ describe('tender', () => {
       const value = 'https://alice.tenderapp.com/discussions.atom'
 
       expect(getMainFeedUrl(value, [tender])).toBe(value)
+    })
+
+    it('should write the discussions feed under /help at its root spelling', () => {
+      const value = 'https://alice.tenderapp.com/help/discussions.atom'
+      const expected = 'https://alice.tenderapp.com/discussions.atom'
+
+      expect(getMainFeedUrl(value, [tender])).toBe(expected)
     })
 
     it('should keep a discussion feed already on its main URL', () => {
