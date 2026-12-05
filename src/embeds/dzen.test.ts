@@ -35,6 +35,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://dzen.ru/embed/ob1uPDp8NAAA',
   ],
   ['http://dzen.ru/embed/oW0bt8mcOAAA', 'https://dzen.ru/embed/oW0bt8mcOAAA'],
+  ['https://zen.yandex.ru/embed/oW0bt8mcOAAA?t=60', 'https://dzen.ru/embed/oW0bt8mcOAAA?t=60'],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [

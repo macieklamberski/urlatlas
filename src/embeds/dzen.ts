@@ -6,11 +6,12 @@ import { wordOrHyphenRegex } from '../utils/urls.js'
 const checks = { id: wordOrHyphenRegex }
 
 // The player reads `t` as the start position, and answers 301 from `www`. Its route word reads in
-// any case.
+// any case. The old `zen.yandex.ru` host answers 302 to the same path on `dzen.ru`.
 const embeds = pageRows([
   {
     key: 'video',
     main: 'https://dzen.ru/embed/{id}{?t}',
+    aliases: ['https://zen.yandex.ru/embed/{id}{?t}'],
   },
 ])
 
