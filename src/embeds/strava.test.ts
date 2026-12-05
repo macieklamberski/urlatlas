@@ -50,6 +50,40 @@ const playerCases: Array<PlayerCase> = [
     'activity',
     { activityId: 'my-morning-ride' },
   ],
+  [
+    'https://www.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+    'athlete',
+    { athleteId: '272804', token: '133c0d3a53054081d3d78462df746abb727dfd78' },
+  ],
+  [
+    'http://app.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+    'athlete',
+    {
+      scheme: 'http',
+      host: 'app.strava.com',
+      athleteId: '272804',
+      token: '133c0d3a53054081d3d78462df746abb727dfd78',
+    },
+  ],
+  [
+    'https://www.strava.com/athletes/6960345/latest-rides/100b02c43baa972479f6c0fe3e7b8b5a89929428',
+    'athlete-rides',
+    { athleteId: '6960345', token: '100b02c43baa972479f6c0fe3e7b8b5a89929428' },
+  ],
+  [
+    'https://www.strava.com/clubs/240576/latest-rides/c8e7c1242bac2b297307ccf7e5fce94abd1fa08f?show_rides=true',
+    'club-rides',
+    {
+      clubId: '240576',
+      token: 'c8e7c1242bac2b297307ccf7e5fce94abd1fa08f',
+      show_rides: 'true',
+    },
+  ],
+  [
+    'https://www.strava.com/clubs/wtcvathorst/latest-rides/c762b6e69cad2292482dcc3843a5b77eaeca4135',
+    'club-rides',
+    { clubId: 'wtcvathorst', token: 'c762b6e69cad2292482dcc3843a5b77eaeca4135' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -66,8 +100,6 @@ const refusedPlayerValues: Array<string> = [
   'https://www.strava.com/',
   'https://strava-embeds.com/segments/17975533403',
   'https://strava-embeds.com/activity/2243948928/extra',
-  'https://www.strava.com/athletes/6960345/latest-rides/100b02c4aa5c99ec4b7a1d1',
-  'https://www.strava.com/clubs/33153/latest-rides/05a215fe38ff1185efd6519fe41',
   'https://evil.test/activities/2243948928/embed/ca9c7',
   'https://strava-embeds.com.evil.test/activity/2243948928',
 ]
@@ -93,6 +125,22 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://strava.com/routes/3402113647713460798',
     'https://strava-embeds.com/route/3402113647713460798',
+  ],
+  [
+    'http://app.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+    'https://www.strava.com/athletes/272804/activity-summary/133c0d3a53054081d3d78462df746abb727dfd78',
+  ],
+  [
+    'https://www.strava.com/athletes/58546/activity-summary/d2f6253e9d1621d8f5eacc4cc65a53557327f4e9?show_rides=true',
+    'https://www.strava.com/athletes/58546/activity-summary/d2f6253e9d1621d8f5eacc4cc65a53557327f4e9',
+  ],
+  [
+    'https://www.strava.com/clubs/240576/latest-rides/c8e7c1242bac2b297307ccf7e5fce94abd1fa08f?show_rides=true&utm_source=feed',
+    'https://www.strava.com/clubs/240576/latest-rides/c8e7c1242bac2b297307ccf7e5fce94abd1fa08f?show_rides=true',
+  ],
+  [
+    'https://www.strava.com/clubs/1436739/latest-rides/6179b9e56a897daaa96443aa4bbce1c8509d0b0f?show_rides=false',
+    'https://www.strava.com/clubs/1436739/latest-rides/6179b9e56a897daaa96443aa4bbce1c8509d0b0f?show_rides=false',
   ],
 ]
 
