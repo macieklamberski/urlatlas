@@ -135,20 +135,22 @@ getMainFeedUrl(substack, defaultPlatforms)
 
 A favicon row has one of four roles. `icon` is an image URL. `api` is a JSON URL, with [JSON Pointers](https://www.rfc-editor.org/rfc/rfc6901) to the field holding the image. `placeholder` is the generic image a platform shows for an account with no picture. `artwork` is the cover of one item, as a track's, which is no icon of its account.
 
-```ts
-import { github, gitlab, reddit } from 'urlatlas'
+The favicon tables come from `urlatlas/favicons`, one named export per platform:
 
-github.favicons.getFaviconUrl('icon', { values: { owner: 'octocat' } })
+```ts
+import { github, gitlab, reddit } from 'urlatlas/favicons'
+
+github.getFaviconUrl('icon', { values: { owner: 'octocat' } })
 // 'https://github.com/octocat.png'
 
-reddit.favicons.getFaviconEntry('api', { values: { subreddit: 'rust' } })
+reddit.getFaviconEntry('api', { values: { subreddit: 'rust' } })
 // {
 //   uri: 'https://www.reddit.com/r/rust/about.json',
 //   key: 'api',
 //   pointers: ['/data/community_icon', '/data/icon_img'],
 // }
 
-const site = gitlab.favicons.forSite('https://gitlab.gnome.org/GNOME')
+const site = gitlab.forSite('https://gitlab.gnome.org/GNOME')
 
 site?.getFaviconEntry('api', { values: { namespace: 'GNOME' }, variant: 'group' })
 // {
@@ -158,19 +160,20 @@ site?.getFaviconEntry('api', { values: { namespace: 'GNOME' }, variant: 'group' 
 // }
 ```
 
-`getMainFaviconUrl` writes any size of an image as the size its row names. A self-hosted platform lists no hosts, so its rows read only with `isAnyHost`:
+`getMainFaviconUrl` takes a list of favicon tables and writes any size of an image as the size its row names. A self-hosted platform lists no hosts, so its rows read only with `isAnyHost`:
 
 ```ts
-import { defaultPlatforms, getMainFaviconUrl, pixelfed } from 'urlatlas'
+import { getMainFaviconUrl } from 'urlatlas'
+import * as favicons from 'urlatlas/favicons'
 
 const avatar = 'https://yt3.ggpht.com/ytc/AIdro_kX4=s88-c-k-c0x00ffffff-no-rj'
 
-getMainFaviconUrl(avatar, defaultPlatforms)
+getMainFaviconUrl(avatar, Object.values(favicons))
 // 'https://yt3.ggpht.com/ytc/AIdro_kX4=s900-c-k-c0x00ffffff-no-rj'
 
 const image = 'https://pixelfed.social/storage/avatars/default.jpg'
 
-pixelfed.favicons.readUrl(image, { isAnyHost: true })
+favicons.pixelfed.readUrl(image, { isAnyHost: true })
 // {
 //   key: 'placeholder',
 //   values: { scheme: 'https', host: 'pixelfed.social', base: ['storage'], extension: 'jpg' },

@@ -298,13 +298,4 @@ describe('githubGist', () => {
       })
     })
   })
-
-  describe('favicons', () => {
-    it('should build the avatar of a user', () => {
-      const value = { username: 'octocat' }
-      const expected = 'https://github.com/octocat.png'
-
-      expect(githubGist.favicons.getFaviconUrl('icon', { values: value })).toBe(expected)
-    })
-  })
 })

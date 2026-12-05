@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedEntry, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -278,36 +278,6 @@ describe('devto', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(devto.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('favicons', () => {
-    it('should build the users API URL of a user', () => {
-      const value = {
-        values: { owner: 'ben' },
-        variant: 'user',
-      }
-      const expected: FaviconEntry = {
-        uri: 'https://dev.to/api/users/by_username?url=ben',
-        key: 'api',
-        pointers: ['/profile_image'],
-      }
-
-      expect(devto.favicons.getFaviconEntry('api', value)).toEqual(expected)
-    })
-
-    it('should build the organizations API URL of an organization', () => {
-      const value = {
-        values: { owner: 'devteam' },
-        variant: 'organization',
-      }
-      const expected: FaviconEntry = {
-        uri: 'https://dev.to/api/organizations/devteam',
-        key: 'api',
-        pointers: ['/profile_image'],
-      }
-
-      expect(devto.favicons.getFaviconEntry('api', value)).toEqual(expected)
     })
   })
 })

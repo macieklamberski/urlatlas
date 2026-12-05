@@ -1,15 +1,7 @@
 import { describe, expect, it } from 'bun:test'
 import type { FaviconEntry, FaviconSpellings } from '../types.js'
-import {
-  defineFaviconUrls,
-  getMainFaviconUrl,
-  getMainFaviconUrlOfTables,
-  withFaviconBuildHooks,
-} from './favicons.js'
-import { defineFeedUrls } from './feeds.js'
-import { definePageUrls } from './pages.js'
-import { definePlatform } from './platforms.js'
-import { faviconRows, feedRows, urlRows } from './rows.js'
+import { defineFaviconUrls, getMainFaviconUrl, withFaviconBuildHooks } from './favicons.js'
+import { faviconRows } from './rows.js'
 
 const favicons = defineFaviconUrls(
   'example',
@@ -301,36 +293,17 @@ describe('withFaviconBuildHooks', () => {
   })
 })
 
-describe('getMainFaviconUrlOfTables', () => {
+describe('getMainFaviconUrl', () => {
   it('should take the main URL from the first table that reads the image', () => {
     const value = 'https://images.example.com/avatars/alice/small.png'
     const expected = 'https://images.example.com/avatars/alice/large.png'
 
-    expect(getMainFaviconUrlOfTables(value, [favicons])).toBe(expected)
+    expect(getMainFaviconUrl(value, [favicons])).toBe(expected)
   })
 
   it('should stop at the first table that reads the image as a placeholder', () => {
     const value = 'https://images.example.com/avatars/default.png'
 
-    expect(getMainFaviconUrlOfTables(value, [favicons])).toBeUndefined()
-  })
-})
-
-describe('getMainFaviconUrl', () => {
-  const platform = definePlatform({
-    feeds: defineFeedUrls('example', feedRows([])),
-    pages: definePageUrls(urlRows([])),
-    favicons,
-  })
-  const platformWithoutFavicons = definePlatform({
-    feeds: defineFeedUrls('other', feedRows([])),
-    pages: definePageUrls(urlRows([])),
-  })
-
-  it('should take the main URL from the favicon table of a platform', () => {
-    const value = 'https://images.example.com/avatars/alice/small.png'
-    const expected = 'https://images.example.com/avatars/alice/large.png'
-
-    expect(getMainFaviconUrl(value, [platformWithoutFavicons, platform])).toBe(expected)
+    expect(getMainFaviconUrl(value, [favicons])).toBeUndefined()
   })
 })

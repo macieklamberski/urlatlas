@@ -1,8 +1,7 @@
-import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // An instance is known only by its headers, so its feeds are built on the page's origin and
 // claimed on no host.
@@ -32,27 +31,7 @@ const pages = urlRows([
   { key: 'instance', main: '{scheme}://{host}{/tail*}' },
 ])
 
-// `avatars` lists one image per size, each a path on the instance.
-const favicons = faviconRows([
-  {
-    key: 'api',
-    main: '{scheme}://{host}/api/v1/video-channels/{name}',
-    isBuildOnly: true,
-    variant: 'channel',
-    pointers: ['/avatars'],
-  },
-  {
-    key: 'api',
-    main: '{scheme}://{host}/api/v1/accounts/{name}',
-    isBuildOnly: true,
-    variant: 'account',
-    pointers: ['/avatars'],
-  },
-  { key: 'icon', main: '{scheme}://{host}/lazy-static/avatars/{file}' },
-])
-
 export const peertube = definePlatform({
   feeds: defineFeedUrls('peertube', feeds),
   pages: definePageUrls(pages, { lenient: { textCase: true } }),
-  favicons: defineFaviconUrls('peertube', favicons),
 })

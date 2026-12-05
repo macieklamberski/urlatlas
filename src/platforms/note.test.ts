@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedSpellings } from '../types.js'
+import type { FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -319,19 +319,6 @@ describe('note', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(note.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('favicons', () => {
-    it('should build the creators API URL of a user with its pointer', () => {
-      const value = { username: 'info' }
-      const expected: FaviconEntry = {
-        uri: 'https://note.com/api/v2/creators/info',
-        key: 'api',
-        pointers: ['/data/profileImageUrl'],
-      }
-
-      expect(note.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
     })
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedEntry, FeedHint, FeedSpellings } from '../types.js'
+import type { FeedEntry, FeedHint, FeedSpellings } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { FeedClaimCase, FeedMainUrlCase, PageCase } from './cases.js'
 import { expectFeedHint, expectMainFeedUrl, expectRead } from './cases.js'
@@ -855,37 +855,6 @@ describe('reddit', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(reddit.pages, [value, key, params], true)
       })
-    })
-  })
-
-  describe('favicons', () => {
-    it('should build the about URL of a subreddit with its pointers in order', () => {
-      const value = { subreddit: 'rust' }
-      const expected: FaviconEntry = {
-        uri: 'https://www.reddit.com/r/rust/about.json',
-        key: 'api',
-        pointers: ['/data/community_icon', '/data/icon_img'],
-      }
-
-      expect(reddit.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
-    })
-
-    it('should build the about URL of a user with its pointers in order', () => {
-      const value = { username: 'spez' }
-      const expected: FaviconEntry = {
-        uri: 'https://www.reddit.com/user/spez/about.json',
-        key: 'api',
-        pointers: ['/data/icon_img', '/data/snoovatar_img'],
-      }
-
-      expect(reddit.favicons.getFaviconEntry('api', { values: value })).toEqual(expected)
-    })
-
-    it('should write a community icon without its query', () => {
-      const value = 'https://styles.redditmedia.com/icon.png?v=1'
-      const expected = 'https://styles.redditmedia.com/icon.png'
-
-      expect(reddit.favicons.getMainFaviconUrl(value)).toBe(expected)
     })
   })
 })

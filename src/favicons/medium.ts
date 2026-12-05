@@ -1,0 +1,30 @@
+import { defineFaviconUrls } from '../utils/favicons.js'
+import { faviconRows } from '../utils/rows.js'
+
+// Pages link images on `miro.medium.com`, which crops to a square under
+// `/v2/resize:fill:{size}:{size}/`. The older `cdn-images-1.medium.com` serves the same images and
+// crops under `/fit/c/{size}/{size}/`. A publication without a logo carries Medium's 545 by 106
+// wordmark.
+const favicons = faviconRows([
+  {
+    key: 'placeholder',
+    main: 'https://miro.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
+  },
+  {
+    key: 'placeholder',
+    main: 'https://cdn-images-1.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
+  },
+  // The default avatar of a user who uploaded none.
+  {
+    key: 'placeholder',
+    main: 'https://miro.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
+  },
+  {
+    key: 'placeholder',
+    main: 'https://cdn-images-1.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
+  },
+  { key: 'icon', main: 'https://miro.medium.com/v2/resize:fill:{size}:{size}/{image}' },
+  { key: 'icon', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
+])
+
+export const medium = /* @__PURE__ */ defineFaviconUrls('medium', favicons)

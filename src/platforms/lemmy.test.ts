@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test'
-import type { FaviconEntry, FeedEntry } from '../types.js'
+import type { FeedEntry } from '../types.js'
 import { getMainFeedUrl } from '../utils/feeds.js'
 import type { PageCase } from './cases.js'
 import { expectRead } from './cases.js'
@@ -450,31 +450,5 @@ describe('lemmy', () => {
         expect(lemmy.pages.readUrl(value)).toBeUndefined()
       },
     )
-  })
-
-  describe('favicons', () => {
-    it('should build the API URL of a community on its instance', () => {
-      const value = { community: 'asklemmy' }
-      const expected: FaviconEntry = {
-        uri: 'https://lemmy.ml/api/v3/community?name=asklemmy',
-        key: 'api',
-        pointers: ['/community_view/community/icon'],
-      }
-      const site = lemmy.favicons.forSite('https://lemmy.ml/c/asklemmy')
-
-      expect(site?.getFaviconEntry('api', { values: value })).toEqual(expected)
-    })
-
-    it('should build the API URL of a user on its instance', () => {
-      const value = { username: 'nutomic' }
-      const expected: FaviconEntry = {
-        uri: 'https://lemmy.ml/api/v3/user?username=nutomic&limit=1',
-        key: 'api',
-        pointers: ['/person_view/person/avatar'],
-      }
-      const site = lemmy.favicons.forSite('https://lemmy.ml/u/nutomic')
-
-      expect(site?.getFaviconEntry('api', { values: value })).toEqual(expected)
-    })
   })
 })
