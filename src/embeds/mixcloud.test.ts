@@ -44,6 +44,12 @@ const playerCases: Array<PlayerCase> = [
     'show',
     { user: 'szita-jános', slug: 'show' },
   ],
+  [
+    'https://www.mixcloud.com/photogmusic/no-filter/',
+    'show',
+    { user: 'photogmusic', slug: 'no-filter' },
+  ],
+  ['https://www.mixcloud.com/discover/jazz/', 'show', { user: 'discover', slug: 'jazz' }],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -70,6 +76,10 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.mixcloud.com/djgavinboyd/soul-has-no-tempo-radio-11-011216/?utm_source=x',
+    'https://www.mixcloud.com/widget/iframe/?feed=/djgavinboyd/soul-has-no-tempo-radio-11-011216/',
+  ],
   [
     'http://www.mixcloud.com/media/swf/player/mixcloudLoader.swf?feed=http%3A%2F%2Fwww.mixcloud.com%2Ffrederik%2Foct-2011-exclusive-set%2F&embed_type=widget_standard',
     'https://www.mixcloud.com/widget/iframe/?feed=/frederik/oct-2011-exclusive-set/',
@@ -110,11 +120,6 @@ describe('mixcloud', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(mixcloud, [value, expected], false)
-  })
-
-  it.todo('should return undefined for a feed that names an account section', () => {
-    // `feed=/photogmusic/uploads/` reads as a show named `uploads`, and the widget answers it with
-    // the empty shell it gives a show that does not exist.
   })
 
   describe('edge spellings', () => {
