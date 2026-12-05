@@ -190,9 +190,11 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // are the Flash era's player paths, and `youtube.googleapis.com/v/` its other host, which answers
 // 404 today and old Blogger feeds still carry. A Flash URL often glues its query onto the id with
 // `&` and no `?`, as `/v/{id}&hl=en`, and an embed does too, as `/embed/{id}&t=6s`. A live stream
-// embed names its channel. A playlist plays as `videoseries`, and an embed of a legacy username's
-// uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither, and would
-// read as a video ID of the same length. FC2's blog player shell on static.fc2.com
+// embed names its channel. `/apiplayer` is the Flash API's chromeless player, and `/embed/shorts/`
+// cues nothing. The 2010 site kept the video in the fragment, as `/watch#!v={id}` and a channel's
+// grid `/user/{name}#p/u/1/{id}`. A playlist plays as `videoseries`, and an embed of a legacy
+// username's uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither,
+// and would read as a video ID of the same length. FC2's blog player shell on static.fc2.com
 // builds the YouTube player of its `id`.
 const embeds = urlRows([
   {
@@ -220,6 +222,11 @@ const embeds = urlRows([
       `{scheme}://{host}/watch/{videoId}${playerQuery}`,
       `{scheme}://{host}/watch_popup?v={videoId}${playerAltQuery}`,
       `{scheme}://{host}/embed/watch?v={videoId}${playerAltQuery}`,
+      `{scheme}://{host}/embed/shorts/{videoId}${playerQuery}`,
+      `{scheme}://{host}/apiplayer?video_id={videoId}${playerAltQuery}`,
+      '{scheme}://{host}/watch#!v={videoId}',
+      '{scheme}://{host}/watch#!v={videoId}&{+settings}',
+      '{scheme}://{host}/user/{user}#p/{+grid}/{videoId}',
       '{scheme}://{host}/embed/{videoId}&{settings}',
       '{scheme}://{host}/v/{videoId}&{settings}',
       `https://youtu.be/{videoId}${playerQuery}`,

@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
-import { digitsRegex } from '../utils/urls.js'
+import { ampersandlessRegex, digitsRegex } from '../utils/urls.js'
 
 // A share link writes flags behind the slide in its fragment, cut off at the first `&`.
-const checks = { startSlide: /^[^&]+$/, account: digitsRegex }
+const checks = { startSlide: ampersandlessRegex, account: digitsRegex }
 
 // The slide the deck opens on. `loop` and `delayms` only shape auto-advance, which `start` turns
 // on, and starting playback is the reader's call.

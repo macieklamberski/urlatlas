@@ -4,6 +4,8 @@ import type { UrlHostCheck } from 'urlmason'
 export const digitsRegex = /^\d+$/
 // One or more characters, none of them a dot.
 export const dotlessRegex = /^[^.]+$/
+// One or more characters, none of them an ampersand.
+export const ampersandlessRegex = /^[^&]+$/
 // A whole number from 1 up, with no leading zero.
 export const positiveIntegerRegex = /^[1-9]\d*$/
 // Letters, digits and underscores.
