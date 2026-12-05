@@ -2,13 +2,12 @@ import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
+import { alphanumericRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['castos.com'] }
 
 // A feed id is letters and digits.
-const feedIdRegex = /^[a-z0-9]+$/i
-
-const checks = { feedId: feedIdRegex }
+const checks = { feedId: alphanumericRegex }
 
 const feeds = feedRows([
   {
