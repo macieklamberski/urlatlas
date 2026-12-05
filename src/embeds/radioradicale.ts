@@ -9,8 +9,9 @@ const playerHosts = { exact: ['www.radioradicale.it'] }
 const playbackQuery = '{?f,i,p,s,t}'
 
 // The player and the recording's page answer 301 onto the same path with the recording's slug
-// after the id, and fold the case of the route words. The retired Flash player named the
-// recording through its Flowplayer config, `/scheda/embedcfg/{id}/{clip}`.
+// after the id, fold the case of the route words and serve the same player with a trailing
+// slash. The retired Flash player named the recording through its Flowplayer config,
+// `/scheda/embedcfg/{id}/{clip}`.
 const embeds = urlRows([
   {
     key: 'recording',
@@ -29,7 +30,7 @@ const embeds = urlRows([
 const embedOptions = {
   hosts: playerHosts,
   isQueryKept: false,
-  lenient: { hostWww: true, textCase: true },
+  lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
 export const radioradicale = /* @__PURE__ */ defineTable(embeds, embedOptions)
