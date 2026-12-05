@@ -19,6 +19,21 @@ const playerCases: Array<PlayerCase> = [
     'scene',
     { scid: '2981757', chsm: '007275daae1363c5599d3bae7e3ab08a' },
   ],
+  [
+    'http://vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=http://vhss-d.oddcast.com/php/vhss_editors/getvoki/chsm=3edcf5f086b130f93d1406299863e1a4%26sc=6133078',
+    'scene',
+    { scid: '6133078', chsm: '3edcf5f086b130f93d1406299863e1a4' },
+  ],
+  [
+    'http://vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm%3D2fb008c528e67dff89c71fa8537825c6%26sc%3D3050018',
+    'scene',
+    { scid: '3050018', chsm: '2fb008c528e67dff89c71fa8537825c6' },
+  ],
+  [
+    'http://vhss-a.oddcast.com/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm%3D0832f9649b4a0dc9ecc5a64c8d44f60c%26sc%3D87897',
+    'scene',
+    { scid: '87897', chsm: '0832f9649b4a0dc9ecc5a64c8d44f60c' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -45,6 +60,12 @@ const refusedPlayerValues: Array<string> = [
   'https://www.voki.com/site/pickup/extra?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
   'https://www.voki.com/x/site/pickup?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
   'https://evil.test/site/pickup?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
+  'http://vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=',
+  'http://vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm=631cce3b6b1bb63568035e9ad179caee',
+  'http://vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetother%2Fchsm=631cce3b6b1bb63568035e9ad179caee%26sc=7715476',
+  'http://vhss-d.oddcast.com/vhss_editors/other_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm=631cce3b6b1bb63568035e9ad179caee%26sc=7715476',
+  'http://vhss-d.oddcast.com/voki_embed_functions.php',
+  'https://evil.test/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm=631cce3b6b1bb63568035e9ad179caee%26sc=7715476',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -59,6 +80,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.voki.com/pickup.php?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
     'https://www.voki.com/site/pickup?scid=2981757&chsm=007275daae1363c5599d3bae7e3ab08a',
+  ],
+  [
+    'http://vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=http%3A%2F%2Fvhss-d.oddcast.com%2Fphp%2Fvhss_editors%2Fgetvoki%2Fchsm=3edcf5f086b130f93d1406299863e1a4%26sc=6133078',
+    'https://www.voki.com/site/pickup?scid=6133078&chsm=3edcf5f086b130f93d1406299863e1a4',
   ],
 ]
 
@@ -88,13 +113,6 @@ describe('voki', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(voki, [value, expected], false)
-  })
-
-  it.todo('should write the retired Flash player as the scene its doc URL names', () => {
-    // `vhss-d.oddcast.com/vhss_editors/voki_player.swf?doc=…/getvoki/chsm={chsm}%26sc={sc}` names
-    // the scene inside its `doc` URL, escaped or not. Expected: the main URL
-    // `https://www.voki.com/site/pickup?scid={sc}&chsm={chsm}`, once a row may read a URL inside
-    // a query value.
   })
 
   describe('edge spellings', () => {
