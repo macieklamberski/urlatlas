@@ -311,5 +311,13 @@ describe('bookwyrm', () => {
 
       expect(key).toBe(expected)
     })
+
+    it('should read the hashed default avatar on any instance as a placeholder', () => {
+      const value = 'https://bookwyrm.de/static/images/default_avi.04133735eaa7.jpg'
+      const expected = 'placeholder'
+      const key = bookwyrm.favicons.readUrl(value, { isAnyHost: true })?.key
+
+      expect(key).toBe(expected)
+    })
   })
 })
