@@ -8,7 +8,6 @@ const playerCases: Array<PlayerCase> = [
     'https://customer-qz3v4c7e4vfly110.cloudflarestream.com/beb50392b3f14f49b01fb75b20d4cef7/iframe',
     'video',
     {
-      scheme: 'https',
       host: 'customer-qz3v4c7e4vfly110.cloudflarestream.com',
       videoId: 'beb50392b3f14f49b01fb75b20d4cef7',
     },
@@ -17,7 +16,6 @@ const playerCases: Array<PlayerCase> = [
     'https://customer-qz3v4c7e4vfly110.cloudflarestream.com/12d9fb47f8bf1560187d3b57c26816f1/iframe?preload=metadata&startTime=90',
     'video',
     {
-      scheme: 'https',
       host: 'customer-qz3v4c7e4vfly110.cloudflarestream.com',
       videoId: '12d9fb47f8bf1560187d3b57c26816f1',
       startTime: '90',
@@ -36,7 +34,6 @@ const playerCases: Array<PlayerCase> = [
     'https://customer-2haawx7cuvbfttcn.cloudflarestream.com/eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiI5YzJlNDFhNyJ9.c2lnbmF0dXJl/iframe',
     'video',
     {
-      scheme: 'https',
       host: 'customer-2haawx7cuvbfttcn.cloudflarestream.com',
       videoId: 'eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiI5YzJlNDFhNyJ9.c2lnbmF0dXJl',
     },
@@ -83,7 +80,6 @@ const edgePlayerCases: Array<PlayerCase> = [
     'https://customer-2haawx7cuvbfttcn.cloudflarestream.com/35d8788a685e8cd8db81e6f3e2269e2a/iframe/',
     'video',
     {
-      scheme: 'https',
       host: 'customer-2haawx7cuvbfttcn.cloudflarestream.com',
       videoId: '35d8788a685e8cd8db81e6f3e2269e2a',
     },
@@ -92,7 +88,6 @@ const edgePlayerCases: Array<PlayerCase> = [
     'https://customer-2haawx7cuvbfttcn.cloudflarestream.com/35d8788a685e8cd8db81e6f3e2269e2a/IFRAME',
     'video',
     {
-      scheme: 'https',
       host: 'customer-2haawx7cuvbfttcn.cloudflarestream.com',
       videoId: '35d8788a685e8cd8db81e6f3e2269e2a',
     },

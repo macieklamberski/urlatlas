@@ -20,6 +20,11 @@ const playerCases: Array<PlayerCase> = [
     'form',
     { slug: 'donation-form-248', language: 'en' },
   ],
+  [
+    'https://donorbox.org/embed/donation-form-248?default_interval=m',
+    'form',
+    { slug: 'donation-form-248', default_interval: 'm' },
+  ],
   ['https://donorbox.org/kde-community', 'form', { slug: 'kde-community' }],
 ]
 
@@ -39,11 +44,15 @@ const refusedPlayerValues: Array<string> = [
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://donorbox.org/embed/kde-community?default_interval=o&hide_donation_meter=true',
-    'https://donorbox.org/embed/kde-community',
+    'https://donorbox.org/embed/kde-community?default_interval=o',
   ],
   [
     'https://donorbox.org/embed/donation-form-248?default_interval=m&amount=25',
-    'https://donorbox.org/embed/donation-form-248?amount=25',
+    'https://donorbox.org/embed/donation-form-248?amount=25&default_interval=m',
+  ],
+  [
+    'https://donorbox.org/kde-community?default_interval=a',
+    'https://donorbox.org/embed/kde-community?default_interval=a',
   ],
   ['https://donorbox.org/kde-community', 'https://donorbox.org/embed/kde-community'],
   ['http://donorbox.org/embed/kde-community', 'https://donorbox.org/embed/kde-community'],
