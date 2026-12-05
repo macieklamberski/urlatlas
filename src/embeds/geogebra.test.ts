@@ -48,6 +48,17 @@ const playerCases: Array<PlayerCase> = [
   ],
   ['https://ggbm.at/zgf6xn7b', 'material', { materialId: 'zgf6xn7b' }],
   ['http://ggbtu.be/e279?w=980&h=584', 'material', { materialId: '279' }],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400/border/eeeeee/rc/false',
+    'material',
+    {
+      scheme: 'https',
+      host: 'www.geogebra.org',
+      materialId: 'yqZMrWXI',
+      width: '500',
+      height: '400',
+    },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -63,6 +74,7 @@ const refusedPlayerValues: Array<string> = [
   'https://www.geogebra.org/material/iframe/id',
   'https://www.geogebra.org/material/xyz/id/yqZMrWXI',
   'https://www.geogebra.org/material/iframe/width/500/id/yqZMrWXI',
+  'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/border/eeeeee',
   'https://www.geogebra.org/x/material/iframe/id/yqZMrWXI',
   'https://www.geogebra.org/m',
   'https://www.geogebra.org/m/NM8q9xuS/extra',
@@ -96,6 +108,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
   ['http://ggbtu.be/e279?w=980&h=584', 'https://www.geogebra.org/material/iframe/id/279'],
   ['https://ggbm.at/zgf6xn7b', 'https://www.geogebra.org/material/iframe/id/zgf6xn7b'],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400/border/eeeeee/rc/false',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+  ],
+  [
+    'https://www.geogebra.org/material/iframe/id/VgXvS7qM/width/775/height/424/border/888888/rc/false/ai/false/sdz/true/smb/false/stb/false/stbh/true/ld/false/sri/true/at/auto',
+    'https://www.geogebra.org/material/iframe/id/VgXvS7qM/width/775/height/424',
+  ],
 ]
 
 describe('geogebra', () => {
@@ -109,13 +129,6 @@ describe('geogebra', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(geogebra, [value, expected], false)
-  })
-
-  it('should write a material iframe with display options behind its size as no main URL', () => {
-    const value =
-      'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400/border/eeeeee/rc/false'
-
-    expect(geogebra.getMainUrl(value)).toBeUndefined()
   })
 
   describe('edge spellings', () => {
