@@ -1,0 +1,105 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { googleforms } from './googleforms.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform?embedded=true',
+    'form',
+    { id: '1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg' },
+  ],
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?usp=sharing&ouid=104067553983310287128',
+    'form',
+    { id: '1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q' },
+  ],
+  [
+    'https://docs.google.com/forms/u/0/d/e/1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA/viewform?embedded=true',
+    'form',
+    { account: '0', id: '1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA' },
+  ],
+  [
+    'https://docs.google.com/a/ncps-k12.org/forms/d/e/1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ/viewform?embedded=true',
+    'form',
+    {
+      workspace: 'ncps-k12.org',
+      id: '1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ',
+    },
+  ],
+  [
+    'https://docs.google.com/a/ncps-k12.org/forms/u/1/d/e/1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ/viewform',
+    'form',
+    {
+      workspace: 'ncps-k12.org',
+      account: '1',
+      id: '1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ',
+    },
+  ],
+  [
+    'https://docs.google.com/forms/d/10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0/viewform?embedded=true',
+    'file',
+    { id: '10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0' },
+  ],
+  [
+    'https://docs.google.com/a/ncps-k12.org/forms/d/10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0/viewform',
+    'file',
+    { workspace: 'ncps-k12.org', id: '10N9xJBPqhfOlC7OQN-6NXRoI0CXJpZxjkwQ_YF0H4m0' },
+  ],
+  ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'share', { code: '3mfiVWiFzt6E1hhx6' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/notaroute',
+  'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform/extra',
+  'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform/',
+  'https://docs.google.com/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/VIEWFORM',
+  'https://docs.google.com/presentation/d/e/2PACX-1vTrfBoW3wH95ukhsgLZ6cmoSYewTL4-eamSe5ajsiM6UJqYH50L6rdR_udIG40Gfw/embed',
+  'https://docs.google.com/x/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
+  'https://docs.google.com/notaform/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
+  'https://docs.google.com/forms/x/e/1FAIpQLSc2TjIaI6kPtQDHE7/viewform',
+  'https://forms.gle/3mfiVWiFzt6E1hhx6/extra',
+  'https://forms.gle/',
+  'https://evil.test/forms/d/e/1FAIpQLSc2TjIaI6kPtQDHE7_KCXChPePHjJMdQosR52U1SdPWM_v4eg/viewform',
+  'https://evil.test/3mfiVWiFzt6E1hhx6',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?usp=sharing&ouid=104067553983310287128',
+    'https://docs.google.com/forms/d/e/1FAIpQLSeRQfoqlU89dTkXX6r8aprQ9GMrwI3T6JQ7Rw1oFmpNOnV88Q/viewform?embedded=true',
+  ],
+  [
+    'https://docs.google.com/forms/u/0/d/e/1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA/viewform?embedded=true',
+    'https://docs.google.com/forms/d/e/1FAIpQLSc9Bh47TQpW0PDuM-5NcoQjgDp_T2wV8xrX7SsXTLGMQwUdqA/viewform?embedded=true',
+  ],
+  [
+    'https://docs.google.com/a/ncps-k12.org/forms/d/e/1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ/viewform?embedded=true',
+    'https://docs.google.com/forms/d/e/1FAIpQLScUhhDYrYWJvD3byNVXHufauKYWXEeBp6U29PVGoSElSXBLrQ/viewform?embedded=true',
+  ],
+  [
+    'http://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true&usp=drive_web',
+    'https://docs.google.com/forms/d/1fmi1Jzlo6RpnTuqx-6xlft9pdFvUvY8f1cdjkhESnEI/viewform?embedded=true',
+  ],
+  ['https://forms.gle/3mfiVWiFzt6E1hhx6', 'https://forms.gle/3mfiVWiFzt6E1hhx6'],
+]
+
+describe('googleforms', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(googleforms, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(googleforms.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(googleforms, [value, expected], false)
+  })
+
+  it.todo('should keep the prefilled answers on the main URL', () => {
+    // A form reads every `entry.{question}` pair as a prefilled answer, under any question id.
+    // Expected: `viewform?usp=pp_url&entry.553414390=SMA+Negeri+1` writes the pair behind
+    // `embedded=true`, once a row can name a parameter family by its prefix.
+  })
+})
