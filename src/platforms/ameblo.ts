@@ -3,7 +3,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 
-const hosts = { exact: ['ameblo.jp', 'www.ameblo.jp'] }
+export const hosts = { exact: ['ameblo.jp', 'www.ameblo.jp'] }
 
 // A blog page links its feed on rssblog.ameba.jp, and ameblo.jp serves the same feeds under the
 // same paths.
