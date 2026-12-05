@@ -1,0 +1,49 @@
+import { defineTable } from 'urlmason'
+import { pageRows } from '../utils/rows.js'
+
+// The apex answers 301 onto `www`, and `secure-embed.rtve.es` serves the same player.
+const playerHosts = { exact: ['www.rtve.es', 'secure-embed.rtve.es'] }
+
+// Audio and video are two id spaces with one grammar. The short pages `/v/{id}/` and `/a/{id}/`
+// and the retired `/alacarta/` pages answer 301 onto the item's page under `/play/`. The retired
+// Flash players named the item as `{id}_{locale}_videos` or `_audios`, in the v2 player's
+// `assetID` or path, and the FLVPlayer named an audio in its `nielsen` beacon beside the audio
+// config. The route words answer 404 in capitals, and a path without its trailing slash answers
+// 308 onto the slash.
+const embeds = pageRows([
+  {
+    key: 'video',
+    main: 'https://www.rtve.es/drmn/embed/video/{id}/',
+    aliases: [
+      '{scheme}://{host}/drmn/embed/video/{id}/',
+      '{scheme}://{host}/v/{id}/',
+      '{scheme}://{host}/play/videos/{program}/{slug}/{id}/',
+      '{scheme}://{host}/alacarta/videos/{program}/{slug}/{id}/',
+      '{scheme}://{host}/swf/v2/embed/{asset}/RTVEPlayer.swf?assetID={id}_{locale}_videos',
+      '{scheme}://{host}/swf/v2/RTVEPlayer.swf?assetID={id}_{locale}_videos',
+      '{scheme}://{host}/swf/v2/embed/{id}_{locale}_videos/RTVEPlayer.swf',
+    ],
+  },
+  {
+    key: 'audio',
+    main: 'https://www.rtve.es/drmn/embed/audio/{id}/',
+    aliases: [
+      '{scheme}://{host}/drmn/embed/audio/{id}/',
+      '{scheme}://{host}/a/{id}/',
+      '{scheme}://{host}/play/audios/{program}/{slug}/{id}/',
+      '{scheme}://{host}/swf/v2/embed/{asset}/RTVEPlayer.swf?assetID={id}_{locale}_audios',
+      '{scheme}://{host}/swf/v2/RTVEPlayer.swf?assetID={id}_{locale}_audios',
+      '{scheme}://{host}/swf/v2/embed/{id}_{locale}_audios/RTVEPlayer.swf',
+      '{scheme}://{host}/swf/FLVPlayer.swf?nielsen=assetID::{id},title::{title}&config=http://www.rtve.es/swf/data/rtve_config_audio_embed.xml',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  hosts: playerHosts,
+  isQueryKept: false,
+  lenient: { hostWww: true, trailingSlash: true },
+}
+
+export const rtve = /* @__PURE__ */ defineTable(embeds, embedOptions)
