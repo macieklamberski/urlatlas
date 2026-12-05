@@ -4,7 +4,7 @@ import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
-const hosts = { tenant: ['simplecast.com'] }
+const hosts = { tenant: ['simplecast.com', 'simplecast.fm'] }
 
 // A feed token is letters in either case, digits and underscores, and another case is another
 // token. A legacy feed id is digits.
