@@ -1,10 +1,9 @@
 import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
 
 // The digits of an activity urn, which a post page carries between its slug and its token.
-const activityIdRegex = /^\d+$/
-
-const checks = { activityId: activityIdRegex }
+const checks = { activityId: digitsRegex }
 
 // The frame names a post by its urn, a share, activity or ugcPost urn alike, escaped colons
 // included, and the post page names it the same way. A shared post page names the activity after
