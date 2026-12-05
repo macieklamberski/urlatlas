@@ -21,6 +21,46 @@ const playerCases: Array<PlayerCase> = [
     'episode',
     { show: 'xv-bras-xv-jambes', episode: 'episode/23' },
   ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/guid:6404f24035f425550919c39b',
+    'episode',
+    { show: 'oxymut', guid: '6404f24035f425550919c39b' },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/fixed-size;guid:6404f24035f425550919c39b',
+    'episode',
+    { show: 'oxymut', option: 'fixed-size', guid: '6404f24035f425550919c39b' },
+  ],
+  [
+    'https://podcloud.fr/podcast/danslajungledunumerique/episode/plaider-pour-un-numerique-plus-responsable-dans-les-organisations-publiques-ou-privees/player/guid:61ebca9c439904127e67a5d1',
+    'episode',
+    {
+      show: 'danslajungledunumerique',
+      episode:
+        'plaider-pour-un-numerique-plus-responsable-dans-les-organisations-publiques-ou-privees',
+      guid: '61ebca9c439904127e67a5d1',
+    },
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
+    'playlist',
+    { show: 'oxymut', playlist: '5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788' },
+  ],
+  [
+    'https://podcloud.fr/podcast/backseat/player/list:opened',
+    'podcast',
+    { show: 'backseat', options: ['list:opened'] },
+  ],
+  [
+    'https://podcloud.fr/podcast/danslajungledunumerique/episode/plaider-pour-un-numerique-plus-responsable-dans-les-organisations-publiques-ou-privees/player/fixed-size',
+    'episode',
+    {
+      show: 'danslajungledunumerique',
+      episode:
+        'plaider-pour-un-numerique-plus-responsable-dans-les-organisations-publiques-ou-privees',
+      options: ['fixed-size'],
+    },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -28,10 +68,10 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://podcloud.fr/podcast/oxymut/player/', 'podcast', { show: 'oxymut' }],
 ]
 
-// A player with options can name another item, so it stays unread.
+// A display option beside one that picks what plays is no display-only player.
 const refusedPlayerValues: Array<string> = [
-  'https://podcloud.fr/podcast/oxymut/player/guid:6404f24035f425550919c39b',
-  'https://podcloud.fr/podcast/oxymut/player/fixed-size',
+  'https://podcloud.fr/podcast/oxymut/player/list:opened/guid:6404f24035f425550919c39b',
+  'https://podcloud.fr/podcast/oxymut/player/fixed-size/playlist:5e1f0c2a8b3d4e0011223344-5e1f0c2a8b3d4e0055667788',
   'https://podcloud.fr/podcast/oxymut/zzzword/oxymut-appel-au-casting/player',
   'https://podcloud.fr/zzzword/oxymut/player',
   'https://oec.podcloud.fr/podcast/oxymut/player',
@@ -45,6 +85,18 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting',
     'https://podcloud.fr/podcast/oxymut/episode/oxymut-appel-au-casting/player',
+  ],
+  [
+    'https://podcloud.fr/podcast/oxymut/player/fixed-size;guid:6404f24035f425550919c39b',
+    'https://podcloud.fr/podcast/oxymut/player/guid:6404f24035f425550919c39b',
+  ],
+  [
+    'https://podcloud.fr/podcast/danslajungledunumerique/episode/deux-parcours-deux-territoires-une-meme-vision-de-la-gouvernance-de-linformation/player/guid:61ebca9c439904127e67a5d1',
+    'https://podcloud.fr/podcast/danslajungledunumerique/player/guid:61ebca9c439904127e67a5d1',
+  ],
+  [
+    'https://podcloud.fr/podcast/backseat/player/list:opened',
+    'https://podcloud.fr/podcast/backseat/player',
   ],
 ]
 

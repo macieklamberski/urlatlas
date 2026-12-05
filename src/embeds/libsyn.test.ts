@@ -39,6 +39,7 @@ const playerCases: Array<PlayerCase> = [
       scheme: 'https',
     },
   ],
+  ['https://play.libsyn.com/embed/destination/id/380992/', 'destination', { id: '380992' }],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -64,6 +65,16 @@ const edgePlayerCases: Array<PlayerCase> = [
     },
   ],
   ['https://play.libsyn.com/embed/episode/id/41557470', 'episode', { id: '41557470' }],
+  [
+    'https://play.libsyn.com/embed/destination/id/380992/height/200/theme/custom/',
+    'destination',
+    {
+      host: 'play.libsyn.com',
+      id: '380992',
+      options: ['height', '200', 'theme', 'custom'],
+      scheme: 'https',
+    },
+  ],
 ]
 
 const refusedPlayerValues: Array<string> = [
@@ -84,6 +95,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://play.libsyn.com/embed/episode/id/41557470/',
     'https://play.libsyn.com/embed/episode/id/41557470/',
   ],
+  [
+    'https://play.libsyn.com/embed/destination/id/380992/?utm_source=feed',
+    'https://play.libsyn.com/embed/destination/id/380992/',
+  ],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -98,6 +113,10 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://play.libsyn.com/embed/episode/id/41557470',
     'https://play.libsyn.com/embed/episode/id/41557470/',
+  ],
+  [
+    'https://play.libsyn.com/embed/destination/id/12345/height/200/',
+    'https://play.libsyn.com/embed/destination/id/12345/',
   ],
 ]
 
