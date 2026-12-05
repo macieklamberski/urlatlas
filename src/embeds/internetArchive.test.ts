@@ -31,6 +31,36 @@ const playerCases: Array<PlayerCase> = [
     'item',
     { id: 'westandunitedand006948mbp', file: ['westandunitedand006948mbp'] },
   ],
+  [
+    'https://archive.org/embed/hand_that_rocks_librivox&playlist=1',
+    'item',
+    { id: 'hand_that_rocks_librivox', playlist: '1' },
+  ],
+  [
+    'https://archive.org/embed/cmmonsbaby090_alternate&playlist=1&list_height=150',
+    'item',
+    { id: 'cmmonsbaby090_alternate', playlist: '1', list_height: '150' },
+  ],
+  [
+    'https://archive.org/embed/some_album&playlist=1&autoplay=1',
+    'item',
+    { id: 'some_album', playlist: '1', settings: 'autoplay=1' },
+  ],
+  [
+    'https://archive.org/embed/some_album&autoplay=1',
+    'item',
+    { id: 'some_album', settings: 'autoplay=1' },
+  ],
+  [
+    'https://archive.org/audio/xspf_player.swf?playlist_url=http%3A%2F%2Fwww.archive.org%2Faudio%2Fxspf-maker.php%3Fidentifier%3DWeezyAndTheSwish',
+    'item',
+    { id: 'WeezyAndTheSwish' },
+  ],
+  [
+    'https://archive.org/flow/FlowPlayerLight.swf?config=%7BplayList%3A%5B%7Burl%3A%27http%3A%2F%2Fwww.archive.org%2Fdownload%2Fmarkofzorro-1920%2Fmarkofzorro.flv%27%7D%5D%7D',
+    'item',
+    { id: 'markofzorro-1920', flowFile: 'markofzorro.flv' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -41,12 +71,15 @@ const edgePlayerCases: Array<PlayerCase> = [
 ]
 
 const refusedPlayerValues: Array<string> = [
-  'https://archive.org/embed/some_album&playlist=1',
   'https://archive.org/embed/making-usb-accessible-teardown-2019&poster=https://archive.org/download/making-usb-accessible-teardown-2019/making-usb-accessible-teardown-2019.thumbs/making-usb-accessible-teardown-2019_000001.jpg',
   'https://archive.org/details/@alexyz',
   'https://archive.org/download/7meNiebo/7n199_Psycholog_na_temat_gender.mp3',
   'https://archive.org/about',
   'https://evil.test/details/tkl-1-06-v-2/TKL1-00_v2.mp3',
+  'https://archive.org/audio/xspf_player.swf?playlist_url=http%3A%2F%2Fevil.test%2Faudio%2Fxspf-maker.php%3Fidentifier%3DWeezyAndTheSwish',
+  'https://archive.org/audio/xspf_player.swf?playlist_url=http%3A%2F%2Fwww.archive.org%2Faudio%2Fxspf-maker.php',
+  'https://archive.org/flow/FlowPlayerLight.swf?config=%7BplayList%3A%5B%7Burl%3A%27http%3A%2F%2Ftrailers.labutaca.net%2Fplanet-51-clip-4.flv%27%7D%5D%7D',
+  'https://archive.org/flow/FlowPlayerLight.swf',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -66,11 +99,31 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://archive.org/stream/westandunitedand006948mbp/westandunitedand006948mbp',
     'https://archive.org/embed/westandunitedand006948mbp',
   ],
+  [
+    'https://archive.org/embed/cmmonsbaby090_alternate&playlist=1&list_height=150&autoplay=1',
+    'https://archive.org/embed/cmmonsbaby090_alternate?playlist=1&list_height=150',
+  ],
+  [
+    'https://archive.org/embed/some_album&playlist=1&autoplay=1',
+    'https://archive.org/embed/some_album?playlist=1',
+  ],
+  [
+    'http://archive.org/embed/hand_that_rocks_librivox&playlist=1',
+    'https://archive.org/embed/hand_that_rocks_librivox?playlist=1',
+  ],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'http://www.archive.org/Details/markofzorro-1920/',
+    'https://archive.org/embed/markofzorro-1920',
+  ],
+  [
+    'http://www.archive.org/audio/xspf_player.swf?autoload=true&playlist_url=http%3A%2F%2Fwww.archive.org%2Faudio%2Fxspf-maker.php%3Fidentifier%3DWeezyAndTheSwish%26playlist%3Dhttp%253A%252F%252Fwww.archive.org%252Fdownload%252FWeezyAndTheSwish%252Fformat%253DVBR%2BM3U',
+    'https://archive.org/embed/WeezyAndTheSwish',
+  ],
+  [
+    'http://www.archive.org/flow/FlowPlayerLight.swf?config=%7BplayList%3A%5B%7Burl%3A%27http%3A%2F%2Fwww.archive.org%2Fdownload%2Fmarkofzorro-1920%2Fmarkofzorro.flv%27%7D%5D%7D',
     'https://archive.org/embed/markofzorro-1920',
   ],
 ]

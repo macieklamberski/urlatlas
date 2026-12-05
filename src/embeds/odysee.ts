@@ -15,9 +15,14 @@ const checks = {
 }
 
 // The player plays a claim, a claim inside its channel, or a channel. The legacy
-// `{name}/{claimId}` plays the claim the page path spells `{name}:{claimId}`.
+// `{name}/{claimId}` plays the claim the page path spells `{name}:{claimId}`. A page's `og:video`
+// encodes the slash between a channel and its claim, as `%40{channel}%2F{claim}`.
 const embeds = urlRows([
-  { key: 'video', main: 'https://odysee.com/$/embed/{channel}/{claim}' },
+  {
+    key: 'video',
+    main: 'https://odysee.com/$/embed/{channel}/{claim}',
+    aliases: ['https://odysee.com/$/embed/{channel}%2F{claim}'],
+  },
   {
     key: 'video',
     main: 'https://odysee.com/$/embed/{name}:{claimId}',

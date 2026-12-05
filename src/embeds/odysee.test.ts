@@ -42,6 +42,11 @@ const playerCases: Array<PlayerCase> = [
     { host: 'open.lbry.com', name: 'webb-repersoning', claimId: '7', scheme: 'https' },
   ],
   ['https://odysee.com/$/embed/webb%20talk:7', 'video', { name: 'webb talk', claimId: '7' }],
+  [
+    'https://odysee.com/$/embed/@OsasunaLibertad:9%2FComo-Proteger-a-los-Menores:9',
+    'video',
+    { channel: '@OsasunaLibertad:9', claim: 'Como-Proteger-a-los-Menores:9' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -82,6 +87,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://odysee.com/$/embed/webb-repersoning:7',
   ],
   ['https://odysee.com/$/embed/@corbettreport', 'https://odysee.com/$/embed/@corbettreport'],
+  [
+    'https://odysee.com/%24/embed/%40OsasunaLibertad%3A9%2FComo-Proteger-a-los-Menores%3A9?r=8rkFbaDF7G7TfiGmu6r8gNe9ShX86rJ8&autoplay=true',
+    'https://odysee.com/$/embed/@OsasunaLibertad:9/Como-Proteger-a-los-Menores:9',
+  ],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
