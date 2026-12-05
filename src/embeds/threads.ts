@@ -6,13 +6,14 @@ const embedHosts = { exact: ['threads.com', 'threads.net'] }
 
 // The frame is the permalink with `/embed/` appended, and it plays the post for any handle in its
 // path, so the short `/t/{id}` permalink names the same post. The post page names it too. The
-// route words answer 404 in capitals.
+// route words answer 404 in capitals, but `/EMBED/` serves the same frame.
 const embeds = urlRows([
   {
     key: 'post',
     main: 'https://www.threads.com/@{handle}/post/{id}/embed/',
     aliases: [
       '{scheme}://{host}/@{handle}/post/{id}/embed/',
+      '{scheme}://{host}/@{handle}/post/{id}/EMBED/',
       '{scheme}://{host}/@{handle}/post/{id}',
     ],
   },

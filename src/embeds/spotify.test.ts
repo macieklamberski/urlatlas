@@ -101,6 +101,10 @@ const refusedPlayerValues: Array<string> = [
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
+    'https://open.spotify.com/Track/4uLU6hMCjMI75M1A2tKUQC',
+    'https://open.spotify.com/embed/track/4uLU6hMCjMI75M1A2tKUQC',
+  ],
+  [
     'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=oembed',
     'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
   ],

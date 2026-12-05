@@ -39,6 +39,36 @@ const playerCases: Array<PlayerCase> = [
       query: ':showVizHome=no&:embed=true',
     },
   ],
+  [
+    'https://public.tableau.com/static/images/Bi/BillsData2025/FTEDash/1.png',
+    'view',
+    { prefix: 'Bi', workbook: 'BillsData2025', sheet: 'FTEDash', file: '1.png' },
+  ],
+  [
+    'https://public.tableausoftware.com/static/images/Vi/ViewingBigDatawithaMap/PuttingBigDatainaMap/1_rss.png',
+    'view',
+    {
+      prefix: 'Vi',
+      workbook: 'ViewingBigDatawithaMap',
+      sheet: 'PuttingBigDatainaMap',
+      file: '1_rss.png',
+    },
+  ],
+  [
+    'https://publicrevizit.tableausoftware.com/static/images/Wo/WorldEnergy_3/Energy/1_rss.png',
+    'view',
+    { prefix: 'Wo', workbook: 'WorldEnergy_3', sheet: 'Energy', file: '1_rss.png' },
+  ],
+  [
+    'http://public.tableau.com/static/images/In/IndustrialDevelopmentSubsidies_11-15/Dashboard1/1_rss.png',
+    'view',
+    {
+      prefix: 'In',
+      workbook: 'IndustrialDevelopmentSubsidies_11-15',
+      sheet: 'Dashboard1',
+      file: '1_rss.png',
+    },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -55,7 +85,8 @@ const refusedPlayerValues: Array<string> = [
   'https://public.tableau.com/profile/vizimpact#!/vizhome/HackerTeamClients-locationstatus',
   'https://public.tableau.com/profile/vizimpact#!/vizhome/HackerTeamClients-locationstatus/Sheet1/x',
   'https://public.tableau.com/gallery#!/vizhome/HackerTeamClients-locationstatus/Sheet1',
-  'https://public.tableau.com/static/images/Bi/BillsData2025/FTEDash/1.png',
+  'https://public.tableau.com/static/images/Bi/BillsData2025/FTEDash/1.png/x',
+  'https://public.tableau.com/static/images/4X/4X5X3NKZQ/1_rss.png',
   'https://public.tableau.com/shared/8DK8H7Z7N?:display_count=yes',
   'https://evil.test/views/BillsData2025/FTEDash',
 ]
@@ -80,6 +111,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://public.tableau.com/profile/fabian.prideaux#!/vizhome/ARCDPAnalysis/ARCDPAnalysis?:showVizHome=no&:embed=true',
     'https://public.tableau.com/views/ARCDPAnalysis/ARCDPAnalysis?:embed=y&:showVizHome=no',
+  ],
+  [
+    'https://public.tableau.com/static/images/Bi/BillsData2025/FTEDash/1.png',
+    'https://public.tableau.com/views/BillsData2025/FTEDash?:embed=y&:showVizHome=no',
+  ],
+  [
+    'https://publicrevizit.tableausoftware.com/static/images/Wo/WorldEnergy_3/Energy/1_rss.png',
+    'https://public.tableau.com/views/WorldEnergy_3/Energy?:embed=y&:showVizHome=no',
   ],
 ]
 

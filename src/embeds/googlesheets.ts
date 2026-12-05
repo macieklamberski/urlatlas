@@ -2,7 +2,8 @@ import { defineTable } from 'urlmason'
 import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// An account index, `/u/{account}/`, only picks the sign-in and serves the same sheet.
+// An account index, `/u/{account}/`, and a Workspace prefix, `/a/{workspace}/`, only pick the
+// sign-in and serve the same sheet.
 const checks = { account: digitsRegex }
 
 // The parameters a sheet's frame keeps: the tab that shows, only that tab, and the cells that show.
@@ -23,6 +24,7 @@ const embeds = urlRows([
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
     ],
   },
   {
@@ -30,17 +32,24 @@ const embeds = urlRows([
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
     ],
   },
   {
     key: 'sheet',
     main: `https://docs.google.com/spreadsheets/d/{id}/pubhtml/sheet${sheetQuery}`,
-    aliases: [`https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml/sheet${sheetQuery}`],
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml/sheet${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml/sheet${sheetQuery}`,
+    ],
   },
   {
     key: 'sheet',
     main: `https://docs.google.com/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
-    aliases: [`https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`],
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
+    ],
   },
   {
     key: 'sheet',
@@ -49,8 +58,11 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/d/{id}/edit${sheetQuery}#gid={tab}`,
       `https://docs.google.com/spreadsheets/d/{id}${sheetQuery}#gid={tab}`,
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/preview${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/preview${sheetQuery}#gid={tab}`,
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/edit${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/edit${sheetQuery}#gid={tab}`,
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}${sheetQuery}#gid={tab}`,
     ],
   },
   {
@@ -60,8 +72,11 @@ const embeds = urlRows([
       `https://docs.google.com/spreadsheets/d/{id}/edit${sheetQuery}`,
       `https://docs.google.com/spreadsheets/d/{id}${sheetQuery}`,
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/preview${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/preview${sheetQuery}`,
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}/edit${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/edit${sheetQuery}`,
       `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}${sheetQuery}`,
     ],
   },
   {
@@ -69,12 +84,16 @@ const embeds = urlRows([
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubchart${chartQuery}`,
     aliases: [
       `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubchart${chartQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/e/{publishedId}/pubchart${chartQuery}`,
     ],
   },
   {
     key: 'chart',
     main: `https://docs.google.com/spreadsheets/d/{id}/pubchart${chartQuery}`,
-    aliases: [`https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`],
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`,
+      `https://docs.google.com/a/{workspace}/spreadsheets/d/{id}/pubchart${chartQuery}`,
+    ],
   },
 ])
 

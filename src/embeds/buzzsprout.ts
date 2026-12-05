@@ -6,8 +6,9 @@ import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 const checks = { ...platformChecks, episodeId: digitsRegex, slug: dotlessRegex }
 
 // The player takes `?iframe=true`. The script of the WordPress shortcode names the same player
-// with `.js`. A slug has no dot, so the episode's `.mp3` is no player. A refused value goes to no
-// other spelling, so a `.js` spelling sits above the one without and a slug row above the bare row.
+// with `.js`, and the show page names the show. A slug has no dot, so the episode's `.mp3` is no
+// player. A refused value goes to no other spelling, so a `.js` spelling sits above the one
+// without and a slug row above the bare row.
 const embeds = urlRows([
   {
     key: 'show',
@@ -17,7 +18,7 @@ const embeds = urlRows([
   {
     key: 'show',
     main: 'https://www.buzzsprout.com/{podcastId}?iframe=true',
-    aliases: ['{scheme}://{host}/{podcastId}.js'],
+    aliases: ['{scheme}://{host}/{podcastId}.js', '{scheme}://{host}/{podcastId}'],
   },
   // The embed code writes the episode's slug, which is decorative. A build given no slug leaves it
   // out.
