@@ -1,0 +1,88 @@
+import { defineTable } from 'urlmason'
+import { pageRows } from '../utils/rows.js'
+import { digitsRegex } from '../utils/urls.js'
+
+// An account index, `/u/{account}/`, only picks the sign-in and serves the same sheet.
+const checks = { account: digitsRegex }
+
+// The parameters a sheet's frame keeps: the tab that shows, only that tab, and the cells that show.
+const sheetQuery = '{?gid,single,range}'
+
+// The parameter a chart's frame keeps: the chart the sheet holds.
+const chartQuery = '{?oid}'
+
+// `/spreadsheets/d/e/{publishedId}` names a sheet published to the web, which frames on its publish
+// routes and answers 404 on `/edit` and `/preview`. `/spreadsheets/d/{id}` names it by its Drive
+// file id, which frames on the publish routes once the sheet is published, and on `/preview` once
+// it is shared. `/edit` draws the editor's chrome, and a bare `/spreadsheets/d/{id}` redirects to
+// it, so both frame on `/preview`, where the tab a fragment names stays. The route words answer
+// 404 in capitals and with a trailing slash.
+const embeds = pageRows([
+  {
+    key: 'sheet',
+    main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,
+    ],
+  },
+  {
+    key: 'sheet',
+    main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml${sheetQuery}`,
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubhtml${sheetQuery}`,
+    ],
+  },
+  {
+    key: 'sheet',
+    main: `https://docs.google.com/spreadsheets/d/{id}/pubhtml/sheet${sheetQuery}`,
+    aliases: [`https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml/sheet${sheetQuery}`],
+  },
+  {
+    key: 'sheet',
+    main: `https://docs.google.com/spreadsheets/d/{id}/pubhtml${sheetQuery}`,
+    aliases: [`https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubhtml${sheetQuery}`],
+  },
+  {
+    key: 'sheet',
+    main: `https://docs.google.com/spreadsheets/d/{id}/preview${sheetQuery}#gid={tab}`,
+    aliases: [
+      `https://docs.google.com/spreadsheets/d/{id}/edit${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/spreadsheets/d/{id}${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/preview${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/edit${sheetQuery}#gid={tab}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}#gid={tab}`,
+    ],
+  },
+  {
+    key: 'sheet',
+    main: `https://docs.google.com/spreadsheets/d/{id}/preview${sheetQuery}`,
+    aliases: [
+      `https://docs.google.com/spreadsheets/d/{id}/edit${sheetQuery}`,
+      `https://docs.google.com/spreadsheets/d/{id}${sheetQuery}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/preview${sheetQuery}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}/edit${sheetQuery}`,
+      `https://docs.google.com/spreadsheets/u/{account}/d/{id}${sheetQuery}`,
+    ],
+  },
+  {
+    key: 'chart',
+    main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubchart${chartQuery}`,
+    aliases: [
+      `https://docs.google.com/spreadsheets/u/{account}/d/e/{publishedId}/pubchart${chartQuery}`,
+    ],
+  },
+  {
+    key: 'chart',
+    main: `https://docs.google.com/spreadsheets/d/{id}/pubchart${chartQuery}`,
+    aliases: [`https://docs.google.com/spreadsheets/u/{account}/d/{id}/pubchart${chartQuery}`],
+  },
+])
+
+// A frame keeps no parameter its rows do not name.
+const embedOptions = {
+  checks,
+  isQueryKept: false,
+  isFragmentKept: false,
+}
+
+export const googlesheets = /* @__PURE__ */ defineTable(embeds, embedOptions)
