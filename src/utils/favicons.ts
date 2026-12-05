@@ -23,7 +23,7 @@ type BuiltSpellings = Omit<FaviconEntry, 'uri'> & {
 
 // One table of a platform's favicon and avatar URLs, each row keyed by its role. Rows are read in
 // the order written, so a placeholder row sits above the icon row that would also read it.
-export const defineFaviconUrls = <const Row extends FaviconUrlRow>(
+export const defineFaviconUrls = /* #__NO_SIDE_EFFECTS__ */ <const Row extends FaviconUrlRow>(
   platform: string,
   rows: Array<ExactRow<Row, FaviconUrlRow>>,
   options: PlatformTableOptions = {},

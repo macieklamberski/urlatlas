@@ -1,5 +1,4 @@
-import { isLocale, isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
+import { isLocale } from 'trousse'
 import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
@@ -9,25 +8,6 @@ import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
 
-// The embed route serves on each country host. Listed one by one: dailymotion.de is no
-// Dailymotion host. The kids, beta, yacast, betaplayer and openvideo hosts served the player
-// until they were retired, and old posts still carry them: a retired host reads as the player it
-// named, and the main URL writes the one that plays.
-const playerHosts = {
-  exact: [
-    'dailymotion.com',
-    'dailymotion.co.uk',
-    'dailymotion.es',
-    'dailymotion.fr',
-    'dailymotion.it',
-    'kids.dailymotion.com',
-    'beta.dailymotion.com',
-    'yacast.dailymotion.com',
-    'betaplayer.dailymotion.com',
-    'openvideo.dailymotion.com',
-  ],
-}
-
 // A username is three or more letters, digits, underscores or hyphens.
 const usernameRegex = /^[a-zA-Z0-9_-]{3,}$/
 
@@ -36,9 +16,7 @@ const checks = { language: isLocale, channel: wordOrHyphenRegex, username: usern
 
 // A share URL appends `_` and a title slug to an id, and an id has no `_`. An old Flash player
 // URL glues its query onto the id with `&` and no `?`, so an id has no `&` either.
-const videoIdRegex = /^[^_&]+$/
-
-const embedChecks = { language: isLocaleOrRegion, id: videoIdRegex }
+export const videoIdRegex = /^[^_&]+$/
 
 // `/rss/trending` reads before `/rss/{username}`, so a user named trending gets that feed.
 const feeds = feedRows([
@@ -113,70 +91,9 @@ const favicons = faviconRows([
   },
 ])
 
-// The parameters a video player keeps: where it starts, whether it loops, and the playlist it
-// plays in.
-const videoQuery = '{?startTime,loop,playlist}'
-// The same parameters behind the `video` a row writes itself.
-const videoAltQuery = '{&startTime,loop,playlist}'
-
-// The embed route answers 302 to geo.dailymotion.com/player.html, which answers 403 off
-// Dailymotion's allowlist. The player id `xpiw2`, the one in Dailymotion's documentation, plays
-// anywhere. The video rows sit above the playlist rows, so a video inside a playlist is a video.
-// A video or playlist page plays the same video in a frame, and `dai.ly` answers 301 to the video
-// page. A two- or three-letter language in front of the route names the same video.
-const embeds = pageRows([
-  {
-    key: 'video',
-    main: `https://geo.dailymotion.com/player/xpiw2.html?video={id}${videoAltQuery}`,
-    aliases: [
-      `https://geo.dailymotion.com/player.html?video={id}${videoAltQuery}`,
-      `https://geo.dailymotion.com/player/{player}.html?video={id}${videoAltQuery}`,
-      `{scheme}://{host}/embed/video/{id}_{slug}${videoQuery}`,
-      `{scheme}://{host}/embed/video/{id}${videoQuery}`,
-      `{scheme}://{host}/embed/{language}/video/{id}${videoQuery}`,
-      `{scheme}://{host}/swf/{id}${videoQuery}`,
-      `{scheme}://{host}/swf/video/{id}${videoQuery}`,
-      '{scheme}://{host}/swf/{id}&{settings}',
-      '{scheme}://{host}/swf/video/{id}&{settings}',
-      `{scheme}://{host}/embed?video={id}${videoAltQuery}`,
-      `{scheme}://{host}/video/{id}_{slug}${videoQuery}`,
-      `{scheme}://{host}/video/{id}${videoQuery}`,
-      `{scheme}://{host}/{language}/video/{id}_{slug}${videoQuery}`,
-      `{scheme}://{host}/{language}/video/{id}${videoQuery}`,
-      `https://dai.ly/{id}${videoQuery}`,
-    ],
-  },
-  {
-    key: 'playlist',
-    main: 'https://geo.dailymotion.com/player/xpiw2.html?playlist={id}',
-    aliases: [
-      'https://geo.dailymotion.com/player.html?playlist={id}_{slug}',
-      'https://geo.dailymotion.com/player.html?playlist={id}',
-      'https://geo.dailymotion.com/player/{player}.html?playlist={id}',
-      '{scheme}://{host}/embed/playlist/{id}_{slug}',
-      '{scheme}://{host}/embed/playlist/{id}',
-      '{scheme}://{host}/embed/{language}/playlist/{id}_{slug}',
-      '{scheme}://{host}/embed/{language}/playlist/{id}',
-      '{scheme}://{host}/playlist/{id}_{slug}',
-      '{scheme}://{host}/playlist/{id}',
-      '{scheme}://{host}/{language}/playlist/{id}_{slug}',
-      '{scheme}://{host}/{language}/playlist/{id}',
-    ],
-  },
-])
-
-// A player keeps no parameter its rows do not name.
-const embedOptions = {
-  hosts: playerHosts,
-  checks: embedChecks,
-  isQueryKept: false,
-  lenient: { hostWww: true, trailingSlash: true },
-}
-
 export const dailymotion = definePlatform({
   hosts,
   feeds: defineFeedUrls('dailymotion', feeds, { checks, lenient: { trailingSlash: true } }),
   pages: definePageUrls(pages, { checks, lenient: { trailingSlash: true, textCase: true } }),
-  embeds: defineTable(embeds, embedOptions),
   favicons: defineFaviconUrls('dailymotion', favicons, { hosts: imageHosts }),
 })
