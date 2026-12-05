@@ -3,7 +3,7 @@ import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, pageRows } from '../utils/rows.js'
 
-const hosts = { exact: ['omny.fm', 'www.omny.fm'] }
+export const hosts = { exact: ['omny.fm', 'www.omny.fm'] }
 
 const feeds = feedRows([
   // Before the playlist row, so the show feed never reads as a playlist named podcast.
