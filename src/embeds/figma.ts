@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www.
@@ -21,7 +21,7 @@ const checks = { kind: isFileKind, key: alphanumericRegex }
 // `page-id` the page that holds it, `starting-point-node-id` the node a prototype's flow starts
 // from and `version-id` the version. The host answers 404 from a trailing slash and from its kind
 // in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'file',
     main: 'https://embed.figma.com/{kind}/{key}/{name}?embed-host=share{&node-id,page-id,starting-point-node-id,version-id}',

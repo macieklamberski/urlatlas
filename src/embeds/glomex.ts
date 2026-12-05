@@ -1,12 +1,12 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player names an integration, the publisher's saved player, and the playlist it plays: a
 // video's `v-` id, a playlist or a word such as `auto` that lets the integration pick. Without a
 // playlist the integration plays its own. `/integration/1/` answers 302 to the player's current
 // version, and `iframe-player.html` is the frame the loader builds at a pinned version, which
 // answers 404 once that version is gone.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'playlist',
     main: 'https://player.glomex.com/integration/1/integration.html?integrationId={integrationId}&playlistId={playlistId}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex }
@@ -7,7 +7,7 @@ const checks = { id: digitsRegex }
 // NBC News and TODAY share one player and one id space, `mmvo{digits}`, and the server reads the
 // prefix and the route words in any case. The widget and offsite routes answer 301 onto
 // `/embedded-video/mmvo{digits}`, and a video page names the video by its trailing digits.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.nbcnews.com/news/embedded-video/mmvo{id}',

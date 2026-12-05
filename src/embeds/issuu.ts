@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The retired Flash reader, under a style, a version and a viewer file of its own.
 const flashReaderUrl = 'https://static.issuu.com/webembed/viewers/{style}/{version}/{viewer}'
@@ -10,7 +10,7 @@ const flashReaderUrl = 'https://static.issuu.com/webembed/viewers/{style}/{versi
 // names the same document, with a page number behind it, and a story under it names the
 // document. The retired Flash reader named a document by `username` and `docName`, or by
 // `documentUsername` and `documentName` in an older snippet, and its page as `pageNumber`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'document',
     main: 'https://e.issuu.com/embed.html?u={publisher}&d={document}{&p}',

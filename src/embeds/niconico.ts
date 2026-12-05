@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The video player, its watch page, the legacy card and the script loader serve on these hosts.
 // Seiga, manga and news write ids the video player answers 500 for, so their hosts are left out.
@@ -15,7 +15,7 @@ const checks = { programId: /^lv\d+$/ }
 // video route is the broadcast. The video
 // player starts at `from`, in seconds. The script loader at `/thumb_watch/{id}` answers 302 to
 // `/watch/{id}/script` on the player host.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'program',
     main: 'https://live.nicovideo.jp/embed/{programId}',

@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['dev.to', 'www.dev.to'] }
 
@@ -21,7 +21,7 @@ const feeds = feedRows([
 ])
 
 // An article sits under its author, a user or an organization, so any deeper page is the owner's.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'home', main: 'https://dev.to' },
   { key: 'latest', main: 'https://dev.to/latest' },
   { key: 'tag', main: 'https://dev.to/t/{tag}{/tail*}' },

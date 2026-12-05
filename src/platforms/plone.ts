@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // A site is known only by its markup, so its feeds are built under the portal or folder URL the
 // page prints and claimed on no host. The base holds the portal's folder, the path a folder below
@@ -19,7 +19,7 @@ const feeds = feedRows([
 
 // The search page sits under the portal root, at `search` or the view name `@@search`, and its
 // query is the search feed's. The site page is the portal root itself.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'search',
     main: '{scheme}://{host}{/base*}/search{?query*}',

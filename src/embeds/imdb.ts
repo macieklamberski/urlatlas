@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player answers 302 onto its trailing slash. The retired `/videoembed/{id}` and
 // `/video/{source}/{id}/imdb/embed` answer 302 onto it, whatever the source word.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.imdb.com/video/embed/{id}/',

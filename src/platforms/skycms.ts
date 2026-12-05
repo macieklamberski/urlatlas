@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The bulletin template's icon folder, as `bip_v4`, or `bip` when branded.
@@ -18,7 +18,7 @@ const feeds = feedRows([
 // bulletin template links the list of its page feeds, and loads its icons from
 // `/cms/public/image/default/bip_v{n}/`, or `/clients/cms_{client}/image/default/bip/` when
 // branded.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'rss-list', main: '{scheme}://{host}/{pageId}/lista-kanalow-rss.html' },
   { key: 'page', main: '{scheme}://{host}/{pageId}/{slug}.html' },
   { key: 'template', main: '{scheme}://{host}/cms/public/image/default/{template}{/tail*}' },

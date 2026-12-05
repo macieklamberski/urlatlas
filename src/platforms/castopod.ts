@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // An install runs on its own domain, in the folder its stylesheet names, and is known only by its
@@ -11,7 +11,7 @@ const feeds = feedRows([{ key: 'podcast', main: '{scheme}://{host}{/base*}/@{han
 // Every page under `/@{handle}` belongs to that podcast, and a remote actor's `@user@domain` has
 // no feed here. Core prints the theme colors stylesheet in every page head, in the install's
 // folder.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'podcast',
     main: '{scheme}://{host}{/base*}/@{handle}{/tail*}',

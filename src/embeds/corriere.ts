@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
 // The retired players named a video by its feed on the widget host. The regional
@@ -13,7 +13,7 @@ const checks = { id: hexOrHyphenRegex }
 
 // `/x/{id}` and the player's route in capitals answer 301 onto the video's page, whose last
 // segment is the video. The player answers 404 with a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://video.corriere.it/video-embed/{id}',

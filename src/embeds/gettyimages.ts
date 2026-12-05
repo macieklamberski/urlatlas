@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player is the image's id behind `/embed/`, signed for one publisher in its query. The route
 // word answers in lowercase only, `/EMBED/` with 404, and the path with a trailing slash 400.
-const embeds = pageRows([{ key: 'image', main: 'https://embed.gettyimages.com/embed/{id}' }])
+const embeds = urlRows([{ key: 'image', main: 'https://embed.gettyimages.com/embed/{id}' }])
 
 // Getty signs every pair in front of `sig`, in the order written, display flags such as
 // `viewMoreLink` included: the player answers 400 to the query without one. So a player keeps its

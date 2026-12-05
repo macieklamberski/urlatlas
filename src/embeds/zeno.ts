@@ -1,12 +1,12 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // www.zeno.fm answers 301 for every path onto zeno.fm.
 const playerHosts = { exact: ['zeno.fm'] }
 
 // The widget loads the station by its slug, case included. The station page names the same
 // station.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'station',
     main: 'https://zeno.fm/player/{station}',

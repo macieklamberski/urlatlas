@@ -3,7 +3,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['pinterest.com', 'www.pinterest.com'], tenant: ['pinterest.com'] }
@@ -37,7 +37,7 @@ const feeds = feedRows([
 ])
 
 // A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
-const pages = pageRows([
+const pages = urlRows([
   // A profile's tabs are fixed routes, not boards.
   { key: 'user', main: '{scheme}://{host}/{username}/_saved{/tail*}' },
   { key: 'user', main: '{scheme}://{host}/{username}/_created{/tail*}' },

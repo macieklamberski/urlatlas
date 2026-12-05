@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The frame and the scripts serve on both hosts.
 const hosts = { exact: ['player.cnevids.com', 'player-backend.cnevids.com'] }
@@ -8,7 +8,7 @@ const hosts = { exact: ['player.cnevids.com', 'player-backend.cnevids.com'] }
 // script names a player before the video, and the oldest frame the video before the player. The
 // frame answers 200 for any id, and `embed-api.json?videoId={id}` 404 for one that names no
 // video. The route words answer only in lowercase.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://player.cnevids.com/iframe/video/{id}',

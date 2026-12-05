@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // ganjing.com and both apexes answer 301 onto www.ganjingworld.com for the same path.
@@ -13,7 +13,7 @@ const checks = { locale: isLocaleOrRegion, id: wordRegex }
 // The player answers 301 from a locale the site serves in front of its route to the bare route,
 // and 308 from a trailing slash. The video page names the same video. The route words are
 // lowercase only.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.ganjingworld.com/embed/{id}',

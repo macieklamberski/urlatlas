@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['crates.io', 'www.crates.io'] }
@@ -13,7 +13,7 @@ const feeds = feedRows([
 ])
 
 // A crate name is letters, digits, underscores and hyphens.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'crate',
     main: 'https://crates.io/crates/{crate}{/tail*}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordDotOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['rubygems.org', 'www.rubygems.org'] }
@@ -22,7 +22,7 @@ const feeds = feedRows([
 
 // A gem name is letters, digits, underscores, dots and hyphens. Every other page, the home page
 // included, links the latest gems feed.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'gem',
     main: 'https://rubygems.org/gems/{gem}{/tail*}',

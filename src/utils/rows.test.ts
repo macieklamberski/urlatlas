@@ -2,7 +2,7 @@ import { describe, expect, it } from 'bun:test'
 import { defineTable, type UrlRow } from 'urlmason'
 import type { FeedUrlRow } from '../types.js'
 import { defineFeedUrls } from './feeds.js'
-import { feedRows, pageRows } from './rows.js'
+import { feedRows, urlRows } from './rows.js'
 import { digitsRegex, wordRegex } from './urls.js'
 
 describe('feedRows', () => {
@@ -24,15 +24,15 @@ describe('feedRows', () => {
   })
 })
 
-describe('pageRows', () => {
+describe('urlRows', () => {
   it('should return the list it was given', () => {
     const value: Array<UrlRow> = [{ key: 'blog', main: 'https://example.com/{blog}' }]
 
-    expect(pageRows(value)).toBe(value)
+    expect(urlRows(value)).toBe(value)
   })
 
   it('should give a table that throws for a key the list does not hold', () => {
-    const value = pageRows([{ key: 'blog', main: 'https://example.com/{blog}' }])
+    const value = urlRows([{ key: 'blog', main: 'https://example.com/{blog}' }])
     const pages = defineTable(value)
     // @ts-expect-error: A key the list does not hold fails the typecheck too.
     const throwing = () => pages.buildUrl('profile')
@@ -41,7 +41,7 @@ describe('pageRows', () => {
   })
 
   it('should type the values of rows that check different names', () => {
-    const value = pageRows([
+    const value = urlRows([
       { key: 'user', main: 'https://example.com/{user}', checks: { user: wordRegex } },
       {
         key: 'post',

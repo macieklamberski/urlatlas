@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['ivoox.com', 'www.ivoox.com'] }
@@ -36,7 +36,7 @@ const feeds = feedRows([
 
 // A show's page ends in `_sq_f{podcastId}_{page}.html` and an episode's in
 // `_rf_{episodeId}_{page}.html`, under any slug.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'podcast',
     main: 'https://www.ivoox.com/{slug}_sq_f{podcastId}_{page}.html',

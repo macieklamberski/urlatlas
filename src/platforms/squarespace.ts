@@ -2,7 +2,7 @@ import type { UrlReadOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { readPlusAsSpace } from '../utils/values.js'
 
 const hosts = { tenant: ['squarespace.com'] }
@@ -102,7 +102,7 @@ const feeds = feedRows([
 
 // A first segment names a collection, and a category or tag page filters it by path or by query. A
 // category wins over a tag where a page names both.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{host}/{collection}/category/{category}{/tail*}' },
   { key: 'category', main: '{scheme}://{host}/{collection}{/tail*}?category={category}' },
   { key: 'tag', main: '{scheme}://{host}/{collection}/tag/{tag}{/tail*}' },

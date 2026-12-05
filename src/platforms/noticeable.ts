@@ -2,7 +2,7 @@ import { isHostOrSubdomainOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['noticeable.news'] }
 
@@ -30,7 +30,7 @@ const feeds = feedRows([
 
 // A newspage sits on a tenant host or on its own domain. Any other host of noticeable.news is the
 // platform's own. A page combining labels, `/labels/{a},{b}`, has no feed of its own.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'label', main: '{scheme}://{newspage}.{domain}/labels/{label}' },
   { key: 'newspage', main: '{scheme}://{newspage}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: isPlatformHost } },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['captivate.fm'] }
 
@@ -25,7 +25,7 @@ const feeds = feedRows([
   { key: 'private', main: 'https://private.captivate.fm/{show}/{listener}' },
 ])
 
-const pages = pageRows([{ key: 'show', main: 'https://{slug}.captivate.fm{/tail*}' }])
+const pages = urlRows([{ key: 'show', main: 'https://{slug}.captivate.fm{/tail*}' }])
 
 export const captivate = definePlatform({
   hosts,

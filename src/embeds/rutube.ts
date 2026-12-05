@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A video id is a uuid with its dashes stripped, and the player still plays the all-digit ids it
@@ -16,7 +16,7 @@ const playerAltQuery = '{&p,t,stopTime}'
 // its id off the last segment, so the private route plays the same video. `/video/embed/`,
 // `/embed/` and the playlist route answer 301 onto the player, and so do `www` and an uppercase
 // route. A video's page, and a private video's page with its key, name the same video.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: `https://rutube.ru/play/embed/{id}${playerQuery}`,

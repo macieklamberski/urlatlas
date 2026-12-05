@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Speaker Deck serves files on its own host, and no deck id holds a dot.
@@ -8,7 +8,7 @@ const checks = { id: dotlessRegex }
 // The player opens on `slide`. The legacy `/embed/{id}` frame answers 301 onto the player, and the
 // first embed code's script, `/embed/{id}.js`, names the same deck. www answers 302 onto the bare
 // host.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'deck',
     main: 'https://speakerdeck.com/player/{id}{?slide}',

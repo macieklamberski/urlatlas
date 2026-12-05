@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['postype.com', 'www.postype.com'], tenant: ['postype.com'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
 
 // A channel's own page, and under it a post or a tab of the channel. A channel also sits on its own
 // subdomain.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'channel', main: 'https://www.postype.com/@{channel}' },
   { key: 'post', main: 'https://www.postype.com/@{channel}{/tail*}' },
   { key: 'subdomain', main: '{scheme}://{channel}.{domain}{/tail*}' },

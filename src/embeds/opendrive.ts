@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The embed dialog writes the audio player as `/player/{id}`. `/listen/{id}` is the older route,
 // which answers 302 onto `/player/{id}` with the same id. `web.opendrive.com` and the apex serve
 // the files themselves, so the rows write `www.opendrive.com`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'file',
     main: 'https://www.opendrive.com/player/{id}',

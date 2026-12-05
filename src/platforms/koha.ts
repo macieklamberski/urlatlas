@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['kohacatalog.com'] }
@@ -52,7 +52,7 @@ const feeds = feedRows([
 
 // Every OPAC page is a script under `/cgi-bin/koha/`, as `opac-main.pl` or `opac-detail.pl`. A
 // search page's paging, sort and format stay out of its query, as Koha's feed link drops them.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'search',
     main: '{scheme}://{host}{/base*}/cgi-bin/koha/opac-search.pl{?count,format,offset,sort_by,query*}',

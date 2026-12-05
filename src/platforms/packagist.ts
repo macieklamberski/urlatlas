@@ -2,7 +2,7 @@ import { endsWithAnyOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['packagist.org'] }
 
@@ -77,7 +77,7 @@ const feeds = feedRows([
 ])
 
 // Every page other than a package's, a vendor's and the extensions advertises the site-wide feeds.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'package',
     main: 'https://packagist.org/packages/{vendor}/{name}{/tail*}',

@@ -3,7 +3,7 @@ import type { UrlValues } from 'urlmason'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['mail-archive.com', 'www.mail-archive.com'] }
 
@@ -25,7 +25,7 @@ const decodeAtSign = (values: UrlValues): UrlValues => {
   return isString(list) ? { ...values, list: list.replaceAll('%40', '@') } : values
 }
 
-const pages = pageRows([{ key: 'list', main: '{scheme}://{host}/{list}{/tail*}' }])
+const pages = urlRows([{ key: 'list', main: '{scheme}://{host}/{list}{/tail*}' }])
 
 export const mailArchive = definePlatform({
   hosts,

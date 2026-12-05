@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // The locale tells a localized route from a bare one, and an activity id is hex, which keeps
@@ -12,7 +12,7 @@ const checks = { locale: isLocaleOrRegion, id: hexRegex }
 // activity and the third a check the server validates, so it plays only as written and serves no
 // locale. An id with a query glued on by an ampersand names the same activity. `templateId` picks
 // the game the activity is played as, over the one the activity stores.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'activity',
     main: 'https://wordwall.net/embed/play/{idStart}/{idEnd}/{check}{?templateId}',

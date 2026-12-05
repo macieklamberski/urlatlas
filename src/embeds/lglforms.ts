@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The loader script `{key}.js` writes the form page in a frame, with the host page's address in
 // `origin`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'form',
     main: 'https://secure.lglforms.com/form_engine/s/{key}',

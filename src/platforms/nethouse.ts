@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['nethouse.ru', 'nethouse.me'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'articles', main: '{scheme}://{host}/articles/rss' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{host}{/tail*}' },
 ])

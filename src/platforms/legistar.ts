@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, hexOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['legistar.com'] }
@@ -24,7 +24,7 @@ const feeds = feedRows([
 
 // A detail page sits at the site's root and names its record by id and GUID. Feed.ashx answers 410
 // to an id without its own GUID, so a page is read only with both.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'legislation', main: '{scheme}://{host}/LegislationDetail.aspx?ID={id}&GUID={guid}' },
   { key: 'meeting', main: '{scheme}://{host}/MeetingDetail.aspx?ID={id}&GUID={guid}' },
 ])

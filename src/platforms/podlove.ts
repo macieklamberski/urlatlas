@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // Podlove Podcast Publisher is a WordPress plugin, so a podcast sits on any domain and in any
 // folder, and nothing in its URL names the plugin. Each feed takes the slug its owner sets, and the
@@ -14,7 +14,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = urlRows([])
 
 export const podlove = definePlatform({
   feeds: defineFeedUrls('podlove', feeds, { lenient: { trailingSlash: true } }),

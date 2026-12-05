@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['write.as', 'www.write.as'] }
@@ -14,7 +14,7 @@ const feeds = feedRows([
   { key: 'blog', main: 'https://write.as/{username}/feed/' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: 'https://write.as/{username}/tag:{tag}{/tail*}' },
   { key: 'blog', main: 'https://write.as/{username}{/tail*}' },
 ])

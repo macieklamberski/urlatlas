@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['paragraph.com', 'www.paragraph.com'] }
 
@@ -21,7 +21,7 @@ const feeds = feedRows([
   { key: 'blog', main: 'https://api.paragraph.com/blogs/rss/@{username}' },
 ])
 
-const pages = pageRows([{ key: 'blog', main: 'https://paragraph.com/@{username}{/tail*}' }])
+const pages = urlRows([{ key: 'blog', main: 'https://paragraph.com/@{username}{/tail*}' }])
 
 export const paragraph = definePlatform({
   hosts,

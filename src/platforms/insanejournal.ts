@@ -2,7 +2,7 @@ import { isAnyOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 // The hosts that name a journal by the first path segment, so a feed there sits under that name.
@@ -191,7 +191,7 @@ const feeds = feedRows([
 // `/community/`. The asylums, feeds and users hosts name the asylum, the syndicated feed or the
 // journal by the first segment, and any other subdomain is a journal's own host. A tag page names
 // its tag after the journal.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'pathJournal',
     main: 'https://www.insanejournal.com/users/{journal}/tag/{tag}{/tail*}',

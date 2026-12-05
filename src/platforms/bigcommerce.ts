@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { positiveIntegerRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['mybigcommerce.com'] }
@@ -218,7 +218,7 @@ const feeds = feedRows([
 ])
 
 // A store runs on its own domain, and its search page names the query.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'search', main: '{scheme}://{host}/search.php?search_query={query}' },
 ])
 

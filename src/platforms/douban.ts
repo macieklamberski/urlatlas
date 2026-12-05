@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -39,7 +39,7 @@ const feeds = feedRows([
   { key: 'popular-reviews', main: 'https://www.douban.com/feed/review/best' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: '{scheme}://{host}/people/{username}{/tail*}' },
   { key: 'subject', main: '{scheme}://{host}/subject/{subjectId}{/tail*}' },
   { key: 'home', main: '{scheme}://{host}' },

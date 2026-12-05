@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Wakelet's embed dialog frames a collection in its `list` layout. The `grid` layout and the frame
 // with no layout show the same collection, and so does the collection's page, which `www` answers
 // 302 onto. The player answers 404 for its route words in capitals and behind a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'collection',
     main: 'https://embed.wakelet.com/wakes/{wakeId}/list',

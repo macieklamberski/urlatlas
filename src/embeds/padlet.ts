@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A board id is letters and digits, which ends it at the last hyphen of a board page's slug and
@@ -8,7 +8,7 @@ const checks = { boardId: alphanumericRegex }
 
 // Padlet's share code frames a board on `/embed/{id}`. The older preview form renders the same
 // board, and the board page, which refuses framing, names it behind its slug's last hyphen.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'board',
     main: 'https://padlet.com/embed/{boardId}',

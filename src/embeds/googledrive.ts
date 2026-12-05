@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `docs.google.com` serves the same file frame on the same routes, the spelling Drive wrote before
@@ -16,7 +16,7 @@ const fileQuery = '{?resourcekey}'
 // `x-frame-options: SAMEORIGIN`, and a bare `/file/d/{id}`, with or without its slash, redirects
 // to `/edit`. A Workspace prefix, `/a/{workspace}/`, only picks the sign-in and serves the same
 // file. The route words answer 404 in capitals and behind a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'file',
     main: `https://drive.google.com/file/d/{id}/preview${fileQuery}`,

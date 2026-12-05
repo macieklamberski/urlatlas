@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The uid is `{id}-{slug}`, and both halves pick the item: a wrong slug answers 404. The route
 // word answers 404 in capitals, and a trailing slash serves the same player. The retired
 // `magic.piktochart.com` answers 301 to the player.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'infographic',
     main: 'https://create.piktochart.com/embed/{uid}',

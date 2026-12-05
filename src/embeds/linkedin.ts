@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The frame names a post by its urn, a share, activity or ugcPost urn alike, escaped colons
 // included, and the post page names it the same way. The route words answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'post',
     main: 'https://www.linkedin.com/embed/feed/update/{urn}',

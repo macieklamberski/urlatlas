@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
 // A repository runs on its own domain and is known only by its marker, so its feeds are built
@@ -141,7 +141,7 @@ const feeds = feedRows([
 
 // The Angular UI names a collection or community by its id, which is hex digits and hyphens.
 // Every other page is the site's.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'collection',
     main: '{scheme}://{host}{/base*}/collections/{uuid}{/tail*}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `sway.com` serves the same player, and `sway.office.com` answers 301 onto `sway.cloud.microsoft`
 // with the path kept.
@@ -7,7 +7,7 @@ const hosts = { exact: ['sway.cloud.microsoft', 'sway.com', 'sway.office.com'] }
 
 // The embed dialog writes the player as `/s/{id}/embed`. The presentation's page is `/{id}`, and
 // `/s/{id}` answers 404. The ids are case-sensitive, and the route words answer in any case.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'presentation',
     main: 'https://sway.cloud.microsoft/s/{id}/embed',

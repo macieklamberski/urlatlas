@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A forum of any domain is known only by its marker, so its feeds are built here but not claimed.
@@ -23,7 +23,7 @@ const feeds = feedRows([
 
 // A board page names its board and the first topic it lists, as `?board=11.0`. The forum's script
 // url is its folder, and a guest without cookies gets it with a `PHPSESSID` query appended.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'board',
     main: '{scheme}://{host}{/base*}?board={board}.{start}',

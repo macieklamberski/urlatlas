@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A publication serves its notes on its own label, as `biz.note.com`.
 const publicationHosts = { tenant: ['note.com'] }
@@ -7,7 +7,7 @@ const publicationHosts = { tenant: ['note.com'] }
 // The player is `/embed/notes/{note}`, and answers 200 with an empty shell for a made-up id. A
 // note's page, under its author or its publication, and `/notes/{note}`, which answers 301 to the
 // author's page, name the same note. note.mu answers 301 to the same path on note.com.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'note',
     main: 'https://note.com/embed/notes/{note}',

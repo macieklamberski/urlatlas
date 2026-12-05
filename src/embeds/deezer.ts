@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex, language: isLocaleOrRegion }
@@ -12,7 +12,7 @@ const checks = { id: digitsRegex, language: isLocaleOrRegion }
 // onto the plugin player. The Flash players answer 404 today, and old posts still carry them: three
 // name a track through `idSong`, and two a playlist through `path` or `pid`. An artist's widget
 // shows nothing, so no row names one.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'track',
     main: 'https://widget.deezer.com/widget/dark/track/{id}',

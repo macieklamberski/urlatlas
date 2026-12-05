@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `alpha` is the retired Scratch 2.0 host, which no longer resolves, and its project ids are the
 // main site's. The subdomains `assets`, `cdn2` and `uploads` serve files, so only the page hosts
@@ -9,7 +9,7 @@ const playerHosts = { exact: ['scratch.mit.edu', 'alpha.scratch.mit.edu'] }
 // The player answers the same shell for any id, and the project API names the id. The legacy
 // `/projects/embed/{id}/` answers 301 onto the player. The project's page, its editor and its
 // fullscreen view name the same project, and refuse framing.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'project',
     main: 'https://scratch.mit.edu/projects/{id}/embed',

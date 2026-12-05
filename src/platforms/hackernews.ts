@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['news.ycombinator.com'] }
 
@@ -12,7 +12,7 @@ const feeds = feedRows([
   { key: 'front-full', main: 'https://news.ycombinator.com/bigrss' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'show',
     main: 'https://news.ycombinator.com/show',

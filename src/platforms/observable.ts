@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['observablehq.com', 'www.observablehq.com'] }
 
@@ -18,7 +18,7 @@ const feeds = feedRows([
 
 // /recent redirects to /public?sort=publish_time and /trending to /public. A collection's live
 // address carries a `-` segment.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'recent',
     main: 'https://observablehq.com/recent',

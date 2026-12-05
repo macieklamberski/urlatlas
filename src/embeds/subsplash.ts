@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 // An app key of the retired route starts with a plus, as `+754a`.
@@ -12,7 +12,7 @@ const checks = { code: wordRegex, app: appKeyRegex }
 // item's page names the same item. The retired app route answers 301 onto the org's player, and the
 // app key does not map to the org offline, so its row keeps it. Its lightbox answers 301 onto the
 // item's page.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'media',
     main: 'https://subsplash.com/u/{org}/media/embed/d/{code}{?t}',

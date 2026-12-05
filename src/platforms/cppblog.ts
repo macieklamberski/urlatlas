@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['cppblog.com', 'www.cppblog.com'] }
@@ -27,7 +27,7 @@ const feeds = feedRows([
 
 // A category or favorites list page names its list before `.html`. Any other page under a blog
 // is the blog's.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: 'http://www.cppblog.com/{username}/category/{categoryId}.html{/tail*}' },
   { key: 'favorite', main: 'http://www.cppblog.com/{username}/favorite/{favoriteId}.html{/tail*}' },
   { key: 'blog', main: 'http://www.cppblog.com/{username}{/tail*}' },

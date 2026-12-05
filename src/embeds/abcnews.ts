@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `abcnews.go.com` is the host the embed snippet wrote for years, and it answers 301 onto
@@ -12,7 +12,7 @@ const checks = { id: digitsRegex }
 
 // The site's own script builds the player as `abcnews.com/video/embed?id={id}`. The clip's page
 // names the same clip, and a page under a section with a slug answers 301 onto it.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://abcnews.com/video/embed?id={id}',

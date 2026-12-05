@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A doc published to the web is framed on `/pub` by its publish token under `/d/e/`, or by its
 // Drive id, and `embedded` drops the published-by header and footer. The retired
@@ -12,7 +12,7 @@ const headingRegex = /^h\.\w+$/
 
 const checks = { heading: headingRegex }
 
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'published',
     main: 'https://docs.google.com/document/d/e/{token}/pub{?embedded}#{heading}',

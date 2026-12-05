@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // A site runs on its own domain and is known only by its marker, so its feeds are built here but
 // not claimed. The Pages feed of new and updated pages is site-wide, for the home page and content
@@ -20,7 +20,7 @@ const feeds = feedRows([
 ])
 
 // Every site loads its layout scripts from this folder.
-const pages = pageRows([{ key: 'asset', main: '{scheme}://{host}/Areas/Layout/Assets{/tail*}' }])
+const pages = urlRows([{ key: 'asset', main: '{scheme}://{host}/Areas/Layout/Assets{/tail*}' }])
 
 export const civicplus = definePlatform({
   feeds: defineFeedUrls('civicplus', feeds),

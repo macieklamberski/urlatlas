@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['zenn.dev', 'www.zenn.dev'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
 ])
 
 // A second segment under a user is one of their articles, books or scraps.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'topic', main: 'https://zenn.dev/topics/{topic}{/tail*}' },
   { key: 'publication', main: 'https://zenn.dev/p/{publication}{/tail*}' },
   { key: 'home', main: 'https://zenn.dev' },

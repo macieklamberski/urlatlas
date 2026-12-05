@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['viabloga.com'] }
@@ -26,7 +26,7 @@ const feeds = feedRows([
   { key: 'category', main: '{scheme}://{host}/{category}_full.xml', format: 'rss' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{host}/{category}.shtml' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])

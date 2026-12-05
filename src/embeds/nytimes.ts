@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `static01.nyt.com` answers 301 onto `www.nytimes.com` on the same path, and
 // `graphics8.nytimes.com` carried the player in older posts.
@@ -9,7 +9,7 @@ const playerHosts = {
 
 // The Brightcove-era `bcvideo` player names the video the way the current player does, and the
 // current player plays its ids.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.nytimes.com/video/players/offsite/index.html?videoId={id}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { album: digitsRegex, track: digitsRegex, start: digitsRegex }
@@ -13,7 +13,7 @@ const layout = 'size=large/tracklist=false/artwork=small/'
 
 // Read in the order written, so a list of signed tracks the track row refuses reads as the album.
 // The video player names a track only, and answers 404 for an album.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'track',
     main: `${player}/album={album}/${layout}track={track}/`,

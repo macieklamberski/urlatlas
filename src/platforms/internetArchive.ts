@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { noLeadingAtRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['archive.org', 'www.archive.org'] }
@@ -42,7 +42,7 @@ const feeds = feedRows([
 
 // An account is `/details/@{user}` and a collection `/details/{collection}`, with nothing behind
 // it. A `sin` search runs over full text, captions or captures, which the search feed does not.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'account', main: 'https://archive.org/details/@{user}{/tail*}' },
   {
     key: 'collection',

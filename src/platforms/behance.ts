@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['behance.net', 'www.behance.net'] }
@@ -14,7 +14,7 @@ const feeds = feedRows([
 // A site route reads as the home page before a user of its name does: a search page shares the tab
 // names, as /search/projects. A profile tab names its user, and every other page reads as the
 // home page.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'home',
     main: 'https://www.behance.net/galleries',

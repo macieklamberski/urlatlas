@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // NodeBB is self-hosted and known only by its headers, so nothing in a feed URL names it and the
@@ -15,7 +15,7 @@ const feeds = feedRows([
 
 // A topic and a category are named by their id, digits, under the forum root. Every other page is
 // the forum's.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'topic',
     main: '{scheme}://{host}{/base*}/category/{categoryId}/topic/{topicId}{/tail*}',

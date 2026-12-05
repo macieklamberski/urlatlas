@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['podigee.io'] }
 
@@ -20,7 +20,7 @@ const feeds = feedRows([
   { key: 'feed-encoding', main: '{scheme}://{host}/feeds/{feed}/vorbis' },
 ])
 
-const pages = pageRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
+const pages = urlRows([{ key: 'podcast', main: '{scheme}://{host}{/tail*}' }])
 
 export const podigee = definePlatform({
   hosts,

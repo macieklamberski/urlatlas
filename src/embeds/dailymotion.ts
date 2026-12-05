@@ -1,7 +1,7 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
 import { videoIdRegex } from '../platforms/dailymotion.js'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The embed route serves on each country host. Listed one by one: dailymotion.de is no
 // Dailymotion host. The kids, beta, yacast, betaplayer and openvideo hosts served the player
@@ -35,7 +35,7 @@ const videoAltQuery = '{&startTime,loop,playlist}'
 // anywhere. The video rows sit above the playlist rows, so a video inside a playlist is a video.
 // A video or playlist page plays the same video in a frame, and `dai.ly` answers 301 to the video
 // page. A two- or three-letter language in front of the route names the same video.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: `https://geo.dailymotion.com/player/xpiw2.html?video={id}${videoAltQuery}`,

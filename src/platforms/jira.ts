@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['atlassian.net'] }
@@ -35,7 +35,7 @@ const feeds = feedRows([
 // Center install sits under a context path, so its pages are read in any folder. An issue or a
 // project sits up to three segments behind the folder, as `/jira/software/c/projects/{key}`, and a
 // Bitbucket project's `/repos` is no Jira page.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'cloud', main: '{scheme}://{tenant}.{domain}{/tail*}' },
   { key: 'confluence', main: '{scheme}://{host}{/base*}/wiki{/tail*}' },
   {

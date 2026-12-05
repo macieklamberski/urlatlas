@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordDotOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['pypi.org', 'www.pypi.org'] }
@@ -13,7 +13,7 @@ const feeds = feedRows([
 ])
 
 // A project name is letters, digits, dots, underscores and hyphens.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'project',
     main: 'https://pypi.org/project/{project}{/tail*}',

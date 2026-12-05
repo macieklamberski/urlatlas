@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['theduckwebcomics.com', 'www.theduckwebcomics.com'] }
@@ -13,7 +13,7 @@ const checks = { comic: wordRegex }
 // entries.
 const feeds = feedRows([{ key: 'comic', main: '{scheme}://{host}/{comic}/rss/' }])
 
-const pages = pageRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}' }])
+const pages = urlRows([{ key: 'comic', main: '{scheme}://{host}/{comic}{/tail*}' }])
 
 export const duckWebcomics = definePlatform({
   hosts,

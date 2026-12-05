@@ -9,7 +9,7 @@ import {
 import { defineFeedUrls } from './feeds.js'
 import { definePageUrls } from './pages.js'
 import { definePlatform } from './platforms.js'
-import { faviconRows, feedRows, pageRows } from './rows.js'
+import { faviconRows, feedRows, urlRows } from './rows.js'
 
 const favicons = defineFaviconUrls(
   'example',
@@ -319,12 +319,12 @@ describe('getMainFaviconUrlOfTables', () => {
 describe('getMainFaviconUrl', () => {
   const platform = definePlatform({
     feeds: defineFeedUrls('example', feedRows([])),
-    pages: definePageUrls(pageRows([])),
+    pages: definePageUrls(urlRows([])),
     favicons,
   })
   const platformWithoutFavicons = definePlatform({
     feeds: defineFeedUrls('other', feedRows([])),
-    pages: definePageUrls(pageRows([])),
+    pages: definePageUrls(urlRows([])),
   })
 
   it('should take the main URL from the favicon table of a platform', () => {

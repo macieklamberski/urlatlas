@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An account index, `/u/{account}/`, only picks the sign-in and serves the same sheet.
@@ -17,7 +17,7 @@ const chartQuery = '{?oid}'
 // it is shared. `/edit` draws the editor's chrome, and a bare `/spreadsheets/d/{id}` redirects to
 // it, so both frame on `/preview`, where the tab a fragment names stays. The route words answer
 // 404 in capitals and with a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'sheet',
     main: `https://docs.google.com/spreadsheets/d/e/{publishedId}/pubhtml/sheet${sheetQuery}`,

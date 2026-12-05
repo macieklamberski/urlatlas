@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['journals.openedition.org'] }
@@ -56,7 +56,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/tail*}' }])
+const pages = urlRows([{ key: 'journal', main: '{scheme}://{host}/{journal}{/tail*}' }])
 
 export const openedition = definePlatform({
   hosts,

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The static host's Flash players sat under a version folder, as `v1.0.0080`, and the video
 // players among them are named `player.swf` or end in it, as `qplayer.swf`.
@@ -12,7 +12,7 @@ const checks = { version: versionRegex, player: flashPlayerRegex }
 // matches its route word in lowercase only, and serves the same shell with a trailing slash. The
 // retired Flash players carried the same id: `player.php` answers 302 to a Flash file that names
 // it in `VideoIDS`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://player.youku.com/embed/{id}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['w.atwiki.jp'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'new-pages', main: 'https://w.atwiki.jp/{wiki}/rss10_new.xml', format: 'rdf' },
 ])
 
-const pages = pageRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}{/tail*}' }])
+const pages = urlRows([{ key: 'wiki', main: 'https://w.atwiki.jp/{wiki}{/tail*}' }])
 
 export const atwiki = definePlatform({
   hosts,

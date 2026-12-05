@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A board script or a rewritten page is a file, named with a dot.
@@ -29,7 +29,7 @@ const feeds = feedRows([
 // Every MyBB script sits in the board's folder, so a page's directory is the folder. A forum page
 // names its forum in `fid` or in its search engine friendly name. A thread page names no forum,
 // and its breadcrumb links it.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'forum',
     main: '{scheme}://{host}{/base*}/forumdisplay.php?fid={forumId}',

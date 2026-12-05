@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // lore.kernel.org answers a page request from a browser user agent with an Anubis challenge, and
 // from curl with 403, while its feeds still answer.
@@ -32,7 +32,7 @@ const feeds = feedRows([
 // An inbox on lore.kernel.org is its first segment. Elsewhere an inbox can sit at any depth, and
 // the caller passes its path as the folder. Every page links the inbox's help page, which names
 // that folder.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'message', main: 'https://lore.kernel.org/{inbox}/{messageId}{/tail*}' },
   { key: 'inbox', main: 'https://lore.kernel.org/{inbox}{/tail*}' },
   { key: 'help', main: '{scheme}://{host}{/base*}/_/text/help{/tail*}' },

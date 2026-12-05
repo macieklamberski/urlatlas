@@ -2,7 +2,7 @@ import { isHostOrSubdomainOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // Wix Studio serves its free sites the same way, under a path on `{account}.wixstudio.com`.
 const hosts = { tenant: ['wixsite.com', 'wixstudio.com'] }
@@ -27,7 +27,7 @@ const feeds = feedRows([
 
 // A free site lives under a path on its account host, whose root answers 404. A site on its own
 // domain is read only on any host, and its feed sits at the root whatever the path.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'freeSite', main: '{scheme}://{account}.{domain}/{site}{/tail*}' },
   // Every site loads its scripts from static.parastorage.com, on a custom domain too.
   { key: 'asset', main: '{scheme}://static.parastorage.com{/tail*}' },

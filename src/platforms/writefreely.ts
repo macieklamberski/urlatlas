@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An instance on any host is known only by its markup, which a feed URL does not carry, so the
@@ -18,7 +18,7 @@ const feeds = feedRows([
 // A first segment names a blog, and a single-user instance serves its tag, language, page and
 // archive routes at the root. An instance is read under its origin, and its stylesheet sits at the
 // instance root.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'stylesheet', main: '{scheme}://{host}{/base*}/css/write.css' },
   { key: 'tag', main: '{scheme}://{host}{/base*}/tag:{tag}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}{/base*}/lang:{lang}{/tail*}' },

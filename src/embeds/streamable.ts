@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player answers 404 for its route word in capitals and from a trailing slash, and 301 from
 // `www`. `loop` turns looping off and `t` seeks, in seconds. The oEmbed frame `/o/{id}`, the share
 // route, whose token plays the video whatever it holds, and the watch page name the same video.
 // An MLB clip plays on `/m/{slug}` under the slug of its page on mlb.com.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://streamable.com/e/{id}{?loop,t}',

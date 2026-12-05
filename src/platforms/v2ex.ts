@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['www.v2ex.com', 'v2ex.com'] }
 
@@ -13,7 +13,7 @@ const feeds = feedRows([
 ])
 
 // The home page narrows to a tab by the `tab` query, on any path no row above reads.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'node', main: 'https://www.v2ex.com/go/{node}{/tail*}' },
   { key: 'member', main: 'https://www.v2ex.com/member/{username}{/tail*}' },
   { key: 'tab', main: 'https://www.v2ex.com{/tail*}?tab={tab}' },

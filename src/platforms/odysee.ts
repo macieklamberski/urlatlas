@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['odysee.com', 'www.odysee.com'] }
@@ -22,7 +22,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'channel', main: 'https://odysee.com/@{name}:{claimId}{/tail*}' },
   { key: 'channel', main: 'https://odysee.com/@{name}{/tail*}' },
 ])

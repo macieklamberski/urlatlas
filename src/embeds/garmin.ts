@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The activity player is `/embed/activity/{id}`. The spellings publishers pasted, under `/modern/`
 // and `/app/` and with the route words swapped, answer 301 or 302 onto it or onto Garmin's sign-in,
 // and the activity's page under `/app/`, `/modern/` or neither names the same activity. The host
 // answers 308 from a trailing slash and 404 from its route words in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'activity',
     main: 'https://connect.garmin.com/embed/activity/{id}',

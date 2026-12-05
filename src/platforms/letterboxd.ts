@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['letterboxd.com', 'www.letterboxd.com'] }
@@ -19,7 +19,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'journal', main: 'https://letterboxd.com/journal{/tail*}' },
   { key: 'member', main: 'https://letterboxd.com/{username}{/tail*}' },
   // A films page reads as its member's page, and carries the member's avatar.

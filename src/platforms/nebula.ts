@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['nebula.tv', 'www.nebula.tv'] }
 
@@ -23,7 +23,7 @@ const feeds = feedRows([
 
 // The root and /videos redirect to /explore, the videos of every channel, which a `category` query
 // narrows. Any other first segment names a channel.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'explore',
     main: 'https://nebula.tv/explore{/tail*}?category={category}',

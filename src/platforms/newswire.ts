@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { alphanumericOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['newswire.com'] }
@@ -22,7 +22,7 @@ const feeds = feedRows([
 
 // A newsroom lists its items by beat, named in letters, digits and hyphens, and by content type,
 // each the last segment of its feed. Any other page is the newsroom's.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'beat',
     main: '{scheme}://{newsroom}.{domain}/browse/beat/{beat}',

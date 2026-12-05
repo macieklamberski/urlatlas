@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // An account's own domain serves its books at the root. A book there can live on that domain
 // alone, so the main URL keeps it.
@@ -11,7 +11,7 @@ const customHosts = { tenant: ['aflip.in', 'hflip.co'] }
 // apex. An account's domain serves its books the same way, answers 301 off to the publisher's site
 // for a name it does not hold, and 301 from `http` to `https`. The viewer opens on the page a
 // `#page/` fragment names.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'flipbook',
     main: 'https://heyzine.com/flip-book/{name}#page/{page}',

@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['ameblo.jp', 'www.ameblo.jp'] }
 
@@ -30,7 +30,7 @@ const feeds = feedRows([
 ])
 
 // An embed route names the blog behind the route, as a reblog card and an image page do.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'blog', main: '{scheme}://{host}/s/embed/reblog-card/{username}/entry-{entry}.html' },
   { key: 'blog', main: '{scheme}://{host}/p/embed/{username}/image-{image}.html' },
   { key: 'blog', main: '{scheme}://{host}/{username}{/tail*}' },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['svbtle.com'] }
 
@@ -11,7 +11,7 @@ const feeds = feedRows([{ key: 'posts', main: '{scheme}://{host}/feed' }])
 
 // `www.svbtle.com/feed` answers 200 with an HTML page, and `svbtle.com/{user}/feed` does not exist,
 // so the platform's own site is no blog.
-const pages = pageRows([{ key: 'platform', main: 'https://svbtle.com{/tail*}' }])
+const pages = urlRows([{ key: 'platform', main: 'https://svbtle.com{/tail*}' }])
 
 export const svbtle = definePlatform({
   hosts,

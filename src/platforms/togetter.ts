@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['togetter.com', 'www.togetter.com'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: 'https://togetter.com/id/{username}{/tail*}' },
   { key: 'recent', main: 'https://togetter.com/recent{/tail*}' },
   { key: 'home', main: 'https://togetter.com{/tail*}' },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['mypage.syosetu.com'] }
@@ -14,7 +14,7 @@ const feeds = feedRows([
   { key: 'all-novels', main: 'https://api.syosetu.com/allnovel.Atom' },
 ])
 
-const pages = pageRows([{ key: 'writer', main: 'https://mypage.syosetu.com/{writerId}{/tail*}' }])
+const pages = urlRows([{ key: 'writer', main: 'https://mypage.syosetu.com/{writerId}{/tail*}' }])
 
 export const syosetu = definePlatform({
   hosts,

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The apex answers 301 onto `www`, and `secure-embed.rtve.es` serves the same player.
 const playerHosts = { exact: ['www.rtve.es', 'secure-embed.rtve.es'] }
@@ -10,7 +10,7 @@ const playerHosts = { exact: ['www.rtve.es', 'secure-embed.rtve.es'] }
 // `assetID` or path, and the FLVPlayer named an audio in its `nielsen` beacon beside the audio
 // config. The route words answer 404 in capitals, and a path without its trailing slash answers
 // 308 onto the slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.rtve.es/drmn/embed/video/{id}/',

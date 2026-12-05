@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['ocnk.net'] }
 
@@ -12,7 +12,7 @@ const feeds = feedRows([{ key: 'products', main: '{scheme}://{host}/rss/rss.php'
 
 // A shop sits on a tenant host or on its own domain. Any other host of ocnk.net is the platform's
 // own.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'shop', main: '{scheme}://{shop}.{domain}{/tail*}' },
   // Every shop template loads the cart script from its `/res/{template}/js/` folder, on its own
   // domain too: `ocnk.js` in the PC templates, `pack/ocnk-min.js` in the responsive ones.

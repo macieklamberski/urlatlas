@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Every publisher plays its videos on its own `customer-{code}` label.
 const accountHosts = { tenant: ['cloudflarestream.com'] }
@@ -9,7 +9,7 @@ const accountHosts = { tenant: ['cloudflarestream.com'] }
 // player on iframe.videodelivery.net plays every account's video by its id alone, as do its
 // iframe.cloudflarestream.com spelling, the bare host's `/iframe` route and the watch pages. The
 // loader script names the video in `video`, and builds the shared player from it.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://{host}/{videoId}/iframe{?startTime,loop}',

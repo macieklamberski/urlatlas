@@ -2,7 +2,7 @@ import { isAnyOf, isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['estranky.cz', 'estranky.sk'] }
 
@@ -74,7 +74,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/tail*}', checks: { host: assetHostRegex } },
   { key: 'site', main: '{scheme}://{site}.{domain}{/tail*}' },
   { key: 'platform', main: '{scheme}://{host}{/tail*}', checks: { host: isPlatformHost } },

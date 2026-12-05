@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `3cat.cat` serves the players since the 3Cat rebrand. `ccma.cat` and `tv3.cat` answer 301 from
 // every player and page route onto it, with the same id.
@@ -8,7 +8,7 @@ const playerHosts = { exact: ['3cat.cat', 'ccma.cat', 'tv3.cat'] }
 // The player answers 308 onto its trailing slash. The frame from before the rebrand, its Super3
 // spelling, which answers 301 onto the `sx3` skin, and a video's page on each host name the same
 // video, and the video player plays a Super3 id. The route words are lowercase only.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.3cat.cat/3cat/video/{id}/embed/',

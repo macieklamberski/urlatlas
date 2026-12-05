@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['ning.com'] }
 
@@ -216,7 +216,7 @@ const feeds = feedRows([
 ])
 
 // A network sits on a Ning host or on its own domain, so its pages are read under the origin.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'topic', main: '{scheme}://{host}/group/{group}/forum/topics/{topic}' },
   { key: 'topic', main: '{scheme}://{host}/forum/topics/{topic}' },
   { key: 'group', main: '{scheme}://{host}/group/{group}{/tail*}' },

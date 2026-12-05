@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['a.hatena.ne.jp'] }
 
@@ -18,7 +18,7 @@ const feeds = feedRows([
 
 // The simple view, the feed, the OPML and the paged views are pages of the whole antenna. A page
 // of one group names it in `gid`.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'group', main: 'https://a.hatena.ne.jp/{username}{/tail*}?gid={groupId}' },
   { key: 'antenna', main: 'https://a.hatena.ne.jp/{username}{/tail*}' },
 ])

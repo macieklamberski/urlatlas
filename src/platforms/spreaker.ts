@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['spreaker.com', 'www.spreaker.com'] }
@@ -20,7 +20,7 @@ const feeds = feedRows([
 ])
 
 // `/show/{showId}` answers 301 to the show's page, which ends its slug with the show id.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'show', main: 'https://www.spreaker.com/show/{showId}{/tail*}' },
   {
     key: 'show',

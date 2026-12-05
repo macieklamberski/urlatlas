@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['sourceforge.net', 'www.sourceforge.net'] }
 
@@ -155,7 +155,7 @@ const feeds = feedRows([
 // A project page sits under `/projects/{project}` or `/p/{project}`. A files page names its folder
 // path, which the folder feed takes whole, a discussion page its forum and thread, and a tool page
 // its tool and the page one segment below it. A deeper path, as a code tree, names the tool alone.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'files', main: '{scheme}://{host}/projects/{project}/files/{+path}/' },
   { key: 'project', main: '{scheme}://{host}/projects/{project}{/tail*}' },
   {
