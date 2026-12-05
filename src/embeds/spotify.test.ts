@@ -1,0 +1,170 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { spotify } from './spotify.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+    'track',
+    { id: '4cOdK2wGLETKBW3PvgPWqT' },
+  ],
+  [
+    'https://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
+    'album',
+    { id: '1DFixLWuPkv3KT3TnV35m3' },
+  ],
+  [
+    'https://open.spotify.com/embed/playlist/2QyFr1UfIduAkWZI0A5fnC',
+    'playlist',
+    { id: '2QyFr1UfIduAkWZI0A5fnC' },
+  ],
+  [
+    'https://open.spotify.com/embed/artist/0OdUWJ0sBjDrqHygGUXeCF',
+    'artist',
+    { id: '0OdUWJ0sBjDrqHygGUXeCF' },
+  ],
+  [
+    'https://open.spotify.com/embed/show/4rOoJ6Egrf8K2IrywzwOMk/video',
+    'show',
+    { id: '4rOoJ6Egrf8K2IrywzwOMk' },
+  ],
+  [
+    'https://open.spotify.com/embed/episode/3NWIdbGMrQNgbTSVAGUXTA?t=919492',
+    'episode',
+    { id: '3NWIdbGMrQNgbTSVAGUXTA', t: '919492' },
+  ],
+  [
+    'https://open.spotify.com/embed-podcast/episode/3POP8fAw3I2qhiIWIJEUNr',
+    'episode',
+    { id: '3POP8fAw3I2qhiIWIJEUNr' },
+  ],
+  [
+    'https://open.spotify.com/intl-fr/track/4cOdK2wGLETKBW3PvgPWqT',
+    'track',
+    { language: 'fr', id: '4cOdK2wGLETKBW3PvgPWqT' },
+  ],
+  [
+    'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
+    'track',
+    { id: '4cOdK2wGLETKBW3PvgPWqT' },
+  ],
+  [
+    'https://open.spotify.com/embed/user/ga8/playlist/2QyFr1UfIduAkWZI0A5fnC',
+    'playlist',
+    { user: 'ga8', id: '2QyFr1UfIduAkWZI0A5fnC' },
+  ],
+  [
+    'https://embed.spotify.com/?uri=spotify:track:4cOdK2wGLETKBW3PvgPWqT',
+    'track',
+    { id: '4cOdK2wGLETKBW3PvgPWqT' },
+  ],
+  [
+    'https://embed.spotify.com/?uri=spotify:user:ga8:playlist:2QyFr1UfIduAkWZI0A5fnC',
+    'playlist',
+    { user: 'ga8', id: '2QyFr1UfIduAkWZI0A5fnC' },
+  ],
+  [
+    'https://open.spotify.com/embed?uri=spotify:track:4cOdK2wGLETKBW3PvgPWqT',
+    'track',
+    { id: '4cOdK2wGLETKBW3PvgPWqT' },
+  ],
+  [
+    'https://open.spotify.com/embed?uri=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F2ikQOoW9SMmgec0xdU94B0',
+    'track',
+    { id: '2ikQOoW9SMmgec0xdU94B0' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT/',
+    'track',
+    { id: '4cOdK2wGLETKBW3PvgPWqT' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://open.spotify.com/embed/Track/4uLU6hMCjMI75M1A2tKUQC',
+  'https://open.spotify.com/user/4cOdK2wGLETKBW3PvgPWqT',
+  'https://open.spotify.com/concert/38rJfCcp1DPmGqDbYE3xoR',
+  'https://open.spotify.com/embed/toString/4uLU6hMCjMI75M1A2tKUQC',
+  'https://open.spotify.com/embed/track',
+  'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT%2Fx',
+  'https://open.spotify.com/noembed/track/4cOdK2wGLETKBW3PvgPWqT',
+  'https://open.spotify.com/embedded/track/4cOdK2wGLETKBW3PvgPWqT',
+  'https://embed.spotify.com/?uri=spotify:track',
+  'https://embed.spotify.com/?uri=notspotify:track:4cOdK2wGLETKBW3PvgPWqT',
+  'https://open.spotify.com/embed?uri=https%3A%2F%2Fexample.com%2Ftrack%2F2ikQOoW9SMmgec0xdU94B0',
+  'https://evil.test/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=oembed',
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+  ],
+  [
+    'https://open.spotify.com/embed/episode/3NWIdbGMrQNgbTSVAGUXTA?utm_source=generator&t=919492',
+    'https://open.spotify.com/embed/episode/3NWIdbGMrQNgbTSVAGUXTA?t=919492',
+  ],
+  [
+    'https://open.spotify.com/embed-podcast/episode/3POP8fAw3I2qhiIWIJEUNr',
+    'https://open.spotify.com/embed/episode/3POP8fAw3I2qhiIWIJEUNr',
+  ],
+  [
+    'https://open.spotify.com/embed/show/4rOoJ6Egrf8K2IrywzwOMk/video',
+    'https://open.spotify.com/embed/show/4rOoJ6Egrf8K2IrywzwOMk',
+  ],
+  [
+    'https://open.spotify.com/intl-fr/track/4cOdK2wGLETKBW3PvgPWqT',
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+  ],
+  [
+    'https://open.spotify.com/user/ga8/playlist/2QyFr1UfIduAkWZI0A5fnC',
+    'https://open.spotify.com/embed/playlist/2QyFr1UfIduAkWZI0A5fnC',
+  ],
+  [
+    'https://embed.spotify.com/?uri=spotify:user:ga8:playlist:2QyFr1UfIduAkWZI0A5fnC',
+    'https://open.spotify.com/embed/playlist/2QyFr1UfIduAkWZI0A5fnC',
+  ],
+  [
+    'https://embed.spotify.com/?uri=spotify%3Atrack%3A4cOdK2wGLETKBW3PvgPWqT',
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+  ],
+  [
+    'http://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
+    'https://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://open.spotify.com/embed/artist/0OdUWJ0sBjDrqHygGUXeCF/',
+    'https://open.spotify.com/embed/artist/0OdUWJ0sBjDrqHygGUXeCF',
+  ],
+]
+
+describe('spotify', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(spotify, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(spotify.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(spotify, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(spotify, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(spotify, [value, expected], true)
+    })
+  })
+})

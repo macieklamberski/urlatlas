@@ -1,0 +1,103 @@
+import { isLocale } from 'trousse'
+import { defineTable } from 'urlmason'
+import { pageRows } from '../utils/rows.js'
+
+// An item id is letters and digits.
+const itemIdRegex = /^[\da-z]+$/i
+
+const checks = { id: itemIdRegex, language: isLocale }
+
+// The player names the item's kind and id, and reads `t` as an episode's start position. The
+// item's page names the same item, and its `intl-{language}` spelling answers 302 to it. The
+// podcast player's `embed-podcast` route and a show's or an episode's `/video` player play the same
+// item. A playlist under its owner answers 301 to the playlist. The `uri` parameter names the item
+// as a Spotify URI or as its page, on the player route and on the retired `embed.spotify.com`,
+// whose owner spelling answers 404 today.
+const embeds = pageRows([
+  {
+    key: 'track',
+    main: 'https://open.spotify.com/embed/track/{id}{?t}',
+    aliases: [
+      'https://open.spotify.com/embed-podcast/track/{id}{?t}',
+      'https://open.spotify.com/intl-{language}/track/{id}{?t}',
+      'https://open.spotify.com/track/{id}{?t}',
+      'https://open.spotify.com/embed?uri=spotify:track:{id}',
+      'https://open.spotify.com/embed?uri=https://open.spotify.com/track/{id}',
+      'https://embed.spotify.com/?uri=spotify:track:{id}',
+    ],
+  },
+  {
+    key: 'album',
+    main: 'https://open.spotify.com/embed/album/{id}{?t}',
+    aliases: [
+      'https://open.spotify.com/embed-podcast/album/{id}{?t}',
+      'https://open.spotify.com/intl-{language}/album/{id}{?t}',
+      'https://open.spotify.com/album/{id}{?t}',
+      'https://open.spotify.com/embed?uri=spotify:album:{id}',
+      'https://open.spotify.com/embed?uri=https://open.spotify.com/album/{id}',
+      'https://embed.spotify.com/?uri=spotify:album:{id}',
+    ],
+  },
+  {
+    key: 'playlist',
+    main: 'https://open.spotify.com/embed/playlist/{id}{?t}',
+    aliases: [
+      'https://open.spotify.com/embed-podcast/playlist/{id}{?t}',
+      'https://open.spotify.com/intl-{language}/playlist/{id}{?t}',
+      'https://open.spotify.com/playlist/{id}{?t}',
+      'https://open.spotify.com/embed/user/{user}/playlist/{id}{?t}',
+      'https://open.spotify.com/user/{user}/playlist/{id}{?t}',
+      'https://open.spotify.com/embed?uri=spotify:playlist:{id}',
+      'https://open.spotify.com/embed?uri=https://open.spotify.com/playlist/{id}',
+      'https://embed.spotify.com/?uri=spotify:playlist:{id}',
+      'https://embed.spotify.com/?uri=spotify:user:{user}:playlist:{id}',
+    ],
+  },
+  {
+    key: 'artist',
+    main: 'https://open.spotify.com/embed/artist/{id}{?t}',
+    aliases: [
+      'https://open.spotify.com/embed-podcast/artist/{id}{?t}',
+      'https://open.spotify.com/intl-{language}/artist/{id}{?t}',
+      'https://open.spotify.com/artist/{id}{?t}',
+      'https://open.spotify.com/embed?uri=spotify:artist:{id}',
+      'https://open.spotify.com/embed?uri=https://open.spotify.com/artist/{id}',
+      'https://embed.spotify.com/?uri=spotify:artist:{id}',
+    ],
+  },
+  {
+    key: 'show',
+    main: 'https://open.spotify.com/embed/show/{id}{?t}',
+    aliases: [
+      'https://open.spotify.com/embed-podcast/show/{id}{?t}',
+      'https://open.spotify.com/intl-{language}/show/{id}{?t}',
+      'https://open.spotify.com/show/{id}{?t}',
+      'https://open.spotify.com/embed/show/{id}/video{?t}',
+      'https://open.spotify.com/embed?uri=spotify:show:{id}',
+      'https://open.spotify.com/embed?uri=https://open.spotify.com/show/{id}',
+      'https://embed.spotify.com/?uri=spotify:show:{id}',
+    ],
+  },
+  {
+    key: 'episode',
+    main: 'https://open.spotify.com/embed/episode/{id}{?t}',
+    aliases: [
+      'https://open.spotify.com/embed-podcast/episode/{id}{?t}',
+      'https://open.spotify.com/intl-{language}/episode/{id}{?t}',
+      'https://open.spotify.com/episode/{id}{?t}',
+      'https://open.spotify.com/embed/episode/{id}/video{?t}',
+      'https://open.spotify.com/embed?uri=spotify:episode:{id}',
+      'https://open.spotify.com/embed?uri=https://open.spotify.com/episode/{id}',
+      'https://embed.spotify.com/?uri=spotify:episode:{id}',
+    ],
+  },
+])
+
+// A player keeps no parameter its rows do not name.
+const embedOptions = {
+  checks,
+  isQueryKept: false,
+  lenient: { trailingSlash: true },
+}
+
+export const spotify = /* @__PURE__ */ defineTable(embeds, embedOptions)
