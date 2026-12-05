@@ -11,7 +11,8 @@ const checks = { id: digitsRegex, handle: wordRegex, version: /^v\d+$/ }
 
 // The player is platform.twitter.com, which platform.x.com answers 302 to. A status page under any
 // handle, or under none, names the same post, and the 2015 to 2017 video and card frames do too:
-// they answer a stub or 404 today, and old posts still carry them.
+// they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
+// a photo or video view behind it, as `/photo/1`, to the post.
 const embeds = pageRows([
   {
     key: 'post',
@@ -22,6 +23,7 @@ const embeds = pageRows([
       'https://platform.x.com/embed/index.html?id={id}',
       '{scheme}://{host}/{handle}/status/{id}',
       '{scheme}://{host}/{handle}/statuses/{id}',
+      '{scheme}://{host}/{handle}/status/{id}{/tail*}',
       '{scheme}://{host}/status/{id}',
       '{scheme}://{host}/statuses/{id}',
       '{scheme}://{host}/i/web/status/{id}',
