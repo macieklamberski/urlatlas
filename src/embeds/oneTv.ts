@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Channel One's player is `www.1tv.ru/embed/{id}:{type}`, and `t` sets where it starts. The type
 // picks the id space, so the same number names another item under another type, and a key with no
 // type plays nothing. Each legacy route names an id under one type: `newsvideo` the legacy news
 // type `1`, `i_newsvideo` `17`, and `i_video` and `promoovideo` the legacy video type `15`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.1tv.ru/embed/{id}:{type}{?t}',

@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['bsky.app', 'deer.social', 'main.bsky.dev'] }
 
@@ -17,7 +17,7 @@ const feeds = feedRows([
   { key: 'posts', main: 'https://main.bsky.dev/profile/{handle}/rss' },
 ])
 
-const pages = pageRows([{ key: 'profile', main: '{scheme}://{host}/profile/{handle}{/tail*}' }])
+const pages = urlRows([{ key: 'profile', main: '{scheme}://{host}/profile/{handle}{/tail*}' }])
 
 const favicons = faviconRows([
   {

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['plurk.com', 'www.plurk.com'] }
@@ -20,7 +20,7 @@ const feeds = feedRows([
 // segment such as robots.txt is a file of the site.
 // `/m/` is the mobile site's home and `/p` or `/u` alone names no post or user, so each is a
 // fixed row above the user row.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'post',
     main: 'https://plurk.com/p/{postId}{/tail*}',

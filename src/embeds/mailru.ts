@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex, wordDotOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 // img.mail.ru served the Flash player, and the imgsmail.ru asset hosts answer 301 onto it.
@@ -28,7 +28,7 @@ const checks = {
 // the player, and api.video.mail.ru served the same embed and has no DNS record today. The Flash
 // players named the video in `movieSrc`, or in `par` with its counter and duration between `$`
 // signs, and each video plays on the player today.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://my.mail.ru/{type}/{user}/video/embed/{album}/{counter}',

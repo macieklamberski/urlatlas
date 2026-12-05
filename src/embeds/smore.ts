@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A newsletter key is letters and digits, which ends it at the hyphen in front of its slug.
@@ -8,7 +8,7 @@ const checks = { key: alphanumericRegex }
 // The embed dialog frames a newsletter on `/n/{key}?embedded`, and the slug behind the key changes
 // nothing. `secure.smore.com` answers 302 onto `app.smore.com`, and the retired `www.smore.com`
 // answers 301 onto `secure.smore.com` with the path kept. A trailing slash answers 308.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'newsletter',
     main: 'https://app.smore.com/n/{key}?embedded',

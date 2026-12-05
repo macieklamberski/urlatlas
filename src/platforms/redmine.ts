@@ -3,7 +3,7 @@ import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Planio hosts an install on a site subdomain of either domain. An install on its own domain is
@@ -43,7 +43,7 @@ const feeds = feedRows([
 
 // The home link of the top menu names the install root, which can be a folder such as /redmine.
 // Every page sits under it.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'project-issues', main: '{scheme}://{host}{/base*}/projects/{project}/issues' },
   { key: 'project-news', main: '{scheme}://{host}{/base*}/projects/{project}/news' },
   { key: 'project-activity', main: '{scheme}://{host}{/base*}/projects/{project}/activity' },

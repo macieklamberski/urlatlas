@@ -4,7 +4,7 @@ import { defineFaviconUrls, withFaviconBuildHooks } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['velog.io', 'www.velog.io'] }
 
@@ -19,7 +19,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: 'https://velog.io/@{username}{/tail*}' },
   { key: 'home', main: 'https://velog.io{/tail*}' },
 ])

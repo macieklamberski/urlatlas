@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['sermon.net'] }
 
@@ -15,7 +15,7 @@ const feeds = feedRows([
 ])
 
 // A channel page and its postings sit at /{mediaCentre}/{channel}.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'channel', main: '{scheme}://{host}/{mediaCentre}/{channel}{/tail*}' },
   { key: 'church', main: '{scheme}://{host}{/tail*}' },
 ])

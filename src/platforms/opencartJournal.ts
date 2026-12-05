@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // A store is known only by its markup, so its feeds are built under the store root and claimed on
 // no host. The blog route is named for the Journal version. OpenCart 4 separates a route's method
@@ -18,7 +18,7 @@ const feeds = feedRows([
 
 // OpenCart prints the store root as `<base href>`, and the store is the folder that link sits in,
 // with a last segment that ends in no slash read as a file.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'store', main: '{scheme}://{host}{/base*}/' },
   { key: 'store', main: '{scheme}://{host}{/base*}/{file}' },
 ])

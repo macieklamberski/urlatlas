@@ -2,7 +2,7 @@ import { stripWww } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, getBrandDomainCheck } from '../utils/urls.js'
 
 // The brands Forumotion lists on forumotion.com/languages, each under any of its domains. Other
@@ -109,7 +109,7 @@ const feeds = feedRows([
 // A forum page is `/f{id}-{slug}` and a topic page `/t{id}-{slug}`, either with a `p{n}` page
 // number before the slug. A breadcrumb names them under the site's root. Any other page of a tenant
 // is the board's, and the apex and `www` are Forumotion's own site.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'forum',
     main: '{scheme}://{host}/f{forumId}p{page}-{slug}{/tail*}',

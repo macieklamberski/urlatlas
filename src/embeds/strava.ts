@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The apex and the retired `app` host answer 301 onto `www.strava.com`.
 const pageHosts = { subdomain: ['strava.com'] }
@@ -9,7 +9,7 @@ const pageHosts = { subdomain: ['strava.com'] }
 // `/activities/{activityId}/embed/{embedToken}`, and its older `/runs/` spelling answer 404, and
 // their ids play on the player. `token` opens an item that is not public. The player answers in
 // capitals and from a trailing slash, the page 301 from a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'activity',
     main: 'https://strava-embeds.com/activity/{activityId}{?token}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['jugem.cc', 'jugem.jp'] }
@@ -33,7 +33,7 @@ const feeds = feedRows([
 // A portal theme page, /theme/c{n}/{id}, lists posts from many blogs under one theme. Any other
 // host under the domains is a blog's, and the apex and `www` are the portal's. A blog on a custom
 // domain is known only by its markers, so the last row reads it only on any host.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'theme', main: 'http://jugem.jp/theme/{category}/{theme}{/tail*}' },
   // Every blog template loads its favicon or scripts from imaging.jugem.jp.
   { key: 'asset', main: '{scheme}://imaging.jugem.jp{/tail*}' },

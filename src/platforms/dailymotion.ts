@@ -3,7 +3,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['dailymotion.com', 'www.dailymotion.com'] }
@@ -45,7 +45,7 @@ const feeds = feedRows([
 
 // The older /user/{name} address still serves the user's page. A share URL appends a title slug
 // to a playlist id, and the feed answers with it as well.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'trending',
     main: 'https://www.dailymotion.com',

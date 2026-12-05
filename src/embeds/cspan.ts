@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The standalone player names a clip, `c{n}`, or a program, `{program}-{n}`, as the first pair of
 // its query, a pair with no name, and the slug behind the id changes nothing. `start` is where it
 // starts. The video page `/video/?{id}` names the same video.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.c-span.org/video/standalone/?{id}{&start}',

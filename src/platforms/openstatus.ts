@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // stpg.dev is OpenStatus's short domain, and serves every status page under the same slug.
 const hosts = { tenant: ['openstatus.dev', 'stpg.dev'] }
@@ -15,7 +15,7 @@ const feeds = feedRows([
 
 // A status page links its summary endpoint at the root of its own origin, and takes its preview
 // image from the hosted service, named by the page's slug.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'summary', main: '{scheme}://{host}/api/status/summary.json' },
   { key: 'preview', main: 'https://www.openstatus.dev/api/og/page?slug={slug}' },
 ])

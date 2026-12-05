@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The older viz page writes the player's query behind the sheet in its fragment, and no sheet
 // name holds a `?`.
@@ -13,7 +13,7 @@ const checks = { sheet: sheetRegex }
 // `public.tableausoftware.com` answers 301 to the same view. The older viz page on
 // `/profile/{profile}` names the view in its fragment, at most with the player's query behind it.
 // The route words answer 404 in capitals and with a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'view',
     main: 'https://public.tableau.com/views/{workbook}/{sheet}?:embed=y&:showVizHome=no',

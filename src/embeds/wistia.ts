@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Every account's own host serves the players under the routes of `fast.wistia.net`, and Wistia's
@@ -13,7 +13,7 @@ const checks = { mediaId: dotlessRegex, channelId: dotlessRegex, playlistId: dot
 // own: the media route answers 200 with an error body for a channel's id. The media route of the
 // loader script names the same media, and so does the account's media page, the channel page the
 // same channel. `time` sets where the media starts.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'media',
     main: 'https://fast.wistia.net/embed/iframe/{mediaId}{?time}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex }
@@ -7,7 +7,7 @@ const checks = { id: digitsRegex }
 // The player picks what it plays by `type`: 0 a playlist, 1 an album, 2 a song, 3 a program and 4
 // a radio. The retired Flash widget names a song as `sid` and plays nothing today. The page of an
 // item names the same item, and the site serves it in a frame of its own behind `/#/`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'song',
     main: 'https://music.163.com/outchain/player?type=2&id={id}',

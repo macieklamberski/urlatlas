@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // Business blogs sit under blog.blogspirit-business.com, which comes before its parent so their
@@ -23,7 +23,7 @@ const feeds = feedRows([
 ])
 
 // A category page sits one segment deep or under /archives/category. A dotted segment is a file.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{blog}.{domain}/archives/category/{category}{/tail*}' },
   {
     key: 'category',

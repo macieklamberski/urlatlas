@@ -2,13 +2,13 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['gravatar.com', 'www.gravatar.com', 'secure.gravatar.com'] }
 
 const feeds = feedRows([])
 
-const pages = pageRows([])
+const pages = urlRows([])
 
 // `default=404` answers 404 for an address with no Gravatar, where the default is a generic image.
 // An avatar rated above G shows only when the URL names its rating.

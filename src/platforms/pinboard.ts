@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['pinboard.in', 'www.pinboard.in'] }
 
@@ -50,7 +50,7 @@ const feeds = feedRows([
 // A page answers the same with or without its trailing slash. A user page narrows by tags and a
 // source, as the user's feeds do. A site-wide tag page is tags alone, `/recent` is the recent
 // list, and every other page reads as the popular list.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'source', main: 'https://pinboard.in/u:{username}{/tags*}/from:{source}' },
   { key: 'source', main: 'https://pinboard.in/u:{username}/from:{source}' },
   { key: 'user-tag', main: 'https://pinboard.in/u:{username}{/tags*}' },

@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // `www.steamcommunity.com` answers 301 to the same page on the apex.
@@ -54,7 +54,7 @@ const feeds = feedRows([
 // Both hosts serve an app's page, and the store's own listings belong to a store page alone. An
 // age-gated store page redirects to /agecheck/app/{id}, and the store front links /newshub, which
 // redirects to /news.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'storeApp',
     main: 'https://store.steampowered.com/app/{appId}{/tail*}',

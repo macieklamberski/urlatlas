@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { uuidRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['redcircle.com', 'www.redcircle.com'] }
@@ -12,7 +12,7 @@ const checks = { showUuid: uuidRegex }
 const feeds = feedRows([{ key: 'show', main: 'https://feeds.redcircle.com/{showUuid}' }])
 
 // A show page under its slug names the show uuid in its `og:url` alone.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'show', main: '{scheme}://{host}/shows/{showUuid}{/tail*}' },
   { key: 'slug', main: '{scheme}://{host}/shows/{slug}{/tail*}' },
 ])

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['jimdofree.com'] }
 
@@ -24,7 +24,7 @@ const feeds = feedRows([
 ])
 
 // Any page of a site narrowed by `?tag=` lists that tag's posts.
-const pages = pageRows([{ key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' }])
+const pages = urlRows([{ key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' }])
 
 export const jimdo = definePlatform({
   hosts,

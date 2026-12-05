@@ -2,7 +2,7 @@ import type { UrlTableOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A blog is one label under fc2.net.
@@ -27,7 +27,7 @@ const feeds = feedRows([
 
 // A category page and its later pages, /blog-category-{n}.html and /blog-category-{n}-{page}.html.
 // A tag page names its tag in `tag`, on any path.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'category',
     main: '{scheme}://{host}/blog-category-{category}.html',

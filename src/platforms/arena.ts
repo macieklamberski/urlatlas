@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['are.na', 'www.are.na'] }
 
@@ -15,7 +15,7 @@ const feeds = feedRows([
 
 // The views of a profile read as the profile above the channel row, so `/alice/followers` names no
 // channel. The profile feed sits at /{username}/feed/rss, so `feed` is one of them.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'editorial', main: 'https://www.are.na/editorial{/tail*}' },
   {
     key: 'profile',

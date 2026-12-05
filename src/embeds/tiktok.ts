@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // tiktok.com answers 301 onto www.
@@ -12,7 +12,7 @@ const checks = { id: digitsRegex }
 // `/embed/{id}` serve the same player page. The watch page under any handle names the video, and
 // the retired mobile share link `m.tiktok.com/v/{id}.html` answers 301 onto it. The route words
 // answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.tiktok.com/player/v1/{id}{?lang,loop}',

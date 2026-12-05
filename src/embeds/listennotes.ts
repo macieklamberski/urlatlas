@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // A podcast, episode, clip or playlist segment is free text, then a hyphen and the item's
@@ -20,7 +20,7 @@ const checks = {
 // player starts at `t`, in seconds. The hex episode route answers 301 to the slugged player, which
 // no offline map reaches, so it is its own main URL. `clips` answers 301 to `podcast-clips`. A
 // playlist player lists its `podcasts` or its `episodes`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://www.listennotes.com/embedded/e/{episodeId}/{?t}',

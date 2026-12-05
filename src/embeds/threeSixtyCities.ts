@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The embed dialog writes `www.360cities.net/embed_iframe/{id}`, and the panorama's page names the
 // same panorama. The retired Flash viewer named it in its `pano` flashvar as the panorama's
 // `krpano/external_embed/{id}.xml`, which old posts still carry.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'panorama',
     main: 'https://www.360cities.net/embed_iframe/{id}',

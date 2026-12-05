@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `komoot.de` and its language hosts, as `en.komoot.de`, answer 301 onto `www.komoot.com`, and the
 // apex onto www.
@@ -14,7 +14,7 @@ const checks = { locale: isLocaleOrRegion }
 // item's page names the same item. `share_token` opens a tour its owner has not made
 // public, which without it answers 302 to `/is-private`. The route words answer in capitals, and
 // a locale in capitals answers 404.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'tour',
     main: 'https://www.komoot.com/{locale}/tour/{tourId}/embed{?share_token}',

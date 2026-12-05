@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.naver.com', 'm.blog.naver.com'] }
@@ -45,7 +45,7 @@ const feeds = feedRows([
 
 // A script page such as /PostView.naver names the blog in its `blogId` query and shows a post, as
 // /{blogId}/{logNo} does. /BlogList.naver names no blog.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{host}/{script}{/tail*}?blogId={blogId}',

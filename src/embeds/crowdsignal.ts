@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The retired Polldaddy hosts. `secure.` and `static.` serve the loader script, and the poll page
@@ -13,7 +13,7 @@ const checks = { pollId: digitsRegex }
 
 // The poll page names the same poll as its frame, and so does the loader script, which writes the
 // poll into the page. A poll the retired hosts named plays on the frame.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'poll',
     main: 'https://poll.fm/{pollId}/embed',

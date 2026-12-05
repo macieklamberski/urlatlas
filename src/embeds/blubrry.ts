@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The player names an episode by its id, as a path or as `podcast_id`, or plays a file it is given
@@ -7,7 +7,7 @@ import { digitsRegex } from '../utils/urls.js'
 // its playlist opens on `selectedId`. The player matches its route words in lowercase only.
 // An episode's page names its show and the episode id the player takes, and answers 301 to its
 // podcast.show page.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://player.blubrry.com/id/{episodeId}/',

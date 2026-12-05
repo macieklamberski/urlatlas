@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 const checks = { language: isLocale }
 
@@ -8,7 +8,7 @@ const checks = { language: isLocale }
 // player shows. The program's page names the same program, and the retired guide route answers 301
 // onto it. The retired players took the program's config URL on `api.arte.tv` in `json_url`, and
 // that URL names the program under every config version. The route words answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'program',
     main: 'https://www.arte.tv/embeds/{language}/{id}',

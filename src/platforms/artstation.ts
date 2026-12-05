@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['artstation.com', 'www.artstation.com'], tenant: ['artstation.com'] }
@@ -19,7 +19,7 @@ const feeds = feedRows([
 
 // The home page lists the site's artwork, and a single artwork at `/artwork/{id}` names its artist
 // only in the page.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'project', main: 'https://artstation.com/artwork/{artworkId}{/tail*}' },
   { key: 'artwork', main: 'https://artstation.com/artwork' },
   { key: 'artwork', main: 'https://artstation.com' },

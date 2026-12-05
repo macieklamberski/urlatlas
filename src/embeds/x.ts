@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 // A post's status page also answers on the mobile host.
@@ -13,7 +13,7 @@ const checks = { id: digitsRegex, handle: wordRegex, version: /^v\d+$/ }
 // handle, or under none, names the same post, and the 2015 to 2017 video and card frames do too:
 // they answer a stub or 404 today, and old posts still carry them. A status page answers 307 from
 // a photo or video view behind it, as `/photo/1`, to the post.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'post',
     main: 'https://platform.twitter.com/embed/Tweet.html?id={id}',

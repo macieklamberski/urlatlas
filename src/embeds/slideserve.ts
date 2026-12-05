@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The bare host answers 301 onto www, and the numbered hosts serve slide images. The player
 // ignores segments behind the id. The retired Flash player named the deck's movie,
 // `/video/{id}.swf`, whose id the player plays.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'deck',
     main: 'https://www.slideserve.com/embed/{id}',

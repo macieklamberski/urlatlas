@@ -2,7 +2,7 @@ import { isAnyOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['substack.com'] }
@@ -59,7 +59,7 @@ const feeds = feedRows([
 ])
 
 // A profile on the apex names its user, and a section page its section by slug.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'profile',
     main: 'https://substack.com/@{username}{/tail*}',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The page hosts only, since `files.jotform.com` and other subdomains serve uploads. Every
@@ -20,7 +20,7 @@ const checks = { id: digitsRegex }
 
 // The form serves at the bare id and at `/form/{id}`, and the inline loader `/jsform/{id}`
 // writes it in place.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'form',
     main: 'https://form.jotform.com/{id}',

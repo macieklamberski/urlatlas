@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['huffduffer.com', 'www.huffduffer.com'] }
@@ -67,7 +67,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'home', main: 'https://huffduffer.com' },
   { key: 'popular', main: 'https://huffduffer.com/popular{/tail*}' },
   { key: 'search', main: 'https://huffduffer.com/search{/tail*}?q={query}' },

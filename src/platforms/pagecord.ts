@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['pagecord.com'] }
 
@@ -19,7 +19,7 @@ const feeds = feedRows([
 ])
 
 // A page filtered by `?tag=` links the feed under the same filter.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}{/tail*}?tag={tag}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },
 ])

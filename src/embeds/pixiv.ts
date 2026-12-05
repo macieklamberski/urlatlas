@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex, hexRegex } from '../utils/urls.js'
 
 // A work id is the illustration's number, and the loader's frames add an upload hash behind it.
@@ -11,7 +11,7 @@ const checks = { id: digitsRegex, hash: hexRegex, language: isLocaleOrRegion }
 // that still plays. The artwork page names it, under a language or none, and the retired
 // `member_illust.php` answers 301 onto it. `type` picks the id space, so a novel is no
 // illustration. The route words answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'illust',
     main: 'https://embed.pixiv.net/oembed_iframe.php?type=illust&id={id}',

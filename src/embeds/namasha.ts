@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player and the video page answer 301 from the apex and from a trailing slash, and read their
 // route words in any case. `t` is the position the player starts at. The video page names the same
 // video.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.namasha.com/embed/{id}{?t}',

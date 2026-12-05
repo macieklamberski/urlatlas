@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex }
@@ -22,7 +22,7 @@ const feeds = feedRows([
 // The `page` URL type writes `spip.php?article12` and the `html` type `article12.html`, and every
 // install answers the template form, `spip.php?page=article&id_article=12`. The `<base href>` of a
 // page names the install root.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'article', main: '{scheme}://{host}{/base*}/spip.php?page=article&id_article={id}' },
   { key: 'section', main: '{scheme}://{host}{/base*}/spip.php?page=rubrique&id_rubrique={id}' },
   { key: 'keyword', main: '{scheme}://{host}{/base*}/spip.php?page=mot&id_mot={id}' },

@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `key` unlocks a private item and is the only parameter the player reads. The player answers 308
 // from the kind in front of the artist and from a trailing slash, and www answers 301 onto the
 // apex. The embed2, embed3 and embed4 routes are retired players that answer 404, and an item's
 // page names the same item.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'song',
     main: 'https://audiomack.com/embed/{artist}/song/{slug}{?key}',

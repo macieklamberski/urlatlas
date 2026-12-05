@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['shop-pro.jp'] }
 
@@ -20,7 +20,7 @@ const feeds = feedRows([
   { key: 'products', main: '{scheme}://{host}/?mode=atom', format: 'atom' },
 ])
 
-const pages = pageRows([{ key: 'shop', main: '{scheme}://{host}{/tail*}' }])
+const pages = urlRows([{ key: 'shop', main: '{scheme}://{host}{/tail*}' }])
 
 export const colorMeShop = definePlatform({
   hosts,

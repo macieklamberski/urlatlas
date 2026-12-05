@@ -1,9 +1,9 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player answers 301 onto its trailing slash, and `/watch/` on its host 301 onto the player.
 // The video's page on `www.tmz.com` names the same video. The route words answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://share.tmz.com/videos/{slug}/',

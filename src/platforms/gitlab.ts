@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['gitlab.com', 'www.gitlab.com'] }
 
@@ -64,7 +64,7 @@ const namespaceRegex = /^(?!-$).+$/
 // A group page and its tabs sit under /groups/, its subgroups up to the `/-/` separator, and a user
 // page under /users/. A project page ends its path at the separator, and a legacy project URL puts
 // `tree` or `commits` straight after the project path. A namespace alone is one segment.
-const pages = pageRows([
+const pages = urlRows([
   // GitLab's own subdomains, such as about.gitlab.com, are its marketing and docs sites.
   { key: 'platform', main: '{scheme}://{label}.{domain}{/tail*}' },
   { key: 'group', main: '{scheme}://{host}/groups{/group*}/-{/feature*}' },

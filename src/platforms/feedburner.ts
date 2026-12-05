@@ -3,7 +3,7 @@ import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['feeds.feedburner.com', 'feeds2.feedburner.com', 'feedproxy.google.com'] }
 
@@ -20,7 +20,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([])
+const pages = urlRows([])
 
 // FeedBurner reads no parameter of a feed URL, so every one is dropped.
 const table = defineFeedUrls('feedburner', feeds, { isQueryKept: false })

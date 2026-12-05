@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `secure.` and the apex answer 302 onto `app.` with the query kept, and so does `www.`.
 const schedulerHosts = {
@@ -9,7 +9,7 @@ const schedulerHosts = {
 // The embed code frames the scheduler as `schedule.php?owner={owner}`, which answers 302 onto a
 // `/schedule/{hash}` path only the server derives. `appointmentType`, `calendarID` and `location`
 // pick what the scheduler offers. The "Book now" button's script names the same owner.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'scheduler',
     main: 'https://app.acuityscheduling.com/schedule.php?owner={owner}{&appointmentType,calendarID,location}',

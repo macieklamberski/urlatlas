@@ -5,7 +5,7 @@ import type { FeedHint } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 import { altFeedQuery, blogger, feedQuery } from './blogger.js'
 
@@ -274,7 +274,7 @@ const feeds = feedRows([
 ])
 
 // What holds for a feed's host holds for every page of the blog.
-const sites = pageRows([
+const sites = urlRows([
   {
     key: 'blog',
     main: 'https://{blog}.blogspot.com/{+rest}',
@@ -285,7 +285,7 @@ const sites = pageRows([
 
 // A blog's host names it in its label. A blog on its own domain serves the same label and post
 // paths, so those read on any host.
-const pages = pageRows([
+const pages = urlRows([
   // Blogger loads its widget script from this path on blogspot.com and custom domains alike,
   // whatever the theme.
   { key: 'asset', main: '{scheme}://www.blogger.com/static/v1/widgets{/tail*}' },

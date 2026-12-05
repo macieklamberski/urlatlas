@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = {
   tenant: [
@@ -31,7 +31,7 @@ const feeds = feedRows([
   { key: 'author', main: '{scheme}://{host}/feed/author/{author}', format: 'atom' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'category', main: '{scheme}://{host}/archive/category/{category}{/tail*}' },
   { key: 'author', main: '{scheme}://{host}/archive/author/{author}{/tail*}' },
   { key: 'blog', main: '{scheme}://{host}{/tail*}' },

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The player serves on each country host, as `.by` and `.com`, and `music.yandex.ua` no
 // longer resolves: a retired host reads as the player it named, and the main URL writes the one
@@ -10,7 +10,7 @@ const playerHosts = { exact: [/^music\.yandex\.[a-z]+$/] }
 // album, a track, an album, or a user's playlist. The old share dialog wrote the route in the
 // fragment, with color and layout segments behind it, and the player still reads it there. The
 // retired Flash player named a track in its path, and the page of an item names the same item.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'track',
     main: 'https://music.yandex.ru/iframe/album/{album}/track/{track}',

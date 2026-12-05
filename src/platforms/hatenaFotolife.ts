@@ -2,7 +2,7 @@ import { decodeSegment, parseUrl } from 'trousse'
 import { defineFeedUrls, withFeedBuildHooks } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['f.hatena.ne.jp'] }
 
@@ -42,7 +42,7 @@ const feeds = feedRows([
 
 // A folder page ends in a slash, and `/{username}/{folder}` without it answers 404. A bare `/t`
 // and `/rss` are the user's.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'userlist', main: 'https://f.hatena.ne.jp/userlist{/tail*}' },
   { key: 'site-model', main: 'https://f.hatena.ne.jp/model/{model}{/tail*}' },
   { key: 'focal-length', main: 'https://f.hatena.ne.jp/focallength/{focalLength}{/tail*}' },

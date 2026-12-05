@@ -3,7 +3,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
@@ -116,7 +116,7 @@ const feeds = feedRows([
 // in `list`, and a row reads it beside the page's own values. A list that has no feed or that the
 // list type names as something else passes the page to the same row without it. An embed's
 // `user_uploads` list names a legacy username.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'channel',
     main: '{scheme}://{host}/channel/{channelId}.{format}{/tail*}{?list,listType}',
@@ -201,7 +201,7 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // embed names its channel. A playlist plays as `videoseries`, and an embed of a legacy username's
 // uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither, and would
 // read as a video ID of the same length.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'playlist',
     main: 'https://www.youtube.com/embed/videoseries',

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The apex and the language hosts, as `fr.`, answer 302 onto `www`.
 const pageHosts = { subdomain: ['calameo.com'] }
@@ -15,7 +15,7 @@ const bookQuery = '{&page,authid,langid}'
 // with the token. The library widget shows an account's books in `rows` shelves, and the
 // account's page names the same account. The library answers 301 without its trailing slash, onto
 // a URL that serves nothing.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'book',
     main: `https://v.calameo.com/?bkcode={code}${bookQuery}`,

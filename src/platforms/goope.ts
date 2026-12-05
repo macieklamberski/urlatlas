@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['r.goope.jp'], tenant: ['goope.jp'] }
@@ -58,7 +58,7 @@ const feeds = feedRows([
 // A free site sits under its name on r.goope.jp, and any other goope.jp host is the platform's
 // own. A site on its own domain is read under its origin. A `t_{id}` segment serves the site in
 // another template, and a chamber of commerce site keeps its pages under /shokokai.
-const pages = pageRows([
+const pages = urlRows([
   // Every theme prints the site's QR code from r.goope.jp unless the owner hides it.
   { key: 'qr', main: 'https://r.goope.jp/qr{/tail*}' },
   {

@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 // An episode or channel id is hex, which keeps a route word such as `/episodes/new`, a live page,
@@ -8,7 +8,7 @@ const checks = { episodeId: hexRegex, channelId: hexRegex }
 
 // The player is the item's page under `/embed`, and the page names the same item. Both match
 // their route words in any case.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://stand.fm/embed/episodes/{episodeId}',

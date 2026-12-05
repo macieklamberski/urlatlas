@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['castos.com'] }
@@ -20,7 +20,7 @@ const feeds = feedRows([
   },
 ])
 
-const pages = pageRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}' }])
+const pages = urlRows([{ key: 'show', main: '{scheme}://{slug}.{domain}{/tail*}' }])
 
 export const castos = definePlatform({
   hosts,

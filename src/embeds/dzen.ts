@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 // A video id is letters, digits, `_` and `-`, in the case it was issued in.
@@ -7,7 +7,7 @@ const checks = { id: wordOrHyphenRegex }
 
 // The player reads `t` as the start position, and answers 301 from `www`. Its route word reads in
 // any case. The old `zen.yandex.ru` host answers 302 to the same path on `dzen.ru`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://dzen.ru/embed/{id}{?t}',

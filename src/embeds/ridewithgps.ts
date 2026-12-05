@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // An event's page answers 301 onto `/events/{eventId}-{slug}`, and the digits end the id there.
@@ -9,7 +9,7 @@ const checks = { eventId: digitsRegex }
 // The older `/routes/{id}/embed` and `/trips/{id}/embed` answer 302 onto it, and the item's page
 // names the same item. `privacyCode` opens a route or trip that is not public. The host answers
 // 301 from www and 404 from its route words in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'route',
     main: 'https://ridewithgps.com/embeds?type=route&id={id}{&privacyCode}',

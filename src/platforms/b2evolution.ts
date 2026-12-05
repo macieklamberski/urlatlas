@@ -4,7 +4,7 @@ import type { FeedFormat, FeedUrlRow } from '../types.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { postId: digitsRegex }
@@ -80,7 +80,7 @@ const feeds = feedRows([
   { key: 'posts', main: '{scheme}://{host}{/base*}/{?query*}', format: 'rss' },
 ])
 
-const pages = pageRows([])
+const pages = urlRows([])
 
 const table = defineFeedUrls('b2evolution', feeds, { checks })
 

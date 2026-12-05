@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A form frames only with `embedded=true`: without it the form answers `frame-ancestors 'none'`.
 // The account prefix `/u/{account}/` and the Workspace prefix `/a/{workspace}/` only pick the
 // sign-in and serve the same form.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'form',
     main: 'https://docs.google.com/forms/d/e/{id}/viewform?embedded=true',

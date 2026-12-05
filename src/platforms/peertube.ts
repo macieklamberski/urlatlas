@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 // An instance is known only by its headers, so its feeds are built on the page's origin and
 // claimed on no host.
@@ -18,7 +18,7 @@ const feeds = feedRows([
 
 // A channel and an account each have a short path and a long one. Every other page is the
 // instance's.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'channel',
     main: '{scheme}://{host}/c/{name}{/tail*}',

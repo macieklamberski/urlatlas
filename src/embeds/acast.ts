@@ -1,12 +1,12 @@
 import { defineTable } from 'urlmason'
 import { slugRegex } from '../platforms/acast.js'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 const checks = { slug: slugRegex }
 
 // player.acast.com answers 302 to embed.acast.com, and the retired player wrote `episodes` in front
 // of the episode. The show rows sit above the episode rows, so `$/{slug}` reads as a show.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'show',
     main: 'https://embed.acast.com/{slug}',

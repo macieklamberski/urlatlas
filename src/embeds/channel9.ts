@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Microsoft Learn took over Channel 9's videos, and `docs.microsoft.com` answers 301 onto
 // `learn.microsoft.com` with the path kept.
@@ -12,7 +12,7 @@ const checks = { locale: isLocaleOrRegion }
 // page the theme serves. Channel 9 answers 301 from its show, blog and series players onto
 // Learn's `/shows/{show}/{episode}/player`, which answers through `aka.ms` onto the same frame.
 // An episode's page names the same video, and the older `video-embed.html` page still serves.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://learn-video.azurefd.net/vod/player?show={show}&ep={episode}',

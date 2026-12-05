@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The viewer frames a design on `/view?embed` and a video design on `/watch?embed`, and answers a
 // login redirect for a share token that does not match the design. The design's page refuses
 // framing. Older snippets leave the share token out.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'design',
     main: 'https://www.canva.com/design/{designId}/{token}/view?embed',

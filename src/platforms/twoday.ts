@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['twoday.net'] }
 
@@ -24,7 +24,7 @@ const feeds = feedRows([
   { key: 'commented', main: '{scheme}://{host}/comments.rdf' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'topic', main: '{scheme}://{blog}.{domain}/topics/{topic}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])

@@ -2,7 +2,7 @@ import type { UrlTableOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // Standalone domains from SE API: https://api.stackexchange.com/2.3/sites
@@ -64,7 +64,7 @@ const feeds = feedRows([
 ])
 
 // A tag page takes its sort from `sort` or `tab`. The network host serves only its home page.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: '{scheme}://{host}/questions/tagged/{tag}{/tail*}?sort={sort}' },
   { key: 'tag', main: '{scheme}://{host}/questions/tagged/{tag}{/tail*}?tab={sort}' },
   { key: 'tag', main: '{scheme}://{host}/questions/tagged/{tag}{/tail*}' },

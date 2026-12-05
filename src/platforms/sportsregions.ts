@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['sportsregions.fr'] }
@@ -70,7 +70,7 @@ const feeds = feedRows([
 // The events page of a club, on its own domain too, filters
 // by event type or group as its feed does. Any other page is a club's only on Sportsregions' own
 // domain, so a read on any host takes no page the filters refuse.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'portal', main: '{scheme}://{host}{/tail*}', checks: { host: portalHostRegex } },
   {
     key: 'filtered-events',

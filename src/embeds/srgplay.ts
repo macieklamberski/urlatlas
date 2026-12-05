@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The business unit after `urn:` picks the unit's own host. The player answers 404 for a urn in
 // capitals.
@@ -20,7 +20,7 @@ const checks = {
 // does the popup player by the id after `urn:{unit}:video:`. SRF's retired per-show player answers
 // 404, and its ids play on the current one. A video urn is read by the rows that write
 // `urn:{unit}:video:` themselves, so the popup player's id builds the same main URL.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'media',
     main: 'https://www.srf.ch/play/embed?urn={srfUrn}{&startTime}',

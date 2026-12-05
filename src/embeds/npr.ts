@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The story player names a story and one of its audio files, the video player a story and one of
 // its videos. The retired video template and video player page name the same pair, and so does the
 // retired Flash player, `t=video` for a video and `t=audio` or none for audio. Some Flash carriers
 // join its query with `;`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://www.npr.org/embedded-video?storyId={storyId}&mediaId={mediaId}',

@@ -2,7 +2,7 @@ import { isSubdomainOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['gcs-web.com'] }
 
@@ -46,7 +46,7 @@ const isTenantHost = (host: string): boolean => {
 }
 
 // The apex and `www` are the vendor's own site.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'site', main: '{scheme}://{host}{/tail*}', checks: { host: isTenantHost } },
   { key: 'platform', main: '{scheme}://gcs-web.com{/tail*}' },
   {

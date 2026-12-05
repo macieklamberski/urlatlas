@@ -2,7 +2,7 @@ import type { UrlReadOptions } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { readPlusAsSpace } from '../utils/values.js'
 
 const hosts = { tenant: ['blogger.de'] }
@@ -19,7 +19,7 @@ const feeds = feedRows([
   { key: 'topic', main: '{scheme}://{host}/rss?topic={topic}' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'topic', main: '{scheme}://{blog}.{domain}/topics/{topic}{/tail*}' },
   { key: 'blog', main: '{scheme}://{blog}.{domain}{/tail*}' },
 ])

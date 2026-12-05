@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { getBrandDomainCheck } from '../utils/urls.js'
 
 // Webnode's country domains, with `webnode.page` and `webnode.cat`.
@@ -20,7 +20,7 @@ const feeds = feedRows([
 ])
 
 // A site on its own domain is read under its origin.
-const pages = pageRows([
+const pages = urlRows([
   // The classic editor loads its client script from Webnode's CDN.
   { key: 'client', main: 'https://d11bh4d8fhuq47.cloudfront.net/_system/client{/tail*}' },
   // Articles, e-shop products and article archives belong to the site, and their slugs can repeat

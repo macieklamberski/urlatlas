@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['fireside.fm'] }
 
@@ -20,7 +20,7 @@ const feeds = feedRows([
 ])
 
 // A tag page has a feed of the episodes with that tag.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'podcast', main: '{scheme}://{slug}.{domain}/tags/{tag}' },
   { key: 'podcast', main: '{scheme}://{slug}.{domain}{/tail*}' },
 ])

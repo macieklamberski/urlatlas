@@ -2,7 +2,7 @@ import { isAnyOf } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['itch.io'] }
 
@@ -94,7 +94,7 @@ const isCombinedListing = (value: string): boolean => {
 // A creator's own host holds the creator's page and, under it, each game. The main host lists
 // games by one filter, by a sort and a tag or a creator, or by any other filters. A feed URL names
 // the filters its feed is built from.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}.xml' },
   { key: 'tag', main: 'https://itch.io/games/{sort}/tag-{tag}' },
   { key: 'creator', main: 'https://itch.io/games/{sort}/by-{creator}.xml' },

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['web.sportadmin.se'] }
@@ -18,7 +18,7 @@ const feeds = feedRows([
 
 // The link to a page's other layout names its section. The new template keeps the section in the
 // url on any path, and its home page is the root.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'layout',
     main: '{scheme}://{host}/?SID={sectionId}&platform={layout}',

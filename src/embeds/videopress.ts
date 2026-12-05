@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // `video.wordpress.com` is the player host the oEmbed answer writes, and `videopress.com` serves
@@ -15,7 +15,7 @@ const playerQuery = '{?at,loop}'
 // The player serves a trailing slash and sends its route word in capitals to the home page. The
 // `/v/` page names the same video. The retired Flash player named it in `guid` on its query, or
 // as the whole path of `v.wordpress.com`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: `https://video.wordpress.com/embed/{guid}${playerQuery}`,

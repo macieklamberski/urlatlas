@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The embed dialog writes the viewer as `index.html`, a script that sends the browser on to
 // `mobile/index.html`, and the book's folder answers with the same script. The viewer's S3 bucket
 // serves the same files with the bucket as the first segment of the path. The viewer opens on the
 // page its fragment names in `p`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'book',
     main: 'https://online.anyflip.com/{user}/{book}/index.html#p={p}',

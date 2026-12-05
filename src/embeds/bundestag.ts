@@ -1,12 +1,12 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The share snippet frames the media library's player with config `bt-od`, policy `69` and the
 // account `144277506`, and with `c` alone it answers an empty page. The loader script builds the
 // same player from `content`. The share link `dbtg.tv/cvid/{id}` answers 301 onto the video's page
 // on `bundestag.de`, which answers 301 from `/mediathek` onto `/mediathek/video`. The route words
 // answer 404 in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://webtv.bundestag.de/pservices/player/embed/nokey?e=bt-od&ep=69&a=144277506&c={id}',

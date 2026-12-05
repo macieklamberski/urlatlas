@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The host serves files too, and no project slug holds a dot.
@@ -9,7 +9,7 @@ const checks = { id: dotlessRegex }
 // the same project plays on `/edit/{id}`. The page answers 301 from www, from a trailing slash and
 // from http, and 404 from its route word in capitals. `file` names the file the editor opens on,
 // once per tab, `initialpath` the path the preview loads and `startScript` the script it runs.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'project',
     main: 'https://stackblitz.com/edit/{id}?embed=1{&file,initialpath,startScript}',

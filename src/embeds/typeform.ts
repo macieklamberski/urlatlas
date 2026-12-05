@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // Every account host serves its forms, as `form.typeform.com` does. The apex redirects to www,
 // which serves no form.
@@ -9,7 +9,7 @@ const hosts = { tenant: ['typeform.com'] }
 // account's own host serves the same form. The server matches `to` in lowercase only and answers
 // the same with a trailing slash. A form kept in Typeform's EU data center plays on
 // `form.eu.typeform.com`, which serves every other form too, so its main URL keeps that host.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'form',
     main: 'https://form.typeform.com/to/{formId}',

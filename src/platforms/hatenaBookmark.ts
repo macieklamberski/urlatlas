@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { wordRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['b.hatena.ne.jp'] }
@@ -48,7 +48,7 @@ const feeds = feedRows([
 // page. The old search path answers with a redirect to the new one, its type set as `target` for a
 // text or a title search, and its `q` is the search's query. Any other first segment is a user,
 // and a page no row reads is the home page.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'hotentry', main: '{scheme}://{host}/hotentry/all' },
   { key: 'hotentry', main: '{scheme}://{host}/hotentry/{category}' },
   { key: 'hotentry', main: '{scheme}://{host}/hotentry' },

@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { noLeadingAtRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['medium.com', 'www.medium.com'], tenant: ['medium.com'] }
@@ -26,7 +26,7 @@ const feeds = feedRows([
 // A subdomain is a user's or a publication's own host. A tagged page narrows a publication or a
 // subdomain to one tag. The route words take any letter case: `/Tag/javascript` serves the tag
 // page, whose canonical URL is `/tag/javascript`.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'user', main: 'https://medium.com/@{username}{/tail*}' },
   { key: 'tag', main: 'https://medium.com/tag/{tag}{/tail*}' },
   // `/p/{id}` is a post's short link and `/m/` holds Medium's own routes, as `/m/signin`, so

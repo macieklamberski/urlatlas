@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['is-programmer.com'] }
@@ -27,7 +27,7 @@ const feeds = feedRows([
 ])
 
 // A post page is /posts/{postId}, with or without `.html`.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'post',
     main: '{scheme}://{blog}.{domain}/posts/{postId}{/tail*}',

@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { tenant: ['instatus.com'] }
 
@@ -26,7 +26,7 @@ const feeds = feedRows([
 ])
 
 // The apex and `www` are Instatus's own site.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'status', main: '{scheme}://{host}{/tail*}' },
   { key: 'platform', main: '{scheme}://instatus.com{/tail*}' },
 ])

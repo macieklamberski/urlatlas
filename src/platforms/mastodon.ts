@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 
 // Mastodon is self-hosted and known only by its page marker, so nothing in a feed URL names it and
 // the table only builds.
@@ -17,7 +17,7 @@ const feeds = feedRows([
 // Mastodon serves a page's feed at the page path plus `.rss`, the legacy `.atom` or the ActivityPub
 // `.json`, so each spelling reads as the page. A remote handle, `@user@host.tld`, holds dots, so
 // only these suffixes are cut. `/users/{username}` serves the profile too.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'tag',
     main: '{scheme}://{host}/tags/{tag}.rss{/tail*}',

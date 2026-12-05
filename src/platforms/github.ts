@@ -2,7 +2,7 @@ import { defineFaviconUrls } from '../utils/favicons.js'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { faviconRows, feedRows, pageRows } from '../utils/rows.js'
+import { faviconRows, feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['github.com', 'www.github.com'] }
@@ -40,7 +40,7 @@ const feeds = feedRows([
 
 // An organization page under /orgs is the page of that owner. A tree or blob path the rows above
 // do not read, as `/tree/main/src`, falls to the open repository row.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'discussions',
     main: 'https://github.com/orgs/{org}/discussions/categories/{category}{/tail*}',

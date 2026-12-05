@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The current editor issues a chart id under `_/`, older ones a slug or a uuid. The player answers
 // 301 from no query to `?src=embed`, and 404 with a trailing slash. `live` marks a chart that
 // follows its live data source. The retired `infogr.am` serves the same charts: `e.infogr.am`
 // plays them, and `infogr.am/{id}` answers 301 to the chart's page on `infogram.com`.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'chart',
     main: 'https://e.infogram.com/_/{id}?src=embed{&live}',

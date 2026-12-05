@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // The apex answers 301 onto www, and the beta host serves the same player.
@@ -11,7 +11,7 @@ const checks = { showId: digitsRegex, episodeId: digitsRegex, id: digitsRegex }
 // The player is the item's page with `embed=true`. The page without it, with or without a slug in
 // front of each id, names the same item. The podcast route words answer 301 from capitals, and a
 // station route in capitals answers 302 to the podcast directory: it reads as the station it names.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://www.iheart.com/podcast/{showId}/episode/{episodeId}/?embed=true',

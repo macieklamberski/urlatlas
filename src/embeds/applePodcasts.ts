@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { id: digitsRegex, episodeId: digitsRegex }
@@ -8,7 +8,7 @@ const checks = { id: digitsRegex, episodeId: digitsRegex }
 // player host, to `/{locale}/podcast/{id}` or `/{locale}/episode/{episodeId}` on the player host.
 // A path with no locale writes `us`, where the player sends it with 301. An episode is its page's
 // `i` and keeps no show.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://embed.podcasts.apple.com/{locale}/episode/{episodeId}',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { hexRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['creators.spotify.com'] }
@@ -12,7 +12,7 @@ const checks = { stationId: hexRegex }
 const feeds = feedRows([{ key: 'podcast', main: 'https://anchor.fm/s/{stationId}/podcast/rss' }])
 
 // A show's page and its episodes sit under the show's slug, on either path.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'show',
     main: 'https://creators.spotify.com/pod/show/{show}{/tail*}',

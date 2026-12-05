@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['git.sr.ht'] }
 
@@ -21,7 +21,7 @@ const feeds = feedRows([
 
 // A repository sits on the git host and a project on the apex, both under the owner. The owner's
 // own page is the same on the apex and on the service hosts.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'repo', main: 'https://git.sr.ht/~{owner}/{repo}{/tail*}' },
   { key: 'project', main: 'https://sr.ht/~{owner}/{project}{/tail*}' },
   {

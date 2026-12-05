@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const checks = { page: digitsRegex }
@@ -96,7 +96,7 @@ const feeds = feedRows([
 // A theme or plugin asset sits under the site root, as `/blog/usr/themes/default/style.css`, so its
 // URL gives the root every page is read under. The home page and its later pages serve the posts
 // feed, and a site without URL rewriting routes every page through `/index.php`.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'asset', main: '{scheme}://{host}{/base*}/usr/themes{/tail*}' },
   { key: 'asset', main: '{scheme}://{host}{/base*}/usr/plugins{/tail*}' },
   { key: 'home', main: '{scheme}://{host}{/base*}/index.php' },

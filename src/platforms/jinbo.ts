@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, dotlessRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['blog.jinbo.net'] }
@@ -56,7 +56,7 @@ const feeds = feedRows([
 // A dotted first segment, as favicon.ico, is a file at the root. A post page is
 // /{username}/{postId}. A category named by text answers an empty feed under another category's
 // title, so only a numbered one is a category page.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'category',
     main: '{scheme}://{host}/{username}/category/{categoryId}{/tail*}',

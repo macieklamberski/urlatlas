@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A model uid is 32 hex characters, or 26 letters and digits of both cases on older models. Its
@@ -9,7 +9,7 @@ const checks = { id: alphanumericRegex }
 // The viewer is `/models/{id}/embed`, which the retired `/embed/{id}` answers 301 onto. The model's
 // page, its retired `/show/{id}` and its slugged page name the same model. The viewer answers 301
 // from www, from a trailing slash and from its route words in capitals.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'model',
     main: 'https://sketchfab.com/models/{id}/embed',

@@ -1,10 +1,10 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // A donation, membership, ticketing or shop form. Its widget is `widget` or a `widget-` variant
 // such as `widget-bouton` or `widget-vignette-horizontale`, and every variant names the full
 // form, as does the form page without the widget segment.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'form',
     main: 'https://www.helloasso.com/associations/{org}/{kind}/{slug}/widget',

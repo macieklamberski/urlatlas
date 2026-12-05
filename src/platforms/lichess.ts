@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { wordOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['lichess.org'] }
@@ -29,7 +29,7 @@ const feeds = feedRows([
 
 // Lichess redirects `/blog` and its old `/blog/{id}/{slug}` posts to the blog of the user Lichess.
 // A topic page lists posts of every user.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'blog',
     main: 'https://lichess.org/@/{username}/blog{/tail*}',

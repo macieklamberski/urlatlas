@@ -2,7 +2,7 @@ import { isLocale } from 'trousse'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['myshopify.com'] }
@@ -33,7 +33,7 @@ const feeds = feedRows([
 
 // A store on its own domain is read under its origin. A market serves its pages under a locale
 // folder, as `/en-us/blogs/news`. A handle or a tag holds no dot, so `.atom` is the feed's format.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'blog-tag', main: '{scheme}://{host}/{locale}/blogs/{handle}/tagged/{tag}.atom' },
   {
     key: 'blog-tag',

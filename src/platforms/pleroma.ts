@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 // An instance is known only by its markup, so its feeds are built on the page's origin and claimed
 // on no host.
@@ -12,7 +12,7 @@ const feeds = feedRows([
 
 // The frontend serves the same profile at `/users/{username}`, `/@{username}` and `/{username}`,
 // and preloads its config from the API under `/api/pleroma/`.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'api', main: '{scheme}://{host}/api/pleroma{/tail*}' },
   { key: 'profile', main: '{scheme}://{host}/users/{username}{/tail*}' },
   { key: 'profile', main: '{scheme}://{host}/@{username}' },

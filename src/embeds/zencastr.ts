@@ -1,11 +1,11 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // zen.ai answers 301 for every path onto zencastr.com, and `www` on both onto the apex.
 const playerHosts = { exact: ['zencastr.com', 'zen.ai'] }
 
 // The episode page `/z/{episodeId}` names the same episode as the player.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'episode',
     main: 'https://zencastr.com/embed/{episodeId}',

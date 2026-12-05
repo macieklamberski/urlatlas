@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // instagram.com answers 301 onto www, and instagr.am is the short host the pre-2013 snippets carry.
 const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] }
@@ -10,7 +10,7 @@ const postHosts = { exact: ['www.instagram.com', 'instagram.com', 'instagr.am'] 
 // account in front, and `/reels/` is the plural spelling of the reel. `tv` is the retired IGTV
 // route, and its videos play under `/p/`. The player plays without the trailing slash, and its
 // route words are lowercase only.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'post',
     main: 'https://www.instagram.com/p/{shortcode}/embed/',

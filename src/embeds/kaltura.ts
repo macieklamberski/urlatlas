@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // The SaaS hosts serve every partner's player, and `cdnsecakmi` answers 302 to the same frame as
 // `cdnapisec`. The Canadian API host `api.ca.kaltura.com` serves its own partners only, so its
@@ -24,7 +24,7 @@ const providerQuery = `${entryQuery}&config%5Bprovider%5D={provider}${keptQuery}
 const playerQuery = `${entryQuery}${keptQuery}`
 const scriptQuery = `?entry_id={entryId}${keptQuery}`
 
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'entry',
     main: `https://cdnapisec.kaltura.com/${iframePath}${tokenQuery}`,

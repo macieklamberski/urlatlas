@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // `tenor.co` serves the same player and answers 301 from its GIF pages onto `tenor.com`.
 // `media.tenor.com` serves the GIF's files and no player.
@@ -11,7 +11,7 @@ const checks = { language: isLocaleOrRegion }
 // Tenor's oEmbed writes the frame `/embed/{id}`. The GIF's page names the same post behind its
 // name or alone, the id after the name's last hyphen, and a language in front of the page route
 // names it too.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'post',
     main: 'https://tenor.com/embed/{id}',

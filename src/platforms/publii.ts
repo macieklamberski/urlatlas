@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A site of any domain is known only by its marker, so its feeds are built here but not claimed.
@@ -12,7 +12,7 @@ const feeds = feedRows([
 
 // A site links its media by absolute URL under its root, as
 // `https://example.com/blog/media/posts/12/cover.jpg`.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'media', main: '{scheme}://{host}{/base*}/media/website{/tail*}' },
   {
     key: 'media',

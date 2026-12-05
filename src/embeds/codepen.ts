@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The host serves files too, and no slug holds a dot.
@@ -9,7 +9,7 @@ const checks = { id: dotlessRegex }
 // of the 2.0 editor. The player serves a pen under any word there. `embed/preview/` is the
 // deferred player of the same pen, and the pen's page names it too. A private pen carries its
 // token as a segment behind the slug or as `token`, and the share dialog's `key` opens it.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'pen',
     main: 'https://codepen.io{/owner*}/embed/{id}/{token}{?key}',

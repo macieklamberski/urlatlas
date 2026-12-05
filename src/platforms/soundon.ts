@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { hexOrHyphenRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['player.soundon.fm'] }
@@ -11,7 +11,7 @@ const feeds = feedRows([
 ])
 
 // The embed player names the podcast in its query. A podcast id is hex digits and hyphens.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'podcast',
     main: 'https://player.soundon.fm/p/{podcastId}{/tail*}',

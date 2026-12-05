@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 
 // An institution's portal, as `wl.figshare.com`, serves the widget route too.
 const widgetHosts = { subdomain: ['figshare.com'] }
@@ -7,7 +7,7 @@ const widgetHosts = { subdomain: ['figshare.com'] }
 // The widget answers the same shell for any article id, and the API at
 // `api.figshare.com/v2/articles/{id}` names the article. The widget answers 404 from a trailing
 // slash and from its route in capitals, and its `http` redirect points at a broken port.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'article',
     main: 'https://widgets.figshare.com/articles/{id}/embed',

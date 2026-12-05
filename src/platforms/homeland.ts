@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A forum is self-hosted on any domain, so the table only builds its feeds.
@@ -11,7 +11,7 @@ const feeds = feedRows([
 ])
 
 // A node's topics sit under `/topics/node{node}` at any root. Every other page lists all topics.
-const pages = pageRows([
+const pages = urlRows([
   {
     key: 'node',
     main: '{scheme}://{host}/topics/node{node}{/tail*}',

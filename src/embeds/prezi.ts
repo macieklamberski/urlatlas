@@ -1,5 +1,5 @@
 import { defineTable } from 'urlmason'
-import { pageRows } from '../utils/rows.js'
+import { urlRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // A page's slug holds no dot, which refuses the Flash loader `/bin/preziloader.swf`.
@@ -10,7 +10,7 @@ const checks = { slug: dotlessRegex }
 // same bytes. The retired `/embed/{id}/` frame plays it too, and `/p/embed/{id}/` asks for a login.
 // The presentation's page `/p/{id}/` answers 308 onto `/{id}/{slug}/`, and a share token's page is
 // `/view/{id}/`. The players answer 301 from www and 200 behind a trailing slash.
-const embeds = pageRows([
+const embeds = urlRows([
   {
     key: 'video',
     main: 'https://prezi.com/v/embed/{id}/',

@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 export const hosts = { exact: ['omny.fm', 'www.omny.fm'] }
 
@@ -18,7 +18,7 @@ const feeds = feedRows([
 ])
 
 // A show's own playlist is named podcast, and its feed is the show feed.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'show', main: 'https://omny.fm/shows/{show}/playlists/podcast{/tail*}' },
   { key: 'playlist', main: 'https://omny.fm/shows/{show}/playlists/{playlist}{/tail*}' },
   { key: 'show', main: 'https://omny.fm/shows/{show}{/tail*}' },

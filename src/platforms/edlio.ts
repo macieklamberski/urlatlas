@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['edlio.com'] }
@@ -27,7 +27,7 @@ const feeds = feedRows([
 ])
 
 // A school runs on its own domain, and a class page names the class.
-const pages = pageRows([{ key: 'class', main: '{scheme}://{host}/apps/classes/{classId}{/tail*}' }])
+const pages = urlRows([{ key: 'class', main: '{scheme}://{host}/apps/classes/{classId}{/tail*}' }])
 
 export const edlio = definePlatform({
   hosts,

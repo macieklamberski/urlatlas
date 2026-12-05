@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 const hosts = { exact: ['launchpad.net', 'bugs.launchpad.net', 'code.launchpad.net'] }
@@ -56,7 +56,7 @@ const nameRegex = /^[^+].*$/
 // feeds for the same person or project, so each host's pages take their own keys. A bug sits
 // behind `+bug` up to four segments deep, or behind a first `bugs`, on the main and Bugs hosts.
 // Code has no site-wide page, and a Bazaar branch sits three or five segments behind its owner.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'home', main: 'https://launchpad.net' },
   { key: 'bugsHome', main: 'https://bugs.launchpad.net' },
   {

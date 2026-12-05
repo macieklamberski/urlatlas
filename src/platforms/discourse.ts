@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 import { digitsRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = { tenant: ['discourse.group', 'trydiscourse.com'] }
@@ -32,7 +32,7 @@ const feeds = feedRows([
 // suffix, as `.json`. A category takes a `/none` or `/all` subcategory tail and an `/l/{filter}`
 // list tail, and a tag the list tail, which its feed leaves out. A top list takes its period in the
 // path or the query, and any page the rows above do not name reads as the latest topics.
-const pages = pageRows([
+const pages = urlRows([
   { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}.{format}{/tail*}' },
   { key: 'topic', main: '{scheme}://{host}{/base*}/t/{slug}/{topicId}{/tail*}' },
   { key: 'user', main: '{scheme}://{host}{/base*}/u/{username}{/tail*}' },

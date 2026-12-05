@@ -1,7 +1,7 @@
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
-import { feedRows, pageRows } from '../utils/rows.js'
+import { feedRows, urlRows } from '../utils/rows.js'
 
 const hosts = { exact: ['acomics.ru', 'www.acomics.ru'] }
 
@@ -10,7 +10,7 @@ const feeds = feedRows([
   { key: 'subscriptions', main: 'https://acomics.ru/-{username}/rss' },
 ])
 
-const pages = pageRows([
+const pages = urlRows([
   { key: 'comic', main: 'https://acomics.ru/~{comic}{/tail*}' },
   { key: 'user', main: 'https://acomics.ru/-{username}{/tail*}' },
 ])
