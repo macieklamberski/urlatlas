@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'bun:test'
 import { isString } from 'trousse'
-import { defineTable, type UrlTable, type UrlValues } from 'urlmason'
+import { defineTable, type UrlRow, type UrlTable, type UrlValues } from 'urlmason'
 import { defaultPlatforms } from './defaults.js'
+import * as embeds from './embeds.js'
+import * as favicons from './favicons.js'
+import * as platforms from './platforms.js'
 import type { FeedUrlRow, Platform } from './types.js'
 
 const placeholderRegex = /\{\/?(\w+)\*?\}/g
@@ -121,4 +124,42 @@ describe('defaultPlatforms', () => {
       expect(rowCase.platform.feeds.getMainFeedUrl(value) ?? value).toBe(value)
     },
   )
+})
+
+type TableCase = {
+  name: string
+  rows: Array<UrlRow>
+}
+
+const platformTableCases = Object.entries<Platform>(platforms).flatMap(([name, platform]) => {
+  return [
+    { name: `${name} feeds`, rows: platform.feeds.rows },
+    { name: `${name} pages`, rows: platform.pages.rows },
+    { name: `${name} sites`, rows: platform.sites?.rows ?? [] },
+  ]
+})
+
+const embedTableCases = Object.entries(embeds).map(([name, table]) => {
+  return { name: `${name} embeds`, rows: table.rows }
+})
+
+const faviconTableCases = Object.entries(favicons).map(([name, table]) => {
+  return { name: `${name} favicons`, rows: table.rows }
+})
+
+const tableCases: Array<TableCase> = [
+  ...platformTableCases,
+  ...embedTableCases,
+  ...faviconTableCases,
+]
+
+describe('every table', () => {
+  it.each(tableCases)('should hold each row of the $name table once', (tableCase) => {
+    const value = tableCase.rows.filter((row, index) => {
+      return tableCase.rows.findIndex((other) => Bun.deepEquals(other, row)) !== index
+    })
+    const expected: Array<UrlRow> = []
+
+    expect(value).toEqual(expected)
+  })
 })
