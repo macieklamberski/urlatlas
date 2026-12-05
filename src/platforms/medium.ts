@@ -60,6 +60,15 @@ const favicons = faviconRows([
     key: 'placeholder',
     main: 'https://cdn-images-1.medium.com{/path*}/1*TGH72Nnw24QL3iV9IOm4VA.png',
   },
+  // The default avatar of a user who uploaded none.
+  {
+    key: 'placeholder',
+    main: 'https://miro.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
+  },
+  {
+    key: 'placeholder',
+    main: 'https://cdn-images-1.medium.com{/path*}/1*dmbNkD5D-u45r44go_cf0g.png',
+  },
   { key: 'icon', main: 'https://miro.medium.com/v2/resize:fill:{size}:{size}/{image}' },
   { key: 'icon', main: 'https://cdn-images-1.medium.com/fit/c/{size}/{size}/{image}' },
 ])
