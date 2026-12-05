@@ -1,0 +1,124 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { zohoworkdrive } from './zohoworkdrive.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://workdrive.zohoexternal.com/embed/ltzse3c88230e6abf4698ade713b8f0c69178',
+    'file',
+    { fileId: 'ltzse3c88230e6abf4698ade713b8f0c69178' },
+  ],
+  [
+    'https://workdrive.zoho.com/embed/nyn890d57781aad364bac82edd53e2a1d6b36?loop=true',
+    'file',
+    { fileId: 'nyn890d57781aad364bac82edd53e2a1d6b36', loop: 'true' },
+  ],
+  [
+    'https://workdrive.zohopublic.com/embed/ltzse3c88230e6abf4698ade713b8f0c69178',
+    'file',
+    { fileId: 'ltzse3c88230e6abf4698ade713b8f0c69178' },
+  ],
+  [
+    'https://workdrive.zohopublic.eu/embed/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9',
+    'file',
+    { fileId: 'cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9' },
+  ],
+  [
+    'https://workdrive.zohoexternal.in/embed/4dz5i6485a1dc2f854e80b9d45431c268cab1',
+    'file',
+    { fileId: '4dz5i6485a1dc2f854e80b9d45431c268cab1' },
+  ],
+  [
+    'https://workdrive.zohoexternal.com/embed/JANRP2D360F279B9F47B5AC474C09B88B6A81',
+    'file',
+    { fileId: 'JANRP2D360F279B9F47B5AC474C09B88B6A81' },
+  ],
+  [
+    'https://workdrive.zohoexternal.com/external/b8c94010215e9f50b3809aa3171a89ced5a60318b6c73663eca74e7ffae86d81',
+    'link',
+    { linkId: 'b8c94010215e9f50b3809aa3171a89ced5a60318b6c73663eca74e7ffae86d81' },
+  ],
+  [
+    'https://workdrive.zohopublic.com/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a/embed',
+    'link',
+    { linkId: '0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a' },
+  ],
+  [
+    'https://workdrive.zoho.com/external/b8c94010215e9f50b3809aa3171a89ced5a60318b6c73663eca74e7ffae86d81',
+    'link',
+    { linkId: 'b8c94010215e9f50b3809aa3171a89ced5a60318b6c73663eca74e7ffae86d81' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://workdrive.zohoexternal.com/EMBED/ltzse3c88230e6abf4698ade713b8f0c69178',
+    'file',
+    { fileId: 'ltzse3c88230e6abf4698ade713b8f0c69178' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://workdrive.zohoexternal.com/embed/',
+  'https://workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81/extra',
+  'https://workdrive.zohoexternal.com/embedz/janrp2d360f279b9f47b5ac474c09b88b6a81',
+  'https://workdrive.zohoexternal.com/x/embed/janrp2d360f279b9f47b5ac474c09b88b6a81',
+  'https://workdrive.zohoexternal.com/external/b8c94010215e9f50b3809aa3171a89ced5a60318b6c73663eca74e7ffae86d81/extra',
+  'https://x.workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81',
+  'https://evil.test/embed/janrp2d360f279b9f47b5ac474c09b88b6a81',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://workdrive.zoho.com/embed/nyn890d57781aad364bac82edd53e2a1d6b36?loop=true&autoplay=true&toolbar=false&appearance=light&themecolor=green',
+    'https://workdrive.zohoexternal.com/embed/nyn890d57781aad364bac82edd53e2a1d6b36?loop=true',
+  ],
+  [
+    'https://workdrive.zohopublic.eu/embed/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9?toolbar=false&appearance=light&themecolor=green',
+    'https://workdrive.zohopublic.eu/embed/cp48bb8302fb39e9d4e65b0e31dc6f6de9fd9',
+  ],
+  [
+    'https://workdrive.zohoexternal.in/embed/4dz5i6485a1dc2f854e80b9d45431c268cab1?toolbar=true',
+    'https://workdrive.zohoexternal.in/embed/4dz5i6485a1dc2f854e80b9d45431c268cab1',
+  ],
+  [
+    'https://workdrive.zohopublic.com/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a/embed',
+    'https://workdrive.zohoexternal.com/external/0f61d112fbf1cac326130a3a1e186a3d2f519307b5d9a8abf4cc8a85a0c3a35a',
+  ],
+  [
+    'https://workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81?utm_source=newsletter',
+    'https://workdrive.zohoexternal.com/embed/janrp2d360f279b9f47b5ac474c09b88b6a81',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://workdrive.zohoexternal.com/EMBED/ltzse3c88230e6abf4698ade713b8f0c69178',
+    'https://workdrive.zohoexternal.com/embed/ltzse3c88230e6abf4698ade713b8f0c69178',
+  ],
+]
+
+describe('zohoworkdrive', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(zohoworkdrive, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(zohoworkdrive.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(zohoworkdrive, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(zohoworkdrive, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(zohoworkdrive, [value, expected], true)
+    })
+  })
+})
