@@ -37,7 +37,9 @@ const checks = {
 // refuse framing. The pre-plugin frame names the video in `video_id`, and the Flash player in the
 // path. A reel's id is its video's id, and the video plugin plays it named by its watch page, as
 // the post plugin plays it named by its reel page. A video keeps where it starts. The post plugin
-// frames a post and a photo, each named by its page. A photo is named by its `fbid` alone: the
+// frames a post and a photo, each named by its page. A list segment, as `vb.{n}`, may sit between
+// `videos` and the video id. `permalink.php` and `story.php` name a post by its owner's id and its
+// own, and the plugin plays it as `/{owner}/posts/{id}`. A photo is named by its `fbid` alone: the
 // plugin plays the same photo named by `photo/`, `photo.php` or the page's photos tab.
 const embeds = urlRows([
   {
@@ -50,6 +52,10 @@ const embeds = urlRows([
       '{scheme}://{host}/{version}/plugins/video.php?href={origin}/{page}/videos/{videoId}/{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/{page}/videos/{videoId}{&t}',
       '{scheme}://{host}/{version}/plugins/video.php?href={origin}/{page}/videos/{videoId}{&t}',
+      '{scheme}://{host}/plugins/video.php?href={origin}/{page}/videos/{list}/{videoId}/{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/{page}/videos/{list}/{videoId}/{&t}',
+      '{scheme}://{host}/plugins/video.php?href={origin}/{page}/videos/{list}/{videoId}{&t}',
+      '{scheme}://{host}/{version}/plugins/video.php?href={origin}/{page}/videos/{list}/{videoId}{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/reel/{videoId}/{&t}',
       '{scheme}://{host}/{version}/plugins/video.php?href={origin}/reel/{videoId}/{&t}',
       '{scheme}://{host}/plugins/video.php?href={origin}/reel/{videoId}{&t}',
@@ -61,6 +67,8 @@ const embeds = urlRows([
       '{scheme}://{host}/watch/?v={videoId}{&t}',
       '{scheme}://{host}/{page}/videos/{videoId}/',
       '{scheme}://{host}/{page}/videos/{videoId}',
+      '{scheme}://{host}/{page}/videos/{list}/{videoId}/',
+      '{scheme}://{host}/{page}/videos/{list}/{videoId}',
       '{scheme}://{host}/video/embed?video_id={videoId}',
       '{scheme}://{host}/v/{videoId}',
       '{scheme}://{host}/reel/{videoId}/',
@@ -75,8 +83,14 @@ const embeds = urlRows([
       '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/posts/{postId}/',
       '{scheme}://{host}/plugins/post.php?href={origin}/{page}/posts/{postId}',
       '{scheme}://{host}/{version}/plugins/post.php?href={origin}/{page}/posts/{postId}',
+      '{scheme}://{host}/plugins/post.php?href={origin}/permalink.php?story_fbid={postId}%26id={page}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/permalink.php?story_fbid={postId}%26id={page}',
+      '{scheme}://{host}/plugins/post.php?href={origin}/story.php?story_fbid={postId}%26id={page}',
+      '{scheme}://{host}/{version}/plugins/post.php?href={origin}/story.php?story_fbid={postId}%26id={page}',
       '{scheme}://{host}/{page}/posts/{postId}/',
       '{scheme}://{host}/{page}/posts/{postId}',
+      '{scheme}://{host}/permalink.php?story_fbid={postId}&id={page}',
+      '{scheme}://{host}/story.php?story_fbid={postId}&id={page}',
     ],
   },
   {

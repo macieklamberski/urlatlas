@@ -156,6 +156,27 @@ const playerCases: Array<PlayerCase> = [
       photoId: '1015',
     },
   ],
+  [
+    'https://www.facebook.com/balloonspider/videos/vb.609918550/10153047276/',
+    'video',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      page: 'balloonspider',
+      list: 'vb.609918550',
+      videoId: '10153047276',
+    },
+  ],
+  [
+    'https://www.facebook.com/permalink.php?story_fbid=1643634053798631&id=100044561550831',
+    'post',
+    {
+      scheme: 'https',
+      host: 'www.facebook.com',
+      page: '100044561550831',
+      postId: '1643634053798631',
+    },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -237,6 +258,18 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.facebook.com/renodancecompany/photos/317243261734291/?type=1',
     'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/photo/?fbid=317243261734291',
+  ],
+  [
+    'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fnolimitblades%2Fvideos%2Fvb.609918550%2F835543906514182%2F',
+    'https://www.facebook.com/plugins/video.php?href=https://www.facebook.com/watch/?v=835543906514182',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3D1643634053798631%26id%3D100044561550831',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/100044561550831/posts/1643634053798631',
+  ],
+  [
+    'https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1643634053798631%26id%3D100044561550831',
+    'https://www.facebook.com/plugins/post.php?href=https://www.facebook.com/100044561550831/posts/1643634053798631',
   ],
   [
     'https://www.facebook.com/v2.5/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FBlowflyOfficial%2Fposts%2F10153426898243990',
