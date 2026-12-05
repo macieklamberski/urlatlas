@@ -22,7 +22,17 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://www.linkedin.com/embed/feed/update/urn:li:activity:7493943835853750272',
     'post',
-    { urn: 'urn:li:activity:7493943835853750272' },
+    { activityId: '7493943835853750272' },
+  ],
+  [
+    'https://www.linkedin.com/posts/justinbibb_a-warning-to-seattle-dont-become-the-next-activity-7427377738166071296-AVup',
+    'post',
+    {
+      scheme: 'https',
+      slug: 'justinbibb_a-warning-to-seattle-dont-become-the-next',
+      activityId: '7427377738166071296',
+      token: 'AVup',
+    },
   ],
   [
     'https://www.linkedin.com/feed/update/urn:li:share:7382521851400372224',
@@ -55,6 +65,18 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.linkedin.com/posts/justinbibb_a-warning-to-seattle-dont-become-the-next-activity-7427377738166071296-AVup?utm_source=share',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7427377738166071296',
+  ],
+  [
+    'https://www.linkedin.com/posts/trevorowens_such-an-honor-to-be-inducted-and-welcomed-activity-7389502507909066752-_lTB',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7389502507909066752',
+  ],
+  [
+    'https://www.linkedin.com/posts/orenetzioni_moltbook-is-to-agent-networks-as-myspace-activity-7424519259973861378-C4_W',
+    'https://www.linkedin.com/embed/feed/update/urn:li:activity:7424519259973861378',
+  ],
   [
     'https://www.linkedin.com/embed/feed/update/urn:li:share:7382521851400372224?collapsed=1',
     'https://www.linkedin.com/embed/feed/update/urn:li:share:7382521851400372224',
