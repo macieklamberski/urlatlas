@@ -1,0 +1,40 @@
+import { defineTable } from 'urlmason'
+import { pageRows } from '../utils/rows.js'
+
+// The embed dialog writes the viewer as `index.html`, a script that sends the browser on to
+// `mobile/index.html`, and the book's folder answers with the same script. The viewer's S3 bucket
+// serves the same files with the bucket as the first segment of the path. The viewer opens on the
+// page its fragment names in `p`.
+const embeds = pageRows([
+  {
+    key: 'book',
+    main: 'https://online.anyflip.com/{user}/{book}/index.html#p={p}',
+    aliases: [
+      'https://online.anyflip.com/{user}/{book}/mobile/index.html#p={p}',
+      'https://online.anyflip.com/{user}/{book}/#p={p}',
+      'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/index.html#p={p}',
+      'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/mobile/index.html#p={p}',
+      'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/#p={p}',
+    ],
+  },
+  {
+    key: 'book',
+    main: 'https://online.anyflip.com/{user}/{book}/index.html',
+    aliases: [
+      'https://online.anyflip.com/{user}/{book}/mobile/index.html',
+      'https://online.anyflip.com/{user}/{book}/',
+      'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/index.html',
+      'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/mobile/index.html',
+      'https://s3.amazonaws.com/online.anyflip.com/{user}/{book}/',
+    ],
+  },
+])
+
+// A viewer keeps no parameter its rows do not name.
+const embedOptions = {
+  isQueryKept: false,
+  isFragmentKept: false,
+  lenient: { textCase: true, trailingSlash: true },
+}
+
+export const anyflip = /* @__PURE__ */ defineTable(embeds, embedOptions)

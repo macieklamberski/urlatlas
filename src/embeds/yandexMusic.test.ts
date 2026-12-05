@@ -1,0 +1,206 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { yandexMusic } from './yandexMusic.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://music.yandex.ru/iframe/album/6965469/track/152405368',
+    'track',
+    { album: '6965469', track: '152405368' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/track/69287796/11578229',
+    'track',
+    { scheme: 'https', host: 'music.yandex.ru', track: '69287796', album: '11578229' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/#album/63123/track/27037167',
+    'track',
+    { scheme: 'https', host: 'music.yandex.ru', album: '63123', track: '27037167' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/#track/27037167/63123/',
+    'track',
+    { scheme: 'https', host: 'music.yandex.ru', track: '27037167', album: '63123' },
+  ],
+  [
+    'https://music.yandex.by/iframe/#track/5978393/656696/hide/cover/black/',
+    'track',
+    {
+      scheme: 'https',
+      host: 'music.yandex.by',
+      track: '5978393',
+      album: '656696',
+      layout: 'hide/cover/black/',
+    },
+  ],
+  [
+    'https://music.yandex.ru/iframe/#track/2223513:221094',
+    'track',
+    { scheme: 'https', host: 'music.yandex.ru', track: '2223513', album: '221094' },
+  ],
+  [
+    'https://music.yandex.ru/album/6965469/track/152405368',
+    'track',
+    { scheme: 'https', host: 'music.yandex.ru', album: '6965469', track: '152405368' },
+  ],
+  ['https://music.yandex.ru/iframe/track/18992685', 'track', { track: '18992685' }],
+  [
+    'http://music.yandex.ru/embed/18992685/track.swf',
+    'track',
+    { scheme: 'http', host: 'music.yandex.ru', track: '18992685' },
+  ],
+  [
+    'http://music.yandex.ua/embed/6098590/track.swf',
+    'track',
+    { scheme: 'http', host: 'music.yandex.ua', track: '6098590' },
+  ],
+  ['https://music.yandex.ru/iframe/album/42895752', 'album', { album: '42895752' }],
+  [
+    'https://music.yandex.com/iframe/album/39233612',
+    'album',
+    { scheme: 'https', host: 'music.yandex.com', album: '39233612' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/#album/13437127',
+    'album',
+    { scheme: 'https', host: 'music.yandex.ru', album: '13437127' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/#album/222130/white/F4F4F4/',
+    'album',
+    { scheme: 'https', host: 'music.yandex.ru', album: '222130', layout: 'white/F4F4F4/' },
+  ],
+  [
+    'https://music.yandex.ru/album/42895752',
+    'album',
+    { scheme: 'https', host: 'music.yandex.ru', album: '42895752' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/playlist/yandexmusic/1624',
+    'playlist',
+    { owner: 'yandexmusic', playlist: '1624' },
+  ],
+  [
+    'https://music.yandex.by/iframe/#playlist/dr.Yudik/1000',
+    'playlist',
+    { scheme: 'https', host: 'music.yandex.by', owner: 'dr.Yudik', playlist: '1000' },
+  ],
+  [
+    'https://music.yandex.ru/iframe/#playlist/uid-33vqrjsl/1000/show/cover/description/',
+    'playlist',
+    {
+      scheme: 'https',
+      host: 'music.yandex.ru',
+      owner: 'uid-33vqrjsl',
+      playlist: '1000',
+      layout: 'show/cover/description/',
+    },
+  ],
+  [
+    'https://music.yandex.ru/users/gigabyte-artur/playlists/1016',
+    'playlist',
+    { scheme: 'https', host: 'music.yandex.ru', owner: 'gigabyte-artur', playlist: '1016' },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  ['https://music.yandex.ru/iframe/album/42895752/', 'album', { album: '42895752' }],
+  ['https://music.yandex.ru/IFRAME/ALBUM/42895752', 'album', { album: '42895752' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://evil.test/iframe/album/42895752',
+  'https://music.yandex.ru/x/album/42895752',
+  'https://music.yandex.ru/iframe/station/42895752',
+  'https://music.yandex.ru/iframe/',
+  'https://music.yandex.ru/iframe/#album/',
+  'https://music.yandex.ru/iframe/#track/',
+  'https://music.yandex.ru/iframe/playlist/yandexmusic',
+  'https://music.yandex.ru/artist/292912',
+  'http://music.yandex.ru/embed/18992685/album.swf',
+  'http://music.yandex.ru/embed/',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://music.yandex.ru/iframe/album/42895752?theme=black&utm_source=feed',
+    'https://music.yandex.ru/iframe/album/42895752',
+  ],
+  [
+    'https://music.yandex.ru/iframe/album/42895752#track/27037167/63123',
+    'https://music.yandex.ru/iframe/album/42895752',
+  ],
+  [
+    'https://music.yandex.ru/iframe/track/69287796/11578229',
+    'https://music.yandex.ru/iframe/album/11578229/track/69287796',
+  ],
+  [
+    'https://music.yandex.ru/iframe/#track/27037167/63123/',
+    'https://music.yandex.ru/iframe/album/63123/track/27037167',
+  ],
+  [
+    'https://music.yandex.by/iframe/#track/5978393/656696/hide/cover/black/',
+    'https://music.yandex.ru/iframe/album/656696/track/5978393',
+  ],
+  [
+    'https://music.yandex.ru/iframe/#track/2223513:221094',
+    'https://music.yandex.ru/iframe/album/221094/track/2223513',
+  ],
+  [
+    'https://music.yandex.ru/iframe/#album/222130/track/',
+    'https://music.yandex.ru/iframe/album/222130',
+  ],
+  [
+    'https://music.yandex.ru/iframe/#album/222130/white/F4F4F4/',
+    'https://music.yandex.ru/iframe/album/222130',
+  ],
+  [
+    'https://music.yandex.ru/iframe/#playlist/uid-33vqrjsl/1000/show/cover/description/',
+    'https://music.yandex.ru/iframe/playlist/uid-33vqrjsl/1000',
+  ],
+  [
+    'http://music.yandex.ua/embed/6098590/track.swf',
+    'https://music.yandex.ru/iframe/track/6098590',
+  ],
+  [
+    'https://music.yandex.com/iframe/album/39233612',
+    'https://music.yandex.ru/iframe/album/39233612',
+  ],
+  [
+    'https://music.yandex.ru/iframe/#album/222130?x',
+    'https://music.yandex.ru/iframe/album/222130%3Fx',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://music.yandex.ru/IFRAME/ALBUM/42895752',
+    'https://music.yandex.ru/iframe/album/42895752',
+  ],
+]
+
+describe('yandexMusic', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(yandexMusic, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(yandexMusic.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(yandexMusic, [value, expected], false)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(yandexMusic, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(yandexMusic, [value, expected], true)
+    })
+  })
+})
