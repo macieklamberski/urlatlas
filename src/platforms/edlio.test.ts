@@ -240,6 +240,12 @@ describe('edlio', () => {
 
       expect(edlio.feeds.readUrl(value)).toBeUndefined()
     })
+
+    it('should hold each feed in one row', () => {
+      const mains = edlio.feeds.rows.map((row) => row.main)
+
+      expect(new Set(mains).size).toBe(mains.length)
+    })
   })
 
   describe('getMainFeedUrl', () => {
