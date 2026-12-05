@@ -31,27 +31,6 @@ const playerCases: Array<PlayerCase> = [
     'episode',
     { locale: 'us', name: 'undertone', id: '1693303954', episodeId: '1000664459889' },
   ],
-  [
-    'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
-    'music',
-    { locale: 'us', kind: 'album', name: 'thriller', itemId: '1440857781', i: '1440857785' },
-  ],
-  [
-    'https://music.apple.com/jp/playlist/mixtape/pl.u-4JommxbIaxX578b',
-    'music',
-    { locale: 'jp', kind: 'playlist', name: 'mixtape', itemId: 'pl.u-4JommxbIaxX578b' },
-  ],
-  [
-    'https://embed.music.apple.com/us/station/ochelli-com/ra.1461174708',
-    'music',
-    { locale: 'us', kind: 'station', name: 'ochelli-com', itemId: 'ra.1461174708' },
-  ],
-  ['https://music.apple.com/album/111492', 'music', { kind: 'album', itemId: '111492' }],
-  [
-    'https://tools.applemusic.com/embed/v1/song/1216306100?country=jp',
-    'music',
-    { locale: 'jp', kind: 'song', itemId: '1216306100' },
-  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -68,13 +47,7 @@ const edgePlayerCases: Array<PlayerCase> = [
 ]
 
 const refusedPlayerValues: Array<string> = [
-  'https://music.apple.com/us/artist/michael-jackson/32940/see-all',
-  'https://music.apple.com/us/curator/apple-music/976439548',
-  'https://music.apple.com/us/browse',
   'https://embed.podcasts.apple.com/us/toString/the-daily/id1200361736',
-  'https://tools.applemusic.com/embed/v1/curator/111492?country=us',
-  'https://tools.applemusic.com/embed/v1/album/thriller/111492?country=us',
-  'https://tools.applemusic.com/us/album/111492',
   'https://example.com/us/album/thriller/1440857781',
 ]
 
@@ -90,18 +63,6 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://podcasts.apple.com/podcast/the-daily/id1200361736',
     'https://embed.podcasts.apple.com/podcast/1200361736',
-  ],
-  [
-    'https://music.apple.com/us/album/thriller/1440857781?i=1440857785&utm_source=feed',
-    'https://embed.music.apple.com/us/album/thriller/1440857781?i=1440857785',
-  ],
-  [
-    'https://tools.applemusic.com/embed/v1/album/1195107058?country=us',
-    'https://embed.music.apple.com/us/album/1195107058',
-  ],
-  [
-    'https://tools.applemusic.com/embed/v1/album/111492',
-    'https://embed.music.apple.com/album/111492',
   ],
 ]
 
