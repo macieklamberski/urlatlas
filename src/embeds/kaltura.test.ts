@@ -1,0 +1,213 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { kaltura } from './kaltura.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_1pavfxkg',
+    'entry',
+    {
+      partner: '1660902',
+      subpartner: '166090200',
+      uiconf: '25717641',
+      partnerId: '1660902',
+      entryId: '1_1pavfxkg',
+    },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2503451/embedPlaykitJs/uiconf_id/49754663?iframeembed=true&entry_id=1_csldgzsc',
+    'entry',
+    { partner: '2503451', uiconf: '49754663', entryId: '1_csldgzsc' },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2346171/sp/234617100/embedIframeJs/uiconf_id/42601131/partner_id/2346171?iframeembed=true&entry_id=0_bg4o7fhu&wid=1_z2u0xe5j',
+    'entry',
+    {
+      partner: '2346171',
+      subpartner: '234617100',
+      uiconf: '42601131',
+      partnerId: '2346171',
+      entryId: '0_bg4o7fhu',
+      wid: '1_z2u0xe5j',
+    },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_txx4an1j&flashvars%5Bks%5D=djJ8MTY2MDkwMnx',
+    'entry',
+    {
+      partner: '1660902',
+      subpartner: '166090200',
+      uiconf: '25717641',
+      partnerId: '1660902',
+      entryId: '1_txx4an1j',
+      ks: 'djJ8MTY2MDkwMnx',
+    },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2189801/embedPlaykitJs/uiconf_id/52405342?iframeembed=true&entry_id=1_esq8y0qk&config%5Bprovider%5D=%7B%22widgetId%22%3A%221_k9ri0183%22%7D',
+    'entry',
+    {
+      partner: '2189801',
+      uiconf: '52405342',
+      entryId: '1_esq8y0qk',
+      provider: '{"widgetId":"1_k9ri0183"}',
+    },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2503451/embedPlaykitJs/uiconf_id/49754663?iframeembed=true&entry_id=1_wyxnidl5&kalturaSeekFrom=95&kalturaClipTo=120',
+    'entry',
+    {
+      partner: '2503451',
+      uiconf: '49754663',
+      entryId: '1_wyxnidl5',
+      kalturaSeekFrom: '95',
+      kalturaClipTo: '120',
+    },
+  ],
+  [
+    'https://api.ca.kaltura.com/p/148/sp/14800/embedIframeJs/uiconf_id/23449753/partner_id/148?iframeembed=true&entry_id=0_b5f0p6m7',
+    'entry',
+    {
+      partner: '148',
+      subpartner: '14800',
+      uiconf: '23449753',
+      partnerId: '148',
+      entryId: '0_b5f0p6m7',
+    },
+  ],
+  [
+    'https://api.ca.kaltura.com/p/520801/embedPlaykitJs/uiconf_id/31230141?iframeembed=true&entry_id=1_w0bwzism&flashvars%5Bks%5D=djJ8NTIwODAx',
+    'entry',
+    {
+      partner: '520801',
+      uiconf: '31230141',
+      entryId: '1_w0bwzism',
+      ks: 'djJ8NTIwODAx',
+    },
+  ],
+  [
+    'https://cdnapi.kaltura.com/p/815152/sp/815152/embedIframeJs/uiconf_id/11411941/partner_id/815152?entry_id=1_1j6km6bn&autoembed=true',
+    'entry',
+    {
+      scheme: 'https',
+      host: 'cdnapi.kaltura.com',
+      partner: '815152',
+      subpartner: '815152',
+      uiconf: '11411941',
+      partnerId: '815152',
+      entryId: '1_1j6km6bn',
+    },
+  ],
+  [
+    'https://cdnsecakmi.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?entry_id=1_1pavfxkg',
+    'entry',
+    {
+      scheme: 'https',
+      host: 'cdnsecakmi.kaltura.com',
+      partner: '1660902',
+      subpartner: '166090200',
+      uiconf: '25717641',
+      partnerId: '1660902',
+      entryId: '1_1pavfxkg',
+    },
+  ],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://www.kaltura.com//p/662741/embedPlaykitJs/uiconf_id/52649342?iframeembed=true&entry_id=1_nszp16c7',
+    'entry',
+    {
+      scheme: 'https',
+      host: 'kaltura.com',
+      partner: '662741',
+      uiconf: '52649342',
+      entryId: '1_nszp16c7',
+    },
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/662741/embedPlaykitJs/uiconf_id/52649342?iframeembed=true&amp;entry_id=1_nszp16c7',
+    'entry',
+    { partner: '662741', uiconf: '52649342', entryId: '1_nszp16c7' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://cdnapisec.kaltura.com/p/520801/sp/52080100/embedIframeJs/uiconf_id/31230141/partner_id/520801?iframeembed=true',
+  'https://cdnapisec.kaltura.com/x/p/520801/embedPlaykitJs/uiconf_id/52714152?iframeembed=true&entry_id=1_w0bwzism',
+  'https://cdnapisec.kaltura.com/p/1660902/thumbnail/entry_id/1_1pavfxkg/width/640',
+  'https://2401761.mediaspace.kaltura.com/embed/secure/iframe/entryId/0_kfreggwh/uiConfId/42593641',
+  'https://evil.test/p/1758271/embedPlaykitJs/uiconf_id/1?iframeembed=true&entry_id=1_jhjo10ru',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'http://cdnapi.kaltura.com/p/483511/sp/48351100/embedIframeJs/uiconf_id/5590821/partner_id/483511?iframeembed=true&entry_id=0_hjiuf078',
+    'https://cdnapisec.kaltura.com/p/483511/sp/48351100/embedIframeJs/uiconf_id/5590821/partner_id/483511?iframeembed=true&entry_id=0_hjiuf078',
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/1758271/sp/175827100/embedIframeJs/uiconf_id/29300931/partner_id/1758271?autoembed=true&entry_id=1_jhjo10ru&playerId=kaltura_player_1484668390&width=560',
+    'https://cdnapisec.kaltura.com/p/1758271/sp/175827100/embedIframeJs/uiconf_id/29300931/partner_id/1758271?iframeembed=true&entry_id=1_jhjo10ru',
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/2010292/sp/201029200/embedIframeJs/uiconf_id/32599141/partner_id/2010292?iframeembed=true&playerId=kaltura_player&entry_id=1_toaz3mam&widget_id=1_klzfz8r6',
+    'https://cdnapisec.kaltura.com/p/2010292/sp/201029200/embedIframeJs/uiconf_id/32599141/partner_id/2010292?iframeembed=true&entry_id=1_toaz3mam&widget_id=1_klzfz8r6',
+  ],
+  [
+    'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_txx4an1j&flashvars[ks]=djJ8MTY2MDkwMnx&flashvars[streamerType]=auto',
+    'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_txx4an1j&flashvars[ks]=djJ8MTY2MDkwMnx',
+  ],
+  [
+    'https://api.ca.kaltura.com/p/148/sp/14800/embedIframeJs/uiconf_id/23449753/partner_id/148?iframeembed=true&playerId=kaltura_player&entry_id=0_b5f0p6m7&wid=0_xhr2d1gf',
+    'https://api.ca.kaltura.com/p/148/sp/14800/embedIframeJs/uiconf_id/23449753/partner_id/148?iframeembed=true&entry_id=0_b5f0p6m7&wid=0_xhr2d1gf',
+  ],
+  [
+    'https://cdnsecakmi.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_1pavfxkg',
+    'https://cdnapisec.kaltura.com/p/1660902/sp/166090200/embedIframeJs/uiconf_id/25717641/partner_id/1660902?iframeembed=true&entry_id=1_1pavfxkg',
+  ],
+]
+
+const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.kaltura.com//p/662741/embedPlaykitJs/uiconf_id/52649342?iframeembed=true&amp;entry_id=1_nszp16c7',
+    'https://cdnapisec.kaltura.com/p/662741/embedPlaykitJs/uiconf_id/52649342?iframeembed=true&entry_id=1_nszp16c7',
+  ],
+]
+
+describe('kaltura', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(kaltura, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(kaltura.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(kaltura, [value, expected], false)
+  })
+
+  it.todo('should keep the clip start and end the embedIframeJs player reads', () => {
+    // `flashvars[mediaProxy.mediaPlayFrom]` and `flashvars[mediaProxy.mediaPlayTo]` set where the
+    // clip starts and ends, and `flashvars[localizationCode]` the player's language. A bracketed
+    // name cannot go in a query list, so the main URL drops them.
+  })
+
+  it.todo('should read the Flash kwidget and extwidget routes as the embedIframeJs player', () => {
+    // `/index.php/kwidget/wid/_{partner}/uiconf_id/{uiconf}/entry_id/{entryId}` and
+    // `/index.php/extwidget/embedIframe/entry_id/{entryId}/widget_id/_{partner}/uiconf_id/{uiconf}`
+    // name the player `/p/{partner}/sp/{partner}00/embedIframeJs/…`, the main URL of another row
+    // for most URLs, which no alias may write.
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(kaltura, [value, key, params], true)
+    })
+
+    it.each(edgePlayerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+      expectMainUrl(kaltura, [value, expected], true)
+    })
+  })
+})
