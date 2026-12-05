@@ -32,12 +32,12 @@ const embeds = pageRows([
   },
   {
     key: 'flipbook',
-    main: '{scheme}://{host}/{name}#page/{page}',
+    main: 'https://{host}/{name}#page/{page}',
     aliases: ['{scheme}://{host}/{name}.html#page/{page}'],
   },
   {
     key: 'flipbook',
-    main: '{scheme}://{host}/{name}',
+    main: 'https://{host}/{name}',
     aliases: ['{scheme}://{host}/{name}.html'],
   },
 ])

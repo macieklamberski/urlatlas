@@ -34,7 +34,7 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://avon-rep.aflip.in/avon-campaign-14-brochure',
     'flipbook',
-    { scheme: 'https', host: 'avon-rep.aflip.in', name: 'avon-campaign-14-brochure' },
+    { host: 'avon-rep.aflip.in', name: 'avon-campaign-14-brochure' },
   ],
   [
     'https://arcandtype.aflip.in/1f38c904b4.html',
@@ -44,7 +44,7 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://draftcraft.hflip.co/IFFInity-January-2026',
     'flipbook',
-    { scheme: 'https', host: 'draftcraft.hflip.co', name: 'IFFInity-January-2026' },
+    { host: 'draftcraft.hflip.co', name: 'IFFInity-January-2026' },
   ],
   [
     'https://mcneelmiami.hflip.co/e31020cf2b.html#page/10',
@@ -54,7 +54,7 @@ const playerCases: Array<PlayerCase> = [
   [
     'https://eccsleurolinkmagazine.aflip.in/eurolinkeccsl#?secret=ur5igZCLXs',
     'flipbook',
-    { scheme: 'https', host: 'eccsleurolinkmagazine.aflip.in', name: 'eurolinkeccsl' },
+    { host: 'eccsleurolinkmagazine.aflip.in', name: 'eurolinkeccsl' },
   ],
 ]
 
@@ -107,7 +107,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://biggertable.aflip.in/4e86b7e3ab.html?utm_source=biggertable.blue&utm_medium=newsletter',
     'https://biggertable.aflip.in/4e86b7e3ab',
   ],
-  ['http://sacommuter.aflip.in/breakmag4.html', 'http://sacommuter.aflip.in/breakmag4'],
+  ['http://sacommuter.aflip.in/breakmag4.html', 'https://sacommuter.aflip.in/breakmag4'],
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
