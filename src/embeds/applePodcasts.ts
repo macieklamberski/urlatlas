@@ -2,18 +2,12 @@ import { defineTable } from 'urlmason'
 import { pageRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
-// A music item is one of the kinds Apple's player embeds, and its id is digits, or a playlist's
-// `pl.` or a station's `ra.` id.
-const musicKindRegex = /^(?:album|artist|music-video|playlist|song|station)$/i
-
-const checks = { id: digitsRegex, episodeId: digitsRegex, kind: musicKindRegex }
+const checks = { id: digitsRegex, episodeId: digitsRegex }
 
 // The podcast player answers 301 from a show's or an episode's page path, on the page host or the
 // player host, to `/{locale}/podcast/{id}` or `/{locale}/episode/{episodeId}` on the player host.
 // A path with no locale keeps none, and the player answers it with 301 to the `us` one. An episode
 // is its page's `i` and keeps no show.
-// The retired music tool names a music item and its locale as `country`. The music player answers
-// the same page for any path, so its main URL keeps the path as written.
 const embeds = pageRows([
   {
     key: 'episode',
@@ -55,32 +49,6 @@ const embeds = pageRows([
       'https://embed.podcasts.apple.com/podcast/id{id}',
       'https://podcasts.apple.com/podcast/{name}/id{id}',
       'https://podcasts.apple.com/podcast/id{id}',
-    ],
-  },
-  {
-    key: 'music',
-    main: 'https://embed.music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}',
-    aliases: ['https://music.apple.com/{locale}/{kind}/{name}/{itemId}{?i}'],
-  },
-  {
-    key: 'music',
-    main: 'https://embed.music.apple.com/{locale}/{kind}/{itemId}{?i}',
-    aliases: [
-      'https://music.apple.com/{locale}/{kind}/{itemId}{?i}',
-      'https://tools.applemusic.com/embed/v1/{kind}/{itemId}?country={locale}',
-    ],
-  },
-  {
-    key: 'music',
-    main: 'https://embed.music.apple.com/{kind}/{name}/{itemId}{?i}',
-    aliases: ['https://music.apple.com/{kind}/{name}/{itemId}{?i}'],
-  },
-  {
-    key: 'music',
-    main: 'https://embed.music.apple.com/{kind}/{itemId}{?i}',
-    aliases: [
-      'https://music.apple.com/{kind}/{itemId}{?i}',
-      'https://tools.applemusic.com/embed/v1/{kind}/{itemId}',
     ],
   },
 ])
