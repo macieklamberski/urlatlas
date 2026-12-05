@@ -1,0 +1,137 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { jwplayer } from './jwplayer.js'
+
+const playerCases: Array<PlayerCase> = [
+  [
+    'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html',
+    'media',
+    { mediaId: 'pMReMeXT', playerId: 'U4CTA3JQ' },
+  ],
+  ['https://cdn.jwplayer.com/players/pMReMeXT.html', 'media', { mediaId: 'pMReMeXT' }],
+  [
+    'https://content.jwplatform.com/players/pMReMeXT-U4CTA3JQ.html',
+    'media',
+    { scheme: 'https', host: 'content.jwplatform.com', mediaId: 'pMReMeXT', playerId: 'U4CTA3JQ' },
+  ],
+  [
+    'https://content.jwplatform.com/players/3yxeA1jN-owKqLLyJ.js',
+    'media',
+    { scheme: 'https', host: 'content.jwplatform.com', mediaId: '3yxeA1jN', playerId: 'owKqLLyJ' },
+  ],
+  [
+    'https://cdn.jwplayer.com/previews/XtkmEUkk-mFslriqe',
+    'media',
+    { scheme: 'https', host: 'cdn.jwplayer.com', mediaId: 'XtkmEUkk', playerId: 'mFslriqe' },
+  ],
+  [
+    'https://content.jwplatform.com/previews/pMReMeXT',
+    'media',
+    { scheme: 'https', host: 'content.jwplatform.com', mediaId: 'pMReMeXT' },
+  ],
+  [
+    'https://cdn.jwplayer.com/players/H4GXr873-.html',
+    'media',
+    { scheme: 'https', host: 'cdn.jwplayer.com', mediaId: 'H4GXr873' },
+  ],
+  [
+    'https://cdn.jwplayer.com/v2/media/m6LgPTlO',
+    'media',
+    { scheme: 'https', host: 'cdn.jwplayer.com', mediaId: 'm6LgPTlO' },
+  ],
+  [
+    'https://content.jwplatform.com/feeds/m6LgPTlO.json',
+    'media',
+    { scheme: 'https', host: 'content.jwplatform.com', mediaId: 'm6LgPTlO' },
+  ],
+  [
+    'https://content.jwplatform.com/jw6/m6LgPTlO.xml',
+    'media',
+    { scheme: 'https', host: 'content.jwplatform.com', mediaId: 'm6LgPTlO' },
+  ],
+  ['https://jwpsrv.com/feed/7kakZqpT.rss', 'media', { mediaId: '7kakZqpT' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://cdn.jwplayer.com/PLAYERS/pMReMeXT-U4CTA3JQ.HTML',
+    'media',
+    { mediaId: 'pMReMeXT', playerId: 'U4CTA3JQ' },
+  ],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://cdn.jwplayer.com/players',
+  'https://cdn.jwplayer.com/v2/media/pMReMeXT/poster.jpg',
+  'https://cdn.jwplayer.com/thumbs/H4mbSOk5-720.jpg',
+  'https://content.jwplatform.com/libraries/TzPJRoGH.js',
+  'https://cdn.jwplayer.com/videos/H4mbSOk5-480.mp4',
+  'https://www.jwplayer.com/products',
+  'https://evil.test/players/H4GXr873-abc12345.html',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'http://content.jwplatform.com/players/pMReMeXT-U4CTA3JQ.html',
+    'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html',
+  ],
+  [
+    'https://cdn.jwplayer.com/players/3yxeA1jN-owKqLLyJ.js',
+    'https://cdn.jwplayer.com/players/3yxeA1jN-owKqLLyJ.html',
+  ],
+  [
+    'https://cdn.jwplayer.com/previews/XtkmEUkk-mFslriqe',
+    'https://cdn.jwplayer.com/players/XtkmEUkk-mFslriqe.html',
+  ],
+  [
+    'https://cdn.jwplayer.com/players/H4GXr873-.html',
+    'https://cdn.jwplayer.com/players/H4GXr873.html',
+  ],
+  [
+    'https://cdn.jwplayer.com/v2/media/hwhuyhFf?poster_width=640',
+    'https://cdn.jwplayer.com/players/hwhuyhFf.html',
+  ],
+  [
+    'https://cdn.jwplayer.com/v2/media/NEnylXdA#t',
+    'https://cdn.jwplayer.com/players/NEnylXdA.html',
+  ],
+  ['http://jwpsrv.com/feed/7kakZqpT.rss', 'https://cdn.jwplayer.com/players/7kakZqpT.html'],
+]
+
+describe('jwplayer', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(jwplayer, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(jwplayer.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(jwplayer, [value, expected], false)
+  })
+
+  it('should build the player of a media in its saved player', () => {
+    const value = {
+      mediaId: 'pMReMeXT',
+      playerId: 'U4CTA3JQ',
+    }
+    const expected = 'https://cdn.jwplayer.com/players/pMReMeXT-U4CTA3JQ.html'
+
+    expect(jwplayer.buildUrl('media', value)).toBe(expected)
+  })
+
+  it('should build the player of a media in the default player', () => {
+    const value = { mediaId: 'pMReMeXT' }
+    const expected = 'https://cdn.jwplayer.com/players/pMReMeXT.html'
+
+    expect(jwplayer.buildUrl('media', value)).toBe(expected)
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(jwplayer, [value, key, params], true)
+    })
+  })
+})
