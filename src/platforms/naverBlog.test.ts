@@ -63,11 +63,8 @@ const pageCases: Array<PageCase> = [
     'blog',
     { host: 'blog.naver.com', blogId: 'prologue', scheme: 'https' },
   ],
-  [
-    'https://m.blog.naver.com/prologue',
-    'blog',
-    { host: 'm.blog.naver.com', blogId: 'prologue', scheme: 'https' },
-  ],
+  ['https://m.blog.naver.com/prologue', 'mobile-blog', { blogId: 'prologue' }],
+  ['http://m.blog.naver.com/prologue', 'mobile-blog', { blogId: 'prologue' }],
   [
     'https://m.blog.naver.com/prologue/223000000000',
     'post',
@@ -91,6 +88,7 @@ const pageCases: Array<PageCase> = [
 ]
 
 const edgePageCases: Array<PageCase> = [
+  ['https://m.blog.naver.com/prologue/', 'mobile-blog', { blogId: 'prologue' }],
   [
     'https://blog.naver.com/prologue/',
     'blog',
@@ -329,6 +327,24 @@ describe('naverBlog', () => {
       it.each(edgePageCases)('should read %s as the %s page', (value, key, params) => {
         expectRead(naverBlog.pages, [value, key, params], true)
       })
+    })
+
+    it('should build the mobile page of a blog', () => {
+      const value = { blogId: 'prologue' }
+      const expected = 'https://m.blog.naver.com/prologue'
+
+      expect(naverBlog.pages.buildUrl('mobile-blog', value)).toBe(expected)
+    })
+
+    it('should build the desktop page of a blog on its host', () => {
+      const value = {
+        scheme: 'https',
+        host: 'blog.naver.com',
+        blogId: 'prologue',
+      }
+      const expected = 'https://blog.naver.com/prologue'
+
+      expect(naverBlog.pages.buildUrl('blog', value)).toBe(expected)
     })
   })
 
