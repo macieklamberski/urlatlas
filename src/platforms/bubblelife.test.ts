@@ -182,10 +182,11 @@ describe('bubblelife', () => {
       expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
-    it('should return undefined for a library feed with an uppercase feed path', () => {
+    it('should return the library hint for a feed with an uppercase feed path', () => {
       const value = 'https://example.bubblelife.com/RSS?C=35660940'
+      const expected: FeedHint = { key: 'bubblelife:library' }
 
-      expect(bubblelife.feeds.getFeedHint(value)).toBeUndefined()
+      expect(bubblelife.feeds.getFeedHint(value)).toEqual(expected)
     })
 
     it('should return the topic hint for a topic feed with the parameters reordered', () => {
@@ -359,6 +360,13 @@ describe('bubblelife', () => {
     it('should write a topic feed with its parameters sorted by name', () => {
       const value = 'http://example.bubblelife.com/rss?t=67890&c=12345'
       const expected = 'http://example.bubblelife.com/rss?c=12345&t=67890'
+
+      expect(getMainFeedUrl(value, [bubblelife])).toBe(expected)
+    })
+
+    it('should write an uppercase feed path in lowercase', () => {
+      const value = 'https://example.bubblelife.com/RSS?C=35660940'
+      const expected = 'https://example.bubblelife.com/rss?c=35660940'
 
       expect(getMainFeedUrl(value, [bubblelife])).toBe(expected)
     })
