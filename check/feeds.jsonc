@@ -1857,6 +1857,12 @@
       "https://nishioka-soy.com/hpgen/HPB/rss.xml"
     ]
   },
+  "simplecast": {
+    "simplecast:podcast": [
+      "https://feeds.simplecast.com/KqgBcmTA",
+      "https://rss.simplecast.com/podcasts/4789/rss"
+    ]
+  },
   "skycms": {
     "skycms:page": [
       "https://bip.krapkowice.pl/rss/2503/miasto-i-gmina-krapkowice.html",
