@@ -305,6 +305,24 @@ describe('publicInbox', () => {
       expect(publicInbox.pages.readUrl(value, { base: ['lists.html'] })).toBeUndefined()
     })
 
+    it('should build an inbox on lore.kernel.org with its trailing slash', () => {
+      const value = { inbox: 'barebox' }
+      const expected = 'https://lore.kernel.org/barebox/'
+
+      expect(publicInbox.pages.buildUrl('inbox', value)).toBe(expected)
+    })
+
+    it('should build an inbox in a folder with its trailing slash', () => {
+      const value = {
+        scheme: 'https',
+        host: 'example.org',
+        base: ['barebox'],
+      }
+      const expected = 'https://example.org/barebox/'
+
+      expect(publicInbox.pages.buildUrl('inbox', value)).toBe(expected)
+    })
+
     it('should read a capitalized route word as a lenient match', () => {
       const value = 'https://example.org/_/Text/help'
       const options = { isAnyHost: true }
