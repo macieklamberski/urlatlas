@@ -27,6 +27,11 @@ const playerCases: Array<PlayerCase> = [
     'video',
     { id: 'av:6929a0fc6be9690008c09f76' },
   ],
+  [
+    'https://www.br.de/mediathek/video/die-seele-der-geige-av:5c8fb6d18c81ef001a5ea10a',
+    'video',
+    { slug: 'die-seele-der-geige', id: 'av:5c8fb6d18c81ef001a5ea10a' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -55,6 +60,10 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.br.de/mediathek/video/30-jahre-angela-merkel-herlinde-koelbl-und-ihr-fotoprojekt-av:619eb65c92bb3200072837ef?fbclid=IwAR0',
+    'https://www.br.de/mediathek/embed/av:619eb65c92bb3200072837ef',
+  ],
   [
     'https://www.br.de/mediathek/embed/kampf-ums-wasserloch-sind-wir-der-hitze-gewachsen-av:5d3a1510906784001320f781',
     'https://www.br.de/mediathek/embed/av:5d3a1510906784001320f781',

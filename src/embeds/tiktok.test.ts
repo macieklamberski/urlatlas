@@ -21,6 +21,11 @@ const playerCases: Array<PlayerCase> = [
     { scheme: 'https', host: 'tiktok.com', handle: 'pm.yamaha', id: '7636550859958045972' },
   ],
   [
+    'https://tiktok.com/@talis.library/photo/7652474036739427606',
+    'video',
+    { scheme: 'https', host: 'tiktok.com', handle: 'talis.library', id: '7652474036739427606' },
+  ],
+  [
     'https://tiktok.com/video/7520573541146692886',
     'video',
     { scheme: 'https', host: 'tiktok.com', id: '7520573541146692886' },
@@ -62,6 +67,10 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://tiktok.com/@talis.library/photo/7652474036739427606?is_from_webapp=1',
+    'https://www.tiktok.com/player/v1/7652474036739427606',
+  ],
   [
     'https://www.tiktok.com/player/v1/7655022967344139551?description=0&music_info=0&loop=1',
     'https://www.tiktok.com/player/v1/7655022967344139551?loop=1',

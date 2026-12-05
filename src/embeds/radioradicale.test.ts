@@ -45,6 +45,7 @@ const playerCases: Array<PlayerCase> = [
 const edgePlayerCases: Array<PlayerCase> = [
   ['https://radioradicale.it/scheda/761070/iframe', 'recording', { id: '761070' }],
   ['https://www.radioradicale.it/SCHEDA/542812/IFRAME', 'recording', { id: '542812' }],
+  ['https://www.radioradicale.it/scheda/542812/iframe/', 'recording', { id: '542812' }],
 ]
 
 const refusedPlayerValues: Array<string> = [
@@ -83,6 +84,10 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://radioradicale.it/scheda/761070/iframe',
     'https://www.radioradicale.it/scheda/761070/iframe',
   ],
+  [
+    'https://www.radioradicale.it/scheda/542812/processo-a-carico-di-pino-maniaci-per-estorsione/iframe/',
+    'https://www.radioradicale.it/scheda/542812/iframe',
+  ],
 ]
 
 describe('radioradicale', () => {
@@ -96,11 +101,6 @@ describe('radioradicale', () => {
 
   it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(radioradicale, [value, expected], false)
-  })
-
-  it.todo('should read the player with a trailing slash', () => {
-    // `/scheda/542812/iframe/` names the same recording. The server answered 503 on 2026-12-05,
-    // so the slash was not probed and the table carries no mark for it.
   })
 
   describe('edge spellings', () => {

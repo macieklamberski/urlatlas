@@ -4,6 +4,7 @@ import { expectMainUrl, expectRead } from '../platforms/cases.js'
 import { anyflip } from './anyflip.js'
 
 const playerCases: Array<PlayerCase> = [
+  ['https://anyflip.com/ndfrh/mjnh/', 'book', { user: 'ndfrh', book: 'mjnh' }],
   ['https://online.anyflip.com/zruyy/qaan/index.html', 'book', { user: 'zruyy', book: 'qaan' }],
   [
     'https://online.anyflip.com/zruyy/qaan/index.html#p=5',
@@ -34,6 +35,7 @@ const playerCases: Array<PlayerCase> = [
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
+  ['https://anyflip.com/czzqm/wtbp', 'book', { user: 'czzqm', book: 'wtbp' }],
   ['https://online.anyflip.com/zruyy/qaan', 'book', { user: 'zruyy', book: 'qaan' }],
   ['https://online.anyflip.com/zruyy/qaan/INDEX.HTML', 'book', { user: 'zruyy', book: 'qaan' }],
 ]
@@ -43,12 +45,11 @@ const refusedPlayerValues: Array<string> = [
   'https://online.anyflip.com/zruyy/qaan/files/shot.jpg',
   'https://s3.amazonaws.com/evil.test/zruyy/qaan/index.html',
   'https://evil.s3.amazonaws.com/zruyy/qaan/index.html',
-  'https://anyflip.com/zruyy/qaan',
-  'https://anyflip.com/bookcase/tqmn',
   'https://evil.test/zruyy/qaan/index.html',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://anyflip.com/ndfrh/mjnh/', 'https://online.anyflip.com/ndfrh/mjnh/index.html'],
   [
     'http://online.anyflip.com/zruyy/qaan/index.html',
     'https://online.anyflip.com/zruyy/qaan/index.html',
@@ -72,6 +73,7 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
 ]
 
 const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
+  ['https://anyflip.com/czzqm/wtbp', 'https://online.anyflip.com/czzqm/wtbp/index.html'],
   ['https://online.anyflip.com/vkip/uwqv', 'https://online.anyflip.com/vkip/uwqv/index.html'],
 ]
 

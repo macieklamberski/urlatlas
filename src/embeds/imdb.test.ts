@@ -17,6 +17,12 @@ const playerCases: Array<PlayerCase> = [
     { source: 'wab', id: 'vi3494577433' },
   ],
   ['https://www.imdb.com/videoembed/VI22062873_x', 'video', { id: 'VI22062873_x' }],
+  ['https://www.imdb.com/video/vi3540238361/', 'video', { id: 'vi3540238361' }],
+  [
+    'https://www.imdb.com/video/screenplay/vi734511385/',
+    'video',
+    { source: 'screenplay', id: 'vi734511385' },
+  ],
 ]
 
 const edgePlayerCases: Array<PlayerCase> = [
@@ -27,7 +33,6 @@ const edgePlayerCases: Array<PlayerCase> = [
 const refusedPlayerValues: Array<string> = [
   'https://www.imdb.com/title/tt5013056',
   'https://www.imdb.com/x/embed/vi3012802841/',
-  'https://www.imdb.com/video/imdb/vi3012802841',
   'https://www.imdb.com/x/imdb/vi3012802841/imdb/embed',
   'https://www.imdb.com/video/imdb/vi3012802841/x/embed',
   'https://www.imdb.com/video/imdb/vi3012802841/imdb/x',
@@ -47,6 +52,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.imdb.com/videoembed/VI22062873_x',
     'https://www.imdb.com/video/embed/VI22062873_x/',
+  ],
+  [
+    'https://www.imdb.com/video/imdb/vi1124838937/?ref_=tt_pv_vi_aiv_1',
+    'https://www.imdb.com/video/embed/vi1124838937/',
   ],
 ]
 
