@@ -455,6 +455,31 @@ const playerCases: Array<PlayerCase> = [
     { user: 'YouTube' },
   ],
   ['https://www.youtube.com/embed/videoseries', 'playlist', {}],
+  [
+    'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
+    'playlist',
+    { list: 'PLB863A0EC10FE8F5B' },
+  ],
+  [
+    'https://www.youtube.com/p/B863A0EC10FE8F5B',
+    'flashPlaylist',
+    { flashList: 'B863A0EC10FE8F5B' },
+  ],
+  [
+    'http://www.youtube.com/p/7BE4DDAC0A0D31AF?hl=es_ES&fs=1',
+    'flashPlaylist',
+    { flashList: '7BE4DDAC0A0D31AF' },
+  ],
+  [
+    'http://www.youtube.com/p/B863A0EC10FE8F5B&hl=en&fs=1',
+    'flashPlaylist',
+    {
+      host: 'www.youtube.com',
+      flashList: 'B863A0EC10FE8F5B',
+      settings: 'hl=en&fs=1',
+      scheme: 'http',
+    },
+  ],
   ['https://www.youtube.com/embed/live_stream', 'live-stream', {}],
   [
     'https://yewtu.be/embed/OINa46HeWg8',
@@ -504,6 +529,8 @@ const refusedPlayerValues: Array<string> = [
   'http://www.youtube.com/user/SomeUser#p/u',
   'https://pipedrive.example.com/embed/zz5KauCbjPI',
   'https://static.fc2.com/misc/blog/view/other.html?id=dQw4w9WgXcQ',
+  'http://www.youtube.com/p/somechannelname',
+  'http://www.youtube.com/p/',
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
@@ -580,6 +607,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   [
     'https://www.youtube.com/embed/videoseries?autoplay=1',
     'https://www.youtube.com/embed/videoseries',
+  ],
+  [
+    'http://www.youtube.com/p/7BE4DDAC0A0D31AF?hl=es_ES&fs=1',
+    'https://www.youtube.com/embed/videoseries?list=PL7BE4DDAC0A0D31AF',
+  ],
+  [
+    'http://www.youtube.com/p/B863A0EC10FE8F5B&hl=en&fs=1',
+    'https://www.youtube.com/embed/videoseries?list=PLB863A0EC10FE8F5B',
   ],
   [
     'https://www.youtube.com/embed/live_stream?autoplay=1',

@@ -1,9 +1,10 @@
+import type { UrlMainOptions } from 'urlmason'
 import { defineTable } from 'urlmason'
 import { defineFeedUrls } from '../utils/feeds.js'
 import { definePageUrls } from '../utils/pages.js'
 import { definePlatform } from '../utils/platforms.js'
 import { feedRows, urlRows } from '../utils/rows.js'
-import { wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
+import { hexRegex, wordOrHyphenRegex, wordRegex } from '../utils/urls.js'
 
 const hosts = {
   exact: [
@@ -171,11 +172,13 @@ const playerHosts = {
   ],
 }
 
-// A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens.
+// A video ID is eleven word characters or hyphens, and a playlist ID word characters and hyphens. A
+// Flash playlist ID is the hex digits of a PL list without its prefix.
 const playerChecks = {
   videoId: /^[\w-]{11}$/,
   channelId: channelIdRegex,
   list: wordOrHyphenRegex,
+  flashList: hexRegex,
   user: wordOrHyphenRegex,
 }
 
@@ -193,9 +196,10 @@ const playerAltQuery = '{&start,end,list,index,clip,clipt,playlist,loop}'
 // embed names its channel. `/apiplayer` is the Flash API's chromeless player, and `/embed/shorts/`
 // cues nothing. The 2010 site kept the video in the fragment, as `/watch#!v={id}` and a channel's
 // grid `/user/{name}#p/u/1/{id}`. A playlist plays as `videoseries`, and an embed of a legacy
-// username's uploads names the user in `list`. A bare `videoseries` or `live_stream` names neither,
-// and would read as a video ID of the same length. FC2's blog player shell on static.fc2.com
-// builds the YouTube player of its `id`.
+// username's uploads names the user in `list`, and the Flash player's `/p/` names a playlist
+// without its PL prefix. A bare `videoseries` or `live_stream` names neither, and would read as a
+// video ID of the same length. FC2's blog player shell on static.fc2.com builds the YouTube player
+// of its `id`.
 const embeds = urlRows([
   {
     key: 'playlist',
@@ -255,6 +259,11 @@ const embeds = urlRows([
       '{scheme}://{host}/playlist?list={list}',
     ],
   },
+  {
+    key: 'flashPlaylist',
+    main: 'https://www.youtube.com/p/{flashList}',
+    aliases: ['{scheme}://{host}/p/{flashList}', '{scheme}://{host}/p/{flashList}&{settings}'],
+  },
 ])
 
 // A player keeps no parameter and no fragment its rows do not name. Embed code escapes its `&`
@@ -273,6 +282,28 @@ const embedOptions = {
   },
 }
 
+const embedTable = /* @__PURE__ */ defineTable(embeds, embedOptions)
+
+// The Flash playlist row reads `/p/{flashList}`, and the playlist it names is the PL list of the
+// same ID, so its main URL is the playlist row's. Only the playlist row writes `videoseries`, so an
+// ordinary `videoseries?list=` URL still reads as a playlist.
+// TODO: Revisit once urlmason has value transforms, urlmason#267.
+const getMainEmbedUrl = (url: string, options?: UrlMainOptions): string | undefined => {
+  const read = embedTable.readUrl(url, options)
+
+  if (read?.key !== 'flashPlaylist') {
+    return embedTable.getMainUrl(url, options)
+  }
+
+  const values = { list: `PL${read.values.flashList}` }
+
+  // The bare `videoseries` row names no list and would build first.
+  return embedTable.buildUrl('playlist', values, {
+    ...options,
+    select: (row) => row.main.includes('{list}'),
+  })
+}
+
 export const youtube = definePlatform({
   hosts,
   feeds: defineFeedUrls('youtube', feeds, { checks: feedChecks }),
@@ -281,5 +312,5 @@ export const youtube = definePlatform({
     checks: pageChecks,
     lenient: { textCase: true, trailingSlash: true },
   }),
-  embeds: /* @__PURE__ */ defineTable(embeds, embedOptions),
+  embeds: { ...embedTable, getMainUrl: getMainEmbedUrl },
 })
