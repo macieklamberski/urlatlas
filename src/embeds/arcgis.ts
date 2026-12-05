@@ -61,7 +61,12 @@ const embeds = urlRows([
       '{scheme}://{host}/apps/dashboards/{dashboardId}{?locale}',
     ],
   },
-  { key: 'story', main: 'https://storymaps.arcgis.com/stories/{id}{?locale}' },
+  // The route word serves the same story capitalized.
+  {
+    key: 'story',
+    main: 'https://storymaps.arcgis.com/stories/{id}{?locale}',
+    aliases: ['https://storymaps.arcgis.com/Stories/{id}{?locale}'],
+  },
   // `item` opens that item of a collection.
   { key: 'collection', main: 'https://storymaps.arcgis.com/collections/{id}{?item,locale}' },
   // A page of an experience opens the experience on that page.
