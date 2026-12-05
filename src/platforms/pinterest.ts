@@ -38,19 +38,25 @@ const feeds = feedRows([
 
 // A Pinterest name carries no dot, so a dotted segment such as robots.txt is a file of the site.
 const pages = urlRows([
-  // A profile's tabs are fixed routes, not boards.
-  { key: 'user', main: '{scheme}://{host}/{username}/_saved{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/_created{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/pins{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/boards{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/followers{/tail*}' },
-  { key: 'user', main: '{scheme}://{host}/{username}/following{/tail*}' },
+  // A profile's tabs are fixed routes, not boards, and build to the profile itself.
+  {
+    key: 'user',
+    main: '{scheme}://{host}/{username}',
+    aliases: [
+      '{scheme}://{host}/{username}/_saved{/tail*}',
+      '{scheme}://{host}/{username}/_created{/tail*}',
+      '{scheme}://{host}/{username}/pins{/tail*}',
+      '{scheme}://{host}/{username}/boards{/tail*}',
+      '{scheme}://{host}/{username}/followers{/tail*}',
+      '{scheme}://{host}/{username}/following{/tail*}',
+    ],
+    checks: { username: dotlessRegex },
+  },
   {
     key: 'board',
     main: '{scheme}://{host}/{username}/{board}{/tail*}',
     checks: { username: dotlessRegex },
   },
-  { key: 'user', main: '{scheme}://{host}/{username}', checks: { username: dotlessRegex } },
 ])
 
 // A user without an avatar gets a generic image.
