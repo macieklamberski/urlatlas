@@ -9,7 +9,8 @@ const playerHosts = { exact: ['play.libsyn.com', 'html5-player.libsyn.com'] }
 const checks = { id: digitsRegex }
 
 // The player spells its options as path segments in any order, as `/height/90/theme/custom/`, and
-// keeps only where it starts, `time-start/{hh:mm:ss}`.
+// keeps only where it starts, `time-start/{hh:mm:ss}`. A destination is a show's feed, under an id
+// of its own, and its player lists the show's episodes.
 const embeds = urlRows([
   {
     key: 'episode',
@@ -24,6 +25,11 @@ const embeds = urlRows([
     key: 'episode',
     main: 'https://play.libsyn.com/embed/episode/id/{id}/',
     aliases: ['{scheme}://{host}/embed/episode/id/{id}{/options*}'],
+  },
+  {
+    key: 'destination',
+    main: 'https://play.libsyn.com/embed/destination/id/{id}/',
+    aliases: ['{scheme}://{host}/embed/destination/id/{id}{/options*}'],
   },
 ])
 
