@@ -5,7 +5,8 @@ import { slideserve } from './slideserve.js'
 
 const playerCases: Array<PlayerCase> = [
   ['https://www.slideserve.com/embed/11734358', 'deck', { id: '11734358' }],
-  ['https://www.slideserve.com/embed/11734358/extra', 'deck', { id: '11734358', segment: 'extra' }],
+  ['https://www.slideserve.com/embed/11734358/extra', 'deck', { id: '11734358' }],
+  ['https://www.slideserve.com/embed/11734358/extra/more', 'deck', { id: '11734358' }],
   [
     'https://www.slideserve.com/player.swf?moviePath=http://www.slideserve.com/video/12675.swf',
     'deck',
@@ -36,6 +37,10 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://www.slideserve.com/embed/11734358',
   ],
   ['https://www.slideserve.com/embed/11734358/extra', 'https://www.slideserve.com/embed/11734358'],
+  [
+    'https://www.slideserve.com/embed/11734358/extra/more',
+    'https://www.slideserve.com/embed/11734358',
+  ],
   [
     'http://www.slideserve.com/player.swf?moviePath=http://www.slideserve.com/video/12675.swf',
     'https://www.slideserve.com/embed/12675',

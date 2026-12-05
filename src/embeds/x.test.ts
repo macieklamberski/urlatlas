@@ -50,6 +50,16 @@ const playerCases: Array<PlayerCase> = [
     { scheme: 'https', host: 'twitter.com', handle: 'mattarderne', id: '1593251129147920386' },
   ],
   [
+    'https://x.com/TheEllenShow/status/440322224407314432/photo/1',
+    'post',
+    { scheme: 'https', host: 'x.com', handle: 'TheEllenShow', id: '440322224407314432' },
+  ],
+  [
+    'https://twitter.com/mattarderne/status/1593251129147920386/video/1',
+    'post',
+    { scheme: 'https', host: 'twitter.com', handle: 'mattarderne', id: '1593251129147920386' },
+  ],
+  [
     'https://x.com/i/status/1593251129147920386',
     'post',
     { scheme: 'https', host: 'x.com', handle: 'i', id: '1593251129147920386' },
@@ -106,6 +116,7 @@ const refusedPlayerValues: Array<string> = [
   'https://x.com/i/status/not-a-status',
   'https://x.com/a%2Fb/status/..%2Fx',
   'https://twitter.com/x/user/status/1593251129147920386',
+  'https://x.com/TheEllenShow/status/not-a-status/photo/1',
   'https://twitter.com/pkafka',
   'https://x.com/search?q=feeds',
   'https://x.com/hashtag/feeds',
@@ -129,6 +140,14 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
   ],
   [
     'https://twitter.com/i/cards/tfw/v1/1593251129147920386',
+    'https://platform.twitter.com/embed/Tweet.html?id=1593251129147920386',
+  ],
+  [
+    'https://twitter.com/TheEllenShow/status/440322224407314432/photo/1',
+    'https://platform.twitter.com/embed/Tweet.html?id=440322224407314432',
+  ],
+  [
+    'https://x.com/mattarderne/status/1593251129147920386/video/1?s=20',
     'https://platform.twitter.com/embed/Tweet.html?id=1593251129147920386',
   ],
 ]

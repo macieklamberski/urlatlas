@@ -36,6 +36,11 @@ const playerCases: Array<PlayerCase> = [
     { unit: 'srf', id: '9d7b27a9-8178-48f2-ac15-8e4169987f3e' },
   ],
   [
+    'https://tp.srgssr.ch/p/srf/zzz/x/y?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
+    'video',
+    { unit: 'srf', id: '9d7b27a9-8178-48f2-ac15-8e4169987f3e' },
+  ],
+  [
     'https://tp.srgssr.ch/p/srf/embed?urn=urn:srf:ais:video:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1',
     'media',
     {
@@ -98,6 +103,7 @@ const refusedPlayerValues: Array<string> = [
   'https://tp.srgssr.ch/p/srf/embed?urn=urn:zzz:video:cfb39f35-b1f7-4937',
   'https://tp.srgssr.ch/p/srf/embed?urn=cfb39f35-b1f7-4937',
   'https://tp.srgssr.ch/p/srf/embed',
+  'https://tp.srgssr.ch/p/swi/x/y?urn=urn:swi:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
   'https://tp.srgssr.ch/play/tv/popupvideoplayer?id=09c4a927-c156-46b7-8f53-c6a6302bfd88',
   'https://www.srf.ch/play/embedded?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
   'https://www.srf.ch/x/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
@@ -109,6 +115,10 @@ const refusedPlayerValues: Array<string> = [
 ]
 
 const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://tp.srgssr.ch/p/srf/zzz/x/y?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
+    'https://www.srf.ch/play/embed?urn=urn:srf:video:9d7b27a9-8178-48f2-ac15-8e4169987f3e',
+  ],
   [
     'https://tp.srgssr.ch/p/srf/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3&start=',
     'https://www.srf.ch/play/embed?urn=urn:srf:video:cfb39f35-b1f7-4937-a806-68bea0e611d3',
@@ -189,11 +199,6 @@ describe('srgplay', () => {
       'https://www.rsi.ch/play/embed?urn=urn:rsi:audio:b47f4c3d-890a-4fe7-beb4-9a99e995d8c1'
 
     expect(srgplay.buildUrl('media', value)).toBe(expected)
-  })
-
-  it.todo('should write the shared player with several segments after the unit', () => {
-    // `tp.srgssr.ch/p/srf/zzz/x/y?urn=…` answers 301 onto the SRF player. The row needs a
-    // `{/tail*}` after the unit, and urlmason 1.7.1 writes no main URL for a URL behind one.
   })
 
   describe('edge spellings', () => {

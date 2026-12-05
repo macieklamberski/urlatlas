@@ -14,7 +14,8 @@ const checks = { articleNumber: digitsRegex }
 // answers 404 when the pid or the article is made up. The World Service player names its article,
 // clip and language. The programmes player plays a clip or an episode, and the programme's page
 // names the same one. The retired Flash player named the pid in an iPlayer or comedy playlist URL,
-// and those pids play on the programmes player. The route words answer 404 in capitals.
+// and those pids play on the programmes player, with or without the Flash player's switches behind
+// the pid. The route words answer 404 in capitals.
 const embeds = pageRows([
   {
     key: 'news',
@@ -36,6 +37,7 @@ const embeds = pageRows([
       '{scheme}://{host}/programmes/{pid}/player',
       '{scheme}://{host}/programmes/{pid}',
       '{scheme}://{host}/iplayer/playlist/{pid}',
+      '{scheme}://{host}/iplayer/playlist/{pid}{/tail*}',
       '{scheme}://{host}/comedy/forge-assets/extra/playlist/{pid}.xml',
     ],
   },
