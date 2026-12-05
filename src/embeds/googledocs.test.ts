@@ -93,8 +93,16 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://docs.google.com/document/d/13ZuzQMVth64Ak2_K6UITf6NvmtGETJZQObbaTsHwhAs/pub?embedded=true',
   ],
   [
-    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#heading=h.4wc4j0r1vee5',
-    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#heading=h.4wc4j0r1vee5',
+    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#heading=h.jgyqn0b2epu7',
+    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#h.jgyqn0b2epu7',
+  ],
+  [
+    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#h.jgyqn0b2epu7',
+    'https://docs.google.com/document/d/1dpkp6WjVQZfWoh1CaQi3BNFCLf8aTDVW9CHnJmI8snY/pub?embedded=true#h.jgyqn0b2epu7',
+  ],
+  [
+    'https://docs.google.com/document/d/e/2PACX-1vRM0eCZusGQ8hIwm36PXoIubWG2jp_Xj4Kjz7mdf8uuMfWqVdiZ8D3TghKAQOE2jnAU-bDPict6NzN4/pub#heading=h.abc',
+    'https://docs.google.com/document/d/e/2PACX-1vRM0eCZusGQ8hIwm36PXoIubWG2jp_Xj4Kjz7mdf8uuMfWqVdiZ8D3TghKAQOE2jnAU-bDPict6NzN4/pub#h.abc',
   ],
   [
     'https://docs.google.com/document/d/15EP2r3xZrcGa2khuo2NuCRhIESO11LXX4U7U3pf4aYM/edit?usp=sharing&rm=minimal',
