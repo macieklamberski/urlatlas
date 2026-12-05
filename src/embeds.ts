@@ -1,5 +1,6 @@
 export { acast } from './embeds/acast.js'
 export { aparat } from './embeds/aparat.js'
+export { appleMusic } from './embeds/appleMusic.js'
 export { applePodcasts } from './embeds/applePodcasts.js'
 export { audiomack } from './embeds/audiomack.js'
 export { bandcamp } from './embeds/bandcamp.js'
