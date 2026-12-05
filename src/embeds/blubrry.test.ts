@@ -14,6 +14,11 @@ const playerCases: Array<PlayerCase> = [
     { episodeId: '153989314' },
   ],
   ['http://player.blubrry.com?podcast_id=19453169', 'episode', { episodeId: '19453169' }],
+  [
+    'https://blubrry.com/3924797/153989314/',
+    'episode',
+    { showId: '3924797', episodeId: '153989314' },
+  ],
   [`https://player.blubrry.com/?media_url=${mediaUrl}`, 'media', { mediaUrl }],
   [
     `https://player.blubrry.com/?podcast_id=153989314&media_url=${encodeURIComponent(mediaUrl)}&modern=1`,
@@ -39,6 +44,11 @@ const edgePlayerCases: Array<PlayerCase> = [
   ['https://player.blubrry.com/ID/153989314/', 'episode', { episodeId: '153989314' }],
   ['https://player.blubrry.com/3954807/latest', 'show', { showId: '3954807' }],
   ['https://player.blubrry.com/3954807/LATEST/', 'show', { showId: '3954807' }],
+  [
+    'https://blubrry.com/3924797/153989314',
+    'episode',
+    { showId: '3924797', episodeId: '153989314' },
+  ],
 ]
 
 const refusedPlayerValues: Array<string> = [
@@ -48,6 +58,8 @@ const refusedPlayerValues: Array<string> = [
   'https://player.blubrry.com/',
   'https://media.blubrry.com/show/ep.mp3',
   'https://blubrry.com/about',
+  'https://blubrry.com/3924797/episode-title/',
+  'https://blubrry.com/conservadores/153989314/',
   'https://example.com/?powerpress_embed=3443-podcast',
   'https://player.blubrry.com.evil.test/id/153989314/',
 ]
@@ -57,6 +69,8 @@ const playerMainUrlCases: Array<PlayerMainUrlCase> = [
     'https://player.blubrry.com/?podcast_id=96123983&modern=1',
     'https://player.blubrry.com/id/96123983/',
   ],
+  ['https://blubrry.com/3924797/153989314/', 'https://player.blubrry.com/id/153989314/'],
+  ['https://player.blubrry.com/id/153989314/', 'https://player.blubrry.com/id/153989314/'],
   [
     `https://player.blubrry.com/?podcast_id=153989314&media_url=${encodeURIComponent(mediaUrl)}&modern=1`,
     `https://player.blubrry.com/?media_url=${mediaUrl}`,
@@ -75,6 +89,7 @@ const edgePlayerMainUrlCases: Array<PlayerMainUrlCase> = [
   ['https://player.blubrry.com/id/153989314', 'https://player.blubrry.com/id/153989314/'],
   ['https://player.blubrry.com/ID/153989314/', 'https://player.blubrry.com/id/153989314/'],
   ['https://player.blubrry.com/3954807/Latest/', 'https://player.blubrry.com/3954807/latest/'],
+  ['https://blubrry.com/3924797/153989314', 'https://player.blubrry.com/id/153989314/'],
 ]
 
 describe('blubrry', () => {
