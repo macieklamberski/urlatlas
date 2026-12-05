@@ -1,0 +1,126 @@
+import { describe, expect, it } from 'bun:test'
+import type { PlayerCase, PlayerMainUrlCase } from '../platforms/cases.js'
+import { expectMainUrl, expectRead } from '../platforms/cases.js'
+import { geogebra } from './geogebra.js'
+
+const playerCases: Array<PlayerCase> = [
+  ['https://www.geogebra.org/material/iframe/id/yqZMrWXI', 'material', { materialId: 'yqZMrWXI' }],
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+    'material',
+    { materialId: 'yqZMrWXI', width: '500', height: '400' },
+  ],
+  [
+    'https://geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+    'material',
+    {
+      scheme: 'https',
+      host: 'geogebra.org',
+      materialId: 'yqZMrWXI',
+      width: '500',
+      height: '400',
+    },
+  ],
+  [
+    'https://tube.geogebra.org/material/iframe/id/417349',
+    'material',
+    { scheme: 'https', host: 'tube.geogebra.org', materialId: '417349' },
+  ],
+  [
+    'http://tube.geogebra.org/material/simple/id/2327571',
+    'material',
+    { scheme: 'http', host: 'tube.geogebra.org', materialId: '2327571' },
+  ],
+  [
+    'http://tube.geogebra.org/material/show/id/692835',
+    'material',
+    { scheme: 'http', host: 'tube.geogebra.org', materialId: '692835' },
+  ],
+  [
+    'https://www.geogebra.org/m/NM8q9xuS',
+    'material',
+    { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
+  ],
+  [
+    'https://www.geogebra.org/classic/gjencrn6?embed',
+    'material',
+    { scheme: 'https', host: 'www.geogebra.org', materialId: 'gjencrn6' },
+  ],
+  ['https://ggbm.at/zgf6xn7b', 'material', { materialId: 'zgf6xn7b' }],
+  ['http://ggbtu.be/e279?w=980&h=584', 'material', { materialId: '279' }],
+]
+
+const edgePlayerCases: Array<PlayerCase> = [
+  [
+    'https://www.geogebra.org/M/NM8q9xuS',
+    'material',
+    { scheme: 'https', host: 'www.geogebra.org', materialId: 'NM8q9xuS' },
+  ],
+  ['https://www.geogebra.org/material/IFRAME/id/yqZMrWXI', 'material', { materialId: 'yqZMrWXI' }],
+]
+
+const refusedPlayerValues: Array<string> = [
+  'https://www.geogebra.org/material/iframe/id',
+  'https://www.geogebra.org/material/xyz/id/yqZMrWXI',
+  'https://www.geogebra.org/material/iframe/width/500/id/yqZMrWXI',
+  'https://www.geogebra.org/x/material/iframe/id/yqZMrWXI',
+  'https://www.geogebra.org/m',
+  'https://www.geogebra.org/m/NM8q9xuS/extra',
+  'https://www.geogebra.org/classic/gjencrn6/extra',
+  'https://www.geogebra.org/calculator',
+  'https://geogebra.org.evil.test/material/iframe/id/yqZMrWXI',
+  'https://evil.test/material/iframe/id/yqZMrWXI',
+]
+
+const playerMainUrlCases: Array<PlayerMainUrlCase> = [
+  [
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+  ],
+  [
+    'https://geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+    'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400',
+  ],
+  ['https://www.geogebra.org/m/NM8q9xuS', 'https://www.geogebra.org/material/iframe/id/NM8q9xuS'],
+  [
+    'https://www.geogebra.org/m/NM8q9xuS?utm_source=newsletter',
+    'https://www.geogebra.org/material/iframe/id/NM8q9xuS',
+  ],
+  [
+    'https://www.geogebra.org/classic/gjencrn6?embed',
+    'https://www.geogebra.org/material/iframe/id/gjencrn6',
+  ],
+  [
+    'https://tube.geogebra.org/material/iframe/id/417349',
+    'https://www.geogebra.org/material/iframe/id/417349',
+  ],
+  ['http://ggbtu.be/e279?w=980&h=584', 'https://www.geogebra.org/material/iframe/id/279'],
+  ['https://ggbm.at/zgf6xn7b', 'https://www.geogebra.org/material/iframe/id/zgf6xn7b'],
+]
+
+describe('geogebra', () => {
+  it.each(playerCases)('should read %s as the %s player', (value, key, params) => {
+    expectRead(geogebra, [value, key, params], false)
+  })
+
+  it.each(refusedPlayerValues)('should return undefined for %s', (value) => {
+    expect(geogebra.readUrl(value)).toBeUndefined()
+  })
+
+  it.each(playerMainUrlCases)('should write %s as its main URL', (value, expected) => {
+    expectMainUrl(geogebra, [value, expected], false)
+  })
+
+  it('should write a material iframe with display options behind its size as no main URL', () => {
+    const value =
+      'https://www.geogebra.org/material/iframe/id/yqZMrWXI/width/500/height/400/border/eeeeee/rc/false'
+
+    expect(geogebra.getMainUrl(value)).toBeUndefined()
+  })
+
+  describe('edge spellings', () => {
+    it.each(edgePlayerCases)('should read %s as the %s player', (value, key, params) => {
+      expectRead(geogebra, [value, key, params], true)
+    })
+  })
+})
