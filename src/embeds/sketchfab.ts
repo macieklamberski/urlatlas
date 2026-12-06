@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { alphanumericRegex } from '../utils/urls.js'
 
 // A model uid is 32 hex characters, or 26 letters and digits of both cases on older models. Its
@@ -10,16 +10,16 @@ const checks = { id: alphanumericRegex }
 // page, its retired `/show/{id}` and its slugged page name the same model. The viewer answers 301
 // from www, from a trailing slash and from its route words in capitals. `annotation` names the
 // annotation the viewer opens on when it starts.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'model',
     main: 'https://sketchfab.com/models/{id}/embed{?annotation}',
     aliases: [
       'https://sketchfab.com/embed/{id}',
-      'https://sketchfab.com/models/{id}',
       'https://sketchfab.com/show/{id}',
       'https://sketchfab.com/3d-models/{slug}-{id}',
     ],
+    page: 'https://sketchfab.com/models/{id}',
   },
 ])
 
@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const sketchfab = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const sketchfab = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

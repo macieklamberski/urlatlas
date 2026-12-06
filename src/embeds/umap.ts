@@ -1,6 +1,6 @@
 import { isLocale } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex } from '../utils/urls.js'
 
 // A map page is `/{lang}/map/{slug}_{id}` on any instance, and the shape is the whole guard: the
@@ -9,14 +9,16 @@ const checks = { lang: isLocale, id: digitsRegex }
 
 // The map page is its own embed, and its slug answers 301 onto the map's current one. The
 // embed keeps the layers shown, the feature opened and the view in the fragment.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'map',
     main: '{scheme}://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}{#view}',
+    page: 'https://{host}/{lang}/map/{slug}_{id}',
   },
   {
     key: 'map',
     main: '{scheme}://{host}/{lang}/map/{slug}_{id}{?datalayers,feature}',
+    page: 'https://{host}/{lang}/map/{slug}_{id}',
   },
 ])
 
@@ -26,4 +28,4 @@ const embedOptions = {
   isQueryKept: false,
 }
 
-export const umap = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const umap = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The player host serves an episode's audio as `/e/{id}.mp3`, so an id holds no dot.
@@ -9,13 +9,14 @@ const checks = { id: dotlessRegex, slug: dotlessRegex }
 // episode id is a display option, as `/dark`. A show plays its newest episode at
 // `/e/{slug}/latest` and its whole list at `/e/{slug}/playlist`, under the embed slug, which is
 // not the show's subdomain. The player seeks to the `#t=` in its fragment.
-const embeds = urlRows([
+const embeds = embedRows([
   { key: 'latest', main: 'https://share.transistor.fm/e/{slug}/latest' },
   { key: 'playlist', main: 'https://share.transistor.fm/e/{slug}/playlist' },
   {
     key: 'episode',
     main: 'https://share.transistor.fm/e/{id}',
-    aliases: ['https://share.transistor.fm/e/{id}/{option}', 'https://share.transistor.fm/s/{id}'],
+    aliases: ['https://share.transistor.fm/e/{id}/{option}'],
+    page: 'https://share.transistor.fm/s/{id}',
   },
 ])
 
@@ -27,4 +28,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true },
 }
 
-export const transistor = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const transistor = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

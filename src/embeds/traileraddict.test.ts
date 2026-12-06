@@ -62,6 +62,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://traileraddict.com/EMD/13259', 'https://traileraddict.com/iframe.php?id=13259'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://traileraddict.com/iframe.php?id=13259', 'https://traileraddict.com/watch/13259'],
+]
+
 describe('traileraddict', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(traileraddict, [value, key, params], false)
@@ -73,6 +77,10 @@ describe('traileraddict', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(traileraddict, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(traileraddict.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

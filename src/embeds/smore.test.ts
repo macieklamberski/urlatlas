@@ -58,6 +58,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://smore.com/dwh1e/', 'https://app.smore.com/n/dwh1e?embedded'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://app.smore.com/n/5h2uw?embedded', 'https://app.smore.com/n/5h2uw'],
+  ['https://www.smore.com/dwh1e', 'https://app.smore.com/n/dwh1e'],
+]
+
 describe('smore', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(smore, [value, key, params], false)
@@ -69,6 +74,10 @@ describe('smore', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(smore, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(smore.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

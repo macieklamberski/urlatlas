@@ -80,6 +80,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://play.vidyard.com/gdoa8386mue3jppdkpZc9A.html',
+    'https://share.vidyard.com/watch/gdoa8386mue3jppdkpZc9A',
+  ],
+]
+
 describe('vidyard', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(vidyard, [value, key, params], false)
@@ -91,6 +98,10 @@ describe('vidyard', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(vidyard, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(vidyard.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

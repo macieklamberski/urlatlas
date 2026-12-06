@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { questionlessRegex } from '../utils/urls.js'
 
 // The older viz page writes the player's query behind the sheet in its fragment, and no sheet
@@ -14,12 +14,11 @@ const checks = { sheet: questionlessRegex }
 // A snapshot image is `/static/images/{first two letters}/{workbook}/{sheet}/{file}`, and the
 // retired image hosts answer 301 to `public.tableau.com`. The route words answer 404 in capitals
 // and with a trailing slash.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'view',
     main: 'https://public.tableau.com/views/{workbook}/{sheet}?:embed=y&:showVizHome=no',
     aliases: [
-      'https://public.tableau.com/views/{workbook}/{sheet}',
       'https://public.tableausoftware.com/views/{workbook}/{sheet}',
       'https://public.tableau.com/app/profile/{profile}/viz/{workbook}/{sheet}',
       'https://public.tableau.com/profile/{profile}#!/vizhome/{workbook}/{sheet}',
@@ -28,6 +27,7 @@ const embeds = urlRows([
       'https://public.tableausoftware.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
       'https://publicrevizit.tableausoftware.com/static/images/{prefix}/{workbook}/{sheet}/{file}',
     ],
+    page: 'https://public.tableau.com/views/{workbook}/{sheet}',
   },
 ])
 
@@ -39,4 +39,4 @@ const embedOptions = {
   lenient: { textCase: true },
 }
 
-export const tableau = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const tableau = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)
