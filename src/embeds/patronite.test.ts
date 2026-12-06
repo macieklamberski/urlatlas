@@ -54,6 +54,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://patronite.pl/widget/strajk/114344/small/light/colorful', 'https://patronite.pl/strajk'],
+]
+
 describe('patronite', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(patronite, [value, key, params], false)
@@ -65,6 +69,10 @@ describe('patronite', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(patronite, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(patronite.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

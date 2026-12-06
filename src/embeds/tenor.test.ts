@@ -72,6 +72,10 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.tenor.com/Embed/16892698/', 'https://tenor.com/embed/16892698'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://tenor.com/embed/16892698', 'https://tenor.com/view/16892698'],
+]
+
 describe('tenor', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tenor, [value, key, params], false)
@@ -83,6 +87,10 @@ describe('tenor', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tenor, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(tenor.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

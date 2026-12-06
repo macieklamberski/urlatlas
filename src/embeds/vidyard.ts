@@ -1,5 +1,5 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { dotlessRegex } from '../utils/urls.js'
 
 // The player's thumbnail sits beside it as `{uuid}.jpg`, and no uuid holds a dot.
@@ -9,17 +9,17 @@ const checks = { uuid: dotlessRegex }
 // one. The player without its extension, as the v4 embed script writes it, and the v3 loader
 // script name the same video, and so does the share page. The retired `embed.vidyard.com/share/`
 // and `share.vidyard.com/share/` answer 301 to the share page with the uuid kept.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://play.vidyard.com/{uuid}.html',
     aliases: [
       'https://play.vidyard.com/{uuid}',
       'https://play.vidyard.com/{uuid}.js',
-      'https://share.vidyard.com/watch/{uuid}',
       'https://share.vidyard.com/share/{uuid}',
       'https://embed.vidyard.com/share/{uuid}',
     ],
+    page: 'https://share.vidyard.com/watch/{uuid}',
   },
 ])
 
@@ -30,4 +30,4 @@ const embedOptions = {
   lenient: { textCase: true, trailingSlash: true, ampersandEntity: true },
 }
 
-export const vidyard = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const vidyard = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

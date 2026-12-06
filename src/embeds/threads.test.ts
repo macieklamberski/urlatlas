@@ -88,6 +88,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.threads.net/t/DESe-NpSEEw/embed', 'https://www.threads.com/t/DESe-NpSEEw/embed/'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://www.threads.com/@zuck/post/C8Qw1Xyz/embed/',
+    'https://www.threads.com/@zuck/post/C8Qw1Xyz',
+  ],
+  ['https://www.threads.com/t/C8Qw1Xyz/embed/', 'https://www.threads.com/t/C8Qw1Xyz'],
+]
+
 describe('threads', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(threads, [value, key, params], false)
@@ -99,6 +107,10 @@ describe('threads', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(threads, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(threads.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

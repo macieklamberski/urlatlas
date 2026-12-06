@@ -96,6 +96,13 @@ const embedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'http://umap.openstreetmap.fr/fr/map/maison-des-associations_203723?feature=x#16/49.1799/-0.3700',
+    'https://umap.openstreetmap.fr/fr/map/maison-des-associations_203723',
+  ],
+]
+
 describe('umap', () => {
   const options = { isAnyHost: true }
 
@@ -111,6 +118,10 @@ describe('umap', () => {
     const read = umap.readUrl(value, options)
 
     expect(read && umap.buildUrl(read.key, read.values)).toBe(expected)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(umap.getPageUrl(value, options)).toBe(expected)
   })
 
   it('should not read a map off any host', () => {

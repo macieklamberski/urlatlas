@@ -64,6 +64,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://v.qq.com/txp/iframe/player.html?vid=x32618azryz',
+    'https://v.qq.com/x/page/x32618azryz.html',
+  ],
+  [
+    'http://static.video.qq.com/TPout.swf?vid=b0672b648dn',
+    'https://v.qq.com/x/page/b0672b648dn.html',
+  ],
+]
+
 describe('tencent', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(tencent, [value, key, params], false)
@@ -75,6 +86,10 @@ describe('tencent', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(tencent, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(tencent.getPageUrl(value)).toBe(expected)
   })
 
   it('should build the embed of a video', () => {

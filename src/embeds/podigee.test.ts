@@ -110,6 +110,17 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match/embed?context=external',
+    'https://cloudonaut.podigee.io/72-serverless-and-devops-a-match',
+  ],
+  [
+    'https://alleineistschwer.podigee.io/embed?context=external',
+    'https://alleineistschwer.podigee.io/',
+  ],
+]
+
 describe('podigee', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(podigee, [value, key, params], false)
@@ -121,6 +132,10 @@ describe('podigee', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(podigee, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(podigee.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

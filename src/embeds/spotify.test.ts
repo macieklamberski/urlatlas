@@ -149,6 +149,33 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT',
+    'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
+  ],
+  [
+    'https://open.spotify.com/embed/album/1DFixLWuPkv3KT3TnV35m3',
+    'https://open.spotify.com/album/1DFixLWuPkv3KT3TnV35m3',
+  ],
+  [
+    'https://open.spotify.com/embed/user/ga8/playlist/2QyFr1UfIduAkWZI0A5fnC',
+    'https://open.spotify.com/playlist/2QyFr1UfIduAkWZI0A5fnC',
+  ],
+  [
+    'https://open.spotify.com/embed/artist/0OdUWJ0sBjDrqHygGUXeCF',
+    'https://open.spotify.com/artist/0OdUWJ0sBjDrqHygGUXeCF',
+  ],
+  [
+    'https://open.spotify.com/embed/show/4rOoJ6Egrf8K2IrywzwOMk/video',
+    'https://open.spotify.com/show/4rOoJ6Egrf8K2IrywzwOMk',
+  ],
+  [
+    'https://open.spotify.com/embed/episode/3NWIdbGMrQNgbTSVAGUXTA?t=919492',
+    'https://open.spotify.com/episode/3NWIdbGMrQNgbTSVAGUXTA',
+  ],
+]
+
 describe('spotify', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(spotify, [value, key, params], false)
@@ -160,6 +187,10 @@ describe('spotify', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(spotify, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(spotify.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

@@ -89,6 +89,14 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://stackblitz.com/edit/vitejs-vite-jfnozz?embed=1&file=index.html',
+    'https://stackblitz.com/edit/vitejs-vite-jfnozz',
+  ],
+  ['https://stackblitz.com/run/angular-ivy-snow', 'https://stackblitz.com/edit/angular-ivy-snow'],
+]
+
 describe('stackblitz', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(stackblitz, [value, key, params], false)
@@ -100,6 +108,10 @@ describe('stackblitz', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(stackblitz, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(stackblitz.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

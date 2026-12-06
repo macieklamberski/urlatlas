@@ -1,6 +1,6 @@
 import { isLocaleOrRegion } from 'trousse'
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 import { digitsRegex, hexRegex } from '../utils/urls.js'
 
 // A work id is the illustration's number, and the loader's frames add an upload hash behind it.
@@ -11,7 +11,7 @@ const checks = { id: digitsRegex, hash: hexRegex, language: isLocaleOrRegion }
 // that still plays. The artwork page names it, under a language or none, and the retired
 // `member_illust.php` answers 301 onto it. `type` picks the id space, so a novel is no
 // illustration. The route words answer 404 in capitals.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'illust',
     main: 'https://embed.pixiv.net/oembed_iframe.php?type=illust&id={id}',
@@ -23,6 +23,7 @@ const embeds = urlRows([
       '{scheme}://www.pixiv.net/{language}/artworks/{id}',
       '{scheme}://www.pixiv.net/member_illust.php?illust_id={id}',
     ],
+    page: 'https://www.pixiv.net/artworks/{id}',
   },
 ])
 
@@ -33,4 +34,4 @@ const embedOptions = {
   lenient: { ampersandEntity: true, hostWww: true },
 }
 
-export const pixiv = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const pixiv = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

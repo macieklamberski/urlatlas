@@ -1,14 +1,14 @@
-import { defineTable } from 'urlmason'
-import { urlRows } from '../utils/rows.js'
+import { defineEmbedUrls } from '../utils/embeds.js'
+import { embedRows } from '../utils/rows.js'
 
 // The player and the video page answer 301 from the apex and from a trailing slash, and read their
 // route words in any case. `t` is the position the player starts at. The video page names the same
 // video.
-const embeds = urlRows([
+const embeds = embedRows([
   {
     key: 'video',
     main: 'https://www.namasha.com/embed/{id}{?t}',
-    aliases: ['https://www.namasha.com/v/{id}'],
+    page: 'https://www.namasha.com/v/{id}',
   },
 ])
 
@@ -18,4 +18,4 @@ const embedOptions = {
   lenient: { hostWww: true, textCase: true, trailingSlash: true },
 }
 
-export const namasha = /* @__PURE__ */ defineTable(embeds, embedOptions)
+export const namasha = /* @__PURE__ */ defineEmbedUrls(embeds, embedOptions)

@@ -52,6 +52,13 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  [
+    'https://poll-maker.com/frame4654868x583844A9-146',
+    'https://poll-maker.com/poll4654868x583844A9-146',
+  ],
+]
+
 describe('pollmaker', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(pollmaker, [value, key, params], false)
@@ -63,6 +70,10 @@ describe('pollmaker', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(pollmaker, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(pollmaker.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

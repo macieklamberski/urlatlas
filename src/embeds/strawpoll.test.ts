@@ -37,6 +37,11 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://www.strawpoll.com/embed/polls/XOgONJpzrn3/', 'https://strawpoll.com/embed/XOgONJpzrn3'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://strawpoll.com/embed/e7ZJaM1BPg3', 'https://strawpoll.com/e7ZJaM1BPg3'],
+  ['https://strawpoll.com/embed/polls/XOgONJpzrn3', 'https://strawpoll.com/XOgONJpzrn3'],
+]
+
 describe('strawpoll', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(strawpoll, [value, key, params], false)
@@ -48,6 +53,10 @@ describe('strawpoll', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(strawpoll, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(strawpoll.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {

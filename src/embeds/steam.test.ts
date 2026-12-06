@@ -47,6 +47,18 @@ const edgeEmbedMainUrlCases: Array<EmbedMainUrlCase> = [
   ['https://store.steampowered.com/widget/355060', 'https://store.steampowered.com/widget/355060/'],
 ]
 
+const embedPageUrlCases: Array<EmbedMainUrlCase> = [
+  ['https://store.steampowered.com/widget/355060/', 'https://store.steampowered.com/app/355060/'],
+  [
+    'https://store.steampowered.com/widget/249610/30245/',
+    'https://store.steampowered.com/app/249610/',
+  ],
+  [
+    'https://store.steampowered.com/app/355060/Sebastien_Loeb_Rally_EVO/',
+    'https://store.steampowered.com/app/355060/',
+  ],
+]
+
 describe('steam', () => {
   it.each(embedCases)('should read %s as the %s embed', (value, key, params) => {
     expectRead(steam, [value, key, params], false)
@@ -58,6 +70,10 @@ describe('steam', () => {
 
   it.each(embedMainUrlCases)('should write %s as its main URL', (value, expected) => {
     expectMainUrl(steam, [value, expected], false)
+  })
+
+  it.each(embedPageUrlCases)('should build the page of %s as %s', (value, expected) => {
+    expect(steam.getPageUrl(value)).toBe(expected)
   })
 
   describe('edge spellings', () => {
